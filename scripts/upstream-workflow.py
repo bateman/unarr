@@ -103,7 +103,7 @@ VERSION = re.compile(r"^\d+\.\d+\.\d+\.\d+$")
 SLUG = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 SHA = re.compile(r"^[0-9a-f]{40}$")
 # Every commit as CLAUDE.md says: the maintainer authors and commits it.
-AUTHOR = ("Fabio Calefato", "fcalefato@gmail.com")
+AUTHOR = ("Fabio Calefato", "bateman@users.noreply.github.com")
 # The colours of the labels the workflow creates when missing (`major` exists).
 LABEL_COLOURS = {"patch": "c2e0c6", "minor": "fbca04", "major": "b60205"}
 # A comment holds at most 65536 characters.

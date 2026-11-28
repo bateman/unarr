@@ -94,7 +94,7 @@ class Messages(unittest.TestCase):
             "Port a fix\n\nGenerated with Claude Code",
             "Port a fix\n\n🤖 made here",
             "Port a fix\n\nhttps://claude.ai/code/session_0123456789abcdef",
-            "Port a fix\n\nSigned-off-by: Fabio Calefato <fcalefato@gmail.com>",
+            "Port a fix\n\nSigned-off-by: Fabio Calefato <bateman@users.noreply.github.com>",
             "Port a fix written by an AI agent",
             "Port a fix\n\nClaude-Session: x",
         ]:
@@ -128,7 +128,7 @@ class Verify(unittest.TestCase):
         self.commit("start")
         self.base = self.git("rev-parse", "HEAD").strip()
 
-    def git(self, *args, name="Fabio Calefato", email="fcalefato@gmail.com"):
+    def git(self, *args, name="Fabio Calefato", email="bateman@users.noreply.github.com"):
         env = dict(os.environ, GIT_AUTHOR_NAME=name, GIT_AUTHOR_EMAIL=email, GIT_COMMITTER_NAME=name,
                    GIT_COMMITTER_EMAIL=email)
         return subprocess.run(["git", "-C", str(self.repo), *args], env=env, capture_output=True, text=True,
@@ -141,6 +141,14 @@ class Verify(unittest.TestCase):
     def test_commits_of_the_maintainer_pass(self):
         head = self.commit("Port a fix\n\nUpstream: 0123456789")
         self.assertEqual(port.problems_of_commits(self.repo, self.base, head), [])
+
+    def test_only_the_commits_of_the_run_are_checked(self):
+        # A port branch opened before the address changed keeps its old commits.
+        old = self.commit("Port a fix", email="old@example.com")
+        head = self.commit("Port another")
+        self.assertEqual(port.problems_of_commits(self.repo, old, head), [])
+        late = self.commit("Port a third", email="old@example.com")
+        self.assertEqual(len(port.problems_of_commits(self.repo, head, late)), 2)
 
     def test_another_author_a_trailer_or_a_rewrite(self):
         self.commit("Port a fix", name="claude[bot]", email="41898282+claude[bot]@users.noreply.github.com")

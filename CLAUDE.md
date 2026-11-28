@@ -93,8 +93,8 @@ prompt says so, since it is all the new session knows.
 ## Commit authorship
 
 Every commit is authored and committed as
-`Fabio Calefato <fcalefato@gmail.com>`. Claude, or any other tool or agent,
-never appears in the history:
+`Fabio Calefato <bateman@users.noreply.github.com>`. Claude, or any other
+tool or agent, never appears in the history:
 
 - Never set Claude (or any tool or agent) as the author or the committer of
   a commit.
@@ -116,7 +116,7 @@ make sure the repository is configured accordingly:
 
 ```sh
 git config user.name "Fabio Calefato"
-git config user.email "fcalefato@gmail.com"
+git config user.email "bateman@users.noreply.github.com"
 ```
 
 ## Comparison with the originals

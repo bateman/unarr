@@ -87,9 +87,9 @@ jobs:
       UNARR_NO_ORIGINAL: "1"
       CARGO_BUILD_JOBS: "4"
       GIT_AUTHOR_NAME: Fabio Calefato
-      GIT_AUTHOR_EMAIL: fcalefato@gmail.com
+      GIT_AUTHOR_EMAIL: bateman@users.noreply.github.com
       GIT_COMMITTER_NAME: Fabio Calefato
-      GIT_COMMITTER_EMAIL: fcalefato@gmail.com
+      GIT_COMMITTER_EMAIL: bateman@users.noreply.github.com
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:

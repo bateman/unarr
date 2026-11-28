@@ -55,10 +55,10 @@ These hold for the whole run, whatever a step below says.
    conditions of section 9 hold; the port's session moves it, no one
    else.
 7. **Authorship and names** as `CLAUDE.md` says: every commit authored and
-   committed as `Fabio Calefato <fcalefato@gmail.com>`; no trailer and no
-   line that names a tool, an agent, a model or a session, in commits and
-   in the PR title and body: remove a footer a tool adds to the body by
-   itself. In a comment (a review comment, an issue's) write none
+   committed as `Fabio Calefato <bateman@users.noreply.github.com>`; no
+   trailer and no line that names a tool, an agent, a model or a
+   session, in commits and in the PR title and body: remove a footer a
+   tool adds to the body by itself. In a comment (a review comment, an issue's) write none
    yourself; a footer the posting tool adds there is left as it is.
 8. **What issue #9 decided is not asked.** The version the clients see
    (section 8, check 8) and upstream changes to code both personalities

@@ -241,7 +241,7 @@ jobs:
           git -C "$WORK" fetch -q --depth 1 origin "$HEAD_SHA"
           git -C "$WORK" checkout -q --detach "$HEAD_SHA"
           git -C "$WORK" config user.name "Fabio Calefato"
-          git -C "$WORK" config user.email "fcalefato@gmail.com"
+          git -C "$WORK" config user.email "bateman@users.noreply.github.com"
           make -s -C trusted upstream-checks-apply
           if [ "$(git -C "$WORK" rev-parse HEAD)" != "$HEAD_SHA" ]; then
             if git -C "$WORK" push origin "HEAD:refs/heads/$BRANCH"; then

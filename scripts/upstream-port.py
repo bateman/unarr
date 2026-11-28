@@ -67,7 +67,7 @@ SCRIPTS = Path(__file__).resolve().parent
 REPO = SCRIPTS.parent
 PROMPT = REPO / "upstream" / "port-prompt.md"
 
-AUTHOR = ("Fabio Calefato", "fcalefato@gmail.com")
+AUTHOR = ("Fabio Calefato", "bateman@users.noreply.github.com")
 
 # The limit of a run (PORTING.md, fixed rule 5), by the kind of jump: the
 # agent's own minutes (the job adds its set-up: a hosted runner stops a job
