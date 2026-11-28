@@ -4,7 +4,10 @@ NAME  ?= unarr
 IMAGE ?= ghcr.io/bateman/unarr
 TAG   ?= dev
 
-.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr sonarr radarr ui ui-sonarr ui-radarr ui-present bazarr bazarr-radarr prowlarr prowlarr-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals route-percentiles test-scripts upstream-sonarr upstream-radarr bump-sonarr bump-radarr ui-smoke
+.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr sonarr radarr ui ui-sonarr ui-radarr ui-present bazarr bazarr-radarr prowlarr prowlarr-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals route-percentiles test-scripts upstream-sonarr upstream-radarr bump-sonarr bump-radarr ui-smoke \
+	upstream-plan-sonarr upstream-plan-radarr upstream-announce-sonarr upstream-announce-radarr \
+	upstream-assemble-sonarr upstream-assemble-radarr upstream-pr-sonarr upstream-pr-radarr \
+	upstream-apply-sonarr upstream-apply-radarr
 UNARR_URL ?= http://127.0.0.1:8989
 RADARR_URL ?= http://127.0.0.1:7878
 UNARR_API_KEY ?= 0123456789abcdef0123456789abcdef
@@ -124,6 +127,50 @@ bump-sonarr: ## Bump upstream/sonarr.pin to the triage's target and record again
 bump-radarr: ## Bump upstream/radarr.pin to the triage's target and record again from it; summary in .cache/bump/radarr (TARGET=, RELEASES=api|tags|file, STEPS=fetch,record,apply,test,summary or cursor at the end of the port, DRY_RUN=1, BASELINE=1, LISTS=)
 	@python3 -I scripts/pin-bump.py --app radarr $(BUMP_ARGS)
 
+# The workflow `upstream` (.github/workflows/upstream.yml; upstream/README.md, "The workflow: up to the
+# draft PR"). UPSTREAM_SCHEDULED: the personalities its weekly run follows; a manual start runs any.
+# The target and the event come from the environment (TARGET, EVENT) and reach the script quoted.
+UPSTREAM_SCHEDULED ?= radarr
+UPSTREAM_OUT = $(or $(UNARR_CACHE),.cache)/upstream-workflow
+UPSTREAM_WORK = $(or $(UNARR_CACHE),.cache)/bump
+UPSTREAM_WORKFLOW = python3 -I scripts/upstream-workflow.py
+UPSTREAM_PLAN = plan --event "$${EVENT:-workflow_dispatch}" --target "$$TARGET" --releases $(or $(RELEASES),api) \
+	--scheduled "$(UPSTREAM_SCHEDULED)"
+
+upstream-plan-sonarr: ## What the workflow does for Sonarr: the target, the jump, nothing when no release is new or a port is open (EVENT=schedule|workflow_dispatch, TARGET=, RELEASES=); plan.json in .cache/upstream-workflow/sonarr
+	@$(UPSTREAM_WORKFLOW) $(UPSTREAM_PLAN) --app sonarr --out $(UPSTREAM_OUT)/sonarr
+
+upstream-plan-radarr: ## What the workflow does for Radarr: the target, the jump, nothing when no release is new or a port is open (EVENT=schedule|workflow_dispatch, TARGET=, RELEASES=); plan.json in .cache/upstream-workflow/radarr
+	@$(UPSTREAM_WORKFLOW) $(UPSTREAM_PLAN) --app radarr --out $(UPSTREAM_OUT)/radarr
+
+upstream-announce-sonarr: ## Open the issue "Sonarr <version> is out" of the plan's new major, unless it is open (the workflow, GITHUB_TOKEN)
+	@$(UPSTREAM_WORKFLOW) announce --app sonarr --plan $(UPSTREAM_OUT)/sonarr/plan.json
+
+upstream-announce-radarr: ## Open the issue "Radarr <version> is out" of the plan's new major, unless it is open (the workflow, GITHUB_TOKEN)
+	@$(UPSTREAM_WORKFLOW) announce --app radarr --plan $(UPSTREAM_OUT)/radarr/plan.json
+
+upstream-assemble-sonarr: ## The bump's work directory from the workflow's artifacts: the fetched files over the recorded ones, and the checked test results when there are
+	@$(UPSTREAM_WORKFLOW) assemble --trusted $(UPSTREAM_OUT)/sonarr/fetched --untrusted $(UPSTREAM_OUT)/sonarr/recorded --work $(UPSTREAM_WORK)/sonarr \
+		$(if $(wildcard $(UPSTREAM_OUT)/sonarr/tested),--tested $(UPSTREAM_OUT)/sonarr/tested)
+
+upstream-apply-sonarr: ## The bump of Sonarr applied in the workflow's job that writes; the extracted new original removed at once, never run there
+	@$(MAKE) --no-print-directory bump-sonarr STEPS=apply
+	rm -rf $(or $(UNARR_CACHE),.cache/sonarr)/Sonarr
+
+upstream-assemble-radarr: ## The bump's work directory from the workflow's artifacts: the fetched files over the recorded ones, and the checked test results when there are
+	@$(UPSTREAM_WORKFLOW) assemble --trusted $(UPSTREAM_OUT)/radarr/fetched --untrusted $(UPSTREAM_OUT)/radarr/recorded --work $(UPSTREAM_WORK)/radarr \
+		$(if $(wildcard $(UPSTREAM_OUT)/radarr/tested),--tested $(UPSTREAM_OUT)/radarr/tested)
+
+upstream-apply-radarr: ## The bump of Radarr applied in the workflow's job that writes; the extracted new original removed at once, never run there
+	@$(MAKE) --no-print-directory bump-radarr STEPS=apply
+	rm -rf $(or $(UNARR_CACHE),.cache/radarr)/Radarr
+
+upstream-pr-sonarr: ## Commit the applied bump of Sonarr, push sonarr/upstream-<target>, open the draft PR (the workflow, UPSTREAM_TOKEN or GITHUB_TOKEN)
+	@$(UPSTREAM_WORKFLOW) pr --app sonarr --plan $(UPSTREAM_OUT)/sonarr/plan.json --work $(UPSTREAM_WORK)/sonarr --base "$${BASE:-main}"
+
+upstream-pr-radarr: ## Commit the applied bump of Radarr, push radarr/upstream-<target>, open the draft PR (the workflow, UPSTREAM_TOKEN or GITHUB_TOKEN)
+	@$(UPSTREAM_WORKFLOW) pr --app radarr --plan $(UPSTREAM_OUT)/radarr/plan.json --work $(UPSTREAM_WORK)/radarr --base "$${BASE:-main}"
+
 bazarr: ## Replay Bazarr's requests against a running unarrd (UNARR_URL, UNARR_API_KEY)
 	@python3 -I scripts/bazarr-replay.py --base-url $(UNARR_URL) --api-key $(UNARR_API_KEY)
 
@@ -152,3 +199,42 @@ anonymize: ## Anonymised copy of a Sonarr or Radarr backup zip or config dir (FR
 
 check-name: ## Check a project name on crates.io, PyPI, npm, Docker Hub, brew, AUR, Repology, domains, GitHub (NAME=foo)
 	@scripts/check-name.sh $(NAME)
+
+# The workflows that follow upstream (issue #9): .github/workflows/upstream-checks.yml
+# upstream-port.yml and upstream-loop.yml call these. Their values come from the environment
+# and are read by the shell ($$NAME), never expanded by make: a workflow input is data.
+.PHONY: upstream-checks-plan upstream-checks-prepare upstream-checks-run upstream-checks-apply upstream-port-plan upstream-main-protected \
+	upstream-loop-ready upstream-loop-next
+
+upstream-main-protected: ## Refuse unless a ruleset on main restricts its updates to a bypass list the token GH_TOKEN is not in (GITHUB_REPOSITORY)
+	@python3 -I scripts/upstream-checks.py main-protected
+
+upstream-checks-plan: ## The port's PR and the checks asked for, as a job's outputs (PR_JSON from gh pr view, PR, RECORDINGS, HTTP_AUDIT, COMPARE, REPLAYS, OLD_PIN_REQUEST, OLD_PIN_WAIT)
+	@python3 -I scripts/upstream-checks.py plan --pr-json "$$PR_JSON" --pr "$$PR" --repository "$$GITHUB_REPOSITORY" \
+		--recordings "$$RECORDINGS" --http-audit "$$HTTP_AUDIT" --compare "$${COMPARE:-none}" --replays "$$REPLAYS" \
+		--old-pin-request "$$OLD_PIN_REQUEST" --old-pin-wait "$${OLD_PIN_WAIT:-0}"
+
+upstream-checks-prepare: ## What the checks need from the network (Recyclarr, TRaSH-Guides, main and its pin), before upstream-checks-run goes without it (WORK, CHECK_APP, CHECKS, CHECKS_OUT)
+	@python3 -I scripts/upstream-checks.py prepare --repo "$${WORK:-.}" --app "$$CHECK_APP" --checks "$$CHECKS" \
+		--out "$${CHECKS_OUT:-.cache/upstream-checks/out}"
+
+upstream-checks-run: ## Run the checks that need the original, on the checkout WORK (default this one; CHECK_APP, CHECKS from upstream-checks-plan, CHECKS_OUT; needs make ui and make build there)
+	@python3 -I scripts/upstream-checks.py run --repo "$${WORK:-.}" --app "$$CHECK_APP" --checks "$$CHECKS" \
+		--out "$${CHECKS_OUT:-.cache/upstream-checks/out}"
+
+upstream-checks-apply: ## Check the checks' artifact, commit what may be committed in WORK, write the PR comment (CHECK_APP, ARTIFACT, WORK, PR, HEAD_SHA, COMMENT, RUN_URL)
+	@python3 -I scripts/upstream-checks.py apply --artifact "$$ARTIFACT" --repo "$$WORK" --app "$$CHECK_APP" \
+		--pr "$$PR" --head "$$HEAD_SHA" --comment "$$COMMENT" --run-url "$$RUN_URL"
+
+upstream-port-plan: ## The port's draft PR, the run's limits and the agent's prompt, as a job's outputs (PR_JSON, PR, HELPER, ROUND, HAS_KEY, GITHUB_OUTPUT)
+	@python3 -I scripts/upstream-port.py plan --pr-json "$$PR_JSON" --pr "$$PR" --repository "$$GITHUB_REPOSITORY" \
+		--helper "$$HELPER" --round "$${ROUND:-1}" $${GITHUB_OUTPUT:+--github-output "$$GITHUB_OUTPUT"}
+
+# .github/workflows/upstream-loop.yml: the agent and the checks on one PR, in rounds.
+upstream-loop-ready: ## Whether the port's agent may start on the PR: a draft, ANTHROPIC_API_KEY set, main protected; green with the reason when not (PR_JSON, PR, HAS_KEY, GH_TOKEN, GITHUB_OUTPUT)
+	@python3 -I scripts/upstream-port.py ready --pr-json "$$PR_JSON" --pr "$$PR" --repository "$$GITHUB_REPOSITORY" \
+		$${GITHUB_OUTPUT:+--github-output "$$GITHUB_OUTPUT"}
+
+upstream-loop-next: ## What follows run ROUND of the agent, from the block upstream-next of the PR's body: port, checks or stop (PR_JSON, PR, ROUND, PORT_RESULT, CHECKED, GITHUB_OUTPUT)
+	@python3 -I scripts/upstream-port.py next --pr-json "$$PR_JSON" --pr "$$PR" --repository "$$GITHUB_REPOSITORY" \
+		--round "$$ROUND" --port-result "$$PORT_RESULT" --checked "$$CHECKED" $${GITHUB_OUTPUT:+--github-output "$$GITHUB_OUTPUT"}

@@ -23,6 +23,12 @@ Two commands, run in this order:
 Then the port: [`PORTING.md`](PORTING.md) is where it starts, and says how
 it goes from there to the PR.
 
+The workflow `upstream` runs both every Monday and on request, opens
+the draft PR the port starts from, and then runs the port's agent on it
+and the checks with the original when the port asks for them: see
+[The workflow: up to the draft PR](#the-workflow-up-to-the-draft-pr) and
+[The loop: the agent and the checks](#the-loop-the-agent-and-the-checks).
+
 ## `make bump-<app>`
 
 ```sh
@@ -90,15 +96,15 @@ What the bump leaves to the port, and lists in the summary:
 - the Bazarr and Prowlarr replays, written from those projects' source;
 - the prose that names the old release;
 - `docs/originals-comparison.md`, which a job of the workflow measures on
-  the PR's branch (issue #9); until that job exists, the port lists it as
-  left to check by hand and its PR is not merged without it
-  (`PORTING.md`, section 8).
+  the PR's branch (issue #9; below, "The checks with the original"); until
+  it has, the port lists it as left to check by hand and its PR is not
+  merged without it (`PORTING.md`, section 8).
 
 Of these, what needs an original running (the recordings made again, the
 metadata answers, `scripts/http-audit.py`, the comparison) the port's
-agent never does: until the workflow has its job without secrets, a
-session of its own does it on the port's branch and reports the
-differences (`PORTING.md`, section 10).
+agent never does: the workflow's job without secrets does it on the
+port's branch and reports the differences, and a session of its own what
+the job does not do (`PORTING.md`, section 10; below).
 
 ### The recording reaches no host outside the machine
 
@@ -198,3 +204,395 @@ log): try again later, nothing is made up in its place.
   is the one recorded, not what the hosts would say to the new version,
   and the contract tests compare only the installed release's shape
   (`Mode::InstalledUpdate`).
+
+## The workflow: up to the draft PR
+
+`.github/workflows/upstream.yml` runs every Monday morning and on request
+(*Run workflow*: the personality, and a target `X.Y.Z.BUILD` or nothing
+for the rule of issue #9). Up to the draft PR it is the jobs below; on
+the PR it opened, `loop-<app>` then calls `upstream-loop.yml`, which runs
+the port's agent and the checks that need the original running
+([The loop](#the-loop-the-agent-and-the-checks)).
+
+Per personality, a chain of jobs; the two chains are the same steps and
+an error in one does not stop the other:
+
+| Job | Permissions | What it does |
+|-----|-------------|--------------|
+| `plan-<app>` | `contents: read`, `pull-requests: read` | `make upstream-plan-<app>`: the triage (the release flags from the API with the job's token), then what to do (below); when it is a bump, `make bump-<app> STEPS=fetch TARGET=<target>` downloads and checks the tarball, without running it. Hands on the plan, the fetched work directory and the tree (`git archive`) |
+| `announce-<app>` | `issues: write` | a new major on the schedule: `make upstream-announce-<app>` opens the issue "<App> <version> is out" with the triage's counts, unless it is open |
+| `record-<app>` | none | `make bump-<app> STEPS=record`, through `scripts/run-unprivileged.sh` (below). No checkout (the tree comes from `plan-<app>`), no token, no secret, no cache. Hands on the work directory without the original |
+| `test-<app>` | none | the tree of `plan-<app>` as a local commit, `make upstream-assemble-<app>`, the other personality's web UI and `make bump-<app> STEPS=apply` as the runner's user (nothing of the new tarball runs); then, through `scripts/run-unprivileged.sh`, `cargo fetch` as a user of its own with the network and `make bump-<app> STEPS=test` as that user without it: the contract tests run the ffprobe the new original ships. Hands on `tests.json` and the logs, untrusted |
+| `publish-<app>` | `contents: write`, `pull-requests: read` | `make upstream-assemble-<app>` (with the tests' results, checked), `make upstream-apply-<app>` (the extracted original removed at once: nothing of it runs here) and `make bump-<app> STEPS=summary`, then `make upstream-pr-<app>`: the commit `Pin <App> <target>`, the branch `<app>/upstream-<target>`, and, with `UPSTREAM_TOKEN`, the draft PR into the default branch with the short body of `PORTING.md` (section 1, point 4), the label of the jump (`patch`, `minor`, `major`, created when missing) and the bump's summary as its first comment. Hands on the work directory as the artifact `bump-<app>` |
+| `loop-<app>` | `contents: write`, `pull-requests: write`, `issues: write`, the most the called jobs may ask for | only when `publish-<app>` opened the PR (`opened`): `upstream-loop.yml` on it, with `ANTHROPIC_API_KEY` passed by name. A major gets here only from a start by hand (on the schedule it is announced), and that start is the one issue #9 asks for: the agent goes on by itself |
+
+What `plan` decides (`scripts/upstream-workflow.py`, tested in
+`scripts/tests/test_upstream_workflow.py`), in this order:
+
+1. **Off for the schedule.** The weekly run follows the personalities of
+   `UPSTREAM_SCHEDULED` in the `Makefile`: Radarr alone, until the trial
+   on Radarr is merged (issue #9, "then enable Sonarr"); adding `sonarr`
+   there enables it. A manual start runs either.
+2. **No new release**: nothing, green.
+3. **A port already open**: an open PR of this repository from a
+   `<app>/upstream-*` branch, whatever its target: nothing, green, the
+   PR named ("port already open: #28"). Issue #9 never opens a second PR
+   for a personality; the newer release comes with the port or after it.
+4. **The branch `<app>/upstream-<target>` exists** with no open PR:
+   nothing pushed over it, green, named.
+5. **A new major on the schedule**: the issue, and nothing else; the port
+   of a major starts by hand. A manual start bumps a major as any other.
+6. Otherwise **the bump**, and the draft PR.
+
+`publish-<app>` asks 3 and 4 again just before it pushes, and pushes
+without force, so two runs never open two PRs for one personality; each
+`publish-<app>` and `announce-<app>` is one at a time per personality
+(`concurrency`).
+
+**The original runs alone.** `record-<app>` runs the binary the planning
+job fetched, and `test-<app>` the ffprobe it ships (the contract tests
+use it); both trust nothing that job does not hand them: `record` checks
+the tarball against `bump.json` before it starts, `apply` downloads it
+again and checks it. On a GitHub-hosted runner the job's user has sudo and the docker
+socket: what runs as that user is root, and can read from the runner's
+memory the token that saves caches and artifacts, which `permissions: {}`
+does not take away; a scheduled run writes the caches of the default
+branch, which `ci.yml` builds the published image from. So
+`sudo scripts/run-unprivileged.sh <user> <command>`, after every step
+that needs root, runs the recording and the tests as a user of its own (created when
+missing, refused when it is in `sudo`, `docker`, `adm` or another group
+that leads to root), with a clean environment and `no_new_privs` (no
+sudo, no setuid binary: it cannot become root again), in a network
+namespace where only the loopback is up (the mock answers there; neither
+needs the network); every process of that user is killed when it ends.
+`--network` keeps the runner's network, for a step that must reach a
+real service (`cargo fetch`, before anything of the tarball runs); the
+rest is the same. The job that writes runs nothing of the new tarball and
+reads what it is handed as untrusted: `assemble` puts `bump.json`,
+`triage.json` and `triage.md` of the planning job over whatever the
+recording left and checks every value of `tests.json` the summary prints,
+`apply` checks before it copies and downloads the tarball again (what it
+extracts is removed at once; the fixture scripts extract the whole
+tarball, and only the web UI is needed), `summary` checks every value it
+prints from the recording, and `pr` commits only the files the bump
+writes (the pin, the goldens, the schemas, the vectors), stopping on any
+other.
+
+**Authorship.** The commit is authored and committed as `CLAUDE.md`
+says, with no trailer; the title and the body name no tool.
+
+**What the maintainer sets**: the table of "What the maintainer sets",
+below, for the three workflows.
+
+What `loop-<app>` hooks on: the outputs of `publish-<app>` (`pr`,
+`branch`, `app`, `target`, `jump`, `url`, and `opened`, `true` only when
+this run opened the PR). The artifacts of the run (`plan-<app>`,
+`bump-<app>`) stay for a person.
+
+Locally, with a releases file in place of the API and GitHub asked
+anonymously (the repository is public):
+
+```sh
+GITHUB_REPOSITORY=bateman/unarr EVENT=schedule make upstream-plan-radarr RELEASES=<releases.json>
+```
+
+### Choices, and the alternatives left aside
+
+- **Two chains of jobs written once, by YAML anchors.** A matrix shares
+  one set of job outputs between its legs and joins them at every
+  `needs`; a reusable workflow is a second file. Left aside: both.
+- **The tarball is fetched by the planning job**, with the job's read
+  token for the API, and handed on: the recording job has no token at all,
+  and the API's anonymous limit is shared by every job of the runner's
+  address.
+- **The recording runs with no network, not only with no secret.** The
+  job has nothing to steal, but a runner's caches are shared with the
+  other workflows of the branch: a binary that could reach the network
+  and the runner's credentials could poison them. Left aside: trusting
+  the mock as the original's proxy alone, which the original can ignore.
+- **The tests in a job without a token.** The contract tests run the
+  ffprobe of the new tarball. Left aside: running them in the job that
+  writes, as the runner's user (root, the write token, the default
+  branch's caches), or without that ffprobe, when the goldens were
+  recorded with it and the runner's own, if any, can read media apart.
+- **The PR opened only with `UPSTREAM_TOKEN`.** Left aside: the job's
+  own token, which needs the setting that also lets a job's token
+  approve a PR, and opens a PR on which CI does not start.
+- **Any open port of the personality stops the run**, not only one for
+  the same target: issue #9 ("A PR for that personality is still open:
+  add to it; do not open a second").
+
+## The checks with the original, and the port's agent
+
+Two workflows act on a port's PR (`<app>/upstream-<version>`), each
+started on request from the Actions tab with the PR's number
+(`workflow_dispatch`), or called by `upstream-loop.yml` with the same inputs
+(`workflow_call`; below). The logic is in `scripts/upstream-checks.py` and
+`scripts/upstream-port.py`, tested by `make test-scripts`; the YAML calls
+`make upstream-checks-*` and `make upstream-port-plan`.
+
+### `upstream-checks.yml`: what needs the original running
+
+`PORTING.md`, section 10. Inputs: `recordings` (`recyclarr`, or `none`;
+`transmission` and `sabnzbd` are named but left to a session),
+`http_audit`, `compare` (`none`, `real`, `scaled`, `both`), `replays`,
+`old_pin_request` and `old_pin_wait` (a golden that differs by timing).
+
+| Job | Permissions | What it does |
+|-----|-------------|--------------|
+| `plan` | `contents: read`, `pull-requests: read` | refuses a PR that is not a port's of this repository into `main`, and inputs out of shape (`make upstream-checks-plan`) |
+| `run` | none | the PR's head, `make ui`, `make build`; then, through `scripts/run-unprivileged.sh` (as `upstream.yml` runs its recording), as the user `unarr-checks`: `make upstream-checks-prepare` with the network (Recyclarr 8.8.1, SHA-256 checked; TRaSH-Guides at its commit; `main` and the tarball of its pin, checked by its fixture script: nothing of these runs here), then `make upstream-checks-run` with no network but the loopback: the checks in the order of section 10, the originals started with `SHELL_VIA_MOCK=1`, so that the mock answers for the Servarr services as it does when recording. No secret, no credential left in git, caches restored and never saved. Hands `upstream-checks-results-<pr>-<commit>` (recordings, reports, `report.json`; links and special files dropped) and the same name with `-logs` on as artifacts: one name per PR and commit, since a run of `upstream.yml` may run the checks of both personalities, and one of `upstream-loop.yml` the checks twice on one PR |
+| `apply` | `contents: write`, `pull-requests: write` | refuses unless `main` is protected from its token (`make upstream-main-protected`, below); `main`'s script reads the results as untrusted (`make upstream-checks-apply`): only the files it expects, at their paths, regular, of a sane size, JSON where JSON, every value it prints checked (`checked_file` of `pin-bump.py`); commits a recording whose test compares answers (one commit each) when it says something the committed one does not, and the comparison (one commit), on the commit the checks ran at; pushes without force; comments the report on the PR |
+
+Why a user of its own: on a hosted runner the runner's user has `sudo`
+without a password and the docker socket, so it is root in all but name.
+From root, the runtime token the runner holds for caches and artifacts
+can be read from its process even in a job with no permission, and a cache
+entry written with it in `main`'s scope would reach CI, which restores
+Rust's cache and builds the published image from GitHub's cache. What
+counts is who can write a cache, not which step saves one; so the
+originals run as a user that is not root and cannot become it
+(`run-unprivileged.sh`: no `sudo`, `docker` or `adm` group,
+`no_new_privs`), and so cannot read another user's processes, the
+runner's among them; the runner's home is closed to it. Not verified on a
+hosted runner, only on a container of the same Ubuntu.
+
+Two recordings of the Recyclarr exchange with the same Recyclarr, guide,
+original and fixture are not the same bytes: Recyclarr sends a profile's
+`formatItems` in an order of its own, which the original stores and
+answers back, and lists names in its output in that order; `system/status`
+gives the paths, the OS and the start time of the machine. So `apply`
+commits a new exchange only when `differences` of
+`scripts/recyclarr-replay.py` (requests paired by method and path,
+`system/status`'s own values left out) finds something once those orders
+are sorted (`exchange_differences` in `scripts/upstream-checks.py`); the
+first run on #28 committed 3,500 lines that said nothing.
+
+The audit runs the original with the branch's own fixture script. On a
+port's branch opened before `main` had `SHELL_VIA_MOCK`, the original
+reaches no Servarr service, and a route they answer (`GET /api/v3/update`)
+fails there and not in Unarr: the report says so beside the audit's
+outcome, and the branch takes `main` before the audit is made again. The
+line make writes on the audit's exit status is left out of the report.
+
+What it leaves: the download clients' captures, whose test follows their
+sequence numbers and info hashes, and any recording a job could commit
+only by changing its test; the metadata answers (`RECORD_METADATA=1`); the
+prose of `tests/fixtures/recyclarr/README.md`. A session does them
+(`PORTING.md`, section 10).
+
+### `upstream-port.yml`: the port's agent
+
+The agent follows `PORTING.md` on a port's **draft** PR. Its prompt is
+`upstream/port-prompt.md`, filled from checked values only (the PR's
+number, its branch, the limits); the PR's own text never enters it.
+
+| Job | Permissions | What it does |
+|-----|-------------|--------------|
+| `plan` | `contents: read`, `pull-requests: read` | refuses what is not a port's draft PR, and a run without `ANTHROPIC_API_KEY`; the run's limits by the jump (the label `major` gets the higher ones: `LIMITS` in `scripts/upstream-port.py`), its spend cut to its share when `upstream-loop.yml` calls it (the input `round`); the prompt (`make upstream-port-plan`) |
+| `port` | `contents: write`, `pull-requests: write`, `issues: write` | the branch, `make ui` (the web UI alone), then the agent, with a deadline in its prompt and the job's stop 30 minutes later, `--max-turns`, `--max-budget-usd`; then `main`'s script checks what the run left |
+
+- **No original.** `UNARR_NO_ORIGINAL=1` in the job: the fixture scripts
+  extract the web UI alone, never the binary, and refuse `golden` and
+  `shell`; `compare-originals.py` (and `route-percentiles.py`) refuse to
+  start; the agent's tool rules deny the Make targets that run one. The
+  guard that holds is that no original is on disk.
+- **What the tool rules are worth.** `--allowedTools` and
+  `--disallowedTools` match a command's prefix: they keep an agent from a
+  mistake, not from a way round. `python3`, `cargo` and `git` are
+  allowed, and any of them runs arbitrary code and reaches the network.
+  What an injected instruction could do is bounded by the job, not by
+  the rules: the job's own token (no other enters the job), which a
+  ruleset keeps off `main`; the API key, which is not in the environment
+  of the agent's commands (`CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1`, with
+  bubblewrap) but is in that of the agent's own process; and the key's
+  spend limit.
+- **Authorship.** `GIT_AUTHOR_*` and `GIT_COMMITTER_*` are the
+  maintainer's in the job's environment, which wins over the
+  `claude[bot]` identity the action writes in git's configuration; the
+  setting `attribution` is empty, so the agent adds no co-author and no
+  line naming the tool to commits and PRs; a `commit-msg` hook from
+  `main` refuses a trailer or a tool's name; after the run, `verify`
+  checks every commit added (author, committer, message), that the
+  branch only moved forward, and the PR's title and body.
+- **What it may do on GitHub.** `gh` for the PR (view, edit, comment,
+  ready), for issues (view, list, create) and for the clients' releases;
+  review comments through `scripts/upstream-port.py review`, a review of
+  kind "comment". `gh api`, `gh pr merge`, `gh pr review`, workflows,
+  secrets and force pushes are denied by the tool rules, with the limit
+  said above; the job's token cannot touch workflows or secrets in any
+  case.
+- **main.** A token with `contents: write` can push to `main` and merge a
+  PR through the API. Before the agent starts, and in `apply` of the
+  checks before any push, `make upstream-main-protected` asks GitHub for
+  the rules of `main` and refuses to go on unless an active ruleset there
+  has "Restrict updates" (only who is in its bypass list updates the
+  branch) and the job's token cannot bypass it (`current_user_can_bypass`
+  is `never`). No approval is asked of anyone: the maintainer, in the
+  bypass list, merges as before.
+- **CI.** Pushes made with the job's own token start no workflow: CI runs
+  on the port's commits at the next push of a person (or "Update branch"
+  on the PR). No stronger token is given to the agent for this.
+- **A run cut short.** The agent is told the deadline and does what
+  fixed rule 5 asks before it; a run stopped all the same loses only
+  what was not pushed, and the next run starts from the PR's table and
+  the log (`PORTING.md`, section 1, "Decisions without their log row").
+
+## The loop: the agent and the checks
+
+`.github/workflows/upstream-loop.yml` joins the two workflows above on one
+port's draft PR. `upstream.yml` calls it on the PR it has just opened
+(`loop-<app>`); started on request with a PR's number, it goes on where a
+run stopped. The agent cannot start a workflow (its token has no
+`actions: write`, and gets none); what it can do is write, at the end of
+the PR body, the block `upstream-next` (`PORTING.md`, section 7, "What
+comes next"), a fixed set of keys: `next` (`port`, `checks`, `done`), the
+commit it pushed last, and for `checks` the inputs of `upstream-checks.yml`.
+After each run of the agent, a job with a read token checks out `main` and
+runs `make upstream-loop-next` (`scripts/upstream-port.py next`), which
+reads that block alone, checks every key and value (the inputs as
+`upstream-checks.yml` checks them), and starts what it asks for:
+
+| Job | Permissions | What it does |
+|-----|-------------|--------------|
+| `ready` | `contents: read`, `pull-requests: read` | `make upstream-loop-ready`: a port's draft PR, the secret `ANTHROPIC_API_KEY` set (the job sees only whether it is), `main` protected from the workflows' token (`make upstream-main-protected`'s check). When one is missing, it says which in the run's summary, and the run ends green with nothing else started |
+| `port-1`, `port-2`, `port-3` | `contents: write`, `pull-requests: write`, `issues: write` (what `upstream-port.yml` asks for) | `upstream-port.yml` with the PR and the round; the key passed by name |
+| `next-1`, `next-2`, `next-3` | `contents: read`, `pull-requests: read` | after run *n* of the agent: `port` (run *n*+1), `checks` (the checks, then run *n*+1 on their report), or `stop`. After run 3, it only says what the block asks for |
+| `checks-1`, `checks-2` | `contents: write`, `pull-requests: write` (what `upstream-checks.yml` asks for) | `upstream-checks.yml` with the block's inputs; no secret |
+
+`next` stops the loop, green, when the agent's run did not succeed (its
+limit hit hard, a failure, a cancel: the run is red there already), when
+the PR is no longer a draft, on `next: done`, after the third run, and
+when the checks are asked again at a commit they already ran at in this
+run. It stops red when the body has no block, more than one, one out of
+shape, or one that names another commit than the branch's head (written
+before the last push, or by an earlier run): the loop never guesses what
+the agent meant. Either way the PR stays a draft with its body, table and
+log, and `upstream-loop` started by hand with its number goes on from
+there; so do `upstream-port.yml` and `upstream-checks.yml` started alone.
+A loop started by hand begins with a run of the agent: when the block
+already asks for the checks, start `upstream-checks.yml` with its inputs
+first, then the loop, so that no run of the agent only writes the block
+again.
+
+**The limits.** The rounds are written out in the YAML: at most three
+runs of the agent and two runs of the checks per run of the workflow
+(`ROUNDS` in `scripts/upstream-port.py`; a test holds the YAML to it).
+Nothing loops: no job starts a run of a workflow, and no push does (the
+job's token starts none). Each run of the agent keeps the minutes and
+turns of its jump (`LIMITS`) and spends at most its share of the loop's
+cap (`ROUND_BUDGETS`): the first, the port itself, the largest; the last,
+which settles what the checks found and moves the cursor, the smallest.
+
+| Jump | Runs of the agent, USD each | At most, per run of the loop and PR | Time, at most |
+|------|-----------------------------|--------------------------------------|---------------|
+| patch, minor | 20, 12, 8 | 40 USD | 3 jobs of 3 h 30 min (2 h of the agent each, 250 turns), and 2 runs of the checks (5 h 20 min each, the comparison included) |
+| major | 50, 30, 20 | 100 USD | 3 jobs of 5 h 30 min (4 h of the agent each, 500 turns), and the same checks |
+
+`upstream-port.yml` started alone is the first run: 20 USD for a patch or
+minor, 50 for a major. A run of `upstream.yml` may open the PRs of both
+personalities, and so spend up to twice the cap; a month with a patch or
+minor of each stays within 80 USD, and a major, which starts only by hand,
+within 100. Every job has its timeout, within GitHub's six hours; a whole
+run stays far under its limit of 35 days; each job has its own token,
+which lasts the job.
+
+**These limits are per run, not per month.** Nothing here counts what
+earlier runs spent: the true monthly cap is the one the maintainer sets on
+the key itself, in the Claude Console (below), and a run that reaches it
+stops there, its PR left as a stopped loop leaves it.
+
+**Concurrency.** One loop per PR (`upstream-loop-pr-<n>`); the called
+workflows keep their own groups (`upstream-port-pr-<n>`,
+`upstream-checks-pr-<n>`), never the caller's, and the jobs that call
+them hold none: a loop never waits on itself. A run of either started by
+hand on the same PR waits its turn; GitHub keeps one waiting per group
+and cancels an older one, which stops the loop where it was.
+
+**Security.** As in the workflows it calls: `permissions: {}` at the top
+and each job its own; the jobs that decide hold a read token, check out
+`main` and read the PR's body as data; the key goes by name, never
+`secrets: inherit`, to `upstream-port.yml` alone, which hands it to the
+agent's step; the checks get no secret; no `${{ }}` in a `run:`.
+
+**Majors.** On the schedule a major is announced, not bumped, so no PR and
+no agent. A bump of a major started by hand opens its PR, and the agent
+starts on it as on any other: issue #9 makes that start the one by hand.
+
+### Choices, and the alternatives left aside
+
+- **The signal is a block of fixed keys in the PR body**, read by `main`'s
+  script. Left aside: a label (it cannot carry the checks' inputs, nor
+  the commit they are for); free text read by another model; the agent
+  starting the workflow itself (`actions: write`, which also edits
+  workflows' runs).
+- **The rounds written out as jobs.** Left aside: a workflow that calls
+  itself or is started again by a push or a dispatch, which nothing
+  bounds but a counter kept somewhere the agent can write.
+- **Each round a share of a total**, decided before the run. Left aside:
+  reading what each run spent, which the agent's job reports and the
+  agent could change.
+- **A fourth file** for the loop, called by `upstream.yml` and started by
+  hand alike. Left aside: the rounds written twice in `upstream.yml`, once
+  per personality, with no way to go on by hand.
+
+## What the maintainer sets
+
+For the four workflows (`upstream.yml`, `upstream-loop.yml`,
+`upstream-port.yml`, `upstream-checks.yml`). What runs by itself, for a new
+release found on Monday (or a start by hand), with each combination:
+
+| Set | `upstream.yml` | Then |
+|-----|----------------|------|
+| nothing | the bump, the branch pushed, green; the run's summary gives the link to open the PR by hand | nothing starts. Once the PR is open, `upstream-checks.yml` on request runs the checks and leaves their results in its artifact, committing nothing; `upstream-port.yml` and `upstream-loop.yml` refuse or stop, saying what is missing |
+| `UPSTREAM_TOKEN` only | the draft PR opened, labelled, CI on it | `upstream-loop.yml` starts on it and ends green at once, saying that `ANTHROPIC_API_KEY` is missing (or, with the key and no ruleset, that `main` is not protected): no agent, no checks |
+| all three | the draft PR opened | the loop: the agent, the checks when the port asks for them, the agent again on their report, within the limits above. It stops when the port is done or waits on someone, and the PR stays a draft until a person marks it ready or the port does (section 9) |
+
+With the key and the ruleset but no `UPSTREAM_TOKEN`, the PR is opened by
+hand and the loop is then started by hand with its number.
+
+| What | Where | For | Without it |
+|------|-------|-----|------------|
+| A ruleset on `main` with "Restrict updates" (steps below) | Settings, Rules, Rulesets | `upstream-port.yml` and `apply` of `upstream-checks.yml`: their token may write contents, and with it push to `main` or merge a PR through the API; the rule keeps it off `main`, and `make upstream-main-protected` checks it | the loop ends green saying so; the agent does not start; `apply` commits and pushes nothing (the report stays in the artifact) |
+| The secret `ANTHROPIC_API_KEY`: a key for this alone, in a workspace with a monthly spend limit (Claude Console), not the account's OAuth token | Settings, Secrets and variables, Actions | `upstream-port.yml`: the agent. It reads untrusted upstream text and its own process holds the key, so an injected instruction could get the key out: a key of its own with a limit bounds the cost, and is revoked alone | the loop ends green saying so; the agent does not start |
+| The secret `UPSTREAM_TOKEN` (optional): a fine-grained token for this repository only, *Contents* and *Pull requests* read and write | Settings, Secrets and variables, Actions | `upstream.yml`, in `publish-<app>` alone (no agent, nothing untrusted runs there): it opens the draft PR, and CI starts on it; the loop starts only on a PR so opened | the branch is pushed with the job's token and the PR is opened by hand, from the link in the run's summary; the loop is then started by hand |
+
+Nothing else needs setting:
+
+- "Allow GitHub Actions to create and approve pull requests" (Settings,
+  Actions, General): leave it off. No workflow needs it, and on it would
+  let a job's token approve a PR; with "Restrict updates" on `main` an
+  approval opens no way to `main`.
+- The workflow permissions' default: each job asks for its own.
+- The labels `patch` and `minor`: created at their first use; `major`
+  exists.
+- Rules on the ports' branches: none needed. `verify`, after the agent,
+  fails the run on a branch rewritten.
+
+**The ruleset on `main`**, from the repository's page:
+
+1. *Settings*, then in the sidebar *Rules*, *Rulesets*; *New ruleset*,
+   *New branch ruleset*.
+2. *Ruleset name*: `main`. *Enforcement status*: *Active*.
+3. *Bypass list*: *Add bypass*, choose *Repository admin*, *Add
+   selected* (mode *Always allow*). Nothing else: not *Maintain*, not
+   *Write*, no app.
+4. *Target branches*: *Add target*, *Include default branch*.
+5. *Branch rules*: tick *Restrict updates*; leave *Restrict deletions*
+   and *Block force pushes* ticked. Nothing else.
+6. *Create*.
+
+The test after it: from a clone,
+`GITHUB_REPOSITORY=bateman/unarr GH_TOKEN=$(gh auth token) make upstream-main-protected`
+must refuse, naming the ruleset and the bypass `'always'`: that is the
+maintainer's own token, in the bypass list. The first run of either
+workflow must print, in its first steps, "main restricts updates to its
+bypass list, and this token cannot bypass it".
+
+Not verified: GitHub's page says that "Restrict updates" lets only those
+in the bypass list *push* to the branch; that it also refuses the merge
+of a PR through the API by the job's token is how a merge works (it
+updates the branch), not something the page says. Should it not, the
+alternative that asks no approval of anyone is the classic branch
+protection's "Lock branch" on `main` (the branch read-only), with
+administrators left free to bypass it.
