@@ -232,11 +232,6 @@ static RELEASE_YEAR: LazyLock<Regex> =
 /// `FileNameValidation.OriginalTokenRegex`.
 static ORIGINAL_TOKEN: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)(\{Original[- ._](?:Title|Filename)\})").unwrap());
-/// `FileNameValidation.DeprecatedMovieFolderTokensRegex`.
-static DEPRECATED_FOLDER_TOKENS: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)(\{[- ._\[\(]?(?:Original[- ._](?:Title|Filename)|Release[- ._]Group|Edition[- ._]Tags|Quality[- ._](?:Full|Title|Proper|Real)|MediaInfo[- ._](?:Video|VideoCodec|VideoBitDepth|Audio|AudioCodec|AudioChannels|AudioLanguages|AudioLanguagesAll|SubtitleLanguages|SubtitleLanguagesAll|3D|Simple|Full|VideoDynamicRange|VideoDynamicRangeType))[- ._\]\)]?\})").unwrap()
-});
-
 fn matches(pattern: &Regex, text: &str) -> bool {
     pattern.is_match(text).unwrap_or(false)
 }
@@ -264,11 +259,7 @@ fn naming_failures(body: &Value) -> Vec<ValidationFailure> {
     if folder.is_empty() {
         failures.push(ValidationFailure::not_empty("MovieFolderFormat", json!(folder)));
     }
-    let deprecated: Vec<String> = DEPRECATED_FOLDER_TOKENS
-        .find_iter(&folder)
-        .filter_map(Result::ok)
-        .map(|m| m.as_str().to_string())
-        .collect();
+    let deprecated = unarr_core::movies::naming::deprecated_folder_tokens(&folder);
     if !deprecated.is_empty() {
         let tokens = deprecated.join(", ");
         let mut f = rule(
@@ -334,6 +325,8 @@ pub async fn naming(State(state): State<AppState>, Json(body): Json<Value>) -> A
             movies::set_naming(conn, &n)
         })
         .await?;
+    // `ModelEvent<NamingConfig>`.
+    state.check_health_after(unarr_core::health::CheckSet::NamingSaved);
     let Json(out) = config::naming(State(state)).await?;
     Ok(accepted(out))
 }
