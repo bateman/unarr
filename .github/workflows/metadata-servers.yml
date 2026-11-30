@@ -1,0 +1,62 @@
+# The metadata servers' check (issue #9, section 7). Skyhook,
+# api.radarr.video and the Servarr services the mock answers for while an
+# original records (services.sonarr.tv, radarr.servarr.com) change without
+# a release, and the tests never contact them. Every day, and on request:
+#
+#   ask    asks them for what tests/fixtures/metadata/ holds, as Unarr asks
+#          (the pinned original's user agent, docs/DESIGN.md section 7), and
+#          compares the shapes; read-only token, no secret
+#   issue  on a difference, opens the issue, unless one with its title is
+#          open; it reads the report as data and runs nothing of it
+#
+# Kept apart from the upstream*.yml workflows: it does not depend on
+# releases, touches no pin, opens no PR and blocks nothing. What decides is
+# in scripts/metadata-check.py, through Make.
+name: metadata-servers
+
+on:
+  schedule:
+    - cron: "47 3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: { group: metadata-servers, cancel-in-progress: false }
+
+jobs:
+  ask:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions: { contents: read }
+    outputs:
+      differs: ${{ steps.ask.outputs.differs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: The recorded answers asked again and compared
+        id: ask
+        run: make metadata-check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: metadata-check
+          path: .cache/metadata-check
+          retention-days: 30
+
+  issue:
+    needs: ask
+    if: needs.ask.outputs.differs == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { issues: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: metadata-check
+          path: .cache/metadata-check
+      - name: The issue of the differences, unless it is open
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: make metadata-check-issue

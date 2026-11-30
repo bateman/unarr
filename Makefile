@@ -7,7 +7,7 @@ TAG   ?= dev
 .PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr sonarr radarr ui ui-sonarr ui-radarr ui-present bazarr bazarr-radarr prowlarr prowlarr-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals route-percentiles test-scripts upstream-sonarr upstream-radarr bump-sonarr bump-radarr ui-smoke \
 	upstream-plan-sonarr upstream-plan-radarr upstream-announce-sonarr upstream-announce-radarr \
 	upstream-assemble-sonarr upstream-assemble-radarr upstream-pr-sonarr upstream-pr-radarr \
-	upstream-apply-sonarr upstream-apply-radarr
+	upstream-apply-sonarr upstream-apply-radarr metadata-check metadata-check-issue
 UNARR_URL ?= http://127.0.0.1:8989
 RADARR_URL ?= http://127.0.0.1:7878
 UNARR_API_KEY ?= 0123456789abcdef0123456789abcdef
@@ -63,6 +63,16 @@ $(UI_SMOKE_VENV)/.installed: scripts/ui-smoke-requirements.txt
 	python3 -m venv $(UI_SMOKE_VENV)
 	$(UI_SMOKE_VENV)/bin/pip install -q -r $<
 	@touch $@
+
+# The metadata servers' check (issue #9, section 7; .github/workflows/metadata-servers.yml):
+# the hosts asked for what tests/fixtures/metadata/ holds, the shapes compared.
+METADATA_CHECK_OUT ?= .cache/metadata-check
+
+metadata-check: ## Ask Skyhook, api.radarr.video and the Servarr services for the recorded answers and compare the shapes (network; report in .cache/metadata-check)
+	@python3 -I scripts/metadata-check.py ask --out $(METADATA_CHECK_OUT)
+
+metadata-check-issue: ## Open the issue of the check's differences, unless one with its title is open (the workflow, GITHUB_TOKEN)
+	@python3 -I scripts/metadata-check.py issue --report $(METADATA_CHECK_OUT)/report.json
 
 test-scripts: ## Unit tests of the Python scripts (scripts/tests; no network)
 	@python3 -I -m unittest discover -s scripts/tests -t scripts/tests
