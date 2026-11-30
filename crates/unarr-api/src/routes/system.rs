@@ -336,6 +336,10 @@ pub async fn log(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<Pagi
             });
             if let Some(ex) = &e.exception {
                 v["exception"] = json!(ex);
+                // `LogResource`: the exception's type next to its text.
+                if let Some(t) = &e.exception_type {
+                    v["exceptionType"] = json!(t);
+                }
             }
             v
         })

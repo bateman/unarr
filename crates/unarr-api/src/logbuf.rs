@@ -20,6 +20,9 @@ pub struct LogEntry {
     pub logger: String,
     pub message: String,
     pub exception: Option<String>,
+    /// The .NET type the original's exception would have
+    /// (`System.Net.Http.HttpRequestException`), when one is known.
+    pub exception_type: Option<String>,
 }
 
 #[derive(Clone, Default)]
@@ -56,7 +59,7 @@ impl LogBuffer {
     }
 
     pub fn push(&self, level: &'static str, logger: &str, message: String, exception: Option<String>) {
-        self.push_at(Utc::now(), level, logger, message, exception);
+        self.push_at(Utc::now(), level, logger, message, exception, None);
     }
 
     fn push_at(
@@ -66,6 +69,7 @@ impl LogBuffer {
         logger: &str,
         message: String,
         exception: Option<String>,
+        exception_type: Option<String>,
     ) {
         let mut inner = self.inner.lock().unwrap_or_else(|e| e.into_inner());
         inner.next_id += 1;
@@ -76,6 +80,7 @@ impl LogBuffer {
             logger: logger.to_string(),
             message,
             exception,
+            exception_type,
         };
         if inner.entries.len() >= CAPACITY {
             inner.entries.pop_front();
@@ -99,11 +104,13 @@ impl LogBuffer {
     }
 }
 
-/// An event's message, with its other fields after it, and its `error`.
+/// An event's message, with its other fields after it, its `error` and
+/// the `exception_type` of that error.
 #[derive(Default)]
 pub(crate) struct MessageVisitor {
     pub(crate) message: String,
     pub(crate) error: Option<String>,
+    pub(crate) exception_type: Option<String>,
 }
 
 impl Visit for MessageVisitor {
@@ -111,6 +118,7 @@ impl Visit for MessageVisitor {
         match field.name() {
             "message" => self.message = format!("{value:?}"),
             "error" => self.error = Some(format!("{value:?}")),
+            "exception_type" => self.exception_type = Some(format!("{value:?}")),
             name => {
                 if !self.message.is_empty() {
                     self.message.push(' ');
@@ -124,6 +132,7 @@ impl Visit for MessageVisitor {
         match field.name() {
             "message" => self.message = value.to_string(),
             "error" => self.error = Some(value.to_string()),
+            "exception_type" => self.exception_type = Some(value.to_string()),
             name => {
                 if !self.message.is_empty() {
                     self.message.push(' ');
@@ -142,6 +151,9 @@ pub struct Record {
     pub logger: String,
     pub message: String,
     pub error: Option<String>,
+    /// The .NET type of `error` in the original, from the event's
+    /// `exception_type` field: kept only with an `error`.
+    pub exception_type: Option<String>,
 }
 
 impl Record {
@@ -162,6 +174,7 @@ impl Record {
             // `CleanseLogMessage`: here, so that neither the recent lines nor
             // the files ever hold what it removes.
             message: crate::cleanse::cleanse_for(personality, &visitor.message).into_owned(),
+            exception_type: visitor.exception_type.filter(|_| visitor.error.is_some()),
             error: visitor
                 .error
                 .map(|e| crate::cleanse::cleanse_for(personality, &e).into_owned()),
@@ -185,6 +198,7 @@ impl LogBuffer {
             &record.logger,
             record.message.clone(),
             record.error.clone(),
+            record.exception_type.clone(),
         );
     }
 }
@@ -221,6 +235,44 @@ mod tests {
             });
             assert_eq!(buffer.entries()[0].message, kept);
         }
+    }
+
+    /// An error's type, given as `exception_type`, is kept with the error
+    /// and is not part of the message; without an error there is none.
+    #[test]
+    fn the_type_of_an_error_is_kept_with_it() {
+        use tracing_subscriber::layer::SubscriberExt;
+        let buffer = LogBuffer::new();
+        let subscriber = tracing_subscriber::registry().with(buffer.clone());
+        tracing::subscriber::with_default(subscriber, || {
+            tracing::warn!(
+                client = "QBittorrent 1",
+                error = "Name or service not known (qbittorrent.invalid:8080)",
+                exception_type = "System.Net.Http.HttpRequestException",
+                "unable to retrieve queue and history items"
+            );
+            tracing::warn!(
+                exception_type = "System.Net.Http.HttpRequestException",
+                "no error"
+            );
+        });
+        let entries = buffer.entries();
+        let without = &entries[0];
+        assert_eq!(without.message, "no error");
+        assert_eq!((&without.exception, &without.exception_type), (&None, &None));
+        let with = &entries[1];
+        assert_eq!(
+            with.message,
+            "unable to retrieve queue and history items client=QBittorrent 1"
+        );
+        assert_eq!(
+            with.exception.as_deref(),
+            Some("Name or service not known (qbittorrent.invalid:8080)")
+        );
+        assert_eq!(
+            with.exception_type.as_deref(),
+            Some("System.Net.Http.HttpRequestException")
+        );
     }
 
     #[test]

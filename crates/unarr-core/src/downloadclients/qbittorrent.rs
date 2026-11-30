@@ -16,7 +16,7 @@ use super::settings::{
 use super::version::Version;
 use super::GrabRequest;
 use super::{
-    build_base_url, http_error_message, is_localhost, remote_path, transport_message, Client, ClientError,
+    build_base_url, http_error_message, http_request_error, is_localhost, remote_path, Client, ClientError,
     ClientResult, DownloadClientInfo, DownloadClientItem, DownloadItemStatus,
 };
 use crate::decision::SeedConfiguration;
@@ -233,10 +233,14 @@ impl<'a> QBittorrent<'a> {
             ])
             .send()
             .await
-            .map_err(|_| {
-                ClientError::Unavailable(format!(
-                    "Failed to connect to {NAME}, please check your settings."
-                ))
+            // The proxy catches the `WebException` of a timeout only: the
+            // runtime's `HttpRequestException` gets out as is.
+            .map_err(|e| {
+                http_request_error(&e, || {
+                    ClientError::Unavailable(format!(
+                        "Failed to connect to {NAME}, please check your settings."
+                    ))
+                })
             })?;
         let status = response.status();
         if status == reqwest::StatusCode::UNAUTHORIZED || status == reqwest::StatusCode::FORBIDDEN {
@@ -370,8 +374,13 @@ impl<'a> QBittorrent<'a> {
             .request(reqwest::Method::GET, "/api/v2/app/webapiVersion")
             .send()
             .await
-            // The originals let the socket error through as is.
-            .map_err(|e| ClientError::Other(transport_message(&e)))?;
+            // The originals let the runtime's `HttpRequestException` through
+            // as is, and wrap the `WebException` of a timeout.
+            .map_err(|e| {
+                http_request_error(&e, || {
+                    ClientError::Other(format!("Failed to connect to {NAME}, check your settings."))
+                })
+            })?;
         let resource = "/api/v2/app/webapiVersion";
         match response.status() {
             reqwest::StatusCode::NOT_FOUND => Ok(false),
@@ -647,17 +656,17 @@ impl<'a> QBittorrent<'a> {
         }
         if let (true, Some(seed)) = (set_share_limits, seed) {
             if let Err(e) = self.set_seeding(&hash, seed).await {
-                tracing::warn!(hash, error = %e.exception(), "failed to set the torrent seed criteria");
+                tracing::warn!(hash, error = %e.exception(), exception_type = e.exception_type(), "failed to set the torrent seed criteria");
             }
         }
         if move_to_top {
             if let Err(e) = self.move_to_top(&hash).await {
-                tracing::warn!(hash, error = %e.exception(), "failed to set the torrent priority");
+                tracing::warn!(hash, error = %e.exception(), exception_type = e.exception_type(), "failed to set the torrent priority");
             }
         }
         if force_start {
             if let Err(e) = self.set_force_start(&hash, true).await {
-                tracing::warn!(hash, error = %e.exception(), "failed to set ForceStart");
+                tracing::warn!(hash, error = %e.exception(), exception_type = e.exception_type(), "failed to set ForceStart");
             }
         }
         Ok(())
@@ -855,7 +864,7 @@ impl<'a> QBittorrent<'a> {
                 .set_label(&item.download_id.to_ascii_lowercase(), imported)
                 .await
             {
-                tracing::warn!(label = imported, title = %item.title, error = %e.exception(), "failed to set post-import torrent label; does the label exist?");
+                tracing::warn!(label = imported, title = %item.title, error = %e.exception(), exception_type = e.exception_type(), "failed to set post-import torrent label; does the label exist?");
             }
         }
         Ok(())
@@ -944,7 +953,7 @@ impl<'a> QBittorrent<'a> {
         match outcome {
             Ok(failure) => failure,
             Err(ClientError::Authentication(e)) => {
-                tracing::error!(error = %e, "qBittorrent authentication failed");
+                tracing::error!(error = %e, exception_type = "NzbDrone.Core.Download.Clients.DownloadClientAuthenticationException", "qBittorrent authentication failed");
                 let property = if self.uses_api_key() { "ApiKey" } else { "Username" };
                 Some(
                     ValidationFailure::error(property, "Authentication Failure").with_detail(&format!(
@@ -953,7 +962,7 @@ impl<'a> QBittorrent<'a> {
                 )
             }
             Err(e) => {
-                tracing::error!(error = %e.exception(), "unable to test qBittorrent");
+                tracing::error!(error = %e.exception(), exception_type = e.exception_type(), "unable to test qBittorrent");
                 Some(
                     ValidationFailure::error("Host", &format!("Unable to connect to {NAME}"))
                         .with_detail(e.message()),
@@ -1013,7 +1022,7 @@ impl<'a> QBittorrent<'a> {
             }
             Ok(_) => None,
             Err(e) => {
-                tracing::error!(error = %e.exception(), "failed to test qBittorrent");
+                tracing::error!(error = %e.exception(), exception_type = e.exception_type(), "failed to test qBittorrent");
                 Some(ValidationFailure::error(
                     "",
                     &format!("Unknown exception: {}", e.message()),
@@ -1026,7 +1035,7 @@ impl<'a> QBittorrent<'a> {
         match self.torrents().await {
             Ok(_) => None,
             Err(e) => {
-                tracing::error!(error = %e.exception(), "failed to get torrents");
+                tracing::error!(error = %e.exception(), exception_type = e.exception_type(), "failed to get torrents");
                 Some(ValidationFailure::error(
                     "",
                     &format!("Failed to get the list of torrents: {}", e.message()),
@@ -1181,6 +1190,46 @@ mod tests {
         let t: Torrent = serde_json::from_str(r#"{"hash": "ab", "eta": 99999999999999999999}"#).unwrap();
         assert_eq!(t.ratio_limit, -2.0);
         assert_eq!(remaining_time(&t), None);
+    }
+
+    /// `AuthenticateClient` catches the `WebException` of a timeout only:
+    /// a login nothing answers lets the runtime's exception out, with its
+    /// message, as the originals log it (issue #33).
+    #[tokio::test]
+    async fn a_login_nothing_answers_lets_the_runtimes_exception_out() {
+        let port = std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port();
+        let mut settings = QBittorrentSettings::defaults(super::super::SONARR);
+        (settings.host, settings.port) = ("127.0.0.1".into(), port as i64);
+        (settings.username, settings.password) = ("admin".into(), "secret".into());
+        let definition = super::super::DownloadClientDefinition {
+            id: 1,
+            name: "qBittorrent".into(),
+            kind: super::super::ClientKind::QBittorrent,
+            enable: true,
+            priority: 1,
+            remove_completed_downloads: true,
+            remove_failed_downloads: true,
+            tags: vec![],
+            settings: super::super::ClientSettings::QBittorrent(settings.clone()),
+        };
+        let context = super::super::ClientContext::new(
+            crate::http::build(std::time::Duration::from_secs(5)),
+            chrono::Utc::now(),
+        );
+        let client = Client::new(&definition, &context);
+        let e = QBittorrent::new(&client, &settings)
+            .authenticate(true)
+            .await
+            .unwrap_err();
+        assert_eq!(
+            e,
+            ClientError::HttpRequest(format!("Connection refused (127.0.0.1:{port})"))
+        );
+        assert_eq!(e.exception_type(), "System.Net.Http.HttpRequestException");
     }
 
     /// qBittorrent answers 409 when nothing it was sent was added (the

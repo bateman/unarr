@@ -647,7 +647,7 @@ async fn download_client_reach(ctx: &Context<'_>) -> anyhow::Result<HealthCheck>
     for definition in &clients {
         let client = Client::new(definition, &context);
         if let Err(e) = client.items().await {
-            tracing::debug!(client = definition.name, error = %e.exception(), "unable to communicate with the download client");
+            tracing::debug!(client = definition.name, error = %e.exception(), exception_type = e.exception_type(), "unable to communicate with the download client");
             return Ok(HealthCheck::new(
                 SOURCE,
                 HealthType::Error,
@@ -712,9 +712,13 @@ async fn client_statuses(
                 | ClientError::Other(_)
                 | ClientError::Http { .. }
                 | ClientError::Rejected(_)
-                | ClientError::NotSupported(_)),
+                | ClientError::NotSupported(_)
+                // The originals' checks catch `DownloadClientException`
+                // only, and log this one as "Unknown error occurred in …
+                // HealthCheck" (an error set aside in issue #9).
+                | ClientError::HttpRequest(_)),
             ) => {
-                tracing::debug!(client = definition.name, error = %e.exception(), "unable to communicate with the download client");
+                tracing::debug!(client = definition.name, error = %e.exception(), exception_type = e.exception_type(), "unable to communicate with the download client");
             }
         }
     }

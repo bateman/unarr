@@ -19,6 +19,7 @@ that source.
 | 6. Event handlers, commands, housekeeping | [6-events.md](6-events.md) | 214 entries | 29 missing, 6 partial, none high |
 | 7. Where each row stands now | [7-triage.md](7-triage.md) | 193 rows of reports 1, 2, 3, 4 and 6 | none open |
 | 8. The same method on Radarr | [8-radarr.md](8-radarr.md) | 259 routes, 79 UI paths, 15 settings, 35 commands, 324 requests | 9 found, 9 closed; a tenth found later, closed |
+| 9. The exception type of a log record | [9-exception-types.md](9-exception-types.md) | 5 download clients, 2 personalities | 4 types differ, listed; 164 log events without a known type |
 
 The search, grab, import and delete chains are complete. The gaps are at
 the edges.
