@@ -719,6 +719,8 @@ pub(crate) async fn save_host_overrides(state: &AppState, overrides: Map<String,
         settings.host,
         state.personality(),
     ));
+    // `ConfigFileSavedEvent`, raised by every save of the file.
+    state.check_health_after(unarr_core::health::CheckSet::ConfigFileSaved);
     Ok(())
 }
 

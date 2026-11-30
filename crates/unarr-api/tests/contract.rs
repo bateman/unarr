@@ -1455,9 +1455,18 @@ async fn saves_ask_for_the_health_checks_tied_to_them() {
         let (status, _) = call("PUT", format!("/api/v3/config/{page}/1"), Some(body)).await;
         assert_eq!(status, StatusCode::ACCEPTED, "{page}");
         let asked = runtime.take_pending_health_checks();
-        assert!(!asked.is_empty(), "{page}");
+        assert!(asked.contains(&CheckSet::ConfigSaved), "{page}: {asked:?}");
+        // The host and UI pages write `config.xml` too: `ConfigFileSavedEvent`.
+        let file = matches!(page, "ui" | "host");
+        assert_eq!(
+            asked.contains(&CheckSet::ConfigFileSaved),
+            file,
+            "{page}: {asked:?}"
+        );
         assert!(
-            asked.iter().all(|s| *s == CheckSet::ConfigSaved),
+            asked
+                .iter()
+                .all(|s| *s == CheckSet::ConfigSaved || *s == CheckSet::ConfigFileSaved),
             "{page}: {asked:?}"
         );
     }
@@ -1523,6 +1532,19 @@ async fn saves_ask_for_the_health_checks_tied_to_them() {
     let (status, _) = call("DELETE", format!("/api/v3/importlist/{}", list["id"]), None).await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(runtime.take_pending_health_checks(), [CheckSet::ImportLists]);
+
+    // Connections: changed and removed.
+    let (_, notifications) = call("GET", "/api/v3/notification".into(), None).await;
+    let mut notification = notifications[0].clone();
+    let path = format!("/api/v3/notification/{}?forceSave=true", notification["id"]);
+    notification["name"] = Value::String("Another name".into());
+    let (status, _) = call("PUT", path, Some(notification.clone())).await;
+    assert_eq!(status, StatusCode::ACCEPTED);
+    assert_eq!(runtime.take_pending_health_checks(), [CheckSet::Notifications]);
+    let path = format!("/api/v3/notification/{}", notification["id"]);
+    let (status, _) = call("DELETE", path, None).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(runtime.take_pending_health_checks(), [CheckSet::Notifications]);
 
     // A series moved, then deleted.
     let (_, mut series) = call("GET", "/api/v3/series/1".into(), None).await;

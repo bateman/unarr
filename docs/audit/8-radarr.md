@@ -92,6 +92,23 @@ Every fix below was recorded from the real Radarr first, into
     Radarr's `SqliteVersionCheck` (SQLite older than 3.9.0, on Linux) is
     not ported: Unarr's SQLite is the one bundled into its binary, so the
     condition cannot occur (`health.rs`, module comment).
+12. **Four health checks of a silent failure were missing.** Radarr
+    7.0.3 has `ImportListStatusCheck` (enabled lists in back-off after
+    failed fetches: a warning naming them, an error when all are),
+    `NotificationStatusCheck` (the same for connections with an event on),
+    `ApiKeyValidationCheck` (an API key under 20 characters) and
+    `AllowedHostsCheck` (every host served, bind addresses left out, while
+    authentication is not required for every request). Unarr recorded the
+    statuses of lists and connections already but never reported them.
+    Ported for both personalities, Sonarr's pin having all four, with
+    each original's strings and `CheckOn` events; tests `health.rs`
+    `import_lists_in_back_off_are_reported`,
+    `notifications_in_back_off_are_reported`,
+    `a_short_api_key_is_a_warning`,
+    `allowed_hosts_unset_without_authentication_is_a_warning`,
+    `the_checks_of_a_silent_failure_are_both_personalities`. Sonarr's
+    connection counted as enabled with `OnUpgrade` alone, which the
+    original does not; fixed with it.
 
 ## Open, and why
 
