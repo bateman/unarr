@@ -666,7 +666,14 @@ async fn cleaning_the_library_says_whether_the_folders_go() {
         .await
         .unwrap();
 
-        let outcome = MovieImportLists::new(db.clone()).clean_library().await.unwrap();
+        let outcome = MovieImportLists::new(
+            db.clone(),
+            unarr_core::http::shared().clone(),
+            unarr_core::metadata::Upstreams::mock(&mock.url()),
+        )
+        .clean_library()
+        .await
+        .unwrap();
         let (deleted, delete_files) = outcome.removed.expect("a movie was removed");
         let ids: Vec<i64> = deleted.movies.iter().map(|m| m.id).collect();
         assert_eq!(ids, [70], "{level}");
@@ -868,4 +875,219 @@ async fn a_start_on_another_version_tells_the_connections() {
     mock.clients().notifications.clear();
     runtime.application_started("0.2.0").await;
     assert!(mock.clients().notifications.is_empty());
+}
+
+/// Radarr's application at Simkl, as `SimklImportBase.ClientId` has it.
+const RADARR_SIMKL_CLIENT: &str = "0d6182f377fb3a6feca551649c203f8af34661125e4c143c7db069e24872cf58";
+
+/// The fixture with its one list made a Simkl watchlist of the hand-made
+/// answers, of type `list_type`, due now and adding what it names.
+async fn simkl_db(mock: &Mock, list_type: i64) -> Db {
+    let db = fixture_db(mock).await;
+    db.call(move |conn| {
+        let mut list = store::providers::get_provider(conn, ProviderKind::ImportList, 1)?.unwrap();
+        list.implementation = "SimklUserImport".into();
+        list.config_contract = "SimklUserSettings".into();
+        list.settings = json!({
+            "accessToken": "a-made-up-token",
+            "refreshToken": "",
+            "expires": "2027-01-01T00:00:00Z",
+            "authUser": "1234567",
+            "movieType": 0,
+            "listType": list_type,
+        });
+        list.attributes["enabled"] = json!(true);
+        list.attributes["enableAuto"] = json!(true);
+        list.attributes["monitor"] = json!("movieOnly");
+        store::providers::update_provider(conn, &list)?;
+        conn.execute("DELETE FROM import_list_status", [])?;
+        conn.execute("DELETE FROM import_list_movies", [])?;
+        store::config::set_config(conn, "listsynclevel", "disabled")?;
+        // Whiplash is on the list and excluded.
+        let id: i64 = conn.query_row(
+            "SELECT coalesce(max(id), 0) + 1 FROM import_exclusions",
+            [],
+            |r| r.get(0),
+        )?;
+        unarr_core::movies::store::insert_import_exclusion(
+            conn,
+            &unarr_core::movies::model::ImportExclusion {
+                id,
+                tmdb_id: 244786,
+                movie_title: Some("Whiplash".into()),
+                movie_year: 2014,
+            },
+        )?;
+        Ok(())
+    })
+    .await
+    .unwrap();
+    db
+}
+
+async fn movies_with_tmdb_id(db: &Db, tmdb_id: i64) -> i64 {
+    db.call(move |conn| {
+        Ok(conn.query_row(
+            "SELECT count(*) FROM movies m JOIN movie_metadata md ON md.id = m.movie_metadata_id WHERE md.tmdb_id = ?1",
+            [tmdb_id],
+            |r| r.get(0),
+        )?)
+    })
+    .await
+    .unwrap()
+}
+
+async fn listed(db: &Db) -> Vec<i64> {
+    db.call(|conn| {
+        let mut stmt = conn.prepare(
+            "SELECT md.tmdb_id FROM import_list_movies l JOIN movie_metadata md ON md.id = l.movie_metadata_id
+             WHERE l.import_list_id = 1 ORDER BY md.tmdb_id",
+        )?;
+        let ids = stmt
+            .query_map([], |r| r.get(0))?
+            .collect::<Result<Vec<i64>, _>>()?;
+        Ok(ids)
+    })
+    .await
+    .unwrap()
+}
+
+fn simkl_requests(mock: &Mock, path: &str) -> Vec<unarr_mock::Recorded> {
+    mock.requests()
+        .into_iter()
+        .filter(|r| r.path == format!("/api.simkl.com/{path}"))
+        .collect()
+}
+
+/// `SimklUserImport` as Radarr drives it: the activities, then the list,
+/// with Radarr's own application and the stored token; each movie mapped
+/// by its TMDB id, else its IMDb id, else its title; the movies the
+/// library lacks added the way the list asks, the one it has and the one
+/// excluded left alone. A second sync with nothing new on Simkl's side
+/// asks for the activities alone.
+#[tokio::test]
+async fn a_simkl_watchlist_adds_the_movies_the_library_lacks() {
+    use unarr_core::metadata::Upstreams;
+
+    let mock = Mock::start(fixtures_dir(), 0).await.unwrap();
+    let db = simkl_db(&mock, 1).await;
+    let before = count(&db, "SELECT count(*) FROM movies WHERE ?1 = ?1", 0).await;
+    let (runtime, _) = runtime(&db).await;
+    runtime.set_upstreams(Upstreams::mock(&mock.url()));
+
+    let sync = run(
+        &runtime,
+        CommandBody::ImportListSync { definition_id: None },
+        CommandTrigger::Manual,
+    )
+    .await;
+    assert_eq!(sync.status, CommandStatus::Completed, "{:?}", sync.exception);
+
+    // Interstellar by its TMDB id, Dune by its IMDb id: added.
+    assert_eq!(movies_with_tmdb_id(&db, 157336).await, 1);
+    assert_eq!(movies_with_tmdb_id(&db, 438631).await, 1);
+    // The Holdovers, by its title, and Air are in the library already;
+    // Whiplash is excluded.
+    assert_eq!(movies_with_tmdb_id(&db, 840430).await, 1);
+    assert_eq!(movies_with_tmdb_id(&db, 964980).await, 1);
+    assert_eq!(movies_with_tmdb_id(&db, 244786).await, 0);
+    assert_eq!(
+        count(&db, "SELECT count(*) FROM movies WHERE ?1 = ?1", 0).await,
+        before + 2
+    );
+    // The list's settings: its root folder and profile, monitored, no
+    // search (`searchOnAdd` is off in the fixture).
+    let (root, profile, monitored): (String, i64, bool) = db
+        .call(|conn| {
+            Ok(conn.query_row(
+                "SELECT m.path, m.quality_profile_id, m.monitored FROM movies m
+                 JOIN movie_metadata md ON md.id = m.movie_metadata_id WHERE md.tmdb_id = 157336",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )?)
+        })
+        .await
+        .unwrap();
+    assert!(root.starts_with("/movies/Interstellar"), "{root}");
+    assert_eq!(profile, 11);
+    assert!(monitored);
+    // Every movie the list names is remembered for it, the excluded too.
+    assert_eq!(listed(&db).await, [157336, 244786, 438631, 840430, 964980]);
+
+    let activities = simkl_requests(&mock, "sync/activities");
+    let list = simkl_requests(&mock, "sync/all-items/movies/plantowatch");
+    assert_eq!((activities.len(), list.len()), (1, 1));
+    for request in [&activities[0], &list[0]] {
+        assert_eq!(request.headers["simkl-api-key"], RADARR_SIMKL_CLIENT);
+        assert_eq!(request.headers["authorization"], "Bearer a-made-up-token");
+    }
+    let status = db
+        .call(|conn| store::import_lists::sync_status(conn, 1))
+        .await
+        .unwrap();
+    assert_eq!(status.last_info_sync, Some(now()));
+
+    // Simkl's last activity is days before this sync: the list is not
+    // asked again, and what it named stays.
+    let again = run(
+        &runtime,
+        CommandBody::ImportListSync {
+            definition_id: Some(1),
+        },
+        CommandTrigger::Manual,
+    )
+    .await;
+    assert_eq!(again.status, CommandStatus::Completed, "{:?}", again.exception);
+    assert_eq!(simkl_requests(&mock, "sync/activities").len(), 2);
+    assert_eq!(
+        simkl_requests(&mock, "sync/all-items/movies/plantowatch").len(),
+        1
+    );
+    assert_eq!(listed(&db).await.len(), 5);
+}
+
+/// An empty Simkl list adds nothing and is a success; one Simkl answers
+/// with an error adds nothing, is recorded as a failure and keeps what the
+/// list named before.
+#[tokio::test]
+async fn a_simkl_watchlist_that_is_empty_or_fails_adds_nothing() {
+    use unarr_core::metadata::Upstreams;
+
+    for (list_type, fails) in [(2, false), (3, true)] {
+        let mock = Mock::start(fixtures_dir(), 0).await.unwrap();
+        let db = simkl_db(&mock, list_type).await;
+        db.call(|conn| {
+            conn.execute(
+                "INSERT INTO import_list_movies (id, import_list_id, movie_metadata_id)
+                 SELECT 1, 1, movie_metadata_id FROM movies WHERE id = 116",
+                [],
+            )?;
+            Ok(())
+        })
+        .await
+        .unwrap();
+        let before = count(&db, "SELECT count(*) FROM movies WHERE ?1 = ?1", 0).await;
+        let (runtime, _) = runtime(&db).await;
+        runtime.set_upstreams(Upstreams::mock(&mock.url()));
+
+        let sync = run(
+            &runtime,
+            CommandBody::ImportListSync { definition_id: None },
+            CommandTrigger::Manual,
+        )
+        .await;
+        assert_eq!(sync.status, CommandStatus::Completed, "{:?}", sync.exception);
+        assert_eq!(
+            count(&db, "SELECT count(*) FROM movies WHERE ?1 = ?1", 0).await,
+            before,
+            "list type {list_type}"
+        );
+        let status = db
+            .call(|conn| store::provider_status::provider_status(conn, ProviderKind::ImportList, 1))
+            .await
+            .unwrap();
+        assert_eq!(status.disabled_till.is_some(), fails, "list type {list_type}");
+        let kept = if fails { vec![840430] } else { Vec::new() };
+        assert_eq!(listed(&db).await, kept, "list type {list_type}");
+    }
 }

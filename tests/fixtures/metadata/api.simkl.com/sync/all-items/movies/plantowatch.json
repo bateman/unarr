@@ -1,0 +1,91 @@
+{
+ "movies": [
+  {
+   "added_to_watchlist_at": "2026-11-01T10:00:00Z",
+   "last_watched_at": null,
+   "user_rated_at": null,
+   "user_rating": null,
+   "status": "plantowatch",
+   "movie": {
+    "title": "Interstellar",
+    "poster": "",
+    "year": 2014,
+    "ids": {
+     "simkl": 9100001,
+     "slug": "interstellar",
+     "imdb": "tt0816692",
+     "tmdb": "157336"
+    }
+   }
+  },
+  {
+   "added_to_watchlist_at": "2026-11-01T10:00:00Z",
+   "last_watched_at": null,
+   "user_rated_at": null,
+   "user_rating": null,
+   "status": "plantowatch",
+   "movie": {
+    "title": "Dune",
+    "poster": "",
+    "year": 2021,
+    "ids": {
+     "simkl": 9100002,
+     "slug": "dune",
+     "imdb": "tt1160419"
+    }
+   }
+  },
+  {
+   "added_to_watchlist_at": "2026-11-01T10:00:00Z",
+   "last_watched_at": null,
+   "user_rated_at": null,
+   "user_rating": null,
+   "status": "plantowatch",
+   "movie": {
+    "title": "The Holdovers",
+    "poster": "",
+    "year": 2023,
+    "ids": {
+     "simkl": 9100003,
+     "slug": "the-holdovers"
+    }
+   }
+  },
+  {
+   "added_to_watchlist_at": "2026-11-01T10:00:00Z",
+   "last_watched_at": null,
+   "user_rated_at": null,
+   "user_rating": null,
+   "status": "plantowatch",
+   "movie": {
+    "title": "Air",
+    "poster": "",
+    "year": 2023,
+    "ids": {
+     "simkl": 9100004,
+     "slug": "air",
+     "imdb": "tt16419074",
+     "tmdb": "964980"
+    }
+   }
+  },
+  {
+   "added_to_watchlist_at": "2026-11-01T10:00:00Z",
+   "last_watched_at": null,
+   "user_rated_at": null,
+   "user_rating": null,
+   "status": "plantowatch",
+   "movie": {
+    "title": "Whiplash",
+    "poster": "",
+    "year": 2014,
+    "ids": {
+     "simkl": 9100005,
+     "slug": "whiplash",
+     "imdb": "tt2582802",
+     "tmdb": "244786"
+    }
+   }
+  }
+ ]
+}

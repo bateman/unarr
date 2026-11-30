@@ -1986,6 +1986,21 @@ been 20 MB since 20 November 2026 (section 21.11).
   rest keep their settings and are skipped. A list saved or added is
   synced at once; the sync of every list waits for the twelve hours the
   original's interval names, the sync of one list does not.
+- **Simkl's user watchlist is fetched for Radarr too** (issue #49, after
+  4d): the maintainer keeps movies there as well. The requests, the
+  sign-in and the renewal of the token are Sonarr's code
+  (`importlists/simkl.rs`), given Radarr's application at Simkl and its
+  relay (`simkl::RADARR`); what is Radarr's alone, the parser of movies,
+  is in `movies/simkl.rs`. Each movie is mapped as `MapMovieToTmdbMovie`
+  does: by its TMDB id, else its IMDb id, else a search for its title.
+  The interval is six hours, as the original's; a sync that finds no
+  activity on Simkl since two hours before the last one asks for nothing
+  more, records the sync and cleans nothing. Two differences, both
+  Sonarr's port's already: an activity Simkl leaves null counts as now
+  (the original fails to read it), and a failed sign-in step answers an
+  error where the original answers no account. A list that failed does
+  not record its sync time, where the original does; the IMDb lists
+  behave the same way.
 - **The review's suggestion to share the two pipelines is declined**, with
   the measurement that says why. After renaming series to movies and
   episodes to items, the files the review named still differ in 40 to
@@ -2172,8 +2187,9 @@ been 20 MB since 20 November 2026 (section 21.11).
 - `MediaCover` images are fetched by the refresh since 3b (112 MB for 950
   series). Nothing removes the covers of a folder whose series row went
   away outside the API.
-- Import lists other than Simkl, and the Kodi and Plex metadata file
-  writers, keep their imported settings and are not driven.
+- Import lists other than Simkl (both) and the IMDb lists (Radarr), and
+  the Kodi and Plex metadata file writers, keep their imported settings
+  and are not driven.
 - The download clients were ported from the originals' proxies and verified
   against mocks that answer as those proxies expect. Exchanges recorded from
   the maintainer's Sonarr (its trace log read by

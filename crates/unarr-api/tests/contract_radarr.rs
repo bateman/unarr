@@ -2148,3 +2148,147 @@ async fn deprecated_movie_folder_tokens_are_reported_until_the_naming_is_saved()
     let (_, health) = call(&app, "GET", "/api/v3/health", None).await;
     assert_eq!(naming_check(&health), None);
 }
+
+/// A Simkl watchlist as the UI sends it, from Radarr's schema: signed in
+/// with a made-up token, of list type `list_type`.
+async fn simkl_list(app: &axum::Router, list_type: i64) -> Value {
+    let (status, schema) = call(app, "GET", "/api/v3/importlist/schema", None).await;
+    assert_eq!(status, StatusCode::OK);
+    let mut list = schema
+        .as_array()
+        .and_then(|s| s.iter().find(|l| l["implementation"] == "SimklUserImport"))
+        .cloned()
+        .expect("Radarr's schema has Simkl");
+    list["name"] = serde_json::json!("Simkl");
+    list["enabled"] = serde_json::json!(true);
+    let (_, roots) = call(app, "GET", "/api/v3/rootfolder", None).await;
+    list["rootFolderPath"] = roots[0]["path"].clone();
+    let (_, profiles) = call(app, "GET", "/api/v3/qualityprofile", None).await;
+    list["qualityProfileId"] = profiles[0]["id"].clone();
+    for field in list["fields"].as_array_mut().into_iter().flatten() {
+        match field["name"].as_str() {
+            Some("accessToken") => field["value"] = serde_json::json!("a-made-up-token"),
+            Some("expires") => field["value"] = serde_json::json!("2027-01-01T00:00:00Z"),
+            Some("listType") => field["value"] = serde_json::json!(list_type),
+            _ => {}
+        }
+    }
+    list
+}
+
+/// The test the UI runs on a Simkl watchlist: Radarr's list of movies
+/// asked with the token; a list with movies passes, an empty one warns,
+/// one Simkl answers with an error fails with the original's message; a
+/// list not signed in is refused before Simkl is asked.
+#[tokio::test]
+async fn a_simkl_watchlist_is_tested_against_simkl() {
+    let (_dirs, mock, _state, app) = live_app("simkl_test").await;
+    let (status, answer) = call(
+        &app,
+        "POST",
+        "/api/v3/importlist/test",
+        Some(simkl_list(&app, 1).await),
+    )
+    .await;
+    assert!(status.is_success(), "{status}: {answer}");
+
+    let (status, answer) = call(
+        &app,
+        "POST",
+        "/api/v3/importlist/test",
+        Some(simkl_list(&app, 2).await),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{answer}");
+    assert_eq!(answer[0]["isWarning"], true, "{answer}");
+    assert_eq!(
+        answer[0]["errorMessage"],
+        "No results were returned from your import list, please check your settings and the log for details."
+    );
+
+    let (status, answer) = call(
+        &app,
+        "POST",
+        "/api/v3/importlist/test",
+        Some(simkl_list(&app, 3).await),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{answer}");
+    assert_eq!(answer[0]["isWarning"], false, "{answer}");
+    let message = answer[0]["errorMessage"].as_str().unwrap_or("");
+    assert!(
+        message.starts_with("Unable to connect to import list:")
+            && message.contains("https://api.simkl.com/sync/all-items/movies/completed"),
+        "{message}"
+    );
+
+    let mut signed_out = simkl_list(&app, 1).await;
+    for field in signed_out["fields"].as_array_mut().into_iter().flatten() {
+        if field["name"] == "accessToken" {
+            field["value"] = serde_json::json!("");
+        }
+    }
+    let asked = mock.requests().len();
+    let (status, answer) = call(&app, "POST", "/api/v3/importlist/test", Some(signed_out)).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{answer}");
+    assert_eq!(answer[0]["propertyName"], "SignIn", "{answer}");
+    assert_eq!(mock.requests().len(), asked);
+
+    let lists: Vec<_> = mock
+        .requests()
+        .into_iter()
+        .filter(|r| r.path.starts_with("/api.simkl.com/sync/all-items/movies/"))
+        .collect();
+    assert_eq!(lists.len(), 3);
+    for r in lists {
+        assert_eq!(
+            r.headers["simkl-api-key"],
+            "0d6182f377fb3a6feca551649c203f8af34661125e4c143c7db069e24872cf58"
+        );
+        assert_eq!(r.headers["authorization"], "Bearer a-made-up-token");
+    }
+}
+
+/// The sign-in's two steps for Radarr: the address the browser goes to
+/// names Radarr's application and its relay, and the token it comes back
+/// with is answered with its expiry and the Simkl account it belongs to.
+#[tokio::test]
+async fn simkls_sign_in_goes_through_radarrs_application() {
+    let (_dirs, _mock, _state, app) = live_app("simkl_action").await;
+    let list = simkl_list(&app, 1).await;
+    let (status, answer) = call(
+        &app,
+        "POST",
+        "/api/v3/importlist/action/startOAuth?callbackUrl=http%3A%2F%2Flocalhost%3A7878%2Foauth.html",
+        Some(list.clone()),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{answer}");
+    let url = answer["oauthUrl"].as_str().expect("an address");
+    assert!(url.starts_with("https://simkl.com/oauth/authorize?"), "{url}");
+    assert!(
+        url.contains("client_id=0d6182f377fb3a6feca551649c203f8af34661125e4c143c7db069e24872cf58"),
+        "{url}"
+    );
+    assert!(
+        url.contains("redirect_uri=https%3A%2F%2Fauth.servarr.com%2Fv1%2Fsimkl%2Fauth"),
+        "{url}"
+    );
+    assert!(
+        url.contains("state=http%3A%2F%2Flocalhost%3A7878%2Foauth.html"),
+        "{url}"
+    );
+
+    let (status, answer) = call(
+        &app,
+        "POST",
+        "/api/v3/importlist/action/getOAuthToken?access_token=a-new-token&expires_in=3600&refresh_token=a-refresh-token",
+        Some(list),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{answer}");
+    assert_eq!(answer["accessToken"], "a-new-token");
+    assert_eq!(answer["refreshToken"], "a-refresh-token");
+    assert_eq!(answer["authUser"], "1234567");
+    assert!(answer["expires"].is_string(), "{answer}");
+}

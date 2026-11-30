@@ -17,6 +17,11 @@
   "all": null
  },
  "movies": {
-  "all": null
+  "all": "2026-11-01T10:00:00Z",
+  "rated_at": null,
+  "plantowatch": "2026-11-01T10:00:00Z",
+  "completed": null,
+  "dropped": null,
+  "removed_from_list": null
  }
 }

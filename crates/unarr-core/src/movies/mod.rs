@@ -24,4 +24,5 @@ pub mod quality;
 pub mod refresh;
 pub mod request;
 pub mod search;
+pub mod simkl;
 pub mod store;

@@ -92,6 +92,22 @@ Every fix below was recorded from the real Radarr first, into
     Radarr's `SqliteVersionCheck` (SQLite older than 3.9.0, on Linux) is
     not ported: Unarr's SQLite is the one bundled into its binary, so the
     condition cannot occur (`health.rs`, module comment).
+12. **Simkl's user watchlist was not fetched.** Radarr's import lists
+    fetched the IMDb lists alone; a `SimklUserImport` list was saved,
+    passed its test untested and was skipped at each sync. The maintainer
+    keeps movies on Simkl too (issue #49). Driven as Radarr 7.0.3 drives
+    it: Radarr's own application at Simkl and relay, the movies or anime
+    list of the type chosen, the activities read first, the token renewed
+    and stored, each movie mapped by TMDB id, IMDb id or title, and added
+    with the list's settings; the sign-in's two actions answer for it. The
+    shared code is Sonarr's port (`importlists/simkl.rs`); the parser of
+    movies is Radarr's (`movies/simkl.rs`). Tests: `movie_commands.rs`
+    `a_simkl_watchlist_adds_the_movies_the_library_lacks` and
+    `a_simkl_watchlist_that_is_empty_or_fails_adds_nothing`,
+    `contract_radarr.rs` `a_simkl_watchlist_is_tested_against_simkl` and
+    `simkls_sign_in_goes_through_radarrs_application`, against hand-made
+    answers (`tests/fixtures/metadata/api.simkl.com`). What still differs
+    from the original is in `docs/DESIGN.md` §18.
 
 ## Open, and why
 

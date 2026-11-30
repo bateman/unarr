@@ -1,0 +1,11 @@
+{
+ "user": {
+  "name": "unarr-test",
+  "joined_at": "2026-01-01T00:00:00Z"
+ },
+ "account": {
+  "id": 1234567,
+  "timezone": "UTC",
+  "type": "free"
+ }
+}

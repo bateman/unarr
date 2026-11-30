@@ -3,9 +3,9 @@
 //! (`ImportListSyncService`, `FetchAndParseImportListService`,
 //! `ImportListStatusService`).
 //!
-//! Only the IMDb lists are fetched (`IMDbListImport`, the watchlist the
-//! maintainer syncs). The other implementations keep their settings and
-//! are skipped by the sync.
+//! The IMDb lists (`IMDbListImport`) and Simkl's user watchlist
+//! (`SimklUserImport`) are fetched: the two the maintainer syncs. The
+//! other implementations keep their settings and are skipped by the sync.
 
 use crate::sync::Recover;
 use std::collections::HashSet;
@@ -14,25 +14,32 @@ use chrono::{DateTime, Duration, Utc};
 use serde_json::{json, Value};
 
 use crate::db::Db;
+use crate::importlists::simkl;
 use crate::indexers::status;
-use crate::metadata::BoxFuture;
+use crate::metadata::{BoxFuture, Upstreams};
 use crate::model::{Provider, ProviderKind};
 use crate::movies::library::{self, NewMovie, WriteError};
 use crate::movies::metadata::{
     CollectionInfo, MapContext, MovieInfo, MovieMetadataError, MovieMetadataProvider,
 };
 use crate::movies::model::MovieStatus;
+use crate::movies::simkl::{self as movie_simkl, ListMovie};
 use crate::movies::store as movies;
 use crate::store;
 use crate::validation::ValidationFailure;
 
 const KIND: ProviderKind = ProviderKind::ImportList;
 
-/// The one implementation that is fetched.
+/// The IMDb lists.
 pub const IMPLEMENTATION: &str = "IMDbListImport";
 
 /// `IMDbListImport.MinRefreshInterval`.
 pub const MIN_REFRESH_INTERVAL: Duration = Duration::hours(12);
+
+/// Simkl's settings as Radarr's list has them.
+fn simkl_settings(settings: &Value) -> simkl::Settings {
+    simkl::Settings::for_app(settings, &simkl::RADARR)
+}
 
 /// `ImportListDefinition` as Radarr's resource carries it.
 #[derive(Debug, Clone, PartialEq)]
@@ -78,7 +85,16 @@ impl Definition {
 
     /// Whether this is a list the sync knows how to fetch.
     pub fn supported(&self) -> bool {
-        self.implementation == IMPLEMENTATION
+        self.implementation == IMPLEMENTATION || self.implementation == simkl::IMPLEMENTATION
+    }
+
+    /// `MinRefreshInterval`: twelve hours for IMDb, six for Simkl.
+    fn min_refresh_interval(&self) -> Duration {
+        if self.implementation == simkl::IMPLEMENTATION {
+            simkl::MIN_REFRESH_INTERVAL
+        } else {
+            MIN_REFRESH_INTERVAL
+        }
     }
 }
 
@@ -240,24 +256,65 @@ pub struct FetchFailure {
     pub connection: bool,
 }
 
+/// What asking a list gave.
+enum Fetched {
+    Movies(Vec<ListMovie>),
+    /// Simkl says the user did nothing since the last fetch: nothing is
+    /// read, and the list counts as failed so that nothing is cleaned.
+    Unchanged,
+    Failed {
+        message: String,
+        /// `TooManyRequestsException`'s wait.
+        minimum_back_off: Duration,
+        connection: bool,
+    },
+}
+
 /// The import lists' service for movies: the database, and the way out.
 #[derive(Debug, Clone)]
 pub struct MovieImportLists {
     db: Db,
+    client: reqwest::Client,
+    upstreams: Upstreams,
 }
 
 impl MovieImportLists {
-    pub fn new(db: Db) -> MovieImportLists {
-        MovieImportLists { db }
+    /// `client` is Radarr's own, the one Simkl is asked through; the IMDb
+    /// lists come from the metadata provider.
+    pub fn new(db: Db, client: reqwest::Client, upstreams: Upstreams) -> MovieImportLists {
+        MovieImportLists {
+            db,
+            client,
+            upstreams,
+        }
     }
 
     /// The settings' own rules, before anything is asked of the list.
     pub fn validate_settings(provider: &Provider) -> Vec<ValidationFailure> {
         if provider.implementation == IMPLEMENTATION {
             Settings::from_json(&provider.settings).validate()
+        } else if provider.implementation == simkl::IMPLEMENTATION {
+            simkl_settings(&provider.settings).validate()
         } else {
             Vec::new()
         }
+    }
+
+    /// `RequestAction`: Simkl's sign-in; anything else is `{}`.
+    pub async fn action(
+        &self,
+        provider: &Provider,
+        name: &str,
+        query: &[(String, String)],
+        now: DateTime<Utc>,
+    ) -> Result<Value, String> {
+        if provider.implementation != simkl::IMPLEMENTATION {
+            return Ok(json!({}));
+        }
+        let settings = simkl_settings(&provider.settings);
+        simkl::action(&self.client, &self.upstreams, &settings, name, query, now)
+            .await
+            .map_err(|f| f.message)
     }
 
     /// `HttpImportListBase.TestConnection`: the list answers, with
@@ -268,17 +325,28 @@ impl MovieImportLists {
         ctx: &MapContext,
         definition: &Provider,
     ) -> Vec<ValidationFailure> {
-        if definition.implementation != IMPLEMENTATION {
+        let fetched = if definition.implementation == IMPLEMENTATION {
+            let settings = Settings::from_json(&definition.settings);
+            fetch_items(provider, ctx, &settings).await.map(|ids| ids.len())
+        } else if definition.implementation == simkl::IMPLEMENTATION {
+            let settings = simkl_settings(&definition.settings);
+            movie_simkl::fetch_items(&self.client, &self.upstreams, &settings)
+                .await
+                .map(|movies| movies.len())
+                .map_err(|f| FetchFailure {
+                    message: f.message,
+                    connection: f.connection,
+                })
+        } else {
             tracing::warn!(
                 "Import list {} ({}) is not supported and was not tested",
                 definition.name,
                 definition.implementation
             );
             return Vec::new();
-        }
-        let settings = Settings::from_json(&definition.settings);
-        match fetch_items(provider, ctx, &settings).await {
-            Ok(items) if items.is_empty() => vec![ValidationFailure::warning(
+        };
+        match fetched {
+            Ok(0) => vec![ValidationFailure::warning(
                 "",
                 "No results were returned from your import list, please check your settings and the log for details.",
             )],
@@ -304,7 +372,7 @@ impl MovieImportLists {
         if valid {
             self.record_success(id).await
         } else {
-            self.record_failure(id, now, true).await
+            self.record_failure(id, now, Duration::zero(), true).await
         }
     }
 
@@ -320,12 +388,18 @@ impl MovieImportLists {
             .await
     }
 
-    async fn record_failure(&self, id: i64, now: DateTime<Utc>, escalate: bool) -> anyhow::Result<()> {
+    async fn record_failure(
+        &self,
+        id: i64,
+        now: DateTime<Utc>,
+        minimum_back_off: Duration,
+        escalate: bool,
+    ) -> anyhow::Result<()> {
         self.db
             .call(move |conn| {
                 let mut s = store::provider_status::provider_status(conn, KIND, id)?;
                 let policy = status::Policy::indexer(Some(crate::time::process_start()));
-                status::record_failure_with(&mut s, now, Duration::zero(), escalate, &policy);
+                status::record_failure_with(&mut s, now, minimum_back_off, escalate, &policy);
                 store::provider_status::upsert_provider_status(conn, KIND, id, &s)
             })
             .await
@@ -342,8 +416,128 @@ impl MovieImportLists {
             .await
     }
 
+    /// The list's movies as it names them (`IImportList.Fetch`).
+    async fn fetch(
+        &self,
+        provider: &dyn MovieMetadataProvider,
+        ctx: &MapContext,
+        list: &Definition,
+        now: DateTime<Utc>,
+    ) -> anyhow::Result<Fetched> {
+        if list.implementation == simkl::IMPLEMENTATION {
+            let settings = simkl_settings(&list.settings);
+            let prepared =
+                simkl::prepare(&self.db, &self.client, &self.upstreams, list.id, settings, now).await?;
+            let Some(settings) = prepared else {
+                return Ok(Fetched::Unchanged);
+            };
+            return Ok(
+                match movie_simkl::fetch_items(&self.client, &self.upstreams, &settings).await {
+                    Ok(movies) => Fetched::Movies(movies),
+                    Err(f) => Fetched::Failed {
+                        message: f.message,
+                        minimum_back_off: f.minimum_back_off,
+                        connection: f.connection,
+                    },
+                },
+            );
+        }
+        let settings = Settings::from_json(&list.settings);
+        Ok(match fetch_items(provider, ctx, &settings).await {
+            Ok(ids) => Fetched::Movies(
+                ids.into_iter()
+                    .map(|tmdb_id| ListMovie {
+                        tmdb_id,
+                        ..ListMovie::default()
+                    })
+                    .collect(),
+            ),
+            Err(f) => Fetched::Failed {
+                message: f.message,
+                minimum_back_off: Duration::zero(),
+                connection: f.connection,
+            },
+        })
+    }
+
+    /// `MapMovieToTmdbMovie`: the metadata row of a list's movie, by its
+    /// TMDB id, else its IMDb id, else its title; the row the library
+    /// knows, or the provider's, written down. `None` when it maps to
+    /// nothing.
+    async fn map(
+        &self,
+        provider: &dyn MovieMetadataProvider,
+        ctx: &MapContext,
+        list: &Definition,
+        movie: ListMovie,
+    ) -> anyhow::Result<Option<i64>> {
+        let not_mapped = |title: &str| {
+            tracing::warn!("Couldn't map movie {title} to a movie on The Movie DB. It will not be added :(");
+        };
+        let info = if movie.tmdb_id > 0 {
+            let tmdb_id = movie.tmdb_id;
+            if let Some(row) = self
+                .db
+                .call(move |conn| movies::metadata_by_tmdb_id(conn, tmdb_id))
+                .await?
+            {
+                return Ok(Some(row.id));
+            }
+            match provider.movie_info(tmdb_id, ctx).await {
+                Ok(info) => info,
+                Err(MovieMetadataError::MovieNotFound(_)) => return Ok(None),
+                Err(e) => {
+                    tracing::warn!("Error during Import List Sync of {}: {e}", list.name);
+                    return Ok(None);
+                }
+            }
+        } else if let Some(imdb_id) = movie.imdb_id.as_deref().filter(|i| !i.trim().is_empty()) {
+            let Some(imdb_id) = crate::parser::title::normalize_imdb_id(imdb_id) else {
+                not_mapped(&movie.title);
+                return Ok(None);
+            };
+            let known = imdb_id.clone();
+            if let Some(row) = self
+                .db
+                .call(move |conn| movies::metadata_by_imdb_id(conn, &known))
+                .await?
+            {
+                return Ok(Some(row.id));
+            }
+            match provider.movie_by_imdb_id(&imdb_id, ctx).await {
+                Ok(Some(info)) => info,
+                Ok(None) | Err(_) => {
+                    not_mapped(&movie.title);
+                    return Ok(None);
+                }
+            }
+        } else {
+            // `SearchForNewMovie` on the title: Simkl's movies carry no
+            // year the original reads.
+            match library::lookup(&self.db, provider, ctx, Some(&movie.title))
+                .await
+                .ok()
+                .and_then(|found| found.into_iter().next())
+            {
+                Some(library::Found::Library(known)) => return Ok(Some(known.metadata.id)),
+                Some(library::Found::New(info)) => *info,
+                None => {
+                    not_mapped(&movie.title);
+                    return Ok(None);
+                }
+            }
+        };
+        let mut metadata = info.metadata;
+        Ok(Some(
+            self.db
+                .call(move |conn| movies::upsert_metadata(conn, &mut metadata))
+                .await?,
+        ))
+    }
+
     /// One list fetched and its stored movies brought in line
-    /// (`SyncMoviesForList`). Returns the metadata rows it named.
+    /// (`SyncMoviesForList`). Returns the metadata rows it named, or
+    /// `None` when the list failed (or had nothing new to say).
     async fn fetch_and_store(
         &self,
         provider: &dyn MovieMetadataProvider,
@@ -359,57 +553,50 @@ impl MovieImportLists {
             );
             return Ok(None);
         }
-        let settings = Settings::from_json(&list.settings);
-        let tmdb_ids = match fetch_items(provider, ctx, &settings).await {
-            Ok(items) => {
-                self.record_success(list.id).await?;
-                items
+        let id = list.id;
+        let found = match self.fetch(provider, ctx, list, now).await? {
+            Fetched::Movies(found) => {
+                self.record_success(id).await?;
+                found
             }
-            Err(failure) => {
-                tracing::warn!(
-                    "Unable to connect to import list {}: {}",
-                    list.name,
-                    failure.message
-                );
-                self.record_failure(list.id, now, !failure.connection).await?;
+            Fetched::Unchanged => {
+                // `UpdateListSyncStatus` still runs: the list waits for
+                // its interval again.
+                tracing::debug!("Found 0 from Import List {} ({})", list.implementation, list.name);
+                self.db
+                    .call(move |conn| store::import_lists::record_sync(conn, id, now, false))
+                    .await?;
+                return Ok(None);
+            }
+            Fetched::Failed {
+                message,
+                minimum_back_off,
+                connection,
+            } => {
+                tracing::warn!("Unable to connect to import list {}: {message}", list.name);
+                self.record_failure(id, now, minimum_back_off, !connection)
+                    .await?;
                 return Ok(None);
             }
         };
         tracing::debug!(
             "Found {} from Import List {} ({})",
-            tmdb_ids.len(),
-            IMPLEMENTATION,
+            found.len(),
+            list.implementation,
             list.name
         );
         // `MapMovieReports`: the metadata row the library already has, or
         // the one the provider is asked for and that is written down.
         let mut metadata_ids = Vec::new();
-        for tmdb_id in tmdb_ids {
-            let known = self
-                .db
-                .call(move |conn| movies::metadata_by_tmdb_id(conn, tmdb_id))
-                .await?;
-            let id = match known {
-                Some(row) => row.id,
-                None => match provider.movie_info(tmdb_id, ctx).await {
-                    Ok(info) => {
-                        let mut metadata = info.metadata;
-                        self.db
-                            .call(move |conn| movies::upsert_metadata(conn, &mut metadata))
-                            .await?
-                    }
-                    Err(MovieMetadataError::MovieNotFound(_)) => continue,
-                    Err(e) => {
-                        tracing::warn!("Error during Import List Sync of {}: {e}", list.name);
-                        continue;
-                    }
-                },
+        for movie in found {
+            let Some(row) = self.map(provider, ctx, list, movie).await? else {
+                continue;
             };
-            if !metadata_ids.contains(&id) {
-                metadata_ids.push(id);
+            if !metadata_ids.contains(&row) {
+                metadata_ids.push(row);
             }
         }
-        let (id, rows) = (list.id, metadata_ids.clone());
+        let rows = metadata_ids.clone();
         self.db
             .call(move |conn| movies::sync_movies_for_list(conn, id, &rows))
             .await?;
@@ -449,7 +636,7 @@ impl MovieImportLists {
                 if !list.enabled {
                     tracing::debug!(
                         "Import List {} ({}) is not enabled, skipping.",
-                        IMPLEMENTATION,
+                        list.implementation,
                         list.name
                     );
                     return Ok(Outcome::default());
@@ -477,10 +664,10 @@ impl MovieImportLists {
                         .call(move |conn| store::import_lists::sync_status(conn, id))
                         .await?
                         .last_info_sync;
-                    if last.is_some_and(|l| now < l + MIN_REFRESH_INTERVAL) {
+                    if last.is_some_and(|l| now < l + list.min_refresh_interval()) {
                         tracing::trace!(
                             "Skipping refresh of Import List {} ({}) due to minimum refresh interval",
-                            IMPLEMENTATION,
+                            list.implementation,
                             list.name
                         );
                         continue;
@@ -488,15 +675,15 @@ impl MovieImportLists {
                     if statuses.iter().any(|(sid, s)| *sid == id && s.is_disabled(now)) {
                         tracing::debug!(
                             "Temporarily ignoring Import List {} ({}) due to recent failures.",
-                            IMPLEMENTATION,
+                            list.implementation,
                             list.name
                         );
                         any_failure = true;
                         continue;
                     }
                     progress(format!(
-                        "Syncing Movies for Import List {IMPLEMENTATION} ({})",
-                        list.name
+                        "Syncing Movies for Import List {} ({})",
+                        list.implementation, list.name
                     ));
                     match self.fetch_and_store(provider, &ctx, list, now).await? {
                         Some(ids) => named.push((id, ids)),

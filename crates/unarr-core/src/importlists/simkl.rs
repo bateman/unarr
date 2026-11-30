@@ -1,10 +1,18 @@
 //! Simkl's user watchlist, after the originals' `SimklUserImport`,
 //! `SimklImportBase`, `SimklUserRequestGenerator` and `SimklParser`.
+//!
+//! Both originals have it. What differs is held by [`App`]: Radarr's has
+//! its own application at Simkl and asks for movies; its parser lives in
+//! `movies::simkl`. The requests, the sign-in and the renewal of the
+//! token are the same code.
 
 use chrono::{DateTime, Duration, Utc};
 use serde_json::{json, Value};
 
+use crate::db::Db;
 use crate::metadata::Upstreams;
+use crate::model::ProviderKind;
+use crate::store;
 use crate::store::import_lists::ListItem;
 use crate::validation::ValidationFailure;
 
@@ -14,11 +22,48 @@ pub const IMPLEMENTATION: &str = "SimklUserImport";
 /// hand (or anonymised) holds anything else.
 const DEFAULT_BASE_URL: &str = "https://api.simkl.com";
 
-/// The Servarr team's Simkl application, as the originals send it.
-const CLIENT_ID: &str = "3281c139f576b2f59c1389b22337140b6b087ee17e000e89dbafdcf20af6dac7";
 const OAUTH_URL: &str = "https://simkl.com/oauth/authorize";
-const REDIRECT_URI: &str = "https://auth.servarr.com/v1/simkl_sonarr/auth";
-const RENEW_URI: &str = "https://auth.servarr.com/v1/simkl_sonarr/renew";
+
+/// What one original's Simkl list has of its own.
+#[derive(Debug, PartialEq, Eq)]
+pub struct App {
+    /// The Servarr team's Simkl application for this original, as it
+    /// sends it.
+    client_id: &'static str,
+    redirect_uri: &'static str,
+    renew_uri: &'static str,
+    /// The setting that picks the main kind or anime.
+    type_key: &'static str,
+    /// The address's segment for the main kind.
+    kind: &'static str,
+    /// The section of `sync/activities` read for the main kind.
+    activity: &'static str,
+    /// Whether anime is read from its own section of the activities
+    /// (Radarr), or the main kind's stands for it (Sonarr).
+    anime_activity: bool,
+}
+
+/// Sonarr's `SimklImportBase`, with `SimklUserShowType`.
+pub const SONARR: App = App {
+    client_id: "3281c139f576b2f59c1389b22337140b6b087ee17e000e89dbafdcf20af6dac7",
+    redirect_uri: "https://auth.servarr.com/v1/simkl_sonarr/auth",
+    renew_uri: "https://auth.servarr.com/v1/simkl_sonarr/renew",
+    type_key: "showType",
+    kind: "shows",
+    activity: "tv_shows",
+    anime_activity: false,
+};
+
+/// Radarr's `SimklImportBase`, with `SimklUserMovieType`.
+pub const RADARR: App = App {
+    client_id: "0d6182f377fb3a6feca551649c203f8af34661125e4c143c7db069e24872cf58",
+    redirect_uri: "https://auth.servarr.com/v1/simkl/auth",
+    renew_uri: "https://auth.servarr.com/v1/simkl/renew",
+    type_key: "movieType",
+    kind: "movies",
+    activity: "movies",
+    anime_activity: true,
+};
 
 /// `SimklImportBase.MinRefreshInterval`.
 pub const MIN_REFRESH_INTERVAL: Duration = Duration::hours(6);
@@ -26,19 +71,28 @@ pub const MIN_REFRESH_INTERVAL: Duration = Duration::hours(6);
 /// `SimklUserSettings`, read from the stored settings.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Settings {
+    pub app: &'static App,
     pub base_url: String,
     pub access_token: String,
     pub refresh_token: String,
     pub expires: Option<DateTime<Utc>>,
     pub list_type: i64,
-    pub show_type: i64,
+    /// `ShowType` (Sonarr) or `MovieType` (Radarr): 1 is anime.
+    pub media_type: i64,
 }
 
 impl Settings {
+    /// Sonarr's settings.
     pub fn from_json(v: &Value) -> Settings {
+        Settings::for_app(v, &SONARR)
+    }
+
+    /// The settings of `app`'s list.
+    pub fn for_app(v: &Value, app: &'static App) -> Settings {
         let text = |key: &str| v[key].as_str().unwrap_or("").to_string();
         let base = text("baseUrl");
         Settings {
+            app,
             base_url: if base.trim().is_empty() {
                 DEFAULT_BASE_URL.to_string()
             } else {
@@ -52,9 +106,9 @@ impl Settings {
                 .map(|d| d.with_timezone(&Utc))
                 // `default(DateTime)` is what an unset date deserialises to.
                 .filter(|d| d.timestamp() > -62_135_596_800),
-            // `SimklUserListType.Watching` and `SimklUserShowType.Shows`.
+            // `SimklUserListType.Watching`, and the shows or the movies.
             list_type: v["listType"].as_i64().unwrap_or(0),
-            show_type: v["showType"].as_i64().unwrap_or(0),
+            media_type: v[app.type_key].as_i64().unwrap_or(0),
         }
     }
 
@@ -84,7 +138,11 @@ impl Settings {
 
     /// `SimklUserRequestGenerator.GetSeriesRequest`'s address.
     pub fn list_url(&self) -> String {
-        let kind = if self.show_type == 1 { "anime" } else { "shows" };
+        let kind = if self.media_type == 1 {
+            "anime"
+        } else {
+            self.app.kind
+        };
         let list = match self.list_type {
             1 => "plantowatch",
             2 => "hold",
@@ -108,7 +166,7 @@ pub struct Failure {
 
 /// `GET` with the application key and the user's token. Errors name the
 /// address the user configured, not where the request went.
-async fn get(
+pub(crate) async fn get(
     client: &reqwest::Client,
     upstreams: &Upstreams,
     settings: &Settings,
@@ -121,7 +179,7 @@ async fn get(
     };
     let response = client
         .get(upstreams.url(url))
-        .header("simkl-api-key", CLIENT_ID)
+        .header("simkl-api-key", settings.app.client_id)
         .header(
             reqwest::header::AUTHORIZATION,
             format!("Bearer {}", settings.access_token),
@@ -234,8 +292,9 @@ pub async fn fetch_items(
     })
 }
 
-/// `GetLastActivity`: when the user's shows last changed; `now` when
-/// Simkl does not say.
+/// `GetLastActivity`: when the user's shows (Sonarr) or the kind of
+/// movies the list names (Radarr) last changed; `now` when Simkl does not
+/// say.
 pub async fn last_activity(
     client: &reqwest::Client,
     upstreams: &Upstreams,
@@ -253,7 +312,12 @@ pub async fn last_activity(
     serde_json::from_slice::<Value>(&body)
         .ok()
         .and_then(|v| {
-            v["tv_shows"]["all"]
+            let section = if settings.app.anime_activity && settings.media_type == 1 {
+                "anime"
+            } else {
+                settings.app.activity
+            };
+            v[section]["all"]
                 .as_str()
                 .and_then(|s| DateTime::parse_from_rfc3339(s).ok())
         })
@@ -268,7 +332,7 @@ pub async fn refresh_token(
     settings: &Settings,
     now: DateTime<Utc>,
 ) -> Option<Settings> {
-    let mut url = reqwest::Url::parse(RENEW_URI).ok()?;
+    let mut url = reqwest::Url::parse(settings.app.renew_uri).ok()?;
     url.query_pairs_mut()
         .append_pair("refresh_token", &settings.refresh_token);
     let answer = async {
@@ -295,6 +359,51 @@ pub async fn refresh_token(
     Some(renewed)
 }
 
+/// `SimklImportBase.Fetch` up to the request of the list: the token
+/// renewed when it is about to expire, and stored on the list; then
+/// whether the user did anything since the last fetch. Returns the
+/// settings to ask with, or `None` when Simkl has nothing new to say.
+pub async fn prepare(
+    db: &Db,
+    client: &reqwest::Client,
+    upstreams: &Upstreams,
+    list_id: i64,
+    mut settings: Settings,
+    now: DateTime<Utc>,
+) -> anyhow::Result<Option<Settings>> {
+    // Simkl's tokens do not expire today; the originals are ready for
+    // the day they do.
+    let expiring = settings.expires.is_none_or(|e| e < now + Duration::minutes(5));
+    if !settings.refresh_token.trim().is_empty() && expiring {
+        if let Some(renewed) = refresh_token(client, upstreams, &settings, now).await {
+            settings = renewed;
+            if list_id > 0 {
+                let s = settings.clone();
+                db.call(move |conn| {
+                    let kind = ProviderKind::ImportList;
+                    if let Some(mut p) = store::providers::get_provider(conn, kind, list_id)? {
+                        p.settings["accessToken"] = json!(s.access_token);
+                        p.settings["refreshToken"] = json!(s.refresh_token);
+                        p.settings["expires"] = json!(s.expires.map(crate::time::format_utc));
+                        store::providers::update_provider(conn, &p)?;
+                    }
+                    Ok(())
+                })
+                .await?;
+            }
+        }
+    }
+    let last_fetch = db
+        .call(move |conn| store::import_lists::sync_status(conn, list_id))
+        .await?
+        .last_info_sync;
+    let last_activity = last_activity(client, upstreams, &settings, now).await;
+    if last_fetch.is_some_and(|f| last_activity < f - Duration::hours(2)) {
+        return Ok(None);
+    }
+    Ok(Some(settings))
+}
+
 /// `RequestAction`: the sign-in's two steps. The first only builds the
 /// address the browser goes to; the second asks Simkl who the token
 /// belongs to.
@@ -318,9 +427,9 @@ pub async fn action(
         "startoauth" => {
             let mut url = reqwest::Url::parse(OAUTH_URL).expect("a constant URL");
             url.query_pairs_mut()
-                .append_pair("client_id", CLIENT_ID)
+                .append_pair("client_id", settings.app.client_id)
                 .append_pair("response_type", "code")
-                .append_pair("redirect_uri", REDIRECT_URI)
+                .append_pair("redirect_uri", settings.app.redirect_uri)
                 .append_pair("state", &param("callbackUrl"));
             Ok(json!({"oauthUrl": url.as_str()}))
         }
