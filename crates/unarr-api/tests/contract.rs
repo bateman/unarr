@@ -2445,13 +2445,14 @@ async fn a_tracked_download_imported_by_hand_notifies_as_the_original() {
 /// recording of the original started without one
 /// (`tests/fixtures/sonarr/golden-blank`): Unarr on a blank database, with
 /// what its start ensures (`unarrd`'s `defaults::ensure` and
-/// `metadata_writes::insert_missing_consumers`).
+/// `providers::remove_missing_implementations`, `metadata_writes::insert_missing_consumers`).
 #[tokio::test]
 async fn a_blank_start_has_the_originals_defaults() {
     let dir = fixture_dir();
     let db = Db::open_in_memory().expect("in-memory db");
     db.call_blocking(|conn| {
         unarr_core::defaults::ensure(conn)?;
+        unarr_api::routes::providers::remove_missing_implementations(conn, Personality::Sonarr)?;
         unarr_api::routes::metadata_writes::insert_missing_consumers(conn, Personality::Sonarr)?;
         Ok(())
     })

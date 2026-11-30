@@ -390,6 +390,7 @@ fn build_state(dirs: &ReplayDirs) -> AppState {
     // What `unarrd` does with the metadata consumers at every start, as the
     // original did when it recorded: Radarr 7 deleted the fixture's Kometa.
     db.call_blocking(|conn| {
+        unarr_api::routes::providers::remove_missing_implementations(conn, Personality::Radarr)?;
         unarr_api::routes::metadata_writes::insert_missing_consumers(conn, Personality::Radarr)
     })
     .expect("the metadata consumers");
@@ -2038,7 +2039,7 @@ async fn housekeeping_repairs_users_and_task_runs_as_the_original() {
 /// recording of the original started without one
 /// (`tests/fixtures/radarr/golden-blank`): Unarr on a blank database, with
 /// what its start ensures (`unarrd`'s `defaults::ensure_movies` and
-/// `metadata_writes::insert_missing_consumers`). The hub
+/// `providers::remove_missing_implementations`, `metadata_writes::insert_missing_consumers`). The hub
 /// is not compared: it told the UI the version and a health sync only.
 #[tokio::test]
 async fn a_blank_start_has_the_originals_defaults() {
@@ -2046,6 +2047,7 @@ async fn a_blank_start_has_the_originals_defaults() {
     let db = Db::open_in_memory_for(Personality::Radarr).expect("in-memory db");
     db.call_blocking(|conn| {
         unarr_core::defaults::ensure_movies(conn)?;
+        unarr_api::routes::providers::remove_missing_implementations(conn, Personality::Radarr)?;
         unarr_api::routes::metadata_writes::insert_missing_consumers(conn, Personality::Radarr)?;
         Ok(())
     })

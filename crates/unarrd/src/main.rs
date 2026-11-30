@@ -567,10 +567,13 @@ fn open_database(
         Personality::Radarr => db.call_blocking(|conn| unarr_core::defaults::ensure_movies(conn))?,
         Personality::Lidarr => {}
     }
-    // `MetadataFactory.InitializeProviders`: the metadata consumers the
+    // `ProviderFactory.Handle(ApplicationStartedEvent)`: the providers of
+    // every kind whose implementation is gone are removed, then
+    // `MetadataFactory.InitializeProviders` adds the metadata consumers the
     // table lacks, disabled.
     if matches!(personality, Personality::Sonarr | Personality::Radarr) {
         db.call_blocking(move |conn| {
+            unarr_api::routes::providers::remove_missing_implementations(conn, personality)?;
             unarr_api::routes::metadata_writes::insert_missing_consumers(conn, personality)
         })?;
     }
