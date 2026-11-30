@@ -1017,9 +1017,9 @@ Then:
 3. Push, update the PR body, and mark the PR ready for review, unless a
    row is **asked**, it is a `major` whose clients' check (section 8,
    check 8) does not hold, or the maintainer wrote in issue #9 that this
-   PR stays a draft until something else (the Radarr trial waits on the
-   homelab run of #10): then leave it a draft and say why in the body. A
-   patch or minor is not held by its note on the clients' version.
+   PR stays a draft until something else: then leave it a draft and say
+   why in the body. A patch or minor is not held by its note on the
+   clients' version.
 4. Write `next: done` in the block (section 7, "What comes next"), and
    stop there. Review findings come back as comments; you never merge.
 

@@ -239,7 +239,7 @@ What `plan` decides (`scripts/upstream-workflow.py`, tested in
 2. **No new release**: nothing, green.
 3. **A port already open**: an open PR of this repository from a
    `<app>/upstream-*` branch, whatever its target: nothing, green, the
-   PR named ("port already open: #28"). Issue #9 never opens a second PR
+   PR named ("port already open: #<n>"). Issue #9 never opens a second PR
    for a personality; the newer release comes with the port or after it.
 4. **The branch `<app>/upstream-<target>` exists** with no open PR:
    nothing pushed over it, green, named.
