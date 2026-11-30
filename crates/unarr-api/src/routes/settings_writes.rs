@@ -953,6 +953,20 @@ enum CertificateFile {
     Unreadable,
 }
 
+/// What the certificate validators read of a file: its first MiB, enough
+/// for any certificate or key, so that a path to a large file by mistake
+/// (a video) is not loaded into memory whole. Empty when unreadable.
+const CERTIFICATE_READ_LIMIT: u64 = 1024 * 1024;
+
+async fn read_head(path: &str) -> Vec<u8> {
+    use tokio::io::AsyncReadExt;
+    let mut bytes = Vec::new();
+    if let Ok(file) = tokio::fs::File::open(path).await {
+        let _ = file.take(CERTIFICATE_READ_LIMIT).read_to_end(&mut bytes).await;
+    }
+    bytes
+}
+
 fn certificate_file(bytes: &[u8]) -> CertificateFile {
     if String::from_utf8_lossy(bytes).contains("-----BEGIN CERTIFICATE-----") {
         return CertificateFile::Pem;
@@ -1019,7 +1033,7 @@ async fn ssl_cert_path_failures(
         f.placeholders = vec![("file".into(), json!(path))];
         return Ok(vec![f]);
     }
-    let bytes = tokio::fs::read(&path).await.unwrap_or_default();
+    let bytes = read_head(&path).await;
     let kind = certificate_file(&bytes);
     let refused = |password_or_key: Option<&str>, message: &str| {
         let mut f = rule(
@@ -1057,7 +1071,7 @@ async fn ssl_cert_path_failures(
             let key = if key_path.trim().is_empty() {
                 bytes
             } else {
-                tokio::fs::read(&key_path).await.unwrap_or_default()
+                read_head(&key_path).await
             };
             let key = String::from_utf8_lossy(&key);
             if key.contains("-----BEGIN ") && key.contains("PRIVATE KEY-----") {
@@ -2908,6 +2922,20 @@ pub async fn quality_profile_schema(State(state): State<AppState>) -> ApiResult<
 
 #[cfg(test)]
 mod tests {
+    /// A file larger than the limit is read up to it, no further: a
+    /// certificate path pointing at a video by mistake costs one MiB.
+    #[tokio::test]
+    async fn a_certificate_file_is_read_up_to_its_limit() {
+        let path = std::env::temp_dir().join(format!("unarr-large-{}.bin", std::process::id()));
+        let file = std::fs::File::create(&path).unwrap();
+        file.set_len(CERTIFICATE_READ_LIMIT * 3).unwrap();
+        let head = super::read_head(&path.display().to_string()).await;
+        assert_eq!(head.len() as u64, CERTIFICATE_READ_LIMIT);
+        assert_eq!(super::certificate_file(&head), super::CertificateFile::Unreadable);
+        std::fs::remove_file(&path).ok();
+        assert!(super::read_head("/nowhere/at/all").await.is_empty());
+    }
+
     use super::*;
 
     #[test]
