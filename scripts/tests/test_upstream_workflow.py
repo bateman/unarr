@@ -476,6 +476,13 @@ class Workflow(unittest.TestCase):
                 self.assertNotIn("test,", job)
                 self.assertNotIn("STEPS=test", job)
 
+    def test_the_weekly_run_follows_both_personalities(self):
+        import re
+        makefile = (REPO / "Makefile").read_text()
+        line = re.search(r"(?m)^UPSTREAM_SCHEDULED \?= (.*)$", makefile)
+        self.assertIsNotNone(line)
+        self.assertEqual(sorted(line.group(1).split()), ["radarr", "sonarr"])
+
     def test_the_makefile_has_the_targets_the_workflow_calls(self):
         import re
         makefile = (REPO / "Makefile").read_text()
