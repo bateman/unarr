@@ -133,17 +133,17 @@ impl NotificationDefinition {
         Kind::from_implementation(&self.implementation)
     }
 
-    /// `NotificationDefinition.Enable`: any event flag set.
+    /// `NotificationDefinition.Enable`: any event flag set. `OnUpgrade`
+    /// and `OnEpisodeFileDeleteForUpgrade` count only beside the flag they
+    /// refine, which already counts.
     pub fn enabled(&self) -> bool {
         self.on_grab
             || self.on_download
-            || self.on_upgrade
             || self.on_import_complete
             || self.on_rename
             || self.on_series_add
             || self.on_series_delete
             || self.on_episode_file_delete
-            || self.on_episode_file_delete_for_upgrade
             || self.on_health_issue
             || self.on_health_restored
             || self.on_application_update

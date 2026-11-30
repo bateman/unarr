@@ -226,6 +226,7 @@ mod tests {
             logger: "unarr_core::health".into(),
             message: "Unknown error occurred in \"a\" check".into(),
             error: Some("connection refused\n at line 1".into()),
+            exception_type: None,
         };
         let line = clef_line(&record);
         assert!(line.ends_with("}\n") && line.matches('\n').count() == 1, "{line}");

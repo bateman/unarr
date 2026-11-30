@@ -83,8 +83,7 @@ impl HealthCheck {
 /// a remote path mapping or of an import list, a series deleted or moved.
 /// The sets of the saves are the attributes of Sonarr 4.0.20's checks,
 /// read from its assembly, less the checks Unarr does not have
-/// (`AllowedHostsCheck`, `ApiKeyValidationCheck`, `ImportListStatusCheck`,
-/// `RemovedSeriesCheck`, `UpdateCheck`); its log shows the same checks
+/// (`RemovedSeriesCheck`, `UpdateCheck`); its log shows the same checks
 /// starting five seconds after each of those saves.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CheckSet {
@@ -105,9 +104,19 @@ pub enum CheckSet {
     /// `ModelEvent<RemotePathMapping>`: a mapping added or changed; one
     /// removed raises no event.
     RemotePathMappings,
+    /// `ConfigFileSavedEvent`: a save of the settings kept in
+    /// `config.xml` (the host and UI pages).
+    ConfigFileSaved,
     /// `ProviderUpdatedEvent<IImportList>` and its `Deleted` twin; adding
     /// a list runs nothing.
     ImportLists,
+    /// `ProviderStatusChangedEvent<IImportList>`: a list's fetch failed,
+    /// or succeeded after failing.
+    ImportListStatuses,
+    /// `ProviderUpdatedEvent<INotification>`, its `Deleted` twin and
+    /// `ProviderStatusChangedEvent<INotification>`; adding one runs
+    /// nothing.
+    Notifications,
     /// `SeriesDeletedEvent` and `SeriesMovedEvent`.
     SeriesGone,
     /// Radarr's `MovieRefreshCompleteEvent`, and a `MovieUpdatedEvent` or
@@ -161,6 +170,20 @@ pub struct Context<'a> {
     /// certificate settings: the proxy check asks through it, as each
     /// original's `ProxyCheck` asks through its own `IHttpClient`.
     pub http: &'a reqwest::Client,
+    /// What `config.xml` says, as the server applies it; `None` where no
+    /// server runs (the checks that read it then pass).
+    pub host: Option<HostFacts>,
+}
+
+/// The `config.xml` settings the checks of the server read.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct HostFacts {
+    /// `ApiKey`, after the environment's override.
+    pub api_key: String,
+    /// `AllowedHosts` lists no host, or `*` (Radarr leaving out the bind
+    /// addresses first): requests for any host are served.
+    pub allows_every_host: bool,
+    pub authentication_required: crate::config::AuthenticationRequired,
 }
 
 type Check = for<'a> fn(
@@ -197,6 +220,12 @@ fn checks(set: CheckSet) -> Vec<(&'static str, Condition, Check)> {
                     check!(download_client_status),
                 ),
             ];
+            if set != CheckSet::Providers {
+                out.extend([
+                    ("ImportListStatusCheck", Always, check!(import_list_status)),
+                    ("NotificationStatusCheck", Always, check!(notification_status)),
+                ]);
+            }
             if set != CheckSet::Statuses {
                 out.extend([
                     (
@@ -241,6 +270,8 @@ fn checks(set: CheckSet) -> Vec<(&'static str, Condition, Check)> {
                     ("NamingConfigCheck", Always, check!(naming_config)),
                     ("ProxyCheck", Always, check!(proxy)),
                     ("RemovedMovieCheck", Always, check!(removed_movie)),
+                    ("ApiKeyValidationCheck", Always, check!(api_key_validation)),
+                    ("AllowedHostsCheck", Always, check!(allowed_hosts)),
                     // Unarr's own, last.
                     ("ScriptImportCheck", Always, check!(script_import)),
                 ]);
@@ -273,8 +304,10 @@ fn checks(set: CheckSet) -> Vec<(&'static str, Condition, Check)> {
         CheckSet::ConfigSaved => vec![
             ("ImportMechanismCheck", Always, check!(import_mechanism)),
             ("ProxyCheck", Always, check!(proxy)),
+            ("ApiKeyValidationCheck", Always, check!(api_key_validation)),
             ("ScriptImportCheck", Always, check!(script_import)),
         ],
+        CheckSet::ConfigFileSaved => vec![("AllowedHostsCheck", Always, check!(allowed_hosts))],
         CheckSet::RootFolders => vec![
             (
                 "DownloadClientSortingCheck",
@@ -320,11 +353,18 @@ fn checks(set: CheckSet) -> Vec<(&'static str, Condition, Check)> {
                 check!(download_client_removes_completed_downloads),
             ),
         ],
-        CheckSet::ImportLists => vec![(
-            "ImportListRootFolderCheck",
-            Always,
-            check!(import_list_root_folder),
-        )],
+        CheckSet::ImportLists => vec![
+            (
+                "ImportListRootFolderCheck",
+                Always,
+                check!(import_list_root_folder),
+            ),
+            ("ImportListStatusCheck", Always, check!(import_list_status)),
+        ],
+        CheckSet::ImportListStatuses => {
+            vec![("ImportListStatusCheck", Always, check!(import_list_status))]
+        }
+        CheckSet::Notifications => vec![("NotificationStatusCheck", Always, check!(notification_status))],
         CheckSet::SeriesGone => vec![
             (
                 "ImportListRootFolderCheck",
@@ -647,7 +687,7 @@ async fn download_client_reach(ctx: &Context<'_>) -> anyhow::Result<HealthCheck>
     for definition in &clients {
         let client = Client::new(definition, &context);
         if let Err(e) = client.items().await {
-            tracing::debug!(client = definition.name, error = %e.exception(), "unable to communicate with the download client");
+            tracing::debug!(client = definition.name, error = %e.exception(), exception_type = e.exception_type(), "unable to communicate with the download client");
             return Ok(HealthCheck::new(
                 SOURCE,
                 HealthType::Error,
@@ -712,9 +752,13 @@ async fn client_statuses(
                 | ClientError::Other(_)
                 | ClientError::Http { .. }
                 | ClientError::Rejected(_)
-                | ClientError::NotSupported(_)),
+                | ClientError::NotSupported(_)
+                // The originals' checks catch `DownloadClientException`
+                // only, and log this one as "Unknown error occurred in …
+                // HealthCheck" (an error set aside in issue #9).
+                | ClientError::HttpRequest(_)),
             ) => {
-                tracing::debug!(client = definition.name, error = %e.exception(), "unable to communicate with the download client");
+                tracing::debug!(client = definition.name, error = %e.exception(), exception_type = e.exception_type(), "unable to communicate with the download client");
             }
         }
     }
@@ -1418,6 +1462,178 @@ async fn remote_path_mapping_after_failure(ctx: &Context<'_>) -> anyhow::Result<
     Ok(HealthCheck::new(SOURCE, HealthType::Error, message, fragment))
 }
 
+/// `ImportListStatusCheck`: the enabled lists whose fetches failed and
+/// are in back-off, whichever list they are. Sonarr's `Enable` is
+/// `EnableAutomaticAdd`, Radarr's its own `Enabled`.
+async fn import_list_status(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
+    let (personality, now) = (ctx.personality, ctx.now);
+    ctx.db
+        .call(move |conn| import_list_status_verdict(conn, personality, now))
+        .await
+}
+
+fn import_list_status_verdict(
+    conn: &rusqlite::Connection,
+    personality: crate::Personality,
+    now: DateTime<Utc>,
+) -> anyhow::Result<HealthCheck> {
+    let enabled: Vec<(i64, String)> = store::providers::list_providers(conn, ProviderKind::ImportList)?
+        .iter()
+        .filter_map(|p| {
+            let enabled = match personality {
+                crate::Personality::Radarr => {
+                    crate::movies::importlists::Definition::from_provider(p).enabled
+                }
+                _ => crate::importlists::Definition::from_provider(p).enable_automatic_add,
+            };
+            enabled.then(|| (p.id, p.name.clone()))
+        })
+        .collect();
+    let statuses = store::provider_status::provider_statuses(conn, ProviderKind::ImportList)?;
+    Ok(back_off_verdict(
+        "ImportListStatusCheck",
+        &enabled,
+        &statuses,
+        now,
+        "All lists are unavailable due to failures",
+        "Lists unavailable due to failures: ",
+        "#import-lists-are-unavailable-due-to-failures",
+    ))
+}
+
+/// `NotificationStatusCheck`: the enabled connections (any event on)
+/// whose sends failed and are in back-off.
+async fn notification_status(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
+    let (personality, now) = (ctx.personality, ctx.now);
+    ctx.db
+        .call(move |conn| notification_status_verdict(conn, personality, now))
+        .await
+}
+
+fn notification_status_verdict(
+    conn: &rusqlite::Connection,
+    personality: crate::Personality,
+    now: DateTime<Utc>,
+) -> anyhow::Result<HealthCheck> {
+    let enabled: Vec<(i64, String)> = store::providers::list_providers(conn, ProviderKind::Notification)?
+        .iter()
+        .filter_map(|p| {
+            let enabled = match personality {
+                crate::Personality::Radarr => {
+                    crate::movies::notifications::MovieNotificationDefinition::from_provider(p).enabled()
+                }
+                _ => crate::notifications::NotificationDefinition::from_provider(p).enabled(),
+            };
+            enabled.then(|| (p.id, p.name.clone()))
+        })
+        .collect();
+    let statuses = store::provider_status::provider_statuses(conn, ProviderKind::Notification)?;
+    Ok(back_off_verdict(
+        "NotificationStatusCheck",
+        &enabled,
+        &statuses,
+        now,
+        "All notifications are unavailable due to failures",
+        "Notifications unavailable due to failures: ",
+        "#notifications-are-unavailable-due-to-failures",
+    ))
+}
+
+/// The originals' status checks of a provider kind: nothing while no
+/// enabled provider is in back-off, an error when all are, a warning
+/// naming them, in id order, otherwise.
+fn back_off_verdict(
+    source: &'static str,
+    enabled: &[(i64, String)],
+    statuses: &[(i64, ProviderStatus)],
+    now: DateTime<Utc>,
+    all_text: &str,
+    some_text: &str,
+    fragment: &str,
+) -> HealthCheck {
+    let backed_off: Vec<&str> = enabled
+        .iter()
+        .filter(|(id, _)| statuses.iter().any(|(sid, s)| sid == id && s.is_disabled(now)))
+        .map(|(_, name)| name.as_str())
+        .collect();
+    if backed_off.is_empty() {
+        return HealthCheck::ok(source);
+    }
+    if backed_off.len() == enabled.len() {
+        return HealthCheck::new(source, HealthType::Error, all_text.into(), fragment);
+    }
+    HealthCheck::new(
+        source,
+        HealthType::Warning,
+        format!("{some_text}{}", names(backed_off.into_iter())),
+        fragment,
+    )
+}
+
+/// `ApiKeyValidationCheck`.
+async fn api_key_validation(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
+    Ok(api_key_verdict(ctx.host.as_ref()))
+}
+
+/// The originals' `MinimumLength`.
+const API_KEY_MINIMUM_LENGTH: usize = 20;
+
+fn api_key_verdict(host: Option<&HostFacts>) -> HealthCheck {
+    const SOURCE: &str = "ApiKeyValidationCheck";
+    // `string.Length`: UTF-16 code units.
+    let short = host.is_some_and(|h| h.api_key.encode_utf16().count() < API_KEY_MINIMUM_LENGTH);
+    if !short {
+        return HealthCheck::ok(SOURCE);
+    }
+    let message = format!(
+        "Please update your API key to be at least {API_KEY_MINIMUM_LENGTH} characters long. \
+         You can do this via settings or the config file"
+    );
+    tracing::warn!("{message}");
+    HealthCheck::new(SOURCE, HealthType::Warning, message, "#invalid-api-key")
+}
+
+/// `AllowedHostsCheck`.
+async fn allowed_hosts(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
+    Ok(allowed_hosts_verdict(
+        ctx.personality,
+        ctx.clients.app().name,
+        ctx.host.as_ref(),
+    ))
+}
+
+fn allowed_hosts_verdict(
+    personality: crate::Personality,
+    app: &str,
+    host: Option<&HostFacts>,
+) -> HealthCheck {
+    const SOURCE: &str = "AllowedHostsCheck";
+    let open = host.is_some_and(|h| {
+        h.allows_every_host && h.authentication_required != crate::config::AuthenticationRequired::Enabled
+    });
+    if !open {
+        return HealthCheck::ok(SOURCE);
+    }
+    tracing::warn!(
+        "Allowed Hosts is not configured, requests for any hostname will be accepted. \
+         You can set this via settings or the config file"
+    );
+    // Sonarr's string names the IP addresses too; Radarr 7's does not.
+    let what = match personality {
+        crate::Personality::Radarr => "any hostname",
+        _ => "any hostname or IP address",
+    };
+    HealthCheck::new(
+        SOURCE,
+        HealthType::Warning,
+        format!(
+            "Allowed Hosts is not configured, {app} will accept requests for {what}. \
+             Set Allowed Hosts in General settings to restrict which hostnames can be used to reach {app}."
+        ),
+        "#allowed-hosts-not-configured",
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1460,8 +1676,14 @@ mod tests {
         // And Unarr's own, which says that Import Using Script is not applied.
         assert_eq!(
             sources(CheckSet::ConfigSaved),
-            ["ImportMechanismCheck", "ProxyCheck", "ScriptImportCheck"]
+            [
+                "ApiKeyValidationCheck",
+                "ImportMechanismCheck",
+                "ProxyCheck",
+                "ScriptImportCheck"
+            ]
         );
+        assert_eq!(sources(CheckSet::ConfigFileSaved), ["AllowedHostsCheck"]);
         assert_eq!(
             sources(CheckSet::RootFolders),
             [
@@ -1491,7 +1713,13 @@ mod tests {
                 "RemotePathMappingCheck",
             ]
         );
-        assert_eq!(sources(CheckSet::ImportLists), ["ImportListRootFolderCheck"]);
+        assert_eq!(
+            sources(CheckSet::ImportLists),
+            ["ImportListRootFolderCheck", "ImportListStatusCheck"]
+        );
+        // And `ProviderStatusChangedEvent` of a list, of a connection.
+        assert_eq!(sources(CheckSet::ImportListStatuses), ["ImportListStatusCheck"]);
+        assert_eq!(sources(CheckSet::Notifications), ["NotificationStatusCheck"]);
         assert_eq!(
             sources(CheckSet::SeriesGone),
             ["ImportListRootFolderCheck", "RootFolderCheck"]
@@ -1548,6 +1776,263 @@ mod tests {
         assert!(runs_for(Radarr, "NamingConfigCheck"));
         assert!(!runs_for(Sonarr, "NamingConfigCheck"));
         assert!(!runs_for(Lidarr, "NamingConfigCheck"));
+    }
+
+    /// The four checks of a silent failure are both originals': every
+    /// run, of either personality, has them; a run after a status change
+    /// has the two of the statuses, one after a provider change neither.
+    #[test]
+    fn the_checks_of_a_silent_failure_are_both_personalities() {
+        use crate::Personality::*;
+        let run = |set, p| -> Vec<&'static str> {
+            checks(set)
+                .into_iter()
+                .map(|(source, _, _)| source)
+                .filter(|source| runs_for(p, source))
+                .collect()
+        };
+        for p in [Sonarr, Radarr] {
+            for source in [
+                "ImportListStatusCheck",
+                "NotificationStatusCheck",
+                "ApiKeyValidationCheck",
+                "AllowedHostsCheck",
+            ] {
+                assert!(run(CheckSet::All, p).contains(&source), "{p:?} {source}");
+            }
+            let statuses = run(CheckSet::Statuses, p);
+            assert!(statuses.contains(&"ImportListStatusCheck"));
+            assert!(statuses.contains(&"NotificationStatusCheck"));
+            let providers = run(CheckSet::Providers, p);
+            assert!(!providers.contains(&"ImportListStatusCheck"));
+            assert!(!providers.contains(&"NotificationStatusCheck"));
+        }
+    }
+
+    fn provider(
+        kind: ProviderKind,
+        id: i64,
+        name: &str,
+        attributes: serde_json::Value,
+    ) -> crate::model::Provider {
+        crate::model::Provider {
+            kind,
+            id,
+            name: name.into(),
+            implementation: "Whatever".into(),
+            config_contract: "WhateverSettings".into(),
+            settings: serde_json::json!({}),
+            tags: Vec::new(),
+            attributes,
+        }
+    }
+
+    fn backed_off(conn: &rusqlite::Connection, kind: ProviderKind, id: i64, now: DateTime<Utc>, till: i64) {
+        store::provider_status::upsert_provider_status(
+            conn,
+            kind,
+            id,
+            &ProviderStatus {
+                initial_failure: Some(now - Duration::minutes(10)),
+                most_recent_failure: Some(now - Duration::minutes(1)),
+                escalation_level: 1,
+                disabled_till: Some(now + Duration::minutes(till)),
+                last_rss_sync_release_info: None,
+            },
+        )
+        .unwrap();
+    }
+
+    /// `ImportListStatusCheck`, per personality: a list in back-off is a
+    /// warning naming it, all of them an error; a list not enabled is not
+    /// counted, nor is a back-off that has run out. Sonarr counts the
+    /// lists that add automatically, Radarr those enabled.
+    #[test]
+    fn import_lists_in_back_off_are_reported() {
+        use crate::Personality::*;
+        use serde_json::json;
+        const KIND: ProviderKind = ProviderKind::ImportList;
+        let now = Utc::now();
+        for p in [Sonarr, Radarr] {
+            let on = match p {
+                Radarr => json!({"enabled": true, "enableAuto": false}),
+                _ => json!({"enableAutomaticAdd": true}),
+            };
+            // Radarr's `enableAuto` and Sonarr's absent flag: not enabled.
+            let off = match p {
+                Radarr => json!({"enabled": false, "enableAuto": true}),
+                _ => json!({"enableAutomaticAdd": false}),
+            };
+            let db = crate::db::Db::open_in_memory_for(p).unwrap();
+            db.call_blocking(move |conn| {
+                for (id, name, a) in [(1, "Simkl", &on), (2, "IMDb", &on), (3, "Off", &off)] {
+                    store::providers::insert_provider(conn, &provider(KIND, id, name, a.clone()))?;
+                }
+                assert!(
+                    import_list_status_verdict(conn, p, now)?.is_ok(),
+                    "{p:?}: none failed"
+                );
+                // A back-off that has run out, and one of a list not enabled.
+                backed_off(conn, KIND, 1, now, -1);
+                backed_off(conn, KIND, 3, now, 5);
+                assert!(
+                    import_list_status_verdict(conn, p, now)?.is_ok(),
+                    "{p:?}: none blocked"
+                );
+                backed_off(conn, KIND, 2, now, 5);
+                let one = import_list_status_verdict(conn, p, now)?;
+                assert_eq!(
+                    (one.source, one.kind, one.message.as_str()),
+                    (
+                        "ImportListStatusCheck",
+                        HealthType::Warning,
+                        "Lists unavailable due to failures: IMDb"
+                    ),
+                    "{p:?}"
+                );
+                assert_eq!(
+                    one.wiki_url,
+                    "https://wiki.servarr.com/sonarr/system#import-lists-are-unavailable-due-to-failures"
+                );
+                backed_off(conn, KIND, 1, now, 5);
+                let all = import_list_status_verdict(conn, p, now)?;
+                assert_eq!(
+                    (all.kind, all.message.as_str()),
+                    (HealthType::Error, "All lists are unavailable due to failures"),
+                    "{p:?}"
+                );
+                Ok(())
+            })
+            .unwrap();
+        }
+    }
+
+    /// `NotificationStatusCheck`, per personality: a connection with no
+    /// event on is not counted; `OnUpgrade` alone turns none on.
+    #[test]
+    fn notifications_in_back_off_are_reported() {
+        use crate::Personality::*;
+        use serde_json::json;
+        const KIND: ProviderKind = ProviderKind::Notification;
+        let now = Utc::now();
+        for p in [Sonarr, Radarr] {
+            let db = crate::db::Db::open_in_memory_for(p).unwrap();
+            db.call_blocking(move |conn| {
+                let added = match p {
+                    Radarr => "onMovieAdded",
+                    _ => "onSeriesAdd",
+                };
+                store::providers::insert_provider(
+                    conn,
+                    &provider(KIND, 1, "Discord", json!({"onGrab": true})),
+                )?;
+                store::providers::insert_provider(conn, &provider(KIND, 2, "Hook", json!({added: true})))?;
+                store::providers::insert_provider(
+                    conn,
+                    &provider(KIND, 3, "Upgrades", json!({"onUpgrade": true})),
+                )?;
+                assert!(notification_status_verdict(conn, p, now)?.is_ok());
+                backed_off(conn, KIND, 3, now, 5);
+                assert!(
+                    notification_status_verdict(conn, p, now)?.is_ok(),
+                    "{p:?}: not enabled"
+                );
+                backed_off(conn, KIND, 2, now, 5);
+                let one = notification_status_verdict(conn, p, now)?;
+                assert_eq!(
+                    (one.source, one.kind, one.message.as_str()),
+                    (
+                        "NotificationStatusCheck",
+                        HealthType::Warning,
+                        "Notifications unavailable due to failures: Hook"
+                    ),
+                    "{p:?}"
+                );
+                assert!(one
+                    .wiki_url
+                    .ends_with("#notifications-are-unavailable-due-to-failures"));
+                backed_off(conn, KIND, 1, now, 5);
+                let all = notification_status_verdict(conn, p, now)?;
+                assert_eq!(
+                    (all.kind, all.message.as_str()),
+                    (
+                        HealthType::Error,
+                        "All notifications are unavailable due to failures"
+                    )
+                );
+                Ok(())
+            })
+            .unwrap();
+        }
+    }
+
+    fn facts(
+        api_key: &str,
+        allows_every_host: bool,
+        required: crate::config::AuthenticationRequired,
+    ) -> HostFacts {
+        HostFacts {
+            api_key: api_key.into(),
+            allows_every_host,
+            authentication_required: required,
+        }
+    }
+
+    /// `ApiKeyValidationCheck`: a key under 20 characters is a warning.
+    #[test]
+    fn a_short_api_key_is_a_warning() {
+        use crate::config::AuthenticationRequired::Enabled;
+        assert!(api_key_verdict(None).is_ok());
+        assert!(api_key_verdict(Some(&facts(&"a".repeat(20), false, Enabled))).is_ok());
+        assert!(api_key_verdict(Some(&facts("0123456789abcdef0123456789abcdef", false, Enabled))).is_ok());
+        let short = api_key_verdict(Some(&facts(&"a".repeat(19), false, Enabled)));
+        assert_eq!(
+            short,
+            HealthCheck {
+                source: "ApiKeyValidationCheck",
+                kind: HealthType::Warning,
+                message: "Please update your API key to be at least 20 characters long. \
+                          You can do this via settings or the config file"
+                    .into(),
+                wiki_url: "https://wiki.servarr.com/sonarr/system#invalid-api-key".into(),
+            }
+        );
+    }
+
+    /// `AllowedHostsCheck`, per personality: every host served without
+    /// authentication required is a warning, with each original's string.
+    #[test]
+    fn allowed_hosts_unset_without_authentication_is_a_warning() {
+        use crate::config::AuthenticationRequired::*;
+        use crate::Personality::*;
+        for p in [Sonarr, Radarr] {
+            assert!(allowed_hosts_verdict(p, "App", None).is_ok());
+            assert!(allowed_hosts_verdict(p, "App", Some(&facts("k", true, Enabled))).is_ok());
+            assert!(
+                allowed_hosts_verdict(p, "App", Some(&facts("k", false, DisabledForLocalAddresses))).is_ok()
+            );
+            for required in [DisabledForLocalAddresses, DisabledForLocalhost] {
+                let open = allowed_hosts_verdict(p, "App", Some(&facts("k", true, required)));
+                assert_eq!(
+                    (open.source, open.kind),
+                    ("AllowedHostsCheck", HealthType::Warning)
+                );
+                assert!(open.wiki_url.ends_with("#allowed-hosts-not-configured"));
+            }
+        }
+        let message = |p| {
+            allowed_hosts_verdict(p, "Sonarr", Some(&facts("k", true, DisabledForLocalAddresses))).message
+        };
+        assert_eq!(
+            message(Sonarr),
+            "Allowed Hosts is not configured, Sonarr will accept requests for any hostname or IP address. \
+             Set Allowed Hosts in General settings to restrict which hostnames can be used to reach Sonarr."
+        );
+        assert_eq!(
+            message(Radarr),
+            "Allowed Hosts is not configured, Sonarr will accept requests for any hostname. \
+             Set Allowed Hosts in General settings to restrict which hostnames can be used to reach Sonarr."
+        );
     }
 
     #[test]

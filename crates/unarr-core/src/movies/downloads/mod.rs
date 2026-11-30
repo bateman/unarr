@@ -351,7 +351,7 @@ impl MovieDownloads {
                     .await
                     .map_err(|e| RemoveError::Other(e.into_anyhow()))?;
             } else if let Err(e) = client.mark_imported(&tracked.item).await {
-                tracing::warn!(error = %e.exception(), "failed to change the category of the download");
+                tracing::warn!(error = %e.exception(), exception_type = e.exception_type(), "failed to change the category of the download");
             }
         }
         let mut failed = None;

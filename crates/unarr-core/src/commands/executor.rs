@@ -99,6 +99,8 @@ pub struct HostHooks {
     pub clear_log: Arc<dyn Fn() + Send + Sync>,
     pub delete_log_files: Arc<dyn Fn() -> anyhow::Result<()> + Send + Sync>,
     pub reset_api_key: Arc<dyn Fn() -> anyhow::Result<()> + Send + Sync>,
+    /// The `config.xml` settings the health checks read, as now applied.
+    pub host_facts: Arc<dyn Fn() -> health::HostFacts + Send + Sync>,
 }
 
 pub struct Runtime {
@@ -124,7 +126,7 @@ pub struct Runtime {
     me: Mutex<std::sync::Weak<Runtime>>,
     /// The provider statuses the last status-driven run saw, so a refresh
     /// that changed nothing does not ask the clients again.
-    health_statuses: Mutex<Option<String>>,
+    health_statuses: Mutex<Option<Vec<String>>>,
     is_docker: bool,
     /// Set at shutdown: the workers take no further command.
     stopping: std::sync::atomic::AtomicBool,
@@ -463,6 +465,12 @@ impl Runtime {
                 _ => "https://services.sonarr.tv/v1/ping",
             }),
             http: self.http(),
+            host: self
+                .host
+                .read()
+                .recover()
+                .as_ref()
+                .map(|hooks| (hooks.host_facts)()),
         };
         let standing = self.health();
         let names: Vec<CheckSet> = sets.iter().map(|(s, _)| *s).collect();
@@ -592,38 +600,59 @@ impl Runtime {
         }
     }
 
-    /// The status-driven checks, when a provider's status changed since the
-    /// last look (`ProviderStatusChangedEvent`).
+    /// The status-driven checks of each provider kind whose statuses
+    /// changed since the last look (`ProviderStatusChangedEvent<T>`):
+    /// indexers' and download clients', import lists', notifications'.
     async fn check_health_on_status_change(&self) {
-        let snapshot = self
+        use crate::model::ProviderKind;
+        const GROUPS: [(&[ProviderKind], CheckSet); 3] = [
+            (
+                &[ProviderKind::Indexer, ProviderKind::DownloadClient],
+                CheckSet::Statuses,
+            ),
+            (&[ProviderKind::ImportList], CheckSet::ImportListStatuses),
+            (&[ProviderKind::Notification], CheckSet::Notifications),
+        ];
+        let snapshots = self
             .db
             .call(|conn| {
-                let mut text = String::new();
-                for kind in [
-                    crate::model::ProviderKind::Indexer,
-                    crate::model::ProviderKind::DownloadClient,
-                ] {
-                    for (id, s) in store::provider_status::provider_statuses(conn, kind)? {
-                        text.push_str(&format!(
-                            "{}:{id}:{}:{};",
-                            kind.as_str(),
-                            s.escalation_level,
-                            s.disabled_till.map(crate::time::format_utc).unwrap_or_default()
-                        ));
+                let mut out = Vec::new();
+                for (kinds, _) in GROUPS {
+                    let mut text = String::new();
+                    for kind in kinds {
+                        for (id, s) in store::provider_status::provider_statuses(conn, *kind)? {
+                            text.push_str(&format!(
+                                "{}:{id}:{}:{};",
+                                kind.as_str(),
+                                s.escalation_level,
+                                s.disabled_till.map(crate::time::format_utc).unwrap_or_default()
+                            ));
+                        }
                     }
+                    out.push(text);
                 }
-                Ok(text)
+                Ok(out)
             })
             .await
             .unwrap_or_default();
-        let changed = {
+        if snapshots.len() != GROUPS.len() {
+            return;
+        }
+        let changed: Vec<CheckSet> = {
             let mut last = self.health_statuses.lock().recover();
-            let changed = last.as_deref() != Some(snapshot.as_str());
-            *last = Some(snapshot);
+            let changed = GROUPS
+                .iter()
+                .enumerate()
+                .filter(|(i, _)| last.as_ref().and_then(|l| l.get(*i)) != Some(&snapshots[*i]))
+                .map(|(_, (_, set))| *set)
+                .collect();
+            *last = Some(snapshots);
             changed
         };
-        if changed {
-            self.check_health(CheckSet::Statuses).await;
+        if !changed.is_empty() {
+            let sets: Vec<(CheckSet, Option<ImportFailure>)> =
+                changed.into_iter().map(|s| (s, None)).collect();
+            self.check_health_sets(&sets).await;
         }
     }
 
@@ -898,24 +927,10 @@ impl Runtime {
         }
         self.broadcast(model);
         let outcome = self.run(model).await;
-        // `ProviderStatusChangedEvent` is published while the command runs:
-        // the checks it asks for are done by the time the command ends.
-        if matches!(
-            model.body,
-            CommandBody::RssSync
-                | CommandBody::RefreshMonitoredDownloads
-                | CommandBody::CheckForFinishedDownload
-                | CommandBody::EpisodeSearch { .. }
-                | CommandBody::SeasonSearch { .. }
-                | CommandBody::SeriesSearch { .. }
-                | CommandBody::MissingEpisodeSearch { .. }
-                | CommandBody::CutoffUnmetEpisodeSearch { .. }
-                | CommandBody::MoviesSearch { .. }
-                | CommandBody::MissingMoviesSearch { .. }
-                | CommandBody::CutoffUnmetMoviesSearch { .. }
-        ) {
-            self.check_health_on_status_change().await;
-        }
+        // `ProviderStatusChangedEvent` is published while the command runs
+        // (a fetch, a grab, a send failed or came back): the checks it asks
+        // for are done by the time the command ends.
+        self.check_health_on_status_change().await;
         outcome
     }
 
