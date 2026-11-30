@@ -66,7 +66,7 @@ impl Settings {
                 bind_addresses.join(", ")
             );
         }
-        let allowed_hosts = crate::hosts::AllowedHosts::parse(&host.allowed_hosts);
+        let allowed_hosts = crate::hosts::AllowedHosts::parse(&host.allowed_hosts, personality);
         if allowed_hosts.allows_everything() {
             tracing::info!("AllowedHosts is not configured, accepting requests for any host");
         } else {

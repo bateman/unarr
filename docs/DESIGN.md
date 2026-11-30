@@ -942,9 +942,10 @@ been 20 MB since 20 November 2026 (section 21.11).
     what the database records (`source.app`), not whether the file exists: a
     blank first start creates the file too. For the same reason a generated
     `config.xml` yields to the original's when the import happens later.
-  - `0.0.0.0` and `[::]` in `AllowedHosts` are bind addresses, not hosts, and
-    are dropped as the originals' parser drops them; alone they would have
-    locked every real host out.
+  - `0.0.0.0` and `[::]` in `AllowedHosts` are bind addresses, not hosts:
+    as Radarr they are dropped, as Radarr 7's host filtering drops them;
+    as Sonarr they are kept as host names, as its pin does, so that alone
+    they let in only the loopback and the machine's names (issue #39).
   - Basic authentication reads the user on the database thread and verifies
     the password on a blocking worker, after the local-address exemption, so
     a poster-heavy page no longer serialises every request behind PBKDF2.
