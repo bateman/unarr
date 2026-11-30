@@ -2088,3 +2088,61 @@ async fn the_plex_actions_answer_as_radarrs() {
     let (_dirs, _mock, _state, app) = live_app("plex_actions").await;
     plex_actions_answer_as_the_originals(&app, "Radarr", unarr_core::pin::RADARR.version).await;
 }
+
+/// Radarr's `NamingConfigCheck`: a movie folder format with tokens of a
+/// file's properties, which the settings page refuses and an imported
+/// database can hold, is an error on the health page; the save of the
+/// naming (`ModelEvent<NamingConfig>`) asks for the check again, which
+/// clears it.
+#[tokio::test]
+async fn deprecated_movie_folder_tokens_are_reported_until_the_naming_is_saved() {
+    use unarr_core::health::CheckSet;
+    let (_dirs, _mock, state, app) = live_app("naming_check").await;
+    let runtime = state.commands().unwrap().clone();
+    runtime.take_pending_health_checks();
+    let (_, good) = call(&app, "GET", "/api/v3/config/naming", None).await;
+    state
+        .db()
+        .call(|conn| {
+            let mut naming = unarr_core::movies::store::naming(conn)?;
+            naming.movie_folder_format = "{Movie Title} ({Release Year}) {Edition Tags}".into();
+            unarr_core::movies::store::set_naming(conn, &naming)
+        })
+        .await
+        .unwrap();
+    runtime.check_health(CheckSet::NamingSaved).await;
+    let naming_check = |health: &Value| {
+        health
+            .as_array()
+            .into_iter()
+            .flatten()
+            .find(|h| h["source"] == "NamingConfigCheck")
+            .cloned()
+    };
+    let (status, health) = call(&app, "GET", "/api/v3/health", None).await;
+    assert_eq!(status, StatusCode::OK);
+    let found = naming_check(&health).expect("the naming check's error");
+    assert_eq!(found["type"], "error");
+    assert_eq!(
+        found["message"],
+        "Movie Folder Format must not contain deprecated file related tokens: {Edition Tags}"
+    );
+    assert_eq!(
+        found["wikiUrl"],
+        "https://wiki.servarr.com/radarr/system#movie-folder-format-must-not-contain-deprecated-file-related-tokens-edition-tags"
+    );
+
+    // The page refuses the same format, and asks for nothing.
+    let mut refused = good.clone();
+    refused["movieFolderFormat"] = Value::from("{Movie Title} {Edition Tags}");
+    let (status, _) = call(&app, "PUT", "/api/v3/config/naming/1", Some(refused)).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(runtime.take_pending_health_checks(), []);
+    // A valid save asks for the check, which passes.
+    let (status, _) = call(&app, "PUT", "/api/v3/config/naming/1", Some(good)).await;
+    assert_eq!(status, StatusCode::ACCEPTED);
+    assert_eq!(runtime.take_pending_health_checks(), [CheckSet::NamingSaved]);
+    runtime.check_health(CheckSet::NamingSaved).await;
+    let (_, health) = call(&app, "GET", "/api/v3/health", None).await;
+    assert_eq!(naming_check(&health), None);
+}

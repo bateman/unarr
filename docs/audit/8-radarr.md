@@ -78,6 +78,20 @@ Every fix below was recorded from the real Radarr first, into
     `7-triage.md` were recorded on both originals; fixed (`Basic` is
     taken for Forms, at start and after a save), test
     `tests/http.rs` `radarr_takes_basic_for_forms`.
+11. **`NamingConfigCheck` was missing.** Radarr 7.0.3 reports, as an
+    error, a Movie Folder Format holding tokens of a file's properties
+    (`{Quality Full}`, `{Edition Tags}`, `{MediaInfo …}`, …), and runs the
+    check again on a save of the naming (`ModelEvent<NamingConfig>`). The
+    settings page refuses such a format, but a database imported from an
+    older Radarr can hold one. Found while issue #49 read the health
+    checks at the pin; ported behind the personality (Sonarr has none),
+    with the original's message and its derived wiki link; tests
+    `health.rs` `deprecated_movie_folder_tokens_are_an_error`,
+    `the_naming_check_is_radarrs_alone` and `contract_radarr.rs`
+    `deprecated_movie_folder_tokens_are_reported_until_the_naming_is_saved`.
+    Radarr's `SqliteVersionCheck` (SQLite older than 3.9.0, on Linux) is
+    not ported: Unarr's SQLite is the one bundled into its binary, so the
+    condition cannot occur (`health.rs`, module comment).
 
 ## Open, and why
 

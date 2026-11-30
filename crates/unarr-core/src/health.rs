@@ -4,6 +4,11 @@
 //! paths on the clients, the root folders of the library and the import
 //! lists. Each check answers with the originals' source name, severity,
 //! message and wiki link, so the UI shows what it would show them.
+//!
+//! Radarr's `SqliteVersionCheck` is not ported: it reports an SQLite older
+//! than 3.9.0 on Linux, and Unarr links the SQLite of `rusqlite`'s
+//! `bundled` feature into its binary, far newer than that, so the
+//! condition cannot occur. Sonarr 4.0.20 has no such check.
 
 use chrono::{DateTime, Duration, Utc};
 
@@ -113,6 +118,8 @@ pub enum CheckSet {
     /// Radarr's `CollectionRefreshCompleteEvent`, `CollectionEditedEvent`
     /// and `CollectionDeletedEvent`.
     Collections,
+    /// Radarr's `ModelEvent<NamingConfig>`: the naming settings saved.
+    NamingSaved,
 }
 
 /// `CheckOnCondition`: whether a check tied to an event runs only while
@@ -231,6 +238,7 @@ fn checks(set: CheckSet) -> Vec<(&'static str, Condition, Check)> {
                     ),
                     ("RecyclingBinCheck", Always, check!(recycling_bin)),
                     ("MountCheck", Always, check!(mount)),
+                    ("NamingConfigCheck", Always, check!(naming_config)),
                     ("ProxyCheck", Always, check!(proxy)),
                     ("RemovedMovieCheck", Always, check!(removed_movie)),
                     // Unarr's own, last.
@@ -339,6 +347,7 @@ fn checks(set: CheckSet) -> Vec<(&'static str, Condition, Check)> {
             Always,
             check!(movie_collection_root_folder),
         )],
+        CheckSet::NamingSaved => vec![("NamingConfigCheck", Always, check!(naming_config))],
     }
 }
 
@@ -361,14 +370,7 @@ pub async fn run(ctx: &Context<'_>, sets: &[CheckSet], standing: &[HealthCheck])
             if !runs {
                 continue;
             }
-            // Import lists are Radarr's with a later milestone.
-            if ctx.personality == crate::Personality::Radarr && source == "ImportListRootFolderCheck" {
-                continue;
-            }
-            // Collections and movies TMDB dropped are Radarr's alone.
-            if ctx.personality != crate::Personality::Radarr
-                && matches!(source, "MovieCollectionRootFolderCheck" | "RemovedMovieCheck")
-            {
+            if !runs_for(ctx.personality, source) {
                 continue;
             }
             seen.push(source);
@@ -393,6 +395,21 @@ pub async fn run(ctx: &Context<'_>, sets: &[CheckSet], standing: &[HealthCheck])
         }
     }
     out
+}
+
+/// Whether a check is the personality's: those of one original alone run
+/// behind it.
+fn runs_for(personality: crate::Personality, source: &str) -> bool {
+    match personality {
+        // Import lists are Radarr's with a later milestone.
+        crate::Personality::Radarr => source != "ImportListRootFolderCheck",
+        // Collections, movies TMDB dropped and the movie folder format
+        // are Radarr's alone.
+        _ => !matches!(
+            source,
+            "MovieCollectionRootFolderCheck" | "RemovedMovieCheck" | "NamingConfigCheck"
+        ),
+    }
 }
 
 /// The verdicts that stand after a run: failures replace or join the
@@ -879,6 +896,39 @@ async fn removed_movie(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
         message,
         "#movie-was-removed-from-tmdb",
     ))
+}
+
+/// `HealthCheck.MakeWikiFragment`: the fragment of a check that names
+/// none, from its message.
+fn wiki_fragment(message: &str) -> String {
+    let kept: String = message
+        .to_lowercase()
+        .chars()
+        .filter(|c| c.is_ascii_lowercase() || *c == ' ')
+        .collect();
+    format!("#{}", kept.replace(' ', "-"))
+}
+
+/// Radarr's `NamingConfigCheck`: a movie folder format holding tokens of
+/// a file's properties. The settings page refuses them; a database
+/// imported from an older Radarr can still hold them.
+async fn naming_config(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
+    ctx.db.call(|conn| naming_config_verdict(conn)).await
+}
+
+fn naming_config_verdict(conn: &rusqlite::Connection) -> anyhow::Result<HealthCheck> {
+    const SOURCE: &str = "NamingConfigCheck";
+    let format = crate::movies::store::naming(conn)?.movie_folder_format;
+    let tokens = crate::movies::naming::deprecated_folder_tokens(&format);
+    if tokens.is_empty() {
+        return Ok(HealthCheck::ok(SOURCE));
+    }
+    let message = format!(
+        "Movie Folder Format must not contain deprecated file related tokens: {}",
+        tokens.join(", ")
+    );
+    let fragment = wiki_fragment(&message);
+    Ok(HealthCheck::new(SOURCE, HealthType::Error, message, &fragment))
 }
 
 /// Radarr's `MovieCollectionRootFolderCheck`: the folder each collection
@@ -1430,6 +1480,8 @@ mod tests {
             ["ImportListRootFolderCheck", "RootFolderCheck"]
         );
         assert_eq!(sources(CheckSet::Collections), ["MovieCollectionRootFolderCheck"]);
+        // Radarr 7.0.3's, by the attribute of its source; Sonarr has none.
+        assert_eq!(sources(CheckSet::NamingSaved), ["NamingConfigCheck"]);
         assert_eq!(
             sources(CheckSet::RemotePathMappings),
             [
@@ -1444,6 +1496,58 @@ mod tests {
             sources(CheckSet::SeriesGone),
             ["ImportListRootFolderCheck", "RootFolderCheck"]
         );
+    }
+
+    /// Radarr's `NamingConfigCheck`: an error naming the deprecated tokens
+    /// of the movie folder format, nothing for a format without them.
+    #[test]
+    fn deprecated_movie_folder_tokens_are_an_error() {
+        let db = crate::db::Db::open_in_memory_for(crate::Personality::Radarr).unwrap();
+        db.call_blocking(|conn| {
+            let mut naming = crate::movies::store::naming(conn)?;
+            assert!(naming_config_verdict(conn)?.is_ok(), "the default format");
+            naming.movie_folder_format =
+                "{Movie Title} ({Release Year}) {Quality Full} [{MediaInfo VideoCodec}]".into();
+            crate::movies::store::set_naming(conn, &naming)?;
+            let verdict = naming_config_verdict(conn)?;
+            assert_eq!(
+                verdict,
+                HealthCheck {
+                    source: "NamingConfigCheck",
+                    kind: HealthType::Error,
+                    message: "Movie Folder Format must not contain deprecated file related tokens: \
+                              {Quality Full}, {MediaInfo VideoCodec}"
+                        .into(),
+                    wiki_url: "https://wiki.servarr.com/sonarr/system#movie-folder-format-must-not-contain-\
+                               deprecated-file-related-tokens-quality-full-mediainfo-videocodec"
+                        .into(),
+                }
+            );
+            naming.movie_folder_format = "{Movie CleanTitle} ({Release Year}) {imdb-{ImdbId}}".into();
+            crate::movies::store::set_naming(conn, &naming)?;
+            assert!(naming_config_verdict(conn)?.is_ok());
+            Ok(())
+        })
+        .unwrap();
+    }
+
+    /// `NamingConfigCheck` is Radarr 7.0.3's; Sonarr 4.0.20 has none, and
+    /// a Sonarr run leaves it out, as after a save of its naming.
+    #[test]
+    fn the_naming_check_is_radarrs_alone() {
+        use crate::Personality::*;
+        let all = |p| -> Vec<&'static str> {
+            checks(CheckSet::All)
+                .into_iter()
+                .map(|(source, _, _)| source)
+                .filter(|source| runs_for(p, source))
+                .collect()
+        };
+        assert!(all(Radarr).contains(&"NamingConfigCheck"));
+        assert!(!all(Sonarr).contains(&"NamingConfigCheck"));
+        assert!(runs_for(Radarr, "NamingConfigCheck"));
+        assert!(!runs_for(Sonarr, "NamingConfigCheck"));
+        assert!(!runs_for(Lidarr, "NamingConfigCheck"));
     }
 
     #[test]

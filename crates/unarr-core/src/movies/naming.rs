@@ -32,6 +32,24 @@ macro_rules! regex {
     };
 }
 
+// `FileNameValidation.DeprecatedMovieFolderTokensRegex`.
+regex!(
+    deprecated_folder_tokens_re,
+    r"(?i)(\{[- ._\[\(]?(?:Original[- ._](?:Title|Filename)|Release[- ._]Group|Edition[- ._]Tags|Quality[- ._](?:Full|Title|Proper|Real)|MediaInfo[- ._](?:Video|VideoCodec|VideoBitDepth|Audio|AudioCodec|AudioChannels|AudioLanguages|AudioLanguagesAll|SubtitleLanguages|SubtitleLanguagesAll|3D|Simple|Full|VideoDynamicRange|VideoDynamicRangeType))[- ._\]\)]?\})"
+);
+
+/// The tokens of a movie folder format that come from a file's
+/// properties, which a folder must not use, in the order met: what
+/// `IllegalMovieFolderTokensValidator` refuses and `NamingConfigCheck`
+/// reports.
+pub fn deprecated_folder_tokens(format: &str) -> Vec<String> {
+    deprecated_folder_tokens_re()
+        .find_iter(format)
+        .filter_map(Result::ok)
+        .map(|m| m.as_str().to_string())
+        .collect()
+}
+
 // `TitleRegex`. The original names both prefixes `prefix`, and reads the
 // last one captured, which is the second: the first is part of the tag.
 regex!(
