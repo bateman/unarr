@@ -16,8 +16,8 @@ use super::settings::TransmissionSettings;
 use super::version::Version;
 use super::GrabRequest;
 use super::{
-    build_base_url, combine_path, is_localhost, remote_path, transport_message, Client, ClientError,
-    ClientResult, DownloadClientInfo, DownloadClientItem, DownloadItemStatus,
+    build_base_url, combine_path, http_request_error, is_localhost, remote_path, transport_message, Client,
+    ClientError, ClientResult, DownloadClientInfo, DownloadClientItem, DownloadItemStatus,
 };
 use crate::validation::ValidationFailure;
 
@@ -142,8 +142,11 @@ impl<'a> Transmission<'a> {
             ))
         } else {
             // A socket error is an `HttpRequestException` to the originals,
-            // not a `WebException`: it reaches the test as is.
-            ClientError::Other(message)
+            // not a `WebException`: it gets out of the proxy as is. A
+            // timeout is the `WebException` the proxy catches.
+            http_request_error(e, || {
+                ClientError::Unavailable(format!("Unable to connect to {NAME}, please check your settings"))
+            })
         }
     }
 
@@ -214,7 +217,11 @@ impl<'a> Transmission<'a> {
             if status == reqwest::StatusCode::UNAUTHORIZED {
                 return Err(ClientError::Authentication("User authentication failed.".into()));
             }
-            let content = super::read_text(response, NAME, Self::unavailable).await?;
+            // A broken answer is the `WebException` the proxy catches.
+            let content = super::read_text(response, NAME, |_| {
+                ClientError::Unavailable(format!("Unable to connect to {NAME}, please check your settings"))
+            })
+            .await?;
             let parsed: Value = serde_json::from_str(&content).unwrap_or(Value::Null);
             if parsed.is_null() {
                 return Err(ClientError::Other("Unexpected response".into()));
@@ -550,7 +557,7 @@ impl<'a> Transmission<'a> {
             .collect();
         labels.insert(imported.to_string());
         if let Err(e) = self.set_labels(&hash, &labels).await {
-            tracing::warn!(label = imported, title = %item.title, error = %e, "failed to set post-import torrent label");
+            tracing::warn!(label = imported, title = %item.title, error = %e, exception_type = e.exception_type(), "failed to set post-import torrent label");
         }
         Ok(())
     }
@@ -621,7 +628,7 @@ impl<'a> Transmission<'a> {
                 }
             }
             Err(ClientError::Authentication(e)) => {
-                tracing::error!(error = %e, "Transmission authentication failed");
+                tracing::error!(error = %e, exception_type = "NzbDrone.Core.Download.Clients.DownloadClientAuthenticationException", "Transmission authentication failed");
                 Some(
                     ValidationFailure::error("Username", "Authentication Failure").with_detail(&format!(
                         "Please verify your credentials. Also verify if the host running {app} isn't blocked from accessing {NAME} by WhiteList limitations in the {NAME} configuration."
@@ -629,13 +636,13 @@ impl<'a> Transmission<'a> {
                 )
             }
             Err(ClientError::Unavailable(e)) => {
-                tracing::error!(error = %e, "unable to connect to Transmission");
+                tracing::error!(error = %e, exception_type = "NzbDrone.Core.Download.Clients.DownloadClientUnavailableException", "unable to connect to Transmission");
                 Some(
                     ValidationFailure::error("Host", &format!("Unable to connect to {NAME}")).with_detail(&e),
                 )
             }
             Err(e) => {
-                tracing::error!(error = %e, "failed to test Transmission");
+                tracing::error!(error = %e, exception_type = e.exception_type(), "failed to test Transmission");
                 Some(ValidationFailure::error(
                     "",
                     &format!("Unknown exception: {}", e.message()),
@@ -648,7 +655,7 @@ impl<'a> Transmission<'a> {
         match self.torrents(None).await {
             Ok(_) => None,
             Err(e) => {
-                tracing::error!(error = %e, "failed to get torrents");
+                tracing::error!(error = %e, exception_type = e.exception_type(), "failed to get torrents");
                 Some(ValidationFailure::error(
                     "",
                     &format!("Failed to get the list of torrents: {}", e.message()),

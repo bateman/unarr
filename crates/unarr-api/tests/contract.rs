@@ -2142,6 +2142,15 @@ async fn the_events_and_settings_of_the_audit_match_the_original() {
             answers["log-warnings"]
         ));
     }
+    // The records with an exception, by their shape (issue #33).
+    let problems = compare(Mode::LogExceptions, recorded, &answers["log-warnings"]);
+    if !problems.is_empty() {
+        failures.push(format!(
+            "log-warnings:\n    {}\n  in {}",
+            problems.join("\n    "),
+            answers["log-warnings"]
+        ));
+    }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
     // Each save handed the logging the console's level.
     assert_eq!(

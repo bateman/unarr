@@ -302,9 +302,13 @@ fn mode(name: &str) -> Mode {
         // start-up health checks log their errors (with `exception` and
         // `exceptionType`) against the moment the recording reads the log:
         // Radarr 6.4.4 wrote them about 200 ms after, Radarr 7.0.3.10918
-        // before. The two fields do not count in this shape (decided by the
-        // maintainer on 2026-11-24, issue #9); that Unarr never writes
-        // `exceptionType` is followed in issue #33.
+        // before. The shape reads the first record alone, so that race
+        // still decides whether it has the two fields, and the record it
+        // is here ("Unknown error occurred in DownloadClientSortingCheck
+        // HealthCheck") is one Unarr does not log (set aside in issue #9).
+        // The two fields do not count in this shape (decided by the
+        // maintainer on 2026-11-24, issue #9; kept in issue #33, whose
+        // records with an exception `log-warnings` compares by their shape).
         "log" => Mode::ShapeWithout(&["exception", "exceptionType"]),
         "update" => Mode::InstalledUpdate,
         // Radarr builds `contentsUrl` from a route that no longer exists
@@ -1232,7 +1236,8 @@ async fn the_backup_goldens_match() {
 /// the console's level saved with the host settings and read back, and
 /// the deprecated `CheckForFinishedDownload` run as the refresh of the
 /// downloads. The warning it logs is the series side's code, whose test
-/// reads it back from the log.
+/// reads it back from the log; the records of the clients that could not
+/// be reached carry their exception's type, as the original's.
 #[tokio::test]
 async fn the_events_goldens_match() {
     replay_list(
@@ -1249,9 +1254,9 @@ fn events_mode(name: &str) -> Mode {
         n if n.starts_with("config-host") => Mode::Exact(&["logLevel"]),
         n if n.starts_with("command-") => Mode::Exact(COMMAND_STARTING),
         // The page; its lines are what each program logged since it
-        // started, and this replay keeps none (the series side's test
-        // reads the warning back).
-        "log-warnings" => Mode::Exact(&["records", "totalRecords"]),
+        // started (the series side's test reads the warning back), and
+        // those with an exception are compared by their shape.
+        "log-warnings" => Mode::LogExceptions,
         _ => Mode::Exact(&[]),
     }
 }
@@ -1445,6 +1450,11 @@ async fn replay_list(list: &'static str, mode: fn(&str) -> Mode, excused_hub: &[
     // it, so the root folder is not empty and a movie's scan is not
     // skipped: the same here.
     std::fs::write(dirs.movies.join(".unarr-fixture"), "").expect("the marker");
+    // The recent lines, as the daemon's logging fills them.
+    let _logging = {
+        use tracing_subscriber::layer::SubscriberExt;
+        tracing::subscriber::set_default(tracing_subscriber::registry().with(state.logs().clone()))
+    };
     state.start_runtime().await.expect("the runtime");
     // The checks of the start, which the original ran five seconds in,
     // before the list reads the health: now, not five seconds from now.

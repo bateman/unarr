@@ -44,6 +44,85 @@ pub enum Mode {
     /// An iCalendar feed: every line but `DTSTAMP`, which is the instant
     /// the feed was written.
     Calendar,
+    /// A page of the log, whose lines are what each program logged: the
+    /// page `Exact` without its records, and the records that carry an
+    /// exception by their shape ([`log_exception_differences`]).
+    LogExceptions,
+}
+
+/// What the `log` records that carry an exception must have against the
+/// original's (issue #33): `exceptionType` next to `exception`, every
+/// time; and each download client's failure to give its queue, which
+/// the original logs as `Unable to retrieve queue and history items from
+/// <client>: …`, logged at the original's level with the original's
+/// keys and exception type. The messages are Unarr's own and are not
+/// compared.
+pub fn log_exception_differences(want: &Value, got: &Value) -> Vec<String> {
+    let records = |v: &Value| -> Vec<Value> { v["records"].as_array().cloned().unwrap_or_default() };
+    let with_exception = |v: &Value| -> Vec<Value> {
+        records(v)
+            .into_iter()
+            .filter(|r| r.get("exception").is_some())
+            .collect()
+    };
+    let keys = |r: &Value| -> BTreeSet<String> {
+        r.as_object()
+            .map(|m| m.keys().cloned().collect())
+            .unwrap_or_default()
+    };
+    let typed = |r: &Value| r["exceptionType"].as_str().is_some_and(|t| !t.is_empty());
+    let mut problems = Vec::new();
+    let (wanted, got_records) = (with_exception(want), with_exception(got));
+    if wanted.is_empty() {
+        problems.push("the recording holds no record with an exception".into());
+    }
+    for r in wanted.iter().filter(|r| !typed(r)) {
+        problems.push(format!("the recording has an exception without its type: {r}"));
+    }
+    for r in got_records.iter().filter(|r| !typed(r)) {
+        problems.push(format!("exception without exceptionType: {r}"));
+    }
+    const ORIGINAL: &str = "Unable to retrieve queue and history items from ";
+    const UNARR: &str = "unable to retrieve queue and history items";
+    let mut clients = 0;
+    for w in &wanted {
+        let Some((client, _)) = w["message"]
+            .as_str()
+            .and_then(|m| m.strip_prefix(ORIGINAL))
+            .and_then(|m| m.split_once(": "))
+        else {
+            continue;
+        };
+        clients += 1;
+        let named = format!(" client={client}");
+        let Some(g) = got_records.iter().find(|g| {
+            g["message"]
+                .as_str()
+                .is_some_and(|m| m.starts_with(UNARR) && m.ends_with(&named))
+        }) else {
+            problems.push(format!("no record with an exception for {client}'s queue"));
+            continue;
+        };
+        if keys(g) != keys(w) {
+            problems.push(format!(
+                "{client}'s queue: keys {:?} expected, {:?} got",
+                keys(w),
+                keys(g)
+            ));
+        }
+        for field in ["level", "exceptionType"] {
+            if g[field] != w[field] {
+                problems.push(format!(
+                    "{client}'s queue: {field} {} expected, {} got",
+                    w[field], g[field]
+                ));
+            }
+        }
+    }
+    if clients == 0 {
+        problems.push("the recording holds no client's failure to give its queue".into());
+    }
+    problems
 }
 
 /// A list in a fixed order, for `Mode::Multiset`.
@@ -437,6 +516,14 @@ pub fn compare(mode: Mode, want_body: &Value, got_body: &Value) -> Vec<String> {
             let want = sorted_list(normalize(&queued(want_body), ignore));
             let got = sorted_list(normalize(&queued(got_body), ignore));
             diff("", &want, &got, &mut problems);
+        }
+        Mode::LogExceptions => {
+            problems.extend(compare(
+                Mode::Exact(&["records", "totalRecords"]),
+                want_body,
+                got_body,
+            ));
+            problems.extend(log_exception_differences(want_body, got_body));
         }
         Mode::Calendar => {
             let lines = |v: &Value| -> Vec<String> {

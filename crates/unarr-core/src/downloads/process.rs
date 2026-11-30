@@ -209,8 +209,8 @@ async fn process_internal(
             tracing::debug!(title = remote.release.title, indexer = remote.release.indexer, error = %m, "failed to send release to download client, storing until later");
             Ok(ProcessedResult::Failed)
         }
-        Err(GrabError::Client(ClientError::Unavailable(m) | ClientError::Authentication(m))) => {
-            tracing::debug!(title = remote.release.title, indexer = remote.release.indexer, error = %m, "failed to send release to download client, storing until later");
+        Err(GrabError::Client(e @ (ClientError::Unavailable(_) | ClientError::Authentication(_)))) => {
+            tracing::debug!(title = remote.release.title, indexer = remote.release.indexer, error = %e.message(), exception_type = e.exception_type(), "failed to send release to download client, storing until later");
             Ok(ProcessedResult::Failed)
         }
         // The original catches whatever the grab throws and goes on to
@@ -221,7 +221,7 @@ async fn process_internal(
             Ok(ProcessedResult::Skipped)
         }
         Err(e) => {
-            tracing::warn!(title = remote.release.title, indexer = remote.release.indexer, error = %e.exception(), "couldn't add release to download queue");
+            tracing::warn!(title = remote.release.title, indexer = remote.release.indexer, error = %e.exception(), exception_type = e.exception_type(), "couldn't add release to download queue");
             Ok(ProcessedResult::Skipped)
         }
     }

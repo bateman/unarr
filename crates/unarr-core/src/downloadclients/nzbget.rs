@@ -14,8 +14,9 @@ use super::settings::NzbgetSettings;
 use super::version::Version;
 use super::GrabRequest;
 use super::{
-    build_base_url, combine_path, download, http_error_message, is_localhost, remote_path, transport_message,
-    Client, ClientError, ClientResult, DownloadClientInfo, DownloadClientItem, DownloadItemStatus,
+    build_base_url, combine_path, download, http_error_message, http_request_error, is_localhost,
+    remote_path, transport_message, Client, ClientError, ClientResult, DownloadClientInfo,
+    DownloadClientItem, DownloadItemStatus,
 };
 use crate::validation::ValidationFailure;
 
@@ -132,16 +133,19 @@ impl<'a> Nzbget<'a> {
         if !s.username.is_empty() || !s.password.is_empty() {
             request = request.basic_auth(&s.username, Some(&s.password));
         }
-        // Sonarr's proxy wraps a connection failure; Radarr's catches the
-        // older exception type only, so the runtime's own message gets out.
+        // Sonarr's proxy wraps the runtime's `HttpRequestException`;
+        // Radarr's catches the `WebException` of a timeout or of a broken
+        // answer only, so the runtime's own exception gets out.
         let unavailable = |e: &reqwest::Error| {
-            if s.app == super::RADARR {
-                ClientError::Unavailable(transport_message(e))
-            } else {
-                ClientError::Unavailable(format!("Unable to connect to NzbGet. {}", transport_message(e)))
-            }
+            ClientError::Unavailable(format!("Unable to connect to NzbGet. {}", transport_message(e)))
         };
-        let response = request.send().await.map_err(|e| unavailable(&e))?;
+        let response = request.send().await.map_err(|e| {
+            if s.app == super::RADARR {
+                http_request_error(&e, || unavailable(&e))
+            } else {
+                unavailable(&e)
+            }
+        })?;
         let status = response.status();
         if status == reqwest::StatusCode::UNAUTHORIZED {
             return Err(ClientError::Authentication(
@@ -498,7 +502,7 @@ impl<'a> Nzbget<'a> {
                 if e.message().to_ascii_lowercase().contains("authentication failed") {
                     Some(ValidationFailure::error("Username", "Authentication Failure"))
                 } else {
-                    tracing::error!(error = %e, "unable to connect to NZBGet");
+                    tracing::error!(error = %e, exception_type = e.exception_type(), "unable to connect to NZBGet");
                     Some(ValidationFailure::error(
                         "Host",
                         &format!("Unable to connect to {NAME}"),

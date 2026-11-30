@@ -50,6 +50,17 @@ impl GrabError {
             e => e.to_string(),
         }
     }
+
+    /// The .NET type of the original's exception, where one is known: a
+    /// missing client and a release unavailable or blocked have more than
+    /// one, and an error past the client has none.
+    pub fn exception_type(&self) -> Option<&'static str> {
+        match self {
+            GrabError::Client(e) => Some(e.exception_type()),
+            GrabError::ReleaseDownload(_) => Some("NzbDrone.Core.Exceptions.ReleaseDownloadException"),
+            GrabError::NoClient(_) | GrabError::ReleaseUnavailable(_) | GrabError::Other(_) => None,
+        }
+    }
 }
 
 impl std::fmt::Display for GrabError {

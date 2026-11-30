@@ -50,7 +50,7 @@ pub async fn refresh(downloads: &MovieDownloads, now: DateTime<Utc>) -> anyhow::
             }
             Err(e) => {
                 clients.record_failure(definition.id, now).await;
-                tracing::warn!(client = %definition.name, error = %e.exception(), "unable to retrieve queue and history items");
+                tracing::warn!(client = %definition.name, error = %e.exception(), exception_type = e.exception_type(), "unable to retrieve queue and history items");
             }
         }
     }

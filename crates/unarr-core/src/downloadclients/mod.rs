@@ -326,6 +326,12 @@ pub enum ClientError {
     /// its inner `HttpException` (`HTTP request failed: [409:Conflict]
     /// ...`), which the originals log and answer as the description.
     Http { message: String, cause: String },
+    /// The runtime's `HttpRequestException`, which the original lets out
+    /// of the client as is because its proxy catches only `WebException`
+    /// there (qBittorrent's, Radarr's NZBGet, Transmission): a name that
+    /// does not resolve or a connection refused, with the runtime's
+    /// message (`Name or service not known (host:port)`).
+    HttpRequest(String),
 }
 
 impl ClientError {
@@ -336,7 +342,29 @@ impl ClientError {
             | ClientError::Rejected(m)
             | ClientError::NotSupported(m)
             | ClientError::Other(m)
+            | ClientError::HttpRequest(m)
             | ClientError::Http { message: m, .. } => m,
+        }
+    }
+
+    /// The full name of the .NET type the original's exception has, which
+    /// its log records carry as `exceptionType`.
+    pub fn exception_type(&self) -> &'static str {
+        match self {
+            ClientError::Authentication(_) => {
+                "NzbDrone.Core.Download.Clients.DownloadClientAuthenticationException"
+            }
+            ClientError::Unavailable(_) => {
+                "NzbDrone.Core.Download.Clients.DownloadClientUnavailableException"
+            }
+            ClientError::Rejected(_) => {
+                "NzbDrone.Core.Download.Clients.DownloadClientRejectedReleaseException"
+            }
+            ClientError::NotSupported(_) => "System.NotSupportedException",
+            ClientError::Other(_) | ClientError::Http { .. } => {
+                "NzbDrone.Core.Download.Clients.DownloadClientException"
+            }
+            ClientError::HttpRequest(_) => "System.Net.Http.HttpRequestException",
         }
     }
 
@@ -643,6 +671,19 @@ pub fn is_localhost(host: &str) -> bool {
     host == "127.0.0.1" || host.eq_ignore_ascii_case("localhost")
 }
 
+/// The runtime's error as the original's proxy sees it: its own
+/// `HttpRequestException`, let out with the runtime's message
+/// ([`ClientError::HttpRequest`]), unless it is a timeout, which the
+/// originals' dispatcher turns into a `WebException` the proxy catches
+/// (`caught`).
+pub fn http_request_error(e: &reqwest::Error, caught: impl FnOnce() -> ClientError) -> ClientError {
+    if e.is_timeout() {
+        caught()
+    } else {
+        ClientError::HttpRequest(transport_message(e))
+    }
+}
+
 /// The innermost cause of a transport error, the way the originals' messages
 /// carry the socket error ("Connection refused (127.0.0.1:1)").
 pub fn transport_message(e: &reqwest::Error) -> String {
@@ -753,6 +794,157 @@ pub(crate) fn flag(v: &Value, key: &str, default: bool) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A port nothing listens on: the connection is refused.
+    fn refused_port() -> u16 {
+        std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port()
+    }
+
+    /// A client nothing answers for fails with the exception the original
+    /// lets out of it (issue #33): the runtime's `HttpRequestException`
+    /// where its proxy catches `WebException` only (qBittorrent, Radarr's
+    /// NZBGet, Transmission), its own exception where it wraps it
+    /// (Sonarr's NZBGet, SABnzbd).
+    #[tokio::test]
+    async fn an_unreachable_client_fails_with_the_originals_exception_type() {
+        let port = refused_port();
+        let endpoint = format!("127.0.0.1:{port}");
+        let refused = format!("Connection refused ({endpoint})");
+        let context = ClientContext::new(crate::http::build(std::time::Duration::from_secs(5)), Utc::now());
+        let cases: Vec<(&str, ClientKind, ClientSettings, &str, String)> = vec![
+            {
+                let mut s = QBittorrentSettings::defaults(SONARR);
+                (s.host, s.port) = ("127.0.0.1".into(), port as i64);
+                (s.username, s.password) = ("admin".into(), "secret".into());
+                let t = "System.Net.Http.HttpRequestException";
+                (
+                    "Sonarr qBittorrent",
+                    ClientKind::QBittorrent,
+                    ClientSettings::QBittorrent(s),
+                    t,
+                    refused.clone(),
+                )
+            },
+            {
+                let mut s = QBittorrentSettings::defaults(RADARR);
+                (s.host, s.port) = ("127.0.0.1".into(), port as i64);
+                let t = "System.Net.Http.HttpRequestException";
+                (
+                    "Radarr qBittorrent",
+                    ClientKind::QBittorrent,
+                    ClientSettings::QBittorrent(s),
+                    t,
+                    refused.clone(),
+                )
+            },
+            {
+                let mut s = NzbgetSettings::defaults(RADARR);
+                (s.host, s.port) = ("127.0.0.1".into(), port as i64);
+                let t = "System.Net.Http.HttpRequestException";
+                (
+                    "Radarr NZBGet",
+                    ClientKind::Nzbget,
+                    ClientSettings::Nzbget(s),
+                    t,
+                    refused.clone(),
+                )
+            },
+            {
+                let mut s = NzbgetSettings::defaults(SONARR);
+                (s.host, s.port) = ("127.0.0.1".into(), port as i64);
+                let t = "NzbDrone.Core.Download.Clients.DownloadClientUnavailableException";
+                let m = format!("Unable to connect to NzbGet. {refused}");
+                (
+                    "Sonarr NZBGet",
+                    ClientKind::Nzbget,
+                    ClientSettings::Nzbget(s),
+                    t,
+                    m,
+                )
+            },
+            {
+                let mut s = TransmissionSettings::defaults(SONARR);
+                (s.host, s.port) = ("127.0.0.1".into(), port as i64);
+                let t = "System.Net.Http.HttpRequestException";
+                (
+                    "Transmission",
+                    ClientKind::Transmission,
+                    ClientSettings::Transmission(s),
+                    t,
+                    refused.clone(),
+                )
+            },
+            {
+                let mut s = SabnzbdSettings::defaults(RADARR);
+                (s.host, s.port) = ("127.0.0.1".into(), port as i64);
+                s.api_key = "0123456789abcdef".into();
+                let t = "NzbDrone.Core.Download.Clients.DownloadClientUnavailableException";
+                let m = format!("Unable to connect to SABnzbd, {refused}");
+                ("SABnzbd", ClientKind::Sabnzbd, ClientSettings::Sabnzbd(s), t, m)
+            },
+        ];
+        for (what, kind, settings, exception_type, message) in cases {
+            let definition = DownloadClientDefinition {
+                id: 1,
+                name: what.into(),
+                kind,
+                enable: true,
+                priority: 1,
+                remove_completed_downloads: true,
+                remove_failed_downloads: true,
+                tags: vec![],
+                settings,
+            };
+            let e = Client::new(&definition, &context).items().await.unwrap_err();
+            assert_eq!((what, e.exception_type()), (what, exception_type), "{e:?}");
+            assert_eq!((what, e.message()), (what, message.as_str()), "{e:?}");
+        }
+    }
+
+    /// Each error has the full name of the original's exception type.
+    #[test]
+    fn each_error_names_the_originals_exception_type() {
+        let clients = "NzbDrone.Core.Download.Clients";
+        for (e, want) in [
+            (
+                ClientError::Authentication(String::new()),
+                format!("{clients}.DownloadClientAuthenticationException"),
+            ),
+            (
+                ClientError::Unavailable(String::new()),
+                format!("{clients}.DownloadClientUnavailableException"),
+            ),
+            (
+                ClientError::Rejected(String::new()),
+                format!("{clients}.DownloadClientRejectedReleaseException"),
+            ),
+            (
+                ClientError::NotSupported(String::new()),
+                "System.NotSupportedException".into(),
+            ),
+            (
+                ClientError::Other(String::new()),
+                format!("{clients}.DownloadClientException"),
+            ),
+            (
+                ClientError::Http {
+                    message: String::new(),
+                    cause: String::new(),
+                },
+                format!("{clients}.DownloadClientException"),
+            ),
+            (
+                ClientError::HttpRequest(String::new()),
+                "System.Net.Http.HttpRequestException".into(),
+            ),
+        ] {
+            assert_eq!(e.exception_type(), want);
+        }
+    }
 
     #[test]
     fn time_left_is_clamped_to_what_a_date_can_take() {
