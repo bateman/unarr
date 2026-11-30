@@ -130,7 +130,7 @@ bump-radarr: ## Bump upstream/radarr.pin to the triage's target and record again
 # The workflow `upstream` (.github/workflows/upstream.yml; upstream/README.md, "The workflow: up to the
 # draft PR"). UPSTREAM_SCHEDULED: the personalities its weekly run follows; a manual start runs any.
 # The target and the event come from the environment (TARGET, EVENT) and reach the script quoted.
-UPSTREAM_SCHEDULED ?= radarr
+UPSTREAM_SCHEDULED ?= radarr sonarr
 UPSTREAM_OUT = $(or $(UNARR_CACHE),.cache)/upstream-workflow
 UPSTREAM_WORK = $(or $(UNARR_CACHE),.cache)/bump
 UPSTREAM_WORKFLOW = python3 -I scripts/upstream-workflow.py
