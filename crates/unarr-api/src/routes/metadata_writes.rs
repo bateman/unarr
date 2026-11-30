@@ -193,9 +193,9 @@ const START_ORDER: &[&str] = &[
     "KometaMetadata",
 ];
 
-/// `ProviderFactory.RemoveMissingImplementations` then
-/// `MetadataFactory.InitializeProviders`, at every start: a stored consumer
-/// the application no longer has is deleted (Radarr 7's Kometa); each
+/// `MetadataFactory.InitializeProviders`, at every start, after
+/// [`crate::routes::providers::remove_missing_implementations`] took out a
+/// stored consumer the application no longer has (Radarr 7's Kometa): each
 /// consumer it knows and the table lacks is inserted, disabled, named as
 /// its implementation and with its default settings. A database started
 /// from nothing gets all of them; one where a consumer was deleted gets it
@@ -207,15 +207,6 @@ pub fn insert_missing_consumers(
     let mut known: Vec<&'static Value> = schemas::all(personality, SchemaKind::Provider(KIND))
         .iter()
         .collect();
-    for stored in store::providers::list_providers(conn, KIND)? {
-        let has_it = known
-            .iter()
-            .any(|schema| schema["implementation"].as_str() == Some(stored.implementation.as_str()));
-        if !has_it {
-            tracing::warn!("Removing {}", stored.name);
-            store::providers::delete_provider(conn, KIND, stored.id)?;
-        }
-    }
     let existing = store::providers::list_providers(conn, KIND)?;
     let place = |schema: &Value| {
         let implementation = schema["implementation"].as_str().unwrap_or("");
@@ -299,6 +290,7 @@ mod tests {
                     attributes: json!({"enable": true}),
                 };
                 store::providers::insert_provider(conn, &kometa)?;
+                crate::routes::providers::remove_missing_implementations(conn, personality)?;
                 insert_missing_consumers(conn, personality)?;
                 let stored = store::providers::list_providers(conn, KIND)?;
                 assert_eq!(

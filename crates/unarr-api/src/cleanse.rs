@@ -141,11 +141,21 @@ static RULES: LazyLock<Vec<Rule>> = LazyLock::new(|| {
             &["x-plex-"],
             r"(?im)(?<=\?|&)(X-Plex-Client-Identifier|X-Plex-Token)=(?<secret>[^&=]+?)(?= |&|$)",
         ),
-        // Notifiarr
-        rule(
-            &["/notification/sonarr/"],
-            r"(?i)api/v[0-9]/notification/sonarr/(?<secret>[\w-]+)",
-        ),
+        // Notifiarr: each original's rule names its own path.
+        Rule {
+            only: Some(Personality::Sonarr),
+            ..rule(
+                &["/notification/sonarr/"],
+                r"(?i)api/v[0-9]/notification/sonarr/(?<secret>[\w-]+)",
+            )
+        },
+        Rule {
+            only: Some(Personality::Radarr),
+            ..rule(
+                &["/notification/radarr/"],
+                r"(?i)api/v[0-9]/notification/radarr/(?<secret>[\w-]+)",
+            )
+        },
         // Discord
         rule(
             &["/api/webhooks/"],
@@ -374,8 +384,6 @@ mod tests {
             r#"tracker":"https://xxx.yyy/announce/9pr04sg601233210IMAveQL2tyu8xyui"}"#,
             r#"tracker":"https://xxx.yyy/announce.php?passkey=9pr04sg601233210IMAveQL2tyu8xyui"}"#,
             r#"tracker":"http://xxx.yyy/announce.php?passkey=9pr04sg601233210IMAveQL2tyu8xyui","info":"http://xxx.yyy/info?a=b""#,
-            // Notifiarr
-            r#"https://xxx.yyy/api/v1/notification/sonarr/9pr04sg6-0123-3210-imav-eql2tyu8xyui"#,
             // Discord
             r#"https://discord.com/api/webhooks/mySecret"#,
             r#"https://discord.com/api/webhooks/mySecret/01233210"#,
@@ -388,6 +396,26 @@ mod tests {
             for secret in ["mySecret", "123%@%_@!#^#@", "01233210"] {
                 assert!(!cleansed.contains(secret), "{case}\n-> {cleansed}");
             }
+        }
+    }
+
+    /// The Notifiarr case of each original's fixture: each removes the key
+    /// from its own path (issue #38).
+    #[test]
+    fn a_notifiarr_key_goes_from_each_personality_path() {
+        for (personality, own, other) in [
+            (Personality::Sonarr, "sonarr", "radarr"),
+            (Personality::Radarr, "radarr", "sonarr"),
+        ] {
+            let case =
+                format!("https://xxx.yyy/api/v1/notification/{own}/9pr04sg6-0123-3210-imav-eql2tyu8xyui");
+            assert_eq!(
+                cleanse_for(Some(personality), &case),
+                format!("https://xxx.yyy/api/v1/notification/{own}/(removed)")
+            );
+            // The other original's path is not one this original knows.
+            let foreign = case.replace(own, other);
+            assert_eq!(cleanse_for(Some(personality), &foreign), foreign);
         }
     }
 

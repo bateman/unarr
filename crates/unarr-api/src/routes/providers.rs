@@ -469,9 +469,92 @@ pub async fn metadata_test_all(State(state): State<AppState>) -> ApiResult<Json<
     ))
 }
 
+/// `ProviderFactory.RemoveMissingImplementations`, at every start and for
+/// every kind of provider (indexers, download clients, notifications,
+/// import lists, metadata consumers; issue #40): a stored provider whose
+/// implementation the personality's original no longer has is deleted,
+/// with a warning that names it. The implementation is compared without
+/// regard to case, as the original looks its type up. The recorded
+/// schemas list every implementation the original has: its `schema`
+/// endpoints list `GetDefaultDefinitions`, one per implementation, with
+/// no filter. Returns how many were removed.
+pub fn remove_missing_implementations(
+    conn: &rusqlite::Connection,
+    personality: unarr_core::Personality,
+) -> anyhow::Result<usize> {
+    let mut removed = 0;
+    for kind in unarr_core::model::ProviderKind::ALL {
+        let known = schemas::all(personality, SchemaKind::Provider(*kind));
+        for stored in unarr_core::store::providers::list_providers(conn, *kind)? {
+            let has_it = known.iter().any(|schema| {
+                schema["implementation"]
+                    .as_str()
+                    .is_some_and(|i| i.eq_ignore_ascii_case(&stored.implementation))
+            });
+            if !has_it {
+                tracing::warn!("Removing {}", stored.name);
+                unarr_core::store::providers::delete_provider(conn, *kind, stored.id)?;
+                removed += 1;
+            }
+        }
+    }
+    Ok(removed)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// `RemoveMissingImplementations` for each kind of provider, as each
+    /// personality (issue #40): a stored provider with an implementation
+    /// the original does not have goes at the start; one it has stays,
+    /// whatever the case of its name.
+    #[test]
+    fn a_provider_whose_implementation_is_gone_is_removed_for_every_kind() {
+        for personality in [unarr_core::Personality::Sonarr, unarr_core::Personality::Radarr] {
+            let db = unarr_core::Db::open_in_memory_for(personality).unwrap();
+            db.call_blocking(move |conn| {
+                for kind in ProviderKind::ALL {
+                    let known = schemas::all(personality, SchemaKind::Provider(*kind))[0]["implementation"]
+                        .as_str()
+                        .unwrap()
+                        .to_string();
+                    for (id, implementation) in [
+                        (1, "GoneSinceThisRelease".to_string()),
+                        (2, known.to_ascii_lowercase()),
+                    ] {
+                        store::providers::insert_provider(
+                            conn,
+                            &Provider {
+                                kind: *kind,
+                                id,
+                                name: format!("{} {id}", kind.as_str()),
+                                implementation,
+                                config_contract: String::new(),
+                                settings: json!({}),
+                                tags: Vec::new(),
+                                attributes: json!({}),
+                            },
+                        )?;
+                    }
+                }
+                assert_eq!(
+                    remove_missing_implementations(conn, personality)?,
+                    ProviderKind::ALL.len()
+                );
+                for kind in ProviderKind::ALL {
+                    let left: Vec<i64> = store::providers::list_providers(conn, *kind)?
+                        .iter()
+                        .map(|p| p.id)
+                        .collect();
+                    assert_eq!(left, [2], "{personality:?} {kind:?}");
+                }
+                assert_eq!(remove_missing_implementations(conn, personality)?, 0);
+                Ok(())
+            })
+            .unwrap();
+        }
+    }
 
     #[test]
     fn renders_a_known_implementation_from_its_schema() {

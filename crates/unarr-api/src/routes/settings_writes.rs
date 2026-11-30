@@ -37,6 +37,73 @@ pub(crate) fn check(failures: Vec<ValidationFailure>) -> ApiResult<()> {
     }
 }
 
+/// Where in a request body the string value of `key` ends, as the JSON
+/// reader counts when it refuses that value.
+pub(crate) fn end_of_string_value(raw: &str, key: &str) -> usize {
+    let Some(at) = raw.find(&format!("\"{key}\"")) else {
+        return 0;
+    };
+    let after_key = at + key.len() + 2;
+    let Some(open) = raw[after_key..].find('"') else {
+        return 0;
+    };
+    let start = after_key + open + 1;
+    let mut escaped = false;
+    for (offset, c) in raw[start..].char_indices() {
+        match c {
+            '\\' if !escaped => escaped = true,
+            '"' if !escaped => return start + offset + 1,
+            _ => escaped = false,
+        }
+    }
+    0
+}
+
+/// A JSON body read as `Json<Value>` reads it, the same refusals
+/// included, with its text kept: where model binding stops in it is part
+/// of what the originals answer when they cannot read a value.
+pub struct JsonWithText(pub Value, pub String);
+
+impl<S: Send + Sync> axum::extract::FromRequest<S> for JsonWithText {
+    type Rejection = Response;
+
+    async fn from_request(request: axum::extract::Request, state: &S) -> Result<Self, Response> {
+        let (parts, body) = request.into_parts();
+        let bytes =
+            axum::body::Bytes::from_request(axum::extract::Request::from_parts(parts.clone(), body), state)
+                .await
+                .map_err(IntoResponse::into_response)?;
+        let text = String::from_utf8_lossy(&bytes).into_owned();
+        let request = axum::extract::Request::from_parts(parts, axum::body::Body::from(bytes));
+        let Json(value) = Json::<Value>::from_request(request, state)
+            .await
+            .map_err(IntoResponse::into_response)?;
+        Ok(JsonWithText(value, text))
+    }
+}
+
+/// What model binding answers for an enumeration's name it does not know:
+/// `type` is the .NET type the original reads `key` into.
+pub(crate) fn unknown_enum_name(
+    personality: unarr_core::Personality,
+    raw: &str,
+    key: &str,
+    type_name: &str,
+) -> Response {
+    let document = match personality {
+        unarr_core::Personality::Radarr => crate::error::BAD_REQUEST_TYPE_RFC9110,
+        _ => crate::error::BAD_REQUEST_TYPE_RFC7231,
+    };
+    let position = end_of_string_value(raw, key);
+    crate::error::validation_problem(
+        document,
+        "application/problem+json; charset=utf-8",
+        json!({format!("$.{key}"): [format!(
+            "The JSON value could not be converted to {type_name}. Path: $.{key} | LineNumber: 0 | BytePositionInLine: {position}."
+        )]}),
+    )
+}
+
 /// `'X' must be greater than or equal to 'n'.`
 pub(crate) fn at_least(property: &str, value: i64, min: i64) -> Option<ValidationFailure> {
     (value < min).then(|| {
@@ -872,9 +939,175 @@ async fn ssl_key_path_failures(path: &str) -> Vec<ValidationFailure> {
     failures
 }
 
+/// What .NET makes of a certificate file, as far as the originals'
+/// validators tell the kinds apart.
+#[derive(Debug, PartialEq, Eq)]
+enum CertificateFile {
+    /// A PEM `CERTIFICATE` block.
+    Pem,
+    /// A DER certificate: a BER sequence that is not PKCS#12.
+    Der,
+    /// PKCS#12 (`.pfx`): a sequence whose first member is the version.
+    Pkcs12,
+    /// Neither: `ReadAllBytesIfBerSequence` throws "ASN1 corrupted data.".
+    Unreadable,
+}
+
+/// What the certificate validators read of a file: its first MiB, enough
+/// for any certificate or key, so that a path to a large file by mistake
+/// (a video) is not loaded into memory whole. Empty when unreadable.
+const CERTIFICATE_READ_LIMIT: u64 = 1024 * 1024;
+
+async fn read_head(path: &str) -> Vec<u8> {
+    use tokio::io::AsyncReadExt;
+    let mut bytes = Vec::new();
+    if let Ok(file) = tokio::fs::File::open(path).await {
+        let _ = file.take(CERTIFICATE_READ_LIMIT).read_to_end(&mut bytes).await;
+    }
+    bytes
+}
+
+fn certificate_file(bytes: &[u8]) -> CertificateFile {
+    if String::from_utf8_lossy(bytes).contains("-----BEGIN CERTIFICATE-----") {
+        return CertificateFile::Pem;
+    }
+    if bytes.first() != Some(&0x30) {
+        return CertificateFile::Unreadable;
+    }
+    // The length after the sequence's tag: one byte, or 0x8n and n bytes.
+    let at = match bytes.get(1) {
+        Some(len) if len & 0x80 == 0 => 2,
+        Some(len) => 2 + (len & 0x7f) as usize,
+        None => return CertificateFile::Unreadable,
+    };
+    match bytes.get(at) {
+        Some(0x02) => CertificateFile::Pkcs12,
+        Some(_) => CertificateFile::Der,
+        None => CertificateFile::Unreadable,
+    }
+}
+
+/// The originals' rules for `SslCertPath` when SSL is on (issue #36),
+/// one after the other until one fails (`CascadeMode.Stop`): not empty, a
+/// valid path, a file that exists, a certificate .NET can load. What the
+/// last one answers was recorded on both pins:
+///
+/// - Sonarr loads the file with `new X509Certificate2(path, password)`: a
+///   PEM or DER certificate, or PKCS#12; anything else is "ASN1 corrupted
+///   data.".
+/// - Radarr 7 loads it with its key (`SslCertificateLoader`): a PEM
+///   certificate needs a PEM private key, in `SslKeyPath` or in the same
+///   file; a DER one is refused; a file that is neither a certificate nor
+///   a BER sequence makes its validator throw, a 500.
+///
+/// Not checked here: the password of a PKCS#12 file and whether a key
+/// matches its certificate. Unarr serves no HTTPS and loads neither.
+async fn ssl_cert_path_failures(
+    personality: unarr_core::Personality,
+    body: &Value,
+) -> ApiResult<Vec<ValidationFailure>> {
+    if !body.get("enableSsl").and_then(Value::as_bool).unwrap_or(false) {
+        return Ok(Vec::new());
+    }
+    let path = text(body, "sslCertPath");
+    if path.trim().is_empty() {
+        return Ok(vec![ValidationFailure::not_empty("SslCertPath", json!(path))]);
+    }
+    if !path.starts_with('/') || path.contains('\0') {
+        let mut f = rule(
+            "SslCertPath",
+            "PathValidator",
+            &format!("Invalid Path: '{path}'"),
+            json!(path),
+        );
+        f.placeholders = vec![("path".into(), json!(path))];
+        return Ok(vec![f]);
+    }
+    if !tokio::fs::metadata(&path).await.is_ok_and(|m| m.is_file()) {
+        let mut f = rule(
+            "SslCertPath",
+            "FileExistsValidator",
+            &format!("File '{path}' does not exist"),
+            json!(path),
+        );
+        f.placeholders = vec![("file".into(), json!(path))];
+        return Ok(vec![f]);
+    }
+    let bytes = read_head(&path).await;
+    let kind = certificate_file(&bytes);
+    let refused = |password_or_key: Option<&str>, message: &str| {
+        let mut f = rule(
+            "SslCertPath",
+            "CertificateValidator",
+            &format!(
+                "Invalid SSL certificate file or {}. {message}",
+                password_or_key.unwrap_or("password")
+            ),
+            json!(path),
+        );
+        f.placeholders = password_or_key
+            .map(|p| ("passwordOrKey".to_string(), json!(p)))
+            .into_iter()
+            .chain([("message".to_string(), json!(message))])
+            .collect();
+        f
+    };
+    const CORRUPTED: &str = "ASN1 corrupted data.";
+    let radarr = personality == unarr_core::Personality::Radarr;
+    Ok(match kind {
+        CertificateFile::Unreadable if radarr => {
+            return Err(ApiError::ServerException {
+                message: CORRUPTED.into(),
+                exception: "System.Security.Cryptography.CryptographicException".into(),
+            })
+        }
+        CertificateFile::Unreadable => vec![refused(None, CORRUPTED)],
+        CertificateFile::Der if radarr => vec![refused(
+            Some("key"),
+            "The certificate contents do not contain a PEM with a CERTIFICATE label, or the content is malformed.",
+        )],
+        CertificateFile::Pem if radarr => {
+            let key_path = text(body, "sslKeyPath");
+            let key = if key_path.trim().is_empty() {
+                bytes
+            } else {
+                read_head(&key_path).await
+            };
+            let key = String::from_utf8_lossy(&key);
+            if key.contains("-----BEGIN ") && key.contains("PRIVATE KEY-----") {
+                Vec::new()
+            } else {
+                vec![refused(
+                    Some("key"),
+                    "The key contents do not contain a PEM, the content is malformed, or the key does not match the certificate.",
+                )]
+            }
+        }
+        _ => Vec::new(),
+    })
+}
+
 /// `PUT /config/host/{id}`.
-pub async fn host(State(state): State<AppState>, Json(body): Json<Value>) -> ApiResult<Response> {
+pub async fn host(
+    State(state): State<AppState>,
+    JsonWithText(body, raw): JsonWithText,
+) -> ApiResult<Response> {
     object(&body)?;
+    // An enumeration: a name the original's type does not have is refused
+    // by model binding, before the controller is reached. Sonarr's pin has
+    // no `DisabledForLocalhost` (issue #35).
+    if let Some(required) = body.get("authenticationRequired").and_then(Value::as_str) {
+        let known = unarr_core::config::AuthenticationRequired::parse(required)
+            .is_some_and(|r| r.offered_by(state.personality()));
+        if !known {
+            return Ok(unknown_enum_name(
+                state.personality(),
+                &raw,
+                "authenticationRequired",
+                "NzbDrone.Core.Authentication.AuthenticationRequiredType",
+            ));
+        }
+    }
     let mut failures = Vec::new();
     let port = int(&body, "port");
     failures.extend(between("Port", port, 1, 65535));
@@ -966,6 +1199,7 @@ pub async fn host(State(state): State<AppState>, Json(body): Json<Value>) -> Api
     if body.get("enableSsl").and_then(Value::as_bool).unwrap_or(false) {
         failures.extend(between("SslPort", int(&body, "sslPort"), 1, 65535));
     }
+    failures.extend(ssl_cert_path_failures(state.personality(), &body).await?);
     let radarr = state.personality() == unarr_core::Personality::Radarr;
     if radarr {
         failures.extend(ssl_key_path_failures(&text(&body, "sslKeyPath")).await);
@@ -2688,6 +2922,20 @@ pub async fn quality_profile_schema(State(state): State<AppState>) -> ApiResult<
 
 #[cfg(test)]
 mod tests {
+    /// A file larger than the limit is read up to it, no further: a
+    /// certificate path pointing at a video by mistake costs one MiB.
+    #[tokio::test]
+    async fn a_certificate_file_is_read_up_to_its_limit() {
+        let path = std::env::temp_dir().join(format!("unarr-large-{}.bin", std::process::id()));
+        let file = std::fs::File::create(&path).unwrap();
+        file.set_len(CERTIFICATE_READ_LIMIT * 3).unwrap();
+        let head = super::read_head(&path.display().to_string()).await;
+        assert_eq!(head.len() as u64, CERTIFICATE_READ_LIMIT);
+        assert_eq!(super::certificate_file(&head), super::CertificateFile::Unreadable);
+        std::fs::remove_file(&path).ok();
+        assert!(super::read_head("/nowhere/at/all").await.is_empty());
+    }
+
     use super::*;
 
     #[test]

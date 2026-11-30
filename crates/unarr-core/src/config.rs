@@ -80,6 +80,13 @@ impl AuthenticationRequired {
         }
     }
 
+    /// Whether `personality`'s original has the value at its pin:
+    /// `DisabledForLocalhost` is Radarr 7's; Sonarr 4.0.20.3014's
+    /// `AuthenticationRequiredType` has only the other two.
+    pub fn offered_by(self, personality: crate::Personality) -> bool {
+        self != AuthenticationRequired::DisabledForLocalhost || personality == crate::Personality::Radarr
+    }
+
     pub fn parse(s: &str) -> Option<Self> {
         Some(match s.trim().to_ascii_lowercase().as_str() {
             "enabled" => AuthenticationRequired::Enabled,

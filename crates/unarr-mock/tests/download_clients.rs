@@ -257,11 +257,14 @@ async fn usenet_clients_take_an_nzb_and_report_it_through_the_queue() {
         assert_eq!(items[0].output_path.as_deref(), Some(completed));
         assert_eq!(items[0].remaining_size, 0);
         if kind == ClientKind::Nzbget {
-            // Each status fills its own token, the script's included: Radarr 7
-            // stopped leaving `{scriptStatus}` in the message.
+            // Each status fills its own token but the script's: the client
+            // is Sonarr's, whose pin leaves `{scriptStatus}` in the message
+            // (issue #34; Radarr 7 fills it, `nzbget.rs` tests both).
             let message = items[0].message.as_deref().unwrap_or_default();
-            assert!(message.contains("Script Status: NONE"), "{message}");
-            assert!(!message.contains('{'), "{message}");
+            assert_eq!(
+                message,
+                "PAR Status: SUCCESS - Unpack Status: SUCCESS - Move Status: SUCCESS - Script Status: {scriptStatus} - Delete Status: NONE - Mark Status: NONE"
+            );
         }
         client.remove(&items[0], false).await.unwrap();
         assert!(client.items().await.unwrap().is_empty());

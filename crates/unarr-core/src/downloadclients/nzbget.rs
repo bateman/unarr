@@ -376,10 +376,7 @@ impl<'a> Nzbget<'a> {
             item.total_size = make_i64(h.file_size_hi, h.file_size_lo);
             item.output_path = Some(self.client.context.remap(&self.settings.host, dir));
             item.category = Some(h.category.clone());
-            item.message = Some(format!(
-                "PAR Status: {} - Unpack Status: {} - Move Status: {} - Script Status: {} - Delete Status: {} - Mark Status: {}",
-                h.par_status, h.unpack_status, h.move_status, h.script_status, h.delete_status, h.mark_status
-            ));
+            item.message = Some(history_message(&self.settings.app, &h));
             item.status = DownloadItemStatus::Completed;
             item.remaining_time = Some(Duration::zero());
             item.can_move_files = true;
@@ -577,9 +574,45 @@ pub fn pin_drone_ids(ids: &[&str]) {
     pinned.extend(ids.iter().map(|s| s.to_string()));
 }
 
+/// `NzbgetHistoryItemMessage`, filled as each original fills it. Sonarr's
+/// pin hands the script status in under `scriptStaus`, a name the text
+/// does not have, so `{scriptStatus}` stays as it is written (issue #34);
+/// Radarr 7 fills it.
+fn history_message(app: &super::App, h: &NzbgetHistoryItem) -> String {
+    let script_status = if *app == super::RADARR {
+        h.script_status.as_str()
+    } else {
+        "{scriptStatus}"
+    };
+    format!(
+        "PAR Status: {} - Unpack Status: {} - Move Status: {} - Script Status: {} - Delete Status: {} - Mark Status: {}",
+        h.par_status, h.unpack_status, h.move_status, script_status, h.delete_status, h.mark_status
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The history item's message as each original writes it (issue #34).
+    #[test]
+    fn the_history_message_fills_the_script_status_as_radarr_only() {
+        let item: NzbgetHistoryItem = serde_json::from_str(
+            r#"{"ID": 41, "Name": "Other.S02E05-XYZ", "Category": "tv", "ParStatus": "SUCCESS",
+                "UnpackStatus": "SUCCESS", "MoveStatus": "SUCCESS", "ScriptStatus": "FAILURE",
+                "DeleteStatus": "NONE", "MarkStatus": "NONE", "DestDir": "/downloads/tv/Other",
+                "FinalDir": "", "Parameters": []}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            history_message(&super::super::SONARR, &item),
+            "PAR Status: SUCCESS - Unpack Status: SUCCESS - Move Status: SUCCESS - Script Status: {scriptStatus} - Delete Status: NONE - Mark Status: NONE"
+        );
+        assert_eq!(
+            history_message(&super::super::RADARR, &item),
+            "PAR Status: SUCCESS - Unpack Status: SUCCESS - Move Status: SUCCESS - Script Status: FAILURE - Delete Status: NONE - Mark Status: NONE"
+        );
+    }
 
     /// `XmlRpc.cpp` writes `NZBID`, `NZBName` and `ID`; a JSON reader that
     /// matched case-insensitively would not notice, serde does.

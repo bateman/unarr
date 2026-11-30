@@ -403,28 +403,6 @@ const CERTIFICATION_COUNTRIES: &[&str] = &[
     "au", "br", "ca", "fr", "de", "gb", "in", "ie", "it", "nz", "ro", "es", "us",
 ];
 
-/// Where in a request body the string value of `key` ends, as the JSON
-/// reader counts when it refuses that value.
-fn end_of_string_value(raw: &str, key: &str) -> usize {
-    let Some(at) = raw.find(&format!("\"{key}\"")) else {
-        return 0;
-    };
-    let after_key = at + key.len() + 2;
-    let Some(open) = raw[after_key..].find('"') else {
-        return 0;
-    };
-    let start = after_key + open + 1;
-    let mut escaped = false;
-    for (offset, c) in raw[start..].char_indices() {
-        match c {
-            '\\' if !escaped => escaped = true,
-            '"' if !escaped => return start + offset + 1,
-            _ => escaped = false,
-        }
-    }
-    0
-}
-
 /// `PUT /config/metadata/{id}`.
 pub async fn metadata(State(state): State<AppState>, raw: axum::body::Bytes) -> ApiResult<Response> {
     let text_body = String::from_utf8_lossy(&raw).into_owned();
@@ -436,7 +414,8 @@ pub async fn metadata(State(state): State<AppState>, raw: axum::body::Bytes) -> 
     // before the controller is reached.
     if let Some(country) = body["certificationCountry"].as_str() {
         if !CERTIFICATION_COUNTRIES.contains(&country.to_ascii_lowercase().as_str()) {
-            let position = end_of_string_value(&text_body, "certificationCountry");
+            let position =
+                super::super::settings_writes::end_of_string_value(&text_body, "certificationCountry");
             return Ok(crate::error::validation_problem(
                 crate::error::BAD_REQUEST_TYPE_RFC9110,
                 "application/problem+json; charset=utf-8",

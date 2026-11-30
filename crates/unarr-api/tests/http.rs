@@ -2197,6 +2197,74 @@ async fn radarr_asks_no_credentials_of_localhost_when_so_set() {
     }
 }
 
+/// `DisabledForLocalhost` is Radarr 7's (issue #35): Radarr takes it;
+/// Sonarr's pin has no such value, and its model binding refuses the name
+/// before the controller is reached.
+#[tokio::test]
+async fn sonarr_refuses_disabled_for_localhost_and_radarr_takes_it() {
+    let radarr = app_edited(Personality::Radarr, "", |_| {});
+    let (status, answer) = put_host(&radarr, |b| {
+        b["authenticationRequired"] = serde_json::json!("disabledForLocalhost");
+        b["allowedHosts"] = serde_json::json!("unarr.local");
+    })
+    .await;
+    assert_eq!(status, StatusCode::ACCEPTED, "{answer}");
+    assert_eq!(answer["authenticationRequired"], "disabledForLocalhost");
+
+    let sonarr = app_edited(Personality::Sonarr, "", |_| {});
+    let (_, _, current) = ask(&sonarr, "GET", "/api/v3/config/host", &[("X-Api-Key", KEY)], "").await;
+    let mut body: serde_json::Value = serde_json::from_slice(&current).unwrap();
+    body["allowedHosts"] = serde_json::json!("unarr.local");
+    body["authenticationRequired"] = serde_json::json!("disabledForLocalhost");
+    let text = body.to_string();
+    let end = text.find("\"disabledForLocalhost\"").unwrap() + "\"disabledForLocalhost\"".len();
+    let text: &'static str = Box::leak(text.into_boxed_str());
+    let json = [("X-Api-Key", KEY), ("Content-Type", "application/json")];
+    let (status, headers, answer) = ask(&sonarr, "PUT", "/api/v3/config/host/1", &json, text).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(
+        header(&headers, "content-type"),
+        Some("application/problem+json; charset=utf-8")
+    );
+    let answer: serde_json::Value = serde_json::from_slice(&answer).unwrap();
+    assert_eq!(
+        answer["type"],
+        "https://tools.ietf.org/html/rfc7231#section-6.5.1"
+    );
+    assert_eq!(
+        answer["errors"]["$.authenticationRequired"][0],
+        format!(
+            "The JSON value could not be converted to NzbDrone.Core.Authentication.AuthenticationRequiredType. Path: $.authenticationRequired | LineNumber: 0 | BytePositionInLine: {end}."
+        )
+    );
+    let (status, answer) = put_host(&sonarr, |b| {
+        b["authenticationRequired"] = serde_json::json!("disabledForLocalAddresses");
+        b["allowedHosts"] = serde_json::json!("unarr.local");
+    })
+    .await;
+    assert_eq!(status, StatusCode::ACCEPTED, "{answer}");
+
+    // One in `config.xml` (or saved by an earlier Unarr) keeps the
+    // credentials asked, as Sonarr.
+    let sonarr = app_edited(Personality::Sonarr, "", |host| {
+        host.authentication_method = unarr_core::config::AuthenticationMethod::Forms;
+        host.authentication_required = unarr_core::config::AuthenticationRequired::DisabledForLocalhost;
+    });
+    let request = Request::builder()
+        .uri("/")
+        .extension(axum::extract::ConnectInfo(std::net::SocketAddr::from((
+            [127, 0, 0, 1],
+            50000,
+        ))))
+        .body(Body::empty())
+        .unwrap();
+    let response = sonarr.clone().oneshot(request).await.unwrap();
+    assert_eq!(response.status(), StatusCode::FOUND);
+    let (_, _, host) = ask(&sonarr, "GET", "/api/v3/config/host", &[("X-Api-Key", KEY)], "").await;
+    let host: serde_json::Value = serde_json::from_slice(&host).unwrap();
+    assert_eq!(host["authenticationRequired"], "enabled");
+}
+
 /// A key reset takes effect at once: the old key is refused and the new
 /// one accepted, without a restart (Radarr 7 reads the key at each
 /// request). The reset is what `ResetApiKey` stores.
@@ -2284,6 +2352,116 @@ async fn radarr_keeps_the_key_of_a_pem_certificate() {
     let (_, _, host) = ask(&sonarr, "GET", "/api/v3/config/host", &[("X-Api-Key", KEY)], "").await;
     let host: serde_json::Value = serde_json::from_slice(&host).unwrap();
     assert!(host.get("sslKeyPath").is_none());
+}
+
+/// `SslCertPath` with SSL on (issue #36): the originals' rules one after
+/// the other, with what each pinned original answered when recorded.
+#[tokio::test]
+async fn ssl_cert_path_is_validated_as_each_original_does() {
+    let dir = std::env::temp_dir().join(format!("unarr-certs-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = |name: &str, content: &[u8]| {
+        let path = dir.join(name);
+        std::fs::write(&path, content).unwrap();
+        path.display().to_string()
+    };
+    // Shapes only: the validators read no further than these.
+    let cert = "-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----\n";
+    let key = "-----BEGIN PRIVATE KEY-----\nMIIE\n-----END PRIVATE KEY-----\n";
+    let pem = file("cert.pem", cert.as_bytes());
+    let both = file("both.pem", format!("{cert}{key}").as_bytes());
+    let key_only = file("key.pem", key.as_bytes());
+    let der = file("cert.der", &[0x30, 0x82, 0x01, 0x0a, 0x30, 0x81, 0xf3]);
+    let pfx = file("cert.pfx", &[0x30, 0x82, 0x09, 0x0b, 0x02, 0x01, 0x03]);
+    let ssl = |path: &str| {
+        let path = path.to_string();
+        move |b: &mut serde_json::Value| {
+            b["enableSsl"] = serde_json::json!(true);
+            b["sslCertPath"] = serde_json::json!(path);
+        }
+    };
+    for personality in [Personality::Sonarr, Personality::Radarr] {
+        let app = app_edited(personality, "", |_| {});
+        for (path, code, message) in [
+            ("", "NotEmptyValidator", "'Ssl Cert Path' must not be empty."),
+            ("relative.pem", "PathValidator", "Invalid Path: 'relative.pem'"),
+            (
+                "/nowhere/c.pem",
+                "FileExistsValidator",
+                "File '/nowhere/c.pem' does not exist",
+            ),
+        ] {
+            let (status, answer) = put_host(&app, ssl(path)).await;
+            assert_eq!(status, StatusCode::BAD_REQUEST, "{personality:?} {path}");
+            assert_eq!(answer.as_array().unwrap().len(), 1, "{answer}");
+            assert_eq!(answer[0]["propertyName"], "SslCertPath");
+            assert_eq!(answer[0]["errorCode"], code, "{personality:?} {path}");
+            assert_eq!(answer[0]["errorMessage"], message, "{personality:?} {path}");
+        }
+        // SSL off: nothing is checked.
+        let (status, answer) = put_host(&app, |b| b["sslCertPath"] = serde_json::json!("/nowhere")).await;
+        assert_eq!(status, StatusCode::ACCEPTED, "{personality:?} {answer}");
+        for path in [&both, &pfx] {
+            let (status, answer) = put_host(&app, ssl(path)).await;
+            assert_eq!(status, StatusCode::ACCEPTED, "{personality:?} {path}: {answer}");
+        }
+    }
+
+    // Sonarr loads a certificate alone, PEM or DER; not a key.
+    let sonarr = app_edited(Personality::Sonarr, "", |_| {});
+    for path in [&pem, &der] {
+        let (status, answer) = put_host(&sonarr, ssl(path)).await;
+        assert_eq!(status, StatusCode::ACCEPTED, "{path}: {answer}");
+    }
+    let (status, answer) = put_host(&sonarr, ssl(&key_only)).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(answer[0]["errorCode"], "CertificateValidator");
+    assert_eq!(
+        answer[0]["errorMessage"],
+        "Invalid SSL certificate file or password. ASN1 corrupted data."
+    );
+    assert_eq!(
+        answer[0]["formattedMessagePlaceholderValues"]["message"],
+        "ASN1 corrupted data."
+    );
+
+    // Radarr 7 wants the key of a PEM certificate, refuses a DER one, and
+    // throws on a file that is no certificate at all.
+    let radarr = app_edited(Personality::Radarr, "", |_| {});
+    let (status, answer) = put_host(&radarr, ssl(&pem)).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(
+        answer[0]["errorMessage"],
+        "Invalid SSL certificate file or key. The key contents do not contain a PEM, the content is malformed, or the key does not match the certificate."
+    );
+    assert_eq!(
+        answer[0]["formattedMessagePlaceholderValues"]["passwordOrKey"],
+        "key"
+    );
+    let (status, answer) = put_host(&radarr, |b| {
+        ssl(&pem)(b);
+        b["sslKeyPath"] = serde_json::json!(key_only.clone());
+    })
+    .await;
+    assert_eq!(status, StatusCode::ACCEPTED, "{answer}");
+    let (status, answer) = put_host(&radarr, |b| {
+        ssl(&der)(b);
+        b["sslKeyPath"] = serde_json::json!("");
+    })
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(
+        answer[0]["errorMessage"],
+        "Invalid SSL certificate file or key. The certificate contents do not contain a PEM with a CERTIFICATE label, or the content is malformed."
+    );
+    let (status, answer) = put_host(&radarr, |b| {
+        ssl(&key_only)(b);
+        b["sslKeyPath"] = serde_json::json!("");
+    })
+    .await;
+    assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR);
+    assert_eq!(answer["message"], "ASN1 corrupted data.");
+    std::fs::remove_dir_all(&dir).ok();
 }
 
 /// Radarr 7's OIDC settings: answered with the original's defaults, kept,

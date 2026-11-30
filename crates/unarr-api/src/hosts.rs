@@ -16,6 +16,8 @@ use axum::http::{header, StatusCode};
 use axum::middleware::Next;
 use axum::response::{IntoResponse, Response};
 
+use unarr_core::Personality;
+
 use crate::state::AppState;
 
 /// The parsed setting. `None` allows every host.
@@ -23,16 +25,19 @@ use crate::state::AppState;
 pub struct AllowedHosts(Option<Vec<String>>);
 
 impl AllowedHosts {
-    /// Parse the `config.xml` value, adding the hosts the originals always allow.
-    pub fn parse(setting: &str) -> AllowedHosts {
+    /// Parse the `config.xml` value as `personality`'s original does,
+    /// adding the hosts the originals always allow.
+    pub fn parse(setting: &str, personality: Personality) -> AllowedHosts {
         let mut hosts: Vec<String> = setting
             .split([',', ';'])
             .map(str::trim)
             .filter(|h| !h.is_empty())
             .map(normalize)
-            // Bind addresses, which the originals' parser drops: with nothing
-            // else listed they would lock every real host out.
-            .filter(|h| !is_bind_address(h))
+            // Bind addresses: Radarr 7's `ConfigureHostFilteringOptions`
+            // drops them (with nothing else listed, every host passes).
+            // Sonarr's pin keeps them as host names, which no request
+            // names: listed alone, only the hosts always allowed pass.
+            .filter(|h| personality != Personality::Radarr || !is_bind_address(h))
             .collect();
         if hosts.is_empty() || hosts.iter().any(|h| h == "*") {
             return AllowedHosts(None);
@@ -172,65 +177,91 @@ pub async fn require_allowed_host(State(state): State<AppState>, request: Reques
 mod tests {
     use super::*;
 
+    const BOTH: [Personality; 2] = [Personality::Sonarr, Personality::Radarr];
+
     /// `AllowedHostsParserFixture.should_be_bind_address` and
     /// `should_not_be_bind_address` (Radarr 7), case for case; and
-    /// `ConfigureHostFilteringOptionsFixture`: bind addresses alone allow
-    /// every host.
+    /// `ConfigureHostFilteringOptionsFixture`: as Radarr, bind addresses
+    /// alone allow every host.
     #[test]
-    fn bind_addresses_are_told_apart() {
+    fn radarr_drops_bind_addresses() {
+        let radarr = Personality::Radarr;
         for host in ["0.0.0.0", "::", "[::]"] {
             assert_eq!(bind_addresses(host).len(), 1, "{host}");
-            assert!(AllowedHosts::parse(host).allows_everything(), "{host}");
+            assert!(AllowedHosts::parse(host, radarr).allows_everything(), "{host}");
         }
         for host in ["*", "sonarr.local", "*.example.com", "192.168.1.5", "[::1]"] {
             assert!(!is_bind_address(host), "{host}");
         }
-        assert!(AllowedHosts::parse("0.0.0.0, [::]").allows_everything());
+        assert!(AllowedHosts::parse("0.0.0.0, [::]", radarr).allows_everything());
         assert_eq!(bind_addresses("sonarr.local, 0.0.0.0, [::]"), ["0.0.0.0", "[::]"]);
-        let some = AllowedHosts::parse("sonarr.local, 0.0.0.0, [::]");
+        let some = AllowedHosts::parse("sonarr.local, 0.0.0.0, [::]", radarr);
         assert!(some.allows(Some("sonarr.local")));
         assert!(!some.allows(Some("0.0.0.0")));
     }
 
+    /// Sonarr's pin has no `IsBindAddress`: `AllowedHostsParser.Parse` and
+    /// `ConfigureHostFilteringOptions` keep `0.0.0.0` and `[::]` as host
+    /// names (issue #39). Listed alone, they let in the loopback names
+    /// and the machine's, and refuse every other host.
+    #[test]
+    fn sonarr_keeps_bind_addresses_as_host_names() {
+        let sonarr = Personality::Sonarr;
+        for setting in ["0.0.0.0", "::", "[::]", "0.0.0.0, [::]"] {
+            let hosts = AllowedHosts::parse(setting, sonarr);
+            assert!(!hosts.allows_everything(), "{setting}");
+            assert!(hosts.allows(Some("localhost:8989")), "{setting}");
+            assert!(hosts.allows(Some("127.0.0.1")), "{setting}");
+            assert!(!hosts.allows(Some("192.168.1.5:8989")), "{setting}");
+            assert!(!hosts.allows(Some("evil.example")), "{setting}");
+        }
+        assert!(AllowedHosts::parse("0.0.0.0", sonarr).allows(Some("0.0.0.0:8989")));
+        assert!(AllowedHosts::parse("::", sonarr).allows(Some("[::]:8989")));
+    }
+
     #[test]
     fn empty_or_star_allows_everything() {
-        for setting in ["", "  ", "*", "sonarr.local, *", "0.0.0.0", "::, 0.0.0.0"] {
-            let hosts = AllowedHosts::parse(setting);
-            assert!(hosts.allows_everything(), "{setting:?}");
-            assert!(hosts.allows(Some("evil.example")));
+        for personality in BOTH {
+            for setting in ["", "  ", "*", "sonarr.local, *", "0.0.0.0, *"] {
+                let hosts = AllowedHosts::parse(setting, personality);
+                assert!(hosts.allows_everything(), "{personality:?} {setting:?}");
+                assert!(hosts.allows(Some("evil.example")));
+            }
         }
     }
 
     #[test]
     fn listed_loopback_and_wildcards_pass_others_do_not() {
-        let hosts = AllowedHosts::parse("sonarr.local; 192.168.1.5, ::1, *.example.com");
-        for ok in [
-            "sonarr.local",
-            "SONARR.LOCAL:8989",
-            "192.168.1.5:8989",
-            "localhost",
-            "127.0.0.1:8989",
-            "[::1]:8989",
-            "tv.example.com",
-            "a.b.example.com",
-        ] {
-            assert!(hosts.allows(Some(ok)), "{ok}");
+        for personality in BOTH {
+            let hosts = AllowedHosts::parse("sonarr.local; 192.168.1.5, ::1, *.example.com", personality);
+            for ok in [
+                "sonarr.local",
+                "SONARR.LOCAL:8989",
+                "192.168.1.5:8989",
+                "localhost",
+                "127.0.0.1:8989",
+                "[::1]:8989",
+                "tv.example.com",
+                "a.b.example.com",
+            ] {
+                assert!(hosts.allows(Some(ok)), "{personality:?} {ok}");
+            }
+            for bad in [
+                "evil.example",
+                "example.com",
+                "notexample.com",
+                "sonarr.local.evil.example",
+            ] {
+                assert!(!hosts.allows(Some(bad)), "{personality:?} {bad}");
+            }
+            // A bind address beside a real host: the host stays.
+            let with_bind = AllowedHosts::parse("0.0.0.0, sonarr.local", personality);
+            assert!(!with_bind.allows_everything());
+            assert!(with_bind.allows(Some("sonarr.local")));
+            assert!(!with_bind.allows(Some("192.168.1.5:8989")));
+            // No Host header at all: allowed, as AllowEmptyHosts does.
+            assert!(hosts.allows(None));
+            assert!(hosts.allows(Some("")));
         }
-        for bad in [
-            "evil.example",
-            "example.com",
-            "notexample.com",
-            "sonarr.local.evil.example",
-        ] {
-            assert!(!hosts.allows(Some(bad)), "{bad}");
-        }
-        // A bind address beside a real host is dropped, the host stays.
-        let with_bind = AllowedHosts::parse("0.0.0.0, sonarr.local");
-        assert!(!with_bind.allows_everything());
-        assert!(with_bind.allows(Some("sonarr.local")));
-        assert!(!with_bind.allows(Some("192.168.1.5:8989")));
-        // No Host header at all: allowed, as AllowEmptyHosts does.
-        assert!(hosts.allows(None));
-        assert!(hosts.allows(Some("")));
     }
 }
