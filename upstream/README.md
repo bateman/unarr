@@ -230,9 +230,10 @@ What `plan` decides (`scripts/upstream-workflow.py`, tested in
 `scripts/tests/test_upstream_workflow.py`), in this order:
 
 1. **Off for the schedule.** The weekly run follows the personalities of
-   `UPSTREAM_SCHEDULED` in the `Makefile`: Radarr and Sonarr, both on
-   since issue #9 decided so on 2026-11-30; removing one there turns it
-   off. A manual start runs either.
+   `UPSTREAM_SCHEDULED` in the `Makefile`: Radarr and Sonarr (issue #9,
+   decision of 30 November: Sonarr enabled without waiting for a first
+   real cycle on Radarr); removing one there disables it. A manual start
+   runs either.
 2. **No new release**: nothing, green.
 3. **A port already open**: an open PR of this repository from a
    `<app>/upstream-*` branch, whatever its target: nothing, green, the
