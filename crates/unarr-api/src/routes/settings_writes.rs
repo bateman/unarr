@@ -939,6 +939,140 @@ async fn ssl_key_path_failures(path: &str) -> Vec<ValidationFailure> {
     failures
 }
 
+/// What .NET makes of a certificate file, as far as the originals'
+/// validators tell the kinds apart.
+#[derive(Debug, PartialEq, Eq)]
+enum CertificateFile {
+    /// A PEM `CERTIFICATE` block.
+    Pem,
+    /// A DER certificate: a BER sequence that is not PKCS#12.
+    Der,
+    /// PKCS#12 (`.pfx`): a sequence whose first member is the version.
+    Pkcs12,
+    /// Neither: `ReadAllBytesIfBerSequence` throws "ASN1 corrupted data.".
+    Unreadable,
+}
+
+fn certificate_file(bytes: &[u8]) -> CertificateFile {
+    if String::from_utf8_lossy(bytes).contains("-----BEGIN CERTIFICATE-----") {
+        return CertificateFile::Pem;
+    }
+    if bytes.first() != Some(&0x30) {
+        return CertificateFile::Unreadable;
+    }
+    // The length after the sequence's tag: one byte, or 0x8n and n bytes.
+    let at = match bytes.get(1) {
+        Some(len) if len & 0x80 == 0 => 2,
+        Some(len) => 2 + (len & 0x7f) as usize,
+        None => return CertificateFile::Unreadable,
+    };
+    match bytes.get(at) {
+        Some(0x02) => CertificateFile::Pkcs12,
+        Some(_) => CertificateFile::Der,
+        None => CertificateFile::Unreadable,
+    }
+}
+
+/// The originals' rules for `SslCertPath` when SSL is on (issue #36),
+/// one after the other until one fails (`CascadeMode.Stop`): not empty, a
+/// valid path, a file that exists, a certificate .NET can load. What the
+/// last one answers was recorded on both pins:
+///
+/// - Sonarr loads the file with `new X509Certificate2(path, password)`: a
+///   PEM or DER certificate, or PKCS#12; anything else is "ASN1 corrupted
+///   data.".
+/// - Radarr 7 loads it with its key (`SslCertificateLoader`): a PEM
+///   certificate needs a PEM private key, in `SslKeyPath` or in the same
+///   file; a DER one is refused; a file that is neither a certificate nor
+///   a BER sequence makes its validator throw, a 500.
+///
+/// Not checked here: the password of a PKCS#12 file and whether a key
+/// matches its certificate. Unarr serves no HTTPS and loads neither.
+async fn ssl_cert_path_failures(
+    personality: unarr_core::Personality,
+    body: &Value,
+) -> ApiResult<Vec<ValidationFailure>> {
+    if !body.get("enableSsl").and_then(Value::as_bool).unwrap_or(false) {
+        return Ok(Vec::new());
+    }
+    let path = text(body, "sslCertPath");
+    if path.trim().is_empty() {
+        return Ok(vec![ValidationFailure::not_empty("SslCertPath", json!(path))]);
+    }
+    if !path.starts_with('/') || path.contains('\0') {
+        let mut f = rule(
+            "SslCertPath",
+            "PathValidator",
+            &format!("Invalid Path: '{path}'"),
+            json!(path),
+        );
+        f.placeholders = vec![("path".into(), json!(path))];
+        return Ok(vec![f]);
+    }
+    if !tokio::fs::metadata(&path).await.is_ok_and(|m| m.is_file()) {
+        let mut f = rule(
+            "SslCertPath",
+            "FileExistsValidator",
+            &format!("File '{path}' does not exist"),
+            json!(path),
+        );
+        f.placeholders = vec![("file".into(), json!(path))];
+        return Ok(vec![f]);
+    }
+    let bytes = tokio::fs::read(&path).await.unwrap_or_default();
+    let kind = certificate_file(&bytes);
+    let refused = |password_or_key: Option<&str>, message: &str| {
+        let mut f = rule(
+            "SslCertPath",
+            "CertificateValidator",
+            &format!(
+                "Invalid SSL certificate file or {}. {message}",
+                password_or_key.unwrap_or("password")
+            ),
+            json!(path),
+        );
+        f.placeholders = password_or_key
+            .map(|p| ("passwordOrKey".to_string(), json!(p)))
+            .into_iter()
+            .chain([("message".to_string(), json!(message))])
+            .collect();
+        f
+    };
+    const CORRUPTED: &str = "ASN1 corrupted data.";
+    let radarr = personality == unarr_core::Personality::Radarr;
+    Ok(match kind {
+        CertificateFile::Unreadable if radarr => {
+            return Err(ApiError::ServerException {
+                message: CORRUPTED.into(),
+                exception: "System.Security.Cryptography.CryptographicException".into(),
+            })
+        }
+        CertificateFile::Unreadable => vec![refused(None, CORRUPTED)],
+        CertificateFile::Der if radarr => vec![refused(
+            Some("key"),
+            "The certificate contents do not contain a PEM with a CERTIFICATE label, or the content is malformed.",
+        )],
+        CertificateFile::Pem if radarr => {
+            let key_path = text(body, "sslKeyPath");
+            let key = if key_path.trim().is_empty() {
+                bytes
+            } else {
+                tokio::fs::read(&key_path).await.unwrap_or_default()
+            };
+            let key = String::from_utf8_lossy(&key);
+            if key.contains("-----BEGIN ") && key.contains("PRIVATE KEY-----") {
+                Vec::new()
+            } else {
+                vec![refused(
+                    Some("key"),
+                    "The key contents do not contain a PEM, the content is malformed, or the key does not match the certificate.",
+                )]
+            }
+        }
+        _ => Vec::new(),
+    })
+}
+
 /// `PUT /config/host/{id}`.
 pub async fn host(
     State(state): State<AppState>,
@@ -1051,6 +1185,7 @@ pub async fn host(
     if body.get("enableSsl").and_then(Value::as_bool).unwrap_or(false) {
         failures.extend(between("SslPort", int(&body, "sslPort"), 1, 65535));
     }
+    failures.extend(ssl_cert_path_failures(state.personality(), &body).await?);
     let radarr = state.personality() == unarr_core::Personality::Radarr;
     if radarr {
         failures.extend(ssl_key_path_failures(&text(&body, "sslKeyPath")).await);
