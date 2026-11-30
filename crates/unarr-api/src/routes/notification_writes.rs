@@ -275,8 +275,15 @@ pub async fn update(
     let resource = provider_resource(state.personality(), &stored);
     if changed {
         broadcast(&state, "updated", resource.clone());
+        notifications_changed(&state);
     }
     Ok((StatusCode::ACCEPTED, Json(resource)).into_response())
+}
+
+/// `ProviderUpdatedEvent<INotification>` or its `Deleted` twin: the health
+/// check tied to them runs again. A connection added raises neither.
+fn notifications_changed(state: &AppState) {
+    state.check_health_after(unarr_core::health::CheckSet::Notifications);
 }
 
 /// `DELETE /notification/{id}`: `{}` whether or not it existed.
@@ -287,6 +294,7 @@ pub async fn delete(State(state): State<AppState>, Path(id): Path<i64>) -> ApiRe
         .await?;
     if removed {
         broadcast(&state, "deleted", json!({"id": id}));
+        notifications_changed(&state);
     }
     Ok(Json(json!({})))
 }
@@ -439,6 +447,9 @@ pub async fn bulk_update(State(state): State<AppState>, Json(body): Json<Value>)
         broadcast(&state, "updated", resource.clone());
         updated.push(resource);
     }
+    if !updated.is_empty() {
+        notifications_changed(&state);
+    }
     Ok((StatusCode::ACCEPTED, Json(Value::Array(updated))).into_response())
 }
 
@@ -448,6 +459,7 @@ pub async fn bulk_delete(State(state): State<AppState>, Json(body): Json<Value>)
         .as_array()
         .map(|a| a.iter().filter_map(Value::as_i64).collect())
         .unwrap_or_default();
+    let mut any = false;
     for id in ids {
         let removed = state
             .db()
@@ -455,7 +467,11 @@ pub async fn bulk_delete(State(state): State<AppState>, Json(body): Json<Value>)
             .await?;
         if removed {
             broadcast(&state, "deleted", json!({"id": id}));
+            any = true;
         }
+    }
+    if any {
+        notifications_changed(&state);
     }
     Ok(Json(json!({})))
 }

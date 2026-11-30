@@ -665,9 +665,20 @@ impl AppState {
                 Ok(())
             }),
             // `ConfigFileProvider.Execute(ResetApiKeyCommand)`.
-            reset_api_key: Arc::new(move || {
-                let key = unarr_core::random::hex::<16>()?;
-                crate::routes::settings_writes::set_host_override_blocking(&state, "apiKey", json!(key))
+            reset_api_key: Arc::new({
+                let state = state.clone();
+                move || {
+                    let key = unarr_core::random::hex::<16>()?;
+                    crate::routes::settings_writes::set_host_override_blocking(&state, "apiKey", json!(key))
+                }
+            }),
+            host_facts: Arc::new(move || {
+                let settings = state.settings();
+                unarr_core::health::HostFacts {
+                    api_key: settings.host.api_key.clone(),
+                    allows_every_host: settings.allowed_hosts.allows_everything(),
+                    authentication_required: settings.host.authentication_required,
+                }
             }),
         }
     }
