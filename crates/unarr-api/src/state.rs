@@ -47,6 +47,17 @@ impl Settings {
             tracing::info!("Basic authentication is not offered by Radarr, using Forms");
             host.authentication_method = unarr_core::config::AuthenticationMethod::Forms;
         }
+        // `DisabledForLocalhost` is Radarr 7's: Sonarr's pin cannot read
+        // it (`Enum.Parse` throws), and a save refuses it. One left in
+        // `config.xml` or saved by an earlier Unarr keeps the credentials
+        // asked rather than turn them off for a value Sonarr does not have.
+        if !host.authentication_required.offered_by(personality) {
+            tracing::warn!(
+                "Authentication Required 'DisabledForLocalhost' is not a value of {}, using Enabled",
+                personality.app_name()
+            );
+            host.authentication_required = unarr_core::config::AuthenticationRequired::Enabled;
+        }
         // Radarr 7 says what it leaves out; Sonarr's pin says nothing.
         let bind_addresses = crate::hosts::bind_addresses(&host.allowed_hosts);
         if personality == Personality::Radarr && !bind_addresses.is_empty() {

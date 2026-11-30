@@ -37,6 +37,73 @@ pub(crate) fn check(failures: Vec<ValidationFailure>) -> ApiResult<()> {
     }
 }
 
+/// Where in a request body the string value of `key` ends, as the JSON
+/// reader counts when it refuses that value.
+pub(crate) fn end_of_string_value(raw: &str, key: &str) -> usize {
+    let Some(at) = raw.find(&format!("\"{key}\"")) else {
+        return 0;
+    };
+    let after_key = at + key.len() + 2;
+    let Some(open) = raw[after_key..].find('"') else {
+        return 0;
+    };
+    let start = after_key + open + 1;
+    let mut escaped = false;
+    for (offset, c) in raw[start..].char_indices() {
+        match c {
+            '\\' if !escaped => escaped = true,
+            '"' if !escaped => return start + offset + 1,
+            _ => escaped = false,
+        }
+    }
+    0
+}
+
+/// A JSON body read as `Json<Value>` reads it, the same refusals
+/// included, with its text kept: where model binding stops in it is part
+/// of what the originals answer when they cannot read a value.
+pub struct JsonWithText(pub Value, pub String);
+
+impl<S: Send + Sync> axum::extract::FromRequest<S> for JsonWithText {
+    type Rejection = Response;
+
+    async fn from_request(request: axum::extract::Request, state: &S) -> Result<Self, Response> {
+        let (parts, body) = request.into_parts();
+        let bytes =
+            axum::body::Bytes::from_request(axum::extract::Request::from_parts(parts.clone(), body), state)
+                .await
+                .map_err(IntoResponse::into_response)?;
+        let text = String::from_utf8_lossy(&bytes).into_owned();
+        let request = axum::extract::Request::from_parts(parts, axum::body::Body::from(bytes));
+        let Json(value) = Json::<Value>::from_request(request, state)
+            .await
+            .map_err(IntoResponse::into_response)?;
+        Ok(JsonWithText(value, text))
+    }
+}
+
+/// What model binding answers for an enumeration's name it does not know:
+/// `type` is the .NET type the original reads `key` into.
+pub(crate) fn unknown_enum_name(
+    personality: unarr_core::Personality,
+    raw: &str,
+    key: &str,
+    type_name: &str,
+) -> Response {
+    let document = match personality {
+        unarr_core::Personality::Radarr => crate::error::BAD_REQUEST_TYPE_RFC9110,
+        _ => crate::error::BAD_REQUEST_TYPE_RFC7231,
+    };
+    let position = end_of_string_value(raw, key);
+    crate::error::validation_problem(
+        document,
+        "application/problem+json; charset=utf-8",
+        json!({format!("$.{key}"): [format!(
+            "The JSON value could not be converted to {type_name}. Path: $.{key} | LineNumber: 0 | BytePositionInLine: {position}."
+        )]}),
+    )
+}
+
 /// `'X' must be greater than or equal to 'n'.`
 pub(crate) fn at_least(property: &str, value: i64, min: i64) -> Option<ValidationFailure> {
     (value < min).then(|| {
@@ -873,8 +940,26 @@ async fn ssl_key_path_failures(path: &str) -> Vec<ValidationFailure> {
 }
 
 /// `PUT /config/host/{id}`.
-pub async fn host(State(state): State<AppState>, Json(body): Json<Value>) -> ApiResult<Response> {
+pub async fn host(
+    State(state): State<AppState>,
+    JsonWithText(body, raw): JsonWithText,
+) -> ApiResult<Response> {
     object(&body)?;
+    // An enumeration: a name the original's type does not have is refused
+    // by model binding, before the controller is reached. Sonarr's pin has
+    // no `DisabledForLocalhost` (issue #35).
+    if let Some(required) = body.get("authenticationRequired").and_then(Value::as_str) {
+        let known = unarr_core::config::AuthenticationRequired::parse(required)
+            .is_some_and(|r| r.offered_by(state.personality()));
+        if !known {
+            return Ok(unknown_enum_name(
+                state.personality(),
+                &raw,
+                "authenticationRequired",
+                "NzbDrone.Core.Authentication.AuthenticationRequiredType",
+            ));
+        }
+    }
     let mut failures = Vec::new();
     let port = int(&body, "port");
     failures.extend(between("Port", port, 1, 65535));

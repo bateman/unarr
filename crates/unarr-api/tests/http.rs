@@ -2197,6 +2197,74 @@ async fn radarr_asks_no_credentials_of_localhost_when_so_set() {
     }
 }
 
+/// `DisabledForLocalhost` is Radarr 7's (issue #35): Radarr takes it;
+/// Sonarr's pin has no such value, and its model binding refuses the name
+/// before the controller is reached.
+#[tokio::test]
+async fn sonarr_refuses_disabled_for_localhost_and_radarr_takes_it() {
+    let radarr = app_edited(Personality::Radarr, "", |_| {});
+    let (status, answer) = put_host(&radarr, |b| {
+        b["authenticationRequired"] = serde_json::json!("disabledForLocalhost");
+        b["allowedHosts"] = serde_json::json!("unarr.local");
+    })
+    .await;
+    assert_eq!(status, StatusCode::ACCEPTED, "{answer}");
+    assert_eq!(answer["authenticationRequired"], "disabledForLocalhost");
+
+    let sonarr = app_edited(Personality::Sonarr, "", |_| {});
+    let (_, _, current) = ask(&sonarr, "GET", "/api/v3/config/host", &[("X-Api-Key", KEY)], "").await;
+    let mut body: serde_json::Value = serde_json::from_slice(&current).unwrap();
+    body["allowedHosts"] = serde_json::json!("unarr.local");
+    body["authenticationRequired"] = serde_json::json!("disabledForLocalhost");
+    let text = body.to_string();
+    let end = text.find("\"disabledForLocalhost\"").unwrap() + "\"disabledForLocalhost\"".len();
+    let text: &'static str = Box::leak(text.into_boxed_str());
+    let json = [("X-Api-Key", KEY), ("Content-Type", "application/json")];
+    let (status, headers, answer) = ask(&sonarr, "PUT", "/api/v3/config/host/1", &json, text).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(
+        header(&headers, "content-type"),
+        Some("application/problem+json; charset=utf-8")
+    );
+    let answer: serde_json::Value = serde_json::from_slice(&answer).unwrap();
+    assert_eq!(
+        answer["type"],
+        "https://tools.ietf.org/html/rfc7231#section-6.5.1"
+    );
+    assert_eq!(
+        answer["errors"]["$.authenticationRequired"][0],
+        format!(
+            "The JSON value could not be converted to NzbDrone.Core.Authentication.AuthenticationRequiredType. Path: $.authenticationRequired | LineNumber: 0 | BytePositionInLine: {end}."
+        )
+    );
+    let (status, answer) = put_host(&sonarr, |b| {
+        b["authenticationRequired"] = serde_json::json!("disabledForLocalAddresses");
+        b["allowedHosts"] = serde_json::json!("unarr.local");
+    })
+    .await;
+    assert_eq!(status, StatusCode::ACCEPTED, "{answer}");
+
+    // One in `config.xml` (or saved by an earlier Unarr) keeps the
+    // credentials asked, as Sonarr.
+    let sonarr = app_edited(Personality::Sonarr, "", |host| {
+        host.authentication_method = unarr_core::config::AuthenticationMethod::Forms;
+        host.authentication_required = unarr_core::config::AuthenticationRequired::DisabledForLocalhost;
+    });
+    let request = Request::builder()
+        .uri("/")
+        .extension(axum::extract::ConnectInfo(std::net::SocketAddr::from((
+            [127, 0, 0, 1],
+            50000,
+        ))))
+        .body(Body::empty())
+        .unwrap();
+    let response = sonarr.clone().oneshot(request).await.unwrap();
+    assert_eq!(response.status(), StatusCode::FOUND);
+    let (_, _, host) = ask(&sonarr, "GET", "/api/v3/config/host", &[("X-Api-Key", KEY)], "").await;
+    let host: serde_json::Value = serde_json::from_slice(&host).unwrap();
+    assert_eq!(host["authenticationRequired"], "enabled");
+}
+
 /// A key reset takes effect at once: the old key is refused and the new
 /// one accepted, without a restart (Radarr 7 reads the key at each
 /// request). The reset is what `ResetApiKey` stores.
