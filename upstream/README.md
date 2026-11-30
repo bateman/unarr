@@ -123,7 +123,9 @@ settings are not touched, so the goldens that show them stay as recorded.
 the original its direct way out, as before.
 
 What the mock cannot see is a change in those hosts' answers: the metadata
-servers' check (issue #9, section 7) asks them. To refresh an answer of
+servers' check (issue #9, section 7), the workflow `metadata-servers`
+(`make metadata-check`; `tests/fixtures/metadata/README.md`), asks them
+every day and opens an issue on a difference. To refresh an answer of
 the Servarr services, by hand and with the hosts reachable, remove its
 file and record with `RECORD_METADATA=1`, which fetches only what is
 missing; for example, the recent releases of both originals, recorded
