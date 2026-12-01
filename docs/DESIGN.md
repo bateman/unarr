@@ -2863,7 +2863,8 @@ first built as CI builds it.
 ### 21.12 The movie routes' targets, and the library of each target
 
 Set by the implementer on 20 November 2026, at the maintainer's request
-(issue #10, section 4); for the maintainer to confirm or change.
+(issue #10, section 4); confirmed by the maintainer on 1 December 2026,
+with the rule for a new pin below.
 
 - **The question.** Section 9 had one route target, `GET /api/v3/series`
   under 10 ms at p99 on the fixture, and none for the movie routes: the
@@ -2898,8 +2899,15 @@ Set by the implementer on 20 November 2026, at the maintainer's request
   whole library read and encoded into one answer, and what would lower it
   is an answer that allocates less (`docs/originals-comparison.md`, on the
   arenas).
-- **To revisit** when an original is pinned again (issue #9), or when
-  `/movie` is taken up.
+- **A new pin** (decided on 1 December 2026). The numbers stay as they
+  are when an original is pinned again (issue #9). They are worked out
+  again, half the new original's p99, only when a route's p99 on the
+  original moves by more than 20 % from the run they came from: the
+  first such check is the measurement after the soak, on Radarr 7.0.3.
+  Fixed numbers would let "half the original" lapse unseen if the
+  original got much faster; numbers worked out at every pin would move a
+  target with no change on Unarr's side.
+- **To revisit** when `/movie` is taken up.
 
 ### 21.13 The user agent towards indexers and clients is the original's
 
