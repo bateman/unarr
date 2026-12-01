@@ -105,9 +105,13 @@ elapsed time, results, the URL of a grab).
   days: almost all are the automated sync from Jackett's definitions,
   near daily. Prowlarr itself released four times in the same months.
   The definitions change about fifteen times as often as the releases.
-- **The maintainer's backup carries its definitions**: `<AppData>/Definitions`
-  is in the original's data folder, so the importer can find the exact
-  version of each definition the installation ran.
+- **A backup does not carry them**: `<AppData>/Definitions` is in the
+  original's data folder, but the zip of its backups holds only
+  `prowlarr.db`, `config.xml` and `INFO` (checked on the maintainer's), and
+  `IndexerDefinitionVersions` is empty. Which version of each definition the
+  installation ran is not recorded anywhere Unarr imports: after a restore
+  the original fetches them again, and Unarr's Prowlarr has to have
+  definitions of its own from its first start (decision 7).
 
 ### The maintainer's installation
 
@@ -149,6 +153,21 @@ Applications: Sonarr and Radarr (both Unarr's) and Lidarr (the original),
 all three at full sync; app profiles "Standard" and "Search only". Download
 clients: NZBGet and qBittorrent, both among Unarr's four. Notifications:
 Discord.
+
+Tags and app profiles, which the sync's goldens follow:
+
+| Tags | Applications | Indexers |
+|------|--------------|----------|
+| `movies`, `tv`, `music` | Radarr `movies`, Sonarr `tv`, Lidarr `music` | NZBgeek, NZBFinder, NzbPlanet, The Pirate Bay, Knaben, TheRarBg, altHUB, Miatrix, NinjaCentral, Usenet Crawler, NzbNoob, DrunkenSlug, Treasure Maps |
+| `flaresolverr`, `music`, `movies`, `tv` | | TorrentDownload, Uindex, Il Corsaro Blu |
+| `movies`, `tv` | | kickasstorrents.ws |
+| `flaresolverr`, `tv` | | EZTV |
+| `tv` | | LimeTorrents (so kept out of Radarr and Lidarr: issue #31's workaround) |
+| `books`, `music`, `movies`, `tv` | | Mularr |
+
+App profile "Search only" (no RSS, no automatic search in the apps):
+NZBFinder, EZTV, LimeTorrents, TheRarBg, NzbNoob, DrunkenSlug, Treasure
+Maps; "Standard" for the other thirteen.
 
 Issue #31 belongs here: LimeTorrents' latest releases are lost between the
 indexer and the apps. Prowlarr 3.1.0's changelog has "Multiple categories
@@ -281,8 +300,9 @@ here, as the Radarr milestones did.
 2. **Oracle and fixture.** `upstream/prowlarr.pin` (3.1.0.5799);
    `scripts/prowlarr-fixture.sh` beside the other two: the tarball pinned
    by SHA-256, started without Docker, tasks frozen, the definitions server
-   out of reach so the definitions come from the fixture's folder (the
-   original falls back to the disk); `make ui-prowlarr`, `make
+   out of reach so the definitions come from a copy of `Prowlarr/Indexers`
+   pinned for the fixture and put in its `Definitions` folder (the original
+   falls back to the disk); `make ui-prowlarr`, `make
    golden-prowlarr`, `make prowlarr`. The anonymiser for `prowlarr.db`
    (decision 3). The fixture is the maintainer's backup (above), anonymised:
    twenty indexers, three applications, one proxy, a month of history.
@@ -291,14 +311,14 @@ here, as the Radarr milestones did.
    importer and defaults selection, the test harness, CI fetching and caching
    three UIs, the image embedding them.
 4. **The definitions, read and not run**: the YAML loaded (from the fixture's
-   folder or the source of decision 7) for what the read endpoints show: the
+   copy, or from the source of decision 7 at run time) for what the read endpoints show: the
    definition's settings as the indexer's fields, its capabilities and
    categories, its privacy and protocol. `indexer/schema` lists the whole
    catalogue, as the original does.
 5. **Importer** (`unarr_import::prowlarr`): `prowlarr.db` at migration 44
-   (state the accepted range), every table of the map, `config.xml`, and the
-   definitions folder when the backup has one. Every table it skips is
-   logged.
+   (state the accepted range), every table of the map, `config.xml`; the
+   `Definitions` folder of a data directory when it imports one in place
+   (a backup has none). Every table it skips is logged.
 6. **Read endpoints** under `/api/v1`: `indexer`, `indexer/{id}`,
    `indexer/schema`, `indexer/categories`, `indexerstatus`, `indexerstats`,
    `indexerproxy`, `applications`, `appprofile`, `history` and its two
@@ -594,14 +614,9 @@ definitions) already fixes it, there is nothing to decide.
 
 Answered on 1 December 2026: the version, the backup, the indexers and
 their logins and solver, the proxy, the applications and their levels, the
-download clients and the notification (the map above). Left:
-
-- Decisions 1 to 8.
-- Whether the backup holds the `Definitions` folder
-  (`IndexerDefinitionVersions` is empty, so which definition versions the
-  installation ran is known only from that folder).
-- The tags of each application and indexer, for the sync's goldens
-  (LimeTorrents is kept out of Radarr by tag).
+download clients and the notification, the tags and the app profiles (the
+map above); the backup holds no `Definitions` folder (the map, and decision
+7). Left: decisions 1 to 8.
 
 ## Out of scope
 
