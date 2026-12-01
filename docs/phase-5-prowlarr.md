@@ -268,10 +268,10 @@ schemas, UI and strings per personality. Added for Prowlarr:
   original does; no definition is translated into Rust. A native indexer is
   ported as code, as the original has it.
 
-## Scope, in four milestones
+## Scope, in five milestones
 
 Issue #12 guessed three: read-only; indexers and engine; applications and
-the rest. The map moves two things:
+the rest. The map and decision 1 change it:
 
 - **The served protocol does not depend on the engine.** Newznab and Torznab
   indexers, about a third of the known list, go through the same search,
@@ -287,6 +287,10 @@ the rest. The map moves two things:
   `http://prowlarr:9696/{id}/` with Prowlarr's API key; the importer keeps
   the ids and the key, so those indexers keep working before any sync is
   run. The sync goes with the writes, last.
+- **Every indexer the original supports** (decision 1): the whole engine
+  in 5c, and the native indexers, some 65 classes in 26 thousand lines of
+  C#, in a milestone of their own, 5d, after the engine and before the
+  rest, so that 5e closes the phase on a complete catalogue.
 
 Each milestone lands on `main` on its own, with its status table appended
 here, as the Radarr milestones did.
@@ -383,33 +387,91 @@ maintainer's Usenet searches already go through Unarr's Prowlarr.
    filters, the categories), the answer read as HTML, JSON or XML, rows and
    fields, the filters, the login methods with cookies kept in
    `IndexerStatus` and the relogin, the download (selectors, infohash,
-   magnet, a request before), errors as the original words them. How much
-   of it is decision 1.
-3. **The native indexer of the list**: Knaben.
+   magnet, a request before), errors as the original words them. All of it
+   (decision 1): every filter, HTML, JSON and XML answers, every login
+   method (`get`, `post`, `form`, `cookie`), 2FA fields, the captcha shown
+   to the UI as the original shows it.
+3. **The native indexer of the maintainer's list**: Knaben, so that the
+   list is complete at the end of this milestone; the other natives are
+   5d's.
 4. **FlareSolverr**, the indexer proxy of that implementation, applied by
    tag: four of the seven definitions (TorrentDownload, Uindex, EZTV, Il
    Corsaro Blu) go through it on the NAS, to Byparr. The solver's API is
    mocked as the trackers are; its cookies and user agent are handed to the
    indexer's requests as the original hands them. HTTP and SOCKS proxies in
-   5d.
+   5e.
 5. **Vectors**: each definition of the list, against the mock trackers, for
    search, RSS, login and download, recorded from the original at the pin
    (decision 4); the engine's own unit tests ported from
-   `NzbDrone.Core.Test/IndexerTests` where the original has them.
+   `NzbDrone.Core.Test/IndexerTests` where the original has them. The
+   features no definition of the list uses (XML, the other logins, the
+   captcha, the 7 other filters) on hand-made definitions and pages, each
+   run by the original first; and a sweep that loads every definition of
+   the pinned copy and fails on a key or a filter the engine does not know.
 6. **Issue #31** settled with the original at the pin, under the trace log
-   the issue asks for.
+   the issue asks for. If the cause is Prowlarr's code, Unarr fixes it
+   (decision 8), a deliberate difference recorded in `docs/DESIGN.md` as
+   section 21.5 is, with a golden that shows both answers.
 
 Exit: every Cardigann and native indexer of the maintainer's list searches,
 reads its RSS, logs in when it has to and downloads against the mock
 trackers, with the results, the served XML and the history equal to the
-oracle; the definitions update runs as decision 7 says; the earlier goldens
-are untouched.
+oracle; every definition of the pinned copy loads, and the features beyond
+the list replay against the original on hand-made pages; the definitions
+update runs as decision 7 says; the earlier goldens are untouched.
 
-Depends on the list: almost entirely. On today's list: seven definitions
-(14 filters, HTML and JSON, one form login, no captcha), one native class,
-FlareSolverr, and the mock trackers' pages of eight sites.
+Depends on the list: for the recorded exchanges (seven definitions, Knaben,
+FlareSolverr, the pages of eight sites); the engine itself is whole.
 
-### 5d. Applications and the rest
+### 5d. The native indexers
+
+Every native indexer of Prowlarr 3.1.0 but those already done (Newznab,
+Torznab, Knaben): some 65 classes, 53 of them for private trackers, 5
+semi-private, the rest public (`BinSearch`, `NZBIndex`, `SubsPlease`,
+`TorrentsCSV`, Torrent RSS, TorrentPotato...); 26 thousand lines of C# with
+their settings, parsers and request generators. Families first, each base
+class with its sites: Gazelle (Redacted, Orpheus, DICMusic, GreatPosterWall,
+Secret Cinema...), UNIT3D (and the definitions moved to C# that use it),
+AvistaZ (AvistaZ, CinemaZ, ExoticaZ, PrivateHD), SpeedApp; then the
+JSON APIs (BroadcasTheNet, PassThePopcorn, HDBits, AnimeBytes,
+MyAnonamouse, BeyondHD, FileList, M-Team...); then the HTML scrapers
+(IPTorrents, TorrentDay, RuTracker, Toloka...).
+
+1. **Each class ported as the original has it**: settings and their
+   validation (the schema of `indexer/schema` already shows them since 5a),
+   capabilities and categories, the request generator for each search type,
+   the parser, the download (with the headers, cookies or keys it adds),
+   the login and its errors, the rate limits the class declares.
+2. **Verification without credentials.** No account on a private tracker
+   is used, recorded or asked for. For each class the mock serves pages or
+   JSON written from the class's own parser (the fields it reads, the
+   selectors it uses, the errors it recognises), checked against the
+   original's unit tests and their fixture files where they exist
+   (`NzbDrone.Core.Test/IndexerTests` and `Files/Indexers`: answers of the
+   real sites for AnimeBytes, AvistaZ, ExoticaZ, PrivateHD, BroadcasTheNet,
+   FileList, GazelleGames, HDBits, IPTorrents, NZBIndex, Orpheus,
+   PassThePopcorn, Redacted, Secret Cinema and a few more; the others have
+   none), and against the
+   public documentation of the site's API where there is one. The real
+   Prowlarr runs against the same mock (decision 4) and its answers are the
+   goldens: the oracle is the original's code, the input is ours. The
+   public sites (`BinSearch`, `NZBIndex`, `SubsPlease`, `TorrentsCSV`) may
+   be captured as decision 4 allows.
+3. **Settings with keys and passkeys** in the anonymiser's allowlist
+   (decision 3): each class's fields reviewed once, the refusal kept.
+4. **A cut if it grows**: the families and the JSON APIs first, the HTML
+   scrapers second, as 4c was cut from 4d, if the first half alone is the
+   size of 5c.
+
+Exit: every native indexer searches (each search type its capabilities
+declare), reads its RSS, logs in where it has to and downloads against the
+mock, with the results, the served XML and the history equal to the
+original's on the same mock; the original's indexer unit tests pass as
+data; the schema of every native indexer equals the original's.
+
+Depends on the list: no. This milestone is the catalogue.
+
+### 5e. Applications and the rest
 
 1. **Applications**: Sonarr, Radarr and Lidarr, the three the maintainer
    syncs, all at full sync, as providers, with their schemas, tests and statuses;
@@ -427,7 +489,7 @@ FlareSolverr, and the mock trackers' pages of eight sites.
    other personalities); the other kinds keep their settings. The download
    clients for a grab from Prowlarr's search are NZBGet and qBittorrent,
    already among Unarr's four (5b).
-4. **Indexer proxies** HTTP and SOCKS by tag, if not done in 5c.
+4. **Indexer proxies** HTTP, SOCKS4 and SOCKS5 by tag.
 5. **Backups, log files, housekeeping** for Prowlarr.
 6. **The audit** of `docs/audit/` on Prowlarr: settings applied, routes
    declared, UI calls, events and commands; `make http-audit` against the
@@ -448,10 +510,19 @@ grab through it unchanged.
 Depends on the list: which applications at which level, which proxies,
 download clients and notifications.
 
-## Decisions to be taken
+## Settled by the maintainer
 
-Each is **to be decided by the maintainer**. The recommendation is this
-document's, not a decision.
+Decided on 1 December 2026. Each decision keeps the options it was taken
+from, with the work order's recommendation, and the option taken.
+
+- **The pin**: 3.1.0.5799, the latest stable and what the NAS runs, so the
+  fixture, the oracle and the installation agree.
+- **The branch flavor** `prowlarr`, approved; `CLAUDE.md` is updated apart.
+  This phase's branches: `prowlarr/phase-5a-readonly`,
+  `prowlarr/phase-5b-served-protocol`,
+  `prowlarr/phase-5c-definitions-engine`,
+  `prowlarr/phase-5d-native-indexers`,
+  `prowlarr/phase-5e-applications`.
 
 ### 1. Which indexers
 
@@ -473,7 +544,7 @@ document's, not a decision.
   credentials for private trackers the project will never hold. Doubles the
   phase.
 
-Recommendation: **B**. The list is now known: seven definitions using 14
+Recommended: **B**. The list is now known: seven definitions using 14
 filters, HTML and JSON, one form login, no captcha and no XML, and one
 native class (Knaben). A would build roughly two thirds of the engine; B
 adds the 7 small filters, the XML answers and the three other login methods
@@ -482,6 +553,11 @@ size is driven by the format, not by the number of definitions; the
 definitions change daily upstream, and under A a definition of the list
 that starts using a feature the engine lacks stops working until a port.
 Natives: Knaben only.
+
+**Taken: C**, every indexer the original supports, against the
+recommendation (B). The maintainer's reason: there is no knowing which
+indexers will be needed tomorrow. So the whole engine (5c) and every native indexer
+(5d, a milestone of its own).
 
 ### 2. In-process or over HTTP
 
@@ -493,7 +569,10 @@ Natives: Knaben only.
   a second path to keep equal to the first, which no original can be the
   oracle of.
 
-Recommendation: **A**, as #12 already says ("drop-in first").
+Recommended: **A**, as #12 already says ("drop-in first").
+
+**Taken: A**, over HTTP, as recommended: what is tested is what the
+originals do.
 
 ### 3. Credentials in `prowlarr.db`
 
@@ -514,8 +593,12 @@ the query, hosts); `Users`; `config.xml`; the logs.
   today. Cost: some fields the goldens would like to keep are replaced and
   have to be allowed one by one.
 
-Recommendation: **B**, with the refusal kept. The definitions are many and
+Recommended: **B**, with the refusal kept. The definitions are many and
 change daily; an allowlist fails closed.
+
+**Taken: B**, the allowlist with the refusal kept, as recommended: it
+fails closed on fields no list foresaw, which matter more with every native
+indexer in scope.
 
 ### 4. Trackers are never contacted by tests
 
@@ -536,8 +619,12 @@ serve Unarr. How to point it:
   cleansed and checked, the private and semi-private ones (Il Corsaro Blu)
   hand-made from the definition's selectors.
 
-Recommendation: **B with C's captures for public trackers**. The definitions
+Recommended: **B with C's captures for public trackers**. The definitions
 stay upstream's byte for byte, which is what decision 7 relies on.
+
+**Taken: B and C**, as recommended: the mock as the proxy, with the test
+CA, so the definitions stay upstream's byte for byte; captures for the
+public trackers only.
 
 ### 5. The clients of this personality
 
@@ -552,7 +639,11 @@ stay upstream's byte for byte, which is what decision 7 relies on.
   `LidarrV1Proxy` and the maintainer's logs, as `scripts/prowlarr-replay.py`
   was first written for Sonarr.
 
-Recommendation: **A and C** now, B when phase 6 brings Lidarr's fixture.
+Recommended: **A and C** now, B when phase 6 brings Lidarr's fixture.
+
+**Taken: A and C**, as recommended: the real Sonarr and Radarr recorded
+on both sides, Lidarr replayed from Prowlarr's `LidarrV1Proxy` and the logs
+until phase 6 brings its fixture.
 
 ### 6. Following upstream (issue #9)
 
@@ -567,8 +658,11 @@ Recommendation: **A and C** now, B when phase 6 brings Lidarr's fixture.
 - **C. As the original at run time** (decision 7, A or C), and B in the
   repository to know before the users which change breaks the engine.
 
-Recommendation: **C**. The users get what the original gives them; the
+Recommended: **C**. The users get what the original gives them; the
 repository's copy and its triage are what tests and warns.
+
+**Taken: C**, as recommended: the users get what the original gives them;
+the repository's pinned copy and its triage are what tests and warns.
 
 ### 7. Where the definitions come from
 
@@ -587,7 +681,10 @@ rule as it stands (the original's, section 21.13 and section 7's hold).
   `Definitions/`, the server as the original uses it, the disk as fallback,
   the maintainer's imported folder kept.
 
-Recommendation: **C**. It is the original's behaviour with a floor under it.
+Recommended: **C**. It is the original's behaviour with a floor under it.
+
+**Taken: C**, as recommended: the copy in the image, the Servarr server as
+the original uses it, the disk as fallback.
 
 ### 8. Issue #31, if the cause is Prowlarr's code
 
@@ -596,19 +693,14 @@ Recommendation: **C**. It is the original's behaviour with a floor under it.
 - **B. Fixed in Unarr**, a deliberate difference recorded in
   `docs/DESIGN.md` as section 21.5 is.
 
-Recommendation: **A**, reported upstream; B only if the maintainer wants it.
+Recommended: **A**, reported upstream; B only if the maintainer wants it.
 If the pin (3.1.0.5799, with the multiple categories of Cardigann
 definitions) already fixes it, there is nothing to decide.
 
-## Settled by the maintainer
-
-- **The pin**: 3.1.0.5799, the latest stable and what the NAS runs, so the
-  fixture, the oracle and the installation agree.
-- **The branch flavor** `prowlarr`, approved; `CLAUDE.md` is updated apart.
-  This phase's branches: `prowlarr/phase-5a-readonly`,
-  `prowlarr/phase-5b-served-protocol`,
-  `prowlarr/phase-5c-definitions-engine`,
-  `prowlarr/phase-5d-applications`.
+**Taken: B**, against the recommendation (A): if the cause is Prowlarr's
+code, Unarr fixes it, a deliberate difference recorded in
+`docs/DESIGN.md` as section 21.5 is (5c, point 6). If the pin already fixes
+it, there is nothing to do.
 
 ## Asked of the maintainer
 
@@ -616,14 +708,15 @@ Answered on 1 December 2026: the version, the backup, the indexers and
 their logins and solver, the proxy, the applications and their levels, the
 download clients and the notification, the tags and the app profiles (the
 map above); the backup holds no `Definitions` folder (the map, and decision
-7). Left: decisions 1 to 8.
+7); decisions 1 to 8 (above). Nothing is left open.
 
 ## Out of scope
 
 Lidarr as a personality (phase 6); Bazarr; Readarr, Whisparr, Mylar and
-LazyLibrarian beyond syncing to them if the maintainer does; native
-indexers and download clients outside the list; notification kinds beyond
-Discord and the webhook; indexer proxies other than FlareSolverr until 5d;
+LazyLibrarian beyond syncing to them if the maintainer does; download
+clients outside Unarr's four; notification kinds beyond Discord and the
+webhook; indexer proxies other than FlareSolverr until 5e; accounts on
+private trackers, for any purpose;
 HTTPS serving; the switch of the user agents to
 Unarr's own (section 7, on hold); doing in-process what the originals do
 over HTTP.
@@ -641,17 +734,21 @@ indexer layer and the served protocol.
 | 5a read-only, plumbing, importer, definitions read | 5 to 6 thousand | about 180 |
 | 5b search, served protocol, Newznab and Torznab | 5 to 7 thousand | about 120, and the served XML |
 | 5c engine, Knaben, FlareSolverr, definitions source | 7 to 10 thousand | about 60, and some 25 exchanges with the mock trackers (eight sites: search, RSS and download each, the one login) |
-| 5d applications, writes, notifications, audit | 6 to 8 thousand | about 200 |
-| **Phase 5** | **23 to 31 thousand** | **about 550** |
+| 5c, the whole engine (decision 1) | 2 to 3 thousand more | about 20 more, on hand-made definitions |
+| 5d native indexers (some 65 classes, 26 thousand lines of C#) | 18 to 24 thousand | about 250 exchanges (each class: search, RSS, download, the login where it has one) and the original's indexer tests as data |
+| 5e applications, writes, notifications, audit | 6 to 8 thousand | about 200 |
+| **Phase 5** | **43 to 58 thousand** | **about 580, and some 275 exchanges with the mocks** |
 
 Sized on the maintainer's list (twenty indexers: twelve Newznab and
 Torznab, one native, seven definitions of which one logs in and four go
 through FlareSolverr; three applications; two download clients Unarr
-already has; Discord). So near phase 2, below phase 4, as #12 guessed. What
-moves it: decision 1 (A takes 1 to 3 thousand lines off 5c, C adds about
-20 thousand); an indexer added to the list later (a definition costs
-nothing in code if B is chosen, only its mock pages; a native class a few
-hundred lines; an application beyond the three about a thousand).
+already has; Discord), then widened by decision 1 to every indexer the
+original supports. Without the natives the phase would be near phase 2;
+with them it is above phase 4 (about 40 thousand), and 5d alone is the size
+of 5a to 5c together. The natives are the least certain line: the base
+classes share a third of the code and may bring 5d down; private trackers
+whose answers the original's tests do not hold have to be written from the
+parser alone. An application beyond the three is about a thousand lines.
 
 ## Verification strategy
 
