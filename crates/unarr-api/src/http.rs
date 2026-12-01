@@ -539,10 +539,12 @@ pub fn content_type(personality: Personality, path: &str) -> &'static str {
 /// MVC's content negotiation for a JSON result, with
 /// `ReturnHttpNotAcceptable`: whether the request's `Accept` takes it, or
 /// the 406. An `Accept` with `*/*` in it is not heeded at all
-/// (`RespectBrowserAcceptHeader` is off). The formatter writes
-/// `application/json` alone: Sonarr's has no other type, and Radarr 7's
-/// MVC actions say `[Produces("application/json")]`, which its `text/json`
-/// does not match. With a single type, the quality factors order nothing.
+/// (`RespectBrowserAcceptHeader` is off). Only `application/json` is
+/// written: Radarr 7's MVC actions say `[Produces("application/json")]`,
+/// which `text/json` does not match. Sonarr 4's formatter also writes
+/// `text/json` where an action has no `[Produces]` (`GET /config/host`),
+/// which Unarr does not do yet: a 406 there. With a single type, the
+/// quality factors order nothing.
 pub fn accepts_json(accept: Option<&str>) -> bool {
     let Some(accept) = accept.map(str::trim).filter(|a| !a.is_empty()) else {
         return true;
