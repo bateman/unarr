@@ -165,7 +165,7 @@ Tags and app profiles, which the sync's goldens follow:
 | `tv` | | LimeTorrents (so kept out of Radarr and Lidarr: issue #31's workaround) |
 | `books`, `music`, `movies`, `tv` | | Mularr |
 
-App profile "Search only" (no RSS, no automatic search in the apps):
+App profile "Search only":
 NZBFinder, EZTV, LimeTorrents, TheRarBg, NzbNoob, DrunkenSlug, Treasure
 Maps; "Standard" for the other thirteen.
 
