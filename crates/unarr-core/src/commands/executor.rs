@@ -368,7 +368,11 @@ impl Runtime {
     /// The import lists, asked through the same upstreams as the metadata.
     /// Radarr's import lists, which name movies.
     pub fn movie_import_lists(&self) -> crate::movies::importlists::MovieImportLists {
-        crate::movies::importlists::MovieImportLists::new(self.db.clone())
+        crate::movies::importlists::MovieImportLists::new(
+            self.db.clone(),
+            self.http().clone(),
+            self.augment().upstreams().clone(),
+        )
     }
 
     pub fn import_lists(&self) -> crate::importlists::ImportLists {

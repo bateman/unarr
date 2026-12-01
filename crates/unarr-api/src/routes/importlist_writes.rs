@@ -493,16 +493,19 @@ pub async fn action(
     let existing = if id > 0 { find(&state, id).await? } else { None };
     let provider = to_model(state.personality(), &body, id, existing.as_ref())?;
     let query = Params::from_uri(&uri);
-    if movies(&state) {
-        // No IMDb list has an action.
-        return Ok(Json(json!({})));
+    let runtime = state.commands()?;
+    let answer = if movies(&state) {
+        runtime
+            .movie_import_lists()
+            .action(&provider, &name, query.pairs(), state.now())
+            .await
+    } else {
+        runtime
+            .import_lists()
+            .action(&provider, &name, query.pairs(), state.now())
+            .await
     }
-    let answer = state
-        .commands()?
-        .import_lists()
-        .action(&provider, &name, query.pairs(), state.now())
-        .await
-        .map_err(|message| ApiError::Internal(anyhow::anyhow!(message)))?;
+    .map_err(|message| ApiError::Internal(anyhow::anyhow!(message)))?;
     Ok(Json(answer))
 }
 

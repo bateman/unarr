@@ -1715,6 +1715,14 @@ pub fn metadata_by_tmdb_id(conn: &Connection, tmdb_id: i64) -> anyhow::Result<Op
         .next())
 }
 
+/// `MovieMetadataService.FindByImdbId`: the metadata row of an IMDb id,
+/// in the library or not.
+pub fn metadata_by_imdb_id(conn: &Connection, imdb_id: &str) -> anyhow::Result<Option<MovieMetadata>> {
+    Ok(query_metadata(conn, "md.imdb_id = ?1", &[&imdb_id])?
+        .into_iter()
+        .next())
+}
+
 pub fn get_metadata(conn: &Connection, id: i64) -> anyhow::Result<Option<MovieMetadata>> {
     Ok(query_metadata(conn, "md.id = ?1", &[&id])?.into_iter().next())
 }

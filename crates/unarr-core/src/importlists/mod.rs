@@ -220,39 +220,13 @@ impl ImportLists {
     /// `SimklImportBase.Fetch`: the list's items, or `None` when it could
     /// not be asked (or had nothing new to say since the last sync).
     async fn fetch(&self, list: &Definition, now: DateTime<Utc>) -> anyhow::Result<Option<Vec<ListItem>>> {
-        let mut settings = simkl::Settings::from_json(&list.settings);
-        // Simkl's tokens do not expire today; the originals are ready for
-        // the day they do.
-        let expiring = settings.expires.is_none_or(|e| e < now + Duration::minutes(5));
-        if !settings.refresh_token.trim().is_empty() && expiring {
-            if let Some(renewed) = simkl::refresh_token(&self.client, &self.upstreams, &settings, now).await {
-                settings = renewed;
-                if list.id > 0 {
-                    let (id, s) = (list.id, settings.clone());
-                    self.db
-                        .call(move |conn| {
-                            if let Some(mut p) = store::providers::get_provider(conn, KIND, id)? {
-                                p.settings["accessToken"] = json!(s.access_token);
-                                p.settings["refreshToken"] = json!(s.refresh_token);
-                                p.settings["expires"] = json!(s.expires.map(crate::time::format_utc));
-                                store::providers::update_provider(conn, &p)?;
-                            }
-                            Ok(())
-                        })
-                        .await?;
-                }
-            }
-        }
+        let settings = simkl::Settings::from_json(&list.settings);
         let id = list.id;
-        let last_fetch = self
-            .db
-            .call(move |conn| store::import_lists::sync_status(conn, id))
-            .await?
-            .last_info_sync;
-        let last_activity = simkl::last_activity(&self.client, &self.upstreams, &settings, now).await;
-        if last_fetch.is_some_and(|f| last_activity < f - Duration::hours(2)) {
+        let Some(settings) =
+            simkl::prepare(&self.db, &self.client, &self.upstreams, id, settings, now).await?
+        else {
             return Ok(None);
-        }
+        };
         match simkl::fetch_items(&self.client, &self.upstreams, &settings).await {
             Ok(items) => {
                 self.record_success(id).await?;
