@@ -183,6 +183,25 @@ now in `api/http.rs` unless said otherwise; `api/tests/http.rs` holds them.
 Also measured and aligned: a path under `/api/v3` that no action takes
 asks for the key before saying 404.
 
+Content negotiation (row 1.30), measured again on Radarr 7.0.3.10918
+(issue #41): Sonarr 4.0.20 negotiates every answer of its actions, a JSON
+result an `Accept` does not take being an empty 406. Radarr 7 answers
+almost every action with an `IResult` (`TypedResults`), which MVC's
+formatters never see: JSON whatever the `Accept`, `/ping` included, a
+`Created` keeping its `Location`. Read from the controllers at the tag, 158
+of its 160 actions are typed, the base classes' included
+(`RestController`, `ProviderControllerBase`, `ConfigController`,
+`LogFileControllerBase`); two stay MVC, `GET /api/v3/config/host` and
+`GET /api/v3/queue/status`, and so does model binding's refusal of a body
+or a query, which comes before any action. Those answer 406 to
+`application/xml`, `text/html` and `text/json` alike: their
+`[Produces("application/json")]` leaves no room for the `text/json` Radarr
+6 wrote. Unarr negotiates, for Radarr, only what is marked `ThroughMvc`
+(`api/http.rs`: the two routes and `validation_problem`). The script sends
+these three `Accept` values to a typed action, to both MVC ones, to a body
+that is not JSON and to `/ping`; on Radarr 7.0.3.10918 they answer as the
+original.
+
 What the script reported after this, none of it the shared layer's, and
 what became of it: `GET /api/v3/config/naming/examples` was missing on
 Radarr (404) for want of the movie file name builder, since written;

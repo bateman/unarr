@@ -20,9 +20,11 @@ pub mod release;
 pub mod resources;
 pub mod system;
 
+use axum::middleware::map_response;
 use axum::routing::{delete, get, post, put};
 use axum::Router;
 
+use crate::http::through_mvc;
 use crate::routes::{
     backup, catalog as shared_catalog, config as shared_config, downloadclient_writes, importlist_writes,
     indexer_writes, notification_writes, providers as shared_providers, system as shared_system,
@@ -44,7 +46,13 @@ pub fn api_router() -> Router<AppState> {
         .route("/system/shutdown", post(shared_system::shutdown))
         .route("/system/restart", post(shared_system::restart))
         .route("/queue", get(queue::list))
-        .route("/queue/status", get(queue::status))
+        // Its JSON negotiated: one of the two actions Radarr 7 still answers
+        // through MVC, `GET /config/host` the other; every other action
+        // answers an `IResult`, JSON whatever the `Accept` (issue #41).
+        .route(
+            "/queue/status",
+            get(queue::status).layer(map_response(through_mvc)),
+        )
         .route("/queue/details", get(queue::details))
         .route("/queue/bulk", delete(queue::remove_many))
         .route("/queue/grab/bulk", post(queue::grab_many))
@@ -79,7 +87,10 @@ pub fn api_router() -> Router<AppState> {
             "/localization/language",
             get(shared_system::localization_language),
         )
-        .route("/config/host", get(shared_config::host))
+        .route(
+            "/config/host",
+            get(shared_config::host).layer(map_response(through_mvc)),
+        )
         .route(
             "/config/host/{id}",
             get(shared_config::host).put(crate::routes::settings_writes::host),

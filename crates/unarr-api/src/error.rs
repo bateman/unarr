@@ -225,7 +225,7 @@ pub fn not_found_problem(document: &str, content_type: &'static str) -> Response
 /// it cannot read a body or a query, `errors` naming each field. `document`
 /// is the RFC section the personality's runtime points at.
 pub fn validation_problem(document: &str, content_type: &'static str, errors: serde_json::Value) -> Response {
-    (
+    let mut response = (
         StatusCode::BAD_REQUEST,
         [(axum::http::header::CONTENT_TYPE, content_type)],
         json!({
@@ -237,7 +237,10 @@ pub fn validation_problem(document: &str, content_type: &'static str, errors: se
         })
         .to_string(),
     )
-        .into_response()
+        .into_response();
+    // Model binding runs before the action, whatever it answers.
+    response.extensions_mut().insert(crate::http::ThroughMvc);
+    response
 }
 
 /// The section a 400 of Radarr's runtime names; Sonarr's names RFC 7231.
