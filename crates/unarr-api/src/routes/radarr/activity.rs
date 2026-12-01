@@ -18,13 +18,14 @@ use unarr_core::movies::store::{
 };
 use unarr_core::store::paging::Paging;
 use unarr_core::time;
+use unarr_core::Personality;
 
 use super::resources::{
     embedded_movie_resource, formats_resource, languages_resource, movie_resource, quality_resource,
     ContextReader, Covers, FileShown, MovieContext, MovieParts,
 };
 use crate::error::ApiResult;
-use crate::query::Params;
+use crate::query::{Binder, Params};
 use crate::resources::PagingResource;
 use crate::state::AppState;
 
@@ -152,27 +153,28 @@ fn event_types(p: &Params) -> Vec<MovieHistoryEvent> {
 /// `GET /history`: one page, newest first unless asked otherwise.
 pub async fn history(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<PagingResource<Value>>> {
     let p = Params::from_uri(&uri);
-    let paging = Paging::resolve(
-        p.i64("page"),
-        p.i64("pageSize"),
-        p.get("sortKey"),
-        p.descending(),
-        HISTORY_SORT_KEYS,
-        "date",
-    );
+    // `HistoryController.GetHistory`'s parameters, bound as it binds them.
+    let mut b = Binder::new(&p, Personality::Radarr);
+    let paging = b.paging(HISTORY_SORT_KEYS, "date");
+    let include_movie = b.bool("includeMovie", false);
     let filter = HistoryFilter {
-        event_types: event_types(&p),
+        event_types: b
+            .ints("eventType")
+            .into_iter()
+            .filter_map(MovieHistoryEvent::from_number)
+            .collect(),
         download_id: p.get("downloadId").map(str::to_string),
-        movie_ids: p.ints("movieIds"),
-        languages: p.ints("languages"),
-        qualities: p.ints("quality"),
+        movie_ids: b.ints("movieIds"),
+        languages: b.ints("languages"),
+        qualities: b.ints("quality"),
     };
+    b.finish()?;
     let page = paging.clone();
     let (rows, total, owners) = read_with_owners(&state, history_movie_id, move |c| {
         movies::history_page(c, &page, &filter)
     })
     .await?;
-    let records = render_history(rows, owners, p.bool("includeMovie", false)).await?;
+    let records = render_history(rows, owners, include_movie).await?;
     Ok(Json(PagingResource::new(&paging, total, records)))
 }
 
@@ -334,40 +336,11 @@ async fn render_blocklist(rows: Vec<MovieBlocklistEntry>, owners: Owners) -> any
 /// binds it: what it cannot read is a 400 that names the value.
 pub async fn blocklist(State(state): State<AppState>, uri: Uri) -> ApiResult<Response> {
     let p = Params::from_uri(&uri);
-    let refused = |name: &str, message: String| {
-        // Measured against the original: a value it cannot bind from the
-        // query of a paged list answers plain JSON, where the problem
-        // details of a body or of a missing route say `problem+json`.
-        crate::error::validation_problem(
-            crate::error::BAD_REQUEST_TYPE_RFC9110,
-            "application/json; charset=utf-8",
-            json!({ name: [message] }),
-        )
-    };
-    let mut movie_ids = Vec::new();
-    for value in p.all("movieIds") {
-        match value.trim().parse::<i32>() {
-            Ok(id) => movie_ids.push(i64::from(id)),
-            // An empty value, or one of spaces, is refused in other words
-            // than one that is not a number, as the shared routes' filters are.
-            Err(_) if value.trim().is_empty() => {
-                return Ok(refused("movieIds", format!("The value '{value}' is invalid.")))
-            }
-            Err(_) => return Ok(refused("movieIds", format!("The value '{value}' is not valid."))),
-        }
-    }
-    let protocols = match crate::routes::activity::protocols_filter(&p) {
-        Ok(protocols) => protocols,
-        Err(message) => return Ok(refused("protocols", message)),
-    };
-    let paging = Paging::resolve(
-        p.i64("page"),
-        p.i64("pageSize"),
-        p.get("sortKey"),
-        p.descending(),
-        BLOCKLIST_SORT_KEYS,
-        "date",
-    );
+    let mut b = Binder::new(&p, Personality::Radarr);
+    let paging = b.paging(BLOCKLIST_SORT_KEYS, "date");
+    let movie_ids = b.ints("movieIds");
+    let protocols = crate::routes::activity::protocols_filter(&mut b);
+    b.finish()?;
     let page = paging.clone();
     let (rows, total, owners) = read_with_owners(&state, blocklist_movie_id, move |c| {
         movies::blocklist_page(c, &page, &movie_ids, protocols.as_deref())
@@ -558,15 +531,16 @@ async fn wanted_page(
     Ok(PagingResource::new(paging, total, records))
 }
 
-fn wanted_paging(p: &Params) -> Paging {
-    Paging::resolve(
-        p.i64("page"),
-        p.i64("pageSize"),
-        p.get("sortKey"),
-        p.descending(),
-        WANTED_SORT_KEYS,
-        "movieMetadata.sortTitle",
-    )
+/// The parameters of `MissingController.GetMissingMovies` and
+/// `CutoffController.GetCutoffUnmetMovies`, bound as they bind them: the
+/// page and `monitored`.
+fn wanted_query(uri: &Uri) -> ApiResult<(Paging, bool)> {
+    let p = Params::from_uri(uri);
+    let mut b = Binder::new(&p, Personality::Radarr);
+    let paging = b.paging(WANTED_SORT_KEYS, "movieMetadata.sortTitle");
+    let monitored = b.bool("monitored", true);
+    b.finish()?;
+    Ok((paging, monitored))
 }
 
 /// `GET /wanted/missing`: the monitored movies without a file (the
@@ -574,11 +548,8 @@ fn wanted_paging(p: &Params) -> Paging {
 /// not listed: asked of the original, which leaves out one whose year is
 /// zero and keeps one that has a year and no release date.
 pub async fn missing(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<PagingResource<Value>>> {
-    let p = Params::from_uri(&uri);
-    let monitored = p.bool("monitored", true);
-    Ok(Json(
-        wanted_page(&state, false, monitored, &wanted_paging(&p)).await?,
-    ))
+    let (paging, monitored) = wanted_query(&uri)?;
+    Ok(Json(wanted_page(&state, false, monitored, &paging).await?))
 }
 
 /// `POST /history/failed/{id}`: "Mark as failed" on a history row.
@@ -604,9 +575,6 @@ pub async fn history_mark_failed(
 /// `GET /wanted/cutoff`: the movies whose file is below the cutoff of
 /// their quality profile.
 pub async fn cutoff(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<PagingResource<Value>>> {
-    let p = Params::from_uri(&uri);
-    let monitored = p.bool("monitored", true);
-    Ok(Json(
-        wanted_page(&state, true, monitored, &wanted_paging(&p)).await?,
-    ))
+    let (paging, monitored) = wanted_query(&uri)?;
+    Ok(Json(wanted_page(&state, true, monitored, &paging).await?))
 }

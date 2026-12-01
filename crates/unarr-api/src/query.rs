@@ -2,10 +2,15 @@
 //! parameters (`episodeIds=1&episodeIds=2`), case-insensitive names, booleans
 //! spelled `true`/`false`.
 
+use std::collections::BTreeMap;
+
 use axum::http::Uri;
 use chrono::{DateTime, Utc};
+use unarr_core::store::paging::Paging;
+use unarr_core::Personality;
 
 use crate::auth::percent_decode;
+use crate::error::ApiError;
 
 #[derive(Debug, Default, Clone)]
 pub struct Params(Vec<(String, String)>);
@@ -81,6 +86,257 @@ impl Params {
     }
 }
 
+/// A query bound as the originals' framework (ASP.NET Core's model binding)
+/// binds an action's parameters, and refused as it refuses them: a value it
+/// cannot read is a 400 in plain JSON naming the key, before the action runs
+/// (issues #64, #66; measured against Sonarr 4.0.20 and Radarr 7.0.3).
+///
+/// Each method reads one parameter of the action, by the name the original
+/// gives it; [`Binder::finish`] answers every refusal at once.
+pub struct Binder<'a> {
+    p: &'a Params,
+    personality: Personality,
+    errors: BTreeMap<String, Vec<String>>,
+}
+
+/// Why a value did not convert, in the framework's words.
+enum Unread {
+    /// It does not parse: "is not valid".
+    NotValid,
+    /// A hex prefix and nothing after it, an error the converter has no
+    /// words for.
+    Input,
+}
+
+/// An `int`, as .NET's `Int32Converter` reads one: trimmed, a sign, or hex
+/// after `#`, `0x` or `&h`.
+fn int32(value: &str) -> Result<i32, Unread> {
+    let t = value.trim();
+    let hex = t.strip_prefix('#').or_else(|| {
+        t.get(..2)
+            .filter(|p| p.eq_ignore_ascii_case("0x") || p.eq_ignore_ascii_case("&h"))
+            .map(|_| &t[2..])
+    });
+    match hex {
+        Some("") => Err(Unread::Input),
+        Some(digits) if digits.bytes().all(|b| b.is_ascii_hexdigit()) => u32::from_str_radix(digits, 16)
+            .map(|n| n as i32)
+            .map_err(|_| Unread::NotValid),
+        Some(_) => Err(Unread::NotValid),
+        None => t.parse().map_err(|_| Unread::NotValid),
+    }
+}
+
+/// An enum whose values are `0..names.len()`, as `EnumTypeModelBinder`
+/// reads one: names in any case or numbers, a comma list read as flags,
+/// and a value the enum does not define refused (`Ok(None)`).
+fn enum_value(value: &str, names: &[&str]) -> Result<Option<i64>, Unread> {
+    let mut flags = 0i64;
+    for part in value.split(',') {
+        let part = part.trim();
+        flags |= match names.iter().position(|n| n.eq_ignore_ascii_case(part)) {
+            Some(i) => i as i64,
+            None => part.parse::<i32>().map(i64::from).map_err(|_| Unread::NotValid)?,
+        };
+    }
+    Ok((0..names.len() as i64).contains(&flags).then_some(flags))
+}
+
+impl<'a> Binder<'a> {
+    pub fn new(p: &'a Params, personality: Personality) -> Binder<'a> {
+        Binder {
+            p,
+            personality,
+            errors: BTreeMap::new(),
+        }
+    }
+
+    fn refuse(&mut self, key: &str, message: String) {
+        // Radarr's runtime writes the keys of `errors` in camel case.
+        let key = match self.personality {
+            Personality::Radarr => {
+                let mut chars = key.chars();
+                chars
+                    .next()
+                    .map(|c| c.to_ascii_lowercase().to_string() + chars.as_str())
+                    .unwrap_or_default()
+            }
+            _ => key.to_string(),
+        };
+        self.errors.entry(key).or_default().push(message);
+    }
+
+    fn refuse_unread(&mut self, key: &str, shown: &str, why: Unread, property: Option<&str>) {
+        let message = match (why, property) {
+            (Unread::Input, _) => "The input was not valid.".to_string(),
+            (Unread::NotValid, Some(property)) => format!("The value '{shown}' is not valid for {property}."),
+            (Unread::NotValid, None) => format!("The value '{shown}' is not valid."),
+        };
+        self.refuse(key, message);
+    }
+
+    /// A parameter that takes one value: the first sent is read, and a
+    /// refusal quotes all of them, joined by commas. `None` when absent.
+    fn single(&self, name: &str) -> Option<(&'a str, String)> {
+        let all = self.p.all(name);
+        all.first().map(|first| (*first, all.join(",")))
+    }
+
+    /// `bool name = default`: `true` or `false` in any case; blank is
+    /// refused, as is `1`.
+    pub fn bool(&mut self, name: &str, default: bool) -> bool {
+        let Some((value, shown)) = self.single(name) else {
+            return default;
+        };
+        match value.trim() {
+            v if v.eq_ignore_ascii_case("true") => true,
+            v if v.eq_ignore_ascii_case("false") => false,
+            "" => {
+                self.refuse(name, format!("The value '{shown}' is invalid."));
+                default
+            }
+            _ => {
+                self.refuse_unread(name, &shown, Unread::NotValid, None);
+                default
+            }
+        }
+    }
+
+    /// `int? name`: blank is no value.
+    pub fn int(&mut self, name: &str) -> Option<i64> {
+        self.nullable_int(name, name, None)
+    }
+
+    fn nullable_int(&mut self, name: &str, key: &str, property: Option<&str>) -> Option<i64> {
+        let (value, shown) = self.single(name)?;
+        if value.trim().is_empty() {
+            return None;
+        }
+        match int32(value) {
+            Ok(n) => Some(i64::from(n)),
+            Err(why) => {
+                self.refuse_unread(key, &shown, why, property);
+                None
+            }
+        }
+    }
+
+    /// `[FromQuery] int[] name`: every value read, each one that is not an
+    /// `int` refused; blank is refused in other words.
+    pub fn ints(&mut self, name: &str) -> Vec<i64> {
+        let mut out = Vec::new();
+        for value in self.p.all(name) {
+            if value.trim().is_empty() {
+                self.refuse(name, format!("The value '{value}' is invalid."));
+                continue;
+            }
+            match int32(value) {
+                Ok(n) => out.push(i64::from(n)),
+                Err(why) => self.refuse_unread(name, value, why, None),
+            }
+        }
+        out
+    }
+
+    /// `Enum? name`, its values `0..names.len()`: blank is no value.
+    pub fn enum_value(&mut self, name: &str, names: &[&str]) -> Option<i64> {
+        self.nullable_enum(name, name, names, None)
+    }
+
+    fn nullable_enum(
+        &mut self,
+        name: &str,
+        key: &str,
+        names: &[&str],
+        property: Option<&str>,
+    ) -> Option<i64> {
+        let (value, shown) = self.single(name)?;
+        if value.trim().is_empty() {
+            return None;
+        }
+        match enum_value(value, names) {
+            Ok(Some(n)) => Some(n),
+            Ok(None) => {
+                self.refuse(key, format!("The value '{shown}' is invalid."));
+                None
+            }
+            Err(why) => {
+                self.refuse_unread(key, &shown, why, property);
+                None
+            }
+        }
+    }
+
+    /// `[FromQuery] Enum[] name`, its values `0..names.len()`: every value
+    /// read; blank is refused.
+    pub fn enums(&mut self, name: &str, names: &[&str]) -> Vec<i64> {
+        let mut out = Vec::new();
+        for value in self.p.all(name) {
+            if value.trim().is_empty() {
+                self.refuse(name, format!("The value '{value}' is invalid."));
+                continue;
+            }
+            match enum_value(value, names) {
+                Ok(Some(n)) => out.push(n),
+                Ok(None) => self.refuse(name, format!("The value '{value}' is invalid.")),
+                Err(why) => self.refuse_unread(name, value, why, None),
+            }
+        }
+        out
+    }
+
+    /// `[FromQuery] PagingRequestResource paging`: `page` and `pageSize`
+    /// as `int?`, `sortKey`, `sortDirection` as `SortDirection?`
+    /// (`default`, `ascending`, `descending`), refused under the
+    /// property's name; then resolved as [`Paging::resolve`] does.
+    pub fn paging(&mut self, allowed_keys: &[&str], default_key: &str) -> Paging {
+        let page = self.nullable_int("page", "Page", Some("Page"));
+        let page_size = self.nullable_int("pageSize", "PageSize", Some("PageSize"));
+        let descending = match self.nullable_enum(
+            "sortDirection",
+            "SortDirection",
+            &["default", "ascending", "descending"],
+            Some("SortDirection"),
+        ) {
+            Some(1) => Some(false),
+            Some(2) => Some(true),
+            _ => None,
+        };
+        Paging::resolve(
+            page,
+            page_size,
+            self.p.get("sortKey"),
+            descending,
+            allowed_keys,
+            default_key,
+        )
+    }
+
+    /// What was refused so far, by key.
+    #[cfg(test)]
+    pub fn errors(&self) -> &BTreeMap<String, Vec<String>> {
+        &self.errors
+    }
+
+    /// `Err` with the 400 when a value was refused: plain JSON, as the
+    /// original answers a query it cannot bind (a body or a missing route
+    /// says `problem+json`).
+    pub fn finish(self) -> Result<(), ApiError> {
+        if self.errors.is_empty() {
+            return Ok(());
+        }
+        let document = match self.personality {
+            Personality::Radarr => crate::error::BAD_REQUEST_TYPE_RFC9110,
+            _ => crate::error::BAD_REQUEST_TYPE_RFC7231,
+        };
+        Err(ApiError::Unbound(Box::new(crate::error::validation_problem(
+            document,
+            "application/json; charset=utf-8",
+            serde_json::json!(self.errors),
+        ))))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -98,5 +354,166 @@ mod tests {
         assert!(!p.bool("includeSeries", false));
         assert!(p.time("start").is_some());
         assert_eq!(p.descending(), Some(true));
+    }
+
+    fn bound<T>(
+        query: &str,
+        personality: Personality,
+        read: impl FnOnce(&mut Binder) -> T,
+    ) -> (T, BTreeMap<String, Vec<String>>) {
+        let uri: Uri = format!("/x?{query}").parse().unwrap();
+        let p = Params::from_uri(&uri);
+        let mut b = Binder::new(&p, personality);
+        let value = read(&mut b);
+        (value, b.errors().clone())
+    }
+
+    fn refused(pairs: &[(&str, &[&str])]) -> BTreeMap<String, Vec<String>> {
+        pairs
+            .iter()
+            .map(|(k, v)| (k.to_string(), v.iter().map(|m| m.to_string()).collect()))
+            .collect()
+    }
+
+    /// `int[]`, as Sonarr 4.0.20 read and refused it: every value an `int`
+    /// (trimmed, signed or hex), each other one named.
+    #[test]
+    fn ints_bind_as_the_framework_binds_them() {
+        let ints = |q: &str| bound(q, Personality::Sonarr, |b| b.ints("seriesIds"));
+        assert_eq!(ints("page=1"), (vec![], refused(&[])));
+        assert_eq!(
+            ints("SERIESIDS=1&seriesIds=%202%20&seriesIds=%2B3"),
+            (vec![1, 2, 3], refused(&[]))
+        );
+        assert_eq!(
+            ints("seriesIds=-1&seriesIds=0x10&seriesIds=%2310"),
+            (vec![-1, 16, 16], refused(&[]))
+        );
+        assert_eq!(ints("seriesIds=0xffffffff"), (vec![-1], refused(&[])));
+        assert_eq!(
+            ints("seriesIds=x&seriesIds=1,2&seriesIds=4294967296&seriesIds=0x1ffffffff").1,
+            refused(&[(
+                "seriesIds",
+                &[
+                    "The value 'x' is not valid.",
+                    "The value '1,2' is not valid.",
+                    "The value '4294967296' is not valid.",
+                    "The value '0x1ffffffff' is not valid.",
+                ]
+            )])
+        );
+        assert_eq!(
+            ints("seriesIds=%20").1,
+            refused(&[("seriesIds", &["The value ' ' is invalid."])])
+        );
+        assert_eq!(
+            ints("seriesIds=0x").1,
+            refused(&[("seriesIds", &["The input was not valid."])])
+        );
+        assert_eq!(
+            ints("seriesIds=0x%201").1,
+            refused(&[("seriesIds", &["The value '0x 1' is not valid."])])
+        );
+    }
+
+    /// One value: the first is read, a refusal quotes them all; blank is
+    /// no value where the parameter is nullable, refused where it is not.
+    #[test]
+    fn single_values_bind_as_the_framework_binds_them() {
+        let int = |q: &str| bound(q, Personality::Sonarr, |b| b.int("episodeId"));
+        assert_eq!(int("episodeId=%207%20"), (Some(7), refused(&[])));
+        assert_eq!(int("episodeId="), (None, refused(&[])));
+        assert_eq!(int("episodeId=1&episodeId=x"), (Some(1), refused(&[])));
+        assert_eq!(
+            int("episodeId=x&episodeId=1").1,
+            refused(&[("episodeId", &["The value 'x,1' is not valid."])])
+        );
+        let flag = |q: &str| bound(q, Personality::Sonarr, |b| b.bool("monitored", true));
+        assert_eq!(flag("monitored=%20FALSE%20"), (false, refused(&[])));
+        assert_eq!(flag("includeSeries=x"), (true, refused(&[])));
+        assert_eq!(
+            flag("monitored=1").1,
+            refused(&[("monitored", &["The value '1' is not valid."])])
+        );
+        assert_eq!(
+            flag("monitored=").1,
+            refused(&[("monitored", &["The value '' is invalid."])])
+        );
+        let status = |q: &str| {
+            bound(q, Personality::Sonarr, |b| {
+                b.enums("status", &["unknown", "queued", "paused", "downloading"])
+            })
+        };
+        assert_eq!(
+            status("status=%20Queued%20&status=1,2"),
+            (vec![1, 3], refused(&[]))
+        );
+        assert_eq!(
+            status("status=x&status=99&status=-1&status=").1,
+            refused(&[(
+                "status",
+                &[
+                    "The value 'x' is not valid.",
+                    "The value '99' is invalid.",
+                    "The value '-1' is invalid.",
+                    "The value '' is invalid.",
+                ]
+            )])
+        );
+        let protocol = |q: &str| {
+            bound(q, Personality::Sonarr, |b| {
+                b.enum_value("protocol", &["unknown", "usenet", "torrent"])
+            })
+        };
+        assert_eq!(protocol("protocol=torrent&protocol=x"), (Some(2), refused(&[])));
+        assert_eq!(protocol("protocol="), (None, refused(&[])));
+        assert_eq!(
+            protocol("protocol=3").1,
+            refused(&[("protocol", &["The value '3' is invalid."])])
+        );
+    }
+
+    /// `PagingRequestResource`'s properties, refused under the property's
+    /// name; Radarr writes it in camel case.
+    #[test]
+    fn paging_binds_as_the_framework_binds_it() {
+        let paging = |q: &str, personality| bound(q, personality, |b| b.paging(&["date"], "date"));
+        let (p, errors) = paging(
+            "page=0x2&pageSize=%205%20&sortDirection=ASCENDING",
+            Personality::Sonarr,
+        );
+        assert_eq!((p.page, p.page_size, p.descending), (2, 5, false));
+        assert!(errors.is_empty());
+        assert!(!paging("sortDirection=1", Personality::Sonarr).0.descending);
+        assert!(
+            paging("sortDirection=default&page=&pageSize=%20", Personality::Sonarr)
+                .1
+                .is_empty()
+        );
+        assert_eq!(
+            paging(
+                "page=x&page=1&pageSize=99999999999&sortDirection=5",
+                Personality::Sonarr
+            )
+            .1,
+            refused(&[
+                ("Page", &["The value 'x,1' is not valid for Page."]),
+                (
+                    "PageSize",
+                    &["The value '99999999999' is not valid for PageSize."]
+                ),
+                ("SortDirection", &["The value '5' is invalid."]),
+            ])
+        );
+        assert_eq!(
+            paging("page=y&sortDirection=x", Personality::Radarr).1,
+            refused(&[
+                ("page", &["The value 'y' is not valid for Page."]),
+                (
+                    "sortDirection",
+                    &["The value 'x' is not valid for SortDirection."]
+                ),
+            ])
+        );
     }
 }

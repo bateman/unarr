@@ -10,12 +10,11 @@ use unarr_core::customformat::{FormatSet, Input};
 use unarr_core::model::{Episode, EpisodeFile, QualityProfile, Series};
 use unarr_core::profile;
 use unarr_core::store;
-use unarr_core::store::paging::Paging;
 use unarr_core::Personality;
 
 use crate::error::{found, ApiError, ApiResult};
 use crate::mediainfo;
-use crate::query::Params;
+use crate::query::{Binder, Params};
 use crate::resources::{
     languages, plain_images, series_resource_plain, CustomFormatRef, EpisodeFileResource, EpisodeResource,
     PagingResource,
@@ -400,29 +399,21 @@ const WANTED_SORT_KEYS: &[&str] = &[
     "series.sortTitle",
 ];
 
-fn wanted_paging(p: &Params) -> Paging {
-    Paging::resolve(
-        p.i64("page"),
-        p.i64("pageSize"),
-        p.get("sortKey"),
-        p.descending(),
-        WANTED_SORT_KEYS,
-        "episodes.airDateUtc",
-    )
-}
-
 pub async fn missing(
     State(state): State<AppState>,
     uri: Uri,
 ) -> ApiResult<Json<PagingResource<EpisodeResource>>> {
     let p = Params::from_uri(&uri);
-    let paging = wanted_paging(&p);
-    let monitored = p.bool("monitored", true);
+    // `MissingController.GetMissingEpisodes`'s parameters, bound as it binds them.
+    let mut b = Binder::new(&p, Personality::Sonarr);
+    let paging = b.paging(WANTED_SORT_KEYS, "episodes.airDateUtc");
     let include = Include {
-        series: p.bool("includeSeries", false),
+        series: b.bool("includeSeries", false),
         file: false,
-        images: p.bool("includeImages", false),
+        images: b.bool("includeImages", false),
     };
+    let monitored = b.bool("monitored", true);
+    b.finish()?;
     let now = state.now();
     let out = state
         .db()
@@ -442,9 +433,16 @@ pub async fn cutoff(
     uri: Uri,
 ) -> ApiResult<Json<PagingResource<EpisodeResource>>> {
     let p = Params::from_uri(&uri);
-    let paging = wanted_paging(&p);
-    let monitored = p.bool("monitored", true);
-    let include = include_from(&p, "includeImages");
+    // `CutoffController.GetCutoffUnmetEpisodes`'s parameters, bound as it binds them.
+    let mut b = Binder::new(&p, Personality::Sonarr);
+    let paging = b.paging(WANTED_SORT_KEYS, "episodes.airDateUtc");
+    let include = Include {
+        series: b.bool("includeSeries", false),
+        file: b.bool("includeEpisodeFile", false),
+        images: b.bool("includeImages", false),
+    };
+    let monitored = b.bool("monitored", true);
+    b.finish()?;
     let out = state
         .db()
         .call(move |conn| {
