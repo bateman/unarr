@@ -22,9 +22,10 @@ grabbing through it.
 
 Taken on 1 December 2026 from `main` at `3cfb375` and from Prowlarr's source
 at `v3.1.0.5799`, the latest stable release (`master` branch of the
-Servarr update server, 23 November 2026). The maintainer's NAS runs
-3.0.2.5780 (issue #10); both are at migration 44, so a backup of the one
-imports as a backup of the other.
+Servarr update server, 23 November 2026). The maintainer's NAS runs that
+release (linuxserver image `3.1.0.5799-ls170`, database at migration 44):
+it is the pin. The facts about the installation below are read from the
+maintainer's backup, which stays out of the tree (it carries credentials).
 
 ### Prowlarr in numbers
 
@@ -108,28 +109,46 @@ elapsed time, results, the URL of a grab).
   is in the original's data folder, so the importer can find the exact
   version of each definition the installation ran.
 
-### The maintainer's indexers, as far as the logs say
+### The maintainer's installation
 
-Seventeen indexers, fed to Unarr's Sonarr and Radarr and to the original
-Lidarr. Twelve are named in the soak's logs; in Prowlarr 3.1.0 they are:
+From the backup (row counts): `Indexers` 20, `IndexerStatus` 20,
+`IndexerProxies` 1, `Applications` 3, `ApplicationStatus` 3,
+`ApplicationIndexerMapping` 55, `AppSyncProfiles` 2, `DownloadClients` 2,
+`DownloadClientStatus` 1, `Notifications` 1, `Tags` 5 (`flaresolverr`,
+`music`, `books`, `movies`, `tv`), `CustomFilters` 2, `Config` 9,
+`ScheduledTasks` 9, `Users` 1, `Commands` 408, `IndexerDefinitionVersions`
+0, `History` 21,185 (one month, 1 November to 1 December: 188 of event type
+1, 4,781 of type 2, 16,216 of type 3). `config.xml`: forms authentication,
+disabled for local addresses, allowed hosts and trusted networks set, no URL
+base.
 
-| Indexer | Kind in 3.1.0 | What it needs |
-|---------|---------------|---------------|
-| DOGnzb, altHUB, Miatrix | Newznab presets | the Newznab consumer Unarr has, and an API key |
-| Usenet Crawler | not a preset any more: a generic Newznab | the same |
-| Mularr | neither a preset nor a definition: a generic Newznab or Torznab, to confirm | the same |
+The twenty indexers, fed to Unarr's Sonarr and Radarr and to the original
+Lidarr:
+
+| Indexers | Kind in 3.1.0 | What Unarr needs |
+|----------|---------------|------------------|
+| NZBgeek, NZBFinder, NzbPlanet, altHUB, Miatrix, NinjaCentral, NzbNoob, DrunkenSlug | Newznab presets | the Newznab consumer Unarr has, and an API key |
+| Usenet Crawler, Treasure Maps | Newznab, not presets | the same |
+| TheRarBg (`therarbg.com/api/torznab`), Mularr (on the LAN) | Torznab | the Torznab consumer Unarr has |
 | Knaben | native C# (`Knaben.cs`, a JSON API) | a port of one class |
 | The Pirate Bay | Cardigann, public, a JSON API | the engine, JSON |
-| LimeTorrents, TorrentDownload | Cardigann, public, HTML | the engine, HTML |
-| Uindex, kickasstorrents (`kickasstorrents-ws`) | Cardigann, public, HTML; the definitions mention FlareSolverr | the engine, and FlareSolverr if the site asks for it |
-| Il Corsaro Blu | Cardigann, semi-private, a form login | the engine, the login, the cookies kept |
+| LimeTorrents, kickasstorrents (`kickasstorrents-ws`) | Cardigann, public, HTML | the engine, HTML |
+| TorrentDownload, Uindex, EZTV | Cardigann, public, HTML, tagged `flaresolverr` | the engine, HTML, FlareSolverr |
+| Il Corsaro Blu | Cardigann, semi-private, a form login (user name and password), tagged `flaresolverr` | the engine, the login, the cookies kept, FlareSolverr |
 
-The six definitions together use 14 of the 21 filters (`andmatch`, `append`,
-`dateparse`, `diacritics`, `prepend`, `querystring`, `re_replace`, `regexp`,
-`replace`, `split`, `timeago`, `tolower`, `toupper`, `trim`), HTML and JSON
-answers, and one login method (`form`). Five indexers are not named in the
-logs. The plan holds whatever they are; what depends on the list is said in
-each milestone and in the sizing.
+So 12 Newznab and Torznab, 1 native, 7 Cardigann definitions, one of them
+with a login, four behind the solver. The solver is Byparr, configured as
+the one indexer proxy, of the FlareSolverr implementation, on the
+`flaresolverr` tag. The seven definitions together use 14 of the 21 filters
+(`andmatch`, `append`, `dateparse`, `diacritics`, `prepend`, `querystring`,
+`re_replace`, `regexp`, `replace`, `split`, `timeago`, `tolower`,
+`toupper`, `trim`), HTML and JSON answers (no XML), and one login method
+(`form`). No captcha.
+
+Applications: Sonarr and Radarr (both Unarr's) and Lidarr (the original),
+all three at full sync; app profiles "Standard" and "Search only". Download
+clients: NZBGet and qBittorrent, both among Unarr's four. Notifications:
+Discord.
 
 Issue #31 belongs here: LimeTorrents' latest releases are lost between the
 indexer and the apps. Prowlarr 3.1.0's changelog has "Multiple categories
@@ -257,19 +276,16 @@ here, as the Radarr milestones did.
 
 1. **The fourth personality** (first, in its own commit): `Personality::Prowlarr`
    with port, prefix, names and files; `docs/DESIGN.md` section 4's diagram
-   and table; the `prowlarr` name in `unarrd`. If the maintainer accepts it,
-   `prowlarr` as a branch flavor in `CLAUDE.md` (today `sonarr`, `radarr`,
-   `lidarr`, `core`), so that this phase's branches are
-   `prowlarr/phase-5a-readonly` and so on; until then, `core/`.
-2. **Oracle and fixture.** `upstream/prowlarr.pin` (the release of decision
-   9); `scripts/prowlarr-fixture.sh` beside the other two: the tarball pinned
+   and table; the `prowlarr` name in `unarrd`. (`prowlarr` is a branch
+   flavor, approved by the maintainer; `CLAUDE.md` is updated apart.)
+2. **Oracle and fixture.** `upstream/prowlarr.pin` (3.1.0.5799);
+   `scripts/prowlarr-fixture.sh` beside the other two: the tarball pinned
    by SHA-256, started without Docker, tasks frozen, the definitions server
    out of reach so the definitions come from the fixture's folder (the
    original falls back to the disk); `make ui-prowlarr`, `make
    golden-prowlarr`, `make prowlarr`. The anonymiser for `prowlarr.db`
-   (decision 3). The fixture is the maintainer's backup; until it arrives, a
-   small one built by driving the real Prowlarr's API, with the known
-   indexers added against hosts that do not resolve.
+   (decision 3). The fixture is the maintainer's backup (above), anonymised:
+   twenty indexers, three applications, one proxy, a month of history.
 3. **Per-personality plumbing**: migrations, router (with the routes outside
    the prefix), schemas, strings, UI embed, `PUT` resources, HTTP clients,
    importer and defaults selection, the test harness, CI fetching and caching
@@ -298,7 +314,7 @@ Sonarr and Radarr on 8989 and 7878 in the same process; the read goldens
 replay; three personalities' idle memory is measured.
 
 Depends on the list: only through the fixture (which indexers and
-definitions the importer and the goldens meet).
+definitions the importer and the goldens meet). The fixture is known.
 
 ### 5b. Search and the served protocol, on Newznab and Torznab indexers
 
@@ -334,7 +350,9 @@ make to Prowlarr (RSS, the searches of each kind, the test, the grab)
 replay against Unarr with the original Prowlarr's answers; the served XML,
 the history and the statistics equal the oracle.
 
-Depends on the list: which Newznab and Torznab indexers, and their presets.
+Depends on the list: twelve of the twenty indexers (ten Newznab, two
+Torznab) are served by the end of this milestone, so most of the
+maintainer's Usenet searches already go through Unarr's Prowlarr.
 
 ### 5c. The definitions engine
 
@@ -347,9 +365,13 @@ Depends on the list: which Newznab and Torznab indexers, and their presets.
    `IndexerStatus` and the relogin, the download (selectors, infohash,
    magnet, a request before), errors as the original words them. How much
    of it is decision 1.
-3. **The native indexers of the list** (Knaben among the known ones).
-4. **Indexer proxies**: FlareSolverr if decision 1 and the maintainer's
-   answer need it; HTTP and SOCKS per tag otherwise in 5d.
+3. **The native indexer of the list**: Knaben.
+4. **FlareSolverr**, the indexer proxy of that implementation, applied by
+   tag: four of the seven definitions (TorrentDownload, Uindex, EZTV, Il
+   Corsaro Blu) go through it on the NAS, to Byparr. The solver's API is
+   mocked as the trackers are; its cookies and user agent are handed to the
+   indexer's requests as the original hands them. HTTP and SOCKS proxies in
+   5d.
 5. **Vectors**: each definition of the list, against the mock trackers, for
    search, RSS, login and download, recorded from the original at the pin
    (decision 4); the engine's own unit tests ported from
@@ -363,24 +385,28 @@ trackers, with the results, the served XML and the history equal to the
 oracle; the definitions update runs as decision 7 says; the earlier goldens
 are untouched.
 
-Depends on the list: almost entirely. The engine's features, the native
-classes, FlareSolverr and the mock trackers' pages are the list's.
+Depends on the list: almost entirely. On today's list: seven definitions
+(14 filters, HTML and JSON, one form login, no captcha), one native class,
+FlareSolverr, and the mock trackers' pages of eight sites.
 
 ### 5d. Applications and the rest
 
-1. **Applications**: Sonarr, Radarr and Lidarr (and any other the
-   maintainer syncs) as providers, with their schemas, tests and statuses;
+1. **Applications**: Sonarr, Radarr and Lidarr, the three the maintainer
+   syncs, all at full sync, as providers, with their schemas, tests and statuses;
    the sync levels; the push of each indexer to each application through its
    API, the mapping table, the removal; `ApplicationIndexerSync` every six
-   hours and on change; app profiles. Recorded from the original Prowlarr
+   hours and on change; app profiles ("Standard" and "Search only" on the
+   NAS). Recorded from the original Prowlarr
    syncing into the original Sonarr and Radarr (decision 5); the other way
    round from `scripts/prowlarr-replay.py`, which already replays it.
 2. **The remaining writes**: indexers of every kind, indexer proxies, app
    profiles, applications, download clients, notifications, tags, custom
    filters, every `config/*`, with the originals' validation.
 3. **Notifications**: grab, health, health restored and application update to
-   Discord and the webhook, the two the maintainer uses elsewhere (to
-   confirm for Prowlarr); the other kinds keep their settings.
+   Discord (the one the NAS has) and the webhook (for the tests, as in the
+   other personalities); the other kinds keep their settings. The download
+   clients for a grab from Prowlarr's search are NZBGet and qBittorrent,
+   already among Unarr's four (5b).
 4. **Indexer proxies** HTTP and SOCKS by tag, if not done in 5c.
 5. **Backups, log files, housekeeping** for Prowlarr.
 6. **The audit** of `docs/audit/` on Prowlarr: settings applied, routes
@@ -427,10 +453,15 @@ document's, not a decision.
   credentials for private trackers the project will never hold. Doubles the
   phase.
 
-Recommendation: **B**. The engine's size is driven by the format, not by the
-number of definitions; the definitions change daily upstream, and A breaks
-as soon as one of the list's starts using a feature the others use. Natives
-stay as the list needs.
+Recommendation: **B**. The list is now known: seven definitions using 14
+filters, HTML and JSON, one form login, no captcha and no XML, and one
+native class (Knaben). A would build roughly two thirds of the engine; B
+adds the 7 small filters, the XML answers and the three other login methods
+(`get`, `post`, `cookie`), with the captcha shown to the UI. The engine's
+size is driven by the format, not by the number of definitions; the
+definitions change daily upstream, and under A a definition of the list
+that starts using a feature the engine lacks stops working until a port.
+Natives: Knaben only.
 
 ### 2. In-process or over HTTP
 
@@ -546,47 +577,39 @@ Recommendation: **C**. It is the original's behaviour with a floor under it.
   `docs/DESIGN.md` as section 21.5 is.
 
 Recommendation: **A**, reported upstream; B only if the maintainer wants it.
-If the pin of decision 9 already fixes it, there is nothing to decide.
+If the pin (3.1.0.5799, with the multiple categories of Cardigann
+definitions) already fixes it, there is nothing to decide.
 
-### 9. The pin
+## Settled by the maintainer
 
-- **A. 3.1.0.5799**, the latest stable (23 November 2026), with the per-indexer
-  time-out and the multiple categories of Cardigann definitions.
-- **B. 3.0.2.5780**, what the NAS runs.
-
-Both are at migration 44. Recommendation: **A**, and the NAS upgraded to it
-before the backup is taken, so that the fixture, the oracle and the
-installation agree.
-
-### 10. The branch flavor
-
-`CLAUDE.md` knows `sonarr`, `radarr`, `lidarr` and `core`. Proposed: add
-`prowlarr`, for the branches of this phase and the fixes after it
-(`prowlarr/phase-5a-readonly`, `prowlarr/phase-5b-served-protocol`,
-`prowlarr/phase-5c-definitions-engine`,
-`prowlarr/phase-5d-applications`). Not changed here.
+- **The pin**: 3.1.0.5799, the latest stable and what the NAS runs, so the
+  fixture, the oracle and the installation agree.
+- **The branch flavor** `prowlarr`, approved; `CLAUDE.md` is updated apart.
+  This phase's branches: `prowlarr/phase-5a-readonly`,
+  `prowlarr/phase-5b-served-protocol`,
+  `prowlarr/phase-5c-definitions-engine`,
+  `prowlarr/phase-5d-applications`.
 
 ## Asked of the maintainer
 
-- The exact list of the seventeen indexers, with their kind (preset,
-  generic Newznab or Torznab, definition, native), and which need a login,
-  cookies, a captcha or FlareSolverr. Mularr and Usenet Crawler in
-  particular.
-- A backup of Prowlarr, with its `Definitions` folder, to anonymise as the
-  fixture; taken after the upgrade of decision 9 if A is chosen.
-- Whether FlareSolverr or another proxy is in use, and on which tags.
-- Which applications are synced, at which level, with which app profiles and
-  tags (LimeTorrents is kept out of Radarr by tag).
-- Whether Prowlarr has download clients and notifications of its own, and
-  which.
-- Decisions 1 to 10.
+Answered on 1 December 2026: the version, the backup, the indexers and
+their logins and solver, the proxy, the applications and their levels, the
+download clients and the notification (the map above). Left:
+
+- Decisions 1 to 8.
+- Whether the backup holds the `Definitions` folder
+  (`IndexerDefinitionVersions` is empty, so which definition versions the
+  installation ran is known only from that folder).
+- The tags of each application and indexer, for the sync's goldens
+  (LimeTorrents is kept out of Radarr by tag).
 
 ## Out of scope
 
 Lidarr as a personality (phase 6); Bazarr; Readarr, Whisparr, Mylar and
 LazyLibrarian beyond syncing to them if the maintainer does; native
 indexers and download clients outside the list; notification kinds beyond
-Discord and the webhook; HTTPS serving; the switch of the user agents to
+Discord and the webhook; indexer proxies other than FlareSolverr until 5d;
+HTTPS serving; the switch of the user agents to
 Unarr's own (section 7, on hold); doing in-process what the originals do
 over HTTP.
 
@@ -602,14 +625,18 @@ indexer layer and the served protocol.
 |-----------|---------------|---------|
 | 5a read-only, plumbing, importer, definitions read | 5 to 6 thousand | about 180 |
 | 5b search, served protocol, Newznab and Torznab | 5 to 7 thousand | about 120, and the served XML |
-| 5c engine, natives of the list, definitions source | 6 to 9 thousand | about 60, and one exchange per definition per kind (search, RSS, login, download) |
+| 5c engine, Knaben, FlareSolverr, definitions source | 7 to 10 thousand | about 60, and some 25 exchanges with the mock trackers (eight sites: search, RSS and download each, the one login) |
 | 5d applications, writes, notifications, audit | 6 to 8 thousand | about 200 |
-| **Phase 5** | **22 to 30 thousand** | **about 550** |
+| **Phase 5** | **23 to 31 thousand** | **about 550** |
 
-So near phase 2, below phase 4, as #12 guessed. What moves it: decision 1
-(A takes 1 to 3 thousand lines off 5c, C adds about 20 thousand); the list
-(each native indexer a few hundred lines, FlareSolverr about a thousand, each
-application beyond the three about a thousand).
+Sized on the maintainer's list (twenty indexers: twelve Newznab and
+Torznab, one native, seven definitions of which one logs in and four go
+through FlareSolverr; three applications; two download clients Unarr
+already has; Discord). So near phase 2, below phase 4, as #12 guessed. What
+moves it: decision 1 (A takes 1 to 3 thousand lines off 5c, C adds about
+20 thousand); an indexer added to the list later (a definition costs
+nothing in code if B is chosen, only its mock pages; a native class a few
+hundred lines; an application beyond the three about a thousand).
 
 ## Verification strategy
 
@@ -639,6 +666,6 @@ Docker in the cloud session. Added for Prowlarr:
 `make ui && make check` green before every push (three UIs from 5a); `unarr`
 in identifiers and Unarr in prose; commits with an imperative subject and a
 body that says why; one branch per milestone, named as `CLAUDE.md` asks
-(decision 10); `docs/DESIGN.md` kept current, a decisions section per
+(`prowlarr/...`, above); `docs/DESIGN.md` kept current, a decisions section per
 milestone, the open questions last; the status table appended here;
 `docs/originals-comparison.md` with Prowlarr's table from 5a.
