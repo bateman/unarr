@@ -6,7 +6,8 @@ original (``--original``) and to Unarr (``--unarr``), both running on the
 same fixture, and reports where the status line or the headers a client can
 depend on differ. It only reads: the GET lines of a golden request list,
 plus probes of the edges (no key, a wrong key, an unknown route, a method
-the route does not take, a body that is not JSON, a preflight). ``--app``
+the route does not take, a body that is not JSON, a preflight, an
+``Accept`` without JSON). ``--app``
 says whose routes the probes ask for (``radarr``, the default, or
 ``sonarr``).
 
@@ -94,6 +95,21 @@ def probes(api: str, app: str) -> list[tuple[str, str, str, dict[str, str], byte
         ("login-page", "GET", "/login", {}, None),
         ("initialize", "GET", "/initialize.json", {}, None),
         ("feed-no-key", "GET", f"/feed/v3/calendar/{feed}.ics", {}, None),
+    ] + [
+        # Content negotiation (issue #41): Radarr 7's actions that answer an
+        # `IResult` are JSON whatever the `Accept`, `/ping` included; those
+        # that stay MVC (`config/host`, `queue/status`) and model binding's
+        # refusal answer 406. Sonarr 4 negotiates every one.
+        (f"accept-{accept}-{name}", method, path, {**headers, "Accept": accept}, body)
+        for accept in ("application/xml", "text/html", "text/json")
+        for name, method, path, headers, body in [
+            ("system-status", "GET", f"{api}/system/status", key, None),
+            ("tag", "GET", f"{api}/tag", key, None),
+            ("config-host", "GET", f"{api}/config/host", key, None),
+            ("queue-status", "GET", f"{api}/queue/status", key, None),
+            ("not-json", "POST", f"{api}/tag", json, b"{not json"),
+            ("ping", "GET", "/ping", {}, None),
+        ]
     ]
 
 

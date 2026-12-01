@@ -1672,7 +1672,7 @@ async fn content_may_be_read_from_any_origin() {
 
 /// Row 1.30: `ReturnHttpNotAcceptable`. The action runs, then a JSON result
 /// the client does not take is an empty 406; `*/*` anywhere in `Accept`
-/// makes it irrelevant. Radarr's formatter writes `text/json` too.
+/// makes it irrelevant.
 #[tokio::test]
 async fn an_accept_without_json_is_406_once_the_action_has_run() {
     let app = app();
@@ -1746,29 +1746,76 @@ async fn an_accept_without_json_is_406_once_the_action_has_run() {
         ask(&app, "GET", "/ping", &[("Accept", "text/html")], "").await.0,
         StatusCode::NOT_ACCEPTABLE
     );
+}
 
+/// Issue #41: Radarr 7's actions answer an `IResult` (`TypedResults`),
+/// which no `Accept` changes, `/ping` included. Two still answer through
+/// MVC, whose `[Produces("application/json")]` refuses `text/json` too, and
+/// model binding refuses an `Accept` without JSON before any action runs.
+/// Sonarr 4 negotiates every answer of its actions.
+#[tokio::test]
+async fn radarr_negotiates_only_what_it_answers_through_mvc() {
     let radarr = app_for(Personality::Radarr, "");
-    for accept in ["text/json", "text/*"] {
-        let (status, headers, _) = ask(
-            &radarr,
-            "GET",
-            "/api/v3/system/status",
-            &[("X-Api-Key", KEY), ("Accept", accept)],
-            "",
-        )
-        .await;
-        assert_eq!(status, StatusCode::OK, "{accept}");
-        assert_eq!(header(&headers, "content-type"), Some("text/json; charset=utf-8"));
-    }
-    let (status, _, _) = ask(
-        &radarr,
-        "GET",
+    let sonarr = app();
+    let refused = ["text/html", "application/xml", "text/json", "text/*"];
+    let with = |accept: &'static str| [("X-Api-Key", KEY), ("Accept", accept)];
+    for path in [
         "/api/v3/system/status",
-        &[("X-Api-Key", KEY), ("Accept", "text/html")],
-        "",
-    )
-    .await;
-    assert_eq!(status, StatusCode::NOT_ACCEPTABLE);
+        "/api/v3/tag",
+        "/api/v3/config/ui",
+        "/api/v3/config/host/1",
+        "/api/v3/downloadclient",
+        "/api/v3/log/file",
+        "/ping",
+    ] {
+        for accept in refused {
+            let (status, headers, _) = ask(&radarr, "GET", path, &with(accept), "").await;
+            assert_eq!(status, StatusCode::OK, "Radarr {path}, {accept}");
+            assert_eq!(
+                header(&headers, "content-type"),
+                Some("application/json; charset=utf-8"),
+                "Radarr {path}, {accept}"
+            );
+        }
+    }
+    for path in ["/api/v3/config/host", "/api/v3/queue/status"] {
+        for accept in refused {
+            let (status, headers, body) = ask(&radarr, "GET", path, &with(accept), "").await;
+            assert_eq!(status, StatusCode::NOT_ACCEPTABLE, "Radarr {path}, {accept}");
+            assert_eq!(header(&headers, "content-type"), None);
+            assert!(body.is_empty());
+        }
+        for accept in ["application/json", "application/*", "text/html, */*;q=0.1"] {
+            let (status, _, _) = ask(&radarr, "GET", path, &with(accept), "").await;
+            assert_eq!(status, StatusCode::OK, "Radarr {path}, {accept}");
+        }
+    }
+    // A write answers `Created` with its `Location`, whatever the `Accept`.
+    let xml = [
+        ("X-Api-Key", KEY),
+        ("Accept", "application/xml"),
+        ("Content-Type", "application/json"),
+    ];
+    let (status, headers, _) = ask(&radarr, "POST", "/api/v3/tag", &xml, r#"{"label": "probe41"}"#).await;
+    assert_eq!(status, StatusCode::CREATED);
+    assert!(header(&headers, "location").is_some());
+    // Model binding's refusal is negotiated, on a typed action too.
+    for app in [&radarr, &sonarr] {
+        let (status, _, _) = ask(app, "POST", "/api/v3/tag", &xml, "{not json").await;
+        assert_eq!(status, StatusCode::NOT_ACCEPTABLE);
+    }
+    // Sonarr: no change.
+    for path in [
+        "/api/v3/system/status",
+        "/api/v3/tag",
+        "/api/v3/config/ui",
+        "/ping",
+    ] {
+        for accept in refused {
+            let (status, _, _) = ask(&sonarr, "GET", path, &with(accept), "").await;
+            assert_eq!(status, StatusCode::NOT_ACCEPTABLE, "Sonarr {path}, {accept}");
+        }
+    }
 }
 
 /// Row 1.15: the routes outside the API are matched without case.

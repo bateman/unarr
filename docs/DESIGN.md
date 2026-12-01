@@ -3003,6 +3003,9 @@ could not settle it. What changed, and what was decided on the way:
   done all the same, as in the originals. `*/*` anywhere in `Accept` makes
   it irrelevant (`RespectBrowserAcceptHeader` is off). This joins the
   string actions of Radarr (section 16), which negotiate on their own.
+  Radarr 7 answers nearly every action with an `IResult`, never
+  negotiated: only `GET /config/host`, `GET /queue/status` and model
+  binding's refusals are marked `ThroughMvc` and negotiated (issue #41).
 - **Brotli.** `AddResponseCompression()` prefers Brotli when the client
   weighs it as gzip; both at level 1. `Vary: Accept-Encoding` goes only to a
   client that sent `Accept-Encoding`, and nothing is compressed for a

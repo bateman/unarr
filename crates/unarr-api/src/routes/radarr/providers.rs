@@ -90,17 +90,14 @@ pub async fn custom_format_bulk_update(state: State<AppState>, body: Json<Value>
 
 /// `GET /localization`: the strings. Radarr 7 answers them with
 /// `TypedResults.Json` (`[Produces("application/json")]`), where Radarr 6
-/// returned them as a string, served as `text/plain`. An `IResult` is not
-/// negotiated: JSON whatever the `Accept`.
+/// returned them as a string, served as `text/plain`.
 pub async fn localization() -> Response {
-    let mut response = (
+    (
         StatusCode::OK,
         [(header::CONTENT_TYPE, "application/json; charset=utf-8")],
         crate::routes::system::radarr_localization(),
     )
-        .into_response();
-    response.extensions_mut().insert(crate::http::NotNegotiated);
-    response
+        .into_response()
 }
 
 /// `POST /indexer/test`.

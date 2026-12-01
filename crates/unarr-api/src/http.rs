@@ -536,59 +536,48 @@ pub fn content_type(personality: Personality, path: &str) -> &'static str {
 
 // --- ReturnHttpNotAcceptable
 
-const JSON_UTF8: &str = "application/json; charset=utf-8";
-const TEXT_JSON_UTF8: &str = "text/json; charset=utf-8";
-
 /// MVC's content negotiation for a JSON result, with
-/// `ReturnHttpNotAcceptable`: the type it is written as for the request's
-/// `Accept`, or `None` for the 406. An `Accept` with `*/*` in it is not
-/// heeded at all (`RespectBrowserAcceptHeader` is off). Sonarr's formatter
-/// writes `application/json` alone; Radarr's, `text/json` too.
-pub fn negotiated_json(accept: Option<&str>, personality: Personality) -> Option<&'static str> {
+/// `ReturnHttpNotAcceptable`: whether the request's `Accept` takes it, or
+/// the 406. An `Accept` with `*/*` in it is not heeded at all
+/// (`RespectBrowserAcceptHeader` is off). The formatter writes
+/// `application/json` alone: Sonarr's has no other type, and Radarr 7's
+/// MVC actions say `[Produces("application/json")]`, which its `text/json`
+/// does not match. With a single type, the quality factors order nothing.
+pub fn accepts_json(accept: Option<&str>) -> bool {
     let Some(accept) = accept.map(str::trim).filter(|a| !a.is_empty()) else {
-        return Some(JSON_UTF8);
+        return true;
     };
-    let mut ranges: Vec<(f32, String)> = accept
-        .split(',')
-        .filter_map(|part| {
-            let mut pieces = part.split(';');
-            let media = pieces.next()?.trim().to_ascii_lowercase();
-            let q = pieces
-                .filter_map(|p| {
-                    let p = p.trim();
-                    p.strip_prefix("q=").or_else(|| p.strip_prefix("Q="))
-                })
-                .find_map(|q| q.trim().parse::<f32>().ok())
-                .unwrap_or(1.0);
-            (!media.is_empty()).then_some((q, media))
-        })
-        .collect();
-    if ranges.iter().any(|(_, media)| media == "*/*") {
-        return Some(JSON_UTF8);
-    }
-    // A total order, `q=nan` included: `sort_by` may panic on one that is not.
-    ranges.sort_by(|a, b| b.0.total_cmp(&a.0));
-    let text_json = personality == Personality::Radarr;
-    ranges.iter().find_map(|(_, media)| match media.as_str() {
-        "application/json" | "application/*" => Some(JSON_UTF8),
-        "text/json" | "text/*" if text_json => Some(TEXT_JSON_UTF8),
-        _ => None,
+    accept.split(',').any(|range| {
+        let media = range.split(';').next().unwrap_or_default().trim();
+        ["*/*", "application/json", "application/*"]
+            .iter()
+            .any(|taken| media.eq_ignore_ascii_case(taken))
     })
 }
 
-/// Marks an answer an action writes as an ASP.NET `IResult` (Radarr 7's
-/// `TypedResults.Json`): it bypasses MVC's output formatters, so it is
-/// written as `application/json` whatever the request's `Accept`.
+/// Marks an answer written through MVC's output formatters, which Radarr 7
+/// alone needs said: most of its actions answer an ASP.NET `IResult`
+/// (`TypedResults`), which bypasses them and is JSON whatever the `Accept`.
+/// What stays MVC there: `GET /config/host`, `GET /queue/status`, and the
+/// validation problem details of model binding, which runs before any
+/// action (issue #41). Sonarr 4 negotiates every answer of its actions.
 #[derive(Debug, Clone, Copy)]
-pub struct NotNegotiated;
+pub struct ThroughMvc;
 
-/// [`negotiated_json`] applied to what an action answered: a JSON result
+/// [`ThroughMvc`] on what a route answers, for a route's `layer`.
+pub async fn through_mvc(mut response: Response) -> Response {
+    response.extensions_mut().insert(ThroughMvc);
+    response
+}
+
+/// [`accepts_json`] applied to what an action answered: a JSON result
 /// the client does not take becomes an empty 406, its other headers kept.
 /// The action has run: a write is done all the same. What the exception
-/// handler writes is not negotiated, nor an answer marked [`NotNegotiated`].
-pub fn negotiate(mut response: Response, accept: Option<&str>, personality: Personality) -> Response {
+/// handler writes is not negotiated, nor, for Radarr, an answer not marked
+/// [`ThroughMvc`].
+pub fn negotiate(response: Response, accept: Option<&str>, personality: Personality) -> Response {
     if response.extensions().get::<Thrown>().is_some()
-        || response.extensions().get::<NotNegotiated>().is_some()
+        || (personality == Personality::Radarr && response.extensions().get::<ThroughMvc>().is_none())
     {
         return response;
     }
@@ -601,29 +590,21 @@ pub fn negotiate(mut response: Response, accept: Option<&str>, personality: Pers
     if !json && essence.as_deref() != Some("application/problem+json") {
         return response;
     }
-    match negotiated_json(accept, personality) {
-        Some(written_as) => {
-            if json && written_as != JSON_UTF8 {
-                response
-                    .headers_mut()
-                    .insert(header::CONTENT_TYPE, HeaderValue::from_static(written_as));
-            }
-            response
-        }
-        None => {
-            let (mut parts, _) = response.into_parts();
-            parts.status = StatusCode::NOT_ACCEPTABLE;
-            parts.headers.remove(header::CONTENT_TYPE);
-            parts.headers.remove(header::CONTENT_LENGTH);
-            // `CreatedAtAction` names the new resource as it is formatted.
-            parts.headers.remove(header::LOCATION);
-            Response::from_parts(parts, axum::body::Body::empty())
-        }
+    if accepts_json(accept) {
+        return response;
     }
+    let (mut parts, _) = response.into_parts();
+    parts.status = StatusCode::NOT_ACCEPTABLE;
+    parts.headers.remove(header::CONTENT_TYPE);
+    parts.headers.remove(header::CONTENT_LENGTH);
+    // `CreatedAtAction` names the new resource as it is formatted.
+    parts.headers.remove(header::LOCATION);
+    Response::from_parts(parts, axum::body::Body::empty())
 }
 
-/// `/ping`, which `PingController` answers through MVC: its JSON charset,
-/// and the 406 for an `Accept` without JSON.
+/// `/ping`: its JSON charset, and, for Sonarr, whose `PingController`
+/// answers through MVC, the 406 for an `Accept` without JSON. Radarr 7's
+/// answers an `IResult`.
 pub async fn ping_answer(State(state): State<AppState>, request: Request, next: Next) -> Response {
     let accept = request
         .headers()
@@ -1180,26 +1161,20 @@ mod tests {
 
     #[test]
     fn json_is_written_for_what_accept_takes() {
-        let sonarr = |accept| negotiated_json(accept, Personality::Sonarr);
-        let radarr = |accept| negotiated_json(accept, Personality::Radarr);
-        assert_eq!(sonarr(None), Some(JSON_UTF8));
-        assert_eq!(sonarr(Some(" ")), Some(JSON_UTF8));
-        assert_eq!(sonarr(Some("text/html, */*;q=0.1")), Some(JSON_UTF8));
-        assert_eq!(sonarr(Some("Application/*")), Some(JSON_UTF8));
-        assert_eq!(
-            sonarr(Some("text/html;q=0.9, application/json;q=0.2")),
-            Some(JSON_UTF8)
-        );
-        assert_eq!(sonarr(Some("text/json")), None);
-        assert_eq!(sonarr(Some("application/problem+json")), None);
-        assert_eq!(radarr(Some("text/*")), Some(TEXT_JSON_UTF8));
-        assert_eq!(radarr(Some("text/json;q=0.5, application/json")), Some(JSON_UTF8));
-        assert_eq!(radarr(Some("text/html")), None);
-        // `q=nan` on many types: a total order, no panic.
+        assert!(accepts_json(None));
+        assert!(accepts_json(Some(" ")));
+        assert!(accepts_json(Some("text/html, */*;q=0.1")));
+        assert!(accepts_json(Some("Application/*")));
+        assert!(accepts_json(Some("text/html;q=0.9, application/json;q=0.2")));
+        assert!(accepts_json(Some("text/json;q=0.5, application/json")));
+        assert!(!accepts_json(Some("text/json")));
+        assert!(!accepts_json(Some("text/*")));
+        assert!(!accepts_json(Some("application/problem+json")));
+        assert!(!accepts_json(Some("text/html")));
         let nans = vec!["text/html;q=nan"; 64].join(", ");
-        assert_eq!(sonarr(Some(nans.as_str())), None);
+        assert!(!accepts_json(Some(nans.as_str())));
         let with_json = format!("{nans}, application/json;q=nan, text/plain;q=0.3");
-        assert_eq!(sonarr(Some(with_json.as_str())), Some(JSON_UTF8));
+        assert!(accepts_json(Some(with_json.as_str())));
         assert_eq!(status_name(StatusCode::FOUND), "Found");
         assert_eq!(status_name(StatusCode::IM_A_TEAPOT), "418");
     }
