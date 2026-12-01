@@ -541,10 +541,9 @@ pub fn content_type(personality: Personality, path: &str) -> &'static str {
 /// the 406. An `Accept` with `*/*` in it is not heeded at all
 /// (`RespectBrowserAcceptHeader` is off). Only `application/json` is
 /// written: Radarr 7's MVC actions say `[Produces("application/json")]`,
-/// which `text/json` does not match. Sonarr 4's formatter also writes
-/// `text/json` where an action has no `[Produces]` (`GET /config/host`),
-/// which Unarr does not do yet: a 406 there. With a single type, the
-/// quality factors order nothing.
+/// which `text/json` does not match, and so do most of Sonarr 4's. Where
+/// Sonarr has no `[Produces]`, see [`json_written_as`]. With a single type,
+/// the quality factors order nothing.
 pub fn accepts_json(accept: Option<&str>) -> bool {
     let Some(accept) = accept.map(str::trim).filter(|a| !a.is_empty()) else {
         return true;
@@ -555,6 +554,60 @@ pub fn accepts_json(accept: Option<&str>) -> bool {
             .iter()
             .any(|taken| media.eq_ignore_ascii_case(taken))
     })
+}
+
+/// The type MVC's JSON formatter writes for an action without
+/// `[Produces]`, the formatter choosing among its own: `application/json`
+/// and `text/json` (its `application/*+json` is taken only when the server
+/// names it). `*/*` anywhere, or no `Accept`, is `application/json`;
+/// otherwise the first media range, by quality and then as written, that
+/// one of them falls under: `application/json` or `application/*` for the
+/// first, `text/json` or `text/*` for the second. `None` is the 406.
+pub fn json_written_as(accept: Option<&str>) -> Option<&'static str> {
+    let Some(accept) = accept.map(str::trim).filter(|a| !a.is_empty()) else {
+        return Some("application/json");
+    };
+    let mut ranges: Vec<(&str, f64)> = accept
+        .split(',')
+        .map(|range| {
+            let mut parts = range.split(';');
+            let media = parts.next().unwrap_or_default().trim();
+            let quality = parts
+                .filter_map(|p| p.split_once('='))
+                .find(|(name, _)| name.trim().eq_ignore_ascii_case("q"))
+                .and_then(|(_, q)| q.trim().parse::<f64>().ok())
+                .filter(|q| q.is_finite())
+                .unwrap_or(1.0);
+            (media, quality)
+        })
+        .collect();
+    if ranges.iter().any(|(media, _)| *media == "*/*") {
+        return Some("application/json");
+    }
+    // Stable: equal qualities keep the order they were written in.
+    ranges.sort_by(|a, b| b.1.total_cmp(&a.1));
+    ranges.iter().find_map(|(media, _)| {
+        let media = media.to_ascii_lowercase();
+        match media.as_str() {
+            "application/json" | "application/*" => Some("application/json"),
+            "text/json" | "text/*" => Some("text/json"),
+            _ => None,
+        }
+    })
+}
+
+/// Marks what a Sonarr 4 action without `[Produces]` answers: its JSON
+/// formatter chooses the type from the `Accept` ([`json_written_as`]).
+/// `GET /config/host`, `GET /config/naming`, most writes that answer the
+/// resource (`Created`, `Accepted`), the providers' `test` and deletes,
+/// and a few lists (issue #62).
+#[derive(Debug, Clone, Copy)]
+pub struct FormatterChooses;
+
+/// [`FormatterChooses`] on what a handler answers.
+pub async fn formatter_chooses(mut response: Response) -> Response {
+    response.extensions_mut().insert(FormatterChooses);
+    response
 }
 
 /// Marks an answer written through MVC's output formatters, which Radarr 7
@@ -592,7 +645,21 @@ pub fn negotiate(response: Response, accept: Option<&str>, personality: Personal
     if !json && essence.as_deref() != Some("application/problem+json") {
         return response;
     }
-    if accepts_json(accept) {
+    if json && personality != Personality::Radarr && response.extensions().get::<FormatterChooses>().is_some()
+    {
+        match json_written_as(accept) {
+            Some("text/json") => {
+                let mut response = response;
+                response.headers_mut().insert(
+                    header::CONTENT_TYPE,
+                    HeaderValue::from_static("text/json; charset=utf-8"),
+                );
+                return response;
+            }
+            Some(_) => return response,
+            None => {}
+        }
+    } else if accepts_json(accept) {
         return response;
     }
     let (mut parts, _) = response.into_parts();
@@ -1177,6 +1244,29 @@ mod tests {
         assert!(!accepts_json(Some(nans.as_str())));
         let with_json = format!("{nans}, application/json;q=nan, text/plain;q=0.3");
         assert!(accepts_json(Some(with_json.as_str())));
+        assert_eq!(json_written_as(None), Some("application/json"));
+        assert_eq!(json_written_as(Some("text/json")), Some("text/json"));
+        assert_eq!(json_written_as(Some("Text/*")), Some("text/json"));
+        assert_eq!(
+            json_written_as(Some("text/html, */*;q=0.1")),
+            Some("application/json")
+        );
+        assert_eq!(
+            json_written_as(Some("text/json, application/json")),
+            Some("text/json")
+        );
+        assert_eq!(
+            json_written_as(Some("application/*, text/json")),
+            Some("application/json")
+        );
+        assert_eq!(
+            json_written_as(Some("text/json;q=0.2, application/json;q=0.8")),
+            Some("application/json")
+        );
+        assert_eq!(json_written_as(Some("application/problem+json")), None);
+        assert_eq!(json_written_as(Some(nans.as_str())), None);
+        let nan_text = format!("{nans}, text/json;q=nan");
+        assert_eq!(json_written_as(Some(nan_text.as_str())), Some("text/json"));
         assert_eq!(status_name(StatusCode::FOUND), "Found");
         assert_eq!(status_name(StatusCode::IM_A_TEAPOT), "418");
     }

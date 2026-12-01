@@ -99,13 +99,16 @@ def probes(api: str, app: str) -> list[tuple[str, str, str, dict[str, str], byte
         # Content negotiation (issue #41): Radarr 7's actions that answer an
         # `IResult` are JSON whatever the `Accept`, `/ping` included; those
         # that stay MVC (`config/host`, `queue/status`) and model binding's
-        # refusal answer 406. Sonarr 4 negotiates every one.
+        # refusal answer 406. Sonarr 4 negotiates every one, and writes
+        # `text/json` where an action has no `[Produces]` (`config/host`,
+        # `config/naming`; issue #62).
         (f"accept-{accept}-{name}", method, path, {**headers, "Accept": accept}, body)
-        for accept in ("application/xml", "text/html", "text/json")
+        for accept in ("application/xml", "text/html", "text/json", "text/*")
         for name, method, path, headers, body in [
             ("system-status", "GET", f"{api}/system/status", key, None),
             ("tag", "GET", f"{api}/tag", key, None),
             ("config-host", "GET", f"{api}/config/host", key, None),
+            ("config-naming", "GET", f"{api}/config/naming", key, None),
             ("queue-status", "GET", f"{api}/queue/status", key, None),
             ("not-json", "POST", f"{api}/tag", json, b"{not json"),
             ("ping", "GET", "/ping", {}, None),

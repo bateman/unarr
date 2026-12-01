@@ -1818,6 +1818,82 @@ async fn radarr_negotiates_only_what_it_answers_through_mvc() {
     }
 }
 
+/// Issue #62: where a Sonarr 4 action has no `[Produces]`, its JSON
+/// formatter also writes `text/json`, for `text/json` or `text/*`, the
+/// first range by quality, then as written, deciding. Where it has one,
+/// and on Radarr, still a 406.
+#[tokio::test]
+async fn sonarr_writes_text_json_where_an_action_has_no_produces() {
+    let sonarr = app();
+    let radarr = app_for(Personality::Radarr, "");
+    let with = |accept: &'static str| [("X-Api-Key", KEY), ("Accept", accept)];
+    for (accept, written) in [
+        ("text/json", "text/json; charset=utf-8"),
+        ("text/*", "text/json; charset=utf-8"),
+        ("text/html, text/json", "text/json; charset=utf-8"),
+        ("text/json, application/json", "text/json; charset=utf-8"),
+        ("application/json, text/json", "application/json; charset=utf-8"),
+        (
+            "text/json;q=0.5, application/json",
+            "application/json; charset=utf-8",
+        ),
+        ("application/json;q=0.5, text/*", "text/json; charset=utf-8"),
+        ("text/json, */*;q=0.1", "application/json; charset=utf-8"),
+    ] {
+        for path in [
+            "/api/v3/config/host",
+            "/api/v3/config/naming",
+            "/api/v3/qualitydefinition",
+        ] {
+            let (status, headers, body) = ask(&sonarr, "GET", path, &with(accept), "").await;
+            assert_eq!(status, StatusCode::OK, "{path}, {accept}");
+            assert_eq!(
+                header(&headers, "content-type"),
+                Some(written),
+                "{path}, {accept}"
+            );
+            serde_json::from_slice::<serde_json::Value>(&body).unwrap();
+        }
+    }
+    // With `[Produces("application/json")]`: by id, the status, the tags.
+    for path in ["/api/v3/config/host/1", "/api/v3/system/status", "/api/v3/tag"] {
+        let (status, _, _) = ask(&sonarr, "GET", path, &with("text/json"), "").await;
+        assert_eq!(status, StatusCode::NOT_ACCEPTABLE, "{path}");
+    }
+    for accept in ["text/html", "application/xml", "application/problem+json"] {
+        let (status, _, _) = ask(&sonarr, "GET", "/api/v3/config/host", &with(accept), "").await;
+        assert_eq!(status, StatusCode::NOT_ACCEPTABLE, "{accept}");
+    }
+    // A write that answers its resource: `Created`, with its `Location`.
+    let text_json = [
+        ("X-Api-Key", KEY),
+        ("Accept", "text/json"),
+        ("Content-Type", "application/json"),
+    ];
+    let (status, headers, body) = ask(
+        &sonarr,
+        "POST",
+        "/api/v3/tag",
+        &text_json,
+        r#"{"label": "probe62"}"#,
+    )
+    .await;
+    assert_eq!(status, StatusCode::CREATED);
+    assert_eq!(header(&headers, "content-type"), Some("text/json; charset=utf-8"));
+    assert!(header(&headers, "location").is_some());
+    assert!(String::from_utf8(body).unwrap().contains("probe62"));
+    // Radarr: no change.
+    for path in ["/api/v3/config/host", "/api/v3/config/naming"] {
+        let (status, headers, _) = ask(&radarr, "GET", path, &with("text/json"), "").await;
+        let expected = if path.ends_with("host") {
+            (StatusCode::NOT_ACCEPTABLE, None)
+        } else {
+            (StatusCode::OK, Some("application/json; charset=utf-8"))
+        };
+        assert_eq!((status, header(&headers, "content-type")), expected, "{path}");
+    }
+}
+
 /// Row 1.15: the routes outside the API are matched without case.
 #[tokio::test]
 async fn routes_outside_the_api_are_matched_without_case() {
