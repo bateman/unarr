@@ -186,7 +186,8 @@ how), which the long list did not have to be recorded again for.
 - **The manifest and the tile description.** Two goldens, and the same
   tried on Radarr 6.4.4 and under a URL base with another instance name.
 - **The blocklist's Protocol filter.** Eight goldens: names in any case or
-  numbers, repeated; what the framework cannot bind is a 400 naming it.
+  numbers, repeated; what the framework cannot bind is a 400 naming it,
+  in `application/json`, not `problem+json` (issue #64).
 - **The refresh after a scan imports.** `<hub>`: five seconds after a
   `RescanSeries` and after a `DownloadedEpisodesScan` that imported, the
   original's command list shows a `RefreshMonitoredDownloads` nobody
@@ -278,9 +279,13 @@ the checks ends with it, without a verdict and without a word on the hub
 (so does any check that throws: `UpdateCheck` without a network, for one).
 Unarr reports "Failed to resolve the IP Address for the Configured Proxy
 Host", the message the original has for the case and never reaches: kept,
-as a decision (`docs/DESIGN.md` section 19). And `GET /blocklist` takes
-`seriesIds=x` for no filter where the framework would answer 400: not
-recorded for Sonarr, left.
+as a decision (`docs/DESIGN.md` section 19). And `GET /blocklist` took
+`seriesIds=x` for no filter where the framework answers 400: refused now
+as the original refuses it, in plain JSON as `protocols` (issue #64;
+measured against Sonarr 4.0.20, test `http.rs`). The other paged lists
+(`history`, `queue`, `wanted/*`, and `page` or `pageSize` of any of them)
+still take a value the original cannot bind, which it refuses with a 400:
+left.
 
 The same gaps on Radarr's side, which the triage did not cover, closed
 with them where there was something to close
@@ -482,7 +487,7 @@ declared, 404 and 405 are what the router gives by construction.
 | B | SignalR `metadata` updated | CLOSED | `providers.rs:408` | UI, second tab |
 | B | commands `ClearLog`, `DeleteLogFiles`, `ResetQualityDefinitions`, `ResetApiKey` | CLOSED (4) | `core/commands/mod.rs:712-718`, `executor.rs:911-934`, `state.rs:535-553`; goldens for the first three, none for `ResetApiKey` | UI buttons |
 | B | `GET /config/naming/examples` with the pending form | CLOSED | `settings.rs:155`; goldens `config-naming-examples-form`, `-invalid`, `-no-id` | UI, naming examples while typing |
-| B | `GET /blocklist?protocols=` | CLOSED | `activity.rs:385`, `core/store/history.rs:237`; goldens `blocklist-protocol-*` (8) | UI, custom filter on Protocol |
+| B | `GET /blocklist?protocols=` | CLOSED | `activity.rs:436`, `core/store/history.rs:237`; goldens `blocklist-protocol-*` (8) | UI, custom filter on Protocol |
 | B | `PUT /series/{id}?moveFolder=true` | NOT APPLICABLE | parity: the original reads `moveFiles`, and so does `series_writes.rs:375` | nothing |
 | B | SignalR transport fallback | DELIBERATE | the Table A row | as above |
 | B | `/Content/manifest.json`, `/Content/browserconfig.xml` | CLOSED | `ui.rs:177`; goldens `noauth-content-manifest`, `noauth-content-browserconfig`; test `tests/http.rs:379` | a browser installing the UI as an app |
