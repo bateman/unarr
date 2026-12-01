@@ -7,7 +7,7 @@ Guidance for Claude Code when working in this repository.
 Every branch name is `<flavor>/<short-description>`.
 
 - **`<flavor>`** is the *arr personality the change is about, in lowercase:
-  `sonarr`, `radarr` or `lidarr`.
+  `sonarr`, `radarr`, `prowlarr` or `lidarr`.
   When a change is not specific to one personality, use `core` (shared crates
   such as `unarr-core`, `unarr-api` plumbing, `unarr-import`, `unarrd`,
   build, CI, Docker, docs that cover all personalities).
@@ -23,6 +23,7 @@ Examples:
 | `sonarr/episode-file-rename`   | ok                                            |
 | `radarr/movie-lookup-endpoint` | ok                                            |
 | `lidarr/import-lidarr-db`      | ok                                            |
+| `prowlarr/cardigann-engine`    | ok                                            |
 | `core/signalr-reconnect`       | ok                                            |
 | `fix-rename`                   | wrong: no flavor prefix                       |
 | `sonarr/fix`                   | wrong: description says nothing               |
