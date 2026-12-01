@@ -2737,3 +2737,30 @@ async fn radarr_answers_compact_json() {
         assert!(text.starts_with('{') || text.starts_with('['), "{path}");
     }
 }
+
+/// A value Sonarr 4.0.20 cannot bind from the blocklist's query is a 400
+/// in plain JSON, not `problem+json` (issue #64), whichever key it is in.
+#[tokio::test]
+async fn sonarr_refuses_a_blocklist_query_it_cannot_bind_in_plain_json() {
+    let app = app_for(Personality::Sonarr, "");
+    let key = [("X-Api-Key", KEY)];
+    for (query, name, message) in [
+        ("protocols=bogus", "protocols", "The value 'bogus' is not valid."),
+        ("protocols=1,2", "protocols", "The value '1,2' is invalid."),
+        ("protocols=", "protocols", "The value '' is invalid."),
+        ("seriesIds=x", "seriesIds", "The value 'x' is not valid."),
+        ("seriesIds=", "seriesIds", "The value '' is invalid."),
+    ] {
+        let path = format!("/api/v3/blocklist?page=1&pageSize=5&{query}");
+        let (status, headers, body) = ask(&app, "GET", &path, &key, "").await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{query}");
+        assert_eq!(
+            header(&headers, "content-type"),
+            Some("application/json; charset=utf-8"),
+            "{query}"
+        );
+        let body: serde_json::Value = serde_json::from_slice(&body).unwrap();
+        assert_eq!(body["type"], "https://tools.ietf.org/html/rfc7231#section-6.5.1");
+        assert_eq!(body["errors"][name][0], message, "{query}");
+    }
+}

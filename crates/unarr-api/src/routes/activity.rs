@@ -416,6 +416,21 @@ pub(crate) fn protocols_filter(p: &Params) -> Result<Option<Vec<unarr_core::mode
     Ok(Some(out))
 }
 
+/// The ids of a query key the original binds as `int[]`, every value read:
+/// one that is not an `int` is refused in the framework's words.
+fn ids_filter(p: &Params, name: &str) -> Result<Vec<i64>, String> {
+    p.all(name)
+        .into_iter()
+        .map(|value| match value.trim().parse::<i32>() {
+            Ok(id) => Ok(i64::from(id)),
+            // Blank, spaces included, is a value missing, not one that does
+            // not parse: ASP.NET's binder says it otherwise.
+            Err(_) if value.trim().is_empty() => Err(format!("The value '{value}' is invalid.")),
+            Err(_) => Err(format!("The value '{value}' is not valid.")),
+        })
+        .collect()
+}
+
 /// `GET /blocklist`: a page, of some series and some protocols when the
 /// UI's filter asks (`seriesIds`, `protocols`).
 pub async fn blocklist(State(state): State<AppState>, uri: Uri) -> ApiResult<Response> {
@@ -428,16 +443,23 @@ pub async fn blocklist(State(state): State<AppState>, uri: Uri) -> ApiResult<Res
         &["date", "indexer", "series.sortTitle", "sourceTitle"],
         "date",
     );
-    let series_ids = p.ints("seriesIds");
+    let refused = |name: &str, message: String| {
+        // As the original answers it: a value the framework cannot bind
+        // from the query of a paged list says plain JSON, where the problem
+        // details of a body or of a missing route say `problem+json`.
+        crate::error::validation_problem(
+            crate::error::BAD_REQUEST_TYPE_RFC7231,
+            "application/json; charset=utf-8",
+            json!({ name: [message] }),
+        )
+    };
+    let series_ids = match ids_filter(&p, "seriesIds") {
+        Ok(ids) => ids,
+        Err(message) => return Ok(refused("seriesIds", message)),
+    };
     let protocols = match protocols_filter(&p) {
         Ok(protocols) => protocols,
-        Err(message) => {
-            return Ok(crate::error::validation_problem(
-                crate::error::BAD_REQUEST_TYPE_RFC7231,
-                "application/problem+json; charset=utf-8",
-                json!({"protocols": [message]}),
-            ))
-        }
+        Err(message) => return Ok(refused("protocols", message)),
     };
     let paging_for_db = paging.clone();
     let (entries, total, catalog) = state
@@ -501,6 +523,23 @@ pub async fn history_mark_failed(
 mod tests {
     use super::*;
     use unarr_core::model::Protocol;
+
+    /// `seriesIds` as `int[]`: every value an `int`, or the whole refused.
+    #[test]
+    fn the_series_ids_bind_as_ints() {
+        let ids = |query: &str| {
+            let uri: Uri = format!("/blocklist?{query}").parse().unwrap();
+            ids_filter(&Params::from_uri(&uri), "seriesIds")
+        };
+        assert_eq!(ids("page=1"), Ok(vec![]));
+        assert_eq!(ids("seriesIds=1&seriesIds=%202%20"), Ok(vec![1, 2]));
+        assert_eq!(ids("seriesIds=1,2"), Err("The value '1,2' is not valid.".into()));
+        assert_eq!(
+            ids("seriesIds=4294967296"),
+            Err("The value '4294967296' is not valid.".into())
+        );
+        assert_eq!(ids("seriesIds=%20"), Err("The value ' ' is invalid.".into()));
+    }
 
     /// The values Sonarr 4.0.20 took and refused for `protocols`, with its
     /// two wordings.
