@@ -10,21 +10,23 @@ use axum::http::Uri;
 use axum::Json;
 use chrono::{DateTime, Utc};
 use serde_json::{json, Map, Value};
-use unarr_core::downloads::{QueueStatus, TrackedDownloadStatus};
-use unarr_core::model::Protocol;
+use unarr_core::downloads::TrackedDownloadStatus;
 use unarr_core::movies::downloads::MovieQueueItem;
 use unarr_core::movies::model::AlternativeTitle;
 use unarr_core::movies::quality::{MovieLanguage, MovieQuality};
-use unarr_core::store::paging::Paging;
+use unarr_core::Personality;
 
 use super::resources::{
     formats_resource, languages_resource, movie_resource, quality_resource, Covers, FileShown, MovieContext,
     MovieParts,
 };
 use crate::error::{ApiError, ApiResult};
-use crate::query::Params;
+use crate::query::{Binder, Params};
 use crate::resources::PagingResource;
-use crate::routes::queue::{culture_cmp, options, protocol_rank, remove_error, timespan};
+use crate::routes::queue::{
+    culture_cmp, options, protocol_of, protocol_rank, remove_error, statuses_of, timespan, PROTOCOLS,
+    QUEUE_STATUSES,
+};
 use crate::state::AppState;
 
 const SORT_KEYS: &[&str] = &[
@@ -259,25 +261,17 @@ fn status_resource(queue: &[MovieQueueItem]) -> Value {
 /// `QueueController.GetQueue`: filtered, sorted, paged.
 pub async fn list(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<PagingResource<Value>>> {
     let p = Params::from_uri(&uri);
-    let mut paging = Paging::resolve(
-        p.i64("page"),
-        p.i64("pageSize"),
-        p.get("sortKey"),
-        p.descending(),
-        SORT_KEYS,
-        "timeleft",
-    );
-    let include_unknown = p.bool("includeUnknownMovieItems", false);
-    let include_movie = p.bool("includeMovie", false);
-    let movie_ids = p.ints("movieIds");
-    let protocol = p.get("protocol").and_then(Protocol::parse);
-    let language_ids = p.ints("languages");
-    let quality_ids = p.ints("quality");
-    let statuses: Vec<QueueStatus> = p
-        .all("status")
-        .iter()
-        .filter_map(|s| QueueStatus::parse(s))
-        .collect();
+    // `QueueController.GetQueue`'s parameters, bound as it binds them.
+    let mut b = Binder::new(&p, Personality::Radarr);
+    let mut paging = b.paging(SORT_KEYS, "timeleft");
+    let include_unknown = b.bool("includeUnknownMovieItems", false);
+    let include_movie = b.bool("includeMovie", false);
+    let movie_ids = b.ints("movieIds");
+    let protocol = b.enum_value("protocol", PROTOCOLS).map(protocol_of);
+    let language_ids = b.ints("languages");
+    let quality_ids = b.ints("quality");
+    let statuses = statuses_of(b.enums("status", QUEUE_STATUSES));
+    b.finish()?;
     let queue = fresh_queue(&state).await?;
     let mut full: Vec<MovieQueueItem> = queue
         .into_iter()

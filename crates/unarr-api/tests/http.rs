@@ -2738,29 +2738,269 @@ async fn radarr_answers_compact_json() {
     }
 }
 
-/// A value Sonarr 4.0.20 cannot bind from the blocklist's query is a 400
-/// in plain JSON, not `problem+json` (issue #64), whichever key it is in.
+/// A value the original cannot bind from the query of a paged list is a
+/// 400 in plain JSON, not `problem+json`, naming each key it could not read
+/// (issues #64, #66): the wording measured against Sonarr 4.0.20 and
+/// Radarr 7.0.3, Radarr's keys in camel case.
 #[tokio::test]
-async fn sonarr_refuses_a_blocklist_query_it_cannot_bind_in_plain_json() {
-    let app = app_for(Personality::Sonarr, "");
+async fn a_paged_list_refuses_a_query_it_cannot_bind_in_plain_json() {
+    // The personality, the list, the query, and each key refused with its message.
+    type Case<'a> = (Personality, &'a str, &'a str, &'a [(&'a str, &'a str)]);
+    let cases: &[Case] = &[
+        (
+            Personality::Sonarr,
+            "blocklist",
+            "protocols=bogus",
+            &[("protocols", "The value 'bogus' is not valid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "blocklist",
+            "protocols=1,2",
+            &[("protocols", "The value '1,2' is invalid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "blocklist",
+            "protocols=",
+            &[("protocols", "The value '' is invalid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "blocklist",
+            "seriesIds=x",
+            &[("seriesIds", "The value 'x' is not valid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "blocklist",
+            "seriesIds=",
+            &[("seriesIds", "The value '' is invalid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "blocklist",
+            "page=x",
+            &[("Page", "The value 'x' is not valid for Page.")],
+        ),
+        (
+            Personality::Sonarr,
+            "history",
+            "page=x&pageSize=y&includeSeries=z",
+            &[
+                ("Page", "The value 'x' is not valid for Page."),
+                ("PageSize", "The value 'y' is not valid for PageSize."),
+                ("includeSeries", "The value 'z' is not valid."),
+            ],
+        ),
+        (
+            Personality::Sonarr,
+            "history",
+            "sortDirection=5",
+            &[("SortDirection", "The value '5' is invalid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "history",
+            "includeEpisode=",
+            &[("includeEpisode", "The value '' is invalid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "history",
+            "eventType=1,2",
+            &[("eventType", "The value '1,2' is not valid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "history",
+            "episodeId=x",
+            &[("episodeId", "The value 'x' is not valid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "history",
+            "languages=x",
+            &[("languages", "The value 'x' is not valid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "queue",
+            "protocol=3",
+            &[("protocol", "The value '3' is invalid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "queue",
+            "status=x",
+            &[("status", "The value 'x' is not valid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "queue",
+            "includeUnknownSeriesItems=1",
+            &[("includeUnknownSeriesItems", "The value '1' is not valid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "queue",
+            "quality=x",
+            &[("quality", "The value 'x' is not valid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "wanted/missing",
+            "monitored=x",
+            &[("monitored", "The value 'x' is not valid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "wanted/cutoff",
+            "includeEpisodeFile=x",
+            &[("includeEpisodeFile", "The value 'x' is not valid.")],
+        ),
+        (
+            Personality::Sonarr,
+            "log",
+            "pageSize=x",
+            &[("PageSize", "The value 'x' is not valid for PageSize.")],
+        ),
+        (
+            Personality::Sonarr,
+            "importlistexclusion/paged",
+            "page=x",
+            &[("Page", "The value 'x' is not valid for Page.")],
+        ),
+        (
+            Personality::Radarr,
+            "history",
+            "page=x",
+            &[("page", "The value 'x' is not valid for Page.")],
+        ),
+        (
+            Personality::Radarr,
+            "history",
+            "includeMovie=x&movieIds=y",
+            &[
+                ("includeMovie", "The value 'x' is not valid."),
+                ("movieIds", "The value 'y' is not valid."),
+            ],
+        ),
+        (
+            Personality::Radarr,
+            "history",
+            "eventType=",
+            &[("eventType", "The value '' is invalid.")],
+        ),
+        (
+            Personality::Radarr,
+            "blocklist",
+            "movieIds=x",
+            &[("movieIds", "The value 'x' is not valid.")],
+        ),
+        (
+            Personality::Radarr,
+            "blocklist",
+            "sortDirection=5",
+            &[("sortDirection", "The value '5' is invalid.")],
+        ),
+        (
+            Personality::Radarr,
+            "queue",
+            "status=",
+            &[("status", "The value '' is invalid.")],
+        ),
+        (
+            Personality::Radarr,
+            "queue",
+            "includeUnknownMovieItems=x",
+            &[("includeUnknownMovieItems", "The value 'x' is not valid.")],
+        ),
+        (
+            Personality::Radarr,
+            "wanted/missing",
+            "monitored=x",
+            &[("monitored", "The value 'x' is not valid.")],
+        ),
+        (
+            Personality::Radarr,
+            "wanted/cutoff",
+            "monitored=",
+            &[("monitored", "The value '' is invalid.")],
+        ),
+        (
+            Personality::Radarr,
+            "log",
+            "page=x",
+            &[("page", "The value 'x' is not valid for Page.")],
+        ),
+        (
+            Personality::Radarr,
+            "exclusions/paged",
+            "pageSize=x",
+            &[("pageSize", "The value 'x' is not valid for PageSize.")],
+        ),
+    ];
     let key = [("X-Api-Key", KEY)];
-    for (query, name, message) in [
-        ("protocols=bogus", "protocols", "The value 'bogus' is not valid."),
-        ("protocols=1,2", "protocols", "The value '1,2' is invalid."),
-        ("protocols=", "protocols", "The value '' is invalid."),
-        ("seriesIds=x", "seriesIds", "The value 'x' is not valid."),
-        ("seriesIds=", "seriesIds", "The value '' is invalid."),
-    ] {
-        let path = format!("/api/v3/blocklist?page=1&pageSize=5&{query}");
-        let (status, headers, body) = ask(&app, "GET", &path, &key, "").await;
-        assert_eq!(status, StatusCode::BAD_REQUEST, "{query}");
+    let sonarr = app_for(Personality::Sonarr, "");
+    let radarr = app_for(Personality::Radarr, "");
+    for (personality, route, query, refused) in cases {
+        let (app, document) = match personality {
+            Personality::Radarr => (&radarr, "https://tools.ietf.org/html/rfc9110#section-15.5.1"),
+            _ => (&sonarr, "https://tools.ietf.org/html/rfc7231#section-6.5.1"),
+        };
+        let path = format!("/api/v3/{route}?{query}");
+        let (status, headers, body) = ask(app, "GET", &path, &key, "").await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{path}");
         assert_eq!(
             header(&headers, "content-type"),
             Some("application/json; charset=utf-8"),
-            "{query}"
+            "{path}"
         );
         let body: serde_json::Value = serde_json::from_slice(&body).unwrap();
-        assert_eq!(body["type"], "https://tools.ietf.org/html/rfc7231#section-6.5.1");
-        assert_eq!(body["errors"][name][0], message, "{query}");
+        assert_eq!(body["type"], *document, "{path}");
+        let errors = body["errors"].as_object().unwrap();
+        assert_eq!(errors.len(), refused.len(), "{path}: {errors:?}");
+        for (name, message) in *refused {
+            assert_eq!(errors[*name], serde_json::json!([message]), "{path}");
+        }
+    }
+}
+
+/// What the originals bind stays taken: blank where a value is nullable,
+/// names in any case, hex, the direction by number.
+#[tokio::test]
+async fn a_paged_list_takes_what_the_original_binds() {
+    let key = [("X-Api-Key", KEY)];
+    for (personality, paths) in [
+        (
+            Personality::Sonarr,
+            &[
+                "history?page=&pageSize=0x2&sortDirection=1&episodeId=&includeSeries=%20True%20&eventType=1",
+                "queue?protocol=&status=Queued&status=1,2&seriesIds=%2B1",
+                "wanted/missing?monitored=FALSE&sortDirection=default",
+                "blocklist?protocols=Torrent&seriesIds=%231",
+            ][..],
+        ),
+        (
+            Personality::Radarr,
+            &[
+                "history?page=%202%20&includeMovie=false&movieIds=-1",
+                "queue?protocol=usenet&status=downloadClientUnavailable",
+                "wanted/cutoff?monitored=true&pageSize=",
+            ][..],
+        ),
+    ] {
+        let app = app_for(personality, "");
+        for path in paths {
+            let path = format!("/api/v3/{path}");
+            let (status, _, body) = ask(&app, "GET", &path, &key, "").await;
+            assert_eq!(
+                status,
+                StatusCode::OK,
+                "{path}: {}",
+                String::from_utf8_lossy(&body)
+            );
+        }
     }
 }

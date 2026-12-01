@@ -12,7 +12,6 @@ use unarr_core::movies::quality::{
 };
 use unarr_core::movies::store as movies;
 use unarr_core::store;
-use unarr_core::store::paging::Paging;
 
 use crate::error::{found, ApiResult};
 use crate::query::Params;
@@ -275,14 +274,9 @@ pub async fn exclusions_paged(
     uri: Uri,
 ) -> ApiResult<Json<PagingResource<Value>>> {
     let p = Params::from_uri(&uri);
-    let paging = Paging::resolve(
-        p.i64("page"),
-        p.i64("pageSize"),
-        p.get("sortKey"),
-        p.descending(),
-        &["id", "tmdbId", "movieTitle", "movieYear"],
-        "id",
-    );
+    let mut b = crate::query::Binder::new(&p, unarr_core::Personality::Radarr);
+    let paging = b.paging(&["id", "tmdbId", "movieTitle", "movieYear"], "id");
+    b.finish()?;
     let mut all = state.db().call(|c| movies::list_import_exclusions(c)).await?;
     // Ties keep id order, whatever the direction.
     match paging.sort_key.as_str() {

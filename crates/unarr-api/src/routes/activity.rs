@@ -19,10 +19,10 @@ use unarr_core::model::{BlocklistEntry, Episode, HistoryEntry, HistoryEvent, Rel
 use unarr_core::profile;
 use unarr_core::store;
 use unarr_core::store::history::HistoryFilter;
-use unarr_core::store::paging::Paging;
+use unarr_core::Personality;
 
 use crate::error::{ApiError, ApiResult};
-use crate::query::Params;
+use crate::query::{Binder, Params};
 use crate::resources::{languages, series_resource_plain, CustomFormatRef, HistoryResource, PagingResource};
 use crate::routes::episodes::{episode_resource, Catalog, Include};
 use crate::state::AppState;
@@ -192,27 +192,31 @@ pub async fn history(
     uri: Uri,
 ) -> ApiResult<Json<PagingResource<HistoryResource>>> {
     let p = Params::from_uri(&uri);
-    let paging = Paging::resolve(
-        p.i64("page"),
-        p.i64("pageSize"),
-        p.get("sortKey"),
-        p.descending(),
-        &["date", "series.sortTitle"],
-        "date",
-    );
+    // `HistoryController.GetHistory`'s parameters, bound as it binds them.
+    let mut b = Binder::new(&p, Personality::Sonarr);
+    let paging = b.paging(&["date", "series.sortTitle"], "date");
+    let include_series = b.bool("includeSeries", false);
+    let include_episode = b.bool("includeEpisode", false);
+    let event_types = b.ints("eventType");
+    let episode_id = b.int("episodeId");
+    let series_ids = b.ints("seriesIds");
+    let languages = b.ints("languages");
+    let qualities = b.ints("quality");
+    b.finish()?;
     let filter = HistoryFilter {
-        event_types: p.all("eventType").iter().filter_map(|v| event_param(v)).collect(),
-        episode_id: p.i64("episodeId"),
+        event_types: event_types
+            .into_iter()
+            .filter_map(HistoryEvent::from_number)
+            .collect(),
+        episode_id,
         download_id: p
             .get("downloadId")
             .map(str::to_string)
             .filter(|s| !s.trim().is_empty()),
-        series_ids: p.ints("seriesIds"),
-        languages: p.ints("languages"),
-        qualities: p.ints("quality"),
+        series_ids,
+        languages,
+        qualities,
     };
-    let include_series = p.bool("includeSeries", false);
-    let include_episode = p.bool("includeEpisode", false);
     let paging_for_db = paging.clone();
     let load = state
         .db()
@@ -380,87 +384,22 @@ fn blocklist_resource(catalog: &Catalog, b: &BlocklistEntry) -> Value {
 
 /// `protocols` as the framework binds a `DownloadProtocol[]`: repeated,
 /// each a name in any case or a number; a list in one value is read as
-/// flags, which no protocol is. `Err` is what it says of a value it does
-/// not take, as recorded.
-pub(crate) fn protocols_filter(p: &Params) -> Result<Option<Vec<unarr_core::model::Protocol>>, String> {
-    use unarr_core::model::Protocol;
-    let values = p.all("protocols");
-    if values.is_empty() {
-        return Ok(None);
-    }
-    let mut out = Vec::new();
-    for value in values {
-        let mut flags = 0i64;
-        for part in value.split(',') {
-            let part = part.trim();
-            flags |= match part.to_ascii_lowercase().as_str() {
-                "unknown" => 0,
-                "usenet" => 1,
-                "torrent" => 2,
-                _ => match part.parse::<i64>() {
-                    Ok(n) if !part.is_empty() => n,
-                    // Blank, spaces included, is a value missing, not one
-                    // that does not parse: ASP.NET's binder says it otherwise.
-                    _ if value.trim().is_empty() => return Err(format!("The value '{value}' is invalid.")),
-                    _ => return Err(format!("The value '{value}' is not valid.")),
-                },
-            };
-        }
-        out.push(match flags {
-            0 => Protocol::Unknown,
-            1 => Protocol::Usenet,
-            2 => Protocol::Torrent,
-            _ => return Err(format!("The value '{value}' is invalid.")),
-        });
-    }
-    Ok(Some(out))
-}
-
-/// The ids of a query key the original binds as `int[]`, every value read:
-/// one that is not an `int` is refused in the framework's words.
-fn ids_filter(p: &Params, name: &str) -> Result<Vec<i64>, String> {
-    p.all(name)
-        .into_iter()
-        .map(|value| match value.trim().parse::<i32>() {
-            Ok(id) => Ok(i64::from(id)),
-            // Blank, spaces included, is a value missing, not one that does
-            // not parse: ASP.NET's binder says it otherwise.
-            Err(_) if value.trim().is_empty() => Err(format!("The value '{value}' is invalid.")),
-            Err(_) => Err(format!("The value '{value}' is not valid.")),
-        })
-        .collect()
+/// flags, which no protocol is.
+pub(crate) fn protocols_filter(b: &mut Binder) -> Option<Vec<unarr_core::model::Protocol>> {
+    use crate::routes::queue::{protocol_of, PROTOCOLS};
+    let values = b.enums("protocols", PROTOCOLS);
+    (!values.is_empty()).then(|| values.into_iter().map(protocol_of).collect())
 }
 
 /// `GET /blocklist`: a page, of some series and some protocols when the
 /// UI's filter asks (`seriesIds`, `protocols`).
 pub async fn blocklist(State(state): State<AppState>, uri: Uri) -> ApiResult<Response> {
     let p = Params::from_uri(&uri);
-    let paging = Paging::resolve(
-        p.i64("page"),
-        p.i64("pageSize"),
-        p.get("sortKey"),
-        p.descending(),
-        &["date", "indexer", "series.sortTitle", "sourceTitle"],
-        "date",
-    );
-    let refused = |name: &str, message: String| {
-        // As the original answers it: a value the framework cannot bind
-        // from the query of a paged list says plain JSON, where the problem
-        // details of a body or of a missing route say `problem+json`.
-        crate::error::validation_problem(
-            crate::error::BAD_REQUEST_TYPE_RFC7231,
-            "application/json; charset=utf-8",
-            json!({ name: [message] }),
-        )
-    };
-    let series_ids = match ids_filter(&p, "seriesIds") {
-        Ok(ids) => ids,
-        Err(message) => return Ok(refused("seriesIds", message)),
-    };
-    let protocols = match protocols_filter(&p) {
-        Ok(protocols) => protocols,
-        Err(message) => return Ok(refused("protocols", message)),
-    };
+    let mut b = Binder::new(&p, Personality::Sonarr);
+    let paging = b.paging(&["date", "indexer", "series.sortTitle", "sourceTitle"], "date");
+    let series_ids = b.ints("seriesIds");
+    let protocols = protocols_filter(&mut b);
+    b.finish()?;
     let paging_for_db = paging.clone();
     let (entries, total, catalog) = state
         .db()
@@ -524,30 +463,18 @@ mod tests {
     use super::*;
     use unarr_core::model::Protocol;
 
-    /// `seriesIds` as `int[]`: every value an `int`, or the whole refused.
-    #[test]
-    fn the_series_ids_bind_as_ints() {
-        let ids = |query: &str| {
-            let uri: Uri = format!("/blocklist?{query}").parse().unwrap();
-            ids_filter(&Params::from_uri(&uri), "seriesIds")
-        };
-        assert_eq!(ids("page=1"), Ok(vec![]));
-        assert_eq!(ids("seriesIds=1&seriesIds=%202%20"), Ok(vec![1, 2]));
-        assert_eq!(ids("seriesIds=1,2"), Err("The value '1,2' is not valid.".into()));
-        assert_eq!(
-            ids("seriesIds=4294967296"),
-            Err("The value '4294967296' is not valid.".into())
-        );
-        assert_eq!(ids("seriesIds=%20"), Err("The value ' ' is invalid.".into()));
-    }
-
     /// The values Sonarr 4.0.20 took and refused for `protocols`, with its
     /// two wordings.
     #[test]
     fn the_protocol_filter_binds_as_the_original() {
         let filter = |query: &str| {
             let uri: Uri = format!("/blocklist?{query}").parse().unwrap();
-            protocols_filter(&Params::from_uri(&uri))
+            let p = Params::from_uri(&uri);
+            let mut b = Binder::new(&p, Personality::Sonarr);
+            let protocols = protocols_filter(&mut b);
+            b.errors()
+                .get("protocols")
+                .map_or(Ok(protocols), |e| Err(e[0].clone()))
         };
         assert_eq!(filter("page=1"), Ok(None));
         assert_eq!(filter("protocols=torrent"), Ok(Some(vec![Protocol::Torrent])));

@@ -13,15 +13,49 @@ use serde_json::{json, Map, Value};
 use unarr_core::downloads::{GrabError, QueueItem, QueueStatus, RemoveError, RemoveOptions};
 use unarr_core::model::Protocol;
 use unarr_core::quality::default_profile_index;
-use unarr_core::store::paging::Paging;
+use unarr_core::Personality;
 
 use crate::error::{ApiError, ApiResult};
-use crate::query::Params;
+use crate::query::{Binder, Params};
 use crate::resources::{
     languages, series_resource_plain, CustomFormatRef, PagingResource, QualityModelResource,
 };
 use crate::routes::episodes::{episode_resource, Catalog, Include};
 use crate::state::AppState;
+
+/// `DownloadProtocol`'s names, by value, as a query binds them.
+pub(crate) const PROTOCOLS: &[&str] = &["unknown", "usenet", "torrent"];
+
+/// The protocol of a bound `DownloadProtocol`.
+pub(crate) fn protocol_of(value: i64) -> Protocol {
+    match value {
+        1 => Protocol::Usenet,
+        2 => Protocol::Torrent,
+        _ => Protocol::Unknown,
+    }
+}
+
+/// `QueueStatus`'s names, by value, as a query binds them.
+pub(crate) const QUEUE_STATUSES: &[&str] = &[
+    "unknown",
+    "queued",
+    "paused",
+    "downloading",
+    "completed",
+    "failed",
+    "warning",
+    "delay",
+    "downloadClientUnavailable",
+    "fallback",
+];
+
+/// The statuses of bound `QueueStatus` values.
+pub(crate) fn statuses_of(values: Vec<i64>) -> Vec<QueueStatus> {
+    values
+        .into_iter()
+        .filter_map(|n| QUEUE_STATUSES.get(n as usize).and_then(|s| QueueStatus::parse(s)))
+        .collect()
+}
 
 const SORT_KEYS: &[&str] = &[
     "added",
@@ -252,26 +286,18 @@ async fn catalog(
 /// `QueueController.GetQueue`: filtered, sorted, paged.
 pub async fn list(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<PagingResource<Value>>> {
     let p = Params::from_uri(&uri);
-    let mut paging = Paging::resolve(
-        p.i64("page"),
-        p.i64("pageSize"),
-        p.get("sortKey"),
-        p.descending(),
-        SORT_KEYS,
-        "timeleft",
-    );
-    let include_unknown = p.bool("includeUnknownSeriesItems", false);
-    let include_series = p.bool("includeSeries", false);
-    let include_episode = p.bool("includeEpisode", false);
-    let series_ids = p.ints("seriesIds");
-    let protocol = p.get("protocol").and_then(Protocol::parse);
-    let language_ids = p.ints("languages");
-    let quality_ids = p.ints("quality");
-    let statuses: Vec<QueueStatus> = p
-        .all("status")
-        .iter()
-        .filter_map(|s| QueueStatus::parse(s))
-        .collect();
+    // `QueueController.GetQueue`'s parameters, bound as it binds them.
+    let mut b = Binder::new(&p, Personality::Sonarr);
+    let mut paging = b.paging(SORT_KEYS, "timeleft");
+    let include_unknown = b.bool("includeUnknownSeriesItems", false);
+    let include_series = b.bool("includeSeries", false);
+    let include_episode = b.bool("includeEpisode", false);
+    let series_ids = b.ints("seriesIds");
+    let protocol = b.enum_value("protocol", PROTOCOLS).map(protocol_of);
+    let language_ids = b.ints("languages");
+    let quality_ids = b.ints("quality");
+    let statuses = statuses_of(b.enums("status", QUEUE_STATUSES));
+    b.finish()?;
     let queue = fresh_queue(&state).await?;
     let mut full: Vec<QueueItem> = queue
         .into_iter()

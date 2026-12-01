@@ -52,6 +52,9 @@ pub enum ApiError {
         exception: String,
     },
     Internal(anyhow::Error),
+    /// A query value model binding could not read: its 400, answered
+    /// before the action runs, so not an exception (`query::Binder`).
+    Unbound(Box<Response>),
 }
 
 impl From<anyhow::Error> for ApiError {
@@ -64,7 +67,7 @@ impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
         // Everything but `NotFound` is an exception in the originals, and
         // the exception handler writes its answer.
-        let thrown = !matches!(self, ApiError::NotFound);
+        let thrown = !matches!(self, ApiError::NotFound | ApiError::Unbound(_));
         let mut response = self.response();
         if thrown {
             response.extensions_mut().insert(Thrown);
@@ -151,6 +154,7 @@ impl ApiError {
                 })),
             )
                 .into_response(),
+            ApiError::Unbound(response) => *response,
             ApiError::MethodNotAllowed(message) => (
                 StatusCode::METHOD_NOT_ALLOWED,
                 Json(json!({ "message": format!("MethodNotAllowed: {message}"), "content": message })),

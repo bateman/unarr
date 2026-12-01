@@ -96,6 +96,30 @@ def probes(api: str, app: str) -> list[tuple[str, str, str, dict[str, str], byte
         ("initialize", "GET", "/initialize.json", {}, None),
         ("feed-no-key", "GET", f"/feed/v3/calendar/{feed}.ics", {}, None),
     ] + [
+        # A query value a paged list cannot bind (issues #64, #66): a 400 in
+        # plain JSON, where a body's refusal says `problem+json`.
+        (f"unbound-{name}", "GET", f"{api}/{path}", key, None)
+        for name, path in [
+            ("page", "history?page=x"),
+            ("page-size", "log?pageSize=x"),
+            ("sort-direction", "wanted/missing?sortDirection=5"),
+            ("bool", "wanted/cutoff?monitored=1"),
+            ("bool-blank", "history?eventType=&page=1"),
+            ("ids", f"queue?{item}Ids=x"),
+            ("protocol", "queue?protocol=3"),
+            ("status", "queue?status=x"),
+            ("protocols", "blocklist?protocols=1,2"),
+            ("exclusions", {"sonarr": "importlistexclusion/paged", "radarr": "exclusions/paged"}[app] + "?page=x"),
+        ]
+    ] + [
+        # What the same lists take: blank where nullable, hex, names in any case.
+        (f"bound-{name}", "GET", f"{api}/{path}", key, None)
+        for name, path in [
+            ("history", "history?page=&pageSize=0x2&sortDirection=1"),
+            ("queue", "queue?protocol=&status=Queued&status=1,2"),
+            ("wanted", "wanted/missing?monitored=%20FALSE%20&sortDirection=default"),
+        ]
+    ] + [
         # Content negotiation (issue #41): Radarr 7's actions that answer an
         # `IResult` are JSON whatever the `Accept`, `/ping` included; those
         # that stay MVC (`config/host`, `queue/status`) and model binding's

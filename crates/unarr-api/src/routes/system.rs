@@ -9,7 +9,6 @@ use serde::Serialize;
 use serde_json::{json, Value};
 use unarr_core::model::ScheduledTask;
 use unarr_core::store;
-use unarr_core::store::paging::Paging;
 use unarr_core::time;
 
 use crate::compat;
@@ -281,14 +280,9 @@ pub async fn task(State(state): State<AppState>, Path(id): Path<i64>) -> ApiResu
 
 pub async fn log(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<PagingResource<Value>>> {
     let p = Params::from_uri(&uri);
-    let paging = Paging::resolve(
-        p.i64("page"),
-        p.i64("pageSize"),
-        p.get("sortKey"),
-        p.descending(),
-        &["time", "level", "logger", "message", "id"],
-        "time",
-    );
+    let mut b = crate::query::Binder::new(&p, state.personality());
+    let paging = b.paging(&["time", "level", "logger", "message", "id"], "time");
+    b.finish()?;
     // Levels the originals accept, each including everything more severe.
     let max_level = match p.get("level").map(|l| l.to_ascii_lowercase()).as_deref() {
         Some("fatal") => 0,

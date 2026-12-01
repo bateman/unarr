@@ -283,9 +283,24 @@ as a decision (`docs/DESIGN.md` section 19). And `GET /blocklist` took
 `seriesIds=x` for no filter where the framework answers 400: refused now
 as the original refuses it, in plain JSON as `protocols` (issue #64;
 measured against Sonarr 4.0.20, test `http.rs`). The other paged lists
-(`history`, `queue`, `wanted/*`, and `page` or `pageSize` of any of them)
-still take a value the original cannot bind, which it refuses with a 400:
-left.
+(`history`, `queue`, `wanted/*`, `log`, the paged import list exclusions,
+and `page`, `pageSize` or `sortDirection` of any of them) took a value the
+original cannot bind, which it refuses with a 400: each now binds the
+parameters of its action as the framework binds them, on both
+personalities, and refuses what it refuses with its body (issue #66;
+`api/query.rs`, `Binder`; measured against Sonarr 4.0.20 and Radarr 7.0.3,
+tests `query.rs` and `http.rs`, the `unbound-*` and `bound-*` probes of
+`scripts/http-audit.py`). An `int` is read as .NET reads one (trimmed, a
+sign, hex after `#`, `0x` or `&h`); a `bool` is `true` or `false` in any
+case, `1` refused; blank is no value where the parameter is nullable
+(`page`, `episodeId`, `protocol`) and refused where it is not (a `bool`,
+an element of a list); one value takes the first sent, and a refusal
+quotes them all. A paging property is refused under its own name and in
+its own words (`Page`: "is not valid for Page."), in camel case on Radarr,
+whose `type` names RFC 9110. Left: with several keys refused at once,
+Radarr lists them in an order of its own (Unarr sorts them, as Sonarr
+does); `paging.page=` (the parameter's prefix) is not read; `page` and
+`pageSize` below one are still taken as one, where the originals echo them.
 
 The same gaps on Radarr's side, which the triage did not cover, closed
 with them where there was something to close
@@ -454,7 +469,7 @@ declared, 404 and 405 are what the router gives by construction.
 | A | `GET /config/naming/{id}` | CLOSED | `mod.rs:236`: the GET of `/config/naming`, any number, a non-number the empty 404 (`mod.rs:462`); golden `golden-audit/config-naming-by-id` | nobody known |
 | A | `GET /config/ui/{id}` | CLOSED | `mod.rs:82`: the GET of `/config/ui`, any number, a non-number the empty 404 (`mod.rs:462`); golden `golden-audit/config-ui-by-id`, `golden-audit/config-ui-not-a-number` | nobody known |
 | A | `GET /health/{id}` | NOT APPLICABLE | the original's action throws | nobody |
-| A | `POST /history/failed/{id}` | CLOSED | `mod.rs:200`, `activity.rs:436`, `core/downloads/failed.rs:120`; goldens `history-mark-failed*` | UI, Mark as failed |
+| A | `POST /history/failed/{id}` | CLOSED | `mod.rs:200`, `activity.rs:448`, `core/downloads/failed.rs:120`; goldens `history-mark-failed*` | UI, Mark as failed |
 | A | `DELETE /importlistexclusion/bulk` | CLOSED | `mod.rs:299`, `settings_writes.rs:1756`; golden `importlistexclusion-bulk-delete` | UI, exclusions |
 | A | `GET /importlistexclusion/{id}` | CLOSED | `mod.rs:370`, `providers.rs:261`; goldens `golden-audit/importlistexclusion-get`, `-get-missing` | nobody known |
 | A | `GET /release/{id}`, `GET /release/push/{id}` | NOT APPLICABLE | the original's actions throw | nobody |
@@ -487,7 +502,7 @@ declared, 404 and 405 are what the router gives by construction.
 | B | SignalR `metadata` updated | CLOSED | `providers.rs:408` | UI, second tab |
 | B | commands `ClearLog`, `DeleteLogFiles`, `ResetQualityDefinitions`, `ResetApiKey` | CLOSED (4) | `core/commands/mod.rs:712-718`, `executor.rs:911-934`, `state.rs:535-553`; goldens for the first three, none for `ResetApiKey` | UI buttons |
 | B | `GET /config/naming/examples` with the pending form | CLOSED | `settings.rs:155`; goldens `config-naming-examples-form`, `-invalid`, `-no-id` | UI, naming examples while typing |
-| B | `GET /blocklist?protocols=` | CLOSED | `activity.rs:436`, `core/store/history.rs:237`; goldens `blocklist-protocol-*` (8) | UI, custom filter on Protocol |
+| B | `GET /blocklist?protocols=` | CLOSED | `activity.rs:396`, `core/store/history.rs:237`; goldens `blocklist-protocol-*` (8) | UI, custom filter on Protocol |
 | B | `PUT /series/{id}?moveFolder=true` | NOT APPLICABLE | parity: the original reads `moveFiles`, and so does `series_writes.rs:375` | nothing |
 | B | SignalR transport fallback | DELIBERATE | the Table A row | as above |
 | B | `/Content/manifest.json`, `/Content/browserconfig.xml` | CLOSED | `ui.rs:177`; goldens `noauth-content-manifest`, `noauth-content-browserconfig`; test `tests/http.rs:379` | a browser installing the UI as an app |
