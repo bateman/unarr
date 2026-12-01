@@ -386,6 +386,7 @@ maintainer's daily driver.
 | The route targets of section 21.12, p99: `/series`, `/movie`, `/collection`, a page of `/history` | `make route-percentiles` at `5c50daf`, one run per library. The fixture: 6.6, 32.6, 16.1 and 17.8 ms (the originals 22.6, 60.0, 40.3, 51.3). 950 series and 2,123 movies: 84.2, 310.5, 58.7 and 25.1 ms (the originals 274.7, 336.1, 99.5, 87.0). At p50 `/collection` on the scaled library is slower than the original's: 36.2 ms against 29.0 | 20 November 2026 | `/movie` missed on both libraries (32.6 against 30, 310.5 against 160), `/collection` missed at 2,000 movies (58.7 against 45); the rest met |
 | Idle RSS under 60 MB, with the parsers' twins (`core/parser-twin-automata`) | `make compare-originals` at `88313e7`: 38 MiB idle on the real library (18 MiB anonymous), 46 on 950 series and 2,123 movies (25 anonymous); 7 MiB of it the schema catalogue parsed at every start since `6d110ee`, none of it the twins. Alternated with `main`, glibc and jemalloc: the same at rest, 3 to 30 MiB less at the reads' peak, 76 to 87 MiB a minute after 4 clients, from 83 to 95. The two parsers' patterns after a pass over 1,744 release names: 23.3 MB, from 55.9 (`docs/originals-comparison.md`) | #10, 20 November 2026 | Met idle; missed while working, by less |
 | Idle RSS under 60 MB, with the schema catalogue parsed kind by kind (`core/schema-catalogue-per-kind`) | `make compare-originals` at `49e41d3`: 30 MiB idle on the real library (11 MiB anonymous), 35 on 950 series and 2,123 movies (15 anonymous), as at `bcd11fb`. Alternated with `main` at `4600d61`: 7 MiB less at rest, at the reads' peak and after them, on both libraries; the reads as fast (`docs/originals-comparison.md`) | #10, 21 November 2026 | Met idle |
+| Idle RSS under 60 MB, decided on 1 December 2026 (section 21.14) | Idle: 31 MiB on the real library (`make compare-originals` at `ff4c366`, 24 November), 35 on 950 series and 2,123 movies (`49e41d3`, 21 November). Working, on the NAS: the process's RSS a daily median of 70 to 90 MiB and at most 128 MiB over the first eight days of the soak (23 November to 1 December, both personalities) | #10, 1 December 2026 | Met. The target is about rest; the working figure is recorded, not a target. Three personalities measured again with Lidarr (phase 6) |
 
 First measurement, skeleton only (one `system/status` route per personality):
 1.7 MiB binary, 4.3 MB idle RSS, unchanged after 500 requests.
@@ -2943,6 +2944,21 @@ Decided by the maintainer on 22 November 2026, the pin's version included.
   Servarr proxies but apart from it, so that section 7's switch, when the
   maintainer asks for it, does not reach the indexers. Lidarr, with no pin
   yet, goes by `Unarr/<version>`.
+
+### 21.14 Idle RSS is met; the working figure is not a target
+
+Decided by the maintainer on 1 December 2026.
+
+- **The question.** The target of section 9 is idle RSS under 60 MB. The
+  tables of section 9 and issue #10 read it as "met idle, missed at
+  work", so it stayed among the misses to take up after the soak.
+- **Decision.** Met: at rest Unarr holds 31 MiB on the real library and
+  35 on the scaled one, two personalities. The working figure (on the NAS
+  a daily median of 70 to 90 MiB, at most 128) is recorded beside it, and
+  no target is set for it.
+- **Left.** The target names three personalities: measured again when
+  Lidarr runs (phase 6). The compose limit of `unarr` on the NAS (512M)
+  is lowered once the four weeks of the soak are read.
 
 ## 22. The server outside the API, as the originals' pipeline
 
