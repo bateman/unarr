@@ -31,6 +31,8 @@ use crate::store;
 mod movie_library;
 #[cfg(test)]
 mod panic_tests;
+#[cfg(test)]
+mod status_health_tests;
 
 /// The source of the current time: the daemon's clock, or a pinned one
 /// in tests.
@@ -853,10 +855,22 @@ impl Runtime {
         // Whatever panicked, what follows always runs: the command is
         // ended, the hub told, and the scheduled task's run recorded. A
         // run left unrecorded is due again at every tick of the scheduler.
-        let outcome = match crate::panics::catch(self.run_started(&model)).await {
+        let (checked, checks) = tokio::sync::oneshot::channel();
+        let outcome = match crate::panics::catch(self.run_started(&model, checked)).await {
             Ok(outcome) => outcome,
             Err(panic) => Err(anyhow::anyhow!("{panic}")),
         };
+        self.end_command(&model, outcome).await;
+        // The status-driven checks the command asked for run beside its
+        // end: whoever runs a command has them done when it returns.
+        let _ = checks.await;
+    }
+
+    /// A command's outcome recorded: its end in the queue and the table,
+    /// the hub told, the scheduled task's run recorded.
+    async fn end_command(&self, model: &CommandModel, outcome: anyhow::Result<()>) {
+        let id = model.id;
+        let name = model.name();
         let now = self.now();
         let ended = match outcome {
             Ok(()) => {
@@ -910,7 +924,11 @@ impl Runtime {
 
     /// A started command up to its outcome: its start recorded and told,
     /// its body, and the checks its body asked for.
-    async fn run_started(&self, model: &CommandModel) -> anyhow::Result<()> {
+    async fn run_started(
+        &self,
+        model: &CommandModel,
+        checked: tokio::sync::oneshot::Sender<()>,
+    ) -> anyhow::Result<()> {
         #[cfg(any(test, feature = "panic-switch"))]
         crate::panics::switch::fire(&format!(
             "record:{}:{}",
@@ -924,10 +942,27 @@ impl Runtime {
         self.broadcast(model);
         let outcome = self.run(model).await;
         // `ProviderStatusChangedEvent` is published while the command runs
-        // (a fetch, a grab, a send failed or came back): the checks it asks
-        // for are done by the time the command ends.
-        self.check_health_on_status_change().await;
+        // (a fetch, a grab, a send failed or came back).
+        self.check_health_on_status_change_later(checked);
         outcome
+    }
+
+    /// The status-driven checks in the background, as the original's
+    /// `HandleAsync` runs them: the command ends without waiting for them,
+    /// so an equal command pushed meanwhile is not taken for it while it
+    /// still looks started. `wait_idle` waits for them all the same, and
+    /// `checked` is told when they are done.
+    fn check_health_on_status_change_later(&self, checked: tokio::sync::oneshot::Sender<()>) {
+        let Some(runtime) = self.me.lock().recover().upgrade() else {
+            return;
+        };
+        let handle = crate::panics::spawn_logged("status health check run", async move {
+            runtime.check_health_on_status_change().await;
+            let _ = checked.send(());
+        });
+        let mut runs = self.health_runs.lock().recover();
+        runs.retain(|h| !h.is_finished());
+        runs.push(handle);
     }
 
     fn broadcast(&self, model: &CommandModel) {
