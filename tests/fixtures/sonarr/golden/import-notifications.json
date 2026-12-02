@@ -73,7 +73,7 @@
             "thumbnail": {
               "url": "https://artworks.thetvdb.com/banners/v4/series/448176/posters/6941c7b719bbb.jpg"
             },
-            "timestamp": "2026-11-09T22:18:35.9635496Z",
+            "timestamp": "2026-12-02T19:01:08.3304110Z",
             "title": "The Pitt - 1x01 - 7:00 A.M.",
             "url": "http://thetvdb.com/?tab=series&id=448176"
           }
@@ -104,7 +104,7 @@
         "downloadClientType": "SABnzbd",
         "downloadId": "SABnzbd_nzo_mock3",
         "episodeFile": {
-          "dateAdded": "2026-11-09T22:18:35.761909Z",
+          "dateAdded": "2026-12-02T19:01:08.2724957Z",
           "id": 1073,
           "languages": [
             {
@@ -271,7 +271,7 @@
             "thumbnail": {
               "url": "https://artworks.thetvdb.com/banners/v4/series/448176/posters/6941c7b719bbb.jpg"
             },
-            "timestamp": "2026-11-09T22:18:36.0194013Z",
+            "timestamp": "2026-12-02T19:01:08.3858120Z",
             "title": "The Pitt - 1x01 - 7:00 A.M.",
             "url": "http://thetvdb.com/?tab=series&id=448176"
           }
@@ -295,7 +295,7 @@
         "downloadId": "SABnzbd_nzo_mock3",
         "episodeFiles": [
           {
-            "dateAdded": "2026-11-09T22:18:35.761909Z",
+            "dateAdded": "2026-12-02T19:01:08.2724957Z",
             "id": 1073,
             "languages": [
               {
@@ -527,7 +527,7 @@
             "thumbnail": {
               "url": "https://artworks.thetvdb.com/banners/v4/series/448176/posters/6941c7b719bbb.jpg"
             },
-            "timestamp": "2026-11-09T22:18:55.7004149Z",
+            "timestamp": "2026-12-02T19:01:28.2327239Z",
             "title": "The Pitt - 1x02 - 8:00 A.M.",
             "url": "http://thetvdb.com/?tab=series&id=448176"
           }
@@ -551,9 +551,9 @@
         },
         "downloadClient": "Mock NZBGet",
         "downloadClientType": "NZBGet",
-        "downloadId": "c860499553f64d7b8170eae60cd1a5b3",
+        "downloadId": "c1f3d59699f34d3f9a741dc24d577172",
         "episodeFile": {
-          "dateAdded": "2026-11-09T22:18:55.6872611Z",
+          "dateAdded": "2026-12-02T19:01:28.2181093Z",
           "id": 1074,
           "languages": [
             {
@@ -726,7 +726,7 @@
             "thumbnail": {
               "url": "https://artworks.thetvdb.com/banners/v4/series/448176/posters/6941c7b719bbb.jpg"
             },
-            "timestamp": "2026-11-09T22:18:55.7294423Z",
+            "timestamp": "2026-12-02T19:01:28.2495990Z",
             "title": "The Pitt - 1x02 - 8:00 A.M.",
             "url": "http://thetvdb.com/?tab=series&id=448176"
           }
@@ -747,10 +747,10 @@
         "destinationPath": "/tv/The Pitt/Season 01",
         "downloadClient": "Mock NZBGet",
         "downloadClientType": "NZBGet",
-        "downloadId": "c860499553f64d7b8170eae60cd1a5b3",
+        "downloadId": "c1f3d59699f34d3f9a741dc24d577172",
         "episodeFiles": [
           {
-            "dateAdded": "2026-11-09T22:18:55.6872611Z",
+            "dateAdded": "2026-12-02T19:01:28.2181093Z",
             "id": 1074,
             "languages": [
               {
@@ -972,7 +972,7 @@
             "thumbnail": {
               "url": "https://artworks.thetvdb.com/banners/v4/series/422712/posters/6978fefe94ea5.jpg"
             },
-            "timestamp": "2026-11-09T22:19:15.7288498Z",
+            "timestamp": "2026-12-02T19:01:48.2548915Z",
             "title": "Daredevil: Born Again - 1x02 - Optics",
             "url": "http://thetvdb.com/?tab=series&id=422712"
           }
@@ -1011,7 +1011,7 @@
         "downloadClientType": "Transmission",
         "downloadId": "4271B834AED1835F13BD078CB4A9A98F00AC777F",
         "episodeFile": {
-          "dateAdded": "2026-11-09T22:19:15.7142408Z",
+          "dateAdded": "2026-12-02T19:01:48.2362024Z",
           "id": 1075,
           "languages": [
             {
@@ -1177,7 +1177,7 @@
             "thumbnail": {
               "url": "https://artworks.thetvdb.com/banners/v4/series/422712/posters/6978fefe94ea5.jpg"
             },
-            "timestamp": "2026-11-09T22:19:15.7540389Z",
+            "timestamp": "2026-12-02T19:01:48.2770190Z",
             "title": "Daredevil: Born Again - 1x02 - Optics",
             "url": "http://thetvdb.com/?tab=series&id=422712"
           }
@@ -1201,7 +1201,7 @@
         "downloadId": "4271B834AED1835F13BD078CB4A9A98F00AC777F",
         "episodeFiles": [
           {
-            "dateAdded": "2026-11-09T22:19:15.7142408Z",
+            "dateAdded": "2026-12-02T19:01:48.2362024Z",
             "id": 1075,
             "languages": [
               {
@@ -1344,7 +1344,7 @@
       "service": "plex"
     }
   ],
-  "recordedAt": "2026-11-09T22:19:55Z",
+  "recordedAt": "2026-12-02T19:02:28Z",
   "request": {
     "method": "GET",
     "path": "/mock/notifications",

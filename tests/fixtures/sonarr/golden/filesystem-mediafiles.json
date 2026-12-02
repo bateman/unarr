@@ -6,7 +6,7 @@
       "relativePath": "Season 01/The Pitt (2025) - S01E04 - 10-00 A.M [WEBDL-480p][AAC 1.0][x264]-Fixture.mkv"
     }
   ],
-  "recordedAt": "2026-11-09T22:24:32Z",
+  "recordedAt": "2026-12-02T19:07:05Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/filesystem/mediafiles?path=/tv/The%20Pitt/"

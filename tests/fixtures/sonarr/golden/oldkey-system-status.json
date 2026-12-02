@@ -1,6 +1,6 @@
 {
   "body": {
-    "appData": "/home/user/unarr/.cache/sonarr/golden-data",
+    "appData": "/config",
     "appName": "Sonarr",
     "authentication": "forms",
     "branch": "main",
@@ -24,12 +24,12 @@
     "packageUpdateMechanism": "builtIn",
     "runtimeName": ".NET",
     "runtimeVersion": "6.0.13",
-    "startTime": "2026-11-10T20:48:15Z",
+    "startTime": "2026-12-02T18:59:28Z",
     "startupPath": "/home/user/unarr/.cache/sonarr/Sonarr",
     "urlBase": "",
     "version": "4.0.20.3014"
   },
-  "recordedAt": "2026-11-10T20:48:17Z",
+  "recordedAt": "2026-12-02T19:08:30Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/system/status"

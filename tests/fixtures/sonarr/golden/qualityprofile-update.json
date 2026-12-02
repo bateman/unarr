@@ -460,7 +460,7 @@
     "name": "Unarr Test Edited",
     "upgradeAllowed": false
   },
-  "recordedAt": "2026-11-09T22:24:43Z",
+  "recordedAt": "2026-12-02T19:07:15Z",
   "request": {
     "body": "bodies/qualityprofile-update.json",
     "method": "PUT",

@@ -12,9 +12,9 @@
           }
         ],
         "data": {
-          "age": "668",
-          "ageHours": "16050.622587719805",
-          "ageMinutes": "963037.3552632533",
+          "age": "691",
+          "ageHours": "16599.33176083789",
+          "ageMinutes": "995959.9056503417",
           "customFormatScore": "-10000",
           "downloadClient": "Transmission",
           "downloadClientName": "Mock Transmission",
@@ -35,7 +35,7 @@
           "tvRageId": "0",
           "tvdbId": "448176"
         },
-        "date": "2026-11-09T22:17:21Z",
+        "date": "2026-12-02T18:59:54Z",
         "downloadId": "C7EB8F60E61BC10B2F8762DE09949BDD2AAFBE5A",
         "episodeId": 1,
         "eventType": "grabbed",
@@ -80,9 +80,9 @@
           }
         ],
         "data": {
-          "age": "668",
-          "ageHours": "16051.088166138055",
-          "ageMinutes": "963065.2899683967",
+          "age": "691",
+          "ageHours": "16599.797330326863",
+          "ageMinutes": "995987.83981972",
           "customFormatScore": "-10000",
           "downloadClient": "SABnzbd",
           "downloadClientName": "Mock SABnzbd",
@@ -102,7 +102,7 @@
           "tvRageId": "0",
           "tvdbId": "448176"
         },
-        "date": "2026-11-09T22:17:17Z",
+        "date": "2026-12-02T18:59:50Z",
         "downloadId": "SABnzbd_nzo_mock1",
         "episodeId": 1,
         "eventType": "grabbed",
@@ -336,7 +336,7 @@
     "sortKey": "date",
     "totalRecords": 6
   },
-  "recordedAt": "2026-11-09T22:17:33Z",
+  "recordedAt": "2026-12-02T19:00:06Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/history?page=1&pageSize=5&sortKey=date&sortDirection=descending&episodeId=1&eventType=1"

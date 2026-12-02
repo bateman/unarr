@@ -2,9 +2,9 @@
   "body": [
     {
       "absoluteEpisodeNumbers": [],
-      "age": 661,
-      "ageHours": 15883.287960586194,
-      "ageMinutes": 952997.27763518,
+      "age": 684,
+      "ageHours": 16431.99711180475,
+      "ageMinutes": 985919.82670829,
       "approved": false,
       "customFormatScore": -10000,
       "customFormats": [
@@ -94,7 +94,7 @@
       "tvdbId": 0
     }
   ],
-  "recordedAt": "2026-11-09T22:17:16Z",
+  "recordedAt": "2026-12-02T18:59:49Z",
   "request": {
     "body": "bodies/release-push.json",
     "method": "POST",

@@ -15,22 +15,22 @@
       "updateScheduledTask": true
     },
     "commandName": "Rename Files",
-    "duration": "00:00:00.0536942",
-    "ended": "2026-11-09T22:21:16Z",
+    "duration": "00:00:00.0589220",
+    "ended": "2026-12-02T19:03:49Z",
     "id": 461703,
     "message": "1 selected episode files renamed for Daredevil: Born Again",
     "name": "RenameFiles",
     "priority": "normal",
-    "queued": "2026-11-09T22:21:16Z",
+    "queued": "2026-12-02T19:03:49Z",
     "result": "successful",
     "sendUpdatesToClient": true,
-    "started": "2026-11-09T22:21:16Z",
-    "stateChangeTime": "2026-11-09T22:21:16Z",
+    "started": "2026-12-02T19:03:49Z",
+    "stateChangeTime": "2026-12-02T19:03:49Z",
     "status": "completed",
     "trigger": "manual",
     "updateScheduledTask": true
   },
-  "recordedAt": "2026-11-09T22:21:26Z",
+  "recordedAt": "2026-12-02T19:03:59Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/command/461703"

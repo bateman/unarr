@@ -13,22 +13,22 @@
       "updateScheduledTask": true
     },
     "commandName": "Downloaded Episodes Scan",
-    "duration": "00:00:00.0030032",
-    "ended": "2026-11-09T22:21:04Z",
+    "duration": "00:00:00.0032487",
+    "ended": "2026-12-02T19:03:37Z",
     "id": 461700,
     "message": "Failed to import",
     "name": "DownloadedEpisodesScan",
     "priority": "normal",
-    "queued": "2026-11-09T22:21:04Z",
+    "queued": "2026-12-02T19:03:37Z",
     "result": "unsuccessful",
     "sendUpdatesToClient": true,
-    "started": "2026-11-09T22:21:04Z",
-    "stateChangeTime": "2026-11-09T22:21:04Z",
+    "started": "2026-12-02T19:03:37Z",
+    "stateChangeTime": "2026-12-02T19:03:37Z",
     "status": "completed",
     "trigger": "manual",
     "updateScheduledTask": true
   },
-  "recordedAt": "2026-11-09T22:21:16Z",
+  "recordedAt": "2026-12-02T19:03:49Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/command/461700"

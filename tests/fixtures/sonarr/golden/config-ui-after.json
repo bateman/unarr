@@ -11,7 +11,7 @@
     "timeFormat": "h(:mm)a",
     "uiLanguage": 1
   },
-  "recordedAt": "2026-11-09T22:24:42Z",
+  "recordedAt": "2026-12-02T19:07:15Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/config/ui"

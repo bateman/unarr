@@ -14,7 +14,7 @@
       "severity": "error"
     }
   ],
-  "recordedAt": "2026-11-23T17:53:26Z",
+  "recordedAt": "2026-12-02T19:10:35Z",
   "request": {
     "body": "bodies/movie-add-root-as-path.json",
     "method": "POST",

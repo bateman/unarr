@@ -12,19 +12,17 @@
       "updateScheduledTask": false
     },
     "commandName": "Backup",
-    "id": 461659,
+    "id": 461729,
     "name": "Backup",
     "priority": "normal",
-    "queued": "2026-11-09T23:00:58Z",
+    "queued": "2026-12-02T19:08:17Z",
     "result": "unknown",
     "sendUpdatesToClient": true,
-    "started": "2026-11-09T23:00:58Z",
-    "stateChangeTime": "2026-11-09T23:00:58Z",
-    "status": "started",
+    "status": "queued",
     "trigger": "manual",
     "updateScheduledTask": false
   },
-  "recordedAt": "2026-11-09T23:00:58Z",
+  "recordedAt": "2026-12-02T19:08:17Z",
   "request": {
     "body": "bodies/command-backup.json",
     "method": "POST",

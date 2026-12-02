@@ -13,7 +13,7 @@
       "severity": "error"
     }
   ],
-  "recordedAt": "2026-11-23T17:54:36Z",
+  "recordedAt": "2026-12-02T19:11:46Z",
   "request": {
     "body": "bodies/movie-put-empty-path.json",
     "method": "PUT",

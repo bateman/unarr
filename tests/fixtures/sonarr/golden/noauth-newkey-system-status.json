@@ -1,6 +1,6 @@
 {
   "body": null,
-  "recordedAt": "2026-11-10T20:48:17Z",
+  "recordedAt": "2026-12-02T19:08:30Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/system/status?apikey=fedcba9876543210fedcba9876543210"

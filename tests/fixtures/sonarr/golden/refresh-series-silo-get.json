@@ -16,22 +16,22 @@
       "updateScheduledTask": false
     },
     "commandName": "Refresh Series",
-    "duration": "00:00:00.4219189",
-    "ended": "2026-11-09T22:21:47Z",
+    "duration": "00:00:00.3147362",
+    "ended": "2026-12-02T19:04:19Z",
     "id": 461705,
     "message": "Completed",
     "name": "RefreshSeries",
     "priority": "normal",
-    "queued": "2026-11-09T22:21:46Z",
+    "queued": "2026-12-02T19:04:19Z",
     "result": "successful",
     "sendUpdatesToClient": true,
-    "started": "2026-11-09T22:21:46Z",
-    "stateChangeTime": "2026-11-09T22:21:46Z",
+    "started": "2026-12-02T19:04:19Z",
+    "stateChangeTime": "2026-12-02T19:04:19Z",
     "status": "completed",
     "trigger": "manual",
     "updateScheduledTask": false
   },
-  "recordedAt": "2026-11-09T22:22:07Z",
+  "recordedAt": "2026-12-02T19:04:39Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/command/461705"

@@ -22,7 +22,7 @@
           "releaseGroup": null,
           "size": null
         },
-        "date": "2026-11-10T20:45:35Z",
+        "date": "2026-12-02T19:08:23Z",
         "downloadId": "fc5bdc1bea6d11d0f8c911f4f68c15458ce4b34c",
         "episode": {
           "absoluteEpisodeNumber": 5,
@@ -82,7 +82,7 @@
           "releaseType": "SingleEpisode",
           "size": "2065326303"
         },
-        "date": "2026-11-10T20:42:13Z",
+        "date": "2026-12-02T19:05:01Z",
         "episode": {
           "airDate": "2023-04-09",
           "airDateUtc": "2023-04-10T00:00:00Z",
@@ -153,7 +153,7 @@
           "releaseType": "SingleEpisode",
           "size": "2501363135"
         },
-        "date": "2026-11-10T20:42:13Z",
+        "date": "2026-12-02T19:05:01Z",
         "episode": {
           "airDate": "2023-04-16",
           "airDateUtc": "2023-04-17T00:00:00Z",
@@ -202,7 +202,7 @@
     "sortKey": "date",
     "totalRecords": 2369
   },
-  "recordedAt": "2026-11-10T20:45:35Z",
+  "recordedAt": "2026-12-02T19:08:23Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/history?page=1&pageSize=3&sortKey=date&sortDirection=descending&includeEpisode=true"

@@ -9,7 +9,8 @@
       "movieIds": [
         5,
         125,
-        186
+        186,
+        307
       ],
       "name": "RefreshMovie",
       "requiresDiskAccess": false,
@@ -22,14 +23,14 @@
     "id": 472956,
     "name": "RefreshMovie",
     "priority": "normal",
-    "queued": "2026-11-23T17:53:01Z",
+    "queued": "2026-12-02T19:10:10Z",
     "result": "unknown",
     "sendUpdatesToClient": true,
     "status": "queued",
     "trigger": "manual",
     "updateScheduledTask": false
   },
-  "recordedAt": "2026-11-23T17:53:01Z",
+  "recordedAt": "2026-12-02T19:10:10Z",
   "request": {
     "body": "bodies/command-refresh-movies.json",
     "method": "POST",

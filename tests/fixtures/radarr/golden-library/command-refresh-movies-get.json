@@ -9,7 +9,8 @@
       "movieIds": [
         5,
         125,
-        186
+        186,
+        307
       ],
       "name": "RefreshMovie",
       "requiresDiskAccess": false,
@@ -19,22 +20,22 @@
       "updateScheduledTask": false
     },
     "commandName": "Refresh Movie",
-    "duration": "00:00:00.1902326",
-    "ended": "2026-11-23T17:53:01Z",
+    "duration": "00:00:00.3272465",
+    "ended": "2026-12-02T19:10:11Z",
     "id": 472956,
     "message": "Completed",
     "name": "RefreshMovie",
     "priority": "normal",
-    "queued": "2026-11-23T17:53:01Z",
+    "queued": "2026-12-02T19:10:10Z",
     "result": "successful",
     "sendUpdatesToClient": true,
-    "started": "2026-11-23T17:53:01Z",
-    "stateChangeTime": "2026-11-23T17:53:01Z",
+    "started": "2026-12-02T19:10:10Z",
+    "stateChangeTime": "2026-12-02T19:10:10Z",
     "status": "completed",
     "trigger": "manual",
     "updateScheduledTask": false
   },
-  "recordedAt": "2026-11-23T17:53:26Z",
+  "recordedAt": "2026-12-02T19:10:35Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/command/472956"

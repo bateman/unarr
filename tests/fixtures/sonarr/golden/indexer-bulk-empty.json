@@ -3,7 +3,7 @@
     "content": "ids must be provided",
     "message": "BadRequest: ids must be provided"
   },
-  "recordedAt": "2026-11-09T22:21:36Z",
+  "recordedAt": "2026-12-02T19:04:09Z",
   "request": {
     "body": "bodies/indexer-bulk-empty.json",
     "method": "PUT",

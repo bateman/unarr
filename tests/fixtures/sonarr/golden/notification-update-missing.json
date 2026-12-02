@@ -2,10 +2,10 @@
   "body": {
     "status": 404,
     "title": "Not Found",
-    "traceId": "00-7783239b02c7cbece8651bf34d809c7b-35ab8f5c2679a474-00",
+    "traceId": "00-d9e59e1e3b7f4c9199e8bd3426060fea-b1d703c861a9f789-00",
     "type": "https://tools.ietf.org/html/rfc7231#section-6.5.4"
   },
-  "recordedAt": "2026-11-09T22:18:09Z",
+  "recordedAt": "2026-12-02T19:00:41Z",
   "request": {
     "body": "bodies/notification-update-missing.json",
     "method": "PUT",

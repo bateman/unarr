@@ -2,13 +2,13 @@
   "body": [
     {
       "accessible": true,
-      "freeSpace": 63280689152,
+      "freeSpace": 47640174592,
       "id": 1,
       "path": "/movies",
       "unmappedFolders": []
     }
   ],
-  "recordedAt": "2026-11-23T17:56:07Z",
+  "recordedAt": "2026-12-02T19:13:16Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/rootfolder"

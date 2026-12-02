@@ -7,7 +7,7 @@
       "searchForCutoffUnmetEpisodes": false,
       "searchForMissingEpisodes": false
     },
-    "added": "2026-11-09T22:23:37Z",
+    "added": "2026-12-02T19:06:09Z",
     "airTime": "23:00",
     "alternateTitles": [
       {
@@ -114,7 +114,7 @@
     "useSceneNumbering": false,
     "year": 2023
   },
-  "recordedAt": "2026-11-09T22:23:37Z",
+  "recordedAt": "2026-12-02T19:06:09Z",
   "request": {
     "body": "bodies/series-add-frieren.json",
     "method": "POST",

@@ -16,7 +16,7 @@
         "episodeNumber": 1,
         "hasFile": false,
         "id": 1,
-        "lastSearchTime": "2026-11-09T22:17:48Z",
+        "lastSearchTime": "2026-12-02T19:00:21Z",
         "monitored": true,
         "overview": "While attempting to distract himself from the anniversary of his mentor’s death, Dr. Robby introduces a fresh batch of interns to life in the ER.",
         "runtime": 53,
@@ -86,6 +86,7 @@
     "series": {
       "added": "2026-03-06T07:44:38Z",
       "airTime": "21:00",
+      "certification": "TV-MA",
       "cleanTitle": "thepitt",
       "ended": false,
       "firstAired": "2025-01-09T00:00:00Z",
@@ -113,7 +114,7 @@
       ],
       "imdbId": "tt31938062",
       "languageProfileId": 1,
-      "lastAired": "2026-04-16T00:00:00Z",
+      "lastAired": "2027-04-15T00:00:00Z",
       "monitorNewItems": "all",
       "monitored": true,
       "network": "HBO Max",
@@ -126,7 +127,7 @@
       "qualityProfileId": 10,
       "ratings": {
         "value": 8.9,
-        "votes": 179144
+        "votes": 181006
       },
       "runtime": 48,
       "seasonFolder": true,
@@ -138,6 +139,10 @@
         {
           "monitored": false,
           "seasonNumber": 2
+        },
+        {
+          "monitored": true,
+          "seasonNumber": 3
         }
       ],
       "seriesType": "standard",
@@ -157,7 +162,7 @@
     },
     "title": "The.Pitt.S01E01.1080p.WEB.H264-SuccessfulCrab"
   },
-  "recordedAt": "2026-11-09T22:24:32Z",
+  "recordedAt": "2026-12-02T19:07:05Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/parse?title=The.Pitt.S01E01.1080p.WEB.H264-SuccessfulCrab"
