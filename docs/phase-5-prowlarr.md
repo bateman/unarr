@@ -793,7 +793,7 @@ Recorded and replayed on the maintainer's Prowlarr 3.1.0.5799 installation
 |----------------|--------|
 | `make ui && make check` green | Yes, with the Sonarr and Radarr replays unchanged: no golden of theirs re-recorded. |
 | The Prowlarr UI browses indexers, search (the page), history, statistics, every settings page and the system pages on 9696, Sonarr and Radarr beside it in one process | Yes, with `make ui-smoke` (Playwright, headless Chromium) against the release binary running the three personalities in one process on their fixtures: 19 Prowlarr pages, 30 Sonarr's, 31 Radarr's, no console error, no failed request, no page left loading. The smoke test listens on free ports; the three on 8989, 7878 and 9696 at once were measured by hand (below). |
-| The read goldens replay | 96 of 96 (`tests/contract_prowlarr.rs`), recorded from the original before each shape was written; `indexer/schema` compared as a multiset (the original lists the definitions in its folder's order). |
+| The read goldens replay | 105 of 105 (`tests/contract_prowlarr.rs`), recorded from the original before each shape was written (nine of them, history's refused filters, after the review); `indexer/schema` compared as a multiset (the original lists the definitions in its folder's order). |
 | Three personalities' idle memory is measured | Yes: 63 MiB with the three, 59 with Sonarr and Radarr, 24 with Prowlarr alone; the original Prowlarr 303 MiB on the same fixture (`docs/originals-comparison.md`, Prowlarr; DESIGN.md section 9). |
 
 What 5a delivered against its six points:
@@ -815,8 +815,8 @@ What 5a delivered against its six points:
 4. **The definitions, read.** `unarr_core::prowlarr`: the YAML parsed when
    needed, the Cardigann mapping, the category tree, the resources of
    `indexer` and `indexer/schema`; the 78 non-Cardigann entries recorded.
-   Unarr reads the data folder's `Definitions` when it holds any, else the
-   copy built in.
+   Unarr reads the data folder's `Definitions` when it holds any, the copy
+   built in for what the folder lacks, and the copy alone otherwise.
 5. **Importer.** `unarr_import::prowlarr`, migrations 37 to 44 accepted,
    44 verified; every table of the map; the `Definitions` folder of a data
    directory imported in place; nothing skipped on the fixture
@@ -825,7 +825,7 @@ What 5a delivered against its six points:
    command runtime, so `command` and `health` answer empty and
    `system/task` shows the imported rows; every write answers 405.
 
-Size: some 4,200 lines of Rust and 96 goldens, under the estimate (5 to 6
+Size: some 4,300 lines of Rust and 105 goldens, under the estimate (5 to 6
 thousand lines, about 180 goldens). The goldens cover every endpoint of
 point 6; the estimate counted more variants per endpoint than the
 read-only endpoints have.

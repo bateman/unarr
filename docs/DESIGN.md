@@ -3104,7 +3104,8 @@ could not settle it. What changed, and what was decided on the way:
   `Definitions` folder; with the server refused, it reads them
   (`IndexerDefinitionUpdateService.All`'s fallback). Unarr reads the data
   folder's `Definitions` (and `Custom`) when it holds any, as the
-  original does, else the same copy compiled into the binary: decision 7's
+  original does, the copy compiled into the binary for what the folder
+  lacks (the original fetches those from its server), else that copy: decision 7's
   floor, taken now because the read endpoints show nothing without it.
   Fetching from the server and the daily update are 5c's.
 - **The anonymiser fails closed.** `--app prowlarr` keeps, in every
