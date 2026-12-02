@@ -14,6 +14,7 @@
 pub mod capture;
 pub mod clients;
 pub mod metadata;
+pub mod trackers;
 
 use std::collections::BTreeMap;
 use std::net::SocketAddr;
@@ -259,7 +260,7 @@ fn bencode_str(out: &mut Vec<u8>, s: &[u8]) {
 }
 
 /// A single-file torrent whose info hash is stable per guid (keys sorted).
-fn synth_torrent(guid: &str) -> Vec<u8> {
+pub(crate) fn synth_torrent(guid: &str) -> Vec<u8> {
     // SHA-1 of the guid as the one piece, as the Python mock does.
     let pieces = sha1(guid.as_bytes());
     let mut out = Vec::new();
@@ -373,6 +374,9 @@ async fn handle(
                 kind.to_string()
             };
             break 'route indexer_any_key(&shared, &kind, &query).into();
+        }
+        if let Some(reply) = trackers::handle(&shared.fixtures, &method, &path, &query, &headers, &body) {
+            break 'route reply;
         }
         if let Some(reply) = metadata::handle(&shared.fixtures, &path, uri.query().unwrap_or("")) {
             break 'route reply;

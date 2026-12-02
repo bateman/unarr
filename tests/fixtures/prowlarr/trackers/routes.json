@@ -1,0 +1,39 @@
+{
+  "_comment": "The trackers of the Prowlarr fixture, served by scripts/mock-servarr.py and unarr-mock (README.md beside this file). First match wins.",
+  "solver": {"cookie": "cf_clearance=mock-clearance-0123456789", "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"},
+  "protected": ["www.torrentdownload.info", "uindex.org", "ilcorsaroblu.org", "eztvx.to"],
+  "routes": [
+    {"host": "flaresolverr.invalid", "method": "POST", "path": "/v1", "file": "flaresolverr/solution.json", "contentType": "application/json"},
+
+    {"host": "www.limetorrents.fun", "path": "/latest100", "file": "limetorrents/latest100.html"},
+    {"host": "www.limetorrents.fun", "path": "/search/all/*", "file": "limetorrents/search.html"},
+    {"host": "www.limetorrents.fun", "path": "/*-torrent-*", "file": "limetorrents/details.html"},
+
+    {"host": "www.torrentdownload.info", "path": "/", "file": "torrentdownload/latest.html"},
+    {"host": "www.torrentdownload.info", "path": "/searchd", "file": "torrentdownload/search.html"},
+    {"host": "www.torrentdownload.info", "path": "/*/*", "file": "torrentdownload/details.html"},
+
+    {"host": "apibay.org", "path": "/precompiled/data_top100_recent.json", "file": "thepiratebay/top100.json", "contentType": "application/json"},
+    {"host": "apibay.org", "path": "/q.php", "query": {"q": "nomatch"}, "file": "thepiratebay/empty.json", "contentType": "application/json"},
+    {"host": "apibay.org", "path": "/q.php", "file": "thepiratebay/search.json", "contentType": "application/json"},
+
+    {"host": "api.knaben.org", "method": "POST", "path": "/v1", "file": "knaben/search.json", "contentType": "application/json; charset=utf-8"},
+
+    {"host": "kkickass.com", "path": "/new/", "file": "kickass/new.html"},
+    {"host": "kkickass.com", "path": "/usearch/*", "file": "kickass/search.html"},
+
+    {"host": "uindex.org", "path": "/search.php", "file": "uindex/search.html"},
+
+    {"host": "eztvx.to", "path": "/home", "file": "eztv/home.html"},
+    {"host": "eztvx.to", "path": "/search/*", "file": "eztv/search.html"},
+
+    {"host": "ilcorsaroblu.org", "method": "GET", "path": "/index.php", "query": {"page": "login"}, "file": "ilcorsaroblu/login.html"},
+    {"host": "ilcorsaroblu.org", "method": "POST", "path": "/index.php", "query": {"page": "login"}, "form": {"uid": "redacted", "pwd": "redacted"}, "status": 302, "location": "/index.php", "setCookies": ["uid=4242; path=/", "pass=mock-session-1a2b3c; path=/"]},
+    {"host": "ilcorsaroblu.org", "method": "POST", "path": "/index.php", "query": {"page": "login"}, "file": "ilcorsaroblu/login-failed.html"},
+    {"host": "ilcorsaroblu.org", "path": "/index.php", "query": {"page": "torrents"}, "cookies": {"pass": "mock-session-1a2b3c"}, "file": "ilcorsaroblu/torrents.html"},
+    {"host": "ilcorsaroblu.org", "path": "/index.php", "cookies": {"pass": "mock-session-1a2b3c"}, "file": "ilcorsaroblu/index.html"},
+    {"host": "ilcorsaroblu.org", "path": "/index.php", "file": "ilcorsaroblu/login.html"},
+
+    {"host": "itorrents.net", "path": "/torrent/*", "torrent": true}
+  ]
+}

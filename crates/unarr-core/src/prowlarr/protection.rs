@@ -85,12 +85,39 @@ pub fn proxy_link(
     if !base.is_empty() && !base.starts_with('/') {
         base.insert(0, '/');
     }
-    let encrypted = protect(key, link)?;
+    let encrypted = protect(key, &uri_display(link))?;
     let encoded = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(encrypted.as_bytes());
     Some(format!(
         "{server}{base}/{indexer_id}/download?apikey={api_key}&link={encoded}&file={}",
         url_encode(file)
     ))
+}
+
+/// `Uri.ToString()`, which the original protects: the escaped characters
+/// shown as they are (a space, a letter, UTF-8), those that mean something
+/// in a URL (`:/?#[]@!$&'()*+,;=%`) and the controls kept escaped.
+pub fn uri_display(link: &str) -> String {
+    let bytes = link.as_bytes();
+    let mut out: Vec<u8> = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%' && i + 2 < bytes.len() {
+            if let Some(v) = std::str::from_utf8(&bytes[i + 1..i + 3])
+                .ok()
+                .and_then(|h| u8::from_str_radix(h, 16).ok())
+            {
+                let reserved = b":/?#[]@!$&'()*+,;=%".contains(&v) || v < 0x20 || v == 0x7f;
+                if !reserved {
+                    out.push(v);
+                    i += 3;
+                    continue;
+                }
+            }
+        }
+        out.push(bytes[i]);
+        i += 1;
+    }
+    String::from_utf8(out).unwrap_or_else(|_| link.to_string())
 }
 
 /// `DownloadMappingService.ConvertToNormalLink`: the indexer's URL back,

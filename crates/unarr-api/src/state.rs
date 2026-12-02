@@ -211,11 +211,13 @@ impl AppState {
     /// clients.
     pub fn prowlarr(&self) -> &Arc<unarr_core::prowlarr::service::Service> {
         self.0.prowlarr_service.get_or_init(|| {
-            Arc::new(unarr_core::prowlarr::service::Service::new(
+            let service = Arc::new(unarr_core::prowlarr::service::Service::new(
                 self.0.db.clone(),
                 self.0.http.client.clone(),
                 self.0.http.no_redirect.clone(),
-            ))
+            ));
+            service.set_definitions(self.prowlarr_definitions().definitions());
+            service
         })
     }
 

@@ -38,6 +38,11 @@ impl Catalogue {
         Catalogue(Arc::new(definitions))
     }
 
+    /// The definitions themselves.
+    pub fn definitions(&self) -> Arc<Definitions> {
+        self.0.clone()
+    }
+
     /// An indexer as `GET /indexer/{id}` shows it; `None` for a Cardigann
     /// indexer whose definition is missing.
     pub fn resource_by_id(&self, p: &Provider) -> Option<Value> {

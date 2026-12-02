@@ -333,7 +333,7 @@ pub async fn served(
             StatusCode::INTERNAL_SERVER_ERROR,
             900,
             &format!(
-                "{} indexers are not served before the definitions engine (milestone 5c)",
+                "{} indexers are not served before the native indexers (milestone 5d)",
                 row.implementation
             ),
         ));
@@ -455,7 +455,7 @@ pub async fn download(
             StatusCode::INTERNAL_SERVER_ERROR,
             900,
             &format!(
-                "{} indexers are not served before the definitions engine (milestone 5c)",
+                "{} indexers are not served before the native indexers (milestone 5d)",
                 row.implementation
             ),
         ));

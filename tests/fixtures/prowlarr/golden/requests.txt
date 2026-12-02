@@ -242,3 +242,53 @@ command-check-health-done GET /api/v1/command/{id:command-check-health}
 command-clean-up-history-done GET /api/v1/command/{id:command-clean-up-history}
 history-after-clean-up GET /api/v1/history?page=1&pageSize=5&sortKey=date&sortDirection=ascending
 health-after-check GET /api/v1/health
+
+# Milestone 5c: the Cardigann indexers and Knaben, against the mock
+# trackers of prowlarr/trackers (the original's proxy, decision 4); the
+# four tagged flaresolverr go through the mock FlareSolverr first.
+served-cardigann-caps GET /22/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+served-cardigann-caps-categories GET /21/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+served-knaben-caps GET /13/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+served-lime-rss GET /22/api?t=search&apikey=0123456789abcdef0123456789abcdef
+served-lime-search GET /22/api?t=search&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+served-torrentdownload-rss GET /9/api?t=search&apikey=0123456789abcdef0123456789abcdef
+served-torrentdownload-search GET /9/api?t=search&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+served-tpb-rss GET /11/api?t=search&apikey=0123456789abcdef0123456789abcdef
+served-tpb-search GET /11/api?t=search&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+served-knaben-rss GET /13/api?t=search&apikey=0123456789abcdef0123456789abcdef
+served-knaben-search GET /13/api?t=search&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+served-kickass-rss GET /17/api?t=search&apikey=0123456789abcdef0123456789abcdef
+served-kickass-search GET /17/api?t=search&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+served-uindex-rss GET /18/api?t=search&apikey=0123456789abcdef0123456789abcdef
+served-uindex-search GET /18/api?t=search&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+served-ilcorsaroblu-rss GET /20/api?t=search&apikey=0123456789abcdef0123456789abcdef
+served-ilcorsaroblu-search GET /20/api?t=search&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+served-eztv-rss GET /21/api?t=search&apikey=0123456789abcdef0123456789abcdef
+served-eztv-search GET /21/api?t=search&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+# issue #31: Radarr's RSS of LimeTorrents, and the same with Other
+served-lime-radarr-rss GET /22/api?t=movie&cat=2000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100
+served-lime-radarr-rss-other GET /22/api?t=movie&cat=2000,8000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100
+served-lime-radarr-search GET /22/api?t=movie&cat=2000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&q=Nightmare%20Alley
+served-cardigann-page-2 GET /22/api?t=movie&cat=2000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=100&limit=100
+served-eztv-sonarr GET /21/api?t=tvsearch&cat=5000,5030,5040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&q=The%20Pitt&season=1&ep=2
+served-tpb-lidarr GET /11/api?t=music&cat=3000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&q=Daft%20Punk
+served-knaben-tvsearch GET /13/api?t=tvsearch&cat=5000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&q=The%20Pitt&season=1&ep=1
+served-tpb-no-results GET /11/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+search-cardigann GET /api/v1/search?query=Nightmare%20Alley&type=search&indexerIds=9&indexerIds=11&indexerIds=13&indexerIds=17&indexerIds=18&indexerIds=20&indexerIds=21&indexerIds=22&limit=100&offset=0
+search-cardigann-movies GET /api/v1/search?query=Nightmare%20Alley&type=movie&indexerIds=11&indexerIds=13&indexerIds=20&categories=2000&limit=100&offset=0
+# downloads: a details page to a magnet, a torrent through, a magnet
+download-lime GET /22/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EK1hVdVpFUG12MHhCcGpDRDFmVE4rQS9rZk00azJPZldwdDJiOHBxVjNsOXM5aFgwK28ycHdyOUlRTzVkTDdKS0Vnd242aWVGbmQxaUNRY25VMXA2TWFDVE83YitOemFDMnRnbjVWR1dvU0cyNm5VYlhaM3FsTjFIQWVBUkp1YUdRPT0&file=Nightmare+Alley+2021+1080p+BluRay+x264
+download-torrentdownload GET /9/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EeVdVTU1uNS83dmpNTWtrVHpnMGl0dkFFZEIxN2FoTFphRnczdlI2Sk5FVEpYZ1g2L2NsSFZ1eGY2dkVXdmcyRDRkangrWHU1NkhxLzlyb3hDbjJrMkVEWHdJTC8raE12SzZjWlJVa0k3MU81MmduM3FSR0pTNThFT05uM1k2MVdhZGl3WHBpVG5IOTVBRkozVGFqb2hZaEZtRWcrNmQ3dndqUWprMmY1M1dr&file=Nightmare+Alley+2021+1080p+BluRay+x264
+download-ilcorsaroblu GET /20/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EL2FuY3M4bnN5NTRIYmRrYUp6THNkUEw5cm9wZ1VMRTkycjBuZEFPYTBFY2lGNXdnN3pOMTN3MndLY2puOVM5MmpnS1ZvbzBTVldTcy9lSjBFVTZzdWwxTGVJNnJCa2NNMFJaOXl5K2NwaTg&file=Nightmare+Alley
+download-knaben GET /13/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EL2FuY3M4bnN5NTRIYmRrYUp6THNkT2prdy9qektsTSt0aHRqazFvYVZRMVFsd2wvMFJ5MWZoVnMzTFJyekpZUUt5eWFvVk1EUEtrdUpPZFZ2cmJwZGdYWkV0blpaYXBldVd6VlFPYUU0QXE&file=The+Pitt+S01E01
+download-tpb-magnet GET /11/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EODFLMWQ3VmVLSWQvWWY2UmVHTEhFQXRjZTZoNzM2Sk9qbnZ2UDBXOXRhL1U2bS81N1p1UGRyK0QyaDk5Smx5ZzVmeEFpQkJ3dytwUEdmR0NRR09md0NjdDVDb24yRVY3bjFFVWNWVkRXa2wwZHBDU1RwRGFkSllpTG05eEh4MERTbU9oaUpOQjd5N05wMnFsM29va0pBPQ&file=Nightmare+Alley
+# the test, the definitions' actions
+indexer-test-ilcorsaroblu POST /api/v1/indexer/test bodies/indexer-test-ilcorsaroblu.json
+indexer-test-limetorrents POST /api/v1/indexer/test bodies/indexer-test-limetorrents.json
+indexer-test-knaben POST /api/v1/indexer/test bodies/indexer-test-knaben.json
+indexer-action-geturls POST /api/v1/indexer/action/getUrls bodies/indexer-test-thepiratebay.json
+indexer-action-captcha POST /api/v1/indexer/action/checkCaptcha bodies/indexer-test-ilcorsaroblu.json
+sleep 2
+indexerstatus-after-5c GET /api/v1/indexerstatus
+history-after-5c GET /api/v1/history?page=1&pageSize=100&sortKey=date&sortDirection=descending&eventType=1&eventType=2&eventType=3
+indexerstats-after-5c GET /api/v1/indexerstats?startDate=2026-12-01T00:00:00Z

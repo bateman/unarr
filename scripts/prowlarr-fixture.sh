@@ -153,6 +153,10 @@ hosts = ["prowlarr.servarr.com"]
 for node in tree.body:
     if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "INDEXER_HOSTS":
         hosts += [k.value for k in node.value.keys]
+import json, os
+routes = os.path.join(os.path.dirname(sys.argv[1]), "..", "tests", "fixtures", "prowlarr", "trackers", "routes.json")
+if os.path.isfile(routes):
+    hosts += sorted({r["host"] for r in json.load(open(routes, encoding="utf-8"))["routes"]})
 print(",".join("DNS:" + h for h in hosts))' "$REPO/scripts/mock-servarr.py"
 }
 
@@ -214,7 +218,7 @@ start_prowlarr() {
     if [ "$MOCK_IS_PROXY" = 1 ]; then
         network=(-u ALL_PROXY -u all_proxy -u https_proxy -u http_proxy -u no_proxy -u SSL_CERT_DIR
             HTTPS_PROXY="http://127.0.0.1:$MOCK_PORT" HTTP_PROXY="http://127.0.0.1:$MOCK_PORT"
-            NO_PROXY="localhost,127.0.0.1,::1,.invalid" SSL_CERT_FILE="$CACHE/mock-tls.crt")
+            NO_PROXY="localhost,127.0.0.1,::1" SSL_CERT_FILE="$CACHE/mock-tls.crt")
     fi
     env "${network[@]}" "$CACHE/Prowlarr/Prowlarr" -nobrowser -data="$data" >"$data/prowlarr.stdout.log" 2>&1 &
     PROWLARR_PID=$!

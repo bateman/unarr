@@ -2,6 +2,7 @@
 //! Cardigann definitions and the stored rows as the original builds it.
 
 pub mod caps;
+pub mod cardigann;
 pub mod categories;
 pub mod definitions;
 pub mod housekeeping;
