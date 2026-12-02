@@ -364,6 +364,16 @@ async fn handle(
                 break 'route download(&shared, kind, file).into();
             }
         }
+        // The Prowlarr fixture's Newznab and Torznab indexers, at the hosts
+        // its settings keep (`/<host>/<path>`, as the metadata hosts).
+        if let Some(kind) = indexer_host(&path) {
+            let kind = if query.get("t").map(String::as_str) == Some("movie") {
+                format!("movies/{kind}")
+            } else {
+                kind.to_string()
+            };
+            break 'route indexer_any_key(&shared, &kind, &query).into();
+        }
         if let Some(reply) = metadata::handle(&shared.fixtures, &path, uri.query().unwrap_or("")) {
             break 'route reply;
         }
@@ -413,6 +423,42 @@ async fn handle(
         }
     }
     response
+}
+
+/// The hosts of the Prowlarr fixture's Newznab and Torznab indexers and the
+/// fixture indexer each answers as (`INDEXER_HOSTS` of the Python mock).
+pub const INDEXER_HOSTS: &[(&str, &str)] = &[
+    ("api.nzbgeek.info", "newznab"),
+    ("nzbfinder.ws", "newznab"),
+    ("api.nzbplanet.net", "newznab"),
+    ("api.althub.co.za", "newznab"),
+    ("www.miatrix.com", "newznab"),
+    ("ninjacentral.co.za", "newznab"),
+    ("www.usenet-crawler.com", "newznab"),
+    ("www.nzbnoob.com", "newznab"),
+    ("drunkenslug.com", "newznab"),
+    ("treasure-maps.com", "newznab"),
+    ("therarbg.com", "torznab"),
+    ("torznab.invalid", "torznab"),
+];
+
+fn indexer_host(path: &str) -> Option<&'static str> {
+    let host = path.trim_start_matches('/').split('/').next()?;
+    INDEXER_HOSTS.iter().find(|(h, _)| *h == host).map(|(_, kind)| *kind)
+}
+
+/// An indexer of the Prowlarr fixture: any API key but `badkey`.
+fn indexer_any_key(shared: &Shared, kind: &str, q: &BTreeMap<String, String>) -> (StatusCode, Vec<u8>, &'static str, String) {
+    if q.get("apikey").map(String::as_str) == Some("badkey") {
+        return (StatusCode::OK, ERROR_100.as_bytes().to_vec(), "application/xml", "error-100".into());
+    }
+    let mut q = q.clone();
+    q.insert("apikey".into(), API_KEY.into());
+    if q.get("t").map(String::as_str) == Some("search") && q.get("q").is_none_or(|v| v.is_empty()) {
+        // Prowlarr's RSS and its test ask `t=search` with no query.
+        q.insert("t".into(), "tvsearch".into());
+    }
+    indexer(shared, kind, &q)
 }
 
 fn indexer(

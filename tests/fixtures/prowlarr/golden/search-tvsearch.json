@@ -1,0 +1,975 @@
+{
+  "body": [
+    {
+      "age": 691,
+      "ageHours": 16599.512484427112,
+      "ageMinutes": 995970.7490677217,
+      "categories": [
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 105000,
+          "subCategories": []
+        },
+        {
+          "id": 5040,
+          "name": "TV/HD",
+          "subCategories": []
+        },
+        {
+          "id": 105040,
+          "subCategories": []
+        }
+      ],
+      "commentUrl": "http://127.0.0.1:18989/newznab/details/a1f3c2d4e5b6a7c8d9e0f1a2b3c4d5e6#comments",
+      "downloadUrl": "http://127.0.0.1:9696/1/download?apikey=0123456789abcdef0123456789abcdef&link=VGdhTXI1VFp0Q2RtR1BkaTBSSTFIa0tFZHBOUDlKZWNnQmR2OEh3eTVlaXRLY3h2cVJobmdWYmZLQ1Z2b01wTEVFbUFUVGdwNktaNzNxL2RPdmFwTWQxaFJGSlU2YlpRTlkzeHVlUWptdHFGeXhaSHFyVnN4ZFJXR1B0OCtzTk4&file=The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX",
+      "fileName": "The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX.nzb",
+      "files": 0,
+      "grabs": 12,
+      "guid": "http://127.0.0.1:18989/newznab/details/a1f3c2d4e5b6a7c8d9e0f1a2b3c4d5e6",
+      "imdbId": 0,
+      "indexer": "NZBgeek",
+      "indexerFlags": [],
+      "indexerId": 1,
+      "infoUrl": "http://127.0.0.1:18989/newznab/details/a1f3c2d4e5b6a7c8d9e0f1a2b3c4d5e6",
+      "protocol": "usenet",
+      "publishDate": "2025-01-10T03:12:00Z",
+      "size": 2684354560,
+      "sortTitle": "pitt s01e01 1080p amzn web dl ddp5 1 h 264 flux",
+      "title": "The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 448176
+    },
+    {
+      "age": 691,
+      "ageHours": 16599.045818098668,
+      "ageMinutes": 995942.749085925,
+      "categories": [
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 105000,
+          "subCategories": []
+        },
+        {
+          "id": 5040,
+          "name": "TV/HD",
+          "subCategories": []
+        },
+        {
+          "id": 105040,
+          "subCategories": []
+        }
+      ],
+      "commentUrl": "http://127.0.0.1:18989/newznab/details/b2a4d3e5f6c7b8d9e0f1a2b3c4d5e6f7#comments",
+      "downloadUrl": "http://127.0.0.1:9696/1/download?apikey=0123456789abcdef0123456789abcdef&link=b0daWWRaREEyZDR0NEEzNGgvZzlDRVVTSE1zTnFDRnRnQ3IxYlBuM25ZL2FnOGhRYk9UWHNSQW05Ykd2VVAyb3hiUmlqUnRpcktudmViQlh6L2FsQ1FPSTdJRVFUTFJjdHlQcDFtcWdIblFVZys0M251ZW1aZXg5STcxKzBRTjY&file=The.Pitt.S01E01.720p.WEB.h264-ETHEL",
+      "fileName": "The.Pitt.S01E01.720p.WEB.h264-ETHEL.nzb",
+      "files": 0,
+      "grabs": 12,
+      "guid": "http://127.0.0.1:18989/newznab/details/b2a4d3e5f6c7b8d9e0f1a2b3c4d5e6f7",
+      "imdbId": 0,
+      "indexer": "NZBgeek",
+      "indexerFlags": [],
+      "indexerId": 1,
+      "infoUrl": "http://127.0.0.1:18989/newznab/details/b2a4d3e5f6c7b8d9e0f1a2b3c4d5e6f7",
+      "protocol": "usenet",
+      "publishDate": "2025-01-10T03:40:00Z",
+      "size": 1395864371,
+      "sortTitle": "pitt s01e01 720p web h264 ethel",
+      "title": "The.Pitt.S01E01.720p.WEB.h264-ETHEL",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 448176
+    },
+    {
+      "age": 690,
+      "ageHours": 16569.629151446807,
+      "ageMinutes": 994177.74908681,
+      "categories": [
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 105000,
+          "subCategories": []
+        },
+        {
+          "id": 5040,
+          "name": "TV/HD",
+          "subCategories": []
+        },
+        {
+          "id": 105040,
+          "subCategories": []
+        }
+      ],
+      "commentUrl": "http://127.0.0.1:18989/newznab/details/c3b5e4f6a7d8c9e0f1a2b3c4d5e6f7a8#comments",
+      "downloadUrl": "http://127.0.0.1:9696/1/download?apikey=0123456789abcdef0123456789abcdef&link=Ly9GQmpORGhXeGgwWVA3VHljQ1lQbnpOUFlzN2s0bXFMZkdJZUVzZ2pEdWJRK0V6dDZHM1pMdVErWkhhZmVoZzRNbWxweU5wVlFpRkJlc25tN3h2U0JVd3orTWJlNFNLVHFxK05NYTAxMndIQTNML05PTmZJQ0VpMWRwMXorSXA&file=The.Pitt.S01E01.iTALiAN.1080p.WEB.H264-MeM.GP",
+      "fileName": "The.Pitt.S01E01.iTALiAN.1080p.WEB.H264-MeM.GP.nzb",
+      "files": 0,
+      "grabs": 12,
+      "guid": "http://127.0.0.1:18989/newznab/details/c3b5e4f6a7d8c9e0f1a2b3c4d5e6f7a8",
+      "imdbId": 0,
+      "indexer": "NZBgeek",
+      "indexerFlags": [],
+      "indexerId": 1,
+      "infoUrl": "http://127.0.0.1:18989/newznab/details/c3b5e4f6a7d8c9e0f1a2b3c4d5e6f7a8",
+      "protocol": "usenet",
+      "publishDate": "2025-01-11T09:05:00Z",
+      "size": 2254857830,
+      "sortTitle": "pitt s01e01 italian 1080p web h264 mem gp",
+      "title": "The.Pitt.S01E01.iTALiAN.1080p.WEB.H264-MeM.GP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 448176
+    },
+    {
+      "age": 691,
+      "ageHours": 16597.712484786196,
+      "ageMinutes": 995862.7490871734,
+      "categories": [
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 105000,
+          "subCategories": []
+        },
+        {
+          "id": 5030,
+          "name": "TV/SD",
+          "subCategories": []
+        },
+        {
+          "id": 105030,
+          "subCategories": []
+        }
+      ],
+      "commentUrl": "http://127.0.0.1:18989/newznab/details/d4c6f5a7b8e9d0f1a2b3c4d5e6f7a8b9#comments",
+      "downloadUrl": "http://127.0.0.1:9696/1/download?apikey=0123456789abcdef0123456789abcdef&link=WmVRdjA0ampEQTQxTzVIRmtVVjh6NlVCZlQxakRuMUNnOUNBQUtZTUIvaWxodnJJYU5HcHZxclpWVVQxUXdhZUlJdWwxdzRGZW05dkdXRUswNDBxOC9pSU42MzBOVXU3cUh6S3dybDN2ZThNMFFJMlJTVUM2c2I0QWpON0VTUVg&file=The.Pitt.S01E01.480p.x264-mSD",
+      "fileName": "The.Pitt.S01E01.480p.x264-mSD.nzb",
+      "files": 0,
+      "grabs": 12,
+      "guid": "http://127.0.0.1:18989/newznab/details/d4c6f5a7b8e9d0f1a2b3c4d5e6f7a8b9",
+      "imdbId": 0,
+      "indexer": "NZBgeek",
+      "indexerFlags": [],
+      "indexerId": 1,
+      "infoUrl": "http://127.0.0.1:18989/newznab/details/d4c6f5a7b8e9d0f1a2b3c4d5e6f7a8b9",
+      "protocol": "usenet",
+      "publishDate": "2025-01-10T05:00:00Z",
+      "size": 367001600,
+      "sortTitle": "pitt s01e01 480p x264 msd",
+      "title": "The.Pitt.S01E01.480p.x264-mSD",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 448176
+    },
+    {
+      "age": 691,
+      "ageHours": 16596.212484791307,
+      "ageMinutes": 995772.74908748,
+      "categories": [
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 105000,
+          "subCategories": []
+        },
+        {
+          "id": 5045,
+          "name": "TV/UHD",
+          "subCategories": []
+        },
+        {
+          "id": 105045,
+          "subCategories": []
+        }
+      ],
+      "commentUrl": "http://127.0.0.1:18989/newznab/details/29b1e0f2a3d4c5e6f7a8b9c0d1e2f3a4#comments",
+      "downloadUrl": "http://127.0.0.1:9696/1/download?apikey=0123456789abcdef0123456789abcdef&link=WjdvS0lxZXUxNTBVZzdHMWxlbmtvc1NZQUlrU3p2dkRIekV5eHg4Unoxb3BHaklXRk10TGNsZG5JbnhvbnlpcWpaTEYxY3RiRTVoMjJ3TnMvcDYydFo0RFNKQ1AxSVFjWDcrUmtiZTZ1Y0ZRbWErT1lpdTBXSEwrcW9VZHRSZko&file=The.Pitt.S01E01.2160p.AMZN.WEB-DL.DDP5.1.HDR.H.265-FLUX",
+      "fileName": "The.Pitt.S01E01.2160p.AMZN.WEB-DL.DDP5.1.HDR.H.265-FLUX.nzb",
+      "files": 0,
+      "grabs": 12,
+      "guid": "http://127.0.0.1:18989/newznab/details/29b1e0f2a3d4c5e6f7a8b9c0d1e2f3a4",
+      "imdbId": 0,
+      "indexer": "NZBgeek",
+      "indexerFlags": [],
+      "indexerId": 1,
+      "infoUrl": "http://127.0.0.1:18989/newznab/details/29b1e0f2a3d4c5e6f7a8b9c0d1e2f3a4",
+      "protocol": "usenet",
+      "publishDate": "2025-01-10T06:30:00Z",
+      "size": 7516192768,
+      "sortTitle": "pitt s01e01 2160p amzn web dl ddp5 1 hdr h 265 flux",
+      "title": "The.Pitt.S01E01.2160p.AMZN.WEB-DL.DDP5.1.HDR.H.265-FLUX",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 448176
+    },
+    {
+      "age": 691,
+      "ageHours": 16599.512484798084,
+      "ageMinutes": 995970.7490878867,
+      "categories": [
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 105000,
+          "subCategories": []
+        },
+        {
+          "id": 5040,
+          "name": "TV/HD",
+          "subCategories": []
+        },
+        {
+          "id": 105040,
+          "subCategories": []
+        }
+      ],
+      "commentUrl": "http://127.0.0.1:18989/torznab/details/a1f3c2d4e5b6a7c8d9e0f1a2b3c4d5e6#comments",
+      "downloadUrl": "http://127.0.0.1:9696/23/download?apikey=0123456789abcdef0123456789abcdef&link=U2VyU1U4a2YrbnhKU1YrNEFLMU82OVpDSlA3Z3g2UERsNXJtUzkvUWkvTjRKbWtvNlIwY3dpOWdzRFRMUlZRRWo0dTBTNHZ5ZEpKaTR0ZDlpNTl4VTRqWXRFME9UQi9yQ0k4TmxYbXRUc2NYei9JUlNoOXBhcDFCVE0zbjlOeUs5NENvMDA3eEFqUjRhNjVqMVd1Yk93PT0&file=The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX",
+      "fileName": "The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX.torrent",
+      "files": 0,
+      "grabs": 0,
+      "guid": "http://127.0.0.1:18989/torznab/details/a1f3c2d4e5b6a7c8d9e0f1a2b3c4d5e6",
+      "imdbId": 0,
+      "indexer": "TheRarBg",
+      "indexerFlags": [],
+      "indexerId": 23,
+      "infoHash": "a1f3c2d4e5b6a7c8d9e0f1a2b3c4d5e6a1f3c2d4",
+      "infoUrl": "http://127.0.0.1:18989/torznab/details/a1f3c2d4e5b6a7c8d9e0f1a2b3c4d5e6",
+      "leechers": 4,
+      "protocol": "torrent",
+      "publishDate": "2025-01-10T03:12:00Z",
+      "seeders": 48,
+      "size": 2684354560,
+      "sortTitle": "pitt s01e01 1080p amzn web dl ddp5 1 h 264 flux",
+      "title": "The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 448176
+    },
+    {
+      "age": 691,
+      "ageHours": 16599.04581813928,
+      "ageMinutes": 995942.7490883566,
+      "categories": [
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 105000,
+          "subCategories": []
+        },
+        {
+          "id": 5040,
+          "name": "TV/HD",
+          "subCategories": []
+        },
+        {
+          "id": 105040,
+          "subCategories": []
+        }
+      ],
+      "commentUrl": "http://127.0.0.1:18989/torznab/details/b2a4d3e5f6c7b8d9e0f1a2b3c4d5e6f7#comments",
+      "downloadUrl": "http://127.0.0.1:9696/23/download?apikey=0123456789abcdef0123456789abcdef&link=ZVR5Nll6SjlWRGZMN1h5UUJHcUMzOVU3NFZheXlXQjliaFFINmJ0WEZ6TG5PUnpIdmR4cW81S2o1d25IQVJaZ2o1Y2M5Z2tNcnhWNCtjUk52WmVwbmtBZWl3azJDKzZLOFNYN0tuVU1maWd3ckxhVHNid3VHdVg3RlEzdjdnSDBwd1lBVjUxcnBLdFZmU0hobDFBVWtnPT0&file=The.Pitt.S01E01.720p.WEB.h264-ETHEL",
+      "fileName": "The.Pitt.S01E01.720p.WEB.h264-ETHEL.torrent",
+      "files": 0,
+      "grabs": 0,
+      "guid": "http://127.0.0.1:18989/torznab/details/b2a4d3e5f6c7b8d9e0f1a2b3c4d5e6f7",
+      "imdbId": 0,
+      "indexer": "TheRarBg",
+      "indexerFlags": [],
+      "indexerId": 23,
+      "infoHash": "b2a4d3e5f6c7b8d9e0f1a2b3c4d5e6f7b2a4d3e5",
+      "infoUrl": "http://127.0.0.1:18989/torznab/details/b2a4d3e5f6c7b8d9e0f1a2b3c4d5e6f7",
+      "leechers": 4,
+      "protocol": "torrent",
+      "publishDate": "2025-01-10T03:40:00Z",
+      "seeders": 12,
+      "size": 1395864371,
+      "sortTitle": "pitt s01e01 720p web h264 ethel",
+      "title": "The.Pitt.S01E01.720p.WEB.h264-ETHEL",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 448176
+    },
+    {
+      "age": 690,
+      "ageHours": 16569.62915147847,
+      "ageMinutes": 994177.74908871,
+      "categories": [
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 105000,
+          "subCategories": []
+        },
+        {
+          "id": 5040,
+          "name": "TV/HD",
+          "subCategories": []
+        },
+        {
+          "id": 105040,
+          "subCategories": []
+        }
+      ],
+      "commentUrl": "http://127.0.0.1:18989/torznab/details/c3b5e4f6a7d8c9e0f1a2b3c4d5e6f7a8#comments",
+      "downloadUrl": "http://127.0.0.1:9696/23/download?apikey=0123456789abcdef0123456789abcdef&link=bklBMFRUVjNOK3N3d2sybFFDUmlnM1NpTE96S1BML0JudE5HdDFFQWxVOFIxTFhWYk93OE9sdkI2ckJndzUrR2dUSERIS25RZGYwRW5pUEFQblZmVkUwS3luQUZPbjU3SkNpQWJWMkFYaUlhRHRaNHltSmhpdUV1ODZXMGU3aVNPOXg4VGlxVlluR3F1OEhBNTZpTGZnPT0&file=The.Pitt.S01E01.iTALiAN.1080p.WEB.H264-MeM.GP",
+      "fileName": "The.Pitt.S01E01.iTALiAN.1080p.WEB.H264-MeM.GP.torrent",
+      "files": 0,
+      "grabs": 0,
+      "guid": "http://127.0.0.1:18989/torznab/details/c3b5e4f6a7d8c9e0f1a2b3c4d5e6f7a8",
+      "imdbId": 0,
+      "indexer": "TheRarBg",
+      "indexerFlags": [],
+      "indexerId": 23,
+      "infoHash": "c3b5e4f6a7d8c9e0f1a2b3c4d5e6f7a8c3b5e4f6",
+      "infoUrl": "http://127.0.0.1:18989/torznab/details/c3b5e4f6a7d8c9e0f1a2b3c4d5e6f7a8",
+      "leechers": 4,
+      "protocol": "torrent",
+      "publishDate": "2025-01-11T09:05:00Z",
+      "seeders": 7,
+      "size": 2254857830,
+      "sortTitle": "pitt s01e01 italian 1080p web h264 mem gp",
+      "title": "The.Pitt.S01E01.iTALiAN.1080p.WEB.H264-MeM.GP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 448176
+    },
+    {
+      "age": 691,
+      "ageHours": 16597.71248481836,
+      "ageMinutes": 995862.7490891033,
+      "categories": [
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 105000,
+          "subCategories": []
+        },
+        {
+          "id": 5030,
+          "name": "TV/SD",
+          "subCategories": []
+        },
+        {
+          "id": 105030,
+          "subCategories": []
+        }
+      ],
+      "commentUrl": "http://127.0.0.1:18989/torznab/details/d4c6f5a7b8e9d0f1a2b3c4d5e6f7a8b9#comments",
+      "downloadUrl": "http://127.0.0.1:9696/23/download?apikey=0123456789abcdef0123456789abcdef&link=bmNpdXE3a1ZKK1lscmcvelB6Wm5rUHNwWlppWUlrSU5NY3FTVGRGMGNLaGNUcWl2WWk0bFpRUjluVWJzQjVLVXhKSUp5dEl5OUhrZlRHY2J0a3NYMHFkUkU0Z2gwRlVWcVBNVXVEZUpLczRnVHZHL3lGSm1vNkhPQ0RVTlVrUk1ZVzdpUWxOSGdkZnF3S09iRmw4TmJ3PT0&file=The.Pitt.S01E01.480p.x264-mSD",
+      "fileName": "The.Pitt.S01E01.480p.x264-mSD.torrent",
+      "files": 0,
+      "grabs": 0,
+      "guid": "http://127.0.0.1:18989/torznab/details/d4c6f5a7b8e9d0f1a2b3c4d5e6f7a8b9",
+      "imdbId": 0,
+      "indexer": "TheRarBg",
+      "indexerFlags": [],
+      "indexerId": 23,
+      "infoHash": "d4c6f5a7b8e9d0f1a2b3c4d5e6f7a8b9d4c6f5a7",
+      "infoUrl": "http://127.0.0.1:18989/torznab/details/d4c6f5a7b8e9d0f1a2b3c4d5e6f7a8b9",
+      "leechers": 4,
+      "protocol": "torrent",
+      "publishDate": "2025-01-10T05:00:00Z",
+      "seeders": 3,
+      "size": 367001600,
+      "sortTitle": "pitt s01e01 480p x264 msd",
+      "title": "The.Pitt.S01E01.480p.x264-mSD",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 448176
+    },
+    {
+      "age": 691,
+      "ageHours": 16596.212484825526,
+      "ageMinutes": 995772.7490895516,
+      "categories": [
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 105000,
+          "subCategories": []
+        },
+        {
+          "id": 5045,
+          "name": "TV/UHD",
+          "subCategories": []
+        },
+        {
+          "id": 105045,
+          "subCategories": []
+        }
+      ],
+      "commentUrl": "http://127.0.0.1:18989/torznab/details/29b1e0f2a3d4c5e6f7a8b9c0d1e2f3a4#comments",
+      "downloadUrl": "http://127.0.0.1:9696/23/download?apikey=0123456789abcdef0123456789abcdef&link=N1FRc2RrR3hlNlZPUXlSRjVaUlNEeUZWeUJ1YXcwMGlzR2ZEaWNmNk9jT2REbGNsNElRcUUrMXVrRTgzWTFaZjRwNU40Q3luNGJ4NVJRSnR5OXptSE1rS3N1bXc4Vk5ITGQzZnZwSElWclE0emhISVNWNGZEaVRFUHlLZ3ZZZ2lQd0hMM2xUS2VjNTVZZEtFWXMyM0ZBPT0&file=The.Pitt.S01E01.2160p.AMZN.WEB-DL.DDP5.1.HDR.H.265-FLUX",
+      "fileName": "The.Pitt.S01E01.2160p.AMZN.WEB-DL.DDP5.1.HDR.H.265-FLUX.torrent",
+      "files": 0,
+      "grabs": 0,
+      "guid": "http://127.0.0.1:18989/torznab/details/29b1e0f2a3d4c5e6f7a8b9c0d1e2f3a4",
+      "imdbId": 0,
+      "indexer": "TheRarBg",
+      "indexerFlags": [],
+      "indexerId": 23,
+      "infoHash": "29b1e0f2a3d4c5e6f7a8b9c0d1e2f3a429b1e0f2",
+      "infoUrl": "http://127.0.0.1:18989/torznab/details/29b1e0f2a3d4c5e6f7a8b9c0d1e2f3a4",
+      "leechers": 4,
+      "protocol": "torrent",
+      "publishDate": "2025-01-10T06:30:00Z",
+      "seeders": 9,
+      "size": 7516192768,
+      "sortTitle": "pitt s01e01 2160p amzn web dl ddp5 1 hdr h 265 flux",
+      "title": "The.Pitt.S01E01.2160p.AMZN.WEB-DL.DDP5.1.HDR.H.265-FLUX",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 448176
+    }
+  ],
+  "recordedAt": "2026-12-02T18:42:44Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=%7Btvdbid:448176%7D%7Bseason:1%7D%7Bepisode:1%7D&type=tvsearch&indexerIds=1&indexerIds=23"
+  },
+  "status": 200
+}

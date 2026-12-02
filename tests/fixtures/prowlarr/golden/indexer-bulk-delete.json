@@ -1,0 +1,10 @@
+{
+  "body": {},
+  "recordedAt": "2026-12-02T18:42:55Z",
+  "request": {
+    "body": "bodies/indexer-bulk-delete.json",
+    "method": "DELETE",
+    "path": "/api/v1/indexer/bulk"
+  },
+  "status": 200
+}

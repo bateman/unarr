@@ -1,0 +1,9 @@
+{
+  "body": [],
+  "recordedAt": "2026-12-02T18:42:51Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/indexerstatus"
+  },
+  "status": 200
+}

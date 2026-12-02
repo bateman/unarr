@@ -1,0 +1,26 @@
+{
+  "body": [
+    {
+      "age": 0,
+      "ageHours": 0,
+      "ageMinutes": 0,
+      "fileName": "",
+      "guid": "http://127.0.0.1:18989/torznab/details/b2a4d3e5f6c7b8d9e0f1a2b3c4d5e6f7",
+      "imdbId": 0,
+      "indexerId": 23,
+      "protocol": "unknown",
+      "publishDate": "0001-01-01T00:00:00Z",
+      "size": 0,
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-02T18:42:51Z",
+  "request": {
+    "body": "bodies/search-bulk.json",
+    "method": "POST",
+    "path": "/api/v1/search/bulk"
+  },
+  "status": 200
+}

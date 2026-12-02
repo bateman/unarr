@@ -12,7 +12,7 @@
         "order": 0,
         "privacy": "normal",
         "type": "textbox",
-        "value": "nzbget.invalid"
+        "value": "127.0.0.1"
       },
       {
         "advanced": false,
@@ -22,7 +22,7 @@
         "order": 1,
         "privacy": "normal",
         "type": "textbox",
-        "value": 6789
+        "value": 18989
       },
       {
         "advanced": false,
@@ -43,7 +43,8 @@
         "name": "urlBase",
         "order": 3,
         "privacy": "normal",
-        "type": "textbox"
+        "type": "textbox",
+        "value": "/nzbget"
       },
       {
         "advanced": false,
@@ -53,7 +54,7 @@
         "order": 4,
         "privacy": "userName",
         "type": "textbox",
-        "value": "redacted"
+        "value": "mock"
       },
       {
         "advanced": false,
@@ -147,7 +148,7 @@
     "supportsCategories": true,
     "tags": []
   },
-  "recordedAt": "2026-12-02T13:30:54Z",
+  "recordedAt": "2026-12-02T18:42:22Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/downloadclient/1"

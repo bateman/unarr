@@ -1,6 +1,6 @@
 [
   {
-    "after": "noauth-system-status",
+    "after": "health",
     "messages": [
       {
         "body": {
@@ -22,13 +22,802 @@
     ]
   },
   {
-    "after": "noauth-login",
+    "after": "served-sonarr-rss-page-2",
     "messages": [
       {
         "body": {
           "action": "sync"
         },
         "name": "health"
+      }
+    ]
+  },
+  {
+    "after": "indexer-add",
+    "messages": [
+      {
+        "body": {
+          "action": "created",
+          "resource": {
+            "added": "2026-12-02T18:42:53Z",
+            "appProfileId": 1,
+            "capabilities": {
+              "bookSearchParams": [],
+              "categories": [
+                {
+                  "id": 2000,
+                  "name": "Movies",
+                  "subCategories": [
+                    {
+                      "id": 2040,
+                      "name": "Movies/HD",
+                      "subCategories": []
+                    }
+                  ]
+                },
+                {
+                  "id": 102040,
+                  "name": "Movies/HD",
+                  "subCategories": []
+                },
+                {
+                  "id": 102000,
+                  "name": "Movies",
+                  "subCategories": []
+                },
+                {
+                  "id": 5000,
+                  "name": "TV",
+                  "subCategories": [
+                    {
+                      "id": 5020,
+                      "name": "TV/Foreign",
+                      "subCategories": []
+                    },
+                    {
+                      "id": 5030,
+                      "name": "TV/SD",
+                      "subCategories": []
+                    },
+                    {
+                      "id": 5040,
+                      "name": "TV/HD",
+                      "subCategories": []
+                    },
+                    {
+                      "id": 5045,
+                      "name": "TV/UHD",
+                      "subCategories": []
+                    },
+                    {
+                      "id": 5050,
+                      "name": "TV/Other",
+                      "subCategories": []
+                    },
+                    {
+                      "id": 5070,
+                      "name": "TV/Anime",
+                      "subCategories": []
+                    },
+                    {
+                      "id": 5080,
+                      "name": "TV/Documentary",
+                      "subCategories": []
+                    }
+                  ]
+                },
+                {
+                  "id": 105020,
+                  "name": "TV/Foreign",
+                  "subCategories": []
+                },
+                {
+                  "id": 105030,
+                  "name": "TV/SD",
+                  "subCategories": []
+                },
+                {
+                  "id": 105040,
+                  "name": "TV/HD",
+                  "subCategories": []
+                },
+                {
+                  "id": 105045,
+                  "name": "TV/UHD",
+                  "subCategories": []
+                },
+                {
+                  "id": 105050,
+                  "name": "TV/Other",
+                  "subCategories": []
+                },
+                {
+                  "id": 105070,
+                  "name": "TV/Anime",
+                  "subCategories": []
+                },
+                {
+                  "id": 105080,
+                  "name": "TV/Documentary",
+                  "subCategories": []
+                },
+                {
+                  "id": 105000,
+                  "name": "TV",
+                  "subCategories": []
+                }
+              ],
+              "limitsDefault": 100,
+              "limitsMax": 100,
+              "movieSearchParams": [
+                "q",
+                "imdbId",
+                "tmdbId"
+              ],
+              "musicSearchParams": [],
+              "searchParams": [
+                "q"
+              ],
+              "supportsRawSearch": false,
+              "tvSearchParams": [
+                "q",
+                "tvdbId",
+                "rId",
+                "tvMazeId",
+                "imdbId",
+                "season",
+                "ep"
+              ]
+            },
+            "configContract": "NewznabSettings",
+            "definitionName": "Newznab",
+            "description": "Newznab is an API search specification for Usenet",
+            "downloadClientId": 0,
+            "enable": true,
+            "encoding": "Unicode (UTF-8)",
+            "fields": [
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Url",
+                "name": "baseUrl",
+                "order": 0,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "https://drunkenslug.com"
+              },
+              {
+                "advanced": true,
+                "helpText": "Path to the api, usually /api",
+                "isFloat": false,
+                "label": "API Path",
+                "name": "apiPath",
+                "order": 1,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "/api"
+              },
+              {
+                "advanced": false,
+                "helpText": "Site API Key",
+                "isFloat": false,
+                "label": "API Key",
+                "name": "apiKey",
+                "order": 2,
+                "privacy": "apiKey",
+                "type": "textbox",
+                "value": "********"
+              },
+              {
+                "advanced": true,
+                "helpText": "Additional Newznab parameters",
+                "isFloat": false,
+                "label": "Additional Parameters",
+                "name": "additionalParameters",
+                "order": 3,
+                "privacy": "normal",
+                "type": "textbox"
+              },
+              {
+                "advanced": false,
+                "helpText": "Enter date (yyyy-mm-dd) for VIP Expiration or blank, Prowlarr will notify 1 week from expiration of VIP",
+                "isFloat": false,
+                "label": "VIP Expiration",
+                "name": "vipExpiration",
+                "order": 4,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": ""
+              },
+              {
+                "advanced": true,
+                "helpText": "The number of max queries as specified by the respective unit that Prowlarr will allow to the site",
+                "isFloat": false,
+                "label": "Query Limit",
+                "name": "baseSettings.queryLimit",
+                "order": 5,
+                "privacy": "normal",
+                "type": "number"
+              },
+              {
+                "advanced": true,
+                "helpText": "The number of max grabs as specified by the respective unit that Prowlarr will allow to the site",
+                "isFloat": false,
+                "label": "Grab Limit",
+                "name": "baseSettings.grabLimit",
+                "order": 6,
+                "privacy": "normal",
+                "type": "number"
+              },
+              {
+                "advanced": true,
+                "helpText": "The unit of time for counting limits per indexer",
+                "isFloat": false,
+                "label": "Limits Unit",
+                "name": "baseSettings.limitsUnit",
+                "order": 7,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "hint": "(0)",
+                    "name": "Day",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "hint": "(1)",
+                    "name": "Hour",
+                    "order": 1,
+                    "value": 1
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              },
+              {
+                "advanced": true,
+                "helpText": "How long to wait for a response from this indexer before giving up. Leave empty to use the default (100 seconds)",
+                "isFloat": false,
+                "label": "Query Timeout",
+                "name": "baseSettings.queryTimeout",
+                "order": 8,
+                "privacy": "normal",
+                "type": "number",
+                "unit": "seconds"
+              }
+            ],
+            "id": 34,
+            "implementation": "Newznab",
+            "implementationName": "Newznab",
+            "indexerUrls": [
+              "https://drunkenslug.com"
+            ],
+            "infoLink": "https://wiki.servarr.com/prowlarr/supported-indexers#newznab",
+            "language": "en-US",
+            "legacyUrls": [],
+            "name": "Fixture Newznab",
+            "priority": 30,
+            "privacy": "private",
+            "protocol": "usenet",
+            "redirect": true,
+            "sortName": "fixture newznab",
+            "supportsPagination": true,
+            "supportsRedirect": true,
+            "supportsRss": true,
+            "supportsSearch": true,
+            "tags": [
+              6
+            ]
+          }
+        },
+        "name": "indexer"
+      }
+    ]
+  },
+  {
+    "after": "indexer-update",
+    "messages": [
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "added": "0001-01-01T00:00:00Z",
+            "appProfileId": 1,
+            "capabilities": {
+              "bookSearchParams": [],
+              "categories": [
+                {
+                  "id": 2000,
+                  "name": "Movies",
+                  "subCategories": [
+                    {
+                      "id": 2040,
+                      "name": "Movies/HD",
+                      "subCategories": []
+                    }
+                  ]
+                },
+                {
+                  "id": 102040,
+                  "name": "Movies/HD",
+                  "subCategories": []
+                },
+                {
+                  "id": 102000,
+                  "name": "Movies",
+                  "subCategories": []
+                },
+                {
+                  "id": 5000,
+                  "name": "TV",
+                  "subCategories": [
+                    {
+                      "id": 5020,
+                      "name": "TV/Foreign",
+                      "subCategories": []
+                    },
+                    {
+                      "id": 5030,
+                      "name": "TV/SD",
+                      "subCategories": []
+                    },
+                    {
+                      "id": 5040,
+                      "name": "TV/HD",
+                      "subCategories": []
+                    },
+                    {
+                      "id": 5045,
+                      "name": "TV/UHD",
+                      "subCategories": []
+                    },
+                    {
+                      "id": 5050,
+                      "name": "TV/Other",
+                      "subCategories": []
+                    },
+                    {
+                      "id": 5070,
+                      "name": "TV/Anime",
+                      "subCategories": []
+                    },
+                    {
+                      "id": 5080,
+                      "name": "TV/Documentary",
+                      "subCategories": []
+                    }
+                  ]
+                },
+                {
+                  "id": 105020,
+                  "name": "TV/Foreign",
+                  "subCategories": []
+                },
+                {
+                  "id": 105030,
+                  "name": "TV/SD",
+                  "subCategories": []
+                },
+                {
+                  "id": 105040,
+                  "name": "TV/HD",
+                  "subCategories": []
+                },
+                {
+                  "id": 105045,
+                  "name": "TV/UHD",
+                  "subCategories": []
+                },
+                {
+                  "id": 105050,
+                  "name": "TV/Other",
+                  "subCategories": []
+                },
+                {
+                  "id": 105070,
+                  "name": "TV/Anime",
+                  "subCategories": []
+                },
+                {
+                  "id": 105080,
+                  "name": "TV/Documentary",
+                  "subCategories": []
+                },
+                {
+                  "id": 105000,
+                  "name": "TV",
+                  "subCategories": []
+                }
+              ],
+              "limitsDefault": 100,
+              "limitsMax": 100,
+              "movieSearchParams": [
+                "q",
+                "imdbId",
+                "tmdbId"
+              ],
+              "musicSearchParams": [],
+              "searchParams": [
+                "q"
+              ],
+              "supportsRawSearch": false,
+              "tvSearchParams": [
+                "q",
+                "tvdbId",
+                "rId",
+                "tvMazeId",
+                "imdbId",
+                "season",
+                "ep"
+              ]
+            },
+            "configContract": "NewznabSettings",
+            "definitionName": "Newznab",
+            "description": "Newznab is an API search specification for Usenet",
+            "downloadClientId": 0,
+            "enable": true,
+            "encoding": "Unicode (UTF-8)",
+            "fields": [
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Url",
+                "name": "baseUrl",
+                "order": 0,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "https://drunkenslug.com"
+              },
+              {
+                "advanced": true,
+                "helpText": "Path to the api, usually /api",
+                "isFloat": false,
+                "label": "API Path",
+                "name": "apiPath",
+                "order": 1,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "/api"
+              },
+              {
+                "advanced": false,
+                "helpText": "Site API Key",
+                "isFloat": false,
+                "label": "API Key",
+                "name": "apiKey",
+                "order": 2,
+                "privacy": "apiKey",
+                "type": "textbox",
+                "value": "********"
+              },
+              {
+                "advanced": true,
+                "helpText": "Additional Newznab parameters",
+                "isFloat": false,
+                "label": "Additional Parameters",
+                "name": "additionalParameters",
+                "order": 3,
+                "privacy": "normal",
+                "type": "textbox"
+              },
+              {
+                "advanced": false,
+                "helpText": "Enter date (yyyy-mm-dd) for VIP Expiration or blank, Prowlarr will notify 1 week from expiration of VIP",
+                "isFloat": false,
+                "label": "VIP Expiration",
+                "name": "vipExpiration",
+                "order": 4,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": ""
+              },
+              {
+                "advanced": true,
+                "helpText": "The number of max queries as specified by the respective unit that Prowlarr will allow to the site",
+                "isFloat": false,
+                "label": "Query Limit",
+                "name": "baseSettings.queryLimit",
+                "order": 5,
+                "privacy": "normal",
+                "type": "number",
+                "value": 50
+              },
+              {
+                "advanced": true,
+                "helpText": "The number of max grabs as specified by the respective unit that Prowlarr will allow to the site",
+                "isFloat": false,
+                "label": "Grab Limit",
+                "name": "baseSettings.grabLimit",
+                "order": 6,
+                "privacy": "normal",
+                "type": "number"
+              },
+              {
+                "advanced": true,
+                "helpText": "The unit of time for counting limits per indexer",
+                "isFloat": false,
+                "label": "Limits Unit",
+                "name": "baseSettings.limitsUnit",
+                "order": 7,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "hint": "(0)",
+                    "name": "Day",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "hint": "(1)",
+                    "name": "Hour",
+                    "order": 1,
+                    "value": 1
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              },
+              {
+                "advanced": true,
+                "helpText": "How long to wait for a response from this indexer before giving up. Leave empty to use the default (100 seconds)",
+                "isFloat": false,
+                "label": "Query Timeout",
+                "name": "baseSettings.queryTimeout",
+                "order": 8,
+                "privacy": "normal",
+                "type": "number",
+                "unit": "seconds"
+              }
+            ],
+            "id": 34,
+            "implementation": "Newznab",
+            "implementationName": "Newznab",
+            "indexerUrls": [
+              "https://drunkenslug.com"
+            ],
+            "infoLink": "https://wiki.servarr.com/prowlarr/supported-indexers#newznab",
+            "language": "en-US",
+            "legacyUrls": [],
+            "name": "Fixture Newznab Renamed",
+            "priority": 5,
+            "privacy": "private",
+            "protocol": "usenet",
+            "redirect": true,
+            "sortName": "fixture newznab renamed",
+            "supportsPagination": true,
+            "supportsRedirect": true,
+            "supportsRss": true,
+            "supportsSearch": true,
+            "tags": [
+              6
+            ]
+          }
+        },
+        "name": "indexer"
+      }
+    ]
+  },
+  {
+    "after": "indexer-disable",
+    "messages": [
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "added": "2026-11-16T20:30:38Z",
+            "appProfileId": 1,
+            "capabilities": {
+              "bookSearchParams": [],
+              "categories": [],
+              "limitsDefault": 100,
+              "limitsMax": 100,
+              "movieSearchParams": [],
+              "musicSearchParams": [],
+              "searchParams": [
+                "q"
+              ],
+              "supportsRawSearch": false,
+              "tvSearchParams": []
+            },
+            "configContract": "NewznabSettings",
+            "definitionName": "Newznab",
+            "description": "Newznab is an API search specification for Usenet",
+            "downloadClientId": 0,
+            "enable": false,
+            "encoding": "Unicode (UTF-8)",
+            "fields": [
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Url",
+                "name": "baseUrl",
+                "order": 0,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "https://www.usenet-crawler.com/"
+              },
+              {
+                "advanced": true,
+                "helpText": "Path to the api, usually /api",
+                "isFloat": false,
+                "label": "API Path",
+                "name": "apiPath",
+                "order": 1,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "/api"
+              },
+              {
+                "advanced": false,
+                "helpText": "Site API Key",
+                "isFloat": false,
+                "label": "API Key",
+                "name": "apiKey",
+                "order": 2,
+                "privacy": "apiKey",
+                "type": "textbox",
+                "value": "********"
+              },
+              {
+                "advanced": true,
+                "helpText": "Additional Newznab parameters",
+                "isFloat": false,
+                "label": "Additional Parameters",
+                "name": "additionalParameters",
+                "order": 3,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": ""
+              },
+              {
+                "advanced": false,
+                "helpText": "Enter date (yyyy-mm-dd) for VIP Expiration or blank, Prowlarr will notify 1 week from expiration of VIP",
+                "isFloat": false,
+                "label": "VIP Expiration",
+                "name": "vipExpiration",
+                "order": 4,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": ""
+              },
+              {
+                "advanced": true,
+                "helpText": "The number of max queries as specified by the respective unit that Prowlarr will allow to the site",
+                "isFloat": false,
+                "label": "Query Limit",
+                "name": "baseSettings.queryLimit",
+                "order": 5,
+                "privacy": "normal",
+                "type": "number",
+                "value": 10000
+              },
+              {
+                "advanced": true,
+                "helpText": "The number of max grabs as specified by the respective unit that Prowlarr will allow to the site",
+                "isFloat": false,
+                "label": "Grab Limit",
+                "name": "baseSettings.grabLimit",
+                "order": 6,
+                "privacy": "normal",
+                "type": "number",
+                "value": 1000
+              },
+              {
+                "advanced": true,
+                "helpText": "The unit of time for counting limits per indexer",
+                "isFloat": false,
+                "label": "Limits Unit",
+                "name": "baseSettings.limitsUnit",
+                "order": 7,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "hint": "(0)",
+                    "name": "Day",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "hint": "(1)",
+                    "name": "Hour",
+                    "order": 1,
+                    "value": 1
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              },
+              {
+                "advanced": true,
+                "helpText": "How long to wait for a response from this indexer before giving up. Leave empty to use the default (100 seconds)",
+                "isFloat": false,
+                "label": "Query Timeout",
+                "name": "baseSettings.queryTimeout",
+                "order": 8,
+                "privacy": "normal",
+                "type": "number",
+                "unit": "seconds"
+              }
+            ],
+            "id": 28,
+            "implementation": "Newznab",
+            "implementationName": "Newznab",
+            "indexerUrls": [
+              ""
+            ],
+            "infoLink": "https://wiki.servarr.com/prowlarr/supported-indexers#newznab",
+            "language": "en-US",
+            "legacyUrls": [],
+            "name": "Usenet Crawler",
+            "priority": 28,
+            "privacy": "private",
+            "protocol": "usenet",
+            "redirect": true,
+            "sortName": "usenet crawler",
+            "supportsPagination": true,
+            "supportsRedirect": true,
+            "supportsRss": true,
+            "supportsSearch": true,
+            "tags": [
+              3,
+              5,
+              6
+            ]
+          }
+        },
+        "name": "indexer"
+      }
+    ]
+  },
+  {
+    "after": "indexer-delete",
+    "messages": [
+      {
+        "body": {
+          "action": "deleted",
+          "resource": {
+            "added": "0001-01-01T00:00:00Z",
+            "appProfileId": 0,
+            "downloadClientId": 0,
+            "enable": false,
+            "id": 34,
+            "priority": 0,
+            "privacy": "public",
+            "protocol": "unknown",
+            "redirect": false,
+            "supportsPagination": false,
+            "supportsRedirect": false,
+            "supportsRss": false,
+            "supportsSearch": false
+          }
+        },
+        "name": "indexer"
+      }
+    ]
+  },
+  {
+    "after": "indexer-delete-404",
+    "messages": [
+      {
+        "body": {
+          "action": "deleted",
+          "resource": {
+            "added": "0001-01-01T00:00:00Z",
+            "appProfileId": 0,
+            "downloadClientId": 0,
+            "enable": false,
+            "id": 999,
+            "priority": 0,
+            "privacy": "public",
+            "protocol": "unknown",
+            "redirect": false,
+            "supportsPagination": false,
+            "supportsRedirect": false,
+            "supportsRss": false,
+            "supportsSearch": false
+          }
+        },
+        "name": "indexer"
       }
     ]
   }

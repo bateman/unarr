@@ -1,0 +1,6 @@
+{
+ "$from": "indexer-28",
+ "$set": {
+  "enable": false
+ }
+}

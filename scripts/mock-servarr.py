@@ -95,7 +95,8 @@ original with the mock as its proxy from the first request
 and with the mock's certificate as the only one it trusts
 (`SSL_CERT_FILE`); a request list may also set the proxy in the
 original's settings, with certificate validation off, as the metadata
-lists do. Every `CONNECT` to one of METADATA_HOSTS is answered with TLS
+lists do. Every `CONNECT` to one of METADATA_HOSTS (or INDEXER_HOSTS, the
+Prowlarr fixture's indexers) is answered with TLS
 on `--tls-cert`/`--tls-key`, and the requests inside the tunnel are
 served as if they had come for `/<host><path>`. Unarr's tests ask for
 `/<host><path>` directly. A `CONNECT` to any other host, or a plain
@@ -197,6 +198,28 @@ METADATA_HOSTS = (
     # the definitions of its data folder, the fixture's pinned copy.
     "prowlarr.servarr.com",
 )
+# The Newznab and Torznab indexers of the Prowlarr fixture, at the hosts
+# its anonymised settings keep (decision 4 of docs/phase-5-prowlarr.md: the
+# mock is the proxy, the indexers' addresses stay the original's). Each
+# answers as the fixture indexer of its kind, `movies/<kind>` for `t=movie`,
+# with its RSS for a `t=search` with no query, whatever the API key, except
+# `badkey`, which gets the error 100. Its
+# `CONNECT` is answered with TLS like a metadata host's; Mularr, on the LAN,
+# is plain HTTP through the proxy.
+INDEXER_HOSTS = {
+    "api.nzbgeek.info": "newznab",
+    "nzbfinder.ws": "newznab",
+    "api.nzbplanet.net": "newznab",
+    "api.althub.co.za": "newznab",
+    "www.miatrix.com": "newznab",
+    "ninjacentral.co.za": "newznab",
+    "www.usenet-crawler.com": "newznab",
+    "www.nzbnoob.com": "newznab",
+    "drunkenslug.com": "newznab",
+    "treasure-maps.com": "newznab",
+    "therarbg.com": "torznab",
+    "torznab.invalid": "torznab",
+}
 # The hosts that serve images: answered with a stand-in, never fetched.
 ARTWORK_HOSTS = ("artworks.thetvdb.com", "image.tmdb.org")
 # The Servarr services, whose `v1/time` is answered with the clock and
@@ -536,7 +559,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     def do_CONNECT(self):
         host, _, _port = self.path.rpartition(":")
-        if host not in METADATA_HOSTS or Handler.tls is None:
+        if (host not in METADATA_HOSTS and host not in INDEXER_HOSTS) or Handler.tls is None:
             self.close_connection = True
             return self.reply(403, b"", "text/plain", f"connect {host} refused")
         self.send_response(200, "Connection established")
@@ -601,7 +624,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             absolute = urllib.parse.urlsplit(self.path)
             # A plain proxy request for any other host is refused at once,
             # as its CONNECT would be: nothing leaves the machine.
-            if absolute.hostname not in METADATA_HOSTS:
+            if absolute.hostname not in METADATA_HOSTS and absolute.hostname not in INDEXER_HOSTS:
                 self.close_connection = True
                 return self.reply(403, b"", "text/plain", f"proxy {absolute.hostname} refused")
             self.path = f"/{absolute.hostname}{absolute.path or '/'}" + (f"?{absolute.query}" if absolute.query else "")
@@ -611,6 +634,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
         host, _, rest = path[1:].partition("/")
         if host in METADATA_HOSTS:
             return self.metadata(host, "/" + rest, parsed.query)
+        if host in INDEXER_HOSTS:
+            kind = INDEXER_HOSTS[host]
+            if q.get("t") == "movie":
+                kind = f"movies/{kind}"
+            if q.get("t") == "search" and not q.get("q"):
+                # Prowlarr's RSS and its test ask `t=search` with no query.
+                q = {**q, "t": "tvsearch"}
+            return self.indexer(kind, q, any_key=True)
         # The indexers Radarr is pointed at live under /movies, with their
         # own caps and feeds, so Sonarr's answers never change with them.
         for kind in ("newznab", "torznab", "movies/newznab", "movies/torznab", "movies/empty"):
@@ -916,10 +947,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if len(params) < 10:
                 return ok(0, "append-short")
             title, content, category, priority = params[0], params[1], params[2], params[3]
-            try:
-                base64.b64decode(content, validate=True)
-            except Exception:
-                return ok(0, "append-bad-content")
+            if isinstance(content, str) and content.startswith(("http://", "https://")):
+                # By link (Prowlarr's redirect grabs): NZBGet fetches it and
+                # names the item after the file, with no title given.
+                title = title or urllib.parse.urlsplit(content).path.rsplit("/", 1)[-1]
+            else:
+                try:
+                    base64.b64decode(content, validate=True)
+                except Exception:
+                    return ok(0, "append-bad-content")
             pp = params[9] or []
             drone = pp[1] if len(pp) >= 2 and pp[0] == "drone" else None
             nzb_id = STATE.next_seq()
@@ -1140,8 +1176,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             stored.with_suffix(".status").write_text(f"{status}\n")
         log(f"recorded {url} -> {status}, {len(body)} bytes")
 
-    def indexer(self, kind: str, q: dict[str, str]) -> None:
-        if q.get("apikey") != API_KEY:
+    def indexer(self, kind: str, q: dict[str, str], any_key: bool = False) -> None:
+        if (q.get("apikey") == "badkey") if any_key else (q.get("apikey") != API_KEY):
             return self.reply(200, ERROR_100.encode(), "application/xml", "error-100")
         name = result_file(q)
         path = self.fixtures / "indexers" / kind / name

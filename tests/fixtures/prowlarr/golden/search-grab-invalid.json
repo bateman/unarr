@@ -1,0 +1,37 @@
+{
+  "body": [
+    {
+      "attemptedValue": 0,
+      "errorCode": "GreaterThanValidator",
+      "errorMessage": "'Indexer Id' must be greater than '0'.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "ComparisonProperty": "",
+        "ComparisonValue": 0,
+        "PropertyName": "Indexer Id",
+        "PropertyValue": 0
+      },
+      "propertyName": "IndexerId",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": "",
+      "errorCode": "NotEmptyValidator",
+      "errorMessage": "'Guid' must not be empty.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "PropertyName": "Guid",
+        "PropertyValue": ""
+      },
+      "propertyName": "Guid",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-02T18:42:49Z",
+  "request": {
+    "body": "bodies/search-grab-invalid.json",
+    "method": "POST",
+    "path": "/api/v1/search"
+  },
+  "status": 400
+}

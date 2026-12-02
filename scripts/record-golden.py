@@ -292,9 +292,20 @@ def main():
     base = args.base_url.rstrip("/")
 
     # Two clients: one bare (API key per request), one with a cookie jar that
-    # has been through the login form.
-    bare = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
-    session = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    # has been through the login form. Neither follows a redirect away from
+    # the application: Prowlarr's download sends the client to the indexer,
+    # which a recording never reaches (the answer is kept, its `Location`
+    # as the body).
+    local = urllib.parse.urlsplit(base).netloc
+
+    class StayLocal(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            if urllib.parse.urlsplit(urllib.parse.urljoin(req.full_url, newurl)).netloc != local:
+                return None
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+    bare = urllib.request.build_opener(StayLocal, urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    session = urllib.request.build_opener(StayLocal, urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     if args.login:
         user, _, password = args.login.partition(":")
         form = urllib.parse.urlencode({"username": user, "password": password,
@@ -352,10 +363,16 @@ def main():
                 status, raw = resp.status, resp.read()
         except urllib.error.HTTPError as e:
             status, raw = e.code, e.read()
+            if 300 <= e.code < 400 and e.headers.get("Location"):
+                raw = json.dumps({"location": e.headers["Location"]}).encode()
         try:
             body = json.loads(raw) if raw else None
-        except json.JSONDecodeError:
-            body = raw.decode(errors="replace")
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            try:
+                body = raw.decode()
+            except UnicodeDecodeError:
+                # A file that is not text (a torrent): kept whole.
+                body = {"base64": base64.b64encode(raw).decode()}
         if isinstance(body, dict) and isinstance(body.get("id"), int):
             ids[name] = str(body["id"])
         elif isinstance(body, list) and body and isinstance(body[0], dict) and isinstance(body[0].get("id"), int):

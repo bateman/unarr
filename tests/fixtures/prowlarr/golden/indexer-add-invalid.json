@@ -1,0 +1,26 @@
+{
+  "body": [
+    {
+      "attemptedValue": 60,
+      "errorCode": "InclusiveBetweenValidator",
+      "errorMessage": "'Priority' must be between 1 and 50. You entered 60.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "From": 1,
+        "PropertyName": "Priority",
+        "PropertyValue": 60,
+        "To": 50,
+        "Value": 60
+      },
+      "propertyName": "Priority",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-02T18:42:53Z",
+  "request": {
+    "body": "bodies/indexer-add-invalid.json",
+    "method": "POST",
+    "path": "/api/v1/indexer"
+  },
+  "status": 400
+}

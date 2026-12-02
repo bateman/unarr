@@ -1085,9 +1085,16 @@ fn nzbget(state: &mut ClientState, headers: &HeaderMap, body: &[u8]) -> Reply {
             if params.len() < 10 {
                 return ok(json!(0), "append-short");
             }
-            let title = params[0].as_str().unwrap_or("").to_string();
+            let mut title = params[0].as_str().unwrap_or("").to_string();
             let content = params[1].as_str().unwrap_or("");
-            if base64::engine::general_purpose::STANDARD.decode(content).is_err() {
+            if content.starts_with("http://") || content.starts_with("https://") {
+                // By link (Prowlarr's redirect grabs): NZBGet fetches it and
+                // names the item after the file, with no title given.
+                if title.is_empty() {
+                    let path = content.split(['?', '#']).next().unwrap_or("");
+                    title = path.rsplit('/').next().unwrap_or("").to_string();
+                }
+            } else if base64::engine::general_purpose::STANDARD.decode(content).is_err() {
                 return ok(json!(0), "append-bad-content");
             }
             let category = params[2].as_str().unwrap_or("").to_string();
