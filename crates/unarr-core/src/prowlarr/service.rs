@@ -137,7 +137,7 @@ pub enum FetchError {
     Timeout(String),
     /// An answer, but an error (`HttpException`, `TooManyRequestsException`,
     /// `IndexerException`, an `<error>` of the feed).
-    Answered(Answer, AnswerError),
+    Answered(Box<Answer>, AnswerError),
     /// The answer could not be read (`XmlException` and the like).
     Unreadable(String),
 }
@@ -364,7 +364,7 @@ impl Service {
         }
         let answer = self.get(&indexer.settings.caps_url(), None, true).await?;
         if answer.status >= 400 {
-            return Err(FetchError::Answered(answer, AnswerError::UnexpectedStatus));
+            return Err(FetchError::Answered(Box::new(answer), AnswerError::UnexpectedStatus));
         }
         let caps = match Capabilities::parse_xml(&answer.body) {
             Ok(c) => c,
@@ -437,7 +437,7 @@ impl Service {
                 if let FetchError::Answered(answer, kind) = &e {
                     if !matches!(kind, AnswerError::Feed(FeedError::Auth(_))) {
                         out.queries.push(Query {
-                            answer: Some(answer.clone()),
+                            answer: Some((**answer).clone()),
                             results: 0,
                         });
                     }
@@ -476,19 +476,19 @@ impl Service {
             answer = self.get(url, timeout, true).await?;
         }
         if answer.status == 429 {
-            return Err(FetchError::Answered(answer, AnswerError::TooManyRequests));
+            return Err(FetchError::Answered(Box::new(answer), AnswerError::TooManyRequests));
         }
         if answer.status >= 500 {
-            return Err(FetchError::Answered(answer, AnswerError::Server));
+            return Err(FetchError::Answered(Box::new(answer), AnswerError::Server));
         }
         let is_xml = answer.content_type.as_deref().is_some_and(|c| c.contains("xml"));
         if answer.status >= 400 && !is_xml {
-            return Err(FetchError::Answered(answer, AnswerError::UnexpectedStatus));
+            return Err(FetchError::Answered(Box::new(answer), AnswerError::UnexpectedStatus));
         }
         match release::parse_feed(&answer.body, indexer.protocol, url, caps) {
             Ok(releases) => Ok((answer, releases)),
             Err(FeedError::Xml(m)) => Err(FetchError::Unreadable(m)),
-            Err(e) => Err(FetchError::Answered(answer, AnswerError::Feed(e))),
+            Err(e) => Err(FetchError::Answered(Box::new(answer), AnswerError::Feed(e))),
         }
     }
 
