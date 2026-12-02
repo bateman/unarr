@@ -2,7 +2,7 @@
   "body": {
     "directories": [
       {
-        "lastModified": "2026-11-23T17:54:36Z",
+        "lastModified": "2026-12-02T19:11:46Z",
         "name": "Dune Moved",
         "path": "/movies/Dune Moved/",
         "size": 0,
@@ -12,7 +12,7 @@
     "files": [],
     "parent": "/"
   },
-  "recordedAt": "2026-11-23T17:54:58Z",
+  "recordedAt": "2026-12-02T19:12:08Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/filesystem?path=/movies/"

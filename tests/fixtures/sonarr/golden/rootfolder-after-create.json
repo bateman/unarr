@@ -2,14 +2,14 @@
   "body": [
     {
       "accessible": true,
-      "freeSpace": 14354038784,
+      "freeSpace": 47648649216,
       "id": 1,
       "path": "/tv",
       "unmappedFolders": []
     },
     {
       "accessible": true,
-      "freeSpace": 14354038784,
+      "freeSpace": 47648645120,
       "id": 2,
       "path": "/downloads/completed",
       "unmappedFolders": [
@@ -21,7 +21,7 @@
       ]
     }
   ],
-  "recordedAt": "2026-11-09T22:24:42Z",
+  "recordedAt": "2026-12-02T19:07:15Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/rootfolder"

@@ -1,7 +1,7 @@
 {
   "body": [
     {
-      "added": "2026-11-09T22:23:37Z",
+      "added": "2026-12-02T19:06:09Z",
       "airTime": "23:00",
       "certification": "TV-14",
       "cleanTitle": "frierenbeyondjourneysend",
@@ -83,7 +83,7 @@
       "year": 2023
     },
     {
-      "added": "2026-11-09T22:23:52Z",
+      "added": "2026-12-02T19:06:24Z",
       "airTime": "12:00",
       "cleanTitle": "thepeteholmesshow",
       "ended": true,
@@ -155,7 +155,7 @@
       "year": 2013
     }
   ],
-  "recordedAt": "2026-11-09T22:24:27Z",
+  "recordedAt": "2026-12-02T19:06:59Z",
   "request": {
     "body": "bodies/series-editor.json",
     "method": "PUT",

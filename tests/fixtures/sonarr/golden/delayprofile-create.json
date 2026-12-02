@@ -14,7 +14,7 @@
     "torrentDelay": 120,
     "usenetDelay": 60
   },
-  "recordedAt": "2026-11-09T22:24:43Z",
+  "recordedAt": "2026-12-02T19:07:15Z",
   "request": {
     "body": "bodies/delayprofile-create.json",
     "method": "POST",

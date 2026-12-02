@@ -1,7 +1,7 @@
 {
   "body": [
     {
-      "freeSpace": 14371790848,
+      "freeSpace": 47663525888,
       "label": "",
       "path": "/",
       "totalSpace": 270553174016
@@ -10,13 +10,13 @@
       "freeSpace": 0,
       "label": "",
       "path": "/opt/rclone",
-      "totalSpace": 13107200
+      "totalSpace": 10223616
     },
     {
-      "freeSpace": 27385856,
+      "freeSpace": 29548544,
       "label": "",
       "path": "/opt/claude-code",
-      "totalSpace": 372920320
+      "totalSpace": 453685248
     },
     {
       "freeSpace": 16416768,
@@ -34,10 +34,10 @@
       "freeSpace": 0,
       "label": "",
       "path": "/mnt/skills/examples",
-      "totalSpace": 6160384
+      "totalSpace": 7602176
     }
   ],
-  "recordedAt": "2026-11-09T22:16:57Z",
+  "recordedAt": "2026-12-02T18:59:30Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/diskspace"

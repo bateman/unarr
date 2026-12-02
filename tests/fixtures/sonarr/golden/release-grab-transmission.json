@@ -29,7 +29,7 @@
     "tvRageId": 0,
     "tvdbId": 0
   },
-  "recordedAt": "2026-11-09T22:17:21Z",
+  "recordedAt": "2026-12-02T18:59:54Z",
   "request": {
     "body": "bodies/release-grab-transmission.json",
     "method": "POST",

@@ -19,14 +19,14 @@
     "id": 461705,
     "name": "RefreshSeries",
     "priority": "normal",
-    "queued": "2026-11-09T22:21:46Z",
+    "queued": "2026-12-02T19:04:19Z",
     "result": "unknown",
     "sendUpdatesToClient": true,
     "status": "queued",
     "trigger": "manual",
     "updateScheduledTask": false
   },
-  "recordedAt": "2026-11-09T22:21:46Z",
+  "recordedAt": "2026-12-02T19:04:19Z",
   "request": {
     "body": "bodies/command-refresh-series-23.json",
     "method": "POST",

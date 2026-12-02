@@ -19,7 +19,7 @@
     "launchBrowser": true,
     "logLevel": "debug",
     "logSizeLimit": 1,
-    "password": "6wU/b3V42HmxcPomwrfljOqlPD5Dcq+XmUylTq1mSQs=",
+    "password": "bJ0k2d/CaiKteNgQj6LWDg/p+2hIJM/NHB7H5C5cdw0=",
     "passwordConfirmation": "",
     "port": 8989,
     "proxyBypassFilter": "*.invalid",
@@ -41,7 +41,7 @@
     "urlBase": "",
     "username": "unarr"
   },
-  "recordedAt": "2026-11-10T20:48:17Z",
+  "recordedAt": "2026-12-02T19:08:30Z",
   "request": {
     "body": "bodies/config-host-put-apikey.json",
     "method": "PUT",

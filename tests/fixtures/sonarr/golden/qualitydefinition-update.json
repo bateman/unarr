@@ -280,7 +280,7 @@
       "weight": 18
     }
   ],
-  "recordedAt": "2026-11-09T22:24:43Z",
+  "recordedAt": "2026-12-02T19:07:15Z",
   "request": {
     "body": "bodies/qualitydefinition-update.json",
     "method": "PUT",

@@ -1,0 +1,83 @@
+{
+  "body": {
+    "added": "2026-10-28T06:43:46Z",
+    "alternateTitles": [],
+    "cleanTitle": "thegentlemen",
+    "digitalRelease": "2024-03-07T00:00:00Z",
+    "folderName": "/movies/The Gentlemen () {tmdb-1810044}",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "hasFile": false,
+    "id": 307,
+    "images": [
+      {
+        "coverType": "poster",
+        "remoteUrl": "https://image.tmdb.org/t/p/original/b9jxkMWPF4EqgF7xOaDvgP9qrGr.jpg",
+        "url": "/MediaCover/307/poster.jpg?h=c22610b886872b7f1821"
+      },
+      {
+        "coverType": "fanart",
+        "remoteUrl": "https://image.tmdb.org/t/p/original/6vanh60rNEoh49cAZ4OJb8IkXl7.jpg",
+        "url": "/MediaCover/307/fanart.jpg?h=94c54f139465ba02fc6f"
+      }
+    ],
+    "imdbId": "tt13210838",
+    "isAvailable": true,
+    "keywords": [],
+    "minimumAvailability": "released",
+    "monitored": true,
+    "movieFileId": 0,
+    "originalLanguage": {
+      "id": 1,
+      "name": "English"
+    },
+    "originalTitle": "The Gentlemen",
+    "overview": "After inheriting his family's country estate, British aristocrat Eddie Horniman discovers that it hides a vast illegal cannabis operation run by the criminal Glass family. As rival gangsters threaten his family and fortune, Eddie must navigate the criminal underworld, where his privileged upbringing may prove just as useful as his military training.",
+    "path": "/movies/The Gentlemen () {tmdb-1810044}",
+    "popularity": 0.479,
+    "qualityProfileId": 11,
+    "ratings": {
+      "imdb": {
+        "type": "user",
+        "value": 8.1,
+        "votes": 212990
+      },
+      "tmdb": {
+        "type": "user",
+        "value": 0,
+        "votes": 0
+      }
+    },
+    "releaseDate": "2024-03-07T00:00:00Z",
+    "rootFolderPath": "/movies",
+    "runtime": 841,
+    "secondaryYearSourceId": 0,
+    "sizeOnDisk": 0,
+    "sortTitle": "gentlemen",
+    "statistics": {
+      "movieFileCount": 0,
+      "movieFileQualities": [],
+      "releaseGroups": [],
+      "sizeOnDisk": 0
+    },
+    "status": "deleted",
+    "studio": "",
+    "tags": [
+      1
+    ],
+    "title": "The Gentlemen",
+    "titleSlug": "1810044",
+    "tmdbId": 1810044,
+    "website": "",
+    "year": 2024,
+    "youTubeTrailerId": ""
+  },
+  "recordedAt": "2026-12-02T19:10:35Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v3/movie/307"
+  },
+  "status": 200
+}

@@ -4,6 +4,925 @@
     "pageSize": 50,
     "records": [
       {
+        "airDate": "2026-12-02",
+        "airDateUtc": "2026-12-02T05:00:00Z",
+        "episodeFileId": 0,
+        "episodeNumber": 6,
+        "hasFile": false,
+        "id": 1427,
+        "monitored": true,
+        "runtime": 0,
+        "seasonNumber": 2,
+        "series": {
+          "added": "2026-03-07T11:22:23Z",
+          "airTime": "00:00",
+          "certification": "TV-MA",
+          "cleanTitle": "stick",
+          "ended": false,
+          "firstAired": "2025-06-04T00:00:00Z",
+          "genres": [
+            "Comedy",
+            "Sport"
+          ],
+          "id": 25,
+          "images": [
+            {
+              "coverType": "banner",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/banners/684027a2f2955.jpg"
+            },
+            {
+              "coverType": "poster",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/posters/681cbaa9e6f40.jpg"
+            },
+            {
+              "coverType": "fanart",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/backgrounds/6921780c3b5fc.jpg"
+            },
+            {
+              "coverType": "clearlogo",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/clearlogo/684027b3cdf91.png"
+            }
+          ],
+          "imdbId": "tt31710249",
+          "languageProfileId": 1,
+          "lastAired": "2026-12-30T00:00:00Z",
+          "monitorNewItems": "all",
+          "monitored": true,
+          "network": "Apple TV",
+          "originalLanguage": {
+            "id": 1,
+            "name": "English"
+          },
+          "overview": "Pryce Cahill was headed for golf greatness when an on-course meltdown derailed his career. Now struggling to stay afloat, he goes all in to mentor Santi—a teenage phenom with immense potential—and maybe save himself.",
+          "path": "/tv/Stick",
+          "qualityProfileId": 10,
+          "ratings": {
+            "value": 7.2,
+            "votes": 21070
+          },
+          "runtime": 33,
+          "seasonFolder": true,
+          "seasons": [
+            {
+              "monitored": false,
+              "seasonNumber": 1
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 2
+            }
+          ],
+          "seriesType": "standard",
+          "sortTitle": "stick",
+          "status": "continuing",
+          "tags": [
+            1
+          ],
+          "title": "Stick",
+          "titleSlug": "stick",
+          "tmdbId": 248830,
+          "tvMazeId": 82227,
+          "tvRageId": 0,
+          "tvdbId": 455562,
+          "useSceneNumbering": false,
+          "year": 2025
+        },
+        "seriesId": 25,
+        "title": "Jung and the Restless",
+        "tvdbId": 11785101,
+        "unverifiedSceneNumbering": false
+      },
+      {
+        "airDate": "2026-11-27",
+        "airDateUtc": "2026-11-28T01:00:00Z",
+        "episodeFileId": 0,
+        "episodeNumber": 2,
+        "hasFile": false,
+        "id": 1431,
+        "monitored": true,
+        "runtime": 0,
+        "seasonNumber": 4,
+        "series": {
+          "added": "2026-03-07T11:22:23Z",
+          "airTime": "20:00",
+          "certification": "TV-MA",
+          "cleanTitle": "yellowjackets",
+          "ended": false,
+          "firstAired": "2021-11-14T00:00:00Z",
+          "genres": [
+            "Drama",
+            "Horror",
+            "Mystery",
+            "Thriller"
+          ],
+          "id": 33,
+          "images": [
+            {
+              "coverType": "banner",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/399731/banners/67fdaca73b8c3.jpg"
+            },
+            {
+              "coverType": "poster",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/399731/posters/61a14a3784935.jpg"
+            },
+            {
+              "coverType": "fanart",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/399731/backgrounds/61a1584479b19.jpg"
+            },
+            {
+              "coverType": "clearlogo",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/399731/clearlogo/61d58b65ee945.png"
+            }
+          ],
+          "imdbId": "tt11041332",
+          "languageProfileId": 1,
+          "lastAired": "2027-01-22T00:00:00Z",
+          "monitorNewItems": "all",
+          "monitored": true,
+          "network": "Paramount+ with Showtime",
+          "originalLanguage": {
+            "id": 1,
+            "name": "English"
+          },
+          "overview": "A wildly talented high school girl soccer team becomes the (un)lucky survivors of a plane crash deep in the Canadian wilderness.",
+          "path": "/tv/Yellowjackets",
+          "qualityProfileId": 7,
+          "ratings": {
+            "value": 7.7,
+            "votes": 118667
+          },
+          "runtime": 57,
+          "seasonFolder": true,
+          "seasons": [
+            {
+              "monitored": true,
+              "seasonNumber": 1
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 2
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 3
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 4
+            }
+          ],
+          "seriesType": "standard",
+          "sortTitle": "yellowjackets",
+          "status": "continuing",
+          "tags": [
+            1
+          ],
+          "title": "Yellowjackets",
+          "titleSlug": "yellowjackets",
+          "tmdbId": 117488,
+          "tvMazeId": 36672,
+          "tvRageId": 0,
+          "tvdbId": 399731,
+          "useSceneNumbering": false,
+          "year": 2021
+        },
+        "seriesId": 33,
+        "title": "Human Interest",
+        "tvdbId": 11785094,
+        "unverifiedSceneNumbering": false
+      },
+      {
+        "airDate": "2026-11-25",
+        "airDateUtc": "2026-11-25T05:00:00Z",
+        "episodeFileId": 0,
+        "episodeNumber": 5,
+        "hasFile": false,
+        "id": 1426,
+        "monitored": true,
+        "runtime": 0,
+        "seasonNumber": 2,
+        "series": {
+          "added": "2026-03-07T11:22:23Z",
+          "airTime": "00:00",
+          "certification": "TV-MA",
+          "cleanTitle": "stick",
+          "ended": false,
+          "firstAired": "2025-06-04T00:00:00Z",
+          "genres": [
+            "Comedy",
+            "Sport"
+          ],
+          "id": 25,
+          "images": [
+            {
+              "coverType": "banner",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/banners/684027a2f2955.jpg"
+            },
+            {
+              "coverType": "poster",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/posters/681cbaa9e6f40.jpg"
+            },
+            {
+              "coverType": "fanart",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/backgrounds/6921780c3b5fc.jpg"
+            },
+            {
+              "coverType": "clearlogo",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/clearlogo/684027b3cdf91.png"
+            }
+          ],
+          "imdbId": "tt31710249",
+          "languageProfileId": 1,
+          "lastAired": "2026-12-30T00:00:00Z",
+          "monitorNewItems": "all",
+          "monitored": true,
+          "network": "Apple TV",
+          "originalLanguage": {
+            "id": 1,
+            "name": "English"
+          },
+          "overview": "Pryce Cahill was headed for golf greatness when an on-course meltdown derailed his career. Now struggling to stay afloat, he goes all in to mentor Santi—a teenage phenom with immense potential—and maybe save himself.",
+          "path": "/tv/Stick",
+          "qualityProfileId": 10,
+          "ratings": {
+            "value": 7.2,
+            "votes": 21070
+          },
+          "runtime": 33,
+          "seasonFolder": true,
+          "seasons": [
+            {
+              "monitored": false,
+              "seasonNumber": 1
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 2
+            }
+          ],
+          "seriesType": "standard",
+          "sortTitle": "stick",
+          "status": "continuing",
+          "tags": [
+            1
+          ],
+          "title": "Stick",
+          "titleSlug": "stick",
+          "tmdbId": 248830,
+          "tvMazeId": 82227,
+          "tvRageId": 0,
+          "tvdbId": 455562,
+          "useSceneNumbering": false,
+          "year": 2025
+        },
+        "seriesId": 25,
+        "title": "Go Time!",
+        "tvdbId": 11785100,
+        "unverifiedSceneNumbering": false
+      },
+      {
+        "airDate": "2026-11-20",
+        "airDateUtc": "2026-11-21T01:00:00Z",
+        "episodeFileId": 0,
+        "episodeNumber": 1,
+        "hasFile": false,
+        "id": 1430,
+        "monitored": true,
+        "runtime": 0,
+        "seasonNumber": 4,
+        "series": {
+          "added": "2026-03-07T11:22:23Z",
+          "airTime": "20:00",
+          "certification": "TV-MA",
+          "cleanTitle": "yellowjackets",
+          "ended": false,
+          "firstAired": "2021-11-14T00:00:00Z",
+          "genres": [
+            "Drama",
+            "Horror",
+            "Mystery",
+            "Thriller"
+          ],
+          "id": 33,
+          "images": [
+            {
+              "coverType": "banner",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/399731/banners/67fdaca73b8c3.jpg"
+            },
+            {
+              "coverType": "poster",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/399731/posters/61a14a3784935.jpg"
+            },
+            {
+              "coverType": "fanart",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/399731/backgrounds/61a1584479b19.jpg"
+            },
+            {
+              "coverType": "clearlogo",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/399731/clearlogo/61d58b65ee945.png"
+            }
+          ],
+          "imdbId": "tt11041332",
+          "languageProfileId": 1,
+          "lastAired": "2027-01-22T00:00:00Z",
+          "monitorNewItems": "all",
+          "monitored": true,
+          "network": "Paramount+ with Showtime",
+          "originalLanguage": {
+            "id": 1,
+            "name": "English"
+          },
+          "overview": "A wildly talented high school girl soccer team becomes the (un)lucky survivors of a plane crash deep in the Canadian wilderness.",
+          "path": "/tv/Yellowjackets",
+          "qualityProfileId": 7,
+          "ratings": {
+            "value": 7.7,
+            "votes": 118667
+          },
+          "runtime": 57,
+          "seasonFolder": true,
+          "seasons": [
+            {
+              "monitored": true,
+              "seasonNumber": 1
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 2
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 3
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 4
+            }
+          ],
+          "seriesType": "standard",
+          "sortTitle": "yellowjackets",
+          "status": "continuing",
+          "tags": [
+            1
+          ],
+          "title": "Yellowjackets",
+          "titleSlug": "yellowjackets",
+          "tmdbId": 117488,
+          "tvMazeId": 36672,
+          "tvRageId": 0,
+          "tvdbId": 399731,
+          "useSceneNumbering": false,
+          "year": 2021
+        },
+        "seriesId": 33,
+        "title": "Hivemind",
+        "tvdbId": 11785093,
+        "unverifiedSceneNumbering": false
+      },
+      {
+        "airDate": "2026-11-20",
+        "airDateUtc": "2026-11-20T08:00:00Z",
+        "episodeFileId": 0,
+        "episodeNumber": 10,
+        "finaleType": "season",
+        "hasFile": false,
+        "id": 533,
+        "lastSearchTime": "2026-10-31T13:17:56Z",
+        "monitored": true,
+        "runtime": 0,
+        "seasonNumber": 2,
+        "series": {
+          "added": "2026-03-07T11:22:23Z",
+          "airTime": "03:00",
+          "certification": "TV-MA",
+          "cleanTitle": "mobland",
+          "ended": false,
+          "firstAired": "2025-03-30T00:00:00Z",
+          "genres": [
+            "Crime",
+            "Drama"
+          ],
+          "id": 18,
+          "images": [
+            {
+              "coverType": "banner",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/446831/banners/68175c94c4974.jpg"
+            },
+            {
+              "coverType": "poster",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/446831/posters/6aa1c710a2a68.jpg"
+            },
+            {
+              "coverType": "fanart",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/446831/backgrounds/67e9845c46113.jpg"
+            },
+            {
+              "coverType": "clearlogo",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/446831/clearlogo/68fd77028683b.png"
+            }
+          ],
+          "imdbId": "tt31510819",
+          "languageProfileId": 1,
+          "lastAired": "2026-11-20T00:00:00Z",
+          "monitorNewItems": "all",
+          "monitored": true,
+          "network": "Paramount+",
+          "originalLanguage": {
+            "id": 1,
+            "name": "English"
+          },
+          "overview": "Two mob families clash in a war that threatens to topple empires and lives.",
+          "path": "/tv/MobLand",
+          "qualityProfileId": 10,
+          "ratings": {
+            "value": 8.3,
+            "votes": 140934
+          },
+          "runtime": 47,
+          "seasonFolder": true,
+          "seasons": [
+            {
+              "monitored": true,
+              "seasonNumber": 1
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 2
+            }
+          ],
+          "seriesType": "standard",
+          "sortTitle": "mobland",
+          "status": "continuing",
+          "tags": [
+            1
+          ],
+          "title": "MobLand",
+          "titleSlug": "mobland",
+          "tmdbId": 247718,
+          "tvMazeId": 75026,
+          "tvRageId": 0,
+          "tvdbId": 446831,
+          "useSceneNumbering": false,
+          "year": 2025
+        },
+        "seriesId": 18,
+        "title": "TBA",
+        "tvdbId": 11542647,
+        "unverifiedSceneNumbering": false
+      },
+      {
+        "airDate": "2026-11-18",
+        "airDateUtc": "2026-11-18T05:00:00Z",
+        "episodeFileId": 0,
+        "episodeNumber": 4,
+        "hasFile": false,
+        "id": 1425,
+        "monitored": true,
+        "runtime": 0,
+        "seasonNumber": 2,
+        "series": {
+          "added": "2026-03-07T11:22:23Z",
+          "airTime": "00:00",
+          "certification": "TV-MA",
+          "cleanTitle": "stick",
+          "ended": false,
+          "firstAired": "2025-06-04T00:00:00Z",
+          "genres": [
+            "Comedy",
+            "Sport"
+          ],
+          "id": 25,
+          "images": [
+            {
+              "coverType": "banner",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/banners/684027a2f2955.jpg"
+            },
+            {
+              "coverType": "poster",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/posters/681cbaa9e6f40.jpg"
+            },
+            {
+              "coverType": "fanart",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/backgrounds/6921780c3b5fc.jpg"
+            },
+            {
+              "coverType": "clearlogo",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/clearlogo/684027b3cdf91.png"
+            }
+          ],
+          "imdbId": "tt31710249",
+          "languageProfileId": 1,
+          "lastAired": "2026-12-30T00:00:00Z",
+          "monitorNewItems": "all",
+          "monitored": true,
+          "network": "Apple TV",
+          "originalLanguage": {
+            "id": 1,
+            "name": "English"
+          },
+          "overview": "Pryce Cahill was headed for golf greatness when an on-course meltdown derailed his career. Now struggling to stay afloat, he goes all in to mentor Santi—a teenage phenom with immense potential—and maybe save himself.",
+          "path": "/tv/Stick",
+          "qualityProfileId": 10,
+          "ratings": {
+            "value": 7.2,
+            "votes": 21070
+          },
+          "runtime": 33,
+          "seasonFolder": true,
+          "seasons": [
+            {
+              "monitored": false,
+              "seasonNumber": 1
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 2
+            }
+          ],
+          "seriesType": "standard",
+          "sortTitle": "stick",
+          "status": "continuing",
+          "tags": [
+            1
+          ],
+          "title": "Stick",
+          "titleSlug": "stick",
+          "tmdbId": 248830,
+          "tvMazeId": 82227,
+          "tvRageId": 0,
+          "tvdbId": 455562,
+          "useSceneNumbering": false,
+          "year": 2025
+        },
+        "seriesId": 25,
+        "title": "The Boog",
+        "tvdbId": 11785099,
+        "unverifiedSceneNumbering": false
+      },
+      {
+        "airDate": "2026-11-17",
+        "airDateUtc": "2026-11-18T02:00:00Z",
+        "episodeFileId": 0,
+        "episodeNumber": 8,
+        "hasFile": false,
+        "id": 1631,
+        "monitored": true,
+        "overview": "Amy treats a rural patient whose condition has worsened significantly due to a lack of medical resources. As Ben prepares to launch the artificial heart surgery trial, Jake grapples with his role in deciding which patient gets to go first.",
+        "runtime": 0,
+        "seasonNumber": 3,
+        "series": {
+          "added": "2026-03-07T11:22:23Z",
+          "airTime": "21:00",
+          "certification": "12+",
+          "cleanTitle": "docus",
+          "ended": false,
+          "firstAired": "2025-01-07T00:00:00Z",
+          "genres": [
+            "Drama"
+          ],
+          "id": 9,
+          "images": [
+            {
+              "coverType": "banner",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/433263/banners/675ec1dc40af9.jpg"
+            },
+            {
+              "coverType": "poster",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/433263/posters/68aa16885d5ee.jpg"
+            },
+            {
+              "coverType": "fanart",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/433263/backgrounds/696789f761136.jpg"
+            },
+            {
+              "coverType": "clearlogo",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/433263/clearlogo/6aa994a538807.png"
+            }
+          ],
+          "imdbId": "tt26748321",
+          "languageProfileId": 1,
+          "lastAired": "2026-11-17T00:00:00Z",
+          "monitorNewItems": "all",
+          "monitored": true,
+          "network": "FOX",
+          "originalLanguage": {
+            "id": 1,
+            "name": "English"
+          },
+          "overview": "After a brain injury erases the last eight years of Dr. Amy Larsen's life, she must navigate an unfamiliar world where she has no recollection of patients she's treated or the tragedy that caused her to push everyone away.",
+          "path": "/tv/Doc (US)",
+          "qualityProfileId": 10,
+          "ratings": {
+            "value": 7.3,
+            "votes": 8020
+          },
+          "runtime": 43,
+          "seasonFolder": true,
+          "seasons": [
+            {
+              "monitored": false,
+              "seasonNumber": 1
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 2
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 3
+            }
+          ],
+          "seriesType": "standard",
+          "sortTitle": "doc us",
+          "status": "continuing",
+          "tags": [],
+          "title": "Doc (US)",
+          "titleSlug": "doc-us",
+          "tmdbId": 255055,
+          "tvMazeId": 67884,
+          "tvRageId": 0,
+          "tvdbId": 433263,
+          "useSceneNumbering": false,
+          "year": 2025
+        },
+        "seriesId": 9,
+        "title": "Operation",
+        "tvdbId": 12052137,
+        "unverifiedSceneNumbering": false
+      },
+      {
+        "airDate": "2026-11-13",
+        "airDateUtc": "2026-11-13T08:00:00Z",
+        "episodeFileId": 0,
+        "episodeNumber": 9,
+        "hasFile": false,
+        "id": 532,
+        "lastSearchTime": "2026-10-31T13:17:56Z",
+        "monitored": true,
+        "overview": "Frankie goes full nuclear, kicking a plan into gear. Eddie is tasked with a final chance to prove his worth as Maeve and Conrad chase one last mad score. Harry stares down a standoff.",
+        "runtime": 0,
+        "seasonNumber": 2,
+        "series": {
+          "added": "2026-03-07T11:22:23Z",
+          "airTime": "03:00",
+          "certification": "TV-MA",
+          "cleanTitle": "mobland",
+          "ended": false,
+          "firstAired": "2025-03-30T00:00:00Z",
+          "genres": [
+            "Crime",
+            "Drama"
+          ],
+          "id": 18,
+          "images": [
+            {
+              "coverType": "banner",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/446831/banners/68175c94c4974.jpg"
+            },
+            {
+              "coverType": "poster",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/446831/posters/6aa1c710a2a68.jpg"
+            },
+            {
+              "coverType": "fanart",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/446831/backgrounds/67e9845c46113.jpg"
+            },
+            {
+              "coverType": "clearlogo",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/446831/clearlogo/68fd77028683b.png"
+            }
+          ],
+          "imdbId": "tt31510819",
+          "languageProfileId": 1,
+          "lastAired": "2026-11-20T00:00:00Z",
+          "monitorNewItems": "all",
+          "monitored": true,
+          "network": "Paramount+",
+          "originalLanguage": {
+            "id": 1,
+            "name": "English"
+          },
+          "overview": "Two mob families clash in a war that threatens to topple empires and lives.",
+          "path": "/tv/MobLand",
+          "qualityProfileId": 10,
+          "ratings": {
+            "value": 8.3,
+            "votes": 140934
+          },
+          "runtime": 47,
+          "seasonFolder": true,
+          "seasons": [
+            {
+              "monitored": true,
+              "seasonNumber": 1
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 2
+            }
+          ],
+          "seriesType": "standard",
+          "sortTitle": "mobland",
+          "status": "continuing",
+          "tags": [
+            1
+          ],
+          "title": "MobLand",
+          "titleSlug": "mobland",
+          "tmdbId": 247718,
+          "tvMazeId": 75026,
+          "tvRageId": 0,
+          "tvdbId": 446831,
+          "useSceneNumbering": false,
+          "year": 2025
+        },
+        "seriesId": 18,
+        "title": "Nervous Breakdown",
+        "tvdbId": 11542646,
+        "unverifiedSceneNumbering": false
+      },
+      {
+        "airDate": "2026-11-11",
+        "airDateUtc": "2026-11-11T05:00:00Z",
+        "episodeFileId": 0,
+        "episodeNumber": 3,
+        "hasFile": false,
+        "id": 1424,
+        "monitored": true,
+        "overview": "Santi makes his long-awaited pro debut while Pryce takes a road trip to visit his former mentor.",
+        "runtime": 37,
+        "seasonNumber": 2,
+        "series": {
+          "added": "2026-03-07T11:22:23Z",
+          "airTime": "00:00",
+          "certification": "TV-MA",
+          "cleanTitle": "stick",
+          "ended": false,
+          "firstAired": "2025-06-04T00:00:00Z",
+          "genres": [
+            "Comedy",
+            "Sport"
+          ],
+          "id": 25,
+          "images": [
+            {
+              "coverType": "banner",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/banners/684027a2f2955.jpg"
+            },
+            {
+              "coverType": "poster",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/posters/681cbaa9e6f40.jpg"
+            },
+            {
+              "coverType": "fanart",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/backgrounds/6921780c3b5fc.jpg"
+            },
+            {
+              "coverType": "clearlogo",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/455562/clearlogo/684027b3cdf91.png"
+            }
+          ],
+          "imdbId": "tt31710249",
+          "languageProfileId": 1,
+          "lastAired": "2026-12-30T00:00:00Z",
+          "monitorNewItems": "all",
+          "monitored": true,
+          "network": "Apple TV",
+          "originalLanguage": {
+            "id": 1,
+            "name": "English"
+          },
+          "overview": "Pryce Cahill was headed for golf greatness when an on-course meltdown derailed his career. Now struggling to stay afloat, he goes all in to mentor Santi—a teenage phenom with immense potential—and maybe save himself.",
+          "path": "/tv/Stick",
+          "qualityProfileId": 10,
+          "ratings": {
+            "value": 7.2,
+            "votes": 21070
+          },
+          "runtime": 33,
+          "seasonFolder": true,
+          "seasons": [
+            {
+              "monitored": false,
+              "seasonNumber": 1
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 2
+            }
+          ],
+          "seriesType": "standard",
+          "sortTitle": "stick",
+          "status": "continuing",
+          "tags": [
+            1
+          ],
+          "title": "Stick",
+          "titleSlug": "stick",
+          "tmdbId": 248830,
+          "tvMazeId": 82227,
+          "tvRageId": 0,
+          "tvdbId": 455562,
+          "useSceneNumbering": false,
+          "year": 2025
+        },
+        "seriesId": 25,
+        "title": "Chip Off the Old Butch",
+        "tvdbId": 11785098,
+        "unverifiedSceneNumbering": false
+      },
+      {
+        "airDate": "2026-11-10",
+        "airDateUtc": "2026-11-11T02:00:00Z",
+        "episodeFileId": 0,
+        "episodeNumber": 7,
+        "hasFile": false,
+        "id": 1630,
+        "monitored": true,
+        "overview": "Revelations about Amy's brain health put her future at Westside in jeopardy. Gina pushes the limits of medicine to revive a patient who seems beyond saving. Meanwhile, Ben begins human trials on his artificial heart implant.",
+        "runtime": 0,
+        "seasonNumber": 3,
+        "series": {
+          "added": "2026-03-07T11:22:23Z",
+          "airTime": "21:00",
+          "certification": "12+",
+          "cleanTitle": "docus",
+          "ended": false,
+          "firstAired": "2025-01-07T00:00:00Z",
+          "genres": [
+            "Drama"
+          ],
+          "id": 9,
+          "images": [
+            {
+              "coverType": "banner",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/433263/banners/675ec1dc40af9.jpg"
+            },
+            {
+              "coverType": "poster",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/433263/posters/68aa16885d5ee.jpg"
+            },
+            {
+              "coverType": "fanart",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/433263/backgrounds/696789f761136.jpg"
+            },
+            {
+              "coverType": "clearlogo",
+              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/433263/clearlogo/6aa994a538807.png"
+            }
+          ],
+          "imdbId": "tt26748321",
+          "languageProfileId": 1,
+          "lastAired": "2026-11-17T00:00:00Z",
+          "monitorNewItems": "all",
+          "monitored": true,
+          "network": "FOX",
+          "originalLanguage": {
+            "id": 1,
+            "name": "English"
+          },
+          "overview": "After a brain injury erases the last eight years of Dr. Amy Larsen's life, she must navigate an unfamiliar world where she has no recollection of patients she's treated or the tragedy that caused her to push everyone away.",
+          "path": "/tv/Doc (US)",
+          "qualityProfileId": 10,
+          "ratings": {
+            "value": 7.3,
+            "votes": 8020
+          },
+          "runtime": 43,
+          "seasonFolder": true,
+          "seasons": [
+            {
+              "monitored": false,
+              "seasonNumber": 1
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 2
+            },
+            {
+              "monitored": true,
+              "seasonNumber": 3
+            }
+          ],
+          "seriesType": "standard",
+          "sortTitle": "doc us",
+          "status": "continuing",
+          "tags": [],
+          "title": "Doc (US)",
+          "titleSlug": "doc-us",
+          "tmdbId": 255055,
+          "tvMazeId": 67884,
+          "tvRageId": 0,
+          "tvdbId": 433263,
+          "useSceneNumbering": false,
+          "year": 2025
+        },
+        "seriesId": 9,
+        "title": "Heroic Measures",
+        "tvdbId": 12052136,
+        "unverifiedSceneNumbering": false
+      },
+      {
         "airDate": "2026-11-06",
         "airDateUtc": "2026-11-06T08:00:00Z",
         "episodeFileId": 0,
@@ -3618,974 +4537,13 @@
         "title": "Her Heart",
         "tvdbId": 11230696,
         "unverifiedSceneNumbering": false
-      },
-      {
-        "airDate": "2025-03-20",
-        "airDateUtc": "2025-03-21T01:00:00Z",
-        "episodeFileId": 0,
-        "episodeNumber": 10,
-        "finaleType": "season",
-        "hasFile": false,
-        "id": 603,
-        "monitored": true,
-        "overview": "Mark forms a shaky alliance in an all-or-nothing play, while the team makes a dangerous last stand.",
-        "runtime": 76,
-        "seasonNumber": 2,
-        "series": {
-          "added": "2026-03-07T11:22:23Z",
-          "airTime": "21:00",
-          "certification": "TV-MA",
-          "cleanTitle": "severance",
-          "ended": false,
-          "firstAired": "2022-02-18T00:00:00Z",
-          "genres": [
-            "Drama",
-            "Mystery",
-            "Science Fiction",
-            "Thriller"
-          ],
-          "id": 20,
-          "images": [
-            {
-              "coverType": "banner",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/banners/67d3854a3f3f2.jpg"
-            },
-            {
-              "coverType": "poster",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/posters/621096b26f0e2.jpg"
-            },
-            {
-              "coverType": "fanart",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/backgrounds/61bdee7c62d99.jpg"
-            },
-            {
-              "coverType": "clearlogo",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/clearlogo/67deb201804b5.png"
-            }
-          ],
-          "imdbId": "tt11280740",
-          "languageProfileId": 1,
-          "lastAired": "2025-03-20T00:00:00Z",
-          "monitorNewItems": "all",
-          "monitored": true,
-          "network": "Apple TV",
-          "originalLanguage": {
-            "id": 1,
-            "name": "English"
-          },
-          "overview": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
-          "path": "/tv/Severance",
-          "qualityProfileId": 10,
-          "ratings": {
-            "value": 8.6,
-            "votes": 415088
-          },
-          "runtime": 49,
-          "seasonFolder": true,
-          "seasons": [
-            {
-              "monitored": false,
-              "seasonNumber": 0
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 1
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 2
-            }
-          ],
-          "seriesType": "standard",
-          "sortTitle": "severance",
-          "status": "continuing",
-          "tags": [
-            1
-          ],
-          "title": "Severance",
-          "titleSlug": "severance",
-          "tmdbId": 95396,
-          "tvMazeId": 44933,
-          "tvRageId": 0,
-          "tvdbId": 371980,
-          "useSceneNumbering": false,
-          "year": 2022
-        },
-        "seriesId": 20,
-        "title": "Cold Harbor",
-        "tvdbId": 10592768,
-        "unverifiedSceneNumbering": false
-      },
-      {
-        "airDate": "2025-03-13",
-        "airDateUtc": "2025-03-14T01:00:00Z",
-        "episodeFileId": 0,
-        "episodeNumber": 9,
-        "hasFile": false,
-        "id": 602,
-        "monitored": true,
-        "overview": "Mark and Devon team with an ally. Helly investigates further.",
-        "runtime": 45,
-        "seasonNumber": 2,
-        "series": {
-          "added": "2026-03-07T11:22:23Z",
-          "airTime": "21:00",
-          "certification": "TV-MA",
-          "cleanTitle": "severance",
-          "ended": false,
-          "firstAired": "2022-02-18T00:00:00Z",
-          "genres": [
-            "Drama",
-            "Mystery",
-            "Science Fiction",
-            "Thriller"
-          ],
-          "id": 20,
-          "images": [
-            {
-              "coverType": "banner",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/banners/67d3854a3f3f2.jpg"
-            },
-            {
-              "coverType": "poster",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/posters/621096b26f0e2.jpg"
-            },
-            {
-              "coverType": "fanart",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/backgrounds/61bdee7c62d99.jpg"
-            },
-            {
-              "coverType": "clearlogo",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/clearlogo/67deb201804b5.png"
-            }
-          ],
-          "imdbId": "tt11280740",
-          "languageProfileId": 1,
-          "lastAired": "2025-03-20T00:00:00Z",
-          "monitorNewItems": "all",
-          "monitored": true,
-          "network": "Apple TV",
-          "originalLanguage": {
-            "id": 1,
-            "name": "English"
-          },
-          "overview": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
-          "path": "/tv/Severance",
-          "qualityProfileId": 10,
-          "ratings": {
-            "value": 8.6,
-            "votes": 415088
-          },
-          "runtime": 49,
-          "seasonFolder": true,
-          "seasons": [
-            {
-              "monitored": false,
-              "seasonNumber": 0
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 1
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 2
-            }
-          ],
-          "seriesType": "standard",
-          "sortTitle": "severance",
-          "status": "continuing",
-          "tags": [
-            1
-          ],
-          "title": "Severance",
-          "titleSlug": "severance",
-          "tmdbId": 95396,
-          "tvMazeId": 44933,
-          "tvRageId": 0,
-          "tvdbId": 371980,
-          "useSceneNumbering": false,
-          "year": 2022
-        },
-        "seriesId": 20,
-        "title": "The After Hours",
-        "tvdbId": 10592766,
-        "unverifiedSceneNumbering": false
-      },
-      {
-        "airDate": "2025-03-06",
-        "airDateUtc": "2025-03-07T02:00:00Z",
-        "episodeFileId": 0,
-        "episodeNumber": 8,
-        "hasFile": false,
-        "id": 601,
-        "monitored": true,
-        "overview": "Discoveries are made.",
-        "runtime": 37,
-        "seasonNumber": 2,
-        "series": {
-          "added": "2026-03-07T11:22:23Z",
-          "airTime": "21:00",
-          "certification": "TV-MA",
-          "cleanTitle": "severance",
-          "ended": false,
-          "firstAired": "2022-02-18T00:00:00Z",
-          "genres": [
-            "Drama",
-            "Mystery",
-            "Science Fiction",
-            "Thriller"
-          ],
-          "id": 20,
-          "images": [
-            {
-              "coverType": "banner",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/banners/67d3854a3f3f2.jpg"
-            },
-            {
-              "coverType": "poster",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/posters/621096b26f0e2.jpg"
-            },
-            {
-              "coverType": "fanart",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/backgrounds/61bdee7c62d99.jpg"
-            },
-            {
-              "coverType": "clearlogo",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/clearlogo/67deb201804b5.png"
-            }
-          ],
-          "imdbId": "tt11280740",
-          "languageProfileId": 1,
-          "lastAired": "2025-03-20T00:00:00Z",
-          "monitorNewItems": "all",
-          "monitored": true,
-          "network": "Apple TV",
-          "originalLanguage": {
-            "id": 1,
-            "name": "English"
-          },
-          "overview": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
-          "path": "/tv/Severance",
-          "qualityProfileId": 10,
-          "ratings": {
-            "value": 8.6,
-            "votes": 415088
-          },
-          "runtime": 49,
-          "seasonFolder": true,
-          "seasons": [
-            {
-              "monitored": false,
-              "seasonNumber": 0
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 1
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 2
-            }
-          ],
-          "seriesType": "standard",
-          "sortTitle": "severance",
-          "status": "continuing",
-          "tags": [
-            1
-          ],
-          "title": "Severance",
-          "titleSlug": "severance",
-          "tmdbId": 95396,
-          "tvMazeId": 44933,
-          "tvRageId": 0,
-          "tvdbId": 371980,
-          "useSceneNumbering": false,
-          "year": 2022
-        },
-        "seriesId": 20,
-        "title": "Sweet Vitriol",
-        "tvdbId": 10592765,
-        "unverifiedSceneNumbering": false
-      },
-      {
-        "airDate": "2025-02-27",
-        "airDateUtc": "2025-02-28T02:00:00Z",
-        "episodeFileId": 0,
-        "episodeNumber": 7,
-        "hasFile": false,
-        "id": 600,
-        "monitored": true,
-        "overview": "An old romance intersects with a deadly present threat.",
-        "runtime": 50,
-        "seasonNumber": 2,
-        "series": {
-          "added": "2026-03-07T11:22:23Z",
-          "airTime": "21:00",
-          "certification": "TV-MA",
-          "cleanTitle": "severance",
-          "ended": false,
-          "firstAired": "2022-02-18T00:00:00Z",
-          "genres": [
-            "Drama",
-            "Mystery",
-            "Science Fiction",
-            "Thriller"
-          ],
-          "id": 20,
-          "images": [
-            {
-              "coverType": "banner",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/banners/67d3854a3f3f2.jpg"
-            },
-            {
-              "coverType": "poster",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/posters/621096b26f0e2.jpg"
-            },
-            {
-              "coverType": "fanart",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/backgrounds/61bdee7c62d99.jpg"
-            },
-            {
-              "coverType": "clearlogo",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/clearlogo/67deb201804b5.png"
-            }
-          ],
-          "imdbId": "tt11280740",
-          "languageProfileId": 1,
-          "lastAired": "2025-03-20T00:00:00Z",
-          "monitorNewItems": "all",
-          "monitored": true,
-          "network": "Apple TV",
-          "originalLanguage": {
-            "id": 1,
-            "name": "English"
-          },
-          "overview": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
-          "path": "/tv/Severance",
-          "qualityProfileId": 10,
-          "ratings": {
-            "value": 8.6,
-            "votes": 415088
-          },
-          "runtime": 49,
-          "seasonFolder": true,
-          "seasons": [
-            {
-              "monitored": false,
-              "seasonNumber": 0
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 1
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 2
-            }
-          ],
-          "seriesType": "standard",
-          "sortTitle": "severance",
-          "status": "continuing",
-          "tags": [
-            1
-          ],
-          "title": "Severance",
-          "titleSlug": "severance",
-          "tmdbId": 95396,
-          "tvMazeId": 44933,
-          "tvRageId": 0,
-          "tvdbId": 371980,
-          "useSceneNumbering": false,
-          "year": 2022
-        },
-        "seriesId": 20,
-        "title": "Chikhai Bardo",
-        "tvdbId": 10592764,
-        "unverifiedSceneNumbering": false
-      },
-      {
-        "airDate": "2025-02-20",
-        "airDateUtc": "2025-02-21T02:00:00Z",
-        "episodeFileId": 0,
-        "episodeNumber": 6,
-        "hasFile": false,
-        "id": 599,
-        "monitored": true,
-        "overview": "Bonds are tested. Mark continues on his path of discovery.",
-        "runtime": 48,
-        "seasonNumber": 2,
-        "series": {
-          "added": "2026-03-07T11:22:23Z",
-          "airTime": "21:00",
-          "certification": "TV-MA",
-          "cleanTitle": "severance",
-          "ended": false,
-          "firstAired": "2022-02-18T00:00:00Z",
-          "genres": [
-            "Drama",
-            "Mystery",
-            "Science Fiction",
-            "Thriller"
-          ],
-          "id": 20,
-          "images": [
-            {
-              "coverType": "banner",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/banners/67d3854a3f3f2.jpg"
-            },
-            {
-              "coverType": "poster",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/posters/621096b26f0e2.jpg"
-            },
-            {
-              "coverType": "fanart",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/backgrounds/61bdee7c62d99.jpg"
-            },
-            {
-              "coverType": "clearlogo",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/clearlogo/67deb201804b5.png"
-            }
-          ],
-          "imdbId": "tt11280740",
-          "languageProfileId": 1,
-          "lastAired": "2025-03-20T00:00:00Z",
-          "monitorNewItems": "all",
-          "monitored": true,
-          "network": "Apple TV",
-          "originalLanguage": {
-            "id": 1,
-            "name": "English"
-          },
-          "overview": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
-          "path": "/tv/Severance",
-          "qualityProfileId": 10,
-          "ratings": {
-            "value": 8.6,
-            "votes": 415088
-          },
-          "runtime": 49,
-          "seasonFolder": true,
-          "seasons": [
-            {
-              "monitored": false,
-              "seasonNumber": 0
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 1
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 2
-            }
-          ],
-          "seriesType": "standard",
-          "sortTitle": "severance",
-          "status": "continuing",
-          "tags": [
-            1
-          ],
-          "title": "Severance",
-          "titleSlug": "severance",
-          "tmdbId": 95396,
-          "tvMazeId": 44933,
-          "tvRageId": 0,
-          "tvdbId": 371980,
-          "useSceneNumbering": false,
-          "year": 2022
-        },
-        "seriesId": 20,
-        "title": "Attila",
-        "tvdbId": 10592763,
-        "unverifiedSceneNumbering": false
-      },
-      {
-        "airDate": "2025-02-13",
-        "airDateUtc": "2025-02-14T02:00:00Z",
-        "episodeFileId": 0,
-        "episodeNumber": 5,
-        "hasFile": false,
-        "id": 598,
-        "monitored": true,
-        "overview": "Tensions emerge after the team suffers a loss.",
-        "runtime": 47,
-        "seasonNumber": 2,
-        "series": {
-          "added": "2026-03-07T11:22:23Z",
-          "airTime": "21:00",
-          "certification": "TV-MA",
-          "cleanTitle": "severance",
-          "ended": false,
-          "firstAired": "2022-02-18T00:00:00Z",
-          "genres": [
-            "Drama",
-            "Mystery",
-            "Science Fiction",
-            "Thriller"
-          ],
-          "id": 20,
-          "images": [
-            {
-              "coverType": "banner",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/banners/67d3854a3f3f2.jpg"
-            },
-            {
-              "coverType": "poster",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/posters/621096b26f0e2.jpg"
-            },
-            {
-              "coverType": "fanart",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/backgrounds/61bdee7c62d99.jpg"
-            },
-            {
-              "coverType": "clearlogo",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/clearlogo/67deb201804b5.png"
-            }
-          ],
-          "imdbId": "tt11280740",
-          "languageProfileId": 1,
-          "lastAired": "2025-03-20T00:00:00Z",
-          "monitorNewItems": "all",
-          "monitored": true,
-          "network": "Apple TV",
-          "originalLanguage": {
-            "id": 1,
-            "name": "English"
-          },
-          "overview": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
-          "path": "/tv/Severance",
-          "qualityProfileId": 10,
-          "ratings": {
-            "value": 8.6,
-            "votes": 415088
-          },
-          "runtime": 49,
-          "seasonFolder": true,
-          "seasons": [
-            {
-              "monitored": false,
-              "seasonNumber": 0
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 1
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 2
-            }
-          ],
-          "seriesType": "standard",
-          "sortTitle": "severance",
-          "status": "continuing",
-          "tags": [
-            1
-          ],
-          "title": "Severance",
-          "titleSlug": "severance",
-          "tmdbId": 95396,
-          "tvMazeId": 44933,
-          "tvRageId": 0,
-          "tvdbId": 371980,
-          "useSceneNumbering": false,
-          "year": 2022
-        },
-        "seriesId": 20,
-        "title": "Trojan’s Horse",
-        "tvdbId": 10592762,
-        "unverifiedSceneNumbering": false
-      },
-      {
-        "airDate": "2025-02-06",
-        "airDateUtc": "2025-02-07T02:00:00Z",
-        "episodeFileId": 0,
-        "episodeNumber": 4,
-        "hasFile": false,
-        "id": 597,
-        "monitored": true,
-        "overview": "The team participates in a group activity.",
-        "runtime": 51,
-        "seasonNumber": 2,
-        "series": {
-          "added": "2026-03-07T11:22:23Z",
-          "airTime": "21:00",
-          "certification": "TV-MA",
-          "cleanTitle": "severance",
-          "ended": false,
-          "firstAired": "2022-02-18T00:00:00Z",
-          "genres": [
-            "Drama",
-            "Mystery",
-            "Science Fiction",
-            "Thriller"
-          ],
-          "id": 20,
-          "images": [
-            {
-              "coverType": "banner",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/banners/67d3854a3f3f2.jpg"
-            },
-            {
-              "coverType": "poster",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/posters/621096b26f0e2.jpg"
-            },
-            {
-              "coverType": "fanart",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/backgrounds/61bdee7c62d99.jpg"
-            },
-            {
-              "coverType": "clearlogo",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/clearlogo/67deb201804b5.png"
-            }
-          ],
-          "imdbId": "tt11280740",
-          "languageProfileId": 1,
-          "lastAired": "2025-03-20T00:00:00Z",
-          "monitorNewItems": "all",
-          "monitored": true,
-          "network": "Apple TV",
-          "originalLanguage": {
-            "id": 1,
-            "name": "English"
-          },
-          "overview": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
-          "path": "/tv/Severance",
-          "qualityProfileId": 10,
-          "ratings": {
-            "value": 8.6,
-            "votes": 415088
-          },
-          "runtime": 49,
-          "seasonFolder": true,
-          "seasons": [
-            {
-              "monitored": false,
-              "seasonNumber": 0
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 1
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 2
-            }
-          ],
-          "seriesType": "standard",
-          "sortTitle": "severance",
-          "status": "continuing",
-          "tags": [
-            1
-          ],
-          "title": "Severance",
-          "titleSlug": "severance",
-          "tmdbId": 95396,
-          "tvMazeId": 44933,
-          "tvRageId": 0,
-          "tvdbId": 371980,
-          "useSceneNumbering": false,
-          "year": 2022
-        },
-        "seriesId": 20,
-        "title": "Woe’s Hollow",
-        "tvdbId": 10592761,
-        "unverifiedSceneNumbering": false
-      },
-      {
-        "airDate": "2025-01-30",
-        "airDateUtc": "2025-01-31T02:00:00Z",
-        "episodeFileId": 0,
-        "episodeNumber": 3,
-        "hasFile": false,
-        "id": 596,
-        "monitored": true,
-        "overview": "Mark, Helly, Irving, and Dylan search for answers.",
-        "runtime": 54,
-        "seasonNumber": 2,
-        "series": {
-          "added": "2026-03-07T11:22:23Z",
-          "airTime": "21:00",
-          "certification": "TV-MA",
-          "cleanTitle": "severance",
-          "ended": false,
-          "firstAired": "2022-02-18T00:00:00Z",
-          "genres": [
-            "Drama",
-            "Mystery",
-            "Science Fiction",
-            "Thriller"
-          ],
-          "id": 20,
-          "images": [
-            {
-              "coverType": "banner",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/banners/67d3854a3f3f2.jpg"
-            },
-            {
-              "coverType": "poster",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/posters/621096b26f0e2.jpg"
-            },
-            {
-              "coverType": "fanart",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/backgrounds/61bdee7c62d99.jpg"
-            },
-            {
-              "coverType": "clearlogo",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/clearlogo/67deb201804b5.png"
-            }
-          ],
-          "imdbId": "tt11280740",
-          "languageProfileId": 1,
-          "lastAired": "2025-03-20T00:00:00Z",
-          "monitorNewItems": "all",
-          "monitored": true,
-          "network": "Apple TV",
-          "originalLanguage": {
-            "id": 1,
-            "name": "English"
-          },
-          "overview": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
-          "path": "/tv/Severance",
-          "qualityProfileId": 10,
-          "ratings": {
-            "value": 8.6,
-            "votes": 415088
-          },
-          "runtime": 49,
-          "seasonFolder": true,
-          "seasons": [
-            {
-              "monitored": false,
-              "seasonNumber": 0
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 1
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 2
-            }
-          ],
-          "seriesType": "standard",
-          "sortTitle": "severance",
-          "status": "continuing",
-          "tags": [
-            1
-          ],
-          "title": "Severance",
-          "titleSlug": "severance",
-          "tmdbId": 95396,
-          "tvMazeId": 44933,
-          "tvRageId": 0,
-          "tvdbId": 371980,
-          "useSceneNumbering": false,
-          "year": 2022
-        },
-        "seriesId": 20,
-        "title": "Who Is Alive?",
-        "tvdbId": 10592760,
-        "unverifiedSceneNumbering": false
-      },
-      {
-        "airDate": "2025-01-23",
-        "airDateUtc": "2025-01-24T02:00:00Z",
-        "episodeFileId": 0,
-        "episodeNumber": 2,
-        "hasFile": false,
-        "id": 595,
-        "monitored": true,
-        "overview": "Mark contemplates the meaning of a message.",
-        "runtime": 46,
-        "seasonNumber": 2,
-        "series": {
-          "added": "2026-03-07T11:22:23Z",
-          "airTime": "21:00",
-          "certification": "TV-MA",
-          "cleanTitle": "severance",
-          "ended": false,
-          "firstAired": "2022-02-18T00:00:00Z",
-          "genres": [
-            "Drama",
-            "Mystery",
-            "Science Fiction",
-            "Thriller"
-          ],
-          "id": 20,
-          "images": [
-            {
-              "coverType": "banner",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/banners/67d3854a3f3f2.jpg"
-            },
-            {
-              "coverType": "poster",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/posters/621096b26f0e2.jpg"
-            },
-            {
-              "coverType": "fanart",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/backgrounds/61bdee7c62d99.jpg"
-            },
-            {
-              "coverType": "clearlogo",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/clearlogo/67deb201804b5.png"
-            }
-          ],
-          "imdbId": "tt11280740",
-          "languageProfileId": 1,
-          "lastAired": "2025-03-20T00:00:00Z",
-          "monitorNewItems": "all",
-          "monitored": true,
-          "network": "Apple TV",
-          "originalLanguage": {
-            "id": 1,
-            "name": "English"
-          },
-          "overview": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
-          "path": "/tv/Severance",
-          "qualityProfileId": 10,
-          "ratings": {
-            "value": 8.6,
-            "votes": 415088
-          },
-          "runtime": 49,
-          "seasonFolder": true,
-          "seasons": [
-            {
-              "monitored": false,
-              "seasonNumber": 0
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 1
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 2
-            }
-          ],
-          "seriesType": "standard",
-          "sortTitle": "severance",
-          "status": "continuing",
-          "tags": [
-            1
-          ],
-          "title": "Severance",
-          "titleSlug": "severance",
-          "tmdbId": 95396,
-          "tvMazeId": 44933,
-          "tvRageId": 0,
-          "tvdbId": 371980,
-          "useSceneNumbering": false,
-          "year": 2022
-        },
-        "seriesId": 20,
-        "title": "Goodbye, Mrs. Selvig",
-        "tvdbId": 10592759,
-        "unverifiedSceneNumbering": false
-      },
-      {
-        "airDate": "2025-01-16",
-        "airDateUtc": "2025-01-17T02:00:00Z",
-        "episodeFileId": 0,
-        "episodeNumber": 1,
-        "hasFile": false,
-        "id": 594,
-        "monitored": true,
-        "overview": "Mark returns to work under different circumstances. Secrets from the Outie world come to light.",
-        "runtime": 49,
-        "seasonNumber": 2,
-        "series": {
-          "added": "2026-03-07T11:22:23Z",
-          "airTime": "21:00",
-          "certification": "TV-MA",
-          "cleanTitle": "severance",
-          "ended": false,
-          "firstAired": "2022-02-18T00:00:00Z",
-          "genres": [
-            "Drama",
-            "Mystery",
-            "Science Fiction",
-            "Thriller"
-          ],
-          "id": 20,
-          "images": [
-            {
-              "coverType": "banner",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/banners/67d3854a3f3f2.jpg"
-            },
-            {
-              "coverType": "poster",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/posters/621096b26f0e2.jpg"
-            },
-            {
-              "coverType": "fanart",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/backgrounds/61bdee7c62d99.jpg"
-            },
-            {
-              "coverType": "clearlogo",
-              "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/371980/clearlogo/67deb201804b5.png"
-            }
-          ],
-          "imdbId": "tt11280740",
-          "languageProfileId": 1,
-          "lastAired": "2025-03-20T00:00:00Z",
-          "monitorNewItems": "all",
-          "monitored": true,
-          "network": "Apple TV",
-          "originalLanguage": {
-            "id": 1,
-            "name": "English"
-          },
-          "overview": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
-          "path": "/tv/Severance",
-          "qualityProfileId": 10,
-          "ratings": {
-            "value": 8.6,
-            "votes": 415088
-          },
-          "runtime": 49,
-          "seasonFolder": true,
-          "seasons": [
-            {
-              "monitored": false,
-              "seasonNumber": 0
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 1
-            },
-            {
-              "monitored": true,
-              "seasonNumber": 2
-            }
-          ],
-          "seriesType": "standard",
-          "sortTitle": "severance",
-          "status": "continuing",
-          "tags": [
-            1
-          ],
-          "title": "Severance",
-          "titleSlug": "severance",
-          "tmdbId": 95396,
-          "tvMazeId": 44933,
-          "tvRageId": 0,
-          "tvdbId": 371980,
-          "useSceneNumbering": false,
-          "year": 2022
-        },
-        "seriesId": 20,
-        "title": "Hello, Ms. Cobel",
-        "tvdbId": 10586352,
-        "unverifiedSceneNumbering": false
       }
     ],
     "sortDirection": "descending",
     "sortKey": "episodes.airDateUtc",
-    "totalRecords": 59
+    "totalRecords": 69
   },
-  "recordedAt": "2026-11-09T22:23:22Z",
+  "recordedAt": "2026-12-02T19:05:54Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/wanted/missing?page=1&pageSize=50&sortKey=episodes.airDateUtc&sortDirection=descending&includeSeries=true&monitored=true"

@@ -21,22 +21,22 @@
       {
         "coverType": "banner",
         "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/403245/banners/6449d56a60674.jpg",
-        "url": "/MediaCover/23/banner.jpg?lastWrite=639298597073282095"
+        "url": "/MediaCover/23/banner.jpg?lastWrite=639318350596938651"
       },
       {
         "coverType": "poster",
         "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/403245/posters/64432dea72673.jpg",
-        "url": "/MediaCover/23/poster.jpg?lastWrite=639298597073757012"
+        "url": "/MediaCover/23/poster.jpg?lastWrite=639318350596979273"
       },
       {
         "coverType": "fanart",
         "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/403245/backgrounds/640bc23f1fa80.jpg",
-        "url": "/MediaCover/23/fanart.jpg?lastWrite=639298597074197012"
+        "url": "/MediaCover/23/fanart.jpg?lastWrite=639318350596988067"
       },
       {
         "coverType": "clearlogo",
         "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/403245/clearlogo/6455710e48c96.png",
-        "url": "/MediaCover/23/clearlogo.png?lastWrite=639298597074637013"
+        "url": "/MediaCover/23/clearlogo.png?lastWrite=639318350597023492"
       }
     ],
     "imdbId": "tt14688458",
@@ -147,7 +147,7 @@
     "useSceneNumbering": false,
     "year": 2023
   },
-  "recordedAt": "2026-11-09T22:22:07Z",
+  "recordedAt": "2026-12-02T19:04:39Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/series/23"

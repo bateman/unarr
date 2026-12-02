@@ -517,7 +517,7 @@ async fn golden_responses_match() {
     state.start_runtime().await.expect("the command runtime");
     // The recording's one NZBGet grab got this drone id from the originals'
     // random GUID; the queue and history goldens name it.
-    unarr_core::downloadclients::nzbget::pin_drone_ids(&["c860499553f64d7b8170eae60cd1a5b3"]);
+    unarr_core::downloadclients::nzbget::pin_drone_ids(&["c1f3d59699f34d3f9a741dc24d577172"]);
     let app = unarr_api::router(state.clone());
     let session = login_cookie(&app).await;
     let mut host_password: Option<String> = None;

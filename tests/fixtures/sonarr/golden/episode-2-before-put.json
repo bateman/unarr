@@ -13,7 +13,7 @@
         "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/10851517/screencap/696818b1903e3.jpg"
       }
     ],
-    "lastSearchTime": "2026-11-09T22:17:48Z",
+    "lastSearchTime": "2026-12-02T19:00:21Z",
     "monitored": true,
     "overview": "Robby helps siblings navigate their elderly father’s end-of-life care. Later, Samira fends off cops targeting a woman with a misunderstood condition.",
     "runtime": 50,
@@ -21,6 +21,7 @@
     "series": {
       "added": "2026-03-06T07:44:38Z",
       "airTime": "21:00",
+      "certification": "TV-MA",
       "cleanTitle": "thepitt",
       "ended": false,
       "firstAired": "2025-01-09T00:00:00Z",
@@ -48,7 +49,7 @@
       ],
       "imdbId": "tt31938062",
       "languageProfileId": 1,
-      "lastAired": "2026-04-16T00:00:00Z",
+      "lastAired": "2027-04-15T00:00:00Z",
       "monitorNewItems": "all",
       "monitored": true,
       "network": "HBO Max",
@@ -61,7 +62,7 @@
       "qualityProfileId": 10,
       "ratings": {
         "value": 8.9,
-        "votes": 179144
+        "votes": 181006
       },
       "runtime": 48,
       "seasonFolder": true,
@@ -73,6 +74,10 @@
         {
           "monitored": false,
           "seasonNumber": 2
+        },
+        {
+          "monitored": true,
+          "seasonNumber": 3
         }
       ],
       "seriesType": "standard",
@@ -95,7 +100,7 @@
     "tvdbId": 10851517,
     "unverifiedSceneNumbering": false
   },
-  "recordedAt": "2026-11-09T22:24:32Z",
+  "recordedAt": "2026-12-02T19:07:05Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/episode/2"

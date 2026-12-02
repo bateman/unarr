@@ -17,14 +17,14 @@
     "id": 461709,
     "name": "RefreshSeries",
     "priority": "normal",
-    "queued": "2026-11-09T22:22:22Z",
+    "queued": "2026-12-02T19:04:54Z",
     "result": "unknown",
     "sendUpdatesToClient": true,
     "status": "queued",
     "trigger": "manual",
     "updateScheduledTask": true
   },
-  "recordedAt": "2026-11-09T22:22:22Z",
+  "recordedAt": "2026-12-02T19:04:54Z",
   "request": {
     "body": "bodies/command-refresh-series-all.json",
     "method": "POST",

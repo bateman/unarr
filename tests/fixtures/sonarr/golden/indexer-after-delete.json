@@ -6268,7 +6268,7 @@
       "tags": []
     }
   ],
-  "recordedAt": "2026-11-09T22:21:36Z",
+  "recordedAt": "2026-12-02T19:04:09Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/indexer"

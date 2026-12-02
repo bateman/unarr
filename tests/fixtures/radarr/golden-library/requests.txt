@@ -53,15 +53,17 @@ movie-116-after-refresh GET /api/v3/movie/116
 credit-116-after-refresh GET /api/v3/credit?movieId=116
 alttitle-116-after-refresh GET /api/v3/alttitle?movieId=116
 
-# Three more: one with a file (Air), one still in cinemas (The Odyssey),
-# and one the metadata server answers 404 for (The Great Beyond, by a
-# hand-made fixture): it is marked as deleted and the health says so.
+# Four more: one with a file (Air), one still in cinemas (The Odyssey),
+# one announced (The Great Beyond), and one the metadata server answers
+# 404 for (The Gentlemen, tmdb 1810044, gone from TMDB): it is marked as
+# deleted and the health says so.
 command-refresh-movies POST /api/v3/command bodies/command-refresh-movies.json
 sleep 25
 command-refresh-movies-get GET /api/v3/command/{id:command-refresh-movies}
 movie-5-after-refresh GET /api/v3/movie/5
 movie-125-after-refresh GET /api/v3/movie/125
 movie-186-after-refresh GET /api/v3/movie/186
+movie-307-after-refresh GET /api/v3/movie/307
 health-after-refresh GET /api/v3/health
 
 # Adding a movie. What the validation refuses first, one rule at a time:
