@@ -1,0 +1,39 @@
+{
+  "body": {
+    "appData": "/config",
+    "appName": "Prowlarr",
+    "authentication": "forms",
+    "branch": "master",
+    "buildTime": "2026-11-23T16:35:07Z",
+    "databaseType": "sqLite",
+    "databaseVersion": "3.53.4",
+    "instanceName": "Prowlarr",
+    "isAdmin": false,
+    "isContainerized": false,
+    "isDebug": false,
+    "isDocker": false,
+    "isLinux": true,
+    "isNetCore": true,
+    "isOsx": false,
+    "isProduction": true,
+    "isUserInteractive": true,
+    "isWindows": false,
+    "migrationVersion": 44,
+    "mode": "console",
+    "osName": "ubuntu",
+    "osVersion": "24.04",
+    "packageUpdateMechanism": "builtIn",
+    "runtimeName": "netcore",
+    "runtimeVersion": "10.0.15",
+    "startTime": "2026-12-02T13:30:47Z",
+    "startupPath": "/home/user/unarr/.cache/prowlarr/Prowlarr",
+    "urlBase": "",
+    "version": "3.1.0.5799"
+  },
+  "recordedAt": "2026-12-02T13:30:48Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/system/status?apikey=0123456789abcdef0123456789abcdef"
+  },
+  "status": 200
+}

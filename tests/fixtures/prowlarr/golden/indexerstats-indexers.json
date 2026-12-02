@@ -1,0 +1,118 @@
+{
+  "body": {
+    "hosts": [
+      {
+        "host": "radarr",
+        "numberOfGrabs": 13,
+        "numberOfQueries": 433
+      },
+      {
+        "host": "lidarr",
+        "numberOfGrabs": 1,
+        "numberOfQueries": 815
+      },
+      {
+        "host": "sonarr",
+        "numberOfGrabs": 44,
+        "numberOfQueries": 1765
+      },
+      {
+        "host": "localhost",
+        "numberOfGrabs": 0,
+        "numberOfQueries": 22
+      },
+      {
+        "host": "unarr",
+        "numberOfGrabs": 25,
+        "numberOfQueries": 2210
+      },
+      {
+        "host": "client2",
+        "numberOfGrabs": 1,
+        "numberOfQueries": 3
+      }
+    ],
+    "indexers": [
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 772,
+        "indexerId": 11,
+        "indexerName": "The Pirate Bay",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 8,
+        "numberOfQueries": 312,
+        "numberOfRssQueries": 1197
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 1035,
+        "indexerId": 1,
+        "indexerName": "NZBgeek",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 61,
+        "numberOfQueries": 388,
+        "numberOfRssQueries": 2399
+      },
+      {
+        "averageGrabResponseTime": 406,
+        "averageResponseTime": 1030,
+        "indexerId": 20,
+        "indexerName": "Il Corsaro Blu",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 15,
+        "numberOfQueries": 312,
+        "numberOfRssQueries": 640
+      }
+    ],
+    "userAgents": [
+      {
+        "numberOfGrabs": 24,
+        "numberOfQueries": 909,
+        "userAgent": "Radarr"
+      },
+      {
+        "numberOfGrabs": 1,
+        "numberOfQueries": 815,
+        "userAgent": "Lidarr"
+      },
+      {
+        "numberOfGrabs": 1,
+        "numberOfQueries": 1661,
+        "userAgent": "Sonarr"
+      },
+      {
+        "numberOfGrabs": 0,
+        "numberOfQueries": 25,
+        "userAgent": "Prowlarr"
+      },
+      {
+        "numberOfGrabs": 57,
+        "numberOfQueries": 1838,
+        "userAgent": "Unarr"
+      },
+      {
+        "numberOfGrabs": 1,
+        "numberOfQueries": 0,
+        "userAgent": "Other"
+      }
+    ]
+  },
+  "recordedAt": "2026-12-02T13:30:53Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/indexerstats?indexers=1,11,20"
+  },
+  "status": 200
+}

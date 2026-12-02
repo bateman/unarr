@@ -1,0 +1,38 @@
+{
+  "body": [
+    {
+      "filters": [
+        {
+          "key": "indexerIds",
+          "type": "equal",
+          "value": [
+            22
+          ]
+        }
+      ],
+      "id": 1,
+      "label": "LimeTorrents",
+      "type": "history"
+    },
+    {
+      "filters": [
+        {
+          "key": "protocol",
+          "type": "equal",
+          "value": [
+            "usenet"
+          ]
+        }
+      ],
+      "id": 2,
+      "label": "Usenet",
+      "type": "indexerIndex"
+    }
+  ],
+  "recordedAt": "2026-12-02T13:30:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/customfilter"
+  },
+  "status": 200
+}

@@ -13,12 +13,13 @@ data; nothing here is the maintainer's.
 | `api.simkl.com` | `sync/activities`, `sync/all-items/shows/{plantowatch,hold,completed}` and, for Radarr, `sync/all-items/movies/{plantowatch,hold,completed}` (each `completed` a 500), `users/settings` (a made-up account) | Hand-made in the shape of Simkl's public API, with public titles and made-up Simkl ids: the maintainer's lists are never fetched |
 | `api.radarr.video` | `v1/movie/<tmdbId>` (with credits), `v1/movie/imdb/<imdbId>`, `v1/search?q=&year=`, `v1/movie/collection/<tmdbId>`, `v1/list/imdb/<listId>`: the movies, lookups, collections and the list the Radarr goldens ask for; a 404 for 999999999 and tt9999999999. `v1/movie/changed` is one file whatever its `since=` | Recorded with `RECORD_METADATA=1 make golden-radarr`, November 2026, with Radarr's user agent; the two IMDb lists (`ur0000001`, a made-up list id, and `top250`) are hand-made, two or more movies of four fields each, where the real lists answer whole movies; the maintainer's watchlist is never fetched |
 | `radarr.servarr.com` | `v1/ping`, `v1/notification`, `v1/update/master` (the update check), `v1/update/master/changes` (the releases `GET /api/v3/update` lists); `v1/time` is answered live | Recorded; `changes` on 2026-11-22, with Radarr 6.4.4.10685 asking |
+| `prowlarr.servarr.com` | `v1/notification`, `v1/update/master/changes` (the releases `GET /api/v1/update` lists); `v1/time` is answered live | Recorded with `RECORD_METADATA=1 make golden-prowlarr` on 2026-12-02, with Prowlarr 3.1.0.5799 asking |
 | `image.tmdb.org` | every path: the stand-in poster, since TMDB's paths name no cover type | Generated; artwork is never fetched or committed |
 | `artworks.thetvdb.com` | `artwork/*`: one stand-in image per cover type, at the originals' sizes | Generated; artwork is never fetched or committed |
 
 A file's name is the path, then, when there is a query, a `/` and the
 query slugged (`term=the pitt` gives `term-the-pitt`). The Servarr
-services (`services.sonarr.tv`, `radarr.servarr.com`) are the exception:
+services (`services.sonarr.tv`, `radarr.servarr.com`, `prowlarr.servarr.com`) are the exception:
 their query only says which original asks (version, OS, runtime), so it is
 left out and one answer serves every version, the next pin's included. A
 `.status` file next to an answer holds a status other than 200.

@@ -1,0 +1,182 @@
+{
+  "body": [
+    {
+      "name": "العربية",
+      "value": "ar"
+    },
+    {
+      "name": "Български",
+      "value": "bg"
+    },
+    {
+      "name": "বাংলা (বাংলাদেশ)",
+      "value": "bn"
+    },
+    {
+      "name": "Bosanski",
+      "value": "bs"
+    },
+    {
+      "name": "Català",
+      "value": "ca"
+    },
+    {
+      "name": "Čeština",
+      "value": "cs"
+    },
+    {
+      "name": "Dansk",
+      "value": "da"
+    },
+    {
+      "name": "Deutsch",
+      "value": "de"
+    },
+    {
+      "name": "English",
+      "value": "en"
+    },
+    {
+      "name": "Ελληνικά",
+      "value": "el"
+    },
+    {
+      "name": "Español",
+      "value": "es"
+    },
+    {
+      "name": "Español (Latino)",
+      "value": "es_MX"
+    },
+    {
+      "name": "Eesti",
+      "value": "et"
+    },
+    {
+      "name": "فارسی",
+      "value": "fa"
+    },
+    {
+      "name": "Suomi",
+      "value": "fi"
+    },
+    {
+      "name": "Français",
+      "value": "fr"
+    },
+    {
+      "name": "עִבְרִית",
+      "value": "he"
+    },
+    {
+      "name": "हिन्दी",
+      "value": "hi"
+    },
+    {
+      "name": "Hrvatski",
+      "value": "hr"
+    },
+    {
+      "name": "Magyar",
+      "value": "hu"
+    },
+    {
+      "name": "Indonesia",
+      "value": "id"
+    },
+    {
+      "name": "Íslenska",
+      "value": "is"
+    },
+    {
+      "name": "Italiano",
+      "value": "it"
+    },
+    {
+      "name": "日本語",
+      "value": "ja"
+    },
+    {
+      "name": "한국어",
+      "value": "ko"
+    },
+    {
+      "name": "Lietuvių",
+      "value": "lt"
+    },
+    {
+      "name": "Norsk bokmål",
+      "value": "nb_NO"
+    },
+    {
+      "name": "Nederlands",
+      "value": "nl"
+    },
+    {
+      "name": "Polski",
+      "value": "pl"
+    },
+    {
+      "name": "Português",
+      "value": "pt"
+    },
+    {
+      "name": "Português (Brasil)",
+      "value": "pt_BR"
+    },
+    {
+      "name": "Românește",
+      "value": "ro"
+    },
+    {
+      "name": "Русский",
+      "value": "ru"
+    },
+    {
+      "name": "Slovenčina",
+      "value": "sk"
+    },
+    {
+      "name": "српски",
+      "value": "sr"
+    },
+    {
+      "name": "Svenska",
+      "value": "sv"
+    },
+    {
+      "name": "தமிழ்",
+      "value": "ta"
+    },
+    {
+      "name": "ภาษาไทย",
+      "value": "th"
+    },
+    {
+      "name": "Türkçe",
+      "value": "tr"
+    },
+    {
+      "name": "Українська",
+      "value": "uk"
+    },
+    {
+      "name": "Tiếng Việt",
+      "value": "vi"
+    },
+    {
+      "name": "汉语 (简化字)",
+      "value": "zh_CN"
+    },
+    {
+      "name": "漢語 (繁体字)",
+      "value": "zh_TW"
+    }
+  ],
+  "recordedAt": "2026-12-02T13:30:49Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/localization/options"
+  },
+  "status": 200
+}

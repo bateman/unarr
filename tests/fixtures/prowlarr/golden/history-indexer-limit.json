@@ -1,0 +1,80 @@
+{
+  "body": [
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "Save.Yourselves.2020.1080p.ITA-ENG.MULTI.BluRay.x264.AAC-V3SP4EV3R",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://api.nzbgeek.info/api"
+      },
+      "date": "2026-12-01T07:07:49Z",
+      "eventType": "releaseGrabbed",
+      "id": 379229,
+      "indexerId": 1,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "Millennium.Quello.Che.Non.Uccide.2018.iTA.ENG.AC3.SUB.iTA.ENG.BluRay.HEVC.1080p.x265.jeddak-MIRCrew",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://api.nzbgeek.info/api"
+      },
+      "date": "2026-12-01T07:05:26Z",
+      "eventType": "releaseGrabbed",
+      "id": 379110,
+      "indexerId": 1,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "Avatar.Fuoco.E.Cenere.2025.iTA-ENG.Bluray.1080p.x264-CYBER",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://api.nzbgeek.info/api"
+      },
+      "date": "2026-12-01T07:00:27Z",
+      "eventType": "releaseGrabbed",
+      "id": 378749,
+      "indexerId": 1,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "Avatar.La.Via.DellAcqua.2022.iTA-ENG.Bluray.1080p.x264-CYBER",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://api.nzbgeek.info/api"
+      },
+      "date": "2026-12-01T07:00:12Z",
+      "eventType": "releaseGrabbed",
+      "id": 378733,
+      "indexerId": 1,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "Phenomena.1985.Integral.Cut.BluRay.1080p.DDP.5.1.x264-hallowed",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://api.nzbgeek.info/api"
+      },
+      "date": "2026-12-01T06:57:23Z",
+      "eventType": "releaseGrabbed",
+      "id": 378519,
+      "indexerId": 1,
+      "successful": true
+    }
+  ],
+  "recordedAt": "2026-12-02T13:30:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history/indexer?indexerId=1&eventType=1&limit=5"
+  },
+  "status": 200
+}

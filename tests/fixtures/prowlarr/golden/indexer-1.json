@@ -1,0 +1,758 @@
+{
+  "body": {
+    "added": "2026-02-28T16:17:34Z",
+    "appProfileId": 1,
+    "capabilities": {
+      "bookSearchParams": [],
+      "categories": [
+        {
+          "id": 1000,
+          "name": "Console",
+          "subCategories": [
+            {
+              "id": 1010,
+              "name": "Console/NDS",
+              "subCategories": []
+            },
+            {
+              "id": 1020,
+              "name": "Console/PSP",
+              "subCategories": []
+            },
+            {
+              "id": 1030,
+              "name": "Console/Wii",
+              "subCategories": []
+            },
+            {
+              "id": 1090,
+              "name": "Console/Other",
+              "subCategories": []
+            },
+            {
+              "id": 1040,
+              "name": "Console/XBox",
+              "subCategories": []
+            },
+            {
+              "id": 1050,
+              "name": "Console/XBox 360",
+              "subCategories": []
+            },
+            {
+              "id": 1060,
+              "name": "Console/Wiiware",
+              "subCategories": []
+            },
+            {
+              "id": 1070,
+              "name": "Console/XBox 360 DLC",
+              "subCategories": []
+            },
+            {
+              "id": 1080,
+              "name": "Console/PS3",
+              "subCategories": []
+            },
+            {
+              "id": 1140,
+              "name": "Console/XBox One",
+              "subCategories": []
+            },
+            {
+              "id": 1180,
+              "name": "Console/PS4",
+              "subCategories": []
+            },
+            {
+              "id": 1110,
+              "name": "Console/3DS",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 101010,
+          "name": "Console/NDS",
+          "subCategories": []
+        },
+        {
+          "id": 101020,
+          "name": "Console/PSP",
+          "subCategories": []
+        },
+        {
+          "id": 101030,
+          "name": "Console/Wii",
+          "subCategories": []
+        },
+        {
+          "id": 101035,
+          "name": "Console/Switch",
+          "subCategories": []
+        },
+        {
+          "id": 101040,
+          "name": "Console/Xbox",
+          "subCategories": []
+        },
+        {
+          "id": 101050,
+          "name": "Console/Xbox 360",
+          "subCategories": []
+        },
+        {
+          "id": 101060,
+          "name": "Console/WiiWare/VC",
+          "subCategories": []
+        },
+        {
+          "id": 101070,
+          "name": "Console/XBOX 360 DLC",
+          "subCategories": []
+        },
+        {
+          "id": 101080,
+          "name": "Console/PS3",
+          "subCategories": []
+        },
+        {
+          "id": 101090,
+          "name": "Console/Xbox One",
+          "subCategories": []
+        },
+        {
+          "id": 101100,
+          "name": "Console/PS4",
+          "subCategories": []
+        },
+        {
+          "id": 101110,
+          "name": "Console/NSW",
+          "subCategories": []
+        },
+        {
+          "id": 101000,
+          "name": "Console",
+          "subCategories": []
+        },
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 102010,
+          "name": "Movies/Foreign",
+          "subCategories": []
+        },
+        {
+          "id": 102020,
+          "name": "Movies/Other",
+          "subCategories": []
+        },
+        {
+          "id": 102030,
+          "name": "Movies/SD",
+          "subCategories": []
+        },
+        {
+          "id": 102040,
+          "name": "Movies/HD",
+          "subCategories": []
+        },
+        {
+          "id": 102045,
+          "name": "Movies/UHD",
+          "subCategories": []
+        },
+        {
+          "id": 102050,
+          "name": "Movies/BluRay",
+          "subCategories": []
+        },
+        {
+          "id": 102060,
+          "name": "Movies/3D",
+          "subCategories": []
+        },
+        {
+          "id": 102000,
+          "name": "Movies",
+          "subCategories": []
+        },
+        {
+          "id": 3000,
+          "name": "Audio",
+          "subCategories": [
+            {
+              "id": 3010,
+              "name": "Audio/MP3",
+              "subCategories": []
+            },
+            {
+              "id": 3020,
+              "name": "Audio/Video",
+              "subCategories": []
+            },
+            {
+              "id": 3030,
+              "name": "Audio/Audiobook",
+              "subCategories": []
+            },
+            {
+              "id": 3040,
+              "name": "Audio/Lossless",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 103010,
+          "name": "Audio/MP3",
+          "subCategories": []
+        },
+        {
+          "id": 103020,
+          "name": "Audio/Video",
+          "subCategories": []
+        },
+        {
+          "id": 103030,
+          "name": "Audio/Audiobook",
+          "subCategories": []
+        },
+        {
+          "id": 103040,
+          "name": "Audio/Lossless",
+          "subCategories": []
+        },
+        {
+          "id": 103000,
+          "name": "Audio",
+          "subCategories": []
+        },
+        {
+          "id": 4000,
+          "name": "PC",
+          "subCategories": [
+            {
+              "id": 4010,
+              "name": "PC/0day",
+              "subCategories": []
+            },
+            {
+              "id": 4020,
+              "name": "PC/ISO",
+              "subCategories": []
+            },
+            {
+              "id": 4030,
+              "name": "PC/Mac",
+              "subCategories": []
+            },
+            {
+              "id": 4040,
+              "name": "PC/Mobile-Other",
+              "subCategories": []
+            },
+            {
+              "id": 4050,
+              "name": "PC/Games",
+              "subCategories": []
+            },
+            {
+              "id": 4060,
+              "name": "PC/Mobile-iOS",
+              "subCategories": []
+            },
+            {
+              "id": 4070,
+              "name": "PC/Mobile-Android",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 104010,
+          "name": "PC/0day",
+          "subCategories": []
+        },
+        {
+          "id": 104020,
+          "name": "PC/ISO",
+          "subCategories": []
+        },
+        {
+          "id": 104030,
+          "name": "PC/Mac",
+          "subCategories": []
+        },
+        {
+          "id": 104040,
+          "name": "PC/Mobile-Other",
+          "subCategories": []
+        },
+        {
+          "id": 104050,
+          "name": "PC/Games",
+          "subCategories": []
+        },
+        {
+          "id": 104060,
+          "name": "PC/Mobile-iOS",
+          "subCategories": []
+        },
+        {
+          "id": 104070,
+          "name": "PC/Mobile-Android",
+          "subCategories": []
+        },
+        {
+          "id": 104000,
+          "name": "PC",
+          "subCategories": []
+        },
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 105020,
+          "name": "TV/Foreign",
+          "subCategories": []
+        },
+        {
+          "id": 105030,
+          "name": "TV/SD",
+          "subCategories": []
+        },
+        {
+          "id": 105040,
+          "name": "TV/HD",
+          "subCategories": []
+        },
+        {
+          "id": 105045,
+          "name": "TV/UHD",
+          "subCategories": []
+        },
+        {
+          "id": 105050,
+          "name": "TV/Other",
+          "subCategories": []
+        },
+        {
+          "id": 105060,
+          "name": "TV/Sport",
+          "subCategories": []
+        },
+        {
+          "id": 105070,
+          "name": "TV/Anime",
+          "subCategories": []
+        },
+        {
+          "id": 105080,
+          "name": "TV/Documentary",
+          "subCategories": []
+        },
+        {
+          "id": 105000,
+          "name": "TV",
+          "subCategories": []
+        },
+        {
+          "id": 6000,
+          "name": "XXX",
+          "subCategories": [
+            {
+              "id": 6010,
+              "name": "XXX/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 6020,
+              "name": "XXX/WMV",
+              "subCategories": []
+            },
+            {
+              "id": 6030,
+              "name": "XXX/XviD",
+              "subCategories": []
+            },
+            {
+              "id": 6040,
+              "name": "XXX/x264",
+              "subCategories": []
+            },
+            {
+              "id": 6050,
+              "name": "XXX/Pack",
+              "subCategories": []
+            },
+            {
+              "id": 6060,
+              "name": "XXX/ImageSet",
+              "subCategories": []
+            },
+            {
+              "id": 6070,
+              "name": "XXX/Other",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 106010,
+          "name": "XXX/DVD",
+          "subCategories": []
+        },
+        {
+          "id": 106020,
+          "name": "XXX/WMV",
+          "subCategories": []
+        },
+        {
+          "id": 106030,
+          "name": "XXX/XviD",
+          "subCategories": []
+        },
+        {
+          "id": 106040,
+          "name": "XXX/x264",
+          "subCategories": []
+        },
+        {
+          "id": 106050,
+          "name": "XXX/Pack",
+          "subCategories": []
+        },
+        {
+          "id": 106060,
+          "name": "XXX/ImgSet",
+          "subCategories": []
+        },
+        {
+          "id": 106070,
+          "name": "XXX/Other",
+          "subCategories": []
+        },
+        {
+          "id": 106000,
+          "name": "XXX",
+          "subCategories": []
+        },
+        {
+          "id": 7000,
+          "name": "Books",
+          "subCategories": [
+            {
+              "id": 7010,
+              "name": "Books/Mags",
+              "subCategories": []
+            },
+            {
+              "id": 7020,
+              "name": "Books/EBook",
+              "subCategories": []
+            },
+            {
+              "id": 7030,
+              "name": "Books/Comics",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 107010,
+          "name": "Books/Mags",
+          "subCategories": []
+        },
+        {
+          "id": 107020,
+          "name": "Books/Ebook",
+          "subCategories": []
+        },
+        {
+          "id": 107030,
+          "name": "Books/Comics",
+          "subCategories": []
+        },
+        {
+          "id": 107000,
+          "name": "Books",
+          "subCategories": []
+        },
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 108010,
+          "name": "Other/Misc",
+          "subCategories": []
+        },
+        {
+          "id": 108000,
+          "name": "Other",
+          "subCategories": []
+        }
+      ],
+      "limitsDefault": 100,
+      "limitsMax": 100,
+      "movieSearchParams": [
+        "q",
+        "imdbId",
+        "genre"
+      ],
+      "musicSearchParams": [
+        "q"
+      ],
+      "searchParams": [
+        "q"
+      ],
+      "supportsRawSearch": false,
+      "tvSearchParams": [
+        "q",
+        "rId",
+        "tvdbId",
+        "tvMazeId",
+        "season",
+        "ep"
+      ]
+    },
+    "configContract": "NewznabSettings",
+    "definitionName": "Newznab",
+    "description": "Newznab is an API search specification for Usenet",
+    "downloadClientId": 0,
+    "enable": true,
+    "encoding": "Unicode (UTF-8)",
+    "fields": [
+      {
+        "advanced": false,
+        "isFloat": false,
+        "label": "Url",
+        "name": "baseUrl",
+        "order": 0,
+        "privacy": "normal",
+        "type": "textbox",
+        "value": "https://api.nzbgeek.info"
+      },
+      {
+        "advanced": true,
+        "helpText": "Path to the api, usually /api",
+        "isFloat": false,
+        "label": "API Path",
+        "name": "apiPath",
+        "order": 1,
+        "privacy": "normal",
+        "type": "textbox",
+        "value": "/api"
+      },
+      {
+        "advanced": false,
+        "helpText": "Site API Key",
+        "isFloat": false,
+        "label": "API Key",
+        "name": "apiKey",
+        "order": 2,
+        "privacy": "apiKey",
+        "type": "textbox",
+        "value": "********"
+      },
+      {
+        "advanced": true,
+        "helpText": "Additional Newznab parameters",
+        "isFloat": false,
+        "label": "Additional Parameters",
+        "name": "additionalParameters",
+        "order": 3,
+        "privacy": "normal",
+        "type": "textbox"
+      },
+      {
+        "advanced": false,
+        "helpText": "Enter date (yyyy-mm-dd) for VIP Expiration or blank, Prowlarr will notify 1 week from expiration of VIP",
+        "isFloat": false,
+        "label": "VIP Expiration",
+        "name": "vipExpiration",
+        "order": 4,
+        "privacy": "normal",
+        "type": "textbox",
+        "value": ""
+      },
+      {
+        "advanced": true,
+        "helpText": "The number of max queries as specified by the respective unit that Prowlarr will allow to the site",
+        "isFloat": false,
+        "label": "Query Limit",
+        "name": "baseSettings.queryLimit",
+        "order": 5,
+        "privacy": "normal",
+        "type": "number"
+      },
+      {
+        "advanced": true,
+        "helpText": "The number of max grabs as specified by the respective unit that Prowlarr will allow to the site",
+        "isFloat": false,
+        "label": "Grab Limit",
+        "name": "baseSettings.grabLimit",
+        "order": 6,
+        "privacy": "normal",
+        "type": "number"
+      },
+      {
+        "advanced": true,
+        "helpText": "The unit of time for counting limits per indexer",
+        "isFloat": false,
+        "label": "Limits Unit",
+        "name": "baseSettings.limitsUnit",
+        "order": 7,
+        "privacy": "normal",
+        "selectOptions": [
+          {
+            "hint": "(0)",
+            "name": "Day",
+            "order": 0,
+            "value": 0
+          },
+          {
+            "hint": "(1)",
+            "name": "Hour",
+            "order": 1,
+            "value": 1
+          }
+        ],
+        "type": "select",
+        "value": 0
+      },
+      {
+        "advanced": true,
+        "helpText": "How long to wait for a response from this indexer before giving up. Leave empty to use the default (100 seconds)",
+        "isFloat": false,
+        "label": "Query Timeout",
+        "name": "baseSettings.queryTimeout",
+        "order": 8,
+        "privacy": "normal",
+        "type": "number",
+        "unit": "seconds"
+      }
+    ],
+    "id": 1,
+    "implementation": "Newznab",
+    "implementationName": "Newznab",
+    "indexerUrls": [
+      "https://api.nzbgeek.info"
+    ],
+    "infoLink": "https://wiki.servarr.com/prowlarr/supported-indexers#newznab",
+    "language": "en-US",
+    "legacyUrls": [],
+    "name": "NZBgeek",
+    "priority": 10,
+    "privacy": "private",
+    "protocol": "usenet",
+    "redirect": true,
+    "sortName": "nzbgeek",
+    "supportsPagination": true,
+    "supportsRedirect": true,
+    "supportsRss": true,
+    "supportsSearch": true,
+    "tags": [
+      3,
+      5,
+      6
+    ]
+  },
+  "recordedAt": "2026-12-02T13:30:49Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/indexer/1"
+  },
+  "status": 200
+}

@@ -1,0 +1,30 @@
+{
+  "body": [
+    {
+      "id": 4,
+      "label": "books"
+    },
+    {
+      "id": 1,
+      "label": "flaresolverr"
+    },
+    {
+      "id": 5,
+      "label": "movies"
+    },
+    {
+      "id": 3,
+      "label": "music"
+    },
+    {
+      "id": 6,
+      "label": "tv"
+    }
+  ],
+  "recordedAt": "2026-12-02T13:30:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tag"
+  },
+  "status": 200
+}

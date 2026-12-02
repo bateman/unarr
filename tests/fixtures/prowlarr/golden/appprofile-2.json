@@ -1,0 +1,16 @@
+{
+  "body": {
+    "enableAutomaticSearch": true,
+    "enableInteractiveSearch": true,
+    "enableRss": false,
+    "id": 2,
+    "minimumSeeders": 1,
+    "name": "Search only"
+  },
+  "recordedAt": "2026-12-02T13:30:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/appprofile/2"
+  },
+  "status": 200
+}

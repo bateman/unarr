@@ -1,0 +1,46 @@
+{
+  "body": {
+    "configContract": "FlareSolverrSettings",
+    "fields": [
+      {
+        "advanced": false,
+        "isFloat": false,
+        "label": "Host",
+        "name": "host",
+        "order": 0,
+        "privacy": "normal",
+        "type": "textbox",
+        "value": "http://flaresolverr.invalid:8191/"
+      },
+      {
+        "advanced": true,
+        "helpText": "FlareSolverr maxTimeout Request Parameter",
+        "isFloat": false,
+        "label": "Request Timeout",
+        "name": "requestTimeout",
+        "order": 1,
+        "privacy": "normal",
+        "type": "textbox",
+        "unit": "seconds",
+        "value": 90
+      }
+    ],
+    "id": 1,
+    "implementation": "FlareSolverr",
+    "implementationName": "FlareSolverr",
+    "includeHealthWarnings": false,
+    "infoLink": "https://wiki.servarr.com/prowlarr/supported#flaresolverr",
+    "name": "Byparr",
+    "onHealthIssue": false,
+    "supportsOnHealthIssue": false,
+    "tags": [
+      1
+    ]
+  },
+  "recordedAt": "2026-12-02T13:30:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/indexerproxy/1"
+  },
+  "status": 200
+}

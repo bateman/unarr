@@ -1,0 +1,11 @@
+{
+  "body": {
+    "status": "OK"
+  },
+  "recordedAt": "2026-12-02T13:30:49Z",
+  "request": {
+    "method": "GET",
+    "path": "/ping"
+  },
+  "status": 200
+}

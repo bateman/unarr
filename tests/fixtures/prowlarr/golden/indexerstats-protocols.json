@@ -1,0 +1,226 @@
+{
+  "body": {
+    "hosts": [
+      {
+        "host": "radarr",
+        "numberOfGrabs": 16,
+        "numberOfQueries": 1049
+      },
+      {
+        "host": "lidarr",
+        "numberOfGrabs": 3,
+        "numberOfQueries": 1599
+      },
+      {
+        "host": "sonarr",
+        "numberOfGrabs": 19,
+        "numberOfQueries": 2625
+      },
+      {
+        "host": "localhost",
+        "numberOfGrabs": 0,
+        "numberOfQueries": 95
+      },
+      {
+        "host": "unarr",
+        "numberOfGrabs": 54,
+        "numberOfQueries": 3926
+      },
+      {
+        "host": "client1",
+        "numberOfGrabs": 0,
+        "numberOfQueries": 1
+      },
+      {
+        "host": "client2",
+        "numberOfGrabs": 2,
+        "numberOfQueries": 6
+      }
+    ],
+    "indexers": [
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 772,
+        "indexerId": 11,
+        "indexerName": "The Pirate Bay",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 8,
+        "numberOfQueries": 312,
+        "numberOfRssQueries": 1197
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 364,
+        "indexerId": 17,
+        "indexerName": "kickasstorrents.ws",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 9,
+        "numberOfGrabs": 6,
+        "numberOfQueries": 306,
+        "numberOfRssQueries": 905
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 792,
+        "indexerId": 13,
+        "indexerName": "Knaben",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 14,
+        "numberOfQueries": 312,
+        "numberOfRssQueries": 1191
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 1063,
+        "indexerId": 9,
+        "indexerName": "TorrentDownload",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 4,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 9,
+        "numberOfQueries": 256,
+        "numberOfRssQueries": 1192
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 2418,
+        "indexerId": 22,
+        "indexerName": "LimeTorrents",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 1,
+        "numberOfQueries": 70,
+        "numberOfRssQueries": 248
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 482,
+        "indexerId": 18,
+        "indexerName": "Uindex",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 2,
+        "numberOfQueries": 301,
+        "numberOfRssQueries": 1119
+      },
+      {
+        "averageGrabResponseTime": 406,
+        "averageResponseTime": 1030,
+        "indexerId": 20,
+        "indexerName": "Il Corsaro Blu",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 15,
+        "numberOfQueries": 312,
+        "numberOfRssQueries": 640
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 937,
+        "indexerId": 21,
+        "indexerName": "EZTV",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 0,
+        "numberOfQueries": 56,
+        "numberOfRssQueries": 3
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 217,
+        "indexerId": 23,
+        "indexerName": "TheRarBg",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 18,
+        "numberOfQueries": 286,
+        "numberOfRssQueries": 12
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 7293,
+        "indexerId": 32,
+        "indexerName": "Mularr",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 21,
+        "numberOfQueries": 215,
+        "numberOfRssQueries": 368
+      }
+    ],
+    "userAgents": [
+      {
+        "numberOfGrabs": 32,
+        "numberOfQueries": 2193,
+        "userAgent": "Radarr"
+      },
+      {
+        "numberOfGrabs": 3,
+        "numberOfQueries": 1599,
+        "userAgent": "Lidarr"
+      },
+      {
+        "numberOfGrabs": 9,
+        "numberOfQueries": 2112,
+        "userAgent": "Sonarr"
+      },
+      {
+        "numberOfGrabs": 0,
+        "numberOfQueries": 100,
+        "userAgent": "Prowlarr"
+      },
+      {
+        "numberOfGrabs": 48,
+        "numberOfQueries": 3293,
+        "userAgent": "Unarr"
+      },
+      {
+        "numberOfGrabs": 0,
+        "numberOfQueries": 4,
+        "userAgent": "curl"
+      },
+      {
+        "numberOfGrabs": 2,
+        "numberOfQueries": 0,
+        "userAgent": "Other"
+      }
+    ]
+  },
+  "recordedAt": "2026-12-02T13:30:53Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/indexerstats?protocols=torrent"
+  },
+  "status": 200
+}

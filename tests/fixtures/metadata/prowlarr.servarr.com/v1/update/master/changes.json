@@ -1,0 +1,112 @@
+[
+ {
+  "version": "3.1.0.5799",
+  "releaseDate": "2026-11-23T20:17:35",
+  "filename": "Prowlarr.master.3.1.0.5799.linux-core-x64.tar.gz",
+  "url": "https://github.com/Prowlarr/Prowlarr/releases/download/v3.1.0.5799/Prowlarr.master.3.1.0.5799.linux-core-x64.tar.gz",
+  "changes": {
+   "new": [
+    "Add per-indexer query timeout setting [ #2625 ]"
+   ],
+   "fixed": [
+    "(MyAnonamouse) Parsing results with numeric titles",
+    "Multiple categories support for Cardigann definitions"
+   ]
+  },
+  "hash": "e9c66fd3d2c5e94ca51e2495eb9e99ee16004dc396cac4e74905d1408fe31767",
+  "branch": "master"
+ },
+ {
+  "version": "3.0.2.5780",
+  "releaseDate": "2026-11-16T18:25:56",
+  "filename": "Prowlarr.master.3.0.2.5780.linux-core-x64.tar.gz",
+  "url": "https://github.com/Prowlarr/Prowlarr/releases/download/v3.0.2.5780/Prowlarr.master.3.0.2.5780.linux-core-x64.tar.gz",
+  "changes": {
+   "new": [
+    "Add Anthelion as a default torznab preset",
+    "Removed Special Handling of Reflinks for BTRFS and ZFS",
+    "reflink support for ZFS",
+    "Bump minimum Postgres version to 15 for FluentMigrator",
+    "Bump .NET to 10"
+   ],
+   "fixed": [
+    "Report a rejected grab when qBittorrent already has the release [ #2878 ]",
+    "Cleanse API keys in JSON-escaped query strings from logs"
+   ]
+  },
+  "hash": "201cec2be9e1c5c4910abe2eccd153381cf06c4500ba6c003126a6f5810c2426",
+  "branch": "master"
+ },
+ {
+  "version": "2.7.0.5723",
+  "releaseDate": "2026-10-27T18:19:55",
+  "filename": "Prowlarr.master.2.7.0.5723.linux-core-x64.tar.gz",
+  "url": "https://github.com/Prowlarr/Prowlarr/releases/download/v2.7.0.5723/Prowlarr.master.2.7.0.5723.linux-core-x64.tar.gz",
+  "changes": {
+   "new": [],
+   "fixed": [
+    "Wildcard IP addresses in Allowed Hosts",
+    "Increase AvistaZ indexer rate limit to 6.1 seconds",
+    "(BroadcasTheNet) Add imdb search support"
+   ]
+  },
+  "hash": "d65cb9fb442a8a3ded055d7027db9a08f519acb7908c7afe72175aa7c337783c",
+  "branch": "master"
+ },
+ {
+  "version": "2.6.5.5623",
+  "releaseDate": "2026-09-16T18:13:53",
+  "filename": "Prowlarr.master.2.6.5.5623.linux-core-x64.tar.gz",
+  "url": "https://github.com/Prowlarr/Prowlarr/releases/download/v2.6.5.5623/Prowlarr.master.2.6.5.5623.linux-core-x64.tar.gz",
+  "changes": {
+   "new": [
+    "Add Trusted Networks setting",
+    "Add hostname validation",
+    "Show indexer specific categories in search"
+   ],
+   "fixed": [
+    "Update help text for Allowed Hosts",
+    "Improve logging for 'Allowed Hosts' and 'Trusted Networks'",
+    "Treat invalid contents as unavailable releases",
+    "Handle 307 and 308 redirects for indexer download requests",
+    "Prevent paths with multiple slashes causing backups to fail",
+    "Definition existence check before grabbing the remote definition",
+    "Format of timestamps for Discord notifications from some systems",
+    "(BTN) Improve searching for episodes with 3 digit numbering",
+    "(MyAnonamouse) perpage parameter API (#2792)",
+    "(FunFile) Moved to Cardigann",
+    "(MoreThanTV) Removed, site has shutdown",
+    "Catch empty cookies from FlareSolverr",
+    "HTTP Basic Auth credentials with non-ASCII characters (#2749)"
+   ]
+  },
+  "hash": "c0824e9f0e9c79e085882f6143041be5c2cde0519baa59e9477d9e4dcbe1b5e3",
+  "branch": "master"
+ },
+ {
+  "version": "2.5.2.5491",
+  "releaseDate": "2026-07-22T11:54:42",
+  "filename": "Prowlarr.master.2.5.2.5491.linux-core-x64.tar.gz",
+  "url": "https://github.com/Prowlarr/Prowlarr/releases/download/v2.5.2.5491/Prowlarr.master.2.5.2.5491.linux-core-x64.tar.gz",
+  "changes": {
+   "new": [
+    "(Indexer) DesiGaane",
+    "(IPTorrents) Add sorting by leechers, snatches, size and name",
+    "(IPTorrents) Add Sort by Seeders option (#2716)",
+    "(Indexer) Usenet NZBIndex (#2713)"
+   ],
+   "fixed": [
+    "(Indexers) Improve size precision for parsing bytes",
+    "(FileList) Update categories",
+    "(PreToMe) Add missing categories",
+    "(M-Team - TP) Categories update",
+    "(MyAnonamouse) Author names not being decoded",
+    "(ImmortalSeed) Update categories",
+    "(AnimeBytes) Allow passkeys with length of 56 characters",
+    "(Filelist) Update categories"
+   ]
+  },
+  "hash": "22fe95742869d7af5e16d420c7889185579152ea8324be6c6e4e3cd011f4c37b",
+  "branch": "master"
+ }
+]

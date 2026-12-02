@@ -1,0 +1,16 @@
+{
+  "body": {
+    "consoleLogLevel": "",
+    "filterSentryEvents": true,
+    "id": 1,
+    "logIndexerResponse": false,
+    "logRotate": 50,
+    "logSql": false
+  },
+  "recordedAt": "2026-12-02T13:30:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/config/development"
+  },
+  "status": 200
+}

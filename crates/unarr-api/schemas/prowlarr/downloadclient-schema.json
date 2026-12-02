@@ -1,0 +1,2023 @@
+[
+ {
+  "categories": [],
+  "configContract": "Aria2Settings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Host",
+    "name": "host",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "localhost"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Port",
+    "name": "port",
+    "order": 1,
+    "privacy": "normal",
+    "type": "number",
+    "value": 6800
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "XML RPC Path",
+    "name": "rpcPath",
+    "order": 2,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "/rpc"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Use SSL",
+    "name": "useSsl",
+    "order": 3,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Secret Token",
+    "name": "secretToken",
+    "order": 4,
+    "privacy": "password",
+    "type": "password",
+    "value": "********"
+   },
+   {
+    "advanced": false,
+    "helpText": "Optional location to put downloads in, leave blank to use the default Aria2 location",
+    "isFloat": false,
+    "label": "Directory",
+    "name": "directory",
+    "order": 5,
+    "privacy": "normal",
+    "type": "textbox"
+   }
+  ],
+  "implementation": "Aria2",
+  "implementationName": "Aria2",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#aria2",
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "torrent",
+  "supportsCategories": false,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "DelugeSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Host",
+    "name": "host",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "localhost"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Port",
+    "name": "port",
+    "order": 1,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": 8112
+   },
+   {
+    "advanced": false,
+    "helpText": "Use secure connection when connection to Deluge",
+    "isFloat": false,
+    "label": "Use SSL",
+    "name": "useSsl",
+    "order": 2,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": true,
+    "helpText": "Adds a prefix to the deluge json url, see http://[host]:[port]/[urlBase]/json",
+    "isFloat": false,
+    "label": "URL Base",
+    "name": "urlBase",
+    "order": 3,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Password",
+    "name": "password",
+    "order": 4,
+    "privacy": "password",
+    "type": "password",
+    "value": "********"
+   },
+   {
+    "advanced": false,
+    "helpText": "Default fallback category if no mapped category exists for a release. Adding a category specific to Prowlarr avoids conflicts with unrelated non-Prowlarr downloads. Using a category is optional, but strongly recommended.",
+    "isFloat": false,
+    "label": "Default Category",
+    "name": "category",
+    "order": 5,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "prowlarr"
+   },
+   {
+    "advanced": false,
+    "helpText": "Priority to use when grabbing items",
+    "isFloat": false,
+    "label": "Priority",
+    "name": "priority",
+    "order": 6,
+    "privacy": "normal",
+    "selectOptions": [
+     {
+      "hint": "(0)",
+      "name": "Last",
+      "order": 0,
+      "value": 0
+     },
+     {
+      "hint": "(1)",
+      "name": "First",
+      "order": 1,
+      "value": 1
+     }
+    ],
+    "type": "select",
+    "value": 0
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Add Paused",
+    "name": "addPaused",
+    "order": 7,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   }
+  ],
+  "implementation": "Deluge",
+  "implementationName": "Deluge",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#deluge",
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "torrent",
+  "supportsCategories": true,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "DownloadStationSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Host",
+    "name": "host",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "127.0.0.1"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Port",
+    "name": "port",
+    "order": 1,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": 5000
+   },
+   {
+    "advanced": false,
+    "helpText": "Use secure connection when connection to Download Station",
+    "isFloat": false,
+    "label": "Use SSL",
+    "name": "useSsl",
+    "order": 2,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Username",
+    "name": "username",
+    "order": 3,
+    "privacy": "userName",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Password",
+    "name": "password",
+    "order": 4,
+    "privacy": "password",
+    "type": "password"
+   },
+   {
+    "advanced": false,
+    "helpText": "Default fallback category if no mapped category exists for a release. Adding a category specific to Prowlarr avoids conflicts with unrelated non-Prowlarr downloads. Using a category is optional, but strongly recommended.",
+    "isFloat": false,
+    "label": "Default Category",
+    "name": "category",
+    "order": 5,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "helpText": "Optional shared folder to put downloads into, leave blank to use the default Download Station location",
+    "isFloat": false,
+    "label": "Directory",
+    "name": "tvDirectory",
+    "order": 6,
+    "privacy": "normal",
+    "type": "textbox"
+   }
+  ],
+  "implementation": "TorrentDownloadStation",
+  "implementationName": "Download Station",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#torrentdownloadstation",
+  "message": {
+   "message": "Prowlarr is unable to connect to Download Station if 2-Factor Authentication is enabled on your DSM account",
+   "type": "warning"
+  },
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "torrent",
+  "supportsCategories": false,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "DownloadStationSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Host",
+    "name": "host",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "127.0.0.1"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Port",
+    "name": "port",
+    "order": 1,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": 5000
+   },
+   {
+    "advanced": false,
+    "helpText": "Use secure connection when connection to Download Station",
+    "isFloat": false,
+    "label": "Use SSL",
+    "name": "useSsl",
+    "order": 2,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Username",
+    "name": "username",
+    "order": 3,
+    "privacy": "userName",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Password",
+    "name": "password",
+    "order": 4,
+    "privacy": "password",
+    "type": "password"
+   },
+   {
+    "advanced": false,
+    "helpText": "Default fallback category if no mapped category exists for a release. Adding a category specific to Prowlarr avoids conflicts with unrelated non-Prowlarr downloads. Using a category is optional, but strongly recommended.",
+    "isFloat": false,
+    "label": "Default Category",
+    "name": "category",
+    "order": 5,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "helpText": "Optional shared folder to put downloads into, leave blank to use the default Download Station location",
+    "isFloat": false,
+    "label": "Directory",
+    "name": "tvDirectory",
+    "order": 6,
+    "privacy": "normal",
+    "type": "textbox"
+   }
+  ],
+  "implementation": "UsenetDownloadStation",
+  "implementationName": "Download Station",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#usenetdownloadstation",
+  "message": {
+   "message": "Prowlarr is unable to connect to Download Station if 2-Factor Authentication is enabled on your DSM account",
+   "type": "warning"
+  },
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "usenet",
+  "supportsCategories": false,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "FloodSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Host",
+    "name": "host",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "localhost"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Port",
+    "name": "port",
+    "order": 1,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": 3000
+   },
+   {
+    "advanced": false,
+    "helpText": "Use secure connection when connection to Flood",
+    "isFloat": false,
+    "label": "Use SSL",
+    "name": "useSsl",
+    "order": 2,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": false,
+    "helpText": "Adds a prefix to the Flood API, such as [protocol]://[host]:[port]/[urlBase]/api",
+    "isFloat": false,
+    "label": "URL Base",
+    "name": "urlBase",
+    "order": 3,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Username",
+    "name": "username",
+    "order": 4,
+    "privacy": "userName",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Password",
+    "name": "password",
+    "order": 5,
+    "privacy": "password",
+    "type": "password"
+   },
+   {
+    "advanced": false,
+    "helpText": "Manually specifies download destination, leave blank to use the default",
+    "isFloat": false,
+    "label": "Destination",
+    "name": "destination",
+    "order": 6,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "helpText": "Initial tags of a download. To be recognized, a download must have all initial tags. This avoids conflicts with unrelated downloads.",
+    "isFloat": false,
+    "label": "Tags",
+    "name": "tags",
+    "order": 7,
+    "privacy": "normal",
+    "type": "tag",
+    "value": [
+     "prowlarr"
+    ]
+   },
+   {
+    "advanced": true,
+    "helpText": "Adds properties of media as tags. Hints are examples.",
+    "isFloat": false,
+    "label": "Additional Tags",
+    "name": "additionalTags",
+    "order": 8,
+    "privacy": "normal",
+    "selectOptions": [
+     {
+      "hint": "Big Buck Bunny Series",
+      "name": "Collection",
+      "order": 7,
+      "value": 0
+     },
+     {
+      "hint": "Bluray-2160p",
+      "name": "Quality",
+      "order": 10,
+      "value": 1
+     },
+     {
+      "hint": "English",
+      "name": "Languages",
+      "order": 13,
+      "value": 2
+     },
+     {
+      "hint": "Example-Raws",
+      "name": "ReleaseGroup",
+      "order": 16,
+      "value": 3
+     },
+     {
+      "hint": "2020",
+      "name": "Year",
+      "order": 19,
+      "value": 4
+     },
+     {
+      "hint": "Torznab",
+      "name": "Indexer",
+      "order": 22,
+      "value": 5
+     },
+     {
+      "hint": "C-SPAN",
+      "name": "Studio",
+      "order": 25,
+      "value": 6
+     }
+    ],
+    "type": "select",
+    "value": []
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Add Paused",
+    "name": "addPaused",
+    "order": 9,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   }
+  ],
+  "implementation": "Flood",
+  "implementationName": "Flood",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#flood",
+  "message": {
+   "message": "Prowlarr is unable to remove torrents that have finished seeding when using Flood",
+   "type": "warning"
+  },
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "torrent",
+  "supportsCategories": true,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "FreeboxDownloadSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "helpText": "Hostname or host IP address of the Freebox, defaults to 'mafreebox.freebox.fr' (will only work if on same network)",
+    "isFloat": false,
+    "label": "Host",
+    "name": "host",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "mafreebox.freebox.fr"
+   },
+   {
+    "advanced": false,
+    "helpText": "Port used to access Freebox interface, defaults to '443'",
+    "isFloat": false,
+    "label": "Port",
+    "name": "port",
+    "order": 1,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": 443
+   },
+   {
+    "advanced": false,
+    "helpText": "Use secure connection when connection to Freebox API",
+    "isFloat": false,
+    "label": "Use SSL",
+    "name": "useSsl",
+    "order": 2,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": true
+   },
+   {
+    "advanced": true,
+    "helpText": "Define Freebox API base URL with API version, eg 'http://[host]:[port]/[api_base_url]/[api_version]/', defaults to '/api/v1/'",
+    "isFloat": false,
+    "label": "API URL",
+    "name": "apiUrl",
+    "order": 3,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "/api/v1/"
+   },
+   {
+    "advanced": false,
+    "helpText": "App ID given when creating access to Freebox API (ie 'app_id')",
+    "isFloat": false,
+    "label": "App ID",
+    "name": "appId",
+    "order": 4,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "helpText": "App token retrieved when creating access to Freebox API (ie 'app_token')",
+    "isFloat": false,
+    "label": "App Token",
+    "name": "appToken",
+    "order": 5,
+    "privacy": "password",
+    "type": "password"
+   },
+   {
+    "advanced": true,
+    "helpText": "Manually specifies download destination, leave blank to use the default",
+    "isFloat": false,
+    "label": "Destination",
+    "name": "destinationDirectory",
+    "order": 6,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "helpText": "Default fallback category if no mapped category exists for a release. Adding a category specific to Prowlarr avoids conflicts with unrelated non-Prowlarr downloads. Using a category is optional, but strongly recommended.",
+    "isFloat": false,
+    "label": "Default Category",
+    "name": "category",
+    "order": 7,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "helpText": "Priority to use when grabbing items",
+    "isFloat": false,
+    "label": "Priority",
+    "name": "priority",
+    "order": 8,
+    "privacy": "normal",
+    "selectOptions": [
+     {
+      "hint": "(0)",
+      "name": "Last",
+      "order": 0,
+      "value": 0
+     },
+     {
+      "hint": "(1)",
+      "name": "First",
+      "order": 1,
+      "value": 1
+     }
+    ],
+    "type": "select",
+    "value": 0
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Add Paused",
+    "name": "addPaused",
+    "order": 9,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   }
+  ],
+  "implementation": "TorrentFreeboxDownload",
+  "implementationName": "Freebox Download",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#torrentfreeboxdownload",
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "torrent",
+  "supportsCategories": true,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "HadoukenSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Host",
+    "name": "host",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "localhost"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Port",
+    "name": "port",
+    "order": 1,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": 7070
+   },
+   {
+    "advanced": false,
+    "helpText": "Use secure connection when connection to Hadouken",
+    "isFloat": false,
+    "label": "Use SSL",
+    "name": "useSsl",
+    "order": 2,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": true,
+    "helpText": "Adds a prefix to the Hadouken url, such as http://[host]:[port]/[urlBase]/api",
+    "isFloat": false,
+    "label": "URL Base",
+    "name": "urlBase",
+    "order": 3,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Username",
+    "name": "username",
+    "order": 4,
+    "privacy": "userName",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Password",
+    "name": "password",
+    "order": 5,
+    "privacy": "password",
+    "type": "password"
+   },
+   {
+    "advanced": false,
+    "helpText": "Default fallback category if no mapped category exists for a release. Adding a category specific to Prowlarr avoids conflicts with unrelated non-Prowlarr downloads. Using a category is optional, but strongly recommended.",
+    "isFloat": false,
+    "label": "Default Category",
+    "name": "category",
+    "order": 6,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "prowlarr"
+   }
+  ],
+  "implementation": "Hadouken",
+  "implementationName": "Hadouken",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#hadouken",
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "torrent",
+  "supportsCategories": true,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "NzbgetSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Host",
+    "name": "host",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "localhost"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Port",
+    "name": "port",
+    "order": 1,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": 6789
+   },
+   {
+    "advanced": false,
+    "helpText": "Use secure connection when connection to NZBGet",
+    "isFloat": false,
+    "label": "Use SSL",
+    "name": "useSsl",
+    "order": 2,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": true,
+    "helpText": "Adds a prefix to the NZBGet url, such as http://[host]:[port]/[urlBase]/jsonrpc",
+    "isFloat": false,
+    "label": "URL Base",
+    "name": "urlBase",
+    "order": 3,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Username",
+    "name": "username",
+    "order": 4,
+    "privacy": "userName",
+    "type": "textbox",
+    "value": "nzbget"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Password",
+    "name": "password",
+    "order": 5,
+    "privacy": "password",
+    "type": "password",
+    "value": "********"
+   },
+   {
+    "advanced": false,
+    "helpText": "Default fallback category if no mapped category exists for a release. Adding a category specific to Prowlarr avoids conflicts with unrelated non-Prowlarr downloads. Using a category is optional, but strongly recommended.",
+    "isFloat": false,
+    "label": "Default Category",
+    "name": "category",
+    "order": 6,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "Prowlarr"
+   },
+   {
+    "advanced": false,
+    "helpText": "Priority to use when grabbing items",
+    "isFloat": false,
+    "label": "Priority",
+    "name": "priority",
+    "order": 7,
+    "privacy": "normal",
+    "selectOptions": [
+     {
+      "hint": "(-100)",
+      "name": "VeryLow",
+      "order": -100,
+      "value": -100
+     },
+     {
+      "hint": "(-50)",
+      "name": "Low",
+      "order": -50,
+      "value": -50
+     },
+     {
+      "hint": "(0)",
+      "name": "Normal",
+      "order": 0,
+      "value": 0
+     },
+     {
+      "hint": "(50)",
+      "name": "High",
+      "order": 50,
+      "value": 50
+     },
+     {
+      "hint": "(100)",
+      "name": "VeryHigh",
+      "order": 100,
+      "value": 100
+     },
+     {
+      "hint": "(900)",
+      "name": "Force",
+      "order": 900,
+      "value": 900
+     }
+    ],
+    "type": "select",
+    "value": 0
+   },
+   {
+    "advanced": false,
+    "helpText": "This option requires at least NzbGet version 16.0",
+    "isFloat": false,
+    "label": "Add Paused",
+    "name": "addPaused",
+    "order": 8,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   }
+  ],
+  "implementation": "Nzbget",
+  "implementationName": "NZBGet",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#nzbget",
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "usenet",
+  "supportsCategories": true,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "NzbVortexSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Host",
+    "name": "host",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "localhost"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Port",
+    "name": "port",
+    "order": 1,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": 4321
+   },
+   {
+    "advanced": true,
+    "helpText": "Adds a prefix to the NZBVortex url, such as http://[host]:[port]/[urlBase]/api",
+    "isFloat": false,
+    "label": "URL Base",
+    "name": "urlBase",
+    "order": 2,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "API Key",
+    "name": "apiKey",
+    "order": 3,
+    "privacy": "apiKey",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "helpText": "Default fallback category if no mapped category exists for a release. Adding a category specific to Prowlarr avoids conflicts with unrelated non-Prowlarr downloads. Using a category is optional, but strongly recommended.",
+    "isFloat": false,
+    "label": "Default Category",
+    "name": "category",
+    "order": 4,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "Prowlarr"
+   },
+   {
+    "advanced": false,
+    "helpText": "Priority to use when grabbing items",
+    "isFloat": false,
+    "label": "Priority",
+    "name": "priority",
+    "order": 5,
+    "privacy": "normal",
+    "selectOptions": [
+     {
+      "hint": "(-1)",
+      "name": "Low",
+      "order": -1,
+      "value": -1
+     },
+     {
+      "hint": "(0)",
+      "name": "Normal",
+      "order": 0,
+      "value": 0
+     },
+     {
+      "hint": "(1)",
+      "name": "High",
+      "order": 1,
+      "value": 1
+     }
+    ],
+    "type": "select",
+    "value": 0
+   }
+  ],
+  "implementation": "NzbVortex",
+  "implementationName": "NZBVortex",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#nzbvortex",
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "usenet",
+  "supportsCategories": true,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "PneumaticSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "helpText": "This folder will need to be reachable from XBMC",
+    "isFloat": false,
+    "label": "Nzb Folder",
+    "name": "nzbFolder",
+    "order": 0,
+    "privacy": "normal",
+    "type": "path"
+   },
+   {
+    "advanced": false,
+    "helpText": ".strm files in this folder will be import by drone",
+    "isFloat": false,
+    "label": "Strm Folder",
+    "name": "strmFolder",
+    "order": 1,
+    "privacy": "normal",
+    "type": "path"
+   }
+  ],
+  "implementation": "Pneumatic",
+  "implementationName": "Pneumatic",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#pneumatic",
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "usenet",
+  "supportsCategories": false,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "QBittorrentSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Host",
+    "name": "host",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "localhost"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Port",
+    "name": "port",
+    "order": 1,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": 8080
+   },
+   {
+    "advanced": false,
+    "helpText": "Use a secure connection. See Options -> Web UI -> 'Use HTTPS instead of HTTP' in qBittorrent.",
+    "isFloat": false,
+    "label": "Use SSL",
+    "name": "useSsl",
+    "order": 2,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": true,
+    "helpText": "Adds a prefix to the qBittorrent url, such as http://[host]:[port]/[urlBase]/api",
+    "isFloat": false,
+    "label": "URL Base",
+    "name": "urlBase",
+    "order": 3,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "API Key",
+    "name": "apiKey",
+    "order": 4,
+    "privacy": "apiKey",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Username",
+    "name": "username",
+    "order": 5,
+    "privacy": "userName",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Password",
+    "name": "password",
+    "order": 6,
+    "privacy": "password",
+    "type": "password"
+   },
+   {
+    "advanced": false,
+    "helpText": "Default fallback category if no mapped category exists for a release. Adding a category specific to Prowlarr avoids conflicts with unrelated non-Prowlarr downloads. Using a category is optional, but strongly recommended.",
+    "isFloat": false,
+    "label": "Default Category",
+    "name": "category",
+    "order": 7,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "prowlarr"
+   },
+   {
+    "advanced": false,
+    "helpText": "Priority to use when grabbing items",
+    "isFloat": false,
+    "label": "Priority",
+    "name": "priority",
+    "order": 8,
+    "privacy": "normal",
+    "selectOptions": [
+     {
+      "hint": "(0)",
+      "name": "Last",
+      "order": 0,
+      "value": 0
+     },
+     {
+      "hint": "(1)",
+      "name": "First",
+      "order": 1,
+      "value": 1
+     }
+    ],
+    "type": "select",
+    "value": 0
+   },
+   {
+    "advanced": false,
+    "helpText": "Initial state for torrents added to qBittorrent. Note that Forced Torrents do not abide by seed restrictions",
+    "isFloat": false,
+    "label": "Initial State",
+    "name": "initialState",
+    "order": 9,
+    "privacy": "normal",
+    "selectOptions": [
+     {
+      "hint": "(0)",
+      "name": "Started",
+      "order": 7,
+      "value": 0
+     },
+     {
+      "hint": "(1)",
+      "name": "Force Started",
+      "order": 10,
+      "value": 1
+     },
+     {
+      "hint": "(2)",
+      "name": "Stopped",
+      "order": 13,
+      "value": 2
+     }
+    ],
+    "type": "select",
+    "value": 0
+   },
+   {
+    "advanced": false,
+    "helpText": "Download in sequential order (qBittorrent 4.1.0+)",
+    "isFloat": false,
+    "label": "Sequential Order",
+    "name": "sequentialOrder",
+    "order": 10,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": false,
+    "helpText": "Download first and last pieces first (qBittorrent 4.1.0+)",
+    "isFloat": false,
+    "label": "First and Last First",
+    "name": "firstAndLast",
+    "order": 11,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": false,
+    "helpText": "Whether to use qBittorrent's configured content layout, the original layout from the torrent or always create a subfolder (qBittorrent 4.3.2+)",
+    "isFloat": false,
+    "label": "Content Layout",
+    "name": "contentLayout",
+    "order": 12,
+    "privacy": "normal",
+    "selectOptions": [
+     {
+      "hint": "(0)",
+      "name": "Default",
+      "order": 0,
+      "value": 0
+     },
+     {
+      "hint": "(1)",
+      "name": "Original",
+      "order": 1,
+      "value": 1
+     },
+     {
+      "hint": "(2)",
+      "name": "Subfolder",
+      "order": 2,
+      "value": 2
+     }
+    ],
+    "type": "select",
+    "value": 0
+   }
+  ],
+  "implementation": "QBittorrent",
+  "implementationName": "qBittorrent",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#qbittorrent",
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "torrent",
+  "supportsCategories": true,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "RTorrentSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Host",
+    "name": "host",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "localhost"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Port",
+    "name": "port",
+    "order": 1,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": 8080
+   },
+   {
+    "advanced": false,
+    "helpText": "Use secure connection when connection to rTorrent",
+    "isFloat": false,
+    "label": "Use SSL",
+    "name": "useSsl",
+    "order": 2,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": false,
+    "helpText": "Path to the XMLRPC endpoint, see http(s)://[host]:[port]/[urlPath]. This is usually RPC2 or [path to ruTorrent]/plugins/rpc/rpc.php when using ruTorrent.",
+    "isFloat": false,
+    "label": "Url Path",
+    "name": "urlBase",
+    "order": 3,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "RPC2"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Username",
+    "name": "username",
+    "order": 4,
+    "privacy": "userName",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Password",
+    "name": "password",
+    "order": 5,
+    "privacy": "password",
+    "type": "password"
+   },
+   {
+    "advanced": false,
+    "helpText": "Default fallback category if no mapped category exists for a release. Adding a category specific to Prowlarr avoids conflicts with unrelated non-Prowlarr downloads. Using a category is optional, but strongly recommended.",
+    "isFloat": false,
+    "label": "Default Category",
+    "name": "category",
+    "order": 6,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "prowlarr"
+   },
+   {
+    "advanced": true,
+    "helpText": "Optional location to put downloads in, leave blank to use the default rTorrent location",
+    "isFloat": false,
+    "label": "Directory",
+    "name": "directory",
+    "order": 7,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "helpText": "Priority to use when grabbing items",
+    "isFloat": false,
+    "label": "Priority",
+    "name": "priority",
+    "order": 8,
+    "privacy": "normal",
+    "selectOptions": [
+     {
+      "hint": "(0)",
+      "name": "DoNotDownload",
+      "order": 0,
+      "value": 0
+     },
+     {
+      "hint": "(1)",
+      "name": "Low",
+      "order": 1,
+      "value": 1
+     },
+     {
+      "hint": "(2)",
+      "name": "Normal",
+      "order": 2,
+      "value": 2
+     },
+     {
+      "hint": "(3)",
+      "name": "High",
+      "order": 3,
+      "value": 3
+     }
+    ],
+    "type": "select",
+    "value": 2
+   },
+   {
+    "advanced": false,
+    "helpText": "Enabling will add torrents and magnets to rTorrent in a stopped state. This may break magnet files.",
+    "isFloat": false,
+    "label": "Add Stopped",
+    "name": "addStopped",
+    "order": 9,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   }
+  ],
+  "implementation": "RTorrent",
+  "implementationName": "rTorrent",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#rtorrent",
+  "message": {
+   "message": "Prowlarr is unable to remove torrents that have finished seeding when using rTorrent",
+   "type": "warning"
+  },
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "torrent",
+  "supportsCategories": true,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "SabnzbdSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Host",
+    "name": "host",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "localhost"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Port",
+    "name": "port",
+    "order": 1,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": 8080
+   },
+   {
+    "advanced": false,
+    "helpText": "Use secure connection when connection to Sabnzbd",
+    "isFloat": false,
+    "label": "Use SSL",
+    "name": "useSsl",
+    "order": 2,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": true,
+    "helpText": "Adds a prefix to the Sabnzbd url, such as http://[host]:[port]/[urlBase]/api",
+    "isFloat": false,
+    "label": "URL Base",
+    "name": "urlBase",
+    "order": 3,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "API Key",
+    "name": "apiKey",
+    "order": 4,
+    "privacy": "apiKey",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Username",
+    "name": "username",
+    "order": 5,
+    "privacy": "userName",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Password",
+    "name": "password",
+    "order": 6,
+    "privacy": "password",
+    "type": "password"
+   },
+   {
+    "advanced": false,
+    "helpText": "Default fallback category if no mapped category exists for a release. Adding a category specific to Prowlarr avoids conflicts with unrelated non-Prowlarr downloads. Using a category is optional, but strongly recommended.",
+    "isFloat": false,
+    "label": "Default Category",
+    "name": "category",
+    "order": 7,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "prowlarr"
+   },
+   {
+    "advanced": false,
+    "helpText": "Priority to use when grabbing items",
+    "isFloat": false,
+    "label": "Priority",
+    "name": "priority",
+    "order": 8,
+    "privacy": "normal",
+    "selectOptions": [
+     {
+      "hint": "(-100)",
+      "name": "Default",
+      "order": -100,
+      "value": -100
+     },
+     {
+      "hint": "(-2)",
+      "name": "Paused",
+      "order": -2,
+      "value": -2
+     },
+     {
+      "hint": "(-1)",
+      "name": "Low",
+      "order": -1,
+      "value": -1
+     },
+     {
+      "hint": "(0)",
+      "name": "Normal",
+      "order": 0,
+      "value": 0
+     },
+     {
+      "hint": "(1)",
+      "name": "High",
+      "order": 1,
+      "value": 1
+     },
+     {
+      "hint": "(2)",
+      "name": "Force",
+      "order": 2,
+      "value": 2
+     }
+    ],
+    "type": "select",
+    "value": -100
+   }
+  ],
+  "implementation": "Sabnzbd",
+  "implementationName": "SABnzbd",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#sabnzbd",
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "usenet",
+  "supportsCategories": true,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "TorrentBlackholeSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "helpText": "Folder in which Prowlarr will store the .torrent file",
+    "isFloat": false,
+    "label": "Torrent Folder",
+    "name": "torrentFolder",
+    "order": 0,
+    "privacy": "normal",
+    "type": "path"
+   },
+   {
+    "advanced": false,
+    "helpText": "Save the magnet link if no .torrent file is available (only useful if the download client supports magnets saved to a file)",
+    "isFloat": false,
+    "label": "Save Magnet Files",
+    "name": "saveMagnetFiles",
+    "order": 1,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": false,
+    "helpText": "Extension to use for magnet links, defaults to '.magnet'",
+    "isFloat": false,
+    "label": "Save Magnet Files Extension",
+    "name": "magnetFileExtension",
+    "order": 2,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": ".magnet"
+   }
+  ],
+  "implementation": "TorrentBlackhole",
+  "implementationName": "Torrent Blackhole",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#torrentblackhole",
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "torrent",
+  "supportsCategories": false,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "TransmissionSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Host",
+    "name": "host",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "localhost"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Port",
+    "name": "port",
+    "order": 1,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": 9091
+   },
+   {
+    "advanced": false,
+    "helpText": "Use secure connection when connection to Transmission",
+    "isFloat": false,
+    "label": "Use SSL",
+    "name": "useSsl",
+    "order": 2,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": true,
+    "helpText": "Adds a prefix to the Transmission rpc url, eg http://[host]:[port]/[urlBase]/rpc, defaults to '/transmission/'",
+    "isFloat": false,
+    "label": "URL Base",
+    "name": "urlBase",
+    "order": 3,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "/transmission/"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Username",
+    "name": "username",
+    "order": 4,
+    "privacy": "userName",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Password",
+    "name": "password",
+    "order": 5,
+    "privacy": "password",
+    "type": "password"
+   },
+   {
+    "advanced": false,
+    "helpText": "Default fallback category if no mapped category exists for a release. Adding a category specific to Prowlarr avoids conflicts with unrelated non-Prowlarr downloads. Using a category is optional, but strongly recommended. Creates a [category] subdirectory in the output directory.",
+    "isFloat": false,
+    "label": "Default Category",
+    "name": "category",
+    "order": 6,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": true,
+    "helpText": "Optional location to put downloads in, leave blank to use the default Transmission location",
+    "isFloat": false,
+    "label": "Directory",
+    "name": "directory",
+    "order": 7,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "helpText": "Priority to use when grabbing items",
+    "isFloat": false,
+    "label": "Priority",
+    "name": "priority",
+    "order": 8,
+    "privacy": "normal",
+    "selectOptions": [
+     {
+      "hint": "(0)",
+      "name": "Last",
+      "order": 0,
+      "value": 0
+     },
+     {
+      "hint": "(1)",
+      "name": "First",
+      "order": 1,
+      "value": 1
+     }
+    ],
+    "type": "select",
+    "value": 0
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Add Paused",
+    "name": "addPaused",
+    "order": 9,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   }
+  ],
+  "implementation": "Transmission",
+  "implementationName": "Transmission",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#transmission",
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "torrent",
+  "supportsCategories": true,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "UsenetBlackholeSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "helpText": "Folder in which Prowlarr will store the .nzb file",
+    "isFloat": false,
+    "label": "Nzb Folder",
+    "name": "nzbFolder",
+    "order": 0,
+    "privacy": "normal",
+    "type": "path"
+   }
+  ],
+  "implementation": "UsenetBlackhole",
+  "implementationName": "Usenet Blackhole",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#usenetblackhole",
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "usenet",
+  "supportsCategories": false,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "UTorrentSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Host",
+    "name": "host",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "localhost"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Port",
+    "name": "port",
+    "order": 1,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": 8080
+   },
+   {
+    "advanced": false,
+    "helpText": "Use secure connection when connection to uTorrent",
+    "isFloat": false,
+    "label": "Use SSL",
+    "name": "useSsl",
+    "order": 2,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": true,
+    "helpText": "Adds a prefix to the uTorrent url, such as http://[host]:[port]/[urlBase]/api",
+    "isFloat": false,
+    "label": "URL Base",
+    "name": "urlBase",
+    "order": 3,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Username",
+    "name": "username",
+    "order": 4,
+    "privacy": "userName",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Password",
+    "name": "password",
+    "order": 5,
+    "privacy": "password",
+    "type": "password"
+   },
+   {
+    "advanced": false,
+    "helpText": "Default fallback category if no mapped category exists for a release. Adding a category specific to Prowlarr avoids conflicts with unrelated non-Prowlarr downloads. Using a category is optional, but strongly recommended.",
+    "isFloat": false,
+    "label": "Default Category",
+    "name": "category",
+    "order": 6,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "prowlarr"
+   },
+   {
+    "advanced": false,
+    "helpText": "Priority to use when grabbing items",
+    "isFloat": false,
+    "label": "Priority",
+    "name": "priority",
+    "order": 7,
+    "privacy": "normal",
+    "selectOptions": [
+     {
+      "hint": "(0)",
+      "name": "Last",
+      "order": 0,
+      "value": 0
+     },
+     {
+      "hint": "(1)",
+      "name": "First",
+      "order": 1,
+      "value": 1
+     }
+    ],
+    "type": "select",
+    "value": 0
+   },
+   {
+    "advanced": false,
+    "helpText": "Initial state for torrents added to uTorrent",
+    "isFloat": false,
+    "label": "Initial State",
+    "name": "intialState",
+    "order": 8,
+    "privacy": "normal",
+    "selectOptions": [
+     {
+      "hint": "(0)",
+      "name": "Start",
+      "order": 0,
+      "value": 0
+     },
+     {
+      "hint": "(1)",
+      "name": "ForceStart",
+      "order": 1,
+      "value": 1
+     },
+     {
+      "hint": "(2)",
+      "name": "Pause",
+      "order": 2,
+      "value": 2
+     },
+     {
+      "hint": "(3)",
+      "name": "Stop",
+      "order": 3,
+      "value": 3
+     }
+    ],
+    "type": "select",
+    "value": 0
+   }
+  ],
+  "implementation": "UTorrent",
+  "implementationName": "uTorrent",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#utorrent",
+  "message": {
+   "message": "uTorrent has a history of including cryptominers, malware and ads, we strongly encourage you to choose a different client.",
+   "type": "warning"
+  },
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "torrent",
+  "supportsCategories": true,
+  "tags": []
+ },
+ {
+  "categories": [],
+  "configContract": "TransmissionSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Host",
+    "name": "host",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "localhost"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Port",
+    "name": "port",
+    "order": 1,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": 9091
+   },
+   {
+    "advanced": false,
+    "helpText": "Use secure connection when connection to Transmission",
+    "isFloat": false,
+    "label": "Use SSL",
+    "name": "useSsl",
+    "order": 2,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   },
+   {
+    "advanced": true,
+    "helpText": "Adds a prefix to the Transmission rpc url, eg http://[host]:[port]/[urlBase]/rpc, defaults to '/transmission/'",
+    "isFloat": false,
+    "label": "URL Base",
+    "name": "urlBase",
+    "order": 3,
+    "privacy": "normal",
+    "type": "textbox",
+    "value": "/transmission/"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Username",
+    "name": "username",
+    "order": 4,
+    "privacy": "userName",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Password",
+    "name": "password",
+    "order": 5,
+    "privacy": "password",
+    "type": "password"
+   },
+   {
+    "advanced": false,
+    "helpText": "Default fallback category if no mapped category exists for a release. Adding a category specific to Prowlarr avoids conflicts with unrelated non-Prowlarr downloads. Using a category is optional, but strongly recommended. Creates a [category] subdirectory in the output directory.",
+    "isFloat": false,
+    "label": "Default Category",
+    "name": "category",
+    "order": 6,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": true,
+    "helpText": "Optional location to put downloads in, leave blank to use the default Transmission location",
+    "isFloat": false,
+    "label": "Directory",
+    "name": "directory",
+    "order": 7,
+    "privacy": "normal",
+    "type": "textbox"
+   },
+   {
+    "advanced": false,
+    "helpText": "Priority to use when grabbing items",
+    "isFloat": false,
+    "label": "Priority",
+    "name": "priority",
+    "order": 8,
+    "privacy": "normal",
+    "selectOptions": [
+     {
+      "hint": "(0)",
+      "name": "Last",
+      "order": 0,
+      "value": 0
+     },
+     {
+      "hint": "(1)",
+      "name": "First",
+      "order": 1,
+      "value": 1
+     }
+    ],
+    "type": "select",
+    "value": 0
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Add Paused",
+    "name": "addPaused",
+    "order": 9,
+    "privacy": "normal",
+    "type": "checkbox",
+    "value": false
+   }
+  ],
+  "implementation": "Vuze",
+  "implementationName": "Vuze",
+  "infoLink": "https://wiki.servarr.com/prowlarr/supported#vuze",
+  "name": "",
+  "presets": [],
+  "priority": 1,
+  "protocol": "torrent",
+  "supportsCategories": false,
+  "tags": []
+ }
+]
