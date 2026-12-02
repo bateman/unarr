@@ -206,10 +206,6 @@ impl CapabilitiesCategories {
         &self.tree
     }
 
-    pub fn into_tree(self) -> Vec<IndexerCategory> {
-        self.tree
-    }
-
     /// `AddTorznabCategoryTree`.
     fn add_to_tree(&mut self, category: &IndexerCategory) {
         if is_parent(category.id) {

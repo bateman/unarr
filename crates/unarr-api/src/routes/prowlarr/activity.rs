@@ -13,7 +13,7 @@ use unarr_core::store;
 use unarr_core::store::prowlarr::{HistoryEventType, HistoryFilter, HistoryRow};
 use unarr_core::time;
 
-use crate::error::{ApiError, ApiResult};
+use crate::error::ApiResult;
 use crate::query::Params;
 use crate::resources::PagingResource;
 use crate::state::AppState;
@@ -37,34 +37,35 @@ pub fn history_resource(h: &HistoryRow) -> Value {
     Value::Object(out)
 }
 
-fn event_types(params: &Params) -> ApiResult<Vec<i64>> {
-    params
-        .all("eventType")
-        .into_iter()
-        .flat_map(|v| v.split(','))
-        .filter(|v| !v.trim().is_empty())
-        .map(|v| {
-            HistoryEventType::parse(v)
-                .map(HistoryEventType::number)
-                .ok_or_else(|| ApiError::BadRequest(format!("The value '{v}' is not valid.")))
-        })
-        .collect()
-}
+/// `HistoryEventType`'s names, by number, as ASP.NET binds the enum.
+const EVENT_TYPES: &[&str] = &[
+    "unknown",
+    "releaseGrabbed",
+    "indexerQuery",
+    "indexerRss",
+    "indexerAuth",
+    "indexerInfo",
+];
 
 /// `GET /history`: a page by date, newest first unless asked otherwise.
 pub async fn history(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<PagingResource<Value>>> {
     let p = Params::from_uri(&uri);
     let mut b = crate::query::Binder::new(&p, state.personality());
     let paging = b.paging(&["date"], "date");
+    // `[FromQuery(Name = "eventType")] int[] eventTypes, bool? successful,
+    // string downloadId, [FromQuery] int[] indexerIds`.
+    let event_types = b.ints("eventType");
+    let successful = b.nullable_bool("successful");
+    let indexer_ids = b.ints("indexerIds");
     b.finish()?;
     let filter = HistoryFilter {
-        event_types: event_types(&p)?,
-        successful: p.get("successful").and_then(|v| v.parse::<bool>().ok()),
+        event_types,
+        successful,
         download_id: p
             .get("downloadId")
             .filter(|v| !v.trim().is_empty())
             .map(str::to_string),
-        indexer_ids: p.ints("indexerIds"),
+        indexer_ids,
     };
     let descending = paging.descending;
     let (offset, limit) = (paging.offset(), paging.page_size);
@@ -80,7 +81,9 @@ pub async fn history(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<
 pub async fn history_since(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<Vec<Value>>> {
     let p = Params::from_uri(&uri);
     let since = p.time("date").unwrap_or(DateTime::<Utc>::MIN_UTC);
-    let event = event_types(&p)?.into_iter().next();
+    let mut b = crate::query::Binder::new(&p, state.personality());
+    let event = b.enum_value("eventType", EVENT_TYPES);
+    b.finish()?;
     let rows = state
         .db()
         .call(move |c| store::prowlarr::history_since(c, since, event))
@@ -91,9 +94,11 @@ pub async fn history_since(State(state): State<AppState>, uri: Uri) -> ApiResult
 /// `GET /history/indexer?indexerId=&eventType=&limit=`.
 pub async fn history_indexer(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<Vec<Value>>> {
     let p = Params::from_uri(&uri);
-    let indexer = p.i64("indexerId").unwrap_or(0);
-    let event = event_types(&p)?.into_iter().next();
-    let limit = p.i64("limit");
+    let mut b = crate::query::Binder::new(&p, state.personality());
+    let indexer = b.int("indexerId").unwrap_or(0);
+    let event = b.enum_value("eventType", EVENT_TYPES);
+    let limit = b.int("limit");
+    b.finish()?;
     let rows = state
         .db()
         .call(move |c| store::prowlarr::history_of_indexer(c, indexer, event, limit))
@@ -152,7 +157,6 @@ pub async fn indexer_stats(State(state): State<AppState>, uri: Uri) -> ApiResult
         .db()
         .call(|c| store::providers::list_providers(c, ProviderKind::Indexer))
         .await?;
-    let definitions = state.prowlarr_definitions();
     let mut ids: Vec<i64> = indexers.iter().map(|i| i.id).collect();
     if let Some(protocols) = p.get("protocols").filter(|v| !v.trim().is_empty()) {
         // `Enum.TryParse` of each, a name that is no protocol being Unknown.
@@ -171,12 +175,13 @@ pub async fn indexer_stats(State(state): State<AppState>, uri: Uri) -> ApiResult
                 }
             })
             .collect();
-        ids.retain(|id| {
-            indexers
-                .iter()
-                .find(|i| i.id == *id)
-                .is_some_and(|i| wanted.contains(&definitions.protocol_of(i)))
-        });
+        // Every indexer's resource built once, off the async workers.
+        let definitions = state.prowlarr_definitions();
+        let all = indexers.clone();
+        let protocols = tokio::task::spawn_blocking(move || definitions.protocols(&all))
+            .await
+            .map_err(anyhow::Error::from)?;
+        ids.retain(|id| protocols.get(id).is_some_and(|p| wanted.contains(p)));
     }
     if let Some(tags) = p.get("tags").filter(|v| !v.trim().is_empty()) {
         let tags: Vec<i64> = tags.split(',').filter_map(|t| t.trim().parse().ok()).collect();

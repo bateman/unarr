@@ -248,3 +248,23 @@ fn embedded_definitions_are_the_folders() {
         dir.read("thepiratebay").unwrap()
     );
 }
+
+/// A `Definitions` folder that lacks files (an import interrupted while it
+/// copied them, a folder the original never filled): what it lacks comes
+/// from the built-in copy, so no indexer loses its definition.
+#[test]
+fn a_folder_that_lacks_a_definition_falls_back_to_the_built_in_copy() {
+    if definitions().is_none() {
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("unarr-prowlarr-partial-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::copy(definitions_dir().join("eztv.yml"), dir.join("eztv.yml")).unwrap();
+    let partial = Definitions::from_dir(&dir);
+    let builtin = Definitions::embedded();
+    assert_eq!(partial.files(), builtin.files());
+    assert!(partial.load("thepiratebay").is_ok());
+    assert!(partial.load("eztv").is_ok());
+    assert!(partial.load("no-such-definition").is_err());
+    std::fs::remove_dir_all(&dir).unwrap();
+}

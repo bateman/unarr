@@ -121,6 +121,22 @@ class ProwlarrAllowlist(unittest.TestCase):
         self.assertRegex(key, r"^[0-9a-f]{32}$")
         self.assertNotEqual(key, "0f0e0d0c0b0a09080706050403020100")
 
+    def test_a_public_base_url_keeps_no_account(self):
+        con = database()
+        secret_key = "f00dfeedcafe0123456789abcdef0123"
+        settings = {"baseUrl": f"https://someone:hunter2-longer@api.nzbgeek.info/feed/{secret_key}x/?apikey={secret_key}",
+                    "apiPath": "/api"}
+        con.execute("UPDATE Indexers SET Settings=? WHERE Id=1", (json.dumps(settings),))
+        anon = anonymize.ProwlarrAnonymizer(con, {"api.nzbgeek.info"})
+        anon.run()
+        url = json.loads(con.execute("SELECT Settings FROM Indexers WHERE Id=1").fetchone()[0])["baseUrl"]
+        self.assertTrue(url.startswith("https://api.nzbgeek.info/feed/"), url)
+        for gone in ("someone", "hunter2", "?", secret_key):
+            self.assertNotIn(gone, url)
+        self.assertIn("hunter2-longer", anon.secrets)
+        self.assertIn(secret_key, anon.secrets)
+        self.assertEqual(anon.verify({}), [])
+
     def test_the_scan_refuses_a_value_left_behind(self):
         self.con.execute("UPDATE Indexers SET Name=? WHERE Id=3", (TRACKER_PASSWORD,))
         leaked = self.anon.verify({})

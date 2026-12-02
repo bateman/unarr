@@ -50,6 +50,12 @@ fn mode(name: &str) -> Mode {
         ]),
         "session-initialize-json" => Mode::Exact(&["userHash", "analytics"]),
         "noauth-initialize-json" | "noauth-ui-root" | "noauth-login" => Mode::Html,
+        // A refused query: the trace id is the request's.
+        "history-successful-invalid"
+        | "history-event-type-name"
+        | "history-indexer-ids-invalid"
+        | "history-since-event-undefined"
+        | "history-indexer-limit-invalid" => Mode::Exact(&["traceId"]),
         // The original's exception names its stack.
         n if n.ends_with("-404") => Mode::Exact(&["description"]),
         // The scheduled tasks' clocks are the recording's start.

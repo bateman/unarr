@@ -4,6 +4,7 @@
 //! and the resources of `GET /indexer` made from them
 //! (`unarr_core::prowlarr::indexers`).
 
+use std::collections::HashMap;
 use std::path::Path;
 use std::sync::Arc;
 
@@ -37,16 +38,6 @@ impl Catalogue {
         Catalogue(Arc::new(definitions))
     }
 
-    pub fn definitions(&self) -> &Definitions {
-        &self.0
-    }
-
-    /// An indexer as `GET /indexer` lists it; `None` for an implementation
-    /// Unarr does not know.
-    pub fn resource(&self, p: &Provider) -> Option<Value> {
-        indexers::resources(&self.0, &[row(p)]).into_iter().next()
-    }
-
     /// An indexer as `GET /indexer/{id}` shows it; `None` for a Cardigann
     /// indexer whose definition is missing.
     pub fn resource_by_id(&self, p: &Provider) -> Option<Value> {
@@ -64,11 +55,16 @@ impl Catalogue {
         indexers::schema(&self.0)
     }
 
-    /// The protocol of an indexer, as its resource gives it.
-    pub fn protocol_of(&self, p: &Provider) -> Protocol {
-        self.resource(p)
-            .and_then(|r| r["protocol"].as_str().and_then(Protocol::parse))
-            .unwrap_or(Protocol::Unknown)
+    /// Each indexer's protocol, as its resource gives it, built once for
+    /// all of them.
+    pub fn protocols(&self, all: &[Provider]) -> HashMap<i64, Protocol> {
+        self.resources(all)
+            .iter()
+            .filter_map(|r| {
+                let protocol = r["protocol"].as_str().and_then(Protocol::parse)?;
+                Some((r["id"].as_i64()?, protocol))
+            })
+            .collect()
     }
 
     /// `GET /indexer/categories`.

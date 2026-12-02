@@ -100,7 +100,11 @@ pub async fn list(State(state): State<AppState>) -> ApiResult<Json<Vec<Value>>> 
         .db()
         .call(|conn| store::providers::list_providers(conn, ProviderKind::Indexer))
         .await?;
-    Ok(Json(state.prowlarr_definitions().resources(&indexers)))
+    let definitions = state.prowlarr_definitions();
+    let resources = tokio::task::spawn_blocking(move || definitions.resources(&indexers))
+        .await
+        .map_err(anyhow::Error::from)?;
+    Ok(Json(resources))
 }
 
 /// `GET /indexer/{id}`: a Cardigann indexer whose definition is missing is
@@ -112,8 +116,9 @@ pub async fn get(State(state): State<AppState>, Path(id): Path<i64>) -> ApiResul
         .await?
         .ok_or_else(|| not_found(ProviderKind::Indexer, id))?;
     let definitions = state.prowlarr_definitions();
-    definitions
-        .resource_by_id(&p)
+    tokio::task::spawn_blocking(move || definitions.resource_by_id(&p))
+        .await
+        .map_err(anyhow::Error::from)?
         .map(Json)
         .ok_or_else(|| not_found(ProviderKind::Indexer, id))
 }

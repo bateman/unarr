@@ -14,7 +14,6 @@
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex, Weak};
 
 use yaml_rust2::parser::{Event, MarkedEventReceiver, Parser};
 use yaml_rust2::scanner::{Marker, TScalarStyle};
@@ -164,21 +163,22 @@ enum Source {
     Embedded,
 }
 
-/// Where the definitions come from, and the definitions callers hold.
+/// Where the definitions come from.
 #[derive(Debug)]
 pub struct Definitions {
     source: Source,
-    shared: Mutex<HashMap<String, Weak<CardigannDefinition>>>,
 }
 
 impl Definitions {
     /// The definitions in a folder, as the original reads its
     /// `Definitions` folder: the `.yml` files at its top level, then those
-    /// of its `Custom` folder.
+    /// of its `Custom` folder; a definition the folder lacks is the built-in
+    /// copy's, as the original fetches from its server a definition its
+    /// folder lacks. A folder an import left half-copied, or one the
+    /// original never filled, does not lose an indexer.
     pub fn from_dir(dir: impl Into<PathBuf>) -> Definitions {
         Definitions {
             source: Source::Dir(dir.into()),
-            shared: Mutex::new(HashMap::new()),
         }
     }
 
@@ -186,40 +186,32 @@ impl Definitions {
     pub fn embedded() -> Definitions {
         Definitions {
             source: Source::Embedded,
-            shared: Mutex::new(HashMap::new()),
         }
     }
 
     /// The definition files, by key (file name without `.yml`), each
-    /// once: the main folder's sorted by name, then `Custom`'s. The
+    /// once: the main folder's with the built-in ones it lacks, sorted by
+    /// name, then `Custom`'s. The
     /// original lists them in the order the file system gives; a file
     /// whose key is already listed is left out, as the original leaves out
     /// a duplicate (a duplicate indexer name is left out by
     /// [`Definitions::all`], which reads the files).
     pub fn files(&self) -> Vec<String> {
-        let mut keys: Vec<String> = Vec::new();
         match &self.source {
             Source::Dir(dir) => {
-                for folder in [dir.clone(), dir.join("Custom")] {
-                    for key in yml_keys(&folder) {
-                        if !keys.contains(&key) {
-                            keys.push(key);
-                        }
+                let mut keys = yml_keys(dir);
+                keys.extend(embedded_keys());
+                keys.sort();
+                keys.dedup();
+                for key in yml_keys(&dir.join("Custom")) {
+                    if !keys.contains(&key) {
+                        keys.push(key);
                     }
                 }
+                keys
             }
-            Source::Embedded => {
-                keys = Embedded::iter()
-                    .filter_map(|p| {
-                        p.strip_suffix(".yml")
-                            .filter(|k| !k.contains('/'))
-                            .map(str::to_string)
-                    })
-                    .collect();
-                keys.sort();
-            }
+            Source::Embedded => embedded_keys(),
         }
-        keys
     }
 
     /// Every definition, parsed one at a time (`IndexerDefinitionUpdateService.All`
@@ -246,26 +238,14 @@ impl Definitions {
     }
 
     /// `GetCachedDefinition`: the definition a stored indexer names,
-    /// cleaned as the original cleans it. A copy is shared with every
-    /// caller for as long as one holds it.
-    pub fn load(&self, file: &str) -> Result<Arc<CardigannDefinition>, DefinitionError> {
+    /// cleaned as the original cleans it. Parsed on each call: the
+    /// original's cache is what Unarr's memory target forbids, and a
+    /// definition parses in well under a millisecond.
+    pub fn load(&self, file: &str) -> Result<CardigannDefinition, DefinitionError> {
         if file.trim().is_empty() {
             return Err(DefinitionError::NotFound(file.to_string()));
         }
-        let mut shared = self.shared.lock().unwrap_or_else(|e| e.into_inner());
-        if let Some(def) = shared.get(file).and_then(Weak::upgrade) {
-            return Ok(def);
-        }
-        shared.retain(|_, w| w.strong_count() > 0);
-        let def = Arc::new(self.read(file)?.clean()?);
-        shared.insert(file.to_string(), Arc::downgrade(&def));
-        Ok(def)
-    }
-
-    /// [`Definitions::load`], with any failure as `None` (the original
-    /// answers a not-found for an indexer whose definition it cannot map).
-    pub fn get(&self, file: &str) -> Option<Arc<CardigannDefinition>> {
-        self.load(file).ok()
+        self.read(file)?.clean()
     }
 
     /// Read and parse one definition, not cleaned.
@@ -281,21 +261,41 @@ impl Definitions {
             return Err(not_found());
         }
         match &self.source {
-            Source::Dir(dir) => {
-                let path = find_file(dir, &name).ok_or_else(not_found)?;
-                std::fs::read_to_string(&path).map_err(|err| DefinitionError::Invalid {
+            Source::Dir(dir) => match find_file(dir, &name) {
+                Some(path) => std::fs::read_to_string(&path).map_err(|err| DefinitionError::Invalid {
                     file: file.to_string(),
                     message: err.to_string(),
-                })
-            }
-            Source::Embedded => {
-                let data = Embedded::get(&name).ok_or_else(not_found)?;
-                String::from_utf8(data.data.into_owned()).map_err(|err| DefinitionError::Invalid {
-                    file: file.to_string(),
-                    message: err.to_string(),
-                })
-            }
+                }),
+                None => embedded_text(file, &name)?.ok_or_else(not_found),
+            },
+            Source::Embedded => embedded_text(file, &name)?.ok_or_else(not_found),
         }
+    }
+}
+
+/// The keys of the built-in definitions, sorted.
+fn embedded_keys() -> Vec<String> {
+    let mut keys: Vec<String> = Embedded::iter()
+        .filter_map(|p| {
+            p.strip_suffix(".yml")
+                .filter(|k| !k.contains('/'))
+                .map(str::to_string)
+        })
+        .collect();
+    keys.sort();
+    keys
+}
+
+/// A built-in definition's text, `None` when there is none of that name.
+fn embedded_text(file: &str, name: &str) -> Result<Option<String>, DefinitionError> {
+    match Embedded::get(name) {
+        None => Ok(None),
+        Some(data) => String::from_utf8(data.data.into_owned())
+            .map(Some)
+            .map_err(|err| DefinitionError::Invalid {
+                file: file.to_string(),
+                message: err.to_string(),
+            }),
     }
 }
 

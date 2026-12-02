@@ -117,3 +117,15 @@ history-since-grabs GET /api/v1/history/since?date=2026-11-25T00:00:00Z&eventTyp
 # the UI and its login
 noauth-ui-root GET /
 noauth-login GET /login
+
+# history's filters bound as the framework binds them: a boolean in any
+# case, a value it cannot read refused, an enum by name or a defined number
+history-successful-capital GET /api/v1/history?page=1&pageSize=10&sortKey=date&sortDirection=descending&successful=True
+history-successful-invalid GET /api/v1/history?page=1&pageSize=10&successful=yes
+history-event-type-name GET /api/v1/history?page=1&pageSize=10&eventType=releaseGrabbed
+history-event-type-undefined GET /api/v1/history?page=1&pageSize=10&eventType=99
+history-indexer-ids-invalid GET /api/v1/history?page=1&pageSize=10&indexerIds=x
+history-since-event-name GET /api/v1/history/since?date=2026-12-01T18:00:00Z&eventType=releaseGrabbed
+history-since-event-undefined GET /api/v1/history/since?date=2026-12-01T18:00:00Z&eventType=99
+history-indexer-event-name GET /api/v1/history/indexer?indexerId=20&eventType=ReleaseGrabbed&limit=3
+history-indexer-limit-invalid GET /api/v1/history/indexer?indexerId=20&limit=many

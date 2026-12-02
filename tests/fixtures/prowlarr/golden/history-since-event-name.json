@@ -1,0 +1,24 @@
+{
+  "body": [
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "Demons.1985.UNCUT.MULTi.1080p.BluRay.DTS-HDMA.x264-ZombiE",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://ninjacentral.co.za/getnzb/d57e030747c9aed76c8066581a9713fe.nzb&i=102654&r=dd1ad2264d8cbef8192627b89ae7f5fd"
+      },
+      "date": "2026-12-01T19:09:15Z",
+      "eventType": "releaseGrabbed",
+      "id": 379739,
+      "indexerId": 26,
+      "successful": true
+    }
+  ],
+  "recordedAt": "2026-12-02T16:06:57Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history/since?date=2026-12-01T18:00:00Z&eventType=releaseGrabbed"
+  },
+  "status": 200
+}

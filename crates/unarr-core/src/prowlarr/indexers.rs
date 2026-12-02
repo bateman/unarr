@@ -622,6 +622,14 @@ fn lookup<'a>(settings: &'a Value, name: &str) -> Option<&'a Value> {
 /// `SchemaBuilder.ToSchema` over stored settings: each field with the
 /// stored value, a secret masked; a value the row does not have is the
 /// type's default where that is a number or a boolean, else left out.
+///
+/// Apart from `unarr_api::schemas::render_fields` on purpose: that one
+/// leaves out every value a row lacks, which is what the Sonarr and Radarr
+/// goldens show of their providers; Prowlarr's goldens show the default of
+/// a number or boolean field the stored settings lack (a field the class
+/// gained after the row was written), and this crate cannot call the API's.
+/// One shared function would change the other originals' rule without a
+/// golden of theirs to say it should.
 fn render_fields(fields: &[Value], settings: &Value) -> Vec<Value> {
     fields
         .iter()

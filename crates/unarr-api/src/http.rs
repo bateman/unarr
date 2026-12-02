@@ -148,12 +148,15 @@ async fn framework_answer(response: Response, personality: Personality, command:
     let detail = text.split_once(": ").map_or(&*text, |(_, detail)| detail);
     let empty = detail.starts_with("EOF while parsing a value at line 1 column 0");
     let (document, errors) = match personality {
-        Personality::Radarr if empty => (
+        Personality::Radarr | Personality::Prowlarr if empty => (
             crate::error::BAD_REQUEST_TYPE_RFC9110,
             json!({"": ["A non-empty request body is required."]}),
         ),
-        Personality::Radarr => (crate::error::BAD_REQUEST_TYPE_RFC9110, json!({"$": [detail]})),
-        Personality::Sonarr | Personality::Lidarr | Personality::Prowlarr => {
+        // Radarr 7 and Prowlarr 3 run on .NET 10.
+        Personality::Radarr | Personality::Prowlarr => {
+            (crate::error::BAD_REQUEST_TYPE_RFC9110, json!({"$": [detail]}))
+        }
+        Personality::Sonarr | Personality::Lidarr => {
             (crate::error::BAD_REQUEST_TYPE_RFC7231, json!({"$": [detail]}))
         }
     };

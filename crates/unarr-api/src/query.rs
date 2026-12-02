@@ -152,9 +152,10 @@ impl<'a> Binder<'a> {
     }
 
     fn refuse(&mut self, key: &str, message: String) {
-        // Radarr's runtime writes the keys of `errors` in camel case.
+        // Radarr's and Prowlarr's runtime writes the keys of `errors` in
+        // camel case.
         let key = match self.personality {
-            Personality::Radarr => {
+            Personality::Radarr | Personality::Prowlarr => {
                 let mut chars = key.chars();
                 chars
                     .next()
@@ -198,6 +199,21 @@ impl<'a> Binder<'a> {
             _ => {
                 self.refuse_unread(name, &shown, Unread::NotValid, None);
                 default
+            }
+        }
+    }
+
+    /// `bool? name`: `true` or `false` in any case; blank is no value,
+    /// anything else refused.
+    pub fn nullable_bool(&mut self, name: &str) -> Option<bool> {
+        let (value, shown) = self.single(name)?;
+        match value.trim() {
+            "" => None,
+            v if v.eq_ignore_ascii_case("true") => Some(true),
+            v if v.eq_ignore_ascii_case("false") => Some(false),
+            _ => {
+                self.refuse_unread(name, &shown, Unread::NotValid, None);
+                None
             }
         }
     }
@@ -326,7 +342,7 @@ impl<'a> Binder<'a> {
             return Ok(());
         }
         let document = match self.personality {
-            Personality::Radarr => crate::error::BAD_REQUEST_TYPE_RFC9110,
+            Personality::Radarr | Personality::Prowlarr => crate::error::BAD_REQUEST_TYPE_RFC9110,
             _ => crate::error::BAD_REQUEST_TYPE_RFC7231,
         };
         Err(ApiError::Unbound(Box::new(crate::error::validation_problem(

@@ -541,6 +541,8 @@ PROWLARR_HISTORY_KEYS = {
     "label", "track", "year", "genre", "author", "title", "publisher", "elapsedTime", "grabMethod",
     "grabTitle",
 }
+# The names of a URL's query parameters that carry an account's secret.
+QUERY_SECRET_KEY = re.compile(r"key|pass|token|auth|session|sid|uid|user|hash|cookie|secret|sig", re.IGNORECASE)
 # Clients named in History.Data's `host` that are kept: no one's device.
 PROWLARR_CLIENT_HOSTS = {"localhost", "127.0.0.1", "::1", "sonarr", "radarr", "lidarr", "readarr", "prowlarr",
                          "unarr", "whisparr", "mylar", "lazylibrarian"}
@@ -634,7 +636,10 @@ class ProwlarrAnonymizer(Anonymizer):
             return value
         if URL_RE.match(value):
             if key == "baseUrl" and self.is_public(value):
-                return value
+                kept = self.public_url(value)
+                if kept != value:
+                    self.count("settings URLs cleaned")
+                return kept
             self.count("settings URLs replaced")
             # An application's settings hold Prowlarr's own address too.
             return self.replace_url(value, "prowlarr" if key == "prowlarrUrl" else implementation)
@@ -712,12 +717,26 @@ class ProwlarrAnonymizer(Anonymizer):
         if not URL_RE.match(value):
             self.forget(value, "url")
             return f"http://indexer.invalid/{self.pseudonym(value)[:12]}"
-        parts = urllib.parse.urlsplit(value)
         if not self.is_public(value):
             return self.replace_url(value, "indexer")
-        # The query goes; in the path, a run that looks like a key, a token
-        # or a release id (some sites put `&r=<key>` in the path itself)
-        # becomes a pseudonym of the same length.
+        return self.public_url(value)
+
+    def public_url(self, value: str) -> str:
+        """A URL to a public host, kept without what may be an account's:
+        the user and password go, and the query; in the path, a run that
+        looks like a key, a token or a release id (some sites put `&r=<key>`
+        in the path itself) becomes a pseudonym of the same length. What
+        goes is remembered, so the final scan finds it anywhere else."""
+        parts = urllib.parse.urlsplit(value)
+        for secret in (parts.username, parts.password):
+            if secret:
+                self.forget(urllib.parse.unquote(secret), "credential")
+        # The query goes whole; what it held that may be an account's (a
+        # key, a passkey, a session, any value that looks like a token) is
+        # remembered. A search term is not: the history keeps those.
+        for k, v in urllib.parse.parse_qsl(parts.query, keep_blank_values=True):
+            if QUERY_SECRET_KEY.search(k) or re.fullmatch(r"[A-Za-z0-9_-]{16,}", v) and re.search(r"\d", v):
+                self.forget(v, "credential")
         path = re.sub(
             r"[A-Za-z0-9]{16,}",
             lambda m: self.pseudonym(m.group(0))[: len(m.group(0))] if re.search(r"\d", m.group(0)) else m.group(0),
