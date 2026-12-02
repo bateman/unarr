@@ -64,7 +64,7 @@
       "specialAbsoluteEpisodeNumbers": []
     },
     "series": {
-      "added": "2026-11-09T22:23:52Z",
+      "added": "2026-12-02T19:06:24Z",
       "airTime": "12:00",
       "cleanTitle": "thepeteholmesshow",
       "ended": true,
@@ -137,7 +137,7 @@
     },
     "title": "The.Pete.Holmes.Show.2014.01.02.720p.HDTV.x264-GRP"
   },
-  "recordedAt": "2026-11-09T22:24:32Z",
+  "recordedAt": "2026-12-02T19:07:05Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/parse?title=The.Pete.Holmes.Show.2014.01.02.720p.HDTV.x264-GRP"

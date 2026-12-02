@@ -1,15 +1,15 @@
 {
   "body": [
     {
-      "id": 478899172,
-      "name": "sonarr_backup_v4.0.20.3014_2026.11.09_23.00.58.zip",
-      "path": "/backup/manual/sonarr_backup_v4.0.20.3014_2026.11.09_23.00.58.zip",
-      "size": 1358860,
-      "time": "2026-11-09T23:00:58Z",
+      "id": 1942680044,
+      "name": "sonarr_backup_v4.0.20.3014_2026.12.02_19.08.17.zip",
+      "path": "/backup/manual/sonarr_backup_v4.0.20.3014_2026.12.02_19.08.17.zip",
+      "size": 798000,
+      "time": "2026-12-02T19:08:18Z",
       "type": "manual"
     }
   ],
-  "recordedAt": "2026-11-09T23:01:03Z",
+  "recordedAt": "2026-12-02T19:08:22Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/system/backup"

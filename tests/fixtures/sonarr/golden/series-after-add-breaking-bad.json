@@ -1,6 +1,6 @@
 {
   "body": {
-    "added": "2026-11-09T22:23:22Z",
+    "added": "2026-12-02T19:05:54Z",
     "airTime": "21:00",
     "alternateTitles": [],
     "certification": "TV-MA",
@@ -18,22 +18,22 @@
       {
         "coverType": "banner",
         "remoteUrl": "https://artworks.thetvdb.com/banners/graphical/81189-g21.jpg",
-        "url": "/MediaCover/50/banner.jpg?lastWrite=639298598023286551"
+        "url": "/MediaCover/50/banner.jpg?lastWrite=639318351548153813"
       },
       {
         "coverType": "poster",
         "remoteUrl": "https://artworks.thetvdb.com/banners/posters/81189-10.jpg",
-        "url": "/MediaCover/50/poster.jpg?lastWrite=639298598023748334"
+        "url": "/MediaCover/50/poster.jpg?lastWrite=639318351548161537"
       },
       {
         "coverType": "fanart",
         "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/81189-21.jpg",
-        "url": "/MediaCover/50/fanart.jpg?lastWrite=639298598024157069"
+        "url": "/MediaCover/50/fanart.jpg?lastWrite=639318351548178509"
       },
       {
         "coverType": "clearlogo",
         "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/81189/clearlogo/611b4df33bac5.png",
-        "url": "/MediaCover/50/clearlogo.png?lastWrite=639298598024597069"
+        "url": "/MediaCover/50/clearlogo.png?lastWrite=639318351548194662"
       }
     ],
     "imdbId": "tt0903747",
@@ -158,7 +158,7 @@
     "useSceneNumbering": false,
     "year": 2008
   },
-  "recordedAt": "2026-11-09T22:24:17Z",
+  "recordedAt": "2026-12-02T19:06:49Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/series/50"

@@ -2,10 +2,10 @@
   "body": {
     "restartRequired": true
   },
-  "recordedAt": "2026-11-09T23:01:03Z",
+  "recordedAt": "2026-12-02T19:08:22Z",
   "request": {
     "method": "POST",
-    "path": "/api/v3/system/backup/restore/478899172"
+    "path": "/api/v3/system/backup/restore/1942680044"
   },
   "status": 200
 }

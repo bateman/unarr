@@ -1,6 +1,6 @@
 {
   "body": {},
-  "recordedAt": "2026-11-23T17:55:17Z",
+  "recordedAt": "2026-12-02T19:12:26Z",
   "request": {
     "body": "bodies/movie-editor-delete.json",
     "method": "DELETE",

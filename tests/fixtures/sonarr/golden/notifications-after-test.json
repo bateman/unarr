@@ -2,7 +2,7 @@
   "body": [
     {
       "body": {
-        "content": "Test message from Sonarr posted at 11/09/2026 22:18:08",
+        "content": "Test message from Sonarr posted at 12/02/2026 19:00:41",
         "username": "Unarr fixture"
       },
       "headers": {
@@ -85,7 +85,7 @@
       "service": "plex"
     }
   ],
-  "recordedAt": "2026-11-09T22:18:09Z",
+  "recordedAt": "2026-12-02T19:00:41Z",
   "request": {
     "method": "GET",
     "path": "/mock/notifications",

@@ -8,7 +8,7 @@
       "episodeNumber": 1,
       "hasFile": false,
       "id": 1,
-      "lastSearchTime": "2026-11-09T22:17:48Z",
+      "lastSearchTime": "2026-12-02T19:00:21Z",
       "monitored": true,
       "overview": "While attempting to distract himself from the anniversary of his mentor’s death, Dr. Robby introduces a fresh batch of interns to life in the ER.",
       "runtime": 53,
@@ -26,7 +26,7 @@
       "episodeNumber": 2,
       "hasFile": false,
       "id": 2,
-      "lastSearchTime": "2026-11-09T22:17:48Z",
+      "lastSearchTime": "2026-12-02T19:00:21Z",
       "monitored": true,
       "overview": "Robby helps siblings navigate their elderly father’s end-of-life care. Later, Samira fends off cops targeting a woman with a misunderstood condition.",
       "runtime": 50,
@@ -44,7 +44,7 @@
       "episodeNumber": 3,
       "hasFile": false,
       "id": 3,
-      "lastSearchTime": "2026-11-09T22:17:48Z",
+      "lastSearchTime": "2026-12-02T19:00:21Z",
       "monitored": true,
       "overview": "Samira does her best to keep Whitaker on the right track. A teen overdose sparks conflict in the ER.",
       "runtime": 50,
@@ -55,7 +55,7 @@
       "unverifiedSceneNumbering": false
     }
   ],
-  "recordedAt": "2026-11-09T22:24:32Z",
+  "recordedAt": "2026-12-02T19:07:05Z",
   "request": {
     "body": "bodies/episode-monitor.json",
     "method": "PUT",

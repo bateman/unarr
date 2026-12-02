@@ -2,7 +2,7 @@
   "body": {
     "folder": "Breaking Bad (2008)"
   },
-  "recordedAt": "2026-11-09T22:24:17Z",
+  "recordedAt": "2026-12-02T19:06:49Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/series/50/folder"

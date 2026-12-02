@@ -13,7 +13,7 @@
       "severity": "error"
     }
   ],
-  "recordedAt": "2026-11-09T22:24:17Z",
+  "recordedAt": "2026-12-02T19:06:49Z",
   "request": {
     "body": "bodies/series-put-breaking-bad-nopath.json",
     "method": "PUT",

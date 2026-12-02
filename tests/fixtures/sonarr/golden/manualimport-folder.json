@@ -38,7 +38,7 @@
       "size": 119980
     }
   ],
-  "recordedAt": "2026-11-09T22:19:56Z",
+  "recordedAt": "2026-12-02T19:02:28Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/manualimport?folder=/downloads/tv/07f9c8d0e1b2a3c4d5e6f7a8b9c0d1e2&filterExistingFiles=true"

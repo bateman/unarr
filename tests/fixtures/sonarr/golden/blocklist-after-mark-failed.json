@@ -14,7 +14,7 @@
             "name": "x265 (HD)"
           }
         ],
-        "date": "2026-11-10T20:45:35Z",
+        "date": "2026-12-02T19:08:23Z",
         "episodeIds": [
           1600
         ],
@@ -118,7 +118,7 @@
     "sortKey": "date",
     "totalRecords": 1
   },
-  "recordedAt": "2026-11-10T20:45:35Z",
+  "recordedAt": "2026-12-02T19:08:23Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/blocklist?page=1&pageSize=2&sortKey=date&sortDirection=descending"

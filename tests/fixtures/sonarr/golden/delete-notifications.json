@@ -26,7 +26,7 @@
         "instanceName": "Sonarr",
         "renamedEpisodeFiles": [
           {
-            "dateAdded": "2026-11-09T22:19:15.7142408Z",
+            "dateAdded": "2026-12-02T19:01:48.2362024Z",
             "id": 1075,
             "languages": [
               {
@@ -169,7 +169,7 @@
                 "value": "```/tv/Daredevil - Born Again/Season 01/Daredevil Born Again (2025) - S01E01 - Heavens Half Hour [DSNP][WEBDL-1080p][AAC 1.0][x264]-FLUX.mkv```"
               }
             ],
-            "timestamp": "2026-11-09T22:21:36.7155289Z",
+            "timestamp": "2026-12-02T19:04:09.2746143Z",
             "title": "Daredevil: Born Again - 1x01 - Heaven's Half Hour",
             "url": "http://thetvdb.com/?tab=series&id=422712"
           }
@@ -189,7 +189,7 @@
         "applicationUrl": "",
         "deleteReason": "manual",
         "episodeFile": {
-          "dateAdded": "2026-11-09T22:19:56.267577Z",
+          "dateAdded": "2026-12-02T19:02:28.8184954Z",
           "id": 1076,
           "languages": [
             {
@@ -348,7 +348,7 @@
                 "value": "```/tv/Daredevil - Born Again/Season 01/Daredevil Born Again (2025) - S01E02 - Optics [DSNP][WEBDL-1080p][AAC 1.0][x264]-FLUX.mkv```"
               }
             ],
-            "timestamp": "2026-11-09T22:21:36.7589343Z",
+            "timestamp": "2026-12-02T19:04:09.3059429Z",
             "title": "Daredevil: Born Again - 1x02 - Optics",
             "url": "http://thetvdb.com/?tab=series&id=422712"
           }
@@ -368,7 +368,7 @@
         "applicationUrl": "",
         "deleteReason": "manual",
         "episodeFile": {
-          "dateAdded": "2026-11-09T22:19:15.7142408Z",
+          "dateAdded": "2026-12-02T19:01:48.2362024Z",
           "id": 1075,
           "languages": [
             {
@@ -502,7 +502,7 @@
       "service": "plex"
     }
   ],
-  "recordedAt": "2026-11-09T22:21:36Z",
+  "recordedAt": "2026-12-02T19:04:09Z",
   "request": {
     "method": "GET",
     "path": "/mock/notifications",

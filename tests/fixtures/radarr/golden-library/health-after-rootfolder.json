@@ -25,13 +25,13 @@
       "wikiUrl": "https://wiki.servarr.com/radarr/system#indexers-are-unavailable-due-to-failures"
     },
     {
-      "message": "Movie The Great Beyond (tmdbid 1288211) was removed from TMDb",
+      "message": "Movie The Gentlemen (tmdbid 1810044) was removed from TMDb",
       "source": "RemovedMovieCheck",
       "type": "error",
       "wikiUrl": "https://wiki.servarr.com/radarr/system#movie-was-removed-from-tmdb"
     }
   ],
-  "recordedAt": "2026-11-23T17:56:06Z",
+  "recordedAt": "2026-12-02T19:13:16Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/health"

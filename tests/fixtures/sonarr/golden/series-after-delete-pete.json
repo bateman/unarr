@@ -2,10 +2,10 @@
   "body": {
     "status": 404,
     "title": "Not Found",
-    "traceId": "00-2d8265ecc58701d927126fd10c93a19e-4e3168bb1a26ef97-00",
+    "traceId": "00-e74590fa662aaaa12c4bf29412b39248-ac566d43f052dc32-00",
     "type": "https://tools.ietf.org/html/rfc7231#section-6.5.4"
   },
-  "recordedAt": "2026-11-09T22:24:37Z",
+  "recordedAt": "2026-12-02T19:07:10Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/series/52"

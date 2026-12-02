@@ -7,7 +7,7 @@
     "episodeNumber": 2,
     "hasFile": false,
     "id": 2,
-    "lastSearchTime": "2026-11-09T22:17:48Z",
+    "lastSearchTime": "2026-12-02T19:00:21Z",
     "monitored": false,
     "overview": "Robby helps siblings navigate their elderly father’s end-of-life care. Later, Samira fends off cops targeting a woman with a misunderstood condition.",
     "runtime": 50,
@@ -17,7 +17,7 @@
     "tvdbId": 10851517,
     "unverifiedSceneNumbering": false
   },
-  "recordedAt": "2026-11-09T22:24:32Z",
+  "recordedAt": "2026-12-02T19:07:05Z",
   "request": {
     "body": "bodies/episode-put-2.json",
     "method": "PUT",

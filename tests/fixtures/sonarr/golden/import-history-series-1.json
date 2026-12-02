@@ -15,8 +15,8 @@
         "releaseType": "SingleEpisode",
         "size": "177860"
       },
-      "date": "2026-11-09T22:18:55Z",
-      "downloadId": "c860499553f64d7b8170eae60cd1a5b3",
+      "date": "2026-12-02T19:01:28Z",
+      "downloadId": "c1f3d59699f34d3f9a741dc24d577172",
       "episodeId": 2,
       "eventType": "downloadFolderImported",
       "id": 2306,
@@ -67,7 +67,7 @@
         "releaseType": "SingleEpisode",
         "size": "119980"
       },
-      "date": "2026-11-09T22:18:35Z",
+      "date": "2026-12-02T19:01:08Z",
       "downloadId": "SABnzbd_nzo_mock3",
       "episodeId": 1,
       "eventType": "downloadFolderImported",
@@ -104,9 +104,9 @@
         }
       ],
       "data": {
-        "age": "668",
-        "ageHours": "16050.338762107916",
-        "ageMinutes": "963020.3257265483",
+        "age": "691",
+        "ageHours": "16599.04780084161",
+        "ageMinutes": "995942.86805055",
         "customFormatScore": "-10000",
         "downloadClient": "NZBGet",
         "downloadClientName": "Mock NZBGet",
@@ -126,8 +126,8 @@
         "tvRageId": "0",
         "tvdbId": "448176"
       },
-      "date": "2026-11-09T22:18:19Z",
-      "downloadId": "c860499553f64d7b8170eae60cd1a5b3",
+      "date": "2026-12-02T19:00:52Z",
+      "downloadId": "c1f3d59699f34d3f9a741dc24d577172",
       "episodeId": 2,
       "eventType": "grabbed",
       "id": 2302,
@@ -163,9 +163,9 @@
         }
       ],
       "data": {
-        "age": "668",
-        "ageHours": "16050.63821524486",
-        "ageMinutes": "963038.292914765",
+        "age": "691",
+        "ageHours": "16599.347245072582",
+        "ageMinutes": "995960.8347044083",
         "customFormatScore": "-10000",
         "downloadClient": "SABnzbd",
         "downloadClientName": "Mock SABnzbd",
@@ -185,7 +185,7 @@
         "tvRageId": "0",
         "tvdbId": "448176"
       },
-      "date": "2026-11-09T22:18:17Z",
+      "date": "2026-12-02T19:00:50Z",
       "downloadId": "SABnzbd_nzo_mock3",
       "episodeId": 1,
       "eventType": "grabbed",
@@ -229,7 +229,7 @@
         "releaseType": "SingleEpisode",
         "size": "768000"
       },
-      "date": "2026-11-09T22:17:33Z",
+      "date": "2026-12-02T19:00:06Z",
       "downloadId": "C7EB8F60E61BC10B2F8762DE09949BDD2AAFBE5A",
       "episodeId": 1,
       "eventType": "downloadIgnored",
@@ -266,9 +266,9 @@
         }
       ],
       "data": {
-        "age": "668",
-        "ageHours": "16050.622587719805",
-        "ageMinutes": "963037.3552632533",
+        "age": "691",
+        "ageHours": "16599.33176083789",
+        "ageMinutes": "995959.9056503417",
         "customFormatScore": "-10000",
         "downloadClient": "Transmission",
         "downloadClientName": "Mock Transmission",
@@ -289,7 +289,7 @@
         "tvRageId": "0",
         "tvdbId": "448176"
       },
-      "date": "2026-11-09T22:17:21Z",
+      "date": "2026-12-02T18:59:54Z",
       "downloadId": "C7EB8F60E61BC10B2F8762DE09949BDD2AAFBE5A",
       "episodeId": 1,
       "eventType": "grabbed",
@@ -334,9 +334,9 @@
         }
       ],
       "data": {
-        "age": "668",
-        "ageHours": "16051.088166138055",
-        "ageMinutes": "963065.2899683967",
+        "age": "691",
+        "ageHours": "16599.797330326863",
+        "ageMinutes": "995987.83981972",
         "customFormatScore": "-10000",
         "downloadClient": "SABnzbd",
         "downloadClientName": "Mock SABnzbd",
@@ -356,7 +356,7 @@
         "tvRageId": "0",
         "tvdbId": "448176"
       },
-      "date": "2026-11-09T22:17:17Z",
+      "date": "2026-12-02T18:59:50Z",
       "downloadId": "SABnzbd_nzo_mock1",
       "episodeId": 1,
       "eventType": "grabbed",
@@ -20522,7 +20522,7 @@
       "sourceTitle": "The.Pitt.S01E08.200.P.M.1080p.REPACK.MAX.WEB-DL.DDP5.1.x264-NTb"
     }
   ],
-  "recordedAt": "2026-11-09T22:19:55Z",
+  "recordedAt": "2026-12-02T19:02:28Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/history/series?seriesId=1&includeEpisode=true"

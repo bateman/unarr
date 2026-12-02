@@ -13,7 +13,7 @@
           "releaseType": "SingleEpisode",
           "size": "2065326303"
         },
-        "date": "2026-11-09T22:22:28Z",
+        "date": "2026-12-02T19:05:01Z",
         "episodeId": 1270,
         "eventType": "episodeFileDeleted",
         "id": 2665,
@@ -67,7 +67,7 @@
           "releaseType": "SingleEpisode",
           "size": "2501363135"
         },
-        "date": "2026-11-09T22:22:28Z",
+        "date": "2026-12-02T19:05:01Z",
         "episodeId": 1271,
         "eventType": "episodeFileDeleted",
         "id": 2664,
@@ -117,7 +117,7 @@
           "releaseType": "SingleEpisode",
           "size": "2456594241"
         },
-        "date": "2026-11-09T22:22:28Z",
+        "date": "2026-12-02T19:05:01Z",
         "episodeId": 1274,
         "eventType": "episodeFileDeleted",
         "id": 2663,
@@ -167,7 +167,7 @@
           "releaseType": "SingleEpisode",
           "size": "2417781614"
         },
-        "date": "2026-11-09T22:22:28Z",
+        "date": "2026-12-02T19:05:01Z",
         "episodeId": 1272,
         "eventType": "episodeFileDeleted",
         "id": 2662,
@@ -217,7 +217,7 @@
           "releaseType": "SingleEpisode",
           "size": "2394369819"
         },
-        "date": "2026-11-09T22:22:28Z",
+        "date": "2026-12-02T19:05:01Z",
         "episodeId": 1269,
         "eventType": "episodeFileDeleted",
         "id": 2661,
@@ -267,7 +267,7 @@
           "releaseType": "SingleEpisode",
           "size": "2182254077"
         },
-        "date": "2026-11-09T22:22:28Z",
+        "date": "2026-12-02T19:05:01Z",
         "episodeId": 1276,
         "eventType": "episodeFileDeleted",
         "id": 2660,
@@ -317,7 +317,7 @@
           "releaseType": "SingleEpisode",
           "size": "2118690019"
         },
-        "date": "2026-11-09T22:22:28Z",
+        "date": "2026-12-02T19:05:01Z",
         "episodeId": 1273,
         "eventType": "episodeFileDeleted",
         "id": 2659,
@@ -367,7 +367,7 @@
           "releaseType": "SingleEpisode",
           "size": "1852931142"
         },
-        "date": "2026-11-09T22:22:28Z",
+        "date": "2026-12-02T19:05:01Z",
         "episodeId": 1279,
         "eventType": "episodeFileDeleted",
         "id": 2658,
@@ -417,7 +417,7 @@
           "releaseType": "SingleEpisode",
           "size": "2282229823"
         },
-        "date": "2026-11-09T22:22:28Z",
+        "date": "2026-12-02T19:05:01Z",
         "episodeId": 1277,
         "eventType": "episodeFileDeleted",
         "id": 2657,
@@ -467,7 +467,7 @@
           "releaseType": "SingleEpisode",
           "size": "2603344166"
         },
-        "date": "2026-11-09T22:22:28Z",
+        "date": "2026-12-02T19:05:01Z",
         "episodeId": 1280,
         "eventType": "episodeFileDeleted",
         "id": 2656,
@@ -499,7 +499,7 @@
     "sortKey": "date",
     "totalRecords": 2368
   },
-  "recordedAt": "2026-11-09T22:24:17Z",
+  "recordedAt": "2026-12-02T19:06:49Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/history?page=1&pageSize=10&sortKey=date&sortDirection=descending"

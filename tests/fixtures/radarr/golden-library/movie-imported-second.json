@@ -1,7 +1,7 @@
 {
   "body": [
     {
-      "added": "2026-11-23T17:55:25Z",
+      "added": "2026-12-02T19:12:34Z",
       "alternateTitles": [
         {
           "id": 2877,
@@ -175,7 +175,7 @@
       "youTubeTrailerId": "OiTiKOy59o4"
     }
   ],
-  "recordedAt": "2026-11-23T17:55:50Z",
+  "recordedAt": "2026-12-02T19:12:59Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/movie?tmdbId=49047"

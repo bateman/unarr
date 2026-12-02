@@ -8,7 +8,7 @@
           "name": "Language not Italian"
         }
       ],
-      "dateAdded": "2026-11-09T22:21:04Z",
+      "dateAdded": "2026-12-02T19:03:37Z",
       "id": 1079,
       "indexerFlags": 0,
       "languages": [
@@ -58,7 +58,7 @@
       "size": 119980
     }
   ],
-  "recordedAt": "2026-11-09T22:21:16Z",
+  "recordedAt": "2026-12-02T19:03:49Z",
   "request": {
     "method": "GET",
     "path": "/api/v3/episodefile?seriesId=1"
