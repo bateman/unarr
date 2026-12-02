@@ -305,11 +305,6 @@ impl AppState {
             return Ok(());
         }
         self.apply_network_settings().await?;
-        // Prowlarr runs no command, scheduler or health check until its
-        // search milestone (5b): its tables are none of the series side's.
-        if self.personality() == Personality::Prowlarr {
-            return Ok(());
-        }
         let fixed = self.0.fixed_now.clone();
         let clock: unarr_core::commands::executor::Clock =
             Arc::new(move || fixed.lock().recover().unwrap_or_else(Utc::now));
@@ -333,6 +328,8 @@ impl AppState {
                 };
                 Runtime::new_radarr(self.db().clone(), side, clock, identity).await?
             }
+            // Prowlarr: its own commands and tasks, no media.
+            Personality::Prowlarr => Runtime::new_prowlarr(self.db().clone(), clock, identity).await?,
             _ => Runtime::new(self.db().clone(), self.downloads().clone(), clock, identity).await?,
         };
         if let Some(upstreams) = self.0.metadata.lock().recover().clone() {

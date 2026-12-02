@@ -2,8 +2,8 @@
   "body": [
     {
       "age": 691,
-      "ageHours": 16599.512484427112,
-      "ageMinutes": 995970.7490677217,
+      "ageHours": 16600.185330001943,
+      "ageMinutes": 996011.11980083,
       "categories": [
         {
           "id": 5000,
@@ -76,7 +76,7 @@
         }
       ],
       "commentUrl": "http://127.0.0.1:18989/newznab/details/a1f3c2d4e5b6a7c8d9e0f1a2b3c4d5e6#comments",
-      "downloadUrl": "http://127.0.0.1:9696/1/download?apikey=0123456789abcdef0123456789abcdef&link=VGdhTXI1VFp0Q2RtR1BkaTBSSTFIa0tFZHBOUDlKZWNnQmR2OEh3eTVlaXRLY3h2cVJobmdWYmZLQ1Z2b01wTEVFbUFUVGdwNktaNzNxL2RPdmFwTWQxaFJGSlU2YlpRTlkzeHVlUWptdHFGeXhaSHFyVnN4ZFJXR1B0OCtzTk4&file=The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX",
+      "downloadUrl": "http://127.0.0.1:9696/1/download?apikey=0123456789abcdef0123456789abcdef&link=dDkyVnlIazk3MFh2MFp5bDJjd1pTTG93QlNKSzhmNitJR1cva2hGbWpKK0dkRGpwWlZCMi9OTjc4czJnNytKeUNMRHRzNVdoMnVBLzNINW5oamFlNGVZM3NEWEN2TXZOQTc4aVlGcmRBWUNQMHhHc1g5WUN5cDdiV3hmMUJkV2I&file=The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX",
       "fileName": "The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX.nzb",
       "files": 0,
       "grabs": 12,
@@ -97,8 +97,8 @@
     },
     {
       "age": 691,
-      "ageHours": 16599.045818098668,
-      "ageMinutes": 995942.749085925,
+      "ageHours": 16599.718663547137,
+      "ageMinutes": 995983.119812835,
       "categories": [
         {
           "id": 5000,
@@ -171,7 +171,7 @@
         }
       ],
       "commentUrl": "http://127.0.0.1:18989/newznab/details/b2a4d3e5f6c7b8d9e0f1a2b3c4d5e6f7#comments",
-      "downloadUrl": "http://127.0.0.1:9696/1/download?apikey=0123456789abcdef0123456789abcdef&link=b0daWWRaREEyZDR0NEEzNGgvZzlDRVVTSE1zTnFDRnRnQ3IxYlBuM25ZL2FnOGhRYk9UWHNSQW05Ykd2VVAyb3hiUmlqUnRpcktudmViQlh6L2FsQ1FPSTdJRVFUTFJjdHlQcDFtcWdIblFVZys0M251ZW1aZXg5STcxKzBRTjY&file=The.Pitt.S01E01.720p.WEB.h264-ETHEL",
+      "downloadUrl": "http://127.0.0.1:9696/1/download?apikey=0123456789abcdef0123456789abcdef&link=aG16N3J4QTlRYi94dVI5K1lRdnFtVDJiTnJwZHlGdmEzbkJCZjdEaDNiVUxxNkk2dW9WL1VRWjVDNGdMOWhKT2c4RG1FdXZRRGZ0Yk1GVEZCUk1sbmRUTDhTTktTVjJJcDlOYy81VW5rMTQ3UWNhbitsUDdWdm1lbks4a21obUI&file=The.Pitt.S01E01.720p.WEB.h264-ETHEL",
       "fileName": "The.Pitt.S01E01.720p.WEB.h264-ETHEL.nzb",
       "files": 0,
       "grabs": 12,
@@ -192,8 +192,8 @@
     },
     {
       "age": 690,
-      "ageHours": 16569.629151446807,
-      "ageMinutes": 994177.74908681,
+      "ageHours": 16570.301996907696,
+      "ageMinutes": 994218.119814465,
       "categories": [
         {
           "id": 5000,
@@ -266,7 +266,7 @@
         }
       ],
       "commentUrl": "http://127.0.0.1:18989/newznab/details/c3b5e4f6a7d8c9e0f1a2b3c4d5e6f7a8#comments",
-      "downloadUrl": "http://127.0.0.1:9696/1/download?apikey=0123456789abcdef0123456789abcdef&link=Ly9GQmpORGhXeGgwWVA3VHljQ1lQbnpOUFlzN2s0bXFMZkdJZUVzZ2pEdWJRK0V6dDZHM1pMdVErWkhhZmVoZzRNbWxweU5wVlFpRkJlc25tN3h2U0JVd3orTWJlNFNLVHFxK05NYTAxMndIQTNML05PTmZJQ0VpMWRwMXorSXA&file=The.Pitt.S01E01.iTALiAN.1080p.WEB.H264-MeM.GP",
+      "downloadUrl": "http://127.0.0.1:9696/1/download?apikey=0123456789abcdef0123456789abcdef&link=aWV1ZGlwMjRDQ2tUbGFnbFVJbjlLOUdRcjBCaFpOT2pRUy92TUp3Mm1UbzN3M2FIZDdmSGMyUVZzSFl4aEgxRFlqcFJpYzNlZ1VJalhMOHdhL1FMdTRFWWlLMWZIVGVESElZdm5KTWk2ZExrTVJvQWQvQmViNmx2ZmUwTWFBZFQ&file=The.Pitt.S01E01.iTALiAN.1080p.WEB.H264-MeM.GP",
       "fileName": "The.Pitt.S01E01.iTALiAN.1080p.WEB.H264-MeM.GP.nzb",
       "files": 0,
       "grabs": 12,
@@ -287,8 +287,8 @@
     },
     {
       "age": 691,
-      "ageHours": 16597.712484786196,
-      "ageMinutes": 995862.7490871734,
+      "ageHours": 16598.385330250167,
+      "ageMinutes": 995903.11981501,
       "categories": [
         {
           "id": 5000,
@@ -361,7 +361,7 @@
         }
       ],
       "commentUrl": "http://127.0.0.1:18989/newznab/details/d4c6f5a7b8e9d0f1a2b3c4d5e6f7a8b9#comments",
-      "downloadUrl": "http://127.0.0.1:9696/1/download?apikey=0123456789abcdef0123456789abcdef&link=WmVRdjA0ampEQTQxTzVIRmtVVjh6NlVCZlQxakRuMUNnOUNBQUtZTUIvaWxodnJJYU5HcHZxclpWVVQxUXdhZUlJdWwxdzRGZW05dkdXRUswNDBxOC9pSU42MzBOVXU3cUh6S3dybDN2ZThNMFFJMlJTVUM2c2I0QWpON0VTUVg&file=The.Pitt.S01E01.480p.x264-mSD",
+      "downloadUrl": "http://127.0.0.1:9696/1/download?apikey=0123456789abcdef0123456789abcdef&link=ZmZVZ284ZUdZTkFNTWZLT01LVnpSMUNSYXRFaXcwVnlSQ1RFVjdWdG9FNDdMZUMvTFFwYi9Rc1hTYlc1UmpVdk9jWFgyQzg1TCtKTGROVUU3TzVVNWFVMktUZGJxT3MrY3NFaklJbmxtNXhiUGx0cUxEVC9oOXdWQ0JYdkJpMWQ&file=The.Pitt.S01E01.480p.x264-mSD",
       "fileName": "The.Pitt.S01E01.480p.x264-mSD.nzb",
       "files": 0,
       "grabs": 12,
@@ -382,8 +382,8 @@
     },
     {
       "age": 691,
-      "ageHours": 16596.212484791307,
-      "ageMinutes": 995772.74908748,
+      "ageHours": 16596.885330254223,
+      "ageMinutes": 995813.119815255,
       "categories": [
         {
           "id": 5000,
@@ -456,7 +456,7 @@
         }
       ],
       "commentUrl": "http://127.0.0.1:18989/newznab/details/29b1e0f2a3d4c5e6f7a8b9c0d1e2f3a4#comments",
-      "downloadUrl": "http://127.0.0.1:9696/1/download?apikey=0123456789abcdef0123456789abcdef&link=WjdvS0lxZXUxNTBVZzdHMWxlbmtvc1NZQUlrU3p2dkRIekV5eHg4Unoxb3BHaklXRk10TGNsZG5JbnhvbnlpcWpaTEYxY3RiRTVoMjJ3TnMvcDYydFo0RFNKQ1AxSVFjWDcrUmtiZTZ1Y0ZRbWErT1lpdTBXSEwrcW9VZHRSZko&file=The.Pitt.S01E01.2160p.AMZN.WEB-DL.DDP5.1.HDR.H.265-FLUX",
+      "downloadUrl": "http://127.0.0.1:9696/1/download?apikey=0123456789abcdef0123456789abcdef&link=TDMvNHBnZmJaWVJwM0ZPbjAxem9KN1ZuOUY5WTFzbUFMcnZRaEpTQXc3akxPTTZDMkd2NUtQUmpYZ3RRam96MlVWZ3BPTDc5YlNMQ3lKd2NhejhHQ0xhOUNwOGxQeTBpT2FVTGw0UDUyZTk0eEhhTDBDTzJ6WDJaUGwrTkJVT1A&file=The.Pitt.S01E01.2160p.AMZN.WEB-DL.DDP5.1.HDR.H.265-FLUX",
       "fileName": "The.Pitt.S01E01.2160p.AMZN.WEB-DL.DDP5.1.HDR.H.265-FLUX.nzb",
       "files": 0,
       "grabs": 12,
@@ -477,8 +477,8 @@
     },
     {
       "age": 691,
-      "ageHours": 16599.512484798084,
-      "ageMinutes": 995970.7490878867,
+      "ageHours": 16600.185330258806,
+      "ageMinutes": 996011.11981553,
       "categories": [
         {
           "id": 5000,
@@ -551,7 +551,7 @@
         }
       ],
       "commentUrl": "http://127.0.0.1:18989/torznab/details/a1f3c2d4e5b6a7c8d9e0f1a2b3c4d5e6#comments",
-      "downloadUrl": "http://127.0.0.1:9696/23/download?apikey=0123456789abcdef0123456789abcdef&link=U2VyU1U4a2YrbnhKU1YrNEFLMU82OVpDSlA3Z3g2UERsNXJtUzkvUWkvTjRKbWtvNlIwY3dpOWdzRFRMUlZRRWo0dTBTNHZ5ZEpKaTR0ZDlpNTl4VTRqWXRFME9UQi9yQ0k4TmxYbXRUc2NYei9JUlNoOXBhcDFCVE0zbjlOeUs5NENvMDA3eEFqUjRhNjVqMVd1Yk93PT0&file=The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX",
+      "downloadUrl": "http://127.0.0.1:9696/23/download?apikey=0123456789abcdef0123456789abcdef&link=REwvMnBuVXNJeGR4b05sSlVSRHhEWXhlbjVmZ3JVN0I5TkpJNzgwMGFPbkltUTV2NDR0YUhBOUU2OHN3RWw0TGNjT1k1ckdESGVwWlV5QUwvcW1Gemc3ZW0vQ1lDclNnUEJPZzM2VUxBWHZmTTZaSmFiaUttVXVBN3hUU3c4a3ZtQ0NnYkxyNmFpY3NBbVFlMVpzeXVBPT0&file=The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX",
       "fileName": "The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX.torrent",
       "files": 0,
       "grabs": 0,
@@ -575,8 +575,8 @@
     },
     {
       "age": 691,
-      "ageHours": 16599.04581813928,
-      "ageMinutes": 995942.7490883566,
+      "ageHours": 16599.7186635975,
+      "ageMinutes": 995983.1198158517,
       "categories": [
         {
           "id": 5000,
@@ -649,7 +649,7 @@
         }
       ],
       "commentUrl": "http://127.0.0.1:18989/torznab/details/b2a4d3e5f6c7b8d9e0f1a2b3c4d5e6f7#comments",
-      "downloadUrl": "http://127.0.0.1:9696/23/download?apikey=0123456789abcdef0123456789abcdef&link=ZVR5Nll6SjlWRGZMN1h5UUJHcUMzOVU3NFZheXlXQjliaFFINmJ0WEZ6TG5PUnpIdmR4cW81S2o1d25IQVJaZ2o1Y2M5Z2tNcnhWNCtjUk52WmVwbmtBZWl3azJDKzZLOFNYN0tuVU1maWd3ckxhVHNid3VHdVg3RlEzdjdnSDBwd1lBVjUxcnBLdFZmU0hobDFBVWtnPT0&file=The.Pitt.S01E01.720p.WEB.h264-ETHEL",
+      "downloadUrl": "http://127.0.0.1:9696/23/download?apikey=0123456789abcdef0123456789abcdef&link=MXNCV0F4ZVFVd0V1R2lmeXgxcWx3NThhTE1PbktweU02bzNmOUpBYW9ocDh2amZWVGhLOVl2VCtwNkVuUXJGb0cycjU1bEhCMWduNWhzV0hJNzd3MFA5cndxYm9PQjBQMHBtZ3VoMGlHWTljeUR5L0ZpdHVCQlg5TktqbVU5alliaWZrVXFiNVlaRWJzRUdtMlMxTEpBPT0&file=The.Pitt.S01E01.720p.WEB.h264-ETHEL",
       "fileName": "The.Pitt.S01E01.720p.WEB.h264-ETHEL.torrent",
       "files": 0,
       "grabs": 0,
@@ -673,8 +673,8 @@
     },
     {
       "age": 690,
-      "ageHours": 16569.62915147847,
-      "ageMinutes": 994177.74908871,
+      "ageHours": 16570.301996935028,
+      "ageMinutes": 994218.1198161034,
       "categories": [
         {
           "id": 5000,
@@ -747,7 +747,7 @@
         }
       ],
       "commentUrl": "http://127.0.0.1:18989/torznab/details/c3b5e4f6a7d8c9e0f1a2b3c4d5e6f7a8#comments",
-      "downloadUrl": "http://127.0.0.1:9696/23/download?apikey=0123456789abcdef0123456789abcdef&link=bklBMFRUVjNOK3N3d2sybFFDUmlnM1NpTE96S1BML0JudE5HdDFFQWxVOFIxTFhWYk93OE9sdkI2ckJndzUrR2dUSERIS25RZGYwRW5pUEFQblZmVkUwS3luQUZPbjU3SkNpQWJWMkFYaUlhRHRaNHltSmhpdUV1ODZXMGU3aVNPOXg4VGlxVlluR3F1OEhBNTZpTGZnPT0&file=The.Pitt.S01E01.iTALiAN.1080p.WEB.H264-MeM.GP",
+      "downloadUrl": "http://127.0.0.1:9696/23/download?apikey=0123456789abcdef0123456789abcdef&link=TTlzU01TOUpNT2MzclpIa0dDWXM2cmtIRThyMjNwT1JjeVVjc0RxQzQ0Qm0vR1pZall6ZUJnOHV0RVBzZThsa29aT3JZR1E5c1pYWnJXYlUyVitGcVA4KzhWUnVIdjVWcXVGREFJOXl3VGVUSUhjalFkMkpzZ1NqZWJDWm9wSkhwQ1BrSE5tNkFtemlXRDhYR0Zna2lBPT0&file=The.Pitt.S01E01.iTALiAN.1080p.WEB.H264-MeM.GP",
       "fileName": "The.Pitt.S01E01.iTALiAN.1080p.WEB.H264-MeM.GP.torrent",
       "files": 0,
       "grabs": 0,
@@ -771,8 +771,8 @@
     },
     {
       "age": 691,
-      "ageHours": 16597.71248481836,
-      "ageMinutes": 995862.7490891033,
+      "ageHours": 16598.38533027289,
+      "ageMinutes": 995903.1198163733,
       "categories": [
         {
           "id": 5000,
@@ -845,7 +845,7 @@
         }
       ],
       "commentUrl": "http://127.0.0.1:18989/torznab/details/d4c6f5a7b8e9d0f1a2b3c4d5e6f7a8b9#comments",
-      "downloadUrl": "http://127.0.0.1:9696/23/download?apikey=0123456789abcdef0123456789abcdef&link=bmNpdXE3a1ZKK1lscmcvelB6Wm5rUHNwWlppWUlrSU5NY3FTVGRGMGNLaGNUcWl2WWk0bFpRUjluVWJzQjVLVXhKSUp5dEl5OUhrZlRHY2J0a3NYMHFkUkU0Z2gwRlVWcVBNVXVEZUpLczRnVHZHL3lGSm1vNkhPQ0RVTlVrUk1ZVzdpUWxOSGdkZnF3S09iRmw4TmJ3PT0&file=The.Pitt.S01E01.480p.x264-mSD",
+      "downloadUrl": "http://127.0.0.1:9696/23/download?apikey=0123456789abcdef0123456789abcdef&link=bTd3TTlkMWZmemZqNkgvd2ZPZTl0bUs3TnI3NDYzTzkzK1RyOXBlVEIrTWFZWjZpYlNrTHlkNG1meXZ3MGhpdjNIM2VOU2t4ZkIzTzFoNmd1YVBBcVZmWDBNS01TbDlDMDhBVFBDeGtrRUppblh0SzlWRzl1OWlZWG04b3MydVM5Z3krUlB1ODZiUGVTNG1WTTEvUElRPT0&file=The.Pitt.S01E01.480p.x264-mSD",
       "fileName": "The.Pitt.S01E01.480p.x264-mSD.torrent",
       "files": 0,
       "grabs": 0,
@@ -869,8 +869,8 @@
     },
     {
       "age": 691,
-      "ageHours": 16596.212484825526,
-      "ageMinutes": 995772.7490895516,
+      "ageHours": 16596.88533027675,
+      "ageMinutes": 995813.1198166184,
       "categories": [
         {
           "id": 5000,
@@ -943,7 +943,7 @@
         }
       ],
       "commentUrl": "http://127.0.0.1:18989/torznab/details/29b1e0f2a3d4c5e6f7a8b9c0d1e2f3a4#comments",
-      "downloadUrl": "http://127.0.0.1:9696/23/download?apikey=0123456789abcdef0123456789abcdef&link=N1FRc2RrR3hlNlZPUXlSRjVaUlNEeUZWeUJ1YXcwMGlzR2ZEaWNmNk9jT2REbGNsNElRcUUrMXVrRTgzWTFaZjRwNU40Q3luNGJ4NVJRSnR5OXptSE1rS3N1bXc4Vk5ITGQzZnZwSElWclE0emhISVNWNGZEaVRFUHlLZ3ZZZ2lQd0hMM2xUS2VjNTVZZEtFWXMyM0ZBPT0&file=The.Pitt.S01E01.2160p.AMZN.WEB-DL.DDP5.1.HDR.H.265-FLUX",
+      "downloadUrl": "http://127.0.0.1:9696/23/download?apikey=0123456789abcdef0123456789abcdef&link=NkFvOWVIbWgzZm04WW5NZXgvaGlqSjNCbThac2ZXU2gxWHYwamRkOVVFVnYzSEpWRUpnUlFvM2I1cjd3WnRRd0NuMTllaHdlaFVuRjdpUUlVRFZoaFpxcHpLaXRFRHlPaUFyWE1wUldLTExMZjZHdkZ6RXg0YkYrdnlPWVNCbWFjWEY4TTI5ckVXbUlSS2p2K2VwckF3PT0&file=The.Pitt.S01E01.2160p.AMZN.WEB-DL.DDP5.1.HDR.H.265-FLUX",
       "fileName": "The.Pitt.S01E01.2160p.AMZN.WEB-DL.DDP5.1.HDR.H.265-FLUX.torrent",
       "files": 0,
       "grabs": 0,
@@ -966,7 +966,7 @@
       "tvdbId": 448176
     }
   ],
-  "recordedAt": "2026-12-02T18:42:44Z",
+  "recordedAt": "2026-12-02T19:23:07Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/search?query=%7Btvdbid:448176%7D%7Bseason:1%7D%7Bepisode:1%7D&type=tvsearch&indexerIds=1&indexerIds=23"

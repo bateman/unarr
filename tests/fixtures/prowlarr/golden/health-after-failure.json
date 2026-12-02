@@ -1,0 +1,16 @@
+{
+  "body": [
+    {
+      "message": "All indexer proxies are unavailable due to failures",
+      "source": "IndexerProxyStatusCheck",
+      "type": "error",
+      "wikiUrl": "https://wiki.servarr.com/prowlarr/system#indexer-proxies-are-unavailable-due-to-failures"
+    }
+  ],
+  "recordedAt": "2026-12-02T19:23:25Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/health"
+  },
+  "status": 200
+}

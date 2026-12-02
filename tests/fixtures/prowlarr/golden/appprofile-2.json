@@ -7,7 +7,7 @@
     "minimumSeeders": 1,
     "name": "Search only"
   },
-  "recordedAt": "2026-12-02T18:42:22Z",
+  "recordedAt": "2026-12-02T19:22:43Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/appprofile/2"

@@ -177,6 +177,17 @@ impl FetchError {
     }
 }
 
+/// Why a search across indexers ended without releases.
+#[derive(Debug, Clone, PartialEq)]
+pub enum SearchError {
+    /// `SearchFailedException`: an interactive search whose indexers are
+    /// none of them enabled.
+    Unavailable(String),
+    /// An exception the search let out (an indexer's capabilities that
+    /// could not be fetched).
+    Failed(FetchError),
+}
+
 /// The outcome of a served download.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Downloaded {
@@ -721,8 +732,11 @@ impl Service {
         self: &Arc<Self>,
         criteria: &Criteria,
         now: DateTime<Utc>,
-    ) -> Result<Vec<Release>, String> {
-        let all = self.indexers().await.map_err(|e| e.to_string())?;
+    ) -> Result<Vec<Release>, SearchError> {
+        let all = self
+            .indexers()
+            .await
+            .map_err(|e| SearchError::Failed(FetchError::Unreadable(e.to_string())))?;
         let enabled: Vec<&Provider> = all
             .iter()
             .filter(|p| p.attributes["enable"].as_bool().unwrap_or(false))
@@ -736,7 +750,9 @@ impl Service {
                     || (criteria.indexer_ids.contains(&-2) && protocol == Some(Protocol::Torrent))
             });
             if criteria.interactive && chosen.is_empty() {
-                return Err("Search failed due to all selected indexers being unavailable".into());
+                return Err(SearchError::Unavailable(
+                    "Search failed due to all selected indexers being unavailable".into(),
+                ));
             }
         }
         // Only Newznab and Torznab are searched until the definitions
@@ -748,11 +764,10 @@ impl Service {
         let mut searched = Vec::new();
         for indexer in nab {
             if !criteria.categories.is_empty() {
-                let supported = match self.capabilities(&indexer).await {
-                    Ok(caps) => !caps.categories.supported(&criteria.categories).is_empty(),
-                    Err(_) => false,
-                };
-                if !supported {
+                // Capabilities that cannot be fetched end the search, as
+                // the original's exception does.
+                let caps = self.capabilities(&indexer).await.map_err(SearchError::Failed)?;
+                if caps.categories.supported(&criteria.categories).is_empty() {
                     continue;
                 }
             }

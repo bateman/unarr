@@ -836,3 +836,64 @@ recorded; a provider whose implementation is gone is not removed at
 start for Prowlarr's kinds (the original's `ProviderFactory` does it);
 the definitions server and its daily update (5c); a scaled Prowlarr
 fixture, and Prowlarr in `scripts/compare-originals.py`.
+
+## Status of 5b, December 2026
+
+Recorded and replayed on the same fixture as 5a, the fixture's Newznab and
+Torznab hosts answered by the mock as the original's proxy (decision 4),
+its two download clients pointed at the mock (`golden/setup.sql`).
+
+| Exit criterion | Status |
+|----------------|--------|
+| On the fixture with the mock indexers, Unarr's Sonarr and Radarr, in the same process, search and grab through Unarr's Prowlarr over HTTP, with the indexer URLs the import kept | Yes: `tests/prowlarr_through.rs` serves Unarr's Prowlarr on a port and points Unarr's Sonarr and Radarr indexer clients at `http://<it>/{id}/`, as the sync writes them: Sonarr's RSS and episode search on a Newznab and a Torznab indexer, Radarr's movie search, the NZB grabbed through Prowlarr's redirect and the torrent through Prowlarr itself, the history naming each by its user agent. The alias is the loopback and the port a free one. |
+| The requests the real Sonarr and Radarr make to Prowlarr (RSS, the searches of each kind, the test, the grab) replay against Unarr with the original Prowlarr's answers | Yes: 79 goldens of 5b (`tests/contract_prowlarr.rs`), with the 107 of 5a unchanged: RSS and paging, searches by TVDB, IMDb and TMDB id and by text, Torznab and Newznab, movie, music and book, `{key:value}` queries, age and size filters, unsupported categories; the downloads (redirect, through, magnet, refused links, grab limit, disabled indexer); Prowlarr's own search, grabs and bulk grabs; the indexer test, add, update, bulk and delete; an unreachable indexer, the health and the three commands. Lidarr's (`t=music`, RSS and by artist and album) are written by hand in the form of a Newznab music search: there is no Lidarr fixture before phase 6 (decision 5). |
+| The served XML, the history and the statistics equal the oracle | Yes: the served XML compared as text, the protected links read back with the fixture's key; the history and the statistics after the searches and grabs compared whole, except the clocks, ids and response times, and the order of rows the original writes from concurrent searches. |
+| `make ui && make check` green | Yes. |
+
+What 5b delivered against its seven points:
+
+1. **Search across indexers.** `ReleaseSearchService`: the indexers by
+   id, by protocol (`-1`, `-2`) and by category, the five query types,
+   the parameters each indexer's capabilities allow (`HttpIndexerBase`'s
+   checks, `NewznabRequestGenerator`'s request), the category mapping
+   both ways (`IndexerCapabilitiesCategories`), the query and grab limits,
+   the time-out per indexer, the status and back-off, the age, size and
+   category filters, the duplicates by priority.
+2. **Newznab and Torznab indexers.** Their capabilities fetched and kept
+   (`t=caps`, a week, and in the settings on save), their feeds read into
+   Prowlarr's release (`NewznabRssParser`, `TorznabRssParser`), the test
+   with the original's messages. On a parser of their own: Prowlarr's
+   releases carry more than Sonarr's and Radarr's.
+3. **The served side.** `/{id}/api` and its twin: `t=caps` (the aggregate
+   id 0 too), each search type, the Newznab errors; `/{id}/download` and
+   its twin, the links protected with the fixture's key, the redirect,
+   the file through Prowlarr, a magnet, the grab limit, the `Retry-After`.
+4. **Prowlarr's own search.** `GET` and `POST /search`, `/search/bulk`,
+   the release kept half an hour for the grab, NZBGet by link and the
+   torrent clients by file or magnet.
+5. **History and statistics** of queries, RSS and grabs as the original
+   writes them, the source from the user agent (section 21.13) and the
+   host by reverse DNS; the statistics read them as in 5a.
+6. **Health and commands.** The command runtime runs for Prowlarr with
+   its tasks; `CheckHealth` with the indexers' status and long-term
+   status, the download clients' status, the indexers' clients, the
+   notifications; `CleanUpHistory`; `Housekeeping` for what is stored.
+7. **Indexer writes** for Newznab and Torznab: add, update (a disabled
+   indexer losing its capabilities, as there), delete, test, test all,
+   bulk.
+
+Size: some 6,300 lines of Rust (500 of them tests) and 79 goldens, within
+the estimate (5 to 7 thousand lines, about 120 goldens and the served
+XML).
+
+Deliberate differences (DESIGN.md section 24): the history is written
+before the answer, so two grabs in one instant cannot both pass a grab
+limit of one; the Cardigann and native indexers are left out of a search
+until 5c and 5d.
+
+Not done, left to the milestones that own them: the Cardigann engine and
+FlareSolverr (5c), the native indexers (5d), the indexer proxies by tag,
+the applications' sync and the other writes (5e); SABnzbd by link for a
+redirect grab (no installation uses it with Prowlarr); `indexer/action`
+(the definitions' `getUrls`); a scaled Prowlarr fixture, and Prowlarr in
+`scripts/compare-originals.py`.

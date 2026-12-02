@@ -16,7 +16,7 @@
       "severity": "error"
     }
   ],
-  "recordedAt": "2026-12-02T18:42:53Z",
+  "recordedAt": "2026-12-02T19:23:15Z",
   "request": {
     "body": "bodies/indexer-add-invalid.json",
     "method": "POST",

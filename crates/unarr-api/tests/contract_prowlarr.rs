@@ -83,6 +83,19 @@ fn mode(name: &str) -> Mode {
         // A release's age is counted to the millisecond.
         n if n.starts_with("search") => Mode::Exact(&["ageHours", "ageMinutes", "description", "traceId"]),
         n if n.starts_with("download-") => Mode::Exact(&["description"]),
+        // The commands' clocks, ids and progress are the run's.
+        n if n.starts_with("command-") => Mode::Exact(&[
+            "id",
+            "queued",
+            "started",
+            "ended",
+            "duration",
+            "stateChangeTime",
+            "status",
+            "lastExecutionTime",
+            "lastStartTime",
+        ]),
+        "served-unreachable" => Mode::Exact(&["description"]),
         // When the indexer was added.
         "indexer-add"
         | "indexer-update"
@@ -105,6 +118,20 @@ fn readable(name: &str, body: &Value) -> Value {
         // Concurrent searches write their rows in any order, with their
         // own clocks and ids.
         "history-after-5b" => body["records"].clone(),
+        // The indexer proxies' check: FlareSolverr is milestone 5c's,
+        // the other proxies 5e's. The original's FlareSolverr proxy, on
+        // the LAN, fails it.
+        n if n.starts_with("health") => Value::Array(
+            body.as_array()
+                .map(|checks| {
+                    checks
+                        .iter()
+                        .filter(|c| c["source"] != "IndexerProxyStatusCheck")
+                        .cloned()
+                        .collect()
+                })
+                .unwrap_or_default(),
+        ),
         _ => body,
     }
 }
@@ -233,6 +260,25 @@ async fn prowlarr_golden_responses_match() {
     let root = std::env::temp_dir().join(format!("unarr-prowlarr-contract-{}", std::process::id()));
     let state = build_state(&root);
     let goldens = load_goldens(&fixture_dir().join("golden"));
+    // The recorder marks every scheduled task as just run before it starts
+    // (scripts/prowlarr-fixture.sh), so that nothing scheduled runs while
+    // it records; the replay starts the same way.
+    if let Some(start) = goldens.iter().filter_map(|g| g.recorded_at).min() {
+        state
+            .db()
+            .call(move |conn| {
+                let ids: Vec<i64> = conn
+                    .prepare("SELECT id FROM scheduled_tasks")?
+                    .query_map([], |r| r.get(0))?
+                    .collect::<Result<_, _>>()?;
+                for id in ids {
+                    unarr_core::store::providers::set_scheduled_task_execution(conn, id, start, start)?;
+                }
+                Ok(())
+            })
+            .await
+            .expect("freeze the scheduled tasks");
+    }
     state.start_runtime().await.expect("the runtime");
     let mock = unarr_mock::Mock::start(unarr_mock::fixtures_dir(), 18989)
         .await
@@ -249,6 +295,20 @@ async fn prowlarr_golden_responses_match() {
         .map(|v| v.split(',').map(str::to_string).collect())
         .unwrap_or_default();
     for g in &goldens {
+        if g.method == "sleep" {
+            // The recording's clock moved on while the original's background
+            // work ran; the replay waits for Unarr's on the same clock.
+            let seconds: i64 = g.path.parse().expect("sleep seconds");
+            let now = state.now() + chrono::Duration::seconds(seconds);
+            state.set_now(Some(now));
+            tokio::time::timeout(
+                std::time::Duration::from_secs(60),
+                state.commands().expect("the runtime").wait_idle(),
+            )
+            .await
+            .expect("commands finish within a minute");
+            continue;
+        }
         if PENDING.contains(&g.name.as_str()) && std::env::var_os("UNARR_CONTRACT_ALL").is_none() {
             continue;
         }

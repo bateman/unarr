@@ -9,7 +9,7 @@ use serde_json::{json, Value};
 use unarr_core::downloadclients::{App, ClientContext, DownloadClientDefinition};
 use unarr_core::model::ProviderKind;
 use unarr_core::prowlarr::search::{Criteria, NewznabRequest};
-use unarr_core::prowlarr::service::{GrabError, NabIndexer};
+use unarr_core::prowlarr::service::{GrabError, NabIndexer, SearchError};
 use unarr_core::store;
 use unarr_core::validation::ValidationFailure;
 
@@ -56,9 +56,18 @@ pub async fn search(State(state): State<AppState>, request: Request) -> ApiResul
     let criteria = Criteria::from_request(&nz, ints("indexerIds"), true);
     let now = state.now();
     let service = state.prowlarr().clone();
-    let releases = match service.search(&criteria, now).await {
+    let searched = service.search(&criteria, now).await;
+    state.check_health_after(unarr_core::health::CheckSet::Statuses);
+    let releases = match searched {
         Ok(r) => r,
-        Err(message) => return Err(ApiError::ClientMessage(StatusCode::BAD_REQUEST, message)),
+        Err(SearchError::Unavailable(message)) => {
+            return Err(ApiError::ClientMessage(StatusCode::BAD_REQUEST, message))
+        }
+        // `GetSearchReleases` logs any other exception and answers nothing.
+        Err(SearchError::Failed(e)) => {
+            tracing::error!("Search failed: {}", e.message());
+            Vec::new()
+        }
     };
     let key = protection_key(&state).await?;
     Ok(Json(

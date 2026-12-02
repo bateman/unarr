@@ -187,6 +187,8 @@ download-bad-link GET /1/download?apikey=0123456789abcdef0123456789abcdef&link=b
 download-no-link GET /1/download?apikey=0123456789abcdef0123456789abcdef&file=x
 download-404 GET /999/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMG9jZXg5eTRRaC9qOXRVNjNwaTcwL0JwYWc1bDlRV3pFUGRYbnZUc0ZhdUlodUwxQkhjRzM3LzRiSjZuNTF0NzkyUDhjR0kyUGdXRTlrOHQvRnVYdHZwZERSelN0ZGxaOW9EYVNIeWNyQkk&file=x
 download-grab-limit-first GET /29/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMG9jZXg5eTRRaC9qOXRVNjNwaTcwL0JwYWc1bDlRV3pFUGRYbnZUc0ZhdUlodUwxQkhjRzM3LzRiSjZuNTF0NzkyUDhjR0kyUGdXRTlrOHQvRnVYdHZwZERSelN0ZGxaOW9EYVNIeWNyQkk&file=First
+# the original writes a grab to the history after answering: give it time
+sleep 2
 download-grab-limit-reached GET /29/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMG9jZXg5eTRRaC9qOXRVNjNwaTcwL0JwYWc1bDlRV3pFUGRYbnZUc0ZhdUlodUwxQkhjRzM3LzRiSjZuNTF0NzkyUDhjR0kyUGdXRTlrOHQvRnVYdHZwZERSelN0ZGxaOW9EYVNIeWNyQkk&file=Second
 
 # Prowlarr's own search: the UI's request, by kind, its errors
@@ -224,3 +226,19 @@ indexer-delete DELETE /api/v1/indexer/{id:indexer-add}
 indexer-delete-404 DELETE /api/v1/indexer/999
 indexer-bulk-delete DELETE /api/v1/indexer/bulk bodies/indexer-bulk-delete.json
 indexer-list-after-writes GET /api/v1/indexer
+
+# health and commands: an indexer that cannot be reached (Mularr, on the
+# LAN, whose name no resolver knows), the status and health it leaves, the
+# health checked, the history and the database cleaned up
+served-unreachable GET /32/api?t=search&cat=2000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100
+sleep 8
+health-after-failure GET /api/v1/health
+indexerstatus-after-failure GET /api/v1/indexerstatus
+command-check-health POST /api/v1/command bodies/command-check-health.json
+command-clean-up-history POST /api/v1/command bodies/command-clean-up-history.json
+command-housekeeping POST /api/v1/command bodies/command-housekeeping.json
+sleep 8
+command-check-health-done GET /api/v1/command/{id:command-check-health}
+command-clean-up-history-done GET /api/v1/command/{id:command-clean-up-history}
+history-after-clean-up GET /api/v1/history?page=1&pageSize=5&sortKey=date&sortDirection=ascending
+health-after-check GET /api/v1/health

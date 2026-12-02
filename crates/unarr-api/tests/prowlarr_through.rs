@@ -1,0 +1,192 @@
+//! Milestone 5b's exit, end to end: Unarr's Sonarr and Radarr, in this
+//! process, search and grab through Unarr's Prowlarr over HTTP, as their
+//! indexers point at it (`http://prowlarr:9696/{id}/`, the address the
+//! applications' sync wrote and the import keeps; here the alias is the
+//! loopback and the port a free one). Prowlarr's indexers are the
+//! fixture's, answered by the mock; nothing leaves the machine.
+
+use std::net::SocketAddr;
+use std::path::{Path, PathBuf};
+
+use unarr_api::{AppState, LogBuffer, RuntimeInfo, Settings};
+use unarr_core::indexers::request::{SearchCriteria, SearchKind, SearchMode, SeriesIds};
+use unarr_core::indexers::{IndexerClient, IndexerDefinition, IndexerKind, NewznabSettings};
+use unarr_core::{Db, Personality};
+
+const API_KEY: &str = "0123456789abcdef0123456789abcdef";
+
+fn fixture_dir() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/prowlarr")
+}
+
+/// Unarr's Prowlarr on the fixture, serving on a free port, its indexers
+/// at the mock.
+async fn prowlarr(root: &Path, mock: &unarr_mock::Mock) -> (AppState, SocketAddr) {
+    let dir = fixture_dir();
+    let db = Db::open_in_memory_for(Personality::Prowlarr).expect("in-memory db");
+    std::fs::create_dir_all(root).expect("test folder");
+    let copy = root.join("prowlarr.db");
+    std::fs::copy(dir.join("prowlarr.db"), &copy).expect("fixture copy");
+    unarr_import::prowlarr::import(&copy, &db).expect("import fixture");
+    let host = unarr_import::config_xml::read(&dir.join("config.xml"), Personality::Prowlarr.default_port())
+        .expect("config.xml");
+    let settings = Settings::from_host_config(host, Personality::Prowlarr);
+    let app_data = root.join("appdata");
+    std::fs::create_dir_all(app_data.join("logs")).expect("app data");
+    let state = AppState::new(
+        Personality::Prowlarr,
+        db,
+        settings,
+        RuntimeInfo::detect(app_data),
+        LogBuffer::new(),
+    );
+    state.prowlarr().set_upstream(Some(mock.url()));
+    state.prowlarr().set_rate_limit(std::time::Duration::ZERO);
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0")
+        .await
+        .expect("a free port");
+    let address = listener.local_addr().expect("address");
+    let app = unarr_api::router(state.clone());
+    tokio::spawn(async move {
+        axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>())
+            .await
+            .expect("serve");
+    });
+    (state, address)
+}
+
+/// An indexer of the application pointing at Prowlarr's indexer `id`, as
+/// the sync writes it.
+fn through(kind: IndexerKind, address: SocketAddr, id: i64, categories: &[i64]) -> IndexerDefinition {
+    IndexerDefinition {
+        id,
+        name: format!("Prowlarr {id}"),
+        kind,
+        settings: NewznabSettings {
+            base_url: format!("http://{address}/{id}/"),
+            api_path: "/api".into(),
+            api_key: API_KEY.into(),
+            categories: categories.to_vec(),
+            ..NewznabSettings::default()
+        },
+        enable_rss: true,
+        enable_automatic_search: true,
+        enable_interactive_search: true,
+        priority: 25,
+        download_client_id: 0,
+        season_search_maximum_single_episode_age: 0,
+        tags: Vec::new(),
+    }
+}
+
+#[tokio::test]
+async fn sonarr_and_radarr_search_and_grab_through_prowlarr() {
+    let root = std::env::temp_dir().join(format!("unarr-prowlarr-through-{}", std::process::id()));
+    let mock = unarr_mock::Mock::start(unarr_mock::fixtures_dir(), 0)
+        .await
+        .expect("mock");
+    let (state, address) = prowlarr(&root, &mock).await;
+
+    let before = state
+        .db()
+        .call(|c| Ok(c.query_row("SELECT MAX(id) FROM history", [], |r| r.get::<_, i64>(0))?))
+        .await
+        .expect("the fixture's history");
+
+    // Sonarr, over its own HTTP client and under its own name.
+    let http = unarr_core::http::Clients::new(Personality::Sonarr).client;
+    let sonarr = IndexerClient::for_personality(http.clone(), Personality::Sonarr);
+    let nzbgeek = through(IndexerKind::Newznab, address, 1, &[5030, 5040]);
+    let rss = sonarr
+        .fetch_recent(&nzbgeek, None)
+        .await
+        .expect("Sonarr's RSS through Prowlarr");
+    assert!(!rss.releases.is_empty(), "the RSS brings the indexer's releases");
+    let criteria = SearchCriteria {
+        series: SeriesIds {
+            tvdb_id: 448176,
+            ..SeriesIds::default()
+        },
+        scene_titles: vec!["The Pitt".into()],
+        mode: SearchMode::Default,
+        kind: SearchKind::SingleEpisode {
+            season: 1,
+            episode: 1,
+        },
+    };
+    let found = sonarr
+        .search(&nzbgeek, &criteria)
+        .await
+        .expect("Sonarr's search through Prowlarr");
+    let first = found.first().expect("an episode found");
+    assert_eq!(first.title, "The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX");
+    // The link is Prowlarr's, protected; the grab follows it to the NZB.
+    let link = first.download_url.clone().expect("a download link");
+    assert!(
+        link.starts_with(&format!("http://{address}/1/download?apikey=")),
+        "{link}"
+    );
+    let grabbed = http.get(&link).send().await.expect("the grab");
+    assert!(grabbed.status().is_success());
+    let nzb = grabbed.text().await.expect("the NZB");
+    assert!(nzb.contains("<nzb"), "an NZB through Prowlarr's redirect");
+
+    // A torrent indexer: the file comes through Prowlarr itself.
+    let therarbg = through(IndexerKind::Torznab, address, 23, &[5030, 5040]);
+    let torrents = sonarr
+        .search(&therarbg, &criteria)
+        .await
+        .expect("a torrent search");
+    let link = torrents
+        .first()
+        .and_then(|r| r.download_url.clone())
+        .expect("a torrent link");
+    let file = http
+        .get(&link)
+        .send()
+        .await
+        .expect("the torrent")
+        .bytes()
+        .await
+        .expect("bytes");
+    assert!(
+        unarr_core::torrent::info_hash(&file).is_some(),
+        "a torrent file served by Prowlarr"
+    );
+
+    // Radarr, its movie search.
+    let radarr = IndexerClient::for_personality(
+        unarr_core::http::Clients::new(Personality::Radarr).client,
+        Personality::Radarr,
+    );
+    let movies = through(IndexerKind::Newznab, address, 1, &[2000, 2040]);
+    let criteria = unarr_core::movies::request::MovieSearchCriteria {
+        tmdb_id: 840430,
+        imdb_id: Some("tt14849194".into()),
+        year: 2021,
+        scene_titles: vec!["Nightmare Alley".into()],
+    };
+    let found = radarr
+        .search_movie(&movies, &criteria)
+        .await
+        .expect("Radarr's search through Prowlarr");
+    assert!(!found.is_empty(), "the movie found");
+
+    // Prowlarr's history names each client by its user agent.
+    let history = state
+        .db()
+        .call(|c| unarr_core::store::prowlarr::history_since(c, chrono::DateTime::UNIX_EPOCH, None))
+        .await
+        .expect("history");
+    let history: Vec<_> = history.into_iter().filter(|h| h.id > before).collect();
+    let sources: Vec<&str> = history.iter().filter_map(|h| h.data_value("source")).collect();
+    assert!(sources.contains(&"Sonarr"), "{sources:?}");
+    assert!(sources.contains(&"Radarr"), "{sources:?}");
+    let grabs = history
+        .iter()
+        .filter(|h| h.event_type == Some(1) && h.data_value("source") == Some("Sonarr"))
+        .count();
+    assert_eq!(grabs, 2, "the NZB and the torrent grabbed by Sonarr");
+    drop(mock);
+    let _ = std::fs::remove_dir_all(&root);
+}

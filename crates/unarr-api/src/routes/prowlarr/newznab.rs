@@ -360,7 +360,18 @@ pub async fn served(
         }
         "search" | "tvsearch" | "music" | "book" | "movie" => {
             let criteria = Criteria::from_request(&nz, vec![id], false);
-            let releases = service.search(&criteria, now).await.unwrap_or_default();
+            let releases = match service.search(&criteria, now).await {
+                Ok(r) => r,
+                Err(unarr_core::prowlarr::service::SearchError::Failed(e)) => {
+                    return Err(ApiError::ServerException {
+                        message: e.message(),
+                        exception: "System.Net.Http.HttpRequestException".into(),
+                    })
+                }
+                Err(_) => Vec::new(),
+            };
+            // `ProviderStatusChangedEvent`: the status checks look again.
+            state.check_health_after(unarr_core::health::CheckSet::Statuses);
             if let Some(till) = service.blocked_until(id, now).await {
                 return Ok(blocked_response(till, now));
             }

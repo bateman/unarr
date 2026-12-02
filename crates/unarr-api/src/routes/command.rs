@@ -27,7 +27,10 @@ pub fn command_resource(personality: unarr_core::Personality, c: &CommandModel) 
     m.insert("body".into(), c.body_json(personality));
     m.insert("priority".into(), json!(c.priority.as_str()));
     m.insert("status".into(), json!(c.status.as_str()));
-    m.insert("result".into(), json!(c.result.as_str()));
+    // Prowlarr's resource has no result.
+    if personality != unarr_core::Personality::Prowlarr {
+        m.insert("result".into(), json!(c.result.as_str()));
+    }
     m.insert("queued".into(), json!(time(c.queued_at)));
     if let Some(t) = c.started_at {
         m.insert("started".into(), json!(time(t)));
@@ -42,7 +45,13 @@ pub fn command_resource(personality: unarr_core::Personality, c: &CommandModel) 
         m.insert("exception".into(), json!(e));
     }
     m.insert("trigger".into(), json!(c.trigger.as_str()));
-    // The originals read the wrong header name, so the agent is never set.
+    // Sonarr and Radarr read the wrong header name, so the agent is never
+    // set there; Prowlarr's is the client's.
+    if personality == unarr_core::Personality::Prowlarr {
+        if let Some(agent) = &c.client_user_agent {
+            m.insert("clientUserAgent".into(), json!(agent));
+        }
+    }
     if let Some(t) = c.state_change_time() {
         m.insert("stateChangeTime".into(), json!(time(t)));
     }
@@ -111,9 +120,15 @@ pub async fn start(
     } else {
         CommandPriority::Normal
     };
-    // The originals read `UserAgent`, a header no client sends.
+    // Sonarr and Radarr read `UserAgent`, a header no client sends;
+    // Prowlarr reads the client's own.
+    let agent_header = if state.personality() == unarr_core::Personality::Prowlarr {
+        "User-Agent"
+    } else {
+        "UserAgent"
+    };
     let agent = headers
-        .get("UserAgent")
+        .get(agent_header)
         .and_then(|v| v.to_str().ok())
         .map(String::from);
     let model = runtime
