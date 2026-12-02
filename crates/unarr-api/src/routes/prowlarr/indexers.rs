@@ -96,13 +96,11 @@ provider_routes!(
 /// `GET /indexer`: every indexer, by name. A Cardigann indexer whose
 /// definition is missing is listed as stored (`IndexerFactory.All`).
 pub async fn list(State(state): State<AppState>) -> ApiResult<Json<Vec<Value>>> {
-    let mut indexers = state
+    let indexers = state
         .db()
         .call(|conn| store::providers::list_providers(conn, ProviderKind::Indexer))
         .await?;
-    indexers.sort_by(|a, b| unarr_core::collation::compare(&a.name, &b.name));
-    let definitions = state.prowlarr_definitions();
-    Ok(Json(indexers.iter().map(|p| definitions.resource(p)).collect()))
+    Ok(Json(state.prowlarr_definitions().resources(&indexers)))
 }
 
 /// `GET /indexer/{id}`: a Cardigann indexer whose definition is missing is

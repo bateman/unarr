@@ -101,15 +101,6 @@ pub async fn history_indexer(State(state): State<AppState>, uri: Uri) -> ApiResu
     Ok(Json(rows.iter().map(history_resource).collect()))
 }
 
-/// The protocol of a stored indexer, as its implementation gives it.
-pub fn indexer_protocol(implementation: &str, definition_protocol: Option<Protocol>) -> Protocol {
-    match implementation {
-        "Newznab" | "NzbIndex" | "BinSearch" | "Headphones" => Protocol::Usenet,
-        "Cardigann" => definition_protocol.unwrap_or(Protocol::Torrent),
-        _ => definition_protocol.unwrap_or(Protocol::Torrent),
-    }
-}
-
 /// `CalculateAverageElapsedTime`: the mean of the positive `elapsedTime`
 /// of the answers not served from the cache, truncated.
 fn average_elapsed(rows: &[&HistoryRow]) -> i64 {

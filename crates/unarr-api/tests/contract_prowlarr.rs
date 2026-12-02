@@ -25,20 +25,7 @@ const API_KEY: &str = "0123456789abcdef0123456789abcdef";
 
 /// Goldens recorded and not implemented yet, taken out of this list as the
 /// work lands.
-const PENDING: &[&str] = &[
-    "indexer",
-    "indexer-1",
-    "indexer-9",
-    "indexer-11",
-    "indexer-13",
-    "indexer-20",
-    "indexer-22",
-    "indexer-23",
-    "indexer-28",
-    "indexer-32",
-    "indexer-schema",
-    "indexer-categories",
-];
+const PENDING: &[&str] = &[];
 
 fn mode(name: &str) -> Mode {
     match name {

@@ -162,6 +162,8 @@ struct Inner {
     movie_downloads: Arc<unarr_core::movies::downloads::MovieDownloads>,
     /// The command queue, its workers and the scheduler, once started.
     commands: OnceLock<Arc<Runtime>>,
+    /// Prowlarr's indexer definitions, found on first use.
+    prowlarr: OnceLock<crate::prowlarr::Catalogue>,
     /// `ReleasePushController.PushLock`: one push decided and processed
     /// at a time, so two pushes of one episode do not both grab.
     push_lock: tokio::sync::Mutex<()>,
@@ -205,7 +207,10 @@ pub struct AppState(Arc<Inner>);
 impl AppState {
     /// Prowlarr's indexer definitions.
     pub fn prowlarr_definitions(&self) -> crate::prowlarr::Catalogue {
-        crate::prowlarr::Catalogue
+        self.0
+            .prowlarr
+            .get_or_init(|| crate::prowlarr::Catalogue::for_app_data(&self.0.runtime.app_data))
+            .clone()
     }
 
     pub fn new(
@@ -263,6 +268,7 @@ impl AppState {
             releases: Mutex::new(HashMap::new()),
             movie_releases: Mutex::new(HashMap::new()),
             commands: OnceLock::new(),
+            prowlarr: OnceLock::new(),
             push_lock: tokio::sync::Mutex::new(()),
             auth_cookie: std::sync::OnceLock::new(),
             url_base: std::sync::OnceLock::new(),
