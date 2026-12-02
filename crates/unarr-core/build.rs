@@ -7,7 +7,11 @@ use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
 /// The personalities with a pin, by file name and constant.
-const PINS: &[(&str, &str)] = &[("sonarr", "SONARR"), ("radarr", "RADARR")];
+const PINS: &[(&str, &str)] = &[
+    ("sonarr", "SONARR"),
+    ("radarr", "RADARR"),
+    ("prowlarr", "PROWLARR"),
+];
 
 fn main() {
     let manifest = PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"));

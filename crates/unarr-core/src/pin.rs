@@ -25,7 +25,8 @@ pub const fn of(personality: Personality) -> Option<Pin> {
     match personality {
         Personality::Sonarr => Some(SONARR),
         Personality::Radarr => Some(RADARR),
-        Personality::Lidarr | Personality::Prowlarr => None,
+        Personality::Prowlarr => Some(PROWLARR),
+        Personality::Lidarr => None,
     }
 }
 
@@ -37,7 +38,7 @@ mod tests {
     /// a date such as month 13 has the right shape, and is caught here.
     #[test]
     fn the_pins_are_read() {
-        for pin in [SONARR, RADARR] {
+        for pin in [SONARR, RADARR, PROWLARR] {
             assert!(
                 chrono::DateTime::parse_from_rfc3339(pin.build_time).is_ok(),
                 "{pin:?}"
@@ -45,6 +46,7 @@ mod tests {
         }
         assert_eq!(of(Personality::Sonarr), Some(SONARR));
         assert_eq!(of(Personality::Radarr), Some(RADARR));
+        assert_eq!(of(Personality::Prowlarr), Some(PROWLARR));
         assert_eq!(of(Personality::Lidarr), None);
     }
 }

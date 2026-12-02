@@ -17,6 +17,7 @@ pub mod notification_writes;
 #[cfg(feature = "panic-switch")]
 pub mod panic_switch;
 pub mod providers;
+pub mod prowlarr;
 pub mod queue;
 pub mod radarr;
 pub mod release;
@@ -37,13 +38,14 @@ use unarr_core::Personality;
 use crate::http::formatter_chooses;
 use crate::state::AppState;
 
-/// Routes under `/api/v3` (Sonarr, Radarr) or `/api/v1` (Lidarr): each
-/// personality has its own table. Lidarr has none yet and shows Sonarr's,
-/// as every personality did before there were two.
+/// Routes under `/api/v3` (Sonarr, Radarr) or `/api/v1` (Prowlarr,
+/// Lidarr): each personality has its own table. Lidarr has none yet and
+/// shows Sonarr's, as every personality did before there were two.
 pub fn api_router(state: &AppState) -> Router<AppState> {
     let api = match state.personality() {
-        Personality::Sonarr | Personality::Lidarr | Personality::Prowlarr => sonarr_api_router(),
+        Personality::Sonarr | Personality::Lidarr => sonarr_api_router(),
         Personality::Radarr => radarr::api_router(),
+        Personality::Prowlarr => prowlarr::api_router(),
     };
     #[cfg(feature = "panic-switch")]
     let api = api.route("/system/panic", get(panic_switch::api));
@@ -56,8 +58,10 @@ pub fn api_router(state: &AppState) -> Router<AppState> {
 pub fn feed_router(state: &AppState) -> Router<AppState> {
     let name = state.personality().app_name();
     let handler = match state.personality() {
-        Personality::Sonarr | Personality::Lidarr | Personality::Prowlarr => get(feed::calendar),
+        Personality::Sonarr | Personality::Lidarr => get(feed::calendar),
         Personality::Radarr => get(radarr::feed::calendar),
+        // No calendar: `GET /api` alone, with Prowlarr's version.
+        Personality::Prowlarr => return Router::new().route("/api", get(prowlarr::system::api_root)),
     };
     // `GET /api`, which the originals answer with the versions they speak.
     Router::new()

@@ -12,6 +12,7 @@ pub mod paging;
 pub mod pending;
 pub mod provider_status;
 pub mod providers;
+pub mod prowlarr;
 pub mod scene;
 pub mod sequence;
 pub mod series;

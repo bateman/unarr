@@ -203,6 +203,11 @@ const RELEASE_CACHE_TTL: chrono::Duration = chrono::Duration::minutes(30);
 pub struct AppState(Arc<Inner>);
 
 impl AppState {
+    /// Prowlarr's indexer definitions.
+    pub fn prowlarr_definitions(&self) -> crate::prowlarr::Catalogue {
+        crate::prowlarr::Catalogue
+    }
+
     pub fn new(
         personality: Personality,
         db: Db,
@@ -279,6 +284,11 @@ impl AppState {
             return Ok(());
         }
         self.apply_network_settings().await?;
+        // Prowlarr runs no command, scheduler or health check until its
+        // search milestone (5b): its tables are none of the series side's.
+        if self.personality() == Personality::Prowlarr {
+            return Ok(());
+        }
         let fixed = self.0.fixed_now.clone();
         let clock: unarr_core::commands::executor::Clock =
             Arc::new(move || fixed.lock().recover().unwrap_or_else(Utc::now));

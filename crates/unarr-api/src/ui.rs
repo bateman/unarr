@@ -37,13 +37,20 @@ struct SonarrAssets;
 #[exclude = ".gitkeep"]
 struct RadarrAssets;
 
+#[derive(Embed)]
+#[folder = "ui/prowlarr/"]
+#[exclude = "*.map"]
+#[exclude = ".gitkeep"]
+struct ProwlarrAssets;
+
 /// A file of the frontend a personality serves. Lidarr's is not embedded
 /// yet.
 fn asset(personality: Personality, path: &str) -> Option<rust_embed::EmbeddedFile> {
     let file = match personality {
         Personality::Sonarr => SonarrAssets::get(path),
         Personality::Radarr => RadarrAssets::get(path),
-        Personality::Lidarr | Personality::Prowlarr => None,
+        Personality::Prowlarr => ProwlarrAssets::get(path),
+        Personality::Lidarr => None,
     }?;
     // A debug build reads the files from the disk, where a file system
     // that ignores case (macOS, Windows) finds `STYLES.CSS` for
@@ -60,7 +67,8 @@ fn exact_name(personality: Personality, path: &str) -> bool {
     match personality {
         Personality::Sonarr => SonarrAssets::iter().any(|name| name == path),
         Personality::Radarr => RadarrAssets::iter().any(|name| name == path),
-        Personality::Lidarr | Personality::Prowlarr => false,
+        Personality::Prowlarr => ProwlarrAssets::iter().any(|name| name == path),
+        Personality::Lidarr => false,
     }
 }
 

@@ -55,6 +55,18 @@ const RADARR_MIGRATIONS: &[&str] = &[
     RADARR_MEDIA_INFO_STREAMS,
 ];
 
+/// Prowlarr's: the shared tables a personality without media needs, and
+/// its own.
+const PROWLARR_MIGRATIONS: &[&str] = &[concat!(
+    include_str!("../migrations/shared/0001_core.sql"),
+    include_str!("../migrations/shared/0002_provider_status.sql"),
+    include_str!("../migrations/shared/0004_commands.sql"),
+    include_str!("../migrations/shared/0006_sequences.sql"),
+    include_str!("../migrations/shared/0007_import_list_status.sql"),
+    include_str!("../migrations/shared/0010_update_history.sql"),
+    include_str!("../migrations/prowlarr/0001_prowlarr.sql")
+)];
+
 /// Radarr's migration 243 for the media info of the movie files, also run
 /// by the importer on a database older than 243.
 pub const RADARR_MEDIA_INFO_STREAMS: &str = include_str!("../migrations/radarr/0002_media_info_streams.sql");
@@ -64,8 +76,9 @@ pub const RADARR_MEDIA_INFO_STREAMS: &str = include_str!("../migrations/radarr/0
 /// of its own.
 fn migrations(personality: Personality) -> &'static [&'static str] {
     match personality {
-        Personality::Sonarr | Personality::Lidarr | Personality::Prowlarr => SONARR_MIGRATIONS,
+        Personality::Sonarr | Personality::Lidarr => SONARR_MIGRATIONS,
         Personality::Radarr => RADARR_MIGRATIONS,
+        Personality::Prowlarr => PROWLARR_MIGRATIONS,
     }
 }
 
@@ -212,7 +225,8 @@ fn refuse_another_personality(conn: &Connection, personality: Personality) -> an
     };
     let foreign = match personality {
         Personality::Radarr => has("series")?,
-        Personality::Sonarr | Personality::Lidarr | Personality::Prowlarr => has("movies")?,
+        Personality::Sonarr | Personality::Lidarr => has("movies")?,
+        Personality::Prowlarr => has("series")? || has("movies")?,
     };
     anyhow::ensure!(
         !foreign,

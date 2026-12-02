@@ -102,11 +102,20 @@ class Pages(unittest.TestCase):
 
     def test_minimum_covers_what_the_issue_names(self):
         pages = set(smoke.MINIMUM)
-        for app in smoke.APPS:
+        for app in ("sonarr", "radarr"):
             for path in ("/", "/calendar", "/activity/queue", "/activity/history", "/activity/blocklist",
                          "/wanted/missing", "/settings", "/system/status", "/system/tasks", "/system/backup",
                          "/system/logs/files", "/system/events"):
                 self.assertIn(path, pages, (app, path))
+
+    def test_prowlarr_minimum_covers_milestone_5a(self):
+        pages = set(smoke.minimum("prowlarr"))
+        for path in ("/", "/search", "/history", "/indexers/stats", "/settings/indexers", "/settings/applications",
+                     "/settings/downloadclients", "/settings/connect", "/settings/tags", "/settings/general",
+                     "/settings/ui", "/settings/development", "/system/status", "/system/tasks", "/system/backup",
+                     "/system/updates", "/system/events", "/system/logs/files"):
+            self.assertIn(path, pages)
+        self.assertIsNone(smoke.DETAIL["prowlarr"])
 
     def test_resource_errors_are_requests(self):
         self.assertTrue(smoke.is_resource_error("Failed to load resource: the server responded with a status of 404 (Not Found)"))

@@ -6,6 +6,7 @@
 
 pub mod config_xml;
 mod legacy;
+pub mod prowlarr;
 pub mod radarr;
 mod shared;
 pub mod sonarr;

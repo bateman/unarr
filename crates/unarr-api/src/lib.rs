@@ -19,6 +19,7 @@ pub mod json;
 pub mod logbuf;
 pub mod logfile;
 pub mod mediainfo;
+pub mod prowlarr;
 pub mod query;
 pub mod relay;
 pub mod resources;

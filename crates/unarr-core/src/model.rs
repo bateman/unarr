@@ -99,6 +99,10 @@ string_enum! {
         Notification = "notification",
         ImportList = "importList",
         Metadata = "metadata",
+        // Prowlarr's: the applications it syncs and the proxies its
+        // indexers go through.
+        Application = "application",
+        IndexerProxy = "indexerProxy",
     }
 }
 

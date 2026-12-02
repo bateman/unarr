@@ -18,7 +18,7 @@ AUDIT_APP ?= radarr
 AUDIT_URL = $(if $(filter sonarr,$(AUDIT_APP)),$(UNARR_URL),$(RADARR_URL))
 AUDIT_REQUESTS = $(or $(REQUESTS),tests/fixtures/$(AUDIT_APP)/golden/requests.txt)
 # ui-smoke: the personalities to open, and where its Python packages live.
-SMOKE_APP ?= sonarr,radarr
+SMOKE_APP ?= sonarr,radarr,prowlarr
 UI_SMOKE_VENV ?= $(or $(UNARR_CACHE),.cache)/ui-smoke-venv
 
 help: ## Show this help
@@ -30,10 +30,10 @@ build: ## Build unarrd in release mode
 run: ## Run unarrd from source on the Sonarr fixture (RUST_LOG=debug for verbose output)
 	cargo run --bin unarrd -- --data .cache/unarr --import-from tests/fixtures/sonarr --bind 127.0.0.1
 
-run-both: ## Run unarrd from source on both fixtures, Sonarr on 8989 and Radarr on 7878
-	@for app in sonarr radarr; do mkdir -p .cache/unarr-both/$$app; \
+run-both: ## Run unarrd from source on the fixtures, Sonarr on 8989, Radarr on 7878 and Prowlarr on 9696
+	@for app in sonarr radarr prowlarr; do mkdir -p .cache/unarr-both/$$app; \
 		test -f .cache/unarr-both/$$app/config.xml || cp tests/fixtures/$$app/config.xml tests/fixtures/$$app/$$app.db .cache/unarr-both/$$app/; done
-	cargo run --bin unarrd -- --data .cache/unarr-both --personalities sonarr,radarr --bind 127.0.0.1
+	cargo run --bin unarrd -- --data .cache/unarr-both --personalities sonarr,radarr,prowlarr --bind 127.0.0.1
 
 test: ui-present ## Run all tests (needs the web UI: make ui)
 	cargo test --workspace
@@ -57,7 +57,7 @@ check: ## fmt check + lint + test + the scripts' tests, what CI runs
 	$(MAKE) test
 	$(MAKE) test-scripts
 
-ui-smoke: ui-present $(UI_SMOKE_VENV)/.installed ## Open every page of the embedded UIs in a headless browser over unarrd on a copy of the fixtures; fails on console errors, 4xx/5xx, pages left loading (SMOKE_APP=sonarr|radarr, UI_SMOKE_CHANNEL=chrome; report in .cache/ui-smoke)
+ui-smoke: ui-present $(UI_SMOKE_VENV)/.installed ## Open every page of the embedded UIs in a headless browser over unarrd on a copy of the fixtures; fails on console errors, 4xx/5xx, pages left loading (SMOKE_APP=sonarr|radarr|prowlarr, UI_SMOKE_CHANNEL=chrome; report in .cache/ui-smoke)
 	@$(UI_SMOKE_VENV)/bin/python -I scripts/ui-smoke.py --app $(SMOKE_APP)
 
 $(UI_SMOKE_VENV)/.installed: scripts/ui-smoke-requirements.txt

@@ -14,7 +14,8 @@ use unarr_core::model::ProviderKind;
 
 use unarr_core::Personality;
 
-/// The seven recorded schema documents of one application.
+/// The recorded schema documents of one application; `[]` for a kind the
+/// application does not have.
 struct Sources {
     indexer: &'static str,
     download_client: &'static str,
@@ -23,6 +24,8 @@ struct Sources {
     metadata: &'static str,
     custom_format: &'static str,
     auto_tagging: &'static str,
+    application: &'static str,
+    indexer_proxy: &'static str,
 }
 
 const SONARR: Sources = Sources {
@@ -33,6 +36,8 @@ const SONARR: Sources = Sources {
     metadata: include_str!("../schemas/sonarr/metadata-schema.json"),
     custom_format: include_str!("../schemas/sonarr/customformat-schema.json"),
     auto_tagging: include_str!("../schemas/sonarr/autotagging-schema.json"),
+    application: "[]",
+    indexer_proxy: "[]",
 };
 
 const RADARR: Sources = Sources {
@@ -43,6 +48,23 @@ const RADARR: Sources = Sources {
     metadata: include_str!("../schemas/radarr/metadata-schema.json"),
     custom_format: include_str!("../schemas/radarr/customformat-schema.json"),
     auto_tagging: include_str!("../schemas/radarr/autotagging-schema.json"),
+    application: "[]",
+    indexer_proxy: "[]",
+};
+
+/// Prowlarr's: its indexers' schema is built from the definitions
+/// (`unarr_core::prowlarr`), not recorded; it has no import lists, metadata
+/// consumers, custom formats or auto tagging.
+const PROWLARR: Sources = Sources {
+    indexer: "[]",
+    download_client: include_str!("../schemas/prowlarr/downloadclient-schema.json"),
+    notification: include_str!("../schemas/prowlarr/notification-schema.json"),
+    import_list: "[]",
+    metadata: "[]",
+    custom_format: "[]",
+    auto_tagging: "[]",
+    application: include_str!("../schemas/prowlarr/applications-schema.json"),
+    indexer_proxy: include_str!("../schemas/prowlarr/indexerproxy-schema.json"),
 };
 
 /// Which family of schemas to look in.
@@ -64,6 +86,8 @@ fn place(sources: &Sources, kind: SchemaKind) -> (usize, &'static str) {
         SchemaKind::Provider(ProviderKind::Metadata) => (4, sources.metadata),
         SchemaKind::CustomFormatSpecification => (5, sources.custom_format),
         SchemaKind::AutoTaggingSpecification => (6, sources.auto_tagging),
+        SchemaKind::Provider(ProviderKind::Application) => (7, sources.application),
+        SchemaKind::Provider(ProviderKind::IndexerProxy) => (8, sources.indexer_proxy),
     }
 }
 
@@ -75,12 +99,14 @@ fn place(sources: &Sources, kind: SchemaKind) -> (usize, &'static str) {
 /// start, which asks for the metadata schemas only (the consumers a
 /// database lacks), would otherwise keep them all.
 pub fn all(personality: Personality, kind: SchemaKind) -> &'static [Value] {
-    type Parsed = [OnceLock<Vec<Value>>; 7];
-    static SONARR_PARSED: Parsed = [const { OnceLock::new() }; 7];
-    static RADARR_PARSED: Parsed = [const { OnceLock::new() }; 7];
+    type Parsed = [OnceLock<Vec<Value>>; 9];
+    static SONARR_PARSED: Parsed = [const { OnceLock::new() }; 9];
+    static RADARR_PARSED: Parsed = [const { OnceLock::new() }; 9];
+    static PROWLARR_PARSED: Parsed = [const { OnceLock::new() }; 9];
     let (parsed, sources) = match personality {
-        Personality::Sonarr | Personality::Lidarr | Personality::Prowlarr => (&SONARR_PARSED, &SONARR),
+        Personality::Sonarr | Personality::Lidarr => (&SONARR_PARSED, &SONARR),
         Personality::Radarr => (&RADARR_PARSED, &RADARR),
+        Personality::Prowlarr => (&PROWLARR_PARSED, &PROWLARR),
     };
     let (cell, source) = place(sources, kind);
     parsed[cell].get_or_init(|| serde_json::from_str(source).expect("embedded schema is valid JSON"))
