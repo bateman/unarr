@@ -716,6 +716,41 @@ Radarr. Not measured yet: CPU, start times, the scaled library (there is
 no scaled Prowlarr fixture), and anything Prowlarr does at work (search,
 the served feeds, the sync), which it does not do until 5b.
 
+### Prowlarr at work (milestone 5b)
+
+Measured by hand again on 2026-12-02 in the cloud session, the same way:
+the original 3.1.0.5799 from `make prowlarr` with the mock as its proxy
+(`SHELL_VIA_MOCK=1`), Unarr's release build at
+`prowlarr/phase-5b-search` running Prowlarr alone, glibc's allocator, the
+mock as its HTTP proxy (Settings > General) and the fixture's download
+clients at the mock (`golden/setup.sql`). Each idle three minutes, then
+the same eight requests twice, the second timed: the served `t=caps`, the
+RSS and the searches Sonarr and Radarr send, a Torznab search, a download
+by redirect and one through Prowlarr, and Prowlarr's own search across
+its eleven Usenet indexers. MiB, from `/proc/<pid>/smaps_rollup`:
+
+| | Prowlarr 3.1.0 | Unarr, Prowlarr alone |
+|---|--:|--:|
+| Idle, after three minutes: RSS / anonymous | 307 / 171 | 24 / 9 |
+| After the requests: RSS / anonymous | 344 / 194 | 31 / 14 |
+
+| Second call, s | Prowlarr 3.1.0 | Unarr |
+|---|--:|--:|
+| `/1/api?t=caps` | 0.006 | 0.002 |
+| Sonarr's RSS, `/1/api?t=tvsearch` | 1.964 | 1.927 |
+| Sonarr's search by TVDB id | 1.988 | 1.993 |
+| A Torznab search by TVDB id | 0.024 | 0.006 |
+| Radarr's search by IMDb and TMDB id | 1.949 | 1.981 |
+| `/{id}/download`, Usenet (a redirect) | 0.007 | 0.002 |
+| `/{id}/download`, a torrent through Prowlarr | 0.011 | 0.004 |
+| `/api/v1/search`, eleven Usenet indexers | 1.964 | 1.975 |
+
+The searches of about two seconds are the original's rate limit, two
+seconds between two requests to one indexer, which Unarr keeps (DESIGN.md
+section 24): the timed call is the second to that indexer. Not measured:
+CPU, the scaled library (there is no scaled Prowlarr fixture), the sync
+(5e).
+
 ### The image's allocator
 
 The image holds a static musl build. musl's own allocator takes one lock
@@ -814,6 +849,7 @@ idle CPU of each side.
 
 | Date | Library | Unarr | Runs | Originals: idle RSS / CPU | Unarr: idle RSS / CPU | Note |
 |---|---|---|--:|--:|--:|---|
+| 2026-12-02 | Prowlarr fixture | `prowlarr/phase-5b-search` | 1 | 307 MiB / not measured | 24 MiB alone, 31 MiB after the searches and downloads / not measured | milestone 5b, by hand: Prowlarr at work, the served searches and downloads through the mock; the section above |
 | 2026-12-02 | Prowlarr fixture | `prowlarr/phase-5a-readonly` | 1 | 303 MiB / not measured | 24 MiB alone, +4 MiB beside Sonarr and Radarr / not measured | milestone 5a, by hand (the script does not cover Prowlarr): Prowlarr 3.1.0.5799 against Unarr's read-only Prowlarr; the section above |
 | 2026-12-02 | real | `7ea7105` | 1 | 510 MiB / 19.3 s/h | 37 MiB / 1.3 s/h | milestone 5a (Prowlarr read-only), Sonarr and Radarr measured as before: Prowlarr's definitions built into the binary (47 MiB, from about 35) and its code, not run with two personalities; Unarr's idle 6 MiB above the `ff4c366` run, 5 of it anonymous, not separated from the machine (another container); the scaled library not measured again; two routes slower than the original's at the maximum, one request each (above) |
 | 2026-11-24 | real | `ff4c366` | 1 | 527 MiB / 22.0 s/h | 31 MiB / 1.1 s/h | Radarr 7.0.3.10918 pinned (#28); the originals 49 MiB and 4.2 s/h above the `49e41d3` run (Radarr 7 runs on .NET 10, Radarr 6 on .NET 8; not separated from the machine's noise); Unarr as before; the scaled library not measured again; warm-up flagged on both sides; no route slower than the original's, at p50 or at the maximum |
