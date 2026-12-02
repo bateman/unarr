@@ -1,0 +1,16 @@
+# The copy of Prowlarr's indexer definitions (github.com/Prowlarr/Indexers)
+# pinned for the fixture, the tests and, from milestone 5c, the image
+# (docs/phase-5-prowlarr.md, decisions 6 and 7). Read by
+# scripts/prowlarr-fixture.sh `definitions`, which puts the copy in
+# crates/unarr-core/definitions/prowlarr (not tracked) and in the original's
+# Definitions folder while it records: with the definitions server out of
+# reach, the original reads that folder, as it does on a NAS offline.
+#
+# commit   the commit of Prowlarr/Indexers; git checks the content by it
+# date     its date, as the repository's log gives it
+# schema   the schema version the original asks the server for (12); the
+#          copy is definitions/v11 with definitions/v12 laid over it, as the
+#          server falls back to v11 for a definition v12 does not hold
+commit = e33e63ba56ac27e500ef88d77321b9977a1b4c86
+date = 2026-12-01T03:17:37+01:00
+schema = 12

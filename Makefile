@@ -4,7 +4,7 @@ NAME  ?= unarr
 IMAGE ?= ghcr.io/bateman/unarr
 TAG   ?= dev
 
-.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr sonarr radarr ui ui-sonarr ui-radarr ui-present bazarr bazarr-radarr prowlarr prowlarr-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals route-percentiles test-scripts upstream-sonarr upstream-radarr bump-sonarr bump-radarr ui-smoke \
+.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-prowlarr sonarr radarr prowlarr ui ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals route-percentiles test-scripts upstream-sonarr upstream-radarr bump-sonarr bump-radarr ui-smoke \
 	upstream-plan-sonarr upstream-plan-radarr upstream-announce-sonarr upstream-announce-radarr \
 	upstream-assemble-sonarr upstream-assemble-radarr upstream-pr-sonarr upstream-pr-radarr \
 	upstream-apply-sonarr upstream-apply-radarr metadata-check metadata-check-issue
@@ -42,7 +42,8 @@ panic-test: ui-present ## What a panic costs, on a release build with the test-o
 	cargo test --release --target-dir target/panic-switch -p unarrd --features panic-switch --test panic
 
 ui-present:
-	@for app in sonarr radarr; do test -f crates/unarr-api/ui/$$app/index.html || { echo "the $$app web UI is not embedded yet: run 'make ui' first (the login page tests need it)"; exit 1; }; done
+	@for app in sonarr radarr prowlarr; do test -f crates/unarr-api/ui/$$app/index.html || { echo "the $$app web UI is not embedded yet: run 'make ui' first (the login page tests need it)"; exit 1; }; done
+	@test -f crates/unarr-core/definitions/prowlarr/COMMIT || { echo "Prowlarr's indexer definitions are not there yet: run 'make ui' first (the Prowlarr tests read them)"; exit 1; }
 
 fmt: ## Format the code
 	cargo fmt --all
@@ -102,13 +103,25 @@ golden-radarr: ## Re-record tests/fixtures/radarr/golden from the real Radarr on
 radarr: ## Run the real Radarr on a copy of the fixture, for manual comparison
 	@scripts/radarr-fixture.sh shell
 
-ui: ui-sonarr ui-radarr ## Fetch the official web UIs into crates/unarr-api/ui for embedding
+golden-prowlarr: ## Re-record tests/fixtures/prowlarr/golden from the real Prowlarr on the fixture
+	@scripts/prowlarr-fixture.sh golden
+
+prowlarr: ## Run the real Prowlarr on a copy of the fixture, for manual comparison
+	@scripts/prowlarr-fixture.sh shell
+
+ui: ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ## Fetch the official web UIs into crates/unarr-api/ui for embedding, and Prowlarr's pinned indexer definitions
 
 ui-sonarr: ## Fetch the official Sonarr web UI into crates/unarr-api/ui/sonarr
 	@scripts/sonarr-fixture.sh ui
 
 ui-radarr: ## Fetch the official Radarr web UI into crates/unarr-api/ui/radarr
 	@scripts/radarr-fixture.sh ui
+
+ui-prowlarr: ## Fetch the official Prowlarr web UI into crates/unarr-api/ui/prowlarr
+	@scripts/prowlarr-fixture.sh ui
+
+prowlarr-definitions: ## Copy Prowlarr's indexer definitions pinned in upstream/prowlarr-definitions.pin into crates/unarr-core/definitions/prowlarr
+	@scripts/prowlarr-fixture.sh definitions
 
 scale-fixture: ## Grow the fixtures to 950 series and 2,123 movies with 50,000 history rows each in .cache/scaled, for measurements
 	@python3 -I scripts/scale-fixture.py --out .cache/scaled/sonarr
@@ -187,10 +200,10 @@ bazarr: ## Replay Bazarr's requests against a running unarrd (UNARR_URL, UNARR_A
 bazarr-radarr: ## Replay Bazarr's movie requests against a running unarrd (RADARR_URL, UNARR_API_KEY)
 	@python3 -I scripts/bazarr-replay.py --app radarr --base-url $(RADARR_URL) --api-key $(UNARR_API_KEY)
 
-prowlarr: ## Replay Prowlarr's indexer sync against a running unarrd, with the mock indexer (UNARR_URL, UNARR_API_KEY)
+prowlarr-sync: ## Replay Prowlarr's indexer sync against a running unarrd, with the mock indexer (UNARR_URL, UNARR_API_KEY)
 	@python3 -I scripts/prowlarr-replay.py --base-url $(UNARR_URL) --api-key $(UNARR_API_KEY) --mock
 
-prowlarr-radarr: ## Replay Prowlarr's indexer sync into Radarr against a running unarrd, with the mock indexer (RADARR_URL, UNARR_API_KEY)
+prowlarr-sync-radarr: ## Replay Prowlarr's indexer sync into Radarr against a running unarrd, with the mock indexer (RADARR_URL, UNARR_API_KEY)
 	@python3 -I scripts/prowlarr-replay.py --app radarr --base-url $(RADARR_URL) --api-key $(UNARR_API_KEY) --mock
 
 recyclarr: ## Replay the recorded Recyclarr sync into Sonarr (tests/fixtures/recyclarr) against a running unarrd on a fresh fixture (UNARR_URL, UNARR_API_KEY)
@@ -203,8 +216,8 @@ http-audit: ## Compare status and headers of the original and of unarrd, both ru
 	@test -n "$(ORIGINAL_URL)" || { echo "usage: make http-audit ORIGINAL_URL=http://127.0.0.1:7880 [AUDIT_APP=sonarr] [RADARR_URL=...|UNARR_URL=...] [REQUESTS=...]"; exit 2; }
 	@python3 -I scripts/http-audit.py --app $(AUDIT_APP) --original $(ORIGINAL_URL) --unarr $(AUDIT_URL) --requests $(AUDIT_REQUESTS)
 
-anonymize: ## Anonymised copy of a Sonarr or Radarr backup zip or config dir (FROM=..., APP=sonarr, OUT=.cache/anonymized)
-	@test -n "$(FROM)" || { echo "usage: make anonymize FROM=backup.zip [APP=radarr] [OUT=dir]"; exit 2; }
+anonymize: ## Anonymised copy of a Sonarr, Radarr or Prowlarr backup zip or config dir (FROM=..., APP=sonarr, OUT=.cache/anonymized)
+	@test -n "$(FROM)" || { echo "usage: make anonymize FROM=backup.zip [APP=radarr|prowlarr] [OUT=dir]"; exit 2; }
 	@python3 scripts/arr-anonymize.py --app $(APP) --from "$(FROM)" --out "$(OUT)"
 
 check-name: ## Check a project name on crates.io, PyPI, npm, Docker Hub, brew, AUR, Repology, domains, GitHub (NAME=foo)

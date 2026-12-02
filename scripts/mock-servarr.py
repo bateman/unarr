@@ -192,12 +192,16 @@ METADATA_HOSTS = (
     "api.radarr.video",
     "radarr.servarr.com",
     "image.tmdb.org",
+    # Prowlarr's: the Servarr services. Its definitions server,
+    # indexers.prowlarr.com, is refused on purpose: the original then reads
+    # the definitions of its data folder, the fixture's pinned copy.
+    "prowlarr.servarr.com",
 )
 # The hosts that serve images: answered with a stand-in, never fetched.
 ARTWORK_HOSTS = ("artworks.thetvdb.com", "image.tmdb.org")
 # The Servarr services, whose `v1/time` is answered with the clock and
 # whose other answers are named without the query.
-SERVICES_HOSTS = ("services.sonarr.tv", "radarr.servarr.com")
+SERVICES_HOSTS = ("services.sonarr.tv", "radarr.servarr.com", "prowlarr.servarr.com")
 # Hosts whose fixtures are hand-made: a request for a missing one is never
 # passed on, since it would carry an account's token.
 NEVER_RECORDED = ("api.simkl.com",)

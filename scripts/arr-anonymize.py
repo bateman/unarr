@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make an anonymised copy of a Sonarr or Radarr installation's config.xml and database.
+"""Make an anonymised copy of a Sonarr, Radarr or Prowlarr installation's config.xml and database.
 
 Input is either a backup zip (System > Backup > Backup Now; it holds a
 consistent snapshot of both files) or a directory with `config.xml` and
@@ -40,6 +40,12 @@ What is removed or replaced, keeping every shape the API exposes:
   default: they are public and the parser needs them. `--scrub-releases` blanks
   them.
 
+Prowlarr (`--app prowlarr`) is anonymised by an allowlist instead
+(docs/phase-5-prowlarr.md, decision 3): a definition may give a setting any
+name, so every string of a provider's settings is replaced unless its key is
+known to be harmless (`ProwlarrAnonymizer`), and the refusal below still
+applies.
+
 Before writing, the script re-reads the whole output database and fails if any
 original secret, path prefix, user name or API key is still present.
 """
@@ -57,6 +63,7 @@ import shutil
 import sqlite3
 import sys
 import tempfile
+import urllib.parse
 import uuid
 import zipfile
 from pathlib import Path, PurePosixPath, PureWindowsPath
@@ -112,6 +119,7 @@ HEX_TOKEN_RE = re.compile(r"^[0-9a-fA-F]{24,}$")
 APPS = {
     "sonarr": {"name": "Sonarr", "db": "sonarr.db", "root": "/tv", "library": "Series", "files": "EpisodeFiles", "file": "episode file"},
     "radarr": {"name": "Radarr", "db": "radarr.db", "root": "/movies", "library": "Movies", "files": "MovieFiles", "file": "movie file"},
+    "prowlarr": {"name": "Prowlarr", "db": "prowlarr.db", "root": "/", "library": "", "files": "", "file": ""},
 }
 
 
@@ -495,6 +503,262 @@ class Anonymizer:
         return leaked
 
 
+DEFAULT_DEFINITIONS = Path(__file__).resolve().parent.parent / "crates/unarr-core/definitions/prowlarr"
+
+# The base URLs of Prowlarr 3.1.0's indexers that are not Cardigann
+# definitions (its native classes and the Newznab and Torznab presets), as
+# its `indexer/schema` lists them: public addresses, kept as they are.
+NATIVE_PUBLIC_URLS = """
+alpharatio.cc anidex.info tr.anidub.com animebytes.tv animez.to avistaz.to bakabt.me beyond-hd.me
+www.bit-hdtv.com api.broadcasthe.net brokenstones.is cinemaz.to desigaane.rocks dicmusic.com exoticaz.to
+filelist.io thefl.org gazellegames.net greatposterwall.com hdts.ru hd-torrents.org hd-torrents.net
+hd-torrents.me hdbits.org indexer.codeshy.com immortalseed.me iptorrents.com iptorrents.me
+nemo.iptorrents.com ipt.getcrazy.me knaben.org api.knaben.org libble.me kp.m-team.cc tp.m-team.cc pt.m-team.cc
+www.myanonamouse.net nebulance.io abnzb.com api.althub.co.za feed.animetosho.org api.dognzb.cr
+drunkenslug.com www.gingadaddy.com www.miatrix.com newz69.keagaming.com ninjacentral.co.za api.nzb.life
+nzb.cat nzbfinder.ws api.nzbgeek.info www.nzbnoob.com www.nzbndx.com api.nzbplanet.net nzbstars.com
+www.tabula-rasa.pw norbits.net nzbindex.com orpheus.network passthepopcorn.me pixelhd.me pretome.info
+privatehd.to redacted.sh retroflix.club revott.me rutracker.org rutracker.net rutracker.nl scenehd.org
+secret-cinema.pw www.shazbat.tube speedapp.io speed.cd speed.click speeders.me subsplease.org
+toloka.to www.torrentbytes.net showrss.info tday.love torrentday.cool secure.torrentday.com
+classic.torrentday.com torrents-csv.com torrent-syndikat.org anthelion.me tntracker.org
+tracker.uniotaku.com www.xspeeds.eu
+""".split()
+# Public indexers reviewed one by one (decision 3: what the goldens want to
+# keep is allowed by name): sites with an address of their own and no
+# account in it, which neither a definition nor a preset names.
+REVIEWED_PUBLIC_HOSTS = ["www.usenet-crawler.com", "therarbg.com", "treasure-maps.com"]
+# Settings keys whose strings are kept (matched on the key's last part).
+PROWLARR_SAFE_STRINGS = {"apiPath", "definitionFile", "vipExpiration", "category", "name"}
+# Cardigann settings whose strings are kept, by definition: a select whose
+# options are the definition's own (reviewed one by one).
+PROWLARR_SAFE_EXTRA = {("thepiratebay", "apiurl")}
+# The keys of a History row's Data kept as they are: public release names,
+# search terms and the ids of the media searched for, and how the query ran.
+PROWLARR_HISTORY_KEYS = {
+    "source", "query", "queryType", "categories", "queryResults", "cached", "limit", "offset", "imdbId",
+    "season", "episode", "tmdbId", "tvdbId", "tvMazeId", "rId", "traktId", "doubanId", "artist", "album",
+    "label", "track", "year", "genre", "author", "title", "publisher", "elapsedTime", "grabMethod",
+    "grabTitle",
+}
+# Clients named in History.Data's `host` that are kept: no one's device.
+PROWLARR_CLIENT_HOSTS = {"localhost", "127.0.0.1", "::1", "sonarr", "radarr", "lidarr", "readarr", "prowlarr",
+                         "unarr", "whisparr", "mylar", "lazylibrarian"}
+
+
+def public_hosts(definitions: Path) -> set[str]:
+    """The host names a Prowlarr setting or history URL may keep: every
+    host the definitions name (their links and the addresses their paths
+    and settings give), the native indexers' and the reviewed ones."""
+    files = sorted(definitions.glob("*.yml")) if definitions.is_dir() else []
+    if not files:
+        sys.exit(f"{definitions}: no definitions; run scripts/prowlarr-fixture.sh definitions first")
+    hosts = set(NATIVE_PUBLIC_URLS) | set(REVIEWED_PUBLIC_HOSTS)
+    # Any dotted name ending in letters: a public file can only make public
+    # names public.
+    host_re = re.compile(r"(?<![\w.-])([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})(?![\w-])", re.IGNORECASE)
+    for f in files:
+        hosts.update(h.lower() for h in host_re.findall(f.read_text(encoding="utf-8", errors="replace")))
+    return hosts
+
+
+class ProwlarrAnonymizer(Anonymizer):
+    """Prowlarr's database by allowlist (decision 3 of docs/phase-5-prowlarr.md).
+
+    A provider's settings keep their numbers, booleans and lists of numbers,
+    the strings of PROWLARR_SAFE_STRINGS, the capabilities an indexer read
+    from its caps, and a base URL whose host is public; every other string
+    is replaced. Status tables keep their dates and lose their cookies and
+    releases. History keeps PROWLARR_HISTORY_KEYS; its URLs lose their
+    query and any host that is not public, its clients their names.
+    """
+
+    PROVIDERS = ["Indexers", "Applications", "DownloadClients", "Notifications", "IndexerProxies"]
+
+    def __init__(self, con: sqlite3.Connection, hosts: set[str]):
+        super().__init__(con, False, APPS["prowlarr"])
+        self.public = hosts
+        self.user_names: list[str] = []
+        self.clients: dict[str, str] = {}
+        for table in self.PROVIDERS:
+            if self.has(table, "Implementation", "ConfigContract"):
+                for impl, contract in con.execute(f"SELECT Implementation, ConfigContract FROM {table}"):
+                    for name in (impl, contract):
+                        if name:
+                            self.implementations.add(name.lower())
+
+    def is_public(self, url: str) -> bool:
+        try:
+            host = (urllib.parse.urlsplit(url).hostname or "").lower()
+        except ValueError:
+            return False
+        return bool(host) and host in self.public
+
+    def fake_key(self, value: str) -> str:
+        """A stand-in of the same length, in hex: an API key keeps its shape."""
+        digest = hashlib.sha256(("unarr-fixture:" + value).encode()).hexdigest()
+        return (digest * 4)[: len(value)]
+
+    def replace_url(self, value: str, implementation: str) -> str:
+        """A URL to a host that is not public: the same scheme and port, on
+        the implementation's `.invalid` host, with no path or query."""
+        self.forget(value)
+        parts = urllib.parse.urlsplit(value)
+        port = f":{parts.port}" if parts.port else ""
+        if (parts.hostname or "").lower() not in PROWLARR_CLIENT_HOSTS:
+            self.forget(parts.hostname or "", "host")
+        trailing = "/" if value.endswith("/") else ""
+        return f"{parts.scheme or 'http'}://{implementation.lower()}.invalid{port}{trailing}"
+
+    def scrub_settings(self, node, implementation: str, definition: str | None, under: str = ""):
+        if isinstance(node, dict):
+            for key, value in list(node.items()):
+                where = f"{under}.{key}" if under else key
+                if key == "capabilities" and not under:
+                    # The categories and search parameters the indexer's caps
+                    # gave: public, and checked by the final scan all the same.
+                    continue
+                if isinstance(value, (dict, list)):
+                    self.scrub_settings(value, implementation, definition, where)
+                    continue
+                node[key] = self.scrub_leaf(key, value, implementation, definition, where)
+        elif isinstance(node, list):
+            for i, item in enumerate(node):
+                if isinstance(item, (dict, list)):
+                    self.scrub_settings(item, implementation, definition, under)
+                else:
+                    node[i] = self.scrub_leaf("", item, implementation, definition, under)
+
+    def scrub_leaf(self, key: str, value, implementation: str, definition: str | None, where: str):
+        if not isinstance(value, str) or value == "":
+            return value
+        if URL_RE.match(value):
+            if key == "baseUrl" and self.is_public(value):
+                return value
+            self.count("settings URLs replaced")
+            # An application's settings hold Prowlarr's own address too.
+            return self.replace_url(value, "prowlarr" if key == "prowlarrUrl" else implementation)
+        if key in PROWLARR_SAFE_STRINGS and not EMAIL_RE.match(value):
+            return value
+        if where.startswith("extraFieldData.") and (key.startswith("info") or (definition, key) in PROWLARR_SAFE_EXTRA):
+            return value
+        # The name of an application (a Discord user named "Prowlarr") is
+        # replaced all the same, but is no secret to chase elsewhere.
+        if value.lower() not in PROWLARR_CLIENT_HOSTS:
+            self.forget(value)
+        self.count("settings strings replaced")
+        if re.search("apikey|token|key$", key, re.IGNORECASE):
+            return self.fake_key(value)
+        if re.search("host|server", key, re.IGNORECASE):
+            return f"{implementation.lower()}.invalid"
+        return "redacted"
+
+    def providers(self):
+        for table in self.PROVIDERS:
+            if not self.has(table, "Implementation", "Settings"):
+                continue
+            for id_, implementation, settings in self.con.execute(
+                f"SELECT Id, Implementation, Settings FROM {table}"
+            ).fetchall():
+                try:
+                    tree = json.loads(settings) if settings else {}
+                except json.JSONDecodeError:
+                    sys.exit(f"{table} {id_}: settings are not JSON; refusing to guess what they hold")
+                definition = tree.get("definitionFile") if isinstance(tree, dict) else None
+                self.scrub_settings(tree, implementation or table[:-1], definition)
+                self.con.execute(f"UPDATE {table} SET Settings=? WHERE Id=?", (json.dumps(tree, indent=2), id_))
+                self.count(f"{table} scrubbed")
+        if self.has("IndexerStatus", "Cookies", "LastRssSyncReleaseInfo"):
+            for id_, cookies, release in self.con.execute(
+                "SELECT Id, Cookies, LastRssSyncReleaseInfo FROM IndexerStatus"
+            ).fetchall():
+                for value in (cookies, release):
+                    if value:
+                        self.forget(value, "cookie or release")
+            # A login's cookies go; an empty set stays as the original wrote it.
+            n = self.con.execute(
+                "UPDATE IndexerStatus SET Cookies=CASE WHEN Cookies IS NULL THEN NULL ELSE '{}' END, "
+                "LastRssSyncReleaseInfo=NULL "
+                "WHERE (Cookies IS NOT NULL AND Cookies != '{}') OR LastRssSyncReleaseInfo IS NOT NULL"
+            ).rowcount
+            if n:
+                self.count("indexer status cookies and releases cleared", n)
+        if "Commands" in self.tables:
+            n = self.con.execute("DELETE FROM Commands").rowcount
+            if n:
+                self.count("Commands rows deleted", n)
+
+    def users(self):
+        if self.has("Users", "Username"):
+            self.user_names = [r[0] for r in self.con.execute("SELECT Username FROM Users") if r[0]]
+        super().users()
+
+    def config_table(self):
+        super().config_table()
+        if self.has("Config", "Key", "Value"):
+            for id_, value in self.con.execute(
+                "SELECT Id, Value FROM Config WHERE Key='downloadprotectionkey'"
+            ).fetchall():
+                self.forget(value, "config secret")
+                # A Guid without its dashes, as ConfigService makes it.
+                new = uuid.uuid4().hex
+                self.con.execute("UPDATE Config SET Value=? WHERE Id=?", (new, id_))
+                self.count("config values replaced")
+
+    def history_url(self, value: str) -> str:
+        if value.lower().startswith("magnet:"):
+            self.forget(value, "url")
+            return "magnet:?xt=urn:btih:" + self.pseudonym(value)[:40]
+        if not URL_RE.match(value):
+            self.forget(value, "url")
+            return f"http://indexer.invalid/{self.pseudonym(value)[:12]}"
+        parts = urllib.parse.urlsplit(value)
+        if not self.is_public(value):
+            return self.replace_url(value, "indexer")
+        # The query goes; in the path, a run that looks like a key, a token
+        # or a release id (some sites put `&r=<key>` in the path itself)
+        # becomes a pseudonym of the same length.
+        path = re.sub(
+            r"[A-Za-z0-9]{16,}",
+            lambda m: self.pseudonym(m.group(0))[: len(m.group(0))] if re.search(r"\d", m.group(0)) else m.group(0),
+            parts.path,
+        )
+        return urllib.parse.urlunsplit((parts.scheme, parts.netloc.rsplit("@", 1)[-1], path, "", ""))
+
+    def history(self):
+        if not self.has("History", "Data"):
+            return
+        for id_, raw, download_id in self.con.execute("SELECT Id, Data, DownloadId FROM History").fetchall():
+            try:
+                data = json.loads(raw) if raw else {}
+            except json.JSONDecodeError:
+                sys.exit(f"History {id_}: Data is not JSON; refusing to guess what it holds")
+            for key, value in list(data.items()):
+                if key in PROWLARR_HISTORY_KEYS or not isinstance(value, str) or value == "":
+                    continue
+                if key == "url":
+                    data[key] = self.history_url(value)
+                elif key == "host":
+                    if value.lower() not in PROWLARR_CLIENT_HOSTS:
+                        self.forget(value, "client host")
+                        data[key] = self.clients.setdefault(value, f"client{len(self.clients) + 1}")
+                else:
+                    self.forget(value, "history value")
+                    data[key] = "redacted"
+            self.con.execute(
+                "UPDATE History SET Data=?, DownloadId=? WHERE Id=?",
+                (json.dumps(data, indent=2), self.token(download_id), id_),
+            )
+            self.count("history rows scrubbed")
+
+    def run(self):
+        self.users()
+        self.config_table()
+        self.providers()
+        self.history()
+        self.con.commit()
+
+
 def random_api_key() -> str:
     return secrets.token_hex(16)
 
@@ -559,6 +823,9 @@ def main():
     ap.add_argument("--instance-name", help="replace <InstanceName> in config.xml (kept by default)")
     ap.add_argument("--api-key", help="API key to write in config.xml, 32 hex digits (default: random); the contract tests expect 0123456789abcdef0123456789abcdef")
     ap.add_argument("--scrub-releases", action="store_true", help="also blank release names and groups")
+    ap.add_argument("--definitions", type=Path, default=DEFAULT_DEFINITIONS,
+                    help="Prowlarr: the folder of indexer definitions whose hosts are public (default: the pinned copy, "
+                         "scripts/prowlarr-fixture.sh definitions)")
     args = ap.parse_args()
     app = APPS[args.app]
 
@@ -581,13 +848,19 @@ def main():
         con.execute("PRAGMA journal_mode=DELETE")
         level = con.execute("SELECT MAX(Version) FROM VersionInfo").fetchone()[0] if con.execute(
             "SELECT 1 FROM sqlite_master WHERE name='VersionInfo'").fetchone() else None
-        anon = Anonymizer(con, args.scrub_releases, app)
+        if args.app == "prowlarr":
+            anon = ProwlarrAnonymizer(con, public_hosts(args.definitions))
+        else:
+            anon = Anonymizer(con, args.scrub_releases, app)
         anon.run()
         con.execute("VACUUM")
         integrity = con.execute("PRAGMA integrity_check").fetchone()[0]
         if integrity != "ok":
             sys.exit(f"integrity check failed after anonymisation: {integrity}")
-        leaked = anon.verify({old_key: "api key", found.get("SslCertPassword", ""): "ssl password", found.get("PostgresPassword", ""): "postgres password"})
+        user_names = {}
+        if args.app == "prowlarr":
+            user_names = {name: "user name" for name in anon.user_names}
+        leaked = anon.verify({**user_names, old_key: "api key", found.get("SslCertPassword", ""): "ssl password", found.get("PostgresPassword", ""): "postgres password"})
         con.close()
         if leaked:
             print("REFUSING TO WRITE: these original values are still in the database.", file=sys.stderr)

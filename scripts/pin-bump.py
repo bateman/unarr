@@ -1588,7 +1588,7 @@ def render_summary(work: Path) -> tuple[str, dict]:
                  f"their newest releases support {app.name} {bump['to']['version']} (`upstream/PORTING.md`, "
                  f"section 8, check 8: a note in the PR for a patch or minor, the clients' check for a major), "
                  f"and run `make bazarr{'' if app.key == 'sonarr' else '-radarr'}` and "
-                 f"`make prowlarr{'' if app.key == 'sonarr' else '-radarr'}` against unarrd.")
+                 f"`make prowlarr-sync{'' if app.key == 'sonarr' else '-radarr'}` against unarrd.")
     lines.append(f"- Prose that names the old release: `tests/vectors/README.md`, `tests/fixtures/{app.key}/README.md`, "
                  "`tests/fixtures/recyclarr/README.md`; `docs/originals-comparison.md` as `CLAUDE.md` says for a new pin.")
     lines.append(f"- `make ui-smoke SMOKE_APP={app.key}` on the new UI, and `scripts/route-audit.py` against the new "
