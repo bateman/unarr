@@ -3085,3 +3085,53 @@ could not settle it. What changed, and what was decided on the way:
   answer; Unarr sends the same name, by the maintainer's decision
   (section 21.10), from the outermost layer, so the host filter's 400 and
   a panic's 500 carry it as well (`docs/audit/7-triage.md`, row 1.34).
+
+## 23. Decisions taken in phase 5a
+
+- **The oracle is the Prowlarr the maintainer runs**, 3.1.0.5799
+  (`upstream/prowlarr.pin`), run by `scripts/prowlarr-fixture.sh`, a twin
+  of the Radarr script: no Docker, tasks frozen, the mock its only way
+  out. `make ui` fetches its UI; `make golden-prowlarr` records; `make
+  prowlarr` keeps it up. The sync replay that had the name `make prowlarr`
+  is now `make prowlarr-sync`.
+- **The definitions are a second pin.** A backup holds none, and the
+  original fetches them from `indexers.prowlarr.com`, which no recording
+  or test may reach. `upstream/prowlarr-definitions.pin` names a commit of
+  `Prowlarr/Indexers` (1 December 2026); `make prowlarr-definitions` (part
+  of `make ui`) puts v11 with v12 laid over it, as the server gives schema
+  12, in `crates/unarr-core/definitions/prowlarr` (not tracked: 4.8 MB of
+  others' YAML). The recording puts the same files in the original's
+  `Definitions` folder; with the server refused, it reads them
+  (`IndexerDefinitionUpdateService.All`'s fallback). Unarr reads the data
+  folder's `Definitions` (and `Custom`) when it holds any, as the
+  original does, else the same copy compiled into the binary: decision 7's
+  floor, taken now because the read endpoints show nothing without it.
+  Fetching from the server and the daily update are 5c's.
+- **The anonymiser fails closed.** `--app prowlarr` keeps, in every
+  provider's settings, numbers, booleans, the indexers' capabilities,
+  `apiPath`, `definitionFile`, the definitions' info texts, select values
+  reviewed one by one, and base URLs whose host is public (named by a
+  definition, a native indexer or a preset, or reviewed); every other
+  string is replaced, and the refusal to write while an original value
+  survives is kept (decision 3). History keeps its public keys, loses
+  its URLs' queries and its clients' names.
+- **Definitions are data, parsed when asked.** `unarr_core::prowlarr`
+  reads the YAML as YamlDotNet gives it to the original (a scalar keeps
+  its text, a dictionary its order), maps a definition as
+  `IndexerFactory.MapCardigannDefinition` does, and builds the resources
+  of `GET /indexer` from it and the stored row; a definition is parsed
+  when an answer needs it and dropped after, `indexer/schema` parsing the
+  583 in turn. The 78 entries no YAML describes (the native classes, the
+  Newznab and Torznab presets) are recorded data. The schema lists the
+  Cardigann entries by file name: the original lists them in the order
+  its folder gives, which no other folder repeats.
+- **Prowlarr's tables are its own set.** The shared tables, and app sync
+  profiles, indexer mappings, definition versions, the history and the
+  cookies of an indexer's status. The history keeps the original's seven
+  decimals: its pages sort by date, and rows of one second must come in
+  the original's order. Applications and indexer proxies are providers
+  of two new kinds, read through the recorded schemas as the others.
+- **No command runtime yet**, as Radarr in 4a: `command` and `health`
+  answer empty, `system/task` shows the imported rows, nothing runs in
+  the background; a write answers 405. A task that does not exist is 204,
+  as `TaskController` returns null.
