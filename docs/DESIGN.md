@@ -55,14 +55,16 @@ means Unarr is GPL-3.0-or-later. Decided.
 ## 4. Architecture
 
 ```
-unarrd  ──┬── personality Sonarr  :8989  /api/v3  /signalr
-          ├── personality Radarr  :7878  /api/v3  /signalr
-          └── personality Lidarr  :8686  /api/v1  /signalr
+unarrd  ──┬── personality Sonarr    :8989  /api/v3  /signalr
+          ├── personality Radarr    :7878  /api/v3  /signalr
+          ├── personality Prowlarr  :9696  /api/v1  /signalr  /{id}/api
+          └── personality Lidarr    :8686  /api/v1  /signalr
                      │
         ┌────────────┴────────────┐
         │        unarr-core       │  domain: media, quality, custom formats,
-        │                         │  parser, decision engine, indexers,
-        │                         │  download clients, history, scheduler
+        │                         │  parser, decision engine, indexers and
+        │                         │  their definitions, download clients,
+        │                         │  history, scheduler
         └────────────┬────────────┘
                      │
              SQLite (WAL), one file per personality
@@ -76,6 +78,19 @@ Crates:
 | `unarr-api`    | axum routers reproducing the original REST surface, plus SignalR. |
 | `unarr-import` | Reads the original `config.xml` and SQLite databases. |
 | `unarrd`       | The daemon: CLI, configuration, one listener per personality. |
+
+The personalities:
+
+| Personality | Port | API prefix | Original's database | Unarr's database | Since |
+|-------------|------|------------|---------------------|------------------|-------|
+| Sonarr      | 8989 | `/api/v3`  | `sonarr.db`         | `unarr-sonarr.db`   | phase 1 |
+| Radarr      | 7878 | `/api/v3`  | `radarr.db`         | `unarr-radarr.db`   | phase 4 |
+| Prowlarr    | 9696 | `/api/v1`  | `prowlarr.db`       | `unarr-prowlarr.db` | phase 5 |
+| Lidarr      | 8686 | `/api/v1`  | `lidarr.db`         | `unarr-lidarr.db`   | phase 6; today a name only, with Sonarr's tables |
+
+Prowlarr also answers outside its prefix, keyed by `apikey`: `/{id}/api`
+and `/{id}/download`, the Newznab and Torznab feeds the applications'
+indexers point at (phase 5b).
 
 Why one process with several listeners rather than one process per app: the
 ecosystem configures each app by host, port and API key, so separate ports keep

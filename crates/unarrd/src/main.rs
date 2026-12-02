@@ -40,7 +40,7 @@ struct JemallocConf(*const std::ffi::c_char);
 #[cfg(target_env = "musl")]
 unsafe impl Sync for JemallocConf {}
 
-/// Unarr daemon: a lightweight, API-compatible replacement for Sonarr, Radarr and Lidarr.
+/// Unarr daemon: a lightweight, API-compatible replacement for Sonarr, Radarr, Prowlarr and Lidarr.
 #[derive(Parser, Debug)]
 #[command(name = "unarrd", version, about)]
 struct Args {
@@ -221,6 +221,7 @@ fn parse_personality(s: &str) -> anyhow::Result<Personality> {
         "sonarr" => Personality::Sonarr,
         "radarr" => Personality::Radarr,
         "lidarr" => Personality::Lidarr,
+        "prowlarr" => Personality::Prowlarr,
         other => anyhow::bail!("unknown personality {other:?}"),
     })
 }
@@ -230,6 +231,7 @@ fn personality_dir(personality: Personality) -> &'static str {
         Personality::Sonarr => "sonarr",
         Personality::Radarr => "radarr",
         Personality::Lidarr => "lidarr",
+        Personality::Prowlarr => "prowlarr",
     }
 }
 
@@ -555,7 +557,9 @@ fn open_database(
                         "imported legacy database"
                     );
                 }
-                Personality::Lidarr => tracing::warn!("import not implemented yet for Lidarr"),
+                Personality::Lidarr | Personality::Prowlarr => {
+                    tracing::warn!("import not implemented yet for {}", personality.app_name())
+                }
             }
         }
     }
@@ -565,7 +569,7 @@ fn open_database(
     match personality {
         Personality::Sonarr => db.call_blocking(|conn| unarr_core::defaults::ensure(conn))?,
         Personality::Radarr => db.call_blocking(|conn| unarr_core::defaults::ensure_movies(conn))?,
-        Personality::Lidarr => {}
+        Personality::Lidarr | Personality::Prowlarr => {}
     }
     // `ProviderFactory.Handle(ApplicationStartedEvent)`: the providers of
     // every kind whose implementation is gone are removed, then

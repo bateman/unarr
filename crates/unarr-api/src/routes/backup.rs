@@ -51,7 +51,9 @@ pub async fn list(State(state): State<AppState>) -> ApiResult<Json<Vec<Value>>> 
 async fn find(state: &AppState, id: i64) -> ApiResult<BackupFile> {
     let missing = match state.personality() {
         unarr_core::Personality::Radarr => ApiError::NotFound,
-        unarr_core::Personality::Sonarr | unarr_core::Personality::Lidarr => ApiError::NotFoundException,
+        unarr_core::Personality::Sonarr
+        | unarr_core::Personality::Lidarr
+        | unarr_core::Personality::Prowlarr => ApiError::NotFoundException,
     };
     backups(state)
         .await?
@@ -104,7 +106,9 @@ pub async fn restore_upload(State(state): State<AppState>, mut form: Multipart) 
             unarr_core::Personality::Radarr => {
                 (StatusCode::BAD_REQUEST, Json(json!({ "error": error }))).into_response()
             }
-            unarr_core::Personality::Sonarr | unarr_core::Personality::Lidarr => (
+            unarr_core::Personality::Sonarr
+            | unarr_core::Personality::Lidarr
+            | unarr_core::Personality::Prowlarr => (
                 StatusCode::UNSUPPORTED_MEDIA_TYPE,
                 Json(json!({ "message": error })),
             )

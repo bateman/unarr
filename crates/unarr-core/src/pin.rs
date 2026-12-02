@@ -25,7 +25,7 @@ pub const fn of(personality: Personality) -> Option<Pin> {
     match personality {
         Personality::Sonarr => Some(SONARR),
         Personality::Radarr => Some(RADARR),
-        Personality::Lidarr => None,
+        Personality::Lidarr | Personality::Prowlarr => None,
     }
 }
 

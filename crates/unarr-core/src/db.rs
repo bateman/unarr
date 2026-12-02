@@ -64,7 +64,7 @@ pub const RADARR_MEDIA_INFO_STREAMS: &str = include_str!("../migrations/radarr/0
 /// of its own.
 fn migrations(personality: Personality) -> &'static [&'static str] {
     match personality {
-        Personality::Sonarr | Personality::Lidarr => SONARR_MIGRATIONS,
+        Personality::Sonarr | Personality::Lidarr | Personality::Prowlarr => SONARR_MIGRATIONS,
         Personality::Radarr => RADARR_MIGRATIONS,
     }
 }
@@ -212,7 +212,7 @@ fn refuse_another_personality(conn: &Connection, personality: Personality) -> an
     };
     let foreign = match personality {
         Personality::Radarr => has("series")?,
-        Personality::Sonarr | Personality::Lidarr => has("movies")?,
+        Personality::Sonarr | Personality::Lidarr | Personality::Prowlarr => has("movies")?,
     };
     anyhow::ensure!(
         !foreign,

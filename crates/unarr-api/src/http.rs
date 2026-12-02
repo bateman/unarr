@@ -153,7 +153,7 @@ async fn framework_answer(response: Response, personality: Personality, command:
             json!({"": ["A non-empty request body is required."]}),
         ),
         Personality::Radarr => (crate::error::BAD_REQUEST_TYPE_RFC9110, json!({"$": [detail]})),
-        Personality::Sonarr | Personality::Lidarr => {
+        Personality::Sonarr | Personality::Lidarr | Personality::Prowlarr => {
             (crate::error::BAD_REQUEST_TYPE_RFC7231, json!({"$": [detail]}))
         }
     };

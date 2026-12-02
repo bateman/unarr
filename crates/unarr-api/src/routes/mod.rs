@@ -42,7 +42,7 @@ use crate::state::AppState;
 /// as every personality did before there were two.
 pub fn api_router(state: &AppState) -> Router<AppState> {
     let api = match state.personality() {
-        Personality::Sonarr | Personality::Lidarr => sonarr_api_router(),
+        Personality::Sonarr | Personality::Lidarr | Personality::Prowlarr => sonarr_api_router(),
         Personality::Radarr => radarr::api_router(),
     };
     #[cfg(feature = "panic-switch")]
@@ -56,7 +56,7 @@ pub fn api_router(state: &AppState) -> Router<AppState> {
 pub fn feed_router(state: &AppState) -> Router<AppState> {
     let name = state.personality().app_name();
     let handler = match state.personality() {
-        Personality::Sonarr | Personality::Lidarr => get(feed::calendar),
+        Personality::Sonarr | Personality::Lidarr | Personality::Prowlarr => get(feed::calendar),
         Personality::Radarr => get(radarr::feed::calendar),
     };
     // `GET /api`, which the originals answer with the versions they speak.

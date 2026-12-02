@@ -26,7 +26,7 @@ fn build_state(personality: Personality) -> AppState {
     match personality {
         Personality::Sonarr => unarr_import::sonarr::import(&legacy, &db).map(|_| ()),
         Personality::Radarr => unarr_import::radarr::import(&legacy, &db).map(|_| ()),
-        Personality::Lidarr => Ok(()),
+        Personality::Lidarr | Personality::Prowlarr => Ok(()),
     }
     .expect("import fixture");
     let host = unarr_import::config_xml::read(&dir.join("config.xml"), personality.default_port())

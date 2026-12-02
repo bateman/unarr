@@ -162,7 +162,7 @@ fn library_paths(conn: &rusqlite::Connection, personality: Personality) -> anyho
             .into_iter()
             .map(|m| m.path)
             .collect(),
-        Personality::Sonarr | Personality::Lidarr => {
+        Personality::Sonarr | Personality::Lidarr | Personality::Prowlarr => {
             store::series::list(conn)?.into_iter().map(|s| s.path).collect()
         }
     })
