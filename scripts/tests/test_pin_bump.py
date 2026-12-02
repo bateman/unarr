@@ -655,7 +655,7 @@ class Summary(Temp):
             "(passed when run again: flaky) (known flaky)",
             "GET api.radarr.video/v1/movie/1",
             "tests/fixtures/recyclarr/radarr-exchange.json",
-            "make prowlarr-radarr",
+            "make prowlarr-sync-radarr",
         ):
             self.assertIn(expected, text)
         self.assertEqual(data["recordings"]["changed"], 3)

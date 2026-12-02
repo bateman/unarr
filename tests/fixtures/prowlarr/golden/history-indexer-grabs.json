@@ -1,0 +1,227 @@
+{
+  "body": [
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Searching 2018 1080p H265 iTA AC3 5.1 ENG EAC3 5.1 MultiSub BluRay Raccoon",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:2dce056dcccda6aa657eb8f5e8ee323dfc77992b"
+      },
+      "date": "2026-12-01T07:06:10Z",
+      "eventType": "releaseGrabbed",
+      "id": 379168,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Sorry To Bother You 2018 1080p H 265 iTA ENG MultiSubs BluRay MUX Raccoon",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:acf0644d2cda058850ef52c746128723adc48fa8"
+      },
+      "date": "2026-12-01T07:04:08Z",
+      "eventType": "releaseGrabbed",
+      "id": 379011,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "High Life 2018 iTA ENG Bluray 1080p x264 CYBER mkv",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:0d98b155c0d6b75ec27667be5566eec3feabdcf9"
+      },
+      "date": "2026-12-01T07:03:08Z",
+      "eventType": "releaseGrabbed",
+      "id": 378932,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "elapsedTime": "604",
+        "grabMethod": "Proxy",
+        "grabTitle": "The Guest 2014 DTS ITA ENG 1080p BluRay x264 BLUWORLD mkv MegafileTUBE xyz torrent",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://itorrents.net/torrent/88b8e978f1b81cea06b8e319b75f5d2fae159a12.torrent"
+      },
+      "date": "2026-12-01T07:02:24Z",
+      "eventType": "releaseGrabbed",
+      "id": 378894,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "The Zero Theorem Tutto e vanita 2013 1080p H265 BluRay Rip ita eng AC3 5.1 sub ita NUita Licdom",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:0b70c1901b59a971e5ca8fba9d8c1d3bf3bed774"
+      },
+      "date": "2026-12-01T07:00:38Z",
+      "eventType": "releaseGrabbed",
+      "id": 378768,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "The Wicker Man 1973 R Hardy Eng sub Ita BDrip by Maruko 1080p",
+        "host": "unarr",
+        "source": "Unarr",
+        "url": "magnet:?xt=urn:btih:80037ab282a9eb5f431c4e61d063c4cbf27a9a4e"
+      },
+      "date": "2026-11-22T14:43:05Z",
+      "eventType": "releaseGrabbed",
+      "id": 371621,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Blindspotting 2018 BluRay 1080p H264 Ita Eng AC3 5.1 Sub Ita Eng realDMDJ",
+        "host": "unarr",
+        "source": "Unarr",
+        "url": "magnet:?xt=urn:btih:bf7916fd4993c0648dce0c6596d4829d311ec799"
+      },
+      "date": "2026-11-22T14:14:54Z",
+      "eventType": "releaseGrabbed",
+      "id": 370443,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "elapsedTime": "482",
+        "grabMethod": "Proxy",
+        "grabTitle": "Predestination 2014 DTS ITA ENG 1080p BluRay x264 BLUWORLD mkv torrent",
+        "host": "radarr",
+        "source": "Radarr",
+        "url": "https://itorrents.net/torrent/932161398c8420b934b0d047c43b66b8d1337383.torrent"
+      },
+      "date": "2026-11-11T07:54:57Z",
+      "eventType": "releaseGrabbed",
+      "id": 362250,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "The Lost Dinosaurs The Dinosaur Project 2012 1080p H264 Ac3 Ita Aac Eng artemix MIRCrew",
+        "host": "radarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:6eba7e8c6c73215083af517a21cc0872f5b68f8e"
+      },
+      "date": "2026-11-08T16:50:53Z",
+      "eventType": "releaseGrabbed",
+      "id": 360879,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "elapsedTime": "658",
+        "grabMethod": "Proxy",
+        "grabTitle": "Project X Una Festa Che Spacca Nourizadeh 2012 ",
+        "host": "radarr",
+        "source": "Radarr",
+        "url": "https://itorrents.net/torrent/b1edd99508c29a520c904f1bc2da120f435163fa.torrent"
+      },
+      "date": "2026-11-08T16:48:45Z",
+      "eventType": "releaseGrabbed",
+      "id": 360869,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "elapsedTime": "117",
+        "grabMethod": "Proxy",
+        "grabTitle": "The Dark Knight 2008 BDRip IMAX AC3 AAC ITA ENG MultiSub 1080p ICV MIRCrew mkv torrent",
+        "host": "radarr",
+        "source": "Radarr",
+        "url": "https://itorrents.net/torrent/617995ad69f8a15902d72bee95c40f576cd88c3e.torrent"
+      },
+      "date": "2026-11-02T14:28:18Z",
+      "eventType": "releaseGrabbed",
+      "id": 358631,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "elapsedTime": "75",
+        "grabMethod": "Proxy",
+        "grabTitle": "The Dark Knight 2008 BDRip IMAX AC3 AAC ITA ENG MultiSub 1080p ICV MIRCrew mkv torrent",
+        "host": "radarr",
+        "source": "Radarr",
+        "url": "https://itorrents.net/torrent/617995ad69f8a15902d72bee95c40f576cd88c3e.torrent"
+      },
+      "date": "2026-11-01T16:38:53Z",
+      "eventType": "releaseGrabbed",
+      "id": 358225,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "elapsedTime": "120",
+        "grabMethod": "Proxy",
+        "grabTitle": "The Dark Knight 2008 BDRip IMAX AC3 AAC ITA ENG MultiSub 1080p ICV MIRCrew mkv torrent",
+        "host": "radarr",
+        "source": "Radarr",
+        "url": "https://itorrents.net/torrent/617995ad69f8a15902d72bee95c40f576cd88c3e.torrent"
+      },
+      "date": "2026-11-01T16:36:12Z",
+      "eventType": "releaseGrabbed",
+      "id": 358172,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "elapsedTime": "789",
+        "grabMethod": "Proxy",
+        "grabTitle": "Dredd Il giudice dell apocalisse 2012 mkv FullHD 1080p DTS AC3 iTA ENG x264 torrent",
+        "host": "radarr",
+        "source": "Radarr",
+        "url": "https://itorrents.net/torrent/0a1fa7e7e14e67cde5158a6c6792969f29082764.torrent"
+      },
+      "date": "2026-11-01T15:07:55Z",
+      "eventType": "releaseGrabbed",
+      "id": 358005,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Drive 2011 ITA ENG 1080p HollywoodMovie ",
+        "host": "radarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:57178b479d9377289763433dc96bb4e2446d8b3b"
+      },
+      "date": "2026-11-01T15:04:48Z",
+      "eventType": "releaseGrabbed",
+      "id": 357984,
+      "indexerId": 20,
+      "successful": true
+    }
+  ],
+  "recordedAt": "2026-12-02T13:30:55Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history/indexer?indexerId=20&eventType=1"
+  },
+  "status": 200
+}

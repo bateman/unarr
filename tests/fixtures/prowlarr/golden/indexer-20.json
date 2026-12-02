@@ -1,0 +1,692 @@
+{
+  "body": {
+    "added": "2026-10-30T19:59:38Z",
+    "appProfileId": 1,
+    "capabilities": {
+      "bookSearchParams": [
+        "q"
+      ],
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100046,
+          "name": "Movie Parodie",
+          "subCategories": []
+        },
+        {
+          "id": 100011,
+          "name": "Movie DVD-R",
+          "subCategories": []
+        },
+        {
+          "id": 100013,
+          "name": "Movie 1080p",
+          "subCategories": []
+        },
+        {
+          "id": 100014,
+          "name": "Movie 720p",
+          "subCategories": []
+        },
+        {
+          "id": 100015,
+          "name": "Movie 3D",
+          "subCategories": []
+        },
+        {
+          "id": 100017,
+          "name": "Movie BDRip",
+          "subCategories": []
+        },
+        {
+          "id": 100021,
+          "name": "Movie Films",
+          "subCategories": []
+        },
+        {
+          "id": 100025,
+          "name": "Movie 4K-UltraHD",
+          "subCategories": []
+        },
+        {
+          "id": 100028,
+          "name": "Animazione --> Film",
+          "subCategories": []
+        },
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100029,
+          "name": "Animazione --> Serie",
+          "subCategories": []
+        },
+        {
+          "id": 100035,
+          "name": "Documentari",
+          "subCategories": []
+        },
+        {
+          "id": 100036,
+          "name": "Movie TNT-Village",
+          "subCategories": []
+        },
+        {
+          "id": 100037,
+          "name": "Sport / Gare",
+          "subCategories": []
+        },
+        {
+          "id": 100038,
+          "name": "Commedia",
+          "subCategories": []
+        },
+        {
+          "id": 100039,
+          "name": "Movie BDRip TNT",
+          "subCategories": []
+        },
+        {
+          "id": 100019,
+          "name": "TV Show 1080p",
+          "subCategories": []
+        },
+        {
+          "id": 100020,
+          "name": "TV Show 720",
+          "subCategories": []
+        },
+        {
+          "id": 100024,
+          "name": "TV Show Standard",
+          "subCategories": []
+        },
+        {
+          "id": 100050,
+          "name": "TV Show (TNT Village)",
+          "subCategories": []
+        },
+        {
+          "id": 100053,
+          "name": "TV Show Programmi TV",
+          "subCategories": []
+        },
+        {
+          "id": 100052,
+          "name": "TV Show Video Corsi",
+          "subCategories": []
+        },
+        {
+          "id": 1000,
+          "name": "Console",
+          "subCategories": [
+            {
+              "id": 1040,
+              "name": "Console/XBox",
+              "subCategories": []
+            },
+            {
+              "id": 1010,
+              "name": "Console/NDS",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100027,
+          "name": "Games Console",
+          "subCategories": []
+        },
+        {
+          "id": 100041,
+          "name": "Games Xbox360",
+          "subCategories": []
+        },
+        {
+          "id": 100043,
+          "name": "Games Retro",
+          "subCategories": []
+        },
+        {
+          "id": 100047,
+          "name": "Games Nintendo",
+          "subCategories": []
+        },
+        {
+          "id": 4000,
+          "name": "PC",
+          "subCategories": [
+            {
+              "id": 4050,
+              "name": "PC/Games",
+              "subCategories": []
+            },
+            {
+              "id": 4010,
+              "name": "PC/0day",
+              "subCategories": []
+            },
+            {
+              "id": 4030,
+              "name": "PC/Mac",
+              "subCategories": []
+            },
+            {
+              "id": 4070,
+              "name": "PC/Mobile-Android",
+              "subCategories": []
+            },
+            {
+              "id": 4060,
+              "name": "PC/Mobile-iOS",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100003,
+          "name": "Games PC",
+          "subCategories": []
+        },
+        {
+          "id": 100040,
+          "name": "Emulatori",
+          "subCategories": []
+        },
+        {
+          "id": 100007,
+          "name": "Windows",
+          "subCategories": []
+        },
+        {
+          "id": 100008,
+          "name": "Linux",
+          "subCategories": []
+        },
+        {
+          "id": 100009,
+          "name": "Macintosh-Apple",
+          "subCategories": []
+        },
+        {
+          "id": 100034,
+          "name": "Student's Office",
+          "subCategories": []
+        },
+        {
+          "id": 100005,
+          "name": "Android",
+          "subCategories": []
+        },
+        {
+          "id": 100030,
+          "name": "iOS / iPhone",
+          "subCategories": []
+        },
+        {
+          "id": 7000,
+          "name": "Books",
+          "subCategories": [
+            {
+              "id": 7030,
+              "name": "Books/Comics",
+              "subCategories": []
+            },
+            {
+              "id": 7020,
+              "name": "Books/EBook",
+              "subCategories": []
+            },
+            {
+              "id": 7010,
+              "name": "Books/Mags",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100045,
+          "name": "Fumetti",
+          "subCategories": []
+        },
+        {
+          "id": 100051,
+          "name": "Pdf",
+          "subCategories": []
+        },
+        {
+          "id": 100006,
+          "name": "Books",
+          "subCategories": []
+        },
+        {
+          "id": 100033,
+          "name": "Romanzi",
+          "subCategories": []
+        },
+        {
+          "id": 100026,
+          "name": "Edicola: Giornali/Quotidiani",
+          "subCategories": []
+        },
+        {
+          "id": 3000,
+          "name": "Audio",
+          "subCategories": [
+            {
+              "id": 3010,
+              "name": "Audio/MP3",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100048,
+          "name": "Music MP3",
+          "subCategories": []
+        },
+        {
+          "id": 100049,
+          "name": "Radio Trasmissioni",
+          "subCategories": []
+        },
+        {
+          "id": 100002,
+          "name": "Music",
+          "subCategories": []
+        },
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": []
+        },
+        {
+          "id": 100023,
+          "name": "Archive",
+          "subCategories": []
+        },
+        {
+          "id": 100042,
+          "name": "Disegni e Modelli",
+          "subCategories": []
+        },
+        {
+          "id": 100004,
+          "name": "Other",
+          "subCategories": []
+        },
+        {
+          "id": 6000,
+          "name": "XXX",
+          "subCategories": []
+        },
+        {
+          "id": 100012,
+          "name": "Adult",
+          "subCategories": []
+        },
+        {
+          "id": 100016,
+          "name": "V.I.P.",
+          "subCategories": []
+        },
+        {
+          "id": 100032,
+          "name": "Premium",
+          "subCategories": []
+        }
+      ],
+      "limitsDefault": 100,
+      "limitsMax": 100,
+      "movieSearchParams": [
+        "q"
+      ],
+      "musicSearchParams": [
+        "q"
+      ],
+      "searchParams": [
+        "q",
+        "q"
+      ],
+      "supportsRawSearch": false,
+      "tvSearchParams": [
+        "q",
+        "season",
+        "ep"
+      ]
+    },
+    "configContract": "CardigannSettings",
+    "definitionName": "ilcorsaroblu",
+    "description": "il CorSaRo Blu is an ITALIAN Semi-Private Torrent Tracker for MOVIES / TV / GENERAL",
+    "downloadClientId": 0,
+    "enable": true,
+    "encoding": "Unicode (UTF-8)",
+    "fields": [
+      {
+        "advanced": false,
+        "hidden": "hidden",
+        "isFloat": false,
+        "name": "definitionFile",
+        "order": 0,
+        "privacy": "normal",
+        "type": "textbox",
+        "value": "ilcorsaroblu"
+      },
+      {
+        "advanced": false,
+        "helpText": "Select which base url Prowlarr will use for requests to the site",
+        "isFloat": false,
+        "label": "Base Url",
+        "name": "baseUrl",
+        "order": 1,
+        "privacy": "normal",
+        "selectOptionsProviderAction": "getUrls",
+        "type": "select",
+        "value": "https://ilcorsaroblu.org/"
+      },
+      {
+        "advanced": true,
+        "helpText": "The number of max queries as specified by the respective unit that Prowlarr will allow to the site",
+        "isFloat": false,
+        "label": "Query Limit",
+        "name": "baseSettings.queryLimit",
+        "order": 2,
+        "privacy": "normal",
+        "type": "number"
+      },
+      {
+        "advanced": true,
+        "helpText": "The number of max grabs as specified by the respective unit that Prowlarr will allow to the site",
+        "isFloat": false,
+        "label": "Grab Limit",
+        "name": "baseSettings.grabLimit",
+        "order": 3,
+        "privacy": "normal",
+        "type": "number"
+      },
+      {
+        "advanced": true,
+        "helpText": "The unit of time for counting limits per indexer",
+        "isFloat": false,
+        "label": "Limits Unit",
+        "name": "baseSettings.limitsUnit",
+        "order": 4,
+        "privacy": "normal",
+        "selectOptions": [
+          {
+            "hint": "(0)",
+            "name": "Day",
+            "order": 0,
+            "value": 0
+          },
+          {
+            "hint": "(1)",
+            "name": "Hour",
+            "order": 1,
+            "value": 1
+          }
+        ],
+        "type": "select",
+        "value": 0
+      },
+      {
+        "advanced": true,
+        "helpText": "How long to wait for a response from this indexer before giving up. Leave empty to use the default (100 seconds)",
+        "isFloat": false,
+        "label": "Query Timeout",
+        "name": "baseSettings.queryTimeout",
+        "order": 5,
+        "privacy": "normal",
+        "type": "number",
+        "unit": "seconds"
+      },
+      {
+        "advanced": true,
+        "helpText": "Minimum seeders required by the Applications for the indexer to grab, empty is Sync profile's default",
+        "isFloat": false,
+        "label": "Apps Minimum Seeders",
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "order": 6,
+        "privacy": "normal",
+        "type": "number"
+      },
+      {
+        "advanced": false,
+        "helpText": "The ratio a torrent should reach before stopping, empty uses the download client's default. Ratio should be at least 1.0 and follow the indexers rules",
+        "isFloat": true,
+        "label": "Seed Ratio",
+        "name": "torrentBaseSettings.seedRatio",
+        "order": 7,
+        "privacy": "normal",
+        "type": "number"
+      },
+      {
+        "advanced": true,
+        "helpText": "The time a torrent should be seeded before stopping, empty uses the download client's default",
+        "isFloat": false,
+        "label": "Seed Time",
+        "name": "torrentBaseSettings.seedTime",
+        "order": 8,
+        "privacy": "normal",
+        "type": "number",
+        "unit": "minutes"
+      },
+      {
+        "advanced": true,
+        "helpText": "The time a pack (season or discography) torrent should be seeded before stopping, empty is app's default",
+        "isFloat": false,
+        "label": "Pack Seed Time",
+        "name": "torrentBaseSettings.packSeedTime",
+        "order": 9,
+        "privacy": "normal",
+        "type": "number",
+        "unit": "minutes"
+      },
+      {
+        "advanced": true,
+        "helpText": "When enabled, this indexer will prefer the use of magnet URLs for grabs with fallback to torrent links",
+        "isFloat": false,
+        "label": "Prefer Magnet URL",
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "order": 10,
+        "privacy": "normal",
+        "type": "checkbox",
+        "value": false
+      },
+      {
+        "advanced": false,
+        "isFloat": false,
+        "label": "Username",
+        "name": "username",
+        "order": 0,
+        "privacy": "normal",
+        "type": "textbox",
+        "value": "redacted"
+      },
+      {
+        "advanced": false,
+        "isFloat": false,
+        "label": "Password",
+        "name": "password",
+        "order": 1,
+        "privacy": "normal",
+        "type": "password",
+        "value": "redacted"
+      },
+      {
+        "advanced": false,
+        "isFloat": false,
+        "label": "Filter freeleech only",
+        "name": "freeleech",
+        "order": 2,
+        "privacy": "normal",
+        "type": "checkbox",
+        "value": false
+      },
+      {
+        "advanced": false,
+        "helpLink": "https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers",
+        "isFloat": false,
+        "label": "FlareSolverr Info",
+        "name": "info_flaresolverr",
+        "order": 3,
+        "privacy": "normal",
+        "type": "info",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      },
+      {
+        "advanced": false,
+        "isFloat": false,
+        "label": "Sort requested from site",
+        "name": "sort",
+        "order": 4,
+        "privacy": "normal",
+        "selectOptions": [
+          {
+            "name": "title",
+            "order": 0,
+            "value": 0
+          },
+          {
+            "name": "created",
+            "order": 0,
+            "value": 1
+          },
+          {
+            "name": "size",
+            "order": 0,
+            "value": 2
+          },
+          {
+            "name": "seeders",
+            "order": 0,
+            "value": 3
+          }
+        ],
+        "type": "select",
+        "value": 1
+      },
+      {
+        "advanced": false,
+        "isFloat": false,
+        "label": "Order requested from site",
+        "name": "type",
+        "order": 5,
+        "privacy": "normal",
+        "selectOptions": [
+          {
+            "name": "asc",
+            "order": 0,
+            "value": 0
+          },
+          {
+            "name": "desc",
+            "order": 0,
+            "value": 1
+          }
+        ],
+        "type": "select",
+        "value": 1
+      },
+      {
+        "advanced": false,
+        "isFloat": false,
+        "label": "Results Per Page",
+        "name": "info",
+        "order": 6,
+        "privacy": "normal",
+        "type": "info",
+        "value": "For best results, change the <b>Torrents per page:</b> setting to <b>100</b> on your account profile."
+      }
+    ],
+    "id": 20,
+    "implementation": "Cardigann",
+    "implementationName": "Cardigann",
+    "indexerUrls": [
+      "https://ilcorsaroblu.org/"
+    ],
+    "infoLink": "https://wiki.servarr.com/prowlarr/supported-indexers#ilcorsaroblu",
+    "language": "it-IT",
+    "legacyUrls": [
+      "http://ilcorsaroblu.org/",
+      "https://www.ilcorsaroblu.info/",
+      "https://www.ilcorsaroblu.org/",
+      "https://ilcorsaroblu.online/"
+    ],
+    "name": "Il Corsaro Blu",
+    "priority": 25,
+    "privacy": "semiPrivate",
+    "protocol": "torrent",
+    "redirect": false,
+    "sortName": "il corsaro blu",
+    "supportsPagination": false,
+    "supportsRedirect": false,
+    "supportsRss": true,
+    "supportsSearch": true,
+    "tags": [
+      1,
+      3,
+      5,
+      6
+    ]
+  },
+  "recordedAt": "2026-12-02T13:30:49Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/indexer/20"
+  },
+  "status": 200
+}

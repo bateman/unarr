@@ -80,7 +80,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 REPO = Path(__file__).resolve().parent.parent
-APPS = ("sonarr", "radarr")
+APPS = ("sonarr", "radarr", "prowlarr")
 # The fixtures' forms login (tests/fixtures/<app>/README.md; make golden uses it too).
 LOGIN = ("unarr", "fixture")
 MARKER = ".ui-smoke"
@@ -134,9 +134,9 @@ ALLOWED: list[Allowed] = [
     ),
 ]
 
-# The pages opened even if the menu does not show them, the same in both
-# personalities: one of each kind the issue names. A page here that the UI
-# no longer has fails as "not found", which says to update this list.
+# The pages opened even if the menu does not show them, the same in Sonarr
+# and Radarr: one of each kind the issue names. A page here that the UI no
+# longer has fails as "not found", which says to update this list.
 MINIMUM = [
     "/", "/calendar", "/activity/queue", "/activity/history", "/activity/blocklist",
     "/wanted/missing", "/wanted/cutoffunmet", "/settings", "/settings/mediamanagement",
@@ -146,8 +146,22 @@ MINIMUM = [
     "/system/backup", "/system/events", "/system/logs/files",
 ]
 
-# The detail page of an item, linked from the library page.
-DETAIL = {"sonarr": "/series/", "radarr": "/movie/"}
+# Prowlarr's, which has no media: its indexers, search, history and
+# statistics, every settings page, the system pages (milestone 5a's exit).
+PROWLARR_MINIMUM = [
+    "/", "/search", "/history", "/indexers/stats", "/settings", "/settings/indexers",
+    "/settings/applications", "/settings/downloadclients", "/settings/connect", "/settings/tags",
+    "/settings/general", "/settings/ui", "/settings/development", "/system/status", "/system/tasks",
+    "/system/backup", "/system/updates", "/system/events", "/system/logs/files",
+]
+
+
+def minimum(app: str) -> list[str]:
+    return PROWLARR_MINIMUM if app == "prowlarr" else MINIMUM
+
+
+# The detail page of an item, linked from the library page; Prowlarr has none.
+DETAIL = {"sonarr": "/series/", "radarr": "/movie/", "prowlarr": None}
 
 # The UI's CSS module classes are `<Component>-<name>-<hash>`: these match
 # whatever the hash. `prefix` is what the UI's style sheets must still define.
@@ -356,7 +370,7 @@ def death_signal():
 
 def start_unarrd(unarrd: Path, data: Path, apps: list[str], metadata: str, log_file: Path) -> subprocess.Popen:
     env = {k: v for k, v in os.environ.items()
-           if not k.startswith(("SONARR__", "RADARR__", "LIDARR__", "UNARR_"))}
+           if not k.startswith(("SONARR__", "RADARR__", "PROWLARR__", "LIDARR__", "UNARR_"))}
     env["UNARR_METADATA_UPSTREAM"] = metadata
     out = open(log_file, "wb")
     cmd = [str(unarrd), "--data", str(data), "--personalities", ",".join(apps), "--bind", "127.0.0.1"]
@@ -665,7 +679,8 @@ class Run:
         queue, seen, found = ["/"], {"/"}, []
         while queue:
             path = queue.pop(0)
-            source = "library" if path.startswith(DETAIL[self.app]) else "menu"
+            detail = DETAIL[self.app]
+            source = "library" if detail and path.startswith(detail) else "menu"
             if wanted(path):
                 self.visit(path, source)
             elif source == "menu":
@@ -677,7 +692,7 @@ class Run:
                 if link not in seen:
                     seen.add(link)
                     queue.append(link)
-            if path == "/":
+            if path == "/" and detail:
                 items = [h for h in self.links(f'a[href^="{DETAIL[self.app]}"]') if menu_path(h, self.origin)]
                 if items:
                     seen.add(items[0])
@@ -688,7 +703,7 @@ class Run:
         if len(found) <= 2:
             self.problems.append({"kind": "menu", "text": "the sidebar shows no page: "
                                   "SELECTORS['sidebar'] in scripts/ui-smoke.py no longer matches the UI"})
-        for path, source in merge_pages(found, MINIMUM):
+        for path, source in merge_pages(found, minimum(self.app)):
             if source == "minimum" and wanted(path):
                 record = self.visit(path, source)
                 record.note = "not in the menu: opened from MINIMUM in scripts/ui-smoke.py"
@@ -862,7 +877,7 @@ def claim(out: Path):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--app", default="sonarr,radarr", help="personalities, comma separated (default both)")
+    ap.add_argument("--app", default="sonarr,radarr,prowlarr", help="personalities, comma separated (default all three)")
     ap.add_argument("--unarrd", type=Path,
                     help="a prebuilt unarrd (default: cargo build --bin unarrd, the binary cargo reports)")
     ap.add_argument("--out", type=Path, help="results folder (default <UNARR_CACHE or .cache>/ui-smoke)")

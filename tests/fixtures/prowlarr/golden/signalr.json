@@ -1,0 +1,35 @@
+[
+  {
+    "after": "noauth-system-status",
+    "messages": [
+      {
+        "body": {
+          "version": "3.1.0.5799"
+        },
+        "name": "version"
+      }
+    ]
+  },
+  {
+    "after": "indexer-schema",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  },
+  {
+    "after": "noauth-login",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  }
+]

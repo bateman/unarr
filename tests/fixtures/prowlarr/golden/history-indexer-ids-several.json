@@ -1,0 +1,219 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 10,
+    "records": [
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5030",
+          "elapsedTime": "1053",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "15",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T19:22:22Z",
+        "eventType": "indexerRss",
+        "id": 379750,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "578",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T19:22:22Z",
+        "eventType": "indexerRss",
+        "id": 379745,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2070,2040,2060,2020,2045",
+          "elapsedTime": "477",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demoni 1985",
+          "queryResults": "4",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T19:08:37Z",
+        "eventType": "indexerQuery",
+        "id": 379734,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2070,2040,2060,2020,2045",
+          "elapsedTime": "827",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demons 1985",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379728,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2020,2030,2040,2045,2050,2060",
+          "elapsedTime": "790",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "24",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379722,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2070,2040,2060,2020,2045",
+          "elapsedTime": "617",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Call of Cthulhu 2006",
+          "queryResults": "0",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T18:59:08Z",
+        "eventType": "indexerQuery",
+        "id": 379705,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2020,2030,2040,2045,2050,2060",
+          "elapsedTime": "180",
+          "host": "unarr",
+          "imdbId": "tt0478988",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "2",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T18:59:07Z",
+        "eventType": "indexerQuery",
+        "id": 379699,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2070,2040,2060,2020,2045",
+          "elapsedTime": "1050",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "15",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T18:38:07Z",
+        "eventType": "indexerRss",
+        "id": 379697,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2020,2030,2040,2045,2050,2060",
+          "elapsedTime": "1006",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T18:38:06Z",
+        "eventType": "indexerRss",
+        "id": 379694,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "1938",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T18:21:52Z",
+        "eventType": "indexerRss",
+        "id": 379680,
+        "indexerId": 1,
+        "successful": true
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 3815
+  },
+  "recordedAt": "2026-12-02T13:30:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history?page=1&pageSize=10&sortKey=date&sortDirection=descending&indexerIds=1&indexerIds=20"
+  },
+  "status": 200
+}

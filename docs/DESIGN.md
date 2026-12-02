@@ -55,14 +55,16 @@ means Unarr is GPL-3.0-or-later. Decided.
 ## 4. Architecture
 
 ```
-unarrd  ──┬── personality Sonarr  :8989  /api/v3  /signalr
-          ├── personality Radarr  :7878  /api/v3  /signalr
-          └── personality Lidarr  :8686  /api/v1  /signalr
+unarrd  ──┬── personality Sonarr    :8989  /api/v3  /signalr
+          ├── personality Radarr    :7878  /api/v3  /signalr
+          ├── personality Prowlarr  :9696  /api/v1  /signalr  /{id}/api
+          └── personality Lidarr    :8686  /api/v1  /signalr
                      │
         ┌────────────┴────────────┐
         │        unarr-core       │  domain: media, quality, custom formats,
-        │                         │  parser, decision engine, indexers,
-        │                         │  download clients, history, scheduler
+        │                         │  parser, decision engine, indexers and
+        │                         │  their definitions, download clients,
+        │                         │  history, scheduler
         └────────────┬────────────┘
                      │
              SQLite (WAL), one file per personality
@@ -76,6 +78,19 @@ Crates:
 | `unarr-api`    | axum routers reproducing the original REST surface, plus SignalR. |
 | `unarr-import` | Reads the original `config.xml` and SQLite databases. |
 | `unarrd`       | The daemon: CLI, configuration, one listener per personality. |
+
+The personalities:
+
+| Personality | Port | API prefix | Original's database | Unarr's database | Since |
+|-------------|------|------------|---------------------|------------------|-------|
+| Sonarr      | 8989 | `/api/v3`  | `sonarr.db`         | `unarr-sonarr.db`   | phase 1 |
+| Radarr      | 7878 | `/api/v3`  | `radarr.db`         | `unarr-radarr.db`   | phase 4 |
+| Prowlarr    | 9696 | `/api/v1`  | `prowlarr.db`       | `unarr-prowlarr.db` | phase 5 |
+| Lidarr      | 8686 | `/api/v1`  | `lidarr.db`         | `unarr-lidarr.db`   | phase 6; today a name only, with Sonarr's tables |
+
+Prowlarr also answers outside its prefix, keyed by `apikey`: `/{id}/api`
+and `/{id}/download`, the Newznab and Torznab feeds the applications'
+indexers point at (phase 5b).
 
 Why one process with several listeners rather than one process per app: the
 ecosystem configures each app by host, port and API key, so separate ports keep
@@ -386,7 +401,7 @@ maintainer's daily driver.
 | The route targets of section 21.12, p99: `/series`, `/movie`, `/collection`, a page of `/history` | `make route-percentiles` at `5c50daf`, one run per library. The fixture: 6.6, 32.6, 16.1 and 17.8 ms (the originals 22.6, 60.0, 40.3, 51.3). 950 series and 2,123 movies: 84.2, 310.5, 58.7 and 25.1 ms (the originals 274.7, 336.1, 99.5, 87.0). At p50 `/collection` on the scaled library is slower than the original's: 36.2 ms against 29.0 | 20 November 2026 | `/movie` missed on both libraries (32.6 against 30, 310.5 against 160), `/collection` missed at 2,000 movies (58.7 against 45); the rest met |
 | Idle RSS under 60 MB, with the parsers' twins (`core/parser-twin-automata`) | `make compare-originals` at `88313e7`: 38 MiB idle on the real library (18 MiB anonymous), 46 on 950 series and 2,123 movies (25 anonymous); 7 MiB of it the schema catalogue parsed at every start since `6d110ee`, none of it the twins. Alternated with `main`, glibc and jemalloc: the same at rest, 3 to 30 MiB less at the reads' peak, 76 to 87 MiB a minute after 4 clients, from 83 to 95. The two parsers' patterns after a pass over 1,744 release names: 23.3 MB, from 55.9 (`docs/originals-comparison.md`) | #10, 20 November 2026 | Met idle; missed while working, by less |
 | Idle RSS under 60 MB, with the schema catalogue parsed kind by kind (`core/schema-catalogue-per-kind`) | `make compare-originals` at `49e41d3`: 30 MiB idle on the real library (11 MiB anonymous), 35 on 950 series and 2,123 movies (15 anonymous), as at `bcd11fb`. Alternated with `main` at `4600d61`: 7 MiB less at rest, at the reads' peak and after them, on both libraries; the reads as fast (`docs/originals-comparison.md`) | #10, 21 November 2026 | Met idle |
-| Idle RSS under 60 MB, decided on 1 December 2026 (section 21.14) | Idle: 31 MiB on the real library (`make compare-originals` at `ff4c366`, 24 November), 35 on 950 series and 2,123 movies (`49e41d3`, 21 November). Working, on the NAS: the process's RSS a daily median of 70 to 90 MiB and at most 128 MiB over the first eight days of the soak (23 November to 1 December, both personalities) | #10, 1 December 2026 | Met. The target is about rest; the working figure is recorded, not a target. Three personalities measured again with Lidarr (phase 6) |
+| Idle RSS under 60 MB, decided on 1 December 2026 (section 21.14) | Idle: 31 MiB on the real library (`make compare-originals` at `ff4c366`, 24 November), 35 on 950 series and 2,123 movies (`49e41d3`, 21 November). Working, on the NAS: the process's RSS a daily median of 70 to 90 MiB and at most 128 MiB over the first eight days of the soak (23 November to 1 December, both personalities) | #10, 1 December 2026 | Met. The target is about rest; the working figure is recorded, not a target. Three personalities, with Prowlarr's read-only 5a on its fixture: Prowlarr adds 4 MiB at rest (63 MiB against 59 for Sonarr and Radarr, both three minutes after a start, not the fifteen after a second start the 31 MiB are; `docs/originals-comparison.md`, Prowlarr); measured again at work in 5e and with Lidarr (phase 6) |
 
 First measurement, skeleton only (one `system/status` route per personality):
 1.7 MiB binary, 4.3 MB idle RSS, unchanged after 500 requests.
@@ -3070,3 +3085,54 @@ could not settle it. What changed, and what was decided on the way:
   answer; Unarr sends the same name, by the maintainer's decision
   (section 21.10), from the outermost layer, so the host filter's 400 and
   a panic's 500 carry it as well (`docs/audit/7-triage.md`, row 1.34).
+
+## 23. Decisions taken in phase 5a
+
+- **The oracle is the Prowlarr the maintainer runs**, 3.1.0.5799
+  (`upstream/prowlarr.pin`), run by `scripts/prowlarr-fixture.sh`, a twin
+  of the Radarr script: no Docker, tasks frozen, the mock its only way
+  out. `make ui` fetches its UI; `make golden-prowlarr` records; `make
+  prowlarr` keeps it up. The sync replay that had the name `make prowlarr`
+  is now `make prowlarr-sync`.
+- **The definitions are a second pin.** A backup holds none, and the
+  original fetches them from `indexers.prowlarr.com`, which no recording
+  or test may reach. `upstream/prowlarr-definitions.pin` names a commit of
+  `Prowlarr/Indexers` (1 December 2026); `make prowlarr-definitions` (part
+  of `make ui`) puts v11 with v12 laid over it, as the server gives schema
+  12, in `crates/unarr-core/definitions/prowlarr` (not tracked: 4.8 MB of
+  others' YAML). The recording puts the same files in the original's
+  `Definitions` folder; with the server refused, it reads them
+  (`IndexerDefinitionUpdateService.All`'s fallback). Unarr reads the data
+  folder's `Definitions` (and `Custom`) when it holds any, as the
+  original does, the copy compiled into the binary for what the folder
+  lacks (the original fetches those from its server), else that copy: decision 7's
+  floor, taken now because the read endpoints show nothing without it.
+  Fetching from the server and the daily update are 5c's.
+- **The anonymiser fails closed.** `--app prowlarr` keeps, in every
+  provider's settings, numbers, booleans, the indexers' capabilities,
+  `apiPath`, `definitionFile`, the definitions' info texts, select values
+  reviewed one by one, and base URLs whose host is public (named by a
+  definition, a native indexer or a preset, or reviewed); every other
+  string is replaced, and the refusal to write while an original value
+  survives is kept (decision 3). History keeps its public keys, loses
+  its URLs' queries and its clients' names.
+- **Definitions are data, parsed when asked.** `unarr_core::prowlarr`
+  reads the YAML as YamlDotNet gives it to the original (a scalar keeps
+  its text, a dictionary its order), maps a definition as
+  `IndexerFactory.MapCardigannDefinition` does, and builds the resources
+  of `GET /indexer` from it and the stored row; a definition is parsed
+  when an answer needs it and dropped after, `indexer/schema` parsing the
+  583 in turn. The 78 entries no YAML describes (the native classes, the
+  Newznab and Torznab presets) are recorded data. The schema lists the
+  Cardigann entries by file name: the original lists them in the order
+  its folder gives, which no other folder repeats.
+- **Prowlarr's tables are its own set.** The shared tables, and app sync
+  profiles, indexer mappings, definition versions, the history and the
+  cookies of an indexer's status. The history keeps the original's seven
+  decimals: its pages sort by date, and rows of one second must come in
+  the original's order. Applications and indexer proxies are providers
+  of two new kinds, read through the recorded schemas as the others.
+- **No command runtime yet**, as Radarr in 4a: `command` and `health`
+  answer empty, `system/task` shows the imported rows, nothing runs in
+  the background; a write answers 405. A task that does not exist is 204,
+  as `TaskController` returns null.

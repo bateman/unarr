@@ -1,0 +1,117 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 5,
+    "records": [
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "265",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "200",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T19:22:25Z",
+        "eventType": "indexerRss",
+        "id": 379754,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "239",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T19:22:23Z",
+        "eventType": "indexerRss",
+        "id": 379753,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "81",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T19:22:23Z",
+        "eventType": "indexerRss",
+        "id": 379752,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5030,5045,5020,5050,5070",
+          "elapsedTime": "1879",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "96",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-01T19:22:22Z",
+        "eventType": "indexerRss",
+        "id": 379751,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5030",
+          "elapsedTime": "1053",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "15",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T19:22:22Z",
+        "eventType": "indexerRss",
+        "id": 379750,
+        "indexerId": 20,
+        "successful": true
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 21185
+  },
+  "recordedAt": "2026-12-02T13:30:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history?page=1&pageSize=5"
+  },
+  "status": 200
+}

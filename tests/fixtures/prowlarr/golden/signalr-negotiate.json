@@ -1,0 +1,34 @@
+{
+  "body": {
+    "availableTransports": [
+      {
+        "transferFormats": [
+          "Text",
+          "Binary"
+        ],
+        "transport": "WebSockets"
+      },
+      {
+        "transferFormats": [
+          "Text"
+        ],
+        "transport": "ServerSentEvents"
+      },
+      {
+        "transferFormats": [
+          "Text",
+          "Binary"
+        ],
+        "transport": "LongPolling"
+      }
+    ],
+    "connectionId": "3aGMZZ9Hz3WPy_oh2BIzhg",
+    "negotiateVersion": 0
+  },
+  "recordedAt": "2026-12-02T13:30:49Z",
+  "request": {
+    "method": "POST",
+    "path": "/signalr/messages/negotiate?access_token=0123456789abcdef0123456789abcdef"
+  },
+  "status": 200
+}

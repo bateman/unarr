@@ -1,0 +1,9 @@
+{
+  "body": null,
+  "recordedAt": "2026-12-02T13:30:49Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/doesnotexist"
+  },
+  "status": 404
+}

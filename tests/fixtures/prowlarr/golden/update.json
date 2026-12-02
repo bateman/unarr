@@ -1,0 +1,136 @@
+{
+  "body": [
+    {
+      "branch": "master",
+      "changes": {
+        "fixed": [
+          "(MyAnonamouse) Parsing results with numeric titles",
+          "Multiple categories support for Cardigann definitions"
+        ],
+        "new": [
+          "Add per-indexer query timeout setting [ #2625 ]"
+        ]
+      },
+      "fileName": "Prowlarr.master.3.1.0.5799.linux-core-x64.tar.gz",
+      "hash": "e9c66fd3d2c5e94ca51e2495eb9e99ee16004dc396cac4e74905d1408fe31767",
+      "installable": false,
+      "installed": true,
+      "installedOn": "2026-12-02T13:30:48Z",
+      "latest": true,
+      "releaseDate": "2026-11-23T20:17:35Z",
+      "url": "https://github.com/Prowlarr/Prowlarr/releases/download/v3.1.0.5799/Prowlarr.master.3.1.0.5799.linux-core-x64.tar.gz",
+      "version": "3.1.0.5799"
+    },
+    {
+      "branch": "master",
+      "changes": {
+        "fixed": [
+          "Report a rejected grab when qBittorrent already has the release [ #2878 ]",
+          "Cleanse API keys in JSON-escaped query strings from logs"
+        ],
+        "new": [
+          "Add Anthelion as a default torznab preset",
+          "Removed Special Handling of Reflinks for BTRFS and ZFS",
+          "reflink support for ZFS",
+          "Bump minimum Postgres version to 15 for FluentMigrator",
+          "Bump .NET to 10"
+        ]
+      },
+      "fileName": "Prowlarr.master.3.0.2.5780.linux-core-x64.tar.gz",
+      "hash": "201cec2be9e1c5c4910abe2eccd153381cf06c4500ba6c003126a6f5810c2426",
+      "installable": false,
+      "installed": false,
+      "latest": false,
+      "releaseDate": "2026-11-16T18:25:56Z",
+      "url": "https://github.com/Prowlarr/Prowlarr/releases/download/v3.0.2.5780/Prowlarr.master.3.0.2.5780.linux-core-x64.tar.gz",
+      "version": "3.0.2.5780"
+    },
+    {
+      "branch": "master",
+      "changes": {
+        "fixed": [
+          "Wildcard IP addresses in Allowed Hosts",
+          "Increase AvistaZ indexer rate limit to 6.1 seconds",
+          "(BroadcasTheNet) Add imdb search support"
+        ],
+        "new": []
+      },
+      "fileName": "Prowlarr.master.2.7.0.5723.linux-core-x64.tar.gz",
+      "hash": "d65cb9fb442a8a3ded055d7027db9a08f519acb7908c7afe72175aa7c337783c",
+      "installable": false,
+      "installed": false,
+      "latest": false,
+      "releaseDate": "2026-10-27T18:19:55Z",
+      "url": "https://github.com/Prowlarr/Prowlarr/releases/download/v2.7.0.5723/Prowlarr.master.2.7.0.5723.linux-core-x64.tar.gz",
+      "version": "2.7.0.5723"
+    },
+    {
+      "branch": "master",
+      "changes": {
+        "fixed": [
+          "Update help text for Allowed Hosts",
+          "Improve logging for 'Allowed Hosts' and 'Trusted Networks'",
+          "Treat invalid contents as unavailable releases",
+          "Handle 307 and 308 redirects for indexer download requests",
+          "Prevent paths with multiple slashes causing backups to fail",
+          "Definition existence check before grabbing the remote definition",
+          "Format of timestamps for Discord notifications from some systems",
+          "(BTN) Improve searching for episodes with 3 digit numbering",
+          "(MyAnonamouse) perpage parameter API (#2792)",
+          "(FunFile) Moved to Cardigann",
+          "(MoreThanTV) Removed, site has shutdown",
+          "Catch empty cookies from FlareSolverr",
+          "HTTP Basic Auth credentials with non-ASCII characters (#2749)"
+        ],
+        "new": [
+          "Add Trusted Networks setting",
+          "Add hostname validation",
+          "Show indexer specific categories in search"
+        ]
+      },
+      "fileName": "Prowlarr.master.2.6.5.5623.linux-core-x64.tar.gz",
+      "hash": "c0824e9f0e9c79e085882f6143041be5c2cde0519baa59e9477d9e4dcbe1b5e3",
+      "installable": false,
+      "installed": false,
+      "latest": false,
+      "releaseDate": "2026-09-16T18:13:53Z",
+      "url": "https://github.com/Prowlarr/Prowlarr/releases/download/v2.6.5.5623/Prowlarr.master.2.6.5.5623.linux-core-x64.tar.gz",
+      "version": "2.6.5.5623"
+    },
+    {
+      "branch": "master",
+      "changes": {
+        "fixed": [
+          "(Indexers) Improve size precision for parsing bytes",
+          "(FileList) Update categories",
+          "(PreToMe) Add missing categories",
+          "(M-Team - TP) Categories update",
+          "(MyAnonamouse) Author names not being decoded",
+          "(ImmortalSeed) Update categories",
+          "(AnimeBytes) Allow passkeys with length of 56 characters",
+          "(Filelist) Update categories"
+        ],
+        "new": [
+          "(Indexer) DesiGaane",
+          "(IPTorrents) Add sorting by leechers, snatches, size and name",
+          "(IPTorrents) Add Sort by Seeders option (#2716)",
+          "(Indexer) Usenet NZBIndex (#2713)"
+        ]
+      },
+      "fileName": "Prowlarr.master.2.5.2.5491.linux-core-x64.tar.gz",
+      "hash": "22fe95742869d7af5e16d420c7889185579152ea8324be6c6e4e3cd011f4c37b",
+      "installable": false,
+      "installed": false,
+      "latest": false,
+      "releaseDate": "2026-07-22T11:54:42Z",
+      "url": "https://github.com/Prowlarr/Prowlarr/releases/download/v2.5.2.5491/Prowlarr.master.2.5.2.5491.linux-core-x64.tar.gz",
+      "version": "2.5.2.5491"
+    }
+  ],
+  "recordedAt": "2026-12-02T13:30:49Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/update"
+  },
+  "status": 200
+}

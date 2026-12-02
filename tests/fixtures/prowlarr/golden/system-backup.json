@@ -1,0 +1,9 @@
+{
+  "body": [],
+  "recordedAt": "2026-12-02T13:30:48Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/system/backup"
+  },
+  "status": 200
+}

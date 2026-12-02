@@ -1,0 +1,157 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 10,
+    "records": [
+      {
+        "data": {
+          "grabMethod": "Redirect",
+          "grabTitle": "Demons.1985.UNCUT.MULTi.1080p.BluRay.DTS-HDMA.x264-ZombiE",
+          "host": "unarr",
+          "source": "Radarr",
+          "url": "https://ninjacentral.co.za/getnzb/d57e030747c9aed76c8066581a9713fe.nzb&i=102654&r=dd1ad2264d8cbef8192627b89ae7f5fd"
+        },
+        "date": "2026-12-01T19:09:15Z",
+        "eventType": "releaseGrabbed",
+        "id": 379739,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "grabMethod": "Proxy",
+          "grabTitle": "The Company Men (2010) BluRay 1080p.H264 Ita Eng AC3 5.1 Multisub - realDMDJ iDN_CreW",
+          "host": "unarr",
+          "source": "Radarr",
+          "url": "magnet:?xt=urn:btih:d04f83a19a5a2e24fb6b20dadfc9485c0ae2d42b"
+        },
+        "date": "2026-12-01T12:58:44Z",
+        "eventType": "releaseGrabbed",
+        "id": 379482,
+        "indexerId": 23,
+        "successful": true
+      },
+      {
+        "data": {
+          "grabMethod": "Proxy",
+          "grabTitle": "Thoroughbreds 2017 ITA ENG 1080p x265 Paso77",
+          "host": "unarr",
+          "source": "Radarr",
+          "url": "magnet:?xt=urn:btih:6a8b6ee778f228d5e01d01ee82d5cd371071c205"
+        },
+        "date": "2026-12-01T07:24:44Z",
+        "eventType": "releaseGrabbed",
+        "id": 379267,
+        "indexerId": 23,
+        "successful": true
+      },
+      {
+        "data": {
+          "grabMethod": "Redirect",
+          "grabTitle": "Save.Yourselves.2020.1080p.ITA-ENG.MULTI.BluRay.x264.AAC-V3SP4EV3R",
+          "host": "unarr",
+          "source": "Radarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T07:07:49Z",
+        "eventType": "releaseGrabbed",
+        "id": 379229,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "grabMethod": "Proxy",
+          "grabTitle": "Searching 2018 1080p H265 iTA AC3 5.1 ENG EAC3 5.1 MultiSub BluRay Raccoon",
+          "host": "unarr",
+          "source": "Radarr",
+          "url": "magnet:?xt=urn:btih:2dce056dcccda6aa657eb8f5e8ee323dfc77992b"
+        },
+        "date": "2026-12-01T07:06:10Z",
+        "eventType": "releaseGrabbed",
+        "id": 379168,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "grabMethod": "Proxy",
+          "grabTitle": "Green Book 2018 1080p H265 BluRay Rip ita eng AC3 5 1 sub ita eng Licdom",
+          "host": "unarr",
+          "source": "Radarr",
+          "url": "magnet:?xt=urn:btih:b5b77ef16a999266053bc8553dde51439b50d6c7"
+        },
+        "date": "2026-12-01T07:05:42Z",
+        "eventType": "releaseGrabbed",
+        "id": 379131,
+        "indexerId": 23,
+        "successful": true
+      },
+      {
+        "data": {
+          "grabMethod": "Redirect",
+          "grabTitle": "Millennium.Quello.Che.Non.Uccide.2018.iTA.ENG.AC3.SUB.iTA.ENG.BluRay.HEVC.1080p.x265.jeddak-MIRCrew",
+          "host": "unarr",
+          "source": "Radarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T07:05:26Z",
+        "eventType": "releaseGrabbed",
+        "id": 379110,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "grabMethod": "Redirect",
+          "grabTitle": "Sicario Day of the Soldado 2018 BDMux ITA ENG 1080p x265 Paso77",
+          "host": "unarr",
+          "source": "Radarr",
+          "url": "https://www.usenet-crawler.com/getnzb/ab80a9d05a8004d9541e285e7ee60560.nzb&i=468038&r=5a0f18898162157fde4c4d307283d277"
+        },
+        "date": "2026-12-01T07:04:25Z",
+        "eventType": "releaseGrabbed",
+        "id": 379042,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "grabMethod": "Proxy",
+          "grabTitle": "Sorry To Bother You 2018 1080p H 265 iTA ENG MultiSubs BluRay MUX Raccoon",
+          "host": "unarr",
+          "source": "Radarr",
+          "url": "magnet:?xt=urn:btih:acf0644d2cda058850ef52c746128723adc48fa8"
+        },
+        "date": "2026-12-01T07:04:08Z",
+        "eventType": "releaseGrabbed",
+        "id": 379011,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "grabMethod": "Redirect",
+          "grabTitle": "Amiche.Di.Sangue.2017.ITA.ENG.1080p.BDMux.DD5.1.x265-DiClonius",
+          "host": "unarr",
+          "source": "Radarr",
+          "url": "https://www.miatrix.com/getnzb/28aecbbee7961754b40bf17e83dc45e8.nzb&i=143748&r=3b419979add00b8e8417f3539c6ea9f7"
+        },
+        "date": "2026-12-01T07:03:53Z",
+        "eventType": "releaseGrabbed",
+        "id": 378988,
+        "indexerId": 25,
+        "successful": true
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 188
+  },
+  "recordedAt": "2026-12-02T13:30:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history?page=1&pageSize=10&sortKey=date&sortDirection=descending&eventType=1"
+  },
+  "status": 200
+}

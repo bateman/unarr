@@ -1,0 +1,117 @@
+{
+  "body": {
+    "page": 1060,
+    "pageSize": 20,
+    "records": [
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2020,2030,2040,2045,2050,2060",
+          "elapsedTime": "639",
+          "host": "radarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-11-01T07:54:53Z",
+        "eventType": "indexerRss",
+        "id": 357830,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2080,2010,2040,2020,2030,2045",
+          "elapsedTime": "329",
+          "host": "radarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-11-01T07:54:52Z",
+        "eventType": "indexerRss",
+        "id": 357828,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2040,2030,2045,2070,2010,2060,2020",
+          "elapsedTime": "430",
+          "host": "radarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "29",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-11-01T07:54:52Z",
+        "eventType": "indexerRss",
+        "id": 357827,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "224",
+          "host": "radarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://kickasst.net/new/"
+        },
+        "date": "2026-11-01T07:54:52Z",
+        "eventType": "indexerRss",
+        "id": 357829,
+        "indexerId": 17,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2020,2040,2060,2030,2045",
+          "elapsedTime": "242",
+          "host": "radarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://apibay.org/precompiled/data_top100_recent.json"
+        },
+        "date": "2026-11-01T07:54:52Z",
+        "eventType": "indexerRss",
+        "id": 357832,
+        "indexerId": 11,
+        "successful": true
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 21185
+  },
+  "recordedAt": "2026-12-02T13:30:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history?page=1060&pageSize=20&sortKey=date&sortDirection=descending"
+  },
+  "status": 200
+}

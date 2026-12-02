@@ -1,9 +1,10 @@
 # syntax=docker/dockerfile:1
 # Static musl build with jemalloc as its allocator, shipped on distroless. Image published as ghcr.io/bateman/unarr.
 #
-# The official web UIs are embedded at compile time from crates/unarr-api/ui/sonarr
-# and ui/radarr, which `make ui` fills in before the build (CI does this); without
-# them the image serves the API and a placeholder page.
+# The official web UIs are embedded at compile time from crates/unarr-api/ui/sonarr,
+# ui/radarr and ui/prowlarr, and Prowlarr's indexer definitions from
+# crates/unarr-core/definitions/prowlarr, which `make ui` fills in before the build
+# (CI does this); without them the image serves the API and a placeholder page.
 FROM rust:1-alpine AS build
 # make builds jemalloc, the allocator of the musl build (crates/unarrd/Cargo.toml).
 RUN apk add --no-cache musl-dev make

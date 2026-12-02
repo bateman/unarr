@@ -11,3 +11,7 @@ __pycache__/
 /scratchpad
 /crates/unarr-api/ui/radarr/*
 !/crates/unarr-api/ui/radarr/.gitkeep
+/crates/unarr-api/ui/prowlarr/*
+!/crates/unarr-api/ui/prowlarr/.gitkeep
+/crates/unarr-core/definitions/prowlarr/*
+!/crates/unarr-core/definitions/prowlarr/.gitkeep

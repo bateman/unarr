@@ -1,0 +1,228 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 10,
+    "records": [
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000",
+          "elapsedTime": "68",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "0",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://kkickass.com/new/"
+        },
+        "date": "2026-11-26T08:17:04Z",
+        "eventType": "indexerRss",
+        "id": 374882,
+        "indexerId": 17,
+        "successful": false
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000",
+          "elapsedTime": "81",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "0",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://thekat.cc/new/"
+        },
+        "date": "2026-11-25T19:23:16Z",
+        "eventType": "indexerRss",
+        "id": 374572,
+        "indexerId": 17,
+        "successful": false
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5050,5045,5070",
+          "elapsedTime": "61",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "300",
+          "query": "",
+          "queryResults": "0",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://treasure-maps.com/api"
+        },
+        "date": "2026-11-24T11:17:04Z",
+        "eventType": "indexerRss",
+        "id": 373551,
+        "indexerId": 33,
+        "successful": false
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2030,2040,2020,2045,2050,2060",
+          "elapsedTime": "257",
+          "host": "unarr",
+          "imdbId": "tt9639470",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "0",
+          "queryType": "movie",
+          "source": "Unarr",
+          "tmdbId": "576845",
+          "url": "https://treasure-maps.com/api"
+        },
+        "date": "2026-11-22T14:39:45Z",
+        "eventType": "indexerQuery",
+        "id": 371517,
+        "indexerId": 33,
+        "successful": false
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2070,2010,2040,2020,2030,2045",
+          "elapsedTime": "135",
+          "host": "unarr",
+          "imdbId": "tt0134847",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "0",
+          "queryType": "movie",
+          "source": "Unarr",
+          "url": "https://www.miatrix.com/api"
+        },
+        "date": "2026-11-22T14:37:30Z",
+        "eventType": "indexerQuery",
+        "id": 371434,
+        "indexerId": 25,
+        "successful": false
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "60102",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Star Wars Starfighter 2027",
+          "queryResults": "0",
+          "queryType": "search",
+          "source": "Unarr",
+          "url": "https://www.torrentdownload.info/searchd"
+        },
+        "date": "2026-11-22T14:35:17Z",
+        "eventType": "indexerQuery",
+        "id": 371334,
+        "indexerId": 9,
+        "successful": false
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5050",
+          "elapsedTime": "60106",
+          "host": "sonarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Night Of Die Wahrheit einer Nacht",
+          "queryResults": "0",
+          "queryType": "tvsearch",
+          "season": "1",
+          "source": "Unarr",
+          "url": "https://www.torrentdownload.info/searchd"
+        },
+        "date": "2026-11-18T19:05:19Z",
+        "eventType": "indexerQuery",
+        "id": 367243,
+        "indexerId": 9,
+        "successful": false
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2030,2040,2045,2060,2050,2070,2020",
+          "elapsedTime": "63",
+          "host": "sonarr",
+          "imdbId": "tt0084787",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "0",
+          "queryType": "movie",
+          "source": "Unarr",
+          "tmdbId": "1091",
+          "url": "https://nzbfinder.ws/api"
+        },
+        "date": "2026-11-15T09:17:26Z",
+        "eventType": "indexerQuery",
+        "id": 364456,
+        "indexerId": 2,
+        "successful": false
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050",
+          "elapsedTime": "228",
+          "host": "sonarr",
+          "imdbId": "tt14824792",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "0",
+          "queryType": "tvsearch",
+          "season": "1",
+          "source": "Sonarr",
+          "tmdbId": "201834",
+          "tvMazeId": "55832",
+          "tvdbId": "404604",
+          "url": "https://nzbfinder.ws/api"
+        },
+        "date": "2026-11-09T07:10:39Z",
+        "eventType": "indexerQuery",
+        "id": 361175,
+        "indexerId": 2,
+        "successful": false
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2080,2010,2040,2020,2030,2045",
+          "elapsedTime": "19795",
+          "host": "radarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "0",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-11-07T23:00:41Z",
+        "eventType": "indexerRss",
+        "id": 360642,
+        "indexerId": 3,
+        "successful": false
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 20
+  },
+  "recordedAt": "2026-12-02T13:30:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history?page=1&pageSize=10&sortKey=date&sortDirection=descending&successful=false"
+  },
+  "status": 200
+}

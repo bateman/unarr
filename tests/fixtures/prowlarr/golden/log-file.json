@@ -1,0 +1,17 @@
+{
+  "body": [
+    {
+      "contentsUrl": "/api/v1//prowlarr.txt",
+      "downloadUrl": "/logfile/prowlarr.txt",
+      "filename": "prowlarr.txt",
+      "id": 1,
+      "lastWriteTime": "2026-12-02T13:30:48Z"
+    }
+  ],
+  "recordedAt": "2026-12-02T13:30:48Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/log/file"
+  },
+  "status": 200
+}

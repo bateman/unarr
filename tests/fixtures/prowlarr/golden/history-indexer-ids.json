@@ -1,0 +1,211 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 10,
+    "records": [
+      {
+        "data": {
+          "cached": "0",
+          "categories": "7000",
+          "elapsedTime": "136",
+          "host": "client2",
+          "limit": "100",
+          "offset": "0",
+          "query": "Kurose ross computer networking 9",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Prowlarr",
+          "url": "https://www.limetorrents.fun/search/all/Kurose%20ross%20computer%20networking%209/date/1/"
+        },
+        "date": "2026-11-25T21:47:53Z",
+        "eventType": "indexerQuery",
+        "id": 374667,
+        "indexerId": 22,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "",
+          "elapsedTime": "251",
+          "host": "localhost",
+          "query": "Oppenheimer 2023",
+          "queryResults": "40",
+          "queryType": "search",
+          "source": "Prowlarr",
+          "url": "https://www.limetorrents.fun/search/all/Oppenheimer%202023/date/1/"
+        },
+        "date": "2026-11-24T10:44:04Z",
+        "eventType": "indexerQuery",
+        "id": 373506,
+        "indexerId": 22,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "",
+          "elapsedTime": "4004",
+          "host": "localhost",
+          "query": "The Last of Us S02E01",
+          "queryResults": "31",
+          "queryType": "search",
+          "source": "Prowlarr",
+          "url": "https://www.limetorrents.fun/search/all/The%20Last%20of%20Us%20S02E01/date/1/"
+        },
+        "date": "2026-11-24T06:46:40Z",
+        "eventType": "indexerQuery",
+        "id": 373321,
+        "indexerId": 22,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000",
+          "elapsedTime": "17583",
+          "host": "localhost",
+          "query": "The Last of Us S02E01",
+          "queryResults": "31",
+          "queryType": "search",
+          "source": "Prowlarr",
+          "url": "https://www.limetorrents.fun/search/all/The%20Last%20of%20Us%20S02E01/date/1/"
+        },
+        "date": "2026-11-24T06:10:49Z",
+        "eventType": "indexerQuery",
+        "id": 373199,
+        "indexerId": 22,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "56",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "150",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://www.limetorrents.fun/latest100"
+        },
+        "date": "2026-11-23T20:00:41Z",
+        "eventType": "indexerRss",
+        "id": 373056,
+        "indexerId": 22,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "139",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "150",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://www.limetorrents.fun/latest100"
+        },
+        "date": "2026-11-23T20:00:39Z",
+        "eventType": "indexerRss",
+        "id": 373055,
+        "indexerId": 22,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "38",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "150",
+          "queryType": "search",
+          "source": "curl",
+          "url": "https://www.limetorrents.fun/latest100"
+        },
+        "date": "2026-11-23T19:30:22Z",
+        "eventType": "indexerRss",
+        "id": 373041,
+        "indexerId": 22,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "171",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "150",
+          "queryType": "movie",
+          "source": "curl",
+          "url": "https://www.limetorrents.fun/latest100"
+        },
+        "date": "2026-11-23T19:30:20Z",
+        "eventType": "indexerRss",
+        "id": 373040,
+        "indexerId": 22,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "8802",
+          "host": "client1",
+          "limit": "100",
+          "offset": "0",
+          "query": "odissey",
+          "queryResults": "14",
+          "queryType": "search",
+          "source": "Prowlarr",
+          "url": "https://www.limetorrents.fun/search/all/odissey/date/1/"
+        },
+        "date": "2026-11-23T19:24:53Z",
+        "eventType": "indexerQuery",
+        "id": 373039,
+        "indexerId": 22,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "32",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "150",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://www.limetorrents.fun/latest100"
+        },
+        "date": "2026-11-23T17:13:39Z",
+        "eventType": "indexerRss",
+        "id": 372907,
+        "indexerId": 22,
+        "successful": true
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 319
+  },
+  "recordedAt": "2026-12-02T13:30:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history?page=1&pageSize=10&sortKey=date&sortDirection=descending&indexerIds=22"
+  },
+  "status": 200
+}

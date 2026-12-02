@@ -1,0 +1,428 @@
+{
+  "body": {
+    "page": 2,
+    "pageSize": 20,
+    "records": [
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2070,2040,2060,2020,2045",
+          "elapsedTime": "477",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demoni 1985",
+          "queryResults": "4",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T19:08:37Z",
+        "eventType": "indexerQuery",
+        "id": 379734,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "246",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demoni 1985",
+          "queryResults": "5",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://kkickass.com/usearch/Demoni%201985/"
+        },
+        "date": "2026-12-01T19:08:36Z",
+        "eventType": "indexerQuery",
+        "id": 379733,
+        "indexerId": 17,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2040,2030,2045,2070,2010,2060,2020",
+          "elapsedTime": "149",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demoni 1985",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-01T19:08:36Z",
+        "eventType": "indexerQuery",
+        "id": 379732,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "85",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demoni 1985",
+          "queryResults": "0",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T19:08:36Z",
+        "eventType": "indexerQuery",
+        "id": 379731,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "114",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demoni 1985",
+          "queryResults": "8",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://www.torrentdownload.info/searchd"
+        },
+        "date": "2026-12-01T19:08:36Z",
+        "eventType": "indexerQuery",
+        "id": 379730,
+        "indexerId": 9,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2070,2040,2060,2020,2045",
+          "elapsedTime": "827",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demons 1985",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379728,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "854",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "62",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://ninjacentral.co.za/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379726,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2040,2030,2045,2070,2010,2060,2020",
+          "elapsedTime": "940",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demons 1985",
+          "queryResults": "11",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379725,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "897",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "46",
+          "queryType": "movie",
+          "source": "Radarr",
+          "tmdbId": "14029",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379724,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "925",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demons 1985",
+          "queryResults": "5",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379727,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "1044",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demons 1985",
+          "queryResults": "50",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://www.torrentdownload.info/searchd"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379723,
+        "indexerId": 9,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2020,2030,2040,2045,2050,2060",
+          "elapsedTime": "790",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "24",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379722,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "677",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demons 1985",
+          "queryResults": "45",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://kkickass.com/usearch/Demons%201985/"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379721,
+        "indexerId": 17,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2080,2010,2040,2020,2030,2045",
+          "elapsedTime": "806",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "24",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379720,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2030,2040,2020,2045,2050,2060",
+          "elapsedTime": "372",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "250",
+          "offset": "0",
+          "query": "",
+          "queryResults": "89",
+          "queryType": "movie",
+          "source": "Radarr",
+          "tmdbId": "14029",
+          "url": "https://treasure-maps.com/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379729,
+        "indexerId": 33,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "557",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "20",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://www.nzbnoob.com/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379719,
+        "indexerId": 29,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2030,2040,2045",
+          "elapsedTime": "410",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "29",
+          "queryType": "movie",
+          "source": "Radarr",
+          "tmdbId": "14029",
+          "url": "https://therarbg.com/api/torznab/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379718,
+        "indexerId": 23,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "443",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "13",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379717,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "109",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Call of Cthulhu 2006",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T18:59:46Z",
+        "eventType": "indexerQuery",
+        "id": 379716,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2020,2040,2060,2030,2045",
+          "elapsedTime": "20005",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Call of Cthulhu 2006",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://apibay.org/q.php"
+        },
+        "date": "2026-12-01T18:59:26Z",
+        "eventType": "indexerQuery",
+        "id": 379715,
+        "indexerId": 11,
+        "successful": true
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 21185
+  },
+  "recordedAt": "2026-12-02T13:30:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history?page=2&pageSize=20&sortKey=date&sortDirection=descending"
+  },
+  "status": 200
+}

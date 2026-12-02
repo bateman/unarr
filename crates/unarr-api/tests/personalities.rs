@@ -1,6 +1,6 @@
-//! Two personalities side by side, as `unarrd --personalities
-//! sonarr,radarr` runs them: each with its own database, routes, web UI,
-//! strings and outgoing-connection settings.
+//! The personalities side by side, as `unarrd --personalities
+//! sonarr,radarr,prowlarr` runs them: each with its own database, routes,
+//! web UI, strings and outgoing-connection settings.
 
 use std::path::{Path, PathBuf};
 
@@ -26,6 +26,7 @@ fn build_state(personality: Personality) -> AppState {
     match personality {
         Personality::Sonarr => unarr_import::sonarr::import(&legacy, &db).map(|_| ()),
         Personality::Radarr => unarr_import::radarr::import(&legacy, &db).map(|_| ()),
+        Personality::Prowlarr => unarr_import::prowlarr::import(&legacy, &db).map(|_| ()),
         Personality::Lidarr => Ok(()),
     }
     .expect("import fixture");
@@ -206,6 +207,58 @@ async fn each_personality_serves_its_own_routes_and_strings() {
 }
 
 #[tokio::test]
+async fn prowlarr_serves_its_own_routes_beside_the_others() {
+    let prowlarr = unarr_api::router(build_state(Personality::Prowlarr));
+    let (status, body) = get(&prowlarr, "/api/v1/system/status").await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(body.contains("\"appName\":\"Prowlarr\""));
+    assert!(body.contains(&format!("\"version\":\"{}\"", unarr_core::pin::PROWLARR.version)));
+    assert_eq!(get(&prowlarr, "/api/v1/appprofile").await.0, StatusCode::OK);
+    assert_eq!(get(&prowlarr, "/api/v1/history").await.0, StatusCode::OK);
+    // Its prefix is /api/v1; the series and movie routes are not its own.
+    for uri in [
+        "/api/v3/system/status",
+        "/api/v1/series",
+        "/api/v1/movie",
+        "/api/v1/qualityprofile",
+    ] {
+        let (status, body) = get(&prowlarr, uri).await;
+        assert_eq!(status, StatusCode::NOT_FOUND, "{uri}");
+        assert!(body.is_empty(), "{uri}: {body}");
+    }
+    // No calendar feed: the path is the UI's, behind its login; `GET
+    // /api` speaks v1.
+    let key = format!("?apikey={API_KEY}");
+    let (status, body) = get(&prowlarr, &format!("/feed/v3/calendar/Prowlarr.ics{key}")).await;
+    assert!(
+        status != StatusCode::OK && !body.contains("BEGIN:VCALENDAR"),
+        "{status}"
+    );
+    assert_eq!(
+        get(&prowlarr, "/api").await.1,
+        "{\"current\":\"v1\",\"deprecated\":[]}"
+    );
+    // Its strings and schemas.
+    let (_, strings) = get(&prowlarr, "/api/v1/localization").await;
+    assert!(strings.starts_with("{\"Strings\":") && strings.contains("AddApplication"));
+    let (_, schema) = get(&prowlarr, "/api/v1/applications/schema").await;
+    assert!(schema.contains("\"implementation\":\"Sonarr\"") && schema.contains("prowlarrUrl"));
+    // Milestone 5a writes nothing: a write is a method the route lacks.
+    for (method, uri) in [
+        ("POST", "/api/v1/indexer"),
+        ("POST", "/api/v1/applications"),
+        ("PUT", "/api/v1/appprofile/1"),
+        ("POST", "/api/v1/tag"),
+    ] {
+        assert_eq!(
+            send(&prowlarr, method, uri).await,
+            StatusCode::METHOD_NOT_ALLOWED,
+            "{method} {uri}"
+        );
+    }
+}
+
+#[tokio::test]
 async fn radarr_writes_only_what_its_milestones_brought() {
     let radarr = unarr_api::router(build_state(Personality::Radarr));
     // Radarr's notification controller does not route the bulk actions.
@@ -257,7 +310,8 @@ async fn radarr_writes_only_what_its_milestones_brought() {
 async fn each_personality_serves_its_own_web_ui() {
     let sonarr = unarr_api::router(build_state(Personality::Sonarr));
     let radarr = unarr_api::router(build_state(Personality::Radarr));
-    for (app, name) in [(&sonarr, "Sonarr"), (&radarr, "Radarr")] {
+    let prowlarr = unarr_api::router(build_state(Personality::Prowlarr));
+    for (app, name) in [(&sonarr, "Sonarr"), (&radarr, "Radarr"), (&prowlarr, "Prowlarr")] {
         let response = app
             .clone()
             .oneshot(Request::builder().uri("/login").body(Body::empty()).unwrap())

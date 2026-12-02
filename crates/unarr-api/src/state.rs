@@ -162,6 +162,8 @@ struct Inner {
     movie_downloads: Arc<unarr_core::movies::downloads::MovieDownloads>,
     /// The command queue, its workers and the scheduler, once started.
     commands: OnceLock<Arc<Runtime>>,
+    /// Prowlarr's indexer definitions, found on first use.
+    prowlarr: OnceLock<crate::prowlarr::Catalogue>,
     /// `ReleasePushController.PushLock`: one push decided and processed
     /// at a time, so two pushes of one episode do not both grab.
     push_lock: tokio::sync::Mutex<()>,
@@ -203,6 +205,14 @@ const RELEASE_CACHE_TTL: chrono::Duration = chrono::Duration::minutes(30);
 pub struct AppState(Arc<Inner>);
 
 impl AppState {
+    /// Prowlarr's indexer definitions.
+    pub fn prowlarr_definitions(&self) -> crate::prowlarr::Catalogue {
+        self.0
+            .prowlarr
+            .get_or_init(|| crate::prowlarr::Catalogue::for_app_data(&self.0.runtime.app_data))
+            .clone()
+    }
+
     pub fn new(
         personality: Personality,
         db: Db,
@@ -215,7 +225,9 @@ impl AppState {
         // settings saved for one never reach another's requests.
         let http = match personality {
             Personality::Sonarr => unarr_core::http::Clients::process(),
-            Personality::Radarr | Personality::Lidarr => unarr_core::http::Clients::new(personality),
+            Personality::Radarr | Personality::Lidarr | Personality::Prowlarr => {
+                unarr_core::http::Clients::new(personality)
+            }
         };
         let clients = DownloadClientService::with_client(
             db.clone(),
@@ -256,6 +268,7 @@ impl AppState {
             releases: Mutex::new(HashMap::new()),
             movie_releases: Mutex::new(HashMap::new()),
             commands: OnceLock::new(),
+            prowlarr: OnceLock::new(),
             push_lock: tokio::sync::Mutex::new(()),
             auth_cookie: std::sync::OnceLock::new(),
             url_base: std::sync::OnceLock::new(),
@@ -277,6 +290,11 @@ impl AppState {
             return Ok(());
         }
         self.apply_network_settings().await?;
+        // Prowlarr runs no command, scheduler or health check until its
+        // search milestone (5b): its tables are none of the series side's.
+        if self.personality() == Personality::Prowlarr {
+            return Ok(());
+        }
         let fixed = self.0.fixed_now.clone();
         let clock: unarr_core::commands::executor::Clock =
             Arc::new(move || fixed.lock().recover().unwrap_or_else(Utc::now));

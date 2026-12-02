@@ -19,6 +19,7 @@ pub mod json;
 pub mod logbuf;
 pub mod logfile;
 pub mod mediainfo;
+pub mod prowlarr;
 pub mod query;
 pub mod relay;
 pub mod resources;
@@ -384,7 +385,9 @@ const RADARR_PUT_BY_ID: &[&str] = &[
 fn put_by_id(personality: unarr_core::Personality) -> &'static [&'static str] {
     match personality {
         unarr_core::Personality::Radarr => RADARR_PUT_BY_ID,
-        unarr_core::Personality::Sonarr | unarr_core::Personality::Lidarr => SONARR_PUT_BY_ID,
+        unarr_core::Personality::Sonarr
+        | unarr_core::Personality::Lidarr
+        | unarr_core::Personality::Prowlarr => SONARR_PUT_BY_ID,
     }
 }
 
@@ -530,7 +533,9 @@ pub fn router(state: AppState) -> Router {
     let api = routes::api_router(&state);
     let api = match state.personality() {
         unarr_core::Personality::Radarr => api.layer(axum::middleware::from_fn(radarr_problem_details)),
-        unarr_core::Personality::Sonarr | unarr_core::Personality::Lidarr => api,
+        unarr_core::Personality::Sonarr
+        | unarr_core::Personality::Lidarr
+        | unarr_core::Personality::Prowlarr => api,
     };
     // From the inside out: what the pipeline does once the key is good,
     // the key (on a path no action takes too: an empty 401, not a 404),

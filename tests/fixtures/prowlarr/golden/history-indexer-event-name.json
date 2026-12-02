@@ -1,0 +1,52 @@
+{
+  "body": [
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Searching 2018 1080p H265 iTA AC3 5.1 ENG EAC3 5.1 MultiSub BluRay Raccoon",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:2dce056dcccda6aa657eb8f5e8ee323dfc77992b"
+      },
+      "date": "2026-12-01T07:06:10Z",
+      "eventType": "releaseGrabbed",
+      "id": 379168,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Sorry To Bother You 2018 1080p H 265 iTA ENG MultiSubs BluRay MUX Raccoon",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:acf0644d2cda058850ef52c746128723adc48fa8"
+      },
+      "date": "2026-12-01T07:04:08Z",
+      "eventType": "releaseGrabbed",
+      "id": 379011,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "High Life 2018 iTA ENG Bluray 1080p x264 CYBER mkv",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:0d98b155c0d6b75ec27667be5566eec3feabdcf9"
+      },
+      "date": "2026-12-01T07:03:08Z",
+      "eventType": "releaseGrabbed",
+      "id": 378932,
+      "indexerId": 20,
+      "successful": true
+    }
+  ],
+  "recordedAt": "2026-12-02T16:06:57Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history/indexer?indexerId=20&eventType=ReleaseGrabbed&limit=3"
+  },
+  "status": 200
+}

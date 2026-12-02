@@ -1,0 +1,12 @@
+{
+  "body": {
+    "current": "v1",
+    "deprecated": []
+  },
+  "recordedAt": "2026-12-02T13:30:49Z",
+  "request": {
+    "method": "GET",
+    "path": "/api"
+  },
+  "status": 200
+}

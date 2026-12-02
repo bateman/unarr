@@ -74,7 +74,7 @@ impl App {
     /// settings are not ported; nothing asks for them yet.
     pub fn of(personality: crate::Personality) -> App {
         match personality {
-            crate::Personality::Sonarr | crate::Personality::Lidarr => SONARR,
+            crate::Personality::Sonarr | crate::Personality::Lidarr | crate::Personality::Prowlarr => SONARR,
             crate::Personality::Radarr => RADARR,
         }
     }

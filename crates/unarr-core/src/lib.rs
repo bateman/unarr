@@ -30,6 +30,7 @@ pub mod panics;
 pub mod parser;
 pub mod pin;
 pub mod profile;
+pub mod prowlarr;
 pub mod quality;
 pub mod random;
 pub mod search;
@@ -51,6 +52,8 @@ pub enum Personality {
     Radarr,
     /// Music, API-compatible with Lidarr v2 (`/api/v1`, port 8686).
     Lidarr,
+    /// Indexers, API-compatible with Prowlarr v3 (`/api/v1`, port 9696).
+    Prowlarr,
 }
 
 impl Personality {
@@ -60,6 +63,7 @@ impl Personality {
             Personality::Sonarr => 8989,
             Personality::Radarr => 7878,
             Personality::Lidarr => 8686,
+            Personality::Prowlarr => 9696,
         }
     }
 
@@ -67,7 +71,7 @@ impl Personality {
     pub const fn api_prefix(self) -> &'static str {
         match self {
             Personality::Sonarr | Personality::Radarr => "/api/v3",
-            Personality::Lidarr => "/api/v1",
+            Personality::Lidarr | Personality::Prowlarr => "/api/v1",
         }
     }
 
@@ -77,6 +81,7 @@ impl Personality {
             Personality::Sonarr => "Sonarr",
             Personality::Radarr => "Radarr",
             Personality::Lidarr => "Lidarr",
+            Personality::Prowlarr => "Prowlarr",
         }
     }
 
@@ -86,6 +91,7 @@ impl Personality {
             Personality::Sonarr => "sonarr.db",
             Personality::Radarr => "radarr.db",
             Personality::Lidarr => "lidarr.db",
+            Personality::Prowlarr => "prowlarr.db",
         }
     }
 
@@ -95,6 +101,7 @@ impl Personality {
             Personality::Sonarr => "unarr-sonarr.db",
             Personality::Radarr => "unarr-radarr.db",
             Personality::Lidarr => "unarr-lidarr.db",
+            Personality::Prowlarr => "unarr-prowlarr.db",
         }
     }
 }

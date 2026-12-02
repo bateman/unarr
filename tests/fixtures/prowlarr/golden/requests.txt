@@ -1,0 +1,131 @@
+# Requests replayed against the real Prowlarr to record golden responses, and
+# against Unarr by the contract tests. Format: <name> <METHOD> <path> [body],
+# as for Sonarr and Radarr (tests/fixtures/radarr/golden/requests.txt).
+# Names starting with "noauth" are sent without the X-Api-Key header, names
+# starting with "session" with the cookie of a forms login. Milestone 5a is
+# read-only: no request here writes.
+
+# system
+system-status GET /api/v1/system/status
+noauth-system-status GET /api/v1/system/status
+apikey-query-system-status GET /api/v1/system/status?apikey=0123456789abcdef0123456789abcdef
+health GET /api/v1/health
+system-task GET /api/v1/system/task
+system-task-1 GET /api/v1/system/task/1
+system-task-7 GET /api/v1/system/task/7
+system-task-404 GET /api/v1/system/task/99
+system-backup GET /api/v1/system/backup
+log GET /api/v1/log?page=1&pageSize=10&sortKey=time&sortDirection=descending
+log-file GET /api/v1/log/file
+log-file-update GET /api/v1/log/file/update
+update GET /api/v1/update
+command GET /api/v1/command
+localization GET /api/v1/localization
+localization-options GET /api/v1/localization/options
+noauth-initialize-json GET /initialize.json
+session-initialize-json GET /initialize.json
+noauth-ping GET /ping
+signalr-negotiate POST /signalr/messages/negotiate?access_token=0123456789abcdef0123456789abcdef
+api-unknown-route GET /api/v1/doesnotexist
+api-v3-route GET /api/v3/system/status
+api-root GET /api
+
+# indexers: Newznab presets, a generic Newznab, Torznab, Cardigann definitions
+# (a JSON API, HTML, a login), the native Knaben
+indexer GET /api/v1/indexer
+indexer-1 GET /api/v1/indexer/1
+indexer-9 GET /api/v1/indexer/9
+indexer-11 GET /api/v1/indexer/11
+indexer-13 GET /api/v1/indexer/13
+indexer-20 GET /api/v1/indexer/20
+indexer-22 GET /api/v1/indexer/22
+indexer-23 GET /api/v1/indexer/23
+indexer-28 GET /api/v1/indexer/28
+indexer-32 GET /api/v1/indexer/32
+indexer-404 GET /api/v1/indexer/999
+indexer-schema GET /api/v1/indexer/schema
+indexer-categories GET /api/v1/indexer/categories
+indexerstatus GET /api/v1/indexerstatus
+indexerstats GET /api/v1/indexerstats
+indexerstats-since GET /api/v1/indexerstats?startDate=2026-11-20T00:00:00Z&endDate=2026-12-01T00:00:00Z
+indexerstats-indexers GET /api/v1/indexerstats?indexers=1,11,20
+indexerstats-protocols GET /api/v1/indexerstats?protocols=torrent
+indexerstats-tags GET /api/v1/indexerstats?tags=1
+indexerproxy GET /api/v1/indexerproxy
+indexerproxy-1 GET /api/v1/indexerproxy/1
+indexerproxy-schema GET /api/v1/indexerproxy/schema
+
+# applications and app profiles
+applications GET /api/v1/applications
+applications-1 GET /api/v1/applications/1
+applications-2 GET /api/v1/applications/2
+applications-3 GET /api/v1/applications/3
+applications-404 GET /api/v1/applications/99
+applications-schema GET /api/v1/applications/schema
+appprofile GET /api/v1/appprofile
+appprofile-1 GET /api/v1/appprofile/1
+appprofile-2 GET /api/v1/appprofile/2
+appprofile-404 GET /api/v1/appprofile/99
+appprofile-schema GET /api/v1/appprofile/schema
+
+# download clients, notifications
+downloadclient GET /api/v1/downloadclient
+downloadclient-1 GET /api/v1/downloadclient/1
+downloadclient-2 GET /api/v1/downloadclient/2
+downloadclient-schema GET /api/v1/downloadclient/schema
+notification GET /api/v1/notification
+notification-1 GET /api/v1/notification/1
+notification-schema GET /api/v1/notification/schema
+
+# tags and filters
+tag GET /api/v1/tag
+tag-1 GET /api/v1/tag/1
+tag-detail GET /api/v1/tag/detail
+tag-detail-1 GET /api/v1/tag/detail/1
+tag-detail-6 GET /api/v1/tag/detail/6
+customfilter GET /api/v1/customfilter
+customfilter-1 GET /api/v1/customfilter/1
+
+# config
+config-host GET /api/v1/config/host
+config-host-1 GET /api/v1/config/host/1
+config-ui GET /api/v1/config/ui
+config-ui-1 GET /api/v1/config/ui/1
+config-development GET /api/v1/config/development
+config-development-1 GET /api/v1/config/development/1
+config-downloadclient GET /api/v1/config/downloadclient
+config-downloadclient-1 GET /api/v1/config/downloadclient/1
+
+# history: the UI's page and its filters, the indexer's, since a date
+history GET /api/v1/history?page=1&pageSize=50&sortKey=date&sortDirection=descending
+history-page-2 GET /api/v1/history?page=2&pageSize=20&sortKey=date&sortDirection=descending
+history-no-sort GET /api/v1/history?page=1&pageSize=5
+history-ascending GET /api/v1/history?page=1&pageSize=10&sortKey=date&sortDirection=ascending
+history-event-type GET /api/v1/history?page=1&pageSize=10&sortKey=date&sortDirection=descending&eventType=1
+history-event-types GET /api/v1/history?page=1&pageSize=10&sortKey=date&sortDirection=descending&eventType=1&eventType=3
+history-successful GET /api/v1/history?page=1&pageSize=10&sortKey=date&sortDirection=descending&successful=false
+history-indexer-ids GET /api/v1/history?page=1&pageSize=10&sortKey=date&sortDirection=descending&indexerIds=22
+history-indexer-ids-several GET /api/v1/history?page=1&pageSize=10&sortKey=date&sortDirection=descending&indexerIds=1&indexerIds=20
+history-download-id GET /api/v1/history?page=1&pageSize=10&downloadId=nothing
+history-last-page GET /api/v1/history?page=1060&pageSize=20&sortKey=date&sortDirection=descending
+history-indexer GET /api/v1/history/indexer?indexerId=22
+history-indexer-limit GET /api/v1/history/indexer?indexerId=1&eventType=1&limit=5
+history-indexer-grabs GET /api/v1/history/indexer?indexerId=20&eventType=1
+history-since GET /api/v1/history/since?date=2026-12-01T18:00:00Z
+history-since-grabs GET /api/v1/history/since?date=2026-11-25T00:00:00Z&eventType=1
+
+# the UI and its login
+noauth-ui-root GET /
+noauth-login GET /login
+
+# history's filters bound as the framework binds them: a boolean in any
+# case, a value it cannot read refused, an enum by name or a defined number
+history-successful-capital GET /api/v1/history?page=1&pageSize=10&sortKey=date&sortDirection=descending&successful=True
+history-successful-invalid GET /api/v1/history?page=1&pageSize=10&successful=yes
+history-event-type-name GET /api/v1/history?page=1&pageSize=10&eventType=releaseGrabbed
+history-event-type-undefined GET /api/v1/history?page=1&pageSize=10&eventType=99
+history-indexer-ids-invalid GET /api/v1/history?page=1&pageSize=10&indexerIds=x
+history-since-event-name GET /api/v1/history/since?date=2026-12-01T18:00:00Z&eventType=releaseGrabbed
+history-since-event-undefined GET /api/v1/history/since?date=2026-12-01T18:00:00Z&eventType=99
+history-indexer-event-name GET /api/v1/history/indexer?indexerId=20&eventType=ReleaseGrabbed&limit=3
+history-indexer-limit-invalid GET /api/v1/history/indexer?indexerId=20&limit=many

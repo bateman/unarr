@@ -37,12 +37,19 @@ struct SonarrAssets;
 #[exclude = ".gitkeep"]
 struct RadarrAssets;
 
+#[derive(Embed)]
+#[folder = "ui/prowlarr/"]
+#[exclude = "*.map"]
+#[exclude = ".gitkeep"]
+struct ProwlarrAssets;
+
 /// A file of the frontend a personality serves. Lidarr's is not embedded
 /// yet.
 fn asset(personality: Personality, path: &str) -> Option<rust_embed::EmbeddedFile> {
     let file = match personality {
         Personality::Sonarr => SonarrAssets::get(path),
         Personality::Radarr => RadarrAssets::get(path),
+        Personality::Prowlarr => ProwlarrAssets::get(path),
         Personality::Lidarr => None,
     }?;
     // A debug build reads the files from the disk, where a file system
@@ -60,6 +67,7 @@ fn exact_name(personality: Personality, path: &str) -> bool {
     match personality {
         Personality::Sonarr => SonarrAssets::iter().any(|name| name == path),
         Personality::Radarr => RadarrAssets::iter().any(|name| name == path),
+        Personality::Prowlarr => ProwlarrAssets::iter().any(|name| name == path),
         Personality::Lidarr => false,
     }
 }
@@ -92,7 +100,7 @@ fn serve_asset(personality: Personality, path: &str) -> Option<Response> {
 /// turns into problem details, `problem+json` in both originals.
 pub fn static_not_found(personality: Personality) -> Response {
     let document = match personality {
-        Personality::Radarr => crate::error::NOT_FOUND_TYPE_RFC9110,
+        Personality::Radarr | Personality::Prowlarr => crate::error::NOT_FOUND_TYPE_RFC9110,
         Personality::Sonarr | Personality::Lidarr => crate::error::NOT_FOUND_TYPE_RFC7231,
     };
     crate::error::not_found_problem(document, "application/problem+json; charset=utf-8")
@@ -476,7 +484,9 @@ pub async fn login(
     // (`LoginResource.RememberMe`), which its page sends as `true`.
     let persistent = match state.personality() {
         unarr_core::Personality::Radarr => form.remember_me.trim().eq_ignore_ascii_case("true"),
-        unarr_core::Personality::Sonarr | unarr_core::Personality::Lidarr => form.remember_me == "on",
+        unarr_core::Personality::Sonarr
+        | unarr_core::Personality::Lidarr
+        | unarr_core::Personality::Prowlarr => form.remember_me == "on",
     };
     let secure = over_https(&state, remote, &headers);
     let cookie = issue_cookie(&state, &user.identifier, persistent, secure);

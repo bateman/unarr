@@ -1,0 +1,14 @@
+# The Prowlarr release Unarr emulates: the one place its version is written
+# (issue #9). Read by scripts/prowlarr-fixture.sh (the tarball `make ui`,
+# `make golden-prowlarr` and `make prowlarr` run) and by the build of
+# unarr-core (crates/unarr-core/build.rs: the identity, the tests).
+# A new version is written here alone, scripts/tests/test_pins.py checks it.
+#
+# version     the release, as `system/status` and `X-Application-Version` say it
+# build_time  its `buildTime`, also the `Last-Modified` of what clients keep
+# migration   its migration level, reported when nothing was imported
+# sha256      of Prowlarr.master.<version>.linux-core-x64.tar.gz, the tarball pinned
+version = 3.1.0.5799
+build_time = 2026-11-23T16:35:07Z
+migration = 44
+sha256 = e9c66fd3d2c5e94ca51e2495eb9e99ee16004dc396cac4e74905d1408fe31767

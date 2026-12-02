@@ -1,0 +1,431 @@
+{
+  "body": [
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Kurose J., Ross K. Computer Networking. A Top-Down Approach 9ed 2025",
+        "host": "client2",
+        "source": "Other",
+        "url": "magnet:?xt=urn:btih:6e10b66fa7a838b06562c38c701e5d513b3dac27"
+      },
+      "date": "2026-11-25T21:48:55Z",
+      "eventType": "releaseGrabbed",
+      "id": 374668,
+      "indexerId": 13,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Kurose J., Ross K. Computer Networking. A Top-Down Approach 9ed 2025",
+        "host": "client2",
+        "source": "Other",
+        "url": "magnet:?xt=urn:btih:0f4683eb691b716ebb6a50f42dea1e685c1c2125"
+      },
+      "date": "2026-11-25T21:49:12Z",
+      "eventType": "releaseGrabbed",
+      "id": 374669,
+      "indexerId": 11,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Foo Fighters - In Your Honor (2005) [24-48] FLAC 88",
+        "host": "lidarr",
+        "source": "Lidarr",
+        "url": "magnet:?xt=urn:btih:8b2837974fe91361a5caedcfb0c101cc059bc690"
+      },
+      "date": "2026-11-26T07:04:06Z",
+      "eventType": "releaseGrabbed",
+      "id": 374844,
+      "indexerId": 18,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Stick.S02E05.Go.Time.1080p.ATVP.WEB-DL.DDP5.1.ENG.Atmos.ITA.H265-TBK",
+        "host": "unarr",
+        "source": "Sonarr",
+        "url": "magnet:?xt=urn:btih:7cda1fcfc53f5e5e6474f105b4a8c8b448aef708"
+      },
+      "date": "2026-11-26T08:17:45Z",
+      "eventType": "releaseGrabbed",
+      "id": 374885,
+      "indexerId": 13,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "A Perfect Circle-aMOTION-CD-FLAC-2004-SCORN-FTP",
+        "host": "lidarr",
+        "source": "Lidarr",
+        "url": "https://www.usenet-crawler.com/getnzb/af66a2a12195ffdff99252cfc7c6a61d.nzb&i=468038&r=5a0f18898162157fde4c4d307283d277"
+      },
+      "date": "2026-11-28T20:00:36Z",
+      "eventType": "releaseGrabbed",
+      "id": 376731,
+      "indexerId": 28,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "A Perfect Circle-aMOTION-CD-FLAC-2004-SCORN-FTP",
+        "host": "lidarr",
+        "source": "Lidarr",
+        "url": "https://www.usenet-crawler.com/getnzb/eb59b7adc96f26bc43654e0cd9fc1e15.nzb&i=468038&r=5a0f18898162157fde4c4d307283d277"
+      },
+      "date": "2026-11-28T20:00:38Z",
+      "eventType": "releaseGrabbed",
+      "id": 376732,
+      "indexerId": 28,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Street.Fighter.2026.1080p.ITA-ENG.MULTI.WEBRip.x265.AAC-V3SP4EV3R.mkv",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:628fb6750e2e387f3851901634eb9fbf09e6d103"
+      },
+      "date": "2026-11-29T16:31:48Z",
+      "eventType": "releaseGrabbed",
+      "id": 377301,
+      "indexerId": 11,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Black Christmas - Un Natale Rosso Sangue (1974).[IMDB 7.1].BDRip.1080p.HEVC.AC3.ITA.AAC.ENG-NAHOM.mkv",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:9af5c1f96f188cccf465d6b85b23c82c9400ba51"
+      },
+      "date": "2026-12-01T06:56:37Z",
+      "eventType": "releaseGrabbed",
+      "id": 378441,
+      "indexerId": 32,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "L.Uomo.Che.Cadde.Sulla.Terra.1976.ITA.ENG.UHDrip.HDR.HEVC.1080p",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://ninjacentral.co.za/getnzb/2a443d42ce87b42f7863afef0eb54d0d.nzb&i=102654&r=dd1ad2264d8cbef8192627b89ae7f5fd"
+      },
+      "date": "2026-12-01T06:56:51Z",
+      "eventType": "releaseGrabbed",
+      "id": 378460,
+      "indexerId": 26,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "Phenomena.1985.Integral.Cut.BluRay.1080p.DDP.5.1.x264-hallowed",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://api.nzbgeek.info/api"
+      },
+      "date": "2026-12-01T06:57:23Z",
+      "eventType": "releaseGrabbed",
+      "id": 378519,
+      "indexerId": 1,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "The last song (2010) mkv Full HD 1080p AC3 DTS ITA ENG x264 DDN.MKV",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:1b0e423466bba312e9ed2175e10f18622581145d"
+      },
+      "date": "2026-12-01T06:57:37Z",
+      "eventType": "releaseGrabbed",
+      "id": 378539,
+      "indexerId": 32,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "The Company Men (2010) BluRay 1080p.H264 Ita Eng AC3 5.1 Multisub - realDMDJ iDN_CreW",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:d04f83a19a5a2e24fb6b20dadfc9485c0ae2d42b"
+      },
+      "date": "2026-12-01T06:58:08Z",
+      "eventType": "releaseGrabbed",
+      "id": 378561,
+      "indexerId": 23,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "La Donna Che Canta (2010) [Incendies].[IMDB 8.3].BDRip.x264.1080p.AC3.ITA.DTS.FRA.mkv",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:5ab3b0c509664c590d567c3e7832177df61b5280"
+      },
+      "date": "2026-12-01T06:58:23Z",
+      "eventType": "releaseGrabbed",
+      "id": 378581,
+      "indexerId": 32,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Dead.Man.Down.-.Il.Sapore.della.Vendetta.(2013).1080p.BluRay.Dts.ITA.ENG.x264.mkv",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:493f9a4672d521b5680ddbb2a98826f9a7045a09"
+      },
+      "date": "2026-12-01T06:59:52Z",
+      "eventType": "releaseGrabbed",
+      "id": 378716,
+      "indexerId": 32,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "Avatar.La.Via.DellAcqua.2022.iTA-ENG.Bluray.1080p.x264-CYBER",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://api.nzbgeek.info/api"
+      },
+      "date": "2026-12-01T07:00:12Z",
+      "eventType": "releaseGrabbed",
+      "id": 378733,
+      "indexerId": 1,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "Avatar.Fuoco.E.Cenere.2025.iTA-ENG.Bluray.1080p.x264-CYBER",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://api.nzbgeek.info/api"
+      },
+      "date": "2026-12-01T07:00:27Z",
+      "eventType": "releaseGrabbed",
+      "id": 378749,
+      "indexerId": 1,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "The Zero Theorem Tutto e vanita 2013 1080p H265 BluRay Rip ita eng AC3 5.1 sub ita NUita Licdom",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:0b70c1901b59a971e5ca8fba9d8c1d3bf3bed774"
+      },
+      "date": "2026-12-01T07:00:38Z",
+      "eventType": "releaseGrabbed",
+      "id": 378768,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "elapsedTime": "604",
+        "grabMethod": "Proxy",
+        "grabTitle": "The Guest 2014 DTS ITA ENG 1080p BluRay x264 BLUWORLD mkv MegafileTUBE xyz torrent",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://itorrents.net/torrent/88b8e978f1b81cea06b8e319b75f5d2fae159a12.torrent"
+      },
+      "date": "2026-12-01T07:02:24Z",
+      "eventType": "releaseGrabbed",
+      "id": 378894,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "High Life 2018 iTA ENG Bluray 1080p x264 CYBER mkv",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:0d98b155c0d6b75ec27667be5566eec3feabdcf9"
+      },
+      "date": "2026-12-01T07:03:08Z",
+      "eventType": "releaseGrabbed",
+      "id": 378932,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Frozen 2-Il segreto di Arendelle (2019) ITA-ENG Ac3 5.1 BDRip 1080p H264 [ArMor]",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:cf69dafba10a5da0c2848cdde504c07f032fcdf9"
+      },
+      "date": "2026-12-01T07:03:24Z",
+      "eventType": "releaseGrabbed",
+      "id": 378950,
+      "indexerId": 23,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "Amiche.Di.Sangue.2017.ITA.ENG.1080p.BDMux.DD5.1.x265-DiClonius",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://www.miatrix.com/getnzb/28aecbbee7961754b40bf17e83dc45e8.nzb&i=143748&r=3b419979add00b8e8417f3539c6ea9f7"
+      },
+      "date": "2026-12-01T07:03:53Z",
+      "eventType": "releaseGrabbed",
+      "id": 378988,
+      "indexerId": 25,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Sorry To Bother You 2018 1080p H 265 iTA ENG MultiSubs BluRay MUX Raccoon",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:acf0644d2cda058850ef52c746128723adc48fa8"
+      },
+      "date": "2026-12-01T07:04:08Z",
+      "eventType": "releaseGrabbed",
+      "id": 379011,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "Sicario Day of the Soldado 2018 BDMux ITA ENG 1080p x265 Paso77",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://www.usenet-crawler.com/getnzb/ab80a9d05a8004d9541e285e7ee60560.nzb&i=468038&r=5a0f18898162157fde4c4d307283d277"
+      },
+      "date": "2026-12-01T07:04:25Z",
+      "eventType": "releaseGrabbed",
+      "id": 379042,
+      "indexerId": 28,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "Millennium.Quello.Che.Non.Uccide.2018.iTA.ENG.AC3.SUB.iTA.ENG.BluRay.HEVC.1080p.x265.jeddak-MIRCrew",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://api.nzbgeek.info/api"
+      },
+      "date": "2026-12-01T07:05:26Z",
+      "eventType": "releaseGrabbed",
+      "id": 379110,
+      "indexerId": 1,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Green Book 2018 1080p H265 BluRay Rip ita eng AC3 5 1 sub ita eng Licdom",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:b5b77ef16a999266053bc8553dde51439b50d6c7"
+      },
+      "date": "2026-12-01T07:05:42Z",
+      "eventType": "releaseGrabbed",
+      "id": 379131,
+      "indexerId": 23,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Searching 2018 1080p H265 iTA AC3 5.1 ENG EAC3 5.1 MultiSub BluRay Raccoon",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:2dce056dcccda6aa657eb8f5e8ee323dfc77992b"
+      },
+      "date": "2026-12-01T07:06:10Z",
+      "eventType": "releaseGrabbed",
+      "id": 379168,
+      "indexerId": 20,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "Save.Yourselves.2020.1080p.ITA-ENG.MULTI.BluRay.x264.AAC-V3SP4EV3R",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://api.nzbgeek.info/api"
+      },
+      "date": "2026-12-01T07:07:49Z",
+      "eventType": "releaseGrabbed",
+      "id": 379229,
+      "indexerId": 1,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "Thoroughbreds 2017 ITA ENG 1080p x265 Paso77",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:6a8b6ee778f228d5e01d01ee82d5cd371071c205"
+      },
+      "date": "2026-12-01T07:24:44Z",
+      "eventType": "releaseGrabbed",
+      "id": 379267,
+      "indexerId": 23,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Proxy",
+        "grabTitle": "The Company Men (2010) BluRay 1080p.H264 Ita Eng AC3 5.1 Multisub - realDMDJ iDN_CreW",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "magnet:?xt=urn:btih:d04f83a19a5a2e24fb6b20dadfc9485c0ae2d42b"
+      },
+      "date": "2026-12-01T12:58:44Z",
+      "eventType": "releaseGrabbed",
+      "id": 379482,
+      "indexerId": 23,
+      "successful": true
+    },
+    {
+      "data": {
+        "grabMethod": "Redirect",
+        "grabTitle": "Demons.1985.UNCUT.MULTi.1080p.BluRay.DTS-HDMA.x264-ZombiE",
+        "host": "unarr",
+        "source": "Radarr",
+        "url": "https://ninjacentral.co.za/getnzb/d57e030747c9aed76c8066581a9713fe.nzb&i=102654&r=dd1ad2264d8cbef8192627b89ae7f5fd"
+      },
+      "date": "2026-12-01T19:09:15Z",
+      "eventType": "releaseGrabbed",
+      "id": 379739,
+      "indexerId": 26,
+      "successful": true
+    }
+  ],
+  "recordedAt": "2026-12-02T13:30:55Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history/since?date=2026-11-25T00:00:00Z&eventType=1"
+  },
+  "status": 200
+}
