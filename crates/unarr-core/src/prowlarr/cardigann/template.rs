@@ -227,6 +227,16 @@ pub fn translate_dotnet(pattern: &str) -> String {
             out.push(next);
             i += 2;
             class_start = false;
+            // .NET reads a `-` beside a class shorthand as a dash, where
+            // Rust would refuse the range.
+            if in_class
+                && matches!(next, 's' | 'S' | 'd' | 'D' | 'w' | 'W')
+                && chars.get(i) == Some(&'-')
+                && chars.get(i + 1) != Some(&']')
+            {
+                out.push_str("\\-");
+                i += 1;
+            }
             continue;
         }
         if in_class {
@@ -531,6 +541,8 @@ mod tests {
         assert_eq!(regex_replace(&re, "a[b]c-d", " "), "a b c d");
         assert!(dotnet_regex("[a&&b]").unwrap().is_match("&").unwrap());
         assert!(dotnet_regex("[]a]").unwrap().is_match("]").unwrap());
+        let re = dotnet_regex(r"T[\s-_]?(\d)").unwrap();
+        assert_eq!(regex_replace(&re, "T-1 T_2 T 3", "$1"), "1 2 3");
     }
 
     #[test]

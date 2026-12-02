@@ -833,32 +833,3 @@ fn double(node: &Node, what: &str) -> R<Option<f64>> {
         _ => Err(format!("{what}: expected a scalar")),
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn scratch_sweep() {
-        let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/definitions/prowlarr");
-        let mut ignored = std::collections::BTreeMap::<String, Vec<String>>::new();
-        for e in std::fs::read_dir(dir).unwrap().flatten() {
-            let name = e.file_name().to_string_lossy().to_string();
-            let Some(key) = name.strip_suffix(".yml") else {
-                continue;
-            };
-            let text = std::fs::read_to_string(e.path()).unwrap();
-            match Definition::parse(key, &text) {
-                Ok(d) => {
-                    for i in d.ignored {
-                        ignored.entry(i).or_default().push(key.to_string())
-                    }
-                }
-                Err(err) => println!("ERR {key}: {err}"),
-            }
-        }
-        for (k, v) in ignored {
-            println!("IGN {k}: {} {:?}", v.len(), &v[..v.len().min(4)]);
-        }
-    }
-}
