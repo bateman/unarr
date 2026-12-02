@@ -480,6 +480,11 @@ pub fn remove_missing_implementations(
     let mut removed = 0;
     for kind in unarr_core::model::ProviderKind::ALL {
         let known = schemas::all(personality, SchemaKind::Provider(*kind));
+        // A kind the application does not have (Prowlarr's applications
+        // in Sonarr) has no catalogue to judge by.
+        if known.is_empty() {
+            continue;
+        }
         for stored in unarr_core::store::providers::list_providers(conn, *kind)? {
             let has_it = known.iter().any(|schema| {
                 schema["implementation"]
@@ -508,8 +513,14 @@ mod tests {
     fn a_provider_whose_implementation_is_gone_is_removed_for_every_kind() {
         for personality in [unarr_core::Personality::Sonarr, unarr_core::Personality::Radarr] {
             let db = unarr_core::Db::open_in_memory_for(personality).unwrap();
+            // The kinds the application has.
+            let kinds: Vec<ProviderKind> = ProviderKind::ALL
+                .iter()
+                .copied()
+                .filter(|kind| !schemas::all(personality, SchemaKind::Provider(*kind)).is_empty())
+                .collect();
             db.call_blocking(move |conn| {
-                for kind in ProviderKind::ALL {
+                for kind in &kinds {
                     let known = schemas::all(personality, SchemaKind::Provider(*kind))[0]["implementation"]
                         .as_str()
                         .unwrap()
@@ -533,11 +544,8 @@ mod tests {
                         )?;
                     }
                 }
-                assert_eq!(
-                    remove_missing_implementations(conn, personality)?,
-                    ProviderKind::ALL.len()
-                );
-                for kind in ProviderKind::ALL {
+                assert_eq!(remove_missing_implementations(conn, personality)?, kinds.len());
+                for kind in &kinds {
                     let left: Vec<i64> = store::providers::list_providers(conn, *kind)?
                         .iter()
                         .map(|p| p.id)
