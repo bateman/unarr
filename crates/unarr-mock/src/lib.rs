@@ -444,13 +444,25 @@ pub const INDEXER_HOSTS: &[(&str, &str)] = &[
 
 fn indexer_host(path: &str) -> Option<&'static str> {
     let host = path.trim_start_matches('/').split('/').next()?;
-    INDEXER_HOSTS.iter().find(|(h, _)| *h == host).map(|(_, kind)| *kind)
+    INDEXER_HOSTS
+        .iter()
+        .find(|(h, _)| *h == host)
+        .map(|(_, kind)| *kind)
 }
 
 /// An indexer of the Prowlarr fixture: any API key but `badkey`.
-fn indexer_any_key(shared: &Shared, kind: &str, q: &BTreeMap<String, String>) -> (StatusCode, Vec<u8>, &'static str, String) {
+fn indexer_any_key(
+    shared: &Shared,
+    kind: &str,
+    q: &BTreeMap<String, String>,
+) -> (StatusCode, Vec<u8>, &'static str, String) {
     if q.get("apikey").map(String::as_str) == Some("badkey") {
-        return (StatusCode::OK, ERROR_100.as_bytes().to_vec(), "application/xml", "error-100".into());
+        return (
+            StatusCode::OK,
+            ERROR_100.as_bytes().to_vec(),
+            "application/xml",
+            "error-100".into(),
+        );
     }
     let mut q = q.clone();
     q.insert("apikey".into(), API_KEY.into());

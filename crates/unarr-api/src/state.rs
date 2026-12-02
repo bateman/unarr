@@ -164,6 +164,8 @@ struct Inner {
     commands: OnceLock<Arc<Runtime>>,
     /// Prowlarr's indexer definitions, found on first use.
     prowlarr: OnceLock<crate::prowlarr::Catalogue>,
+    /// Prowlarr's search, served protocol and grabs, made on first use.
+    prowlarr_service: OnceLock<Arc<unarr_core::prowlarr::service::Service>>,
     /// `ReleasePushController.PushLock`: one push decided and processed
     /// at a time, so two pushes of one episode do not both grab.
     push_lock: tokio::sync::Mutex<()>,
@@ -206,6 +208,18 @@ pub struct AppState(Arc<Inner>);
 
 impl AppState {
     /// Prowlarr's indexer definitions.
+    /// Prowlarr's indexer layer, on this personality's database and HTTP
+    /// clients.
+    pub fn prowlarr(&self) -> &Arc<unarr_core::prowlarr::service::Service> {
+        self.0.prowlarr_service.get_or_init(|| {
+            Arc::new(unarr_core::prowlarr::service::Service::new(
+                self.0.db.clone(),
+                self.0.http.client.clone(),
+                self.0.http.no_redirect.clone(),
+            ))
+        })
+    }
+
     pub fn prowlarr_definitions(&self) -> crate::prowlarr::Catalogue {
         self.0
             .prowlarr
@@ -269,6 +283,7 @@ impl AppState {
             movie_releases: Mutex::new(HashMap::new()),
             commands: OnceLock::new(),
             prowlarr: OnceLock::new(),
+            prowlarr_service: OnceLock::new(),
             push_lock: tokio::sync::Mutex::new(()),
             auth_cookie: std::sync::OnceLock::new(),
             url_base: std::sync::OnceLock::new(),

@@ -74,7 +74,8 @@ impl App {
     /// settings are not ported; nothing asks for them yet.
     pub fn of(personality: crate::Personality) -> App {
         match personality {
-            crate::Personality::Sonarr | crate::Personality::Lidarr | crate::Personality::Prowlarr => SONARR,
+            crate::Personality::Sonarr | crate::Personality::Lidarr => SONARR,
+            crate::Personality::Prowlarr => PROWLARR,
             crate::Personality::Radarr => RADARR,
         }
     }
@@ -93,6 +94,24 @@ pub const SONARR: App = App {
     nzbget_category: "tv",
     torrent_category: "tv-sonarr",
     qbittorrent_conflict_rejects: false,
+    transmission_full_labels: false,
+    qbittorrent_root_path: false,
+};
+
+/// Prowlarr's clients: one `category` and one `priority` for every grab.
+pub const PROWLARR: App = App {
+    name: "Prowlarr",
+    category_key: "category",
+    imported_category_key: "importedCategory",
+    directory_key: "directory",
+    recent_priority_key: "priority",
+    older_priority_key: "priority",
+    category_property: "Category",
+    imported_category_property: "ImportedCategory",
+    sabnzbd_category: "prowlarr",
+    nzbget_category: "prowlarr",
+    torrent_category: "prowlarr",
+    qbittorrent_conflict_rejects: true,
     transmission_full_labels: false,
     qbittorrent_root_path: false,
 };
@@ -476,6 +495,18 @@ impl<'a> Client<'a> {
             ClientSettings::Nzbget(s) => nzbget::Nzbget::new(self, s).add_nzb(request, filename, nzb).await,
             _ => Err(ClientError::NotSupported(format!(
                 "{} does not take NZBs",
+                self.kind().display_name()
+            ))),
+        }
+    }
+
+    /// `AddFromLink` (Prowlarr's redirect grabs): the client fetches the
+    /// NZB itself; the download id it reports.
+    pub async fn add_nzb_link(&self, request: &GrabRequest<'_>, url: &str) -> ClientResult<String> {
+        match &self.definition.settings {
+            ClientSettings::Nzbget(s) => nzbget::Nzbget::new(self, s).add_nzb_link(request, url).await,
+            _ => Err(ClientError::NotSupported(format!(
+                "{} does not take NZB links",
                 self.kind().display_name()
             ))),
         }

@@ -1,0 +1,1338 @@
+//! Prowlarr's indexer layer at work, for Newznab and Torznab indexers:
+//! capabilities fetched and kept (`NewznabCapabilitiesProvider`), a search
+//! sent and read with the indexer's status kept (`HttpIndexerBase`), the
+//! search across indexers (`ReleaseSearchService`), the limits
+//! (`IndexerLimitService`), the history of queries and grabs
+//! (`HistoryService`), a release fetched through Prowlarr (`Download`) and
+//! the connection test.
+//!
+//! The other implementations (Cardigann definitions and the native
+//! indexers) come with milestones 5c and 5d: a search leaves them out.
+
+use std::collections::{BTreeMap, HashMap};
+use std::sync::{Arc, Mutex, RwLock};
+use std::time::{Duration as StdDuration, Instant};
+
+use chrono::{DateTime, Duration, Utc};
+use serde_json::Value;
+
+use super::caps::Capabilities;
+use super::release::{self, FeedError, Protocol, Release};
+use super::search::{request_url, Criteria, NabSettings};
+use crate::db::Db;
+use crate::indexers::status::{self as status_rules, Policy};
+use crate::model::{Provider, ProviderKind};
+use crate::store;
+use crate::store::prowlarr::{HistoryEventType, HistoryRow};
+use crate::sync::Recover;
+
+/// Capabilities are kept a week, keyed by the settings.
+const CAPS_TTL: StdDuration = StdDuration::from_secs(7 * 24 * 3600);
+/// A release found by Prowlarr's own search can be grabbed for half an hour.
+const RELEASE_TTL: StdDuration = StdDuration::from_secs(30 * 60);
+/// `IndexerBaseSettings.MinQueryTimeout`, `MaxQueryTimeout`.
+const MIN_QUERY_TIMEOUT: i64 = 2;
+const MAX_QUERY_TIMEOUT: i64 = 600;
+const MAX_REDIRECTS: usize = 5;
+
+/// A Newznab or Torznab indexer as the search reads it.
+#[derive(Debug, Clone, PartialEq)]
+pub struct NabIndexer {
+    pub id: i64,
+    pub name: String,
+    pub implementation: String,
+    pub protocol: Protocol,
+    pub enable: bool,
+    pub priority: i64,
+    pub redirect: bool,
+    pub tags: Vec<i64>,
+    pub download_client_id: i64,
+    pub settings: NabSettings,
+    /// The stored settings, the key of the capabilities' cache.
+    pub settings_json: Value,
+    pub query_limit: Option<i64>,
+    pub grab_limit: Option<i64>,
+    /// 0 a day, 1 an hour.
+    pub limits_unit: i64,
+    pub query_timeout: Option<i64>,
+    pub prefer_magnet: bool,
+}
+
+impl NabIndexer {
+    /// A stored Newznab or Torznab indexer; `None` for the others.
+    pub fn from_provider(p: &Provider) -> Option<NabIndexer> {
+        let protocol = match p.implementation.as_str() {
+            "Newznab" => Protocol::Usenet,
+            "Torznab" => Protocol::Torrent,
+            _ => return None,
+        };
+        let a = &p.attributes;
+        let base = &p.settings["baseSettings"];
+        Some(NabIndexer {
+            id: p.id,
+            name: p.name.clone(),
+            implementation: p.implementation.clone(),
+            protocol,
+            enable: a["enable"].as_bool().unwrap_or(false),
+            priority: a["priority"].as_i64().unwrap_or(25),
+            redirect: a["redirect"].as_bool().unwrap_or(false),
+            tags: p.tags.clone(),
+            download_client_id: a["downloadClientId"].as_i64().unwrap_or(0),
+            settings: NabSettings::from_value(&p.settings),
+            settings_json: p.settings.clone(),
+            query_limit: base["queryLimit"].as_i64(),
+            grab_limit: base["grabLimit"].as_i64(),
+            limits_unit: base["limitsUnit"].as_i64().unwrap_or(0),
+            query_timeout: base["queryTimeout"].as_i64(),
+            prefer_magnet: p.settings["torrentBaseSettings"]["preferMagnetUrl"]
+                .as_bool()
+                .unwrap_or(false),
+        })
+    }
+
+    /// `IndexerLimitService.CalculateIntervalLimitHours`.
+    pub fn interval_hours(&self) -> i64 {
+        if self.limits_unit == 1 {
+            1
+        } else {
+            24
+        }
+    }
+}
+
+/// An answer an indexer gave: what the history keeps of it.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Answer {
+    pub url: String,
+    pub status: u16,
+    pub elapsed_ms: i64,
+    pub content_type: Option<String>,
+    pub retry_after: Option<Duration>,
+    pub body: String,
+}
+
+/// One query of a search (`IndexerQueryResult`): the answer, when one came,
+/// and the releases read from it.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Query {
+    pub answer: Option<Answer>,
+    pub results: usize,
+}
+
+/// What a search of one indexer brought (`IndexerPageableQueryResult`).
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Fetched {
+    pub releases: Vec<Release>,
+    pub queries: Vec<Query>,
+    /// The search type the indexer was asked for.
+    pub search_type: Option<String>,
+}
+
+/// Why a request to an indexer failed.
+#[derive(Debug, Clone, PartialEq)]
+pub enum FetchError {
+    /// No answer: the connection, the name, TLS (`HttpRequestException`).
+    Transport(String),
+    /// No answer in time (`TaskCanceledException`).
+    Timeout(String),
+    /// An answer, but an error (`HttpException`, `TooManyRequestsException`,
+    /// `IndexerException`, an `<error>` of the feed).
+    Answered(Answer, AnswerError),
+    /// The answer could not be read (`XmlException` and the like).
+    Unreadable(String),
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum AnswerError {
+    TooManyRequests,
+    Server,
+    UnexpectedStatus,
+    Html,
+    Feed(FeedError),
+}
+
+impl FetchError {
+    pub fn message(&self) -> String {
+        match self {
+            FetchError::Transport(m) | FetchError::Timeout(m) | FetchError::Unreadable(m) => m.clone(),
+            FetchError::Answered(a, e) => match e {
+                AnswerError::TooManyRequests | AnswerError::Server => {
+                    format!(
+                        "HTTP request failed: [{}:{}] [GET] at [{}]",
+                        a.status,
+                        crate::indexers::reason_phrase(a.status),
+                        a.url
+                    )
+                }
+                AnswerError::UnexpectedStatus => format!(
+                    "Indexer API call resulted in an unexpected StatusCode [{}]",
+                    crate::indexers::reason_phrase(a.status).replace(' ', "")
+                ),
+                AnswerError::Html => {
+                    "Indexer responded with html content. Site is likely blocked or unavailable.".into()
+                }
+                AnswerError::Feed(f) => f.message(),
+            },
+        }
+    }
+}
+
+/// The outcome of a served download.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Downloaded {
+    /// Sent elsewhere: the indexer's own link, or a magnet.
+    Redirect(String),
+    /// The file itself.
+    File(Vec<u8>),
+}
+
+/// Why a served download failed, as `NewznabController.GetDownload` answers.
+#[derive(Debug, Clone, PartialEq)]
+pub enum DownloadError {
+    /// 410 (`ReleaseUnavailableException`).
+    Unavailable(String),
+    /// 429, with how long to wait.
+    TooManyRequests(String, Option<Duration>),
+    /// 500, with the message.
+    Failed(String),
+}
+
+/// A grab to a download client failed.
+#[derive(Debug, Clone, PartialEq)]
+pub enum GrabError {
+    /// No client for the protocol (`DownloadClientUnavailableException`).
+    NoClient(String),
+    /// The client refused the release (409).
+    Rejected(String),
+    /// The release could not be fetched from the indexer (409).
+    Download(String),
+    /// Anything else (500).
+    Other(String),
+}
+
+/// Prowlarr's indexer layer: one per Prowlarr personality.
+pub struct Service {
+    db: Db,
+    http: reqwest::Client,
+    no_redirect: reqwest::Client,
+    /// Where the tests' mock answers for the indexers' hosts.
+    upstream: RwLock<Option<String>>,
+    caps: Mutex<HashMap<String, (Arc<Capabilities>, Instant)>>,
+    releases: Mutex<HashMap<String, (Release, Instant)>>,
+    /// `RateLimit` between two requests to one host, and when each host
+    /// was last asked.
+    rate_limit: RwLock<StdDuration>,
+    last_request: Mutex<HashMap<String, Instant>>,
+    /// The client each protocol's last grab went to, for the turn.
+    last_client: Mutex<HashMap<String, i64>>,
+}
+
+impl Service {
+    pub fn new(db: Db, http: reqwest::Client, no_redirect: reqwest::Client) -> Service {
+        Service {
+            db,
+            http,
+            no_redirect,
+            upstream: RwLock::new(None),
+            caps: Mutex::new(HashMap::new()),
+            releases: Mutex::new(HashMap::new()),
+            rate_limit: RwLock::new(StdDuration::from_secs(2)),
+            last_request: Mutex::new(HashMap::new()),
+            last_client: Mutex::new(HashMap::new()),
+        }
+    }
+
+    /// The tests' mock answers for every indexer host
+    /// (`http://<mock>/<host>/<path>`); the loopback and `.invalid` hosts
+    /// are left alone.
+    pub fn set_upstream(&self, base: Option<String>) {
+        *self.upstream.write().recover() = base.map(|b| b.trim_end_matches('/').to_string());
+    }
+
+    /// The interval between two requests to one host (2 seconds, as the
+    /// original; the tests take none).
+    pub fn set_rate_limit(&self, interval: StdDuration) {
+        *self.rate_limit.write().recover() = interval;
+    }
+
+    fn target(&self, url: &str) -> String {
+        let Some(base) = self.upstream.read().recover().clone() else {
+            return url.to_string();
+        };
+        let Ok(parsed) = reqwest::Url::parse(url) else {
+            return url.to_string();
+        };
+        let host = parsed.host_str().unwrap_or("");
+        if host == "127.0.0.1" || host == "localhost" || host == "::1" || host.ends_with(".invalid") {
+            return url.to_string();
+        }
+        let rest = url
+            .strip_prefix("https://")
+            .or_else(|| url.strip_prefix("http://"))
+            .unwrap_or(url);
+        format!("{base}/{rest}")
+    }
+
+    async fn wait_turn(&self, url: &str) {
+        let interval = *self.rate_limit.read().recover();
+        if interval.is_zero() {
+            return;
+        }
+        let host = reqwest::Url::parse(url)
+            .ok()
+            .and_then(|u| u.host_str().map(str::to_string))
+            .unwrap_or_default();
+        let wait = {
+            let mut last = self.last_request.lock().recover();
+            let now = Instant::now();
+            let next = last.get(&host).map(|t| *t + interval).filter(|t| *t > now);
+            last.insert(host, next.unwrap_or(now));
+            next.map(|t| t - now)
+        };
+        if let Some(wait) = wait {
+            tokio::time::sleep(wait).await;
+        }
+    }
+
+    /// One `GET` to an indexer, its errors kept as an answer when one came.
+    async fn get(
+        &self,
+        url: &str,
+        timeout: Option<StdDuration>,
+        accept_rss: bool,
+    ) -> Result<Answer, FetchError> {
+        self.wait_turn(url).await;
+        let started = Instant::now();
+        let mut request = self.http.get(self.target(url));
+        if accept_rss {
+            request = request.header(
+                reqwest::header::ACCEPT,
+                "application/rss+xml, text/rss+xml, application/xml, text/xml",
+            );
+        }
+        if let Some(t) = timeout {
+            request = request.timeout(t);
+        }
+        let response = request.send().await.map_err(|e| transport_error(&e, url))?;
+        let status = response.status().as_u16();
+        let header = |name: reqwest::header::HeaderName| {
+            response
+                .headers()
+                .get(name)
+                .and_then(|v| v.to_str().ok())
+                .map(str::to_string)
+        };
+        let content_type = header(reqwest::header::CONTENT_TYPE);
+        let retry_after = header(reqwest::header::RETRY_AFTER)
+            .and_then(|v| v.trim().parse::<i64>().ok())
+            .map(Duration::seconds);
+        let body = crate::http::read_text(response, crate::http::MAX_RESPONSE_BYTES)
+            .await
+            .map_err(|e| match e {
+                crate::http::BodyError::Transport(e) => transport_error(&e, url),
+                other => FetchError::Unreadable(other.to_string()),
+            })?;
+        Ok(Answer {
+            url: url.to_string(),
+            status,
+            elapsed_ms: started.elapsed().as_millis() as i64,
+            content_type,
+            retry_after,
+            body,
+        })
+    }
+
+    /// `NewznabCapabilitiesProvider.GetCapabilities`: the site's `t=caps`,
+    /// kept a week. An `<error>` gives the defaults, as there.
+    pub async fn capabilities(&self, indexer: &NabIndexer) -> Result<Arc<Capabilities>, FetchError> {
+        let key = indexer.settings_json.to_string();
+        if let Some((caps, at)) = self.caps.lock().recover().get(&key) {
+            if at.elapsed() < CAPS_TTL {
+                return Ok(caps.clone());
+            }
+        }
+        let answer = self.get(&indexer.settings.caps_url(), None, true).await?;
+        if answer.status >= 400 {
+            return Err(FetchError::Answered(answer, AnswerError::UnexpectedStatus));
+        }
+        let caps = match Capabilities::parse_xml(&answer.body) {
+            Ok(c) => c,
+            Err((Some(_), _)) => Capabilities::default(),
+            Err((None, message)) => return Err(FetchError::Unreadable(message)),
+        };
+        let caps = Arc::new(caps);
+        self.caps
+            .lock()
+            .recover()
+            .insert(key, (caps.clone(), Instant::now()));
+        Ok(caps)
+    }
+
+    /// Forget the capabilities kept (an indexer was saved).
+    pub fn clear_capabilities(&self) {
+        self.caps.lock().recover().clear();
+    }
+
+    /// `HttpIndexerBase.Fetch` and `FetchReleases`: the request the
+    /// criteria make, sent and read, the indexer's status kept.
+    pub async fn fetch(
+        &self,
+        indexer: &NabIndexer,
+        criteria: &Criteria,
+        now: DateTime<Utc>,
+    ) -> Result<Fetched, FetchError> {
+        let caps = self.capabilities(indexer).await?;
+        if criteria.unsupported_by(&caps) {
+            tracing::debug!(
+                "Search skipped due to unsupported capabilities used: {}",
+                indexer.name
+            );
+            return Ok(Fetched::default());
+        }
+        let (url, search_type) = request_url(&indexer.settings, &caps, criteria);
+        let mut out = Fetched {
+            search_type: Some(search_type),
+            ..Fetched::default()
+        };
+        let timeout = indexer
+            .query_timeout
+            .filter(|t| *t > 0)
+            .map(|t| StdDuration::from_secs(t.clamp(MIN_QUERY_TIMEOUT, MAX_QUERY_TIMEOUT) as u64));
+        match self.fetch_page(indexer, &caps, &url, timeout).await {
+            Ok((answer, releases)) => {
+                self.update_cookies(indexer.id, now).await;
+                out.queries.push(Query {
+                    answer: Some(answer),
+                    results: releases.len(),
+                });
+                out.releases = releases
+                    .into_iter()
+                    .filter(|r| valid(r, criteria.interactive, &indexer.name))
+                    .collect();
+                self.record_success(indexer.id).await;
+            }
+            Err(e) => {
+                let minimum = match &e {
+                    FetchError::Answered(a, AnswerError::TooManyRequests) => Some(
+                        a.retry_after
+                            .filter(|r| *r > Duration::zero())
+                            .unwrap_or(Duration::hours(1)),
+                    ),
+                    FetchError::Answered(_, AnswerError::Feed(FeedError::RequestLimit)) => {
+                        Some(Duration::hours(1))
+                    }
+                    _ => None,
+                };
+                if let FetchError::Answered(answer, kind) = &e {
+                    if !matches!(kind, AnswerError::Feed(FeedError::Auth(_))) {
+                        out.queries.push(Query {
+                            answer: Some(answer.clone()),
+                            results: 0,
+                        });
+                    }
+                }
+                tracing::warn!("{} {}: {}", indexer.name, crate::http::redact(&url), e.message());
+                self.record_failure(indexer.id, minimum.unwrap_or_else(Duration::zero), now)
+                    .await;
+            }
+        }
+        let privacy = "private";
+        let mut seen = std::collections::HashSet::new();
+        for r in &mut out.releases {
+            r.complete(indexer.id, &indexer.name, privacy, indexer.priority);
+        }
+        out.releases.retain(|r| seen.insert(r.guid.clone()));
+        Ok(out)
+    }
+
+    /// `FetchPage` and `FetchIndexerResponse`: one request and its releases.
+    async fn fetch_page(
+        &self,
+        indexer: &NabIndexer,
+        caps: &Capabilities,
+        url: &str,
+        timeout: Option<StdDuration>,
+    ) -> Result<(Answer, Vec<Release>), FetchError> {
+        let interval = *self.rate_limit.read().recover();
+        let mut answer = self.get(url, timeout, true).await?;
+        // Two more tries on a server error or a time-out, the delay
+        // growing from the rate limit.
+        for attempt in 0..2u32 {
+            if !(answer.status >= 500 || answer.status == 408) {
+                break;
+            }
+            tokio::time::sleep(interval * 2u32.pow(attempt)).await;
+            answer = self.get(url, timeout, true).await?;
+        }
+        if answer.status == 429 {
+            return Err(FetchError::Answered(answer, AnswerError::TooManyRequests));
+        }
+        if answer.status >= 500 {
+            return Err(FetchError::Answered(answer, AnswerError::Server));
+        }
+        let is_xml = answer.content_type.as_deref().is_some_and(|c| c.contains("xml"));
+        if answer.status >= 400 && !is_xml {
+            return Err(FetchError::Answered(answer, AnswerError::UnexpectedStatus));
+        }
+        match release::parse_feed(&answer.body, indexer.protocol, url, caps) {
+            Ok(releases) => Ok((answer, releases)),
+            Err(FeedError::Xml(m)) => Err(FetchError::Unreadable(m)),
+            Err(e) => Err(FetchError::Answered(answer, AnswerError::Feed(e))),
+        }
+    }
+
+    async fn status(&self, id: i64) -> store::provider_status::ProviderStatus {
+        self.db
+            .call(move |c| store::provider_status::provider_status(c, ProviderKind::Indexer, id))
+            .await
+            .unwrap_or_default()
+    }
+
+    async fn store_status(&self, id: i64, status: store::provider_status::ProviderStatus) {
+        if let Err(e) = self
+            .db
+            .call(move |c| {
+                store::provider_status::upsert_provider_status(c, ProviderKind::Indexer, id, &status)
+            })
+            .await
+        {
+            tracing::warn!("indexer {id}: status not saved: {e:#}");
+        }
+    }
+
+    /// `RecordSuccess`.
+    pub async fn record_success(&self, id: i64) {
+        let mut status = self.status(id).await;
+        if status_rules::record_success(&mut status) {
+            self.store_status(id, status).await;
+        }
+    }
+
+    /// `RecordFailure`, escalating; `minimum` is the back-off a limit asks.
+    pub async fn record_failure(&self, id: i64, minimum: Duration, now: DateTime<Utc>) {
+        let mut status = self.status(id).await;
+        status_rules::record_failure_with(
+            &mut status,
+            now,
+            minimum,
+            true,
+            &Policy::indexer(Some(crate::time::process_start())),
+        );
+        self.store_status(id, status).await;
+    }
+
+    /// `UpdateCookies(request.Cookies, Now + 30 days)`: what every answer
+    /// leaves in the status row, no cookie for these indexers.
+    async fn update_cookies(&self, id: i64, now: DateTime<Utc>) {
+        let until = now + Duration::days(30);
+        let _ = self
+            .db
+            .call(move |c| store::prowlarr::set_indexer_cookies(c, id, Some("{}"), Some(until)))
+            .await;
+    }
+
+    /// The indexer is left alone for now (`GetBlockedProviders`): until when.
+    pub async fn blocked_until(&self, id: i64, now: DateTime<Utc>) -> Option<DateTime<Utc>> {
+        let status = self.status(id).await;
+        status.disabled_till.filter(|t| *t > now)
+    }
+
+    // --- limits
+
+    async fn count_since(&self, indexer: &NabIndexer, now: DateTime<Utc>, events: &'static [i64]) -> i64 {
+        let (id, since) = (indexer.id, now - Duration::hours(indexer.interval_hours()));
+        self.db
+            .call(move |c| store::prowlarr::count_history_since(c, id, since, events))
+            .await
+            .unwrap_or(0)
+    }
+
+    /// `AtQueryLimit`.
+    pub async fn at_query_limit(&self, indexer: &NabIndexer, now: DateTime<Utc>) -> bool {
+        match indexer.query_limit {
+            Some(limit) if indexer.id > 0 => self.count_since(indexer, now, &[2, 3]).await >= limit,
+            _ => false,
+        }
+    }
+
+    /// `AtDownloadLimit`.
+    pub async fn at_grab_limit(&self, indexer: &NabIndexer, now: DateTime<Utc>) -> bool {
+        match indexer.grab_limit {
+            Some(limit) if indexer.id > 0 => self.count_since(indexer, now, &[1]).await >= limit,
+            _ => false,
+        }
+    }
+
+    /// `CalculateRetryAfter{Query,Download}Limit`: seconds until the oldest
+    /// of the last `limit` events leaves the window.
+    pub async fn retry_after(&self, indexer: &NabIndexer, now: DateTime<Utc>, grabs: bool) -> i64 {
+        let Some(limit) = (if grabs {
+            indexer.grab_limit
+        } else {
+            indexer.query_limit
+        }) else {
+            return 0;
+        };
+        let events: &'static [i64] = if grabs { &[1] } else { &[2, 3] };
+        let hours = indexer.interval_hours();
+        let (id, since) = (indexer.id, now - Duration::hours(hours));
+        let first = self
+            .db
+            .call(move |c| store::prowlarr::first_history_since(c, id, since, events, limit))
+            .await
+            .ok()
+            .flatten();
+        first
+            .and_then(|h| h.instant())
+            .map(|t| ((t + Duration::hours(hours)) - now).num_milliseconds() as f64 / 1000.0)
+            .map(|s| s.round() as i64)
+            .unwrap_or(0)
+    }
+
+    // --- history
+
+    async fn append_history(&self, row: HistoryRow) {
+        if let Err(e) = self
+            .db
+            .call(move |c| store::prowlarr::append_history(c, &row))
+            .await
+        {
+            tracing::warn!("history not saved: {e:#}");
+        }
+    }
+
+    /// `HistoryService.HandleAsync(IndexerQueryEvent)`.
+    pub async fn record_query(
+        &self,
+        indexer_id: i64,
+        criteria: &Criteria,
+        search_type: &str,
+        query: &Query,
+        now: DateTime<Utc>,
+    ) {
+        let mut data = BTreeMap::new();
+        for (key, value) in criteria.history_fields() {
+            if let Some(v) = value {
+                data.insert(key.to_string(), v);
+            }
+        }
+        let answer = query.answer.as_ref();
+        data.insert(
+            "elapsedTime".into(),
+            answer.map(|a| a.elapsed_ms.to_string()).unwrap_or_default(),
+        );
+        data.insert("query".into(), criteria.search_term.clone().unwrap_or_default());
+        data.insert("queryType".into(), search_type.to_string());
+        data.insert(
+            "categories".into(),
+            criteria
+                .categories
+                .iter()
+                .map(i32::to_string)
+                .collect::<Vec<_>>()
+                .join(","),
+        );
+        data.insert("source".into(), criteria.source.clone());
+        data.insert("host".into(), criteria.host.clone());
+        data.insert(
+            "queryResults".into(),
+            if answer.is_some() || query.results > 0 {
+                query.results.to_string()
+            } else {
+                String::new()
+            },
+        );
+        data.insert("url".into(), answer.map(|a| a.url.clone()).unwrap_or_default());
+        data.insert("cached".into(), "0".into());
+        let event = if criteria.is_rss() {
+            HistoryEventType::IndexerRss
+        } else {
+            HistoryEventType::IndexerQuery
+        };
+        self.append_history(HistoryRow {
+            id: 0,
+            indexer_id,
+            date: store::prowlarr::history_date(now),
+            data,
+            event_type: Some(event.number()),
+            download_id: None,
+            successful: answer.is_some_and(|a| a.status == 200),
+        })
+        .await;
+    }
+
+    /// `HistoryService.HandleAsync(IndexerDownloadEvent)`.
+    #[allow(clippy::too_many_arguments)]
+    pub async fn record_grab(&self, indexer_id: i64, grab: &Grab<'_>, successful: bool, now: DateTime<Utc>) {
+        let mut data = BTreeMap::new();
+        data.insert("source".into(), grab.source.to_string());
+        data.insert("host".into(), grab.host.to_string());
+        data.insert(
+            "grabMethod".into(),
+            if grab.redirect { "Redirect" } else { "Proxy" }.to_string(),
+        );
+        data.insert("grabTitle".into(), grab.title.to_string());
+        data.insert("url".into(), grab.url.to_string());
+        if grab.elapsed_ms > 0 {
+            data.insert("elapsedTime".into(), grab.elapsed_ms.to_string());
+        }
+        if let Some(info) = grab.info_url.filter(|u| !u.trim().is_empty()) {
+            data.insert("infoUrl".into(), info.to_string());
+        }
+        if let Some(client) = grab.download_client {
+            data.insert("downloadClient".into(), client.to_string());
+            data.insert("downloadClientName".into(), client.to_string());
+        }
+        if let Some(published) = grab.published {
+            data.insert("publishedDate".into(), crate::time::format_utc(published));
+        }
+        self.append_history(HistoryRow {
+            id: 0,
+            indexer_id,
+            date: store::prowlarr::history_date(now),
+            data,
+            event_type: Some(HistoryEventType::ReleaseGrabbed.number()),
+            // The original keeps the client's id in the event, not the row.
+            download_id: None,
+            successful,
+        })
+        .await;
+    }
+
+    // --- the search across indexers
+
+    /// The indexers of the personality, by id.
+    pub async fn indexers(&self) -> anyhow::Result<Vec<Provider>> {
+        let mut all = self
+            .db
+            .call(|c| store::providers::list_providers(c, ProviderKind::Indexer))
+            .await?;
+        all.sort_by_key(|p| p.id);
+        Ok(all)
+    }
+
+    /// `ReleaseSearchService.Dispatch` and `DispatchIndexer`: the enabled
+    /// indexers the criteria name (by id, `-1` for Usenet, `-2` for
+    /// torrents) and that have one of their categories, searched together;
+    /// each one's releases filtered by category, age and size, each query
+    /// written to the history. `Err` when an interactive search names
+    /// indexers none of which is enabled.
+    pub async fn search(
+        self: &Arc<Self>,
+        criteria: &Criteria,
+        now: DateTime<Utc>,
+    ) -> Result<Vec<Release>, String> {
+        let all = self.indexers().await.map_err(|e| e.to_string())?;
+        let enabled: Vec<&Provider> = all
+            .iter()
+            .filter(|p| p.attributes["enable"].as_bool().unwrap_or(false))
+            .collect();
+        let mut chosen: Vec<&Provider> = enabled.clone();
+        if !criteria.indexer_ids.is_empty() {
+            chosen.retain(|p| {
+                let protocol = protocol_of(p);
+                criteria.indexer_ids.contains(&p.id)
+                    || (criteria.indexer_ids.contains(&-1) && protocol == Some(Protocol::Usenet))
+                    || (criteria.indexer_ids.contains(&-2) && protocol == Some(Protocol::Torrent))
+            });
+            if criteria.interactive && chosen.is_empty() {
+                return Err("Search failed due to all selected indexers being unavailable".into());
+            }
+        }
+        // Only Newznab and Torznab are searched until the definitions
+        // engine and the native indexers come.
+        let nab: Vec<NabIndexer> = chosen
+            .iter()
+            .filter_map(|p| NabIndexer::from_provider(p))
+            .collect();
+        let mut searched = Vec::new();
+        for indexer in nab {
+            if !criteria.categories.is_empty() {
+                let supported = match self.capabilities(&indexer).await {
+                    Ok(caps) => !caps.categories.supported(&criteria.categories).is_empty(),
+                    Err(_) => false,
+                };
+                if !supported {
+                    continue;
+                }
+            }
+            searched.push(indexer);
+        }
+        // Every indexer at once, their releases in the indexers' order.
+        let mut tasks = tokio::task::JoinSet::new();
+        for (n, indexer) in searched.into_iter().enumerate() {
+            let (service, criteria) = (self.clone(), criteria.clone());
+            tasks.spawn(async move { (n, service.dispatch_one(&indexer, &criteria, now).await) });
+        }
+        let mut results = Vec::new();
+        while let Some(done) = tasks.join_next().await {
+            match done {
+                Ok(r) => results.push(r),
+                Err(e) => tracing::error!("an indexer's search failed: {e}"),
+            }
+        }
+        results.sort_by_key(|(n, _)| *n);
+        let mut releases: Vec<Release> = results.into_iter().flat_map(|(_, r)| r).collect();
+        // `DeDupeReleases`: one per guid, the indexer of the best priority.
+        let mut order: Vec<Option<String>> = Vec::new();
+        let mut best: HashMap<Option<String>, Release> = HashMap::new();
+        for r in releases.drain(..) {
+            match best.get(&r.guid) {
+                None => {
+                    order.push(r.guid.clone());
+                    best.insert(r.guid.clone(), r);
+                }
+                Some(kept) if r.indexer_priority < kept.indexer_priority => {
+                    best.insert(r.guid.clone(), r);
+                }
+                Some(_) => {}
+            }
+        }
+        Ok(order.into_iter().filter_map(|g| best.remove(&g)).collect())
+    }
+
+    /// `DispatchIndexer`.
+    async fn dispatch_one(
+        &self,
+        indexer: &NabIndexer,
+        criteria: &Criteria,
+        now: DateTime<Utc>,
+    ) -> Vec<Release> {
+        if self.at_query_limit(indexer, now).await {
+            return Vec::new();
+        }
+        let fetched = match self.fetch(indexer, criteria, now).await {
+            Ok(f) => f,
+            Err(e) => {
+                tracing::error!("Error while searching for {}: {}", indexer.name, e.message());
+                let empty = Query {
+                    answer: None,
+                    results: 0,
+                };
+                self.record_query(indexer.id, criteria, &criteria.search_type, &empty, now)
+                    .await;
+                return Vec::new();
+            }
+        };
+        let mut releases = fetched.releases;
+        if !criteria.categories.is_empty() {
+            if let Ok(caps) = self.capabilities(indexer).await {
+                let expanded = caps.categories.expand_query_categories(&criteria.categories);
+                releases.retain(|r| {
+                    r.categories.is_empty() || r.categories.iter().any(|c| expanded.contains(&c.id))
+                });
+            }
+        }
+        if let Some(days) = criteria.min_age.filter(|d| *d > 0) {
+            let cutoff = now - Duration::days(days as i64);
+            releases.retain(|r| r.publish_date.is_none_or(|d| d <= cutoff));
+        }
+        if let Some(days) = criteria.max_age.filter(|d| *d > 0) {
+            let cutoff = now - Duration::days(days as i64);
+            releases.retain(|r| r.publish_date.is_some_and(|d| d >= cutoff));
+        }
+        if let Some(min) = criteria.min_size.filter(|s| *s > 0) {
+            releases.retain(|r| r.size.is_some_and(|s| s >= min));
+        }
+        if let Some(max) = criteria.max_size.filter(|s| *s > 0) {
+            releases.retain(|r| r.size.is_some_and(|s| s <= max));
+        }
+        let search_type = fetched
+            .search_type
+            .clone()
+            .unwrap_or_else(|| criteria.search_type.clone());
+        for query in &fetched.queries {
+            self.record_query(indexer.id, criteria, &search_type, query, now)
+                .await;
+        }
+        releases
+    }
+
+    // --- the releases of Prowlarr's own search
+
+    /// Keep a release of Prowlarr's search for a grab, half an hour.
+    pub fn remember(&self, release: &Release) {
+        let key = format!(
+            "{}_{}",
+            release.indexer_id,
+            release.guid.clone().unwrap_or_default()
+        );
+        let mut cache = self.releases.lock().recover();
+        cache.retain(|_, (_, at)| at.elapsed() < RELEASE_TTL);
+        cache.insert(key, (release.clone(), Instant::now()));
+    }
+
+    /// A release of Prowlarr's search, by indexer and guid.
+    pub fn remembered(&self, indexer_id: i64, guid: &str) -> Option<Release> {
+        let key = format!("{indexer_id}_{guid}");
+        self.releases
+            .lock()
+            .recover()
+            .get(&key)
+            .filter(|(_, at)| at.elapsed() < RELEASE_TTL)
+            .map(|(r, _)| r.clone())
+    }
+
+    // --- downloads
+
+    /// `HttpIndexerBase.Download`: the file at an indexer's link, following
+    /// up to five redirects; a magnet comes back as its own text.
+    pub async fn download_file(
+        &self,
+        indexer: &NabIndexer,
+        link: &str,
+    ) -> Result<(Vec<u8>, i64), DownloadError> {
+        if link.starts_with("magnet:") {
+            return Ok((link.as_bytes().to_vec(), 0));
+        }
+        let started = Instant::now();
+        let mut url = link.to_string();
+        let mut chain = vec![url.clone()];
+        loop {
+            self.wait_turn(&url).await;
+            let response = self
+                .no_redirect
+                .get(self.target(&url))
+                .send()
+                .await
+                .map_err(|e| DownloadError::Failed(transport_error(&e, &url).message()))?;
+            let status = response.status().as_u16();
+            if matches!(status, 301 | 302 | 303 | 307 | 308) {
+                let location = response
+                    .headers()
+                    .get(reqwest::header::LOCATION)
+                    .and_then(|v| v.to_str().ok())
+                    .map(str::to_string)
+                    .ok_or_else(|| {
+                        DownloadError::Failed(
+                            "Remote website tried to redirect without providing a location.".into(),
+                        )
+                    })?;
+                if location.starts_with("magnet:") {
+                    return Ok((location.into_bytes(), 0));
+                }
+                url = reqwest::Url::parse(&url)
+                    .and_then(|base| base.join(&location))
+                    .map(|u| u.to_string())
+                    .unwrap_or(location);
+                chain.push(url.clone());
+                if chain.len() > MAX_REDIRECTS {
+                    return Err(DownloadError::Failed(format!(
+                        "Too many download redirections were attempted for {}",
+                        chain.join(" -> ")
+                    )));
+                }
+                continue;
+            }
+            let html = response
+                .headers()
+                .get(reqwest::header::CONTENT_TYPE)
+                .and_then(|v| v.to_str().ok())
+                .is_some_and(|c| c.to_ascii_lowercase().contains("text/html"));
+            let retry_after = response
+                .headers()
+                .get(reqwest::header::RETRY_AFTER)
+                .and_then(|v| v.to_str().ok())
+                .and_then(|v| v.trim().parse::<i64>().ok())
+                .map(Duration::seconds);
+            let bytes = response
+                .bytes()
+                .await
+                .map_err(|e| DownloadError::Failed(transport_error(&e, &url).message()))?;
+            if status == 404 {
+                return Err(DownloadError::Unavailable("Download failed".into()));
+            }
+            if status == 429 {
+                return Err(DownloadError::TooManyRequests(
+                    "Download failed".into(),
+                    retry_after,
+                ));
+            }
+            if status >= 400 || html {
+                return Err(DownloadError::Failed("Download failed".into()));
+            }
+            let data = bytes.to_vec();
+            if indexer.protocol == Protocol::Torrent
+                && !data.starts_with(b"magnet:")
+                && crate::torrent::info_hash(&data).is_none()
+            {
+                return Err(DownloadError::Failed(
+                    "Invalid torrent file contents. Reason: the file is not a torrent".into(),
+                ));
+            }
+            return Ok((data, started.elapsed().as_millis() as i64));
+        }
+    }
+
+    /// `NewznabController.GetDownload` past its checks: a Usenet indexer,
+    /// or one set to redirect, sends the client to the indexer's link;
+    /// another one's file is fetched and served. The grab is written to
+    /// the history either way.
+    pub async fn serve_download(
+        &self,
+        indexer: &NabIndexer,
+        link: &str,
+        source: &str,
+        host: &str,
+        title: &str,
+        now: DateTime<Utc>,
+    ) -> Result<Downloaded, DownloadError> {
+        let mut grab = Grab {
+            source,
+            host,
+            title,
+            url: link,
+            redirect: false,
+            elapsed_ms: 0,
+            info_url: None,
+            download_client: None,
+            download_id: None,
+            published: None,
+        };
+        if indexer.protocol == Protocol::Usenet || indexer.redirect {
+            grab.redirect = true;
+            self.record_grab(indexer.id, &grab, true, now).await;
+            return Ok(Downloaded::Redirect(link.to_string()));
+        }
+        match self.download_file(indexer, link).await {
+            Ok((data, elapsed)) => {
+                self.record_success(indexer.id).await;
+                grab.elapsed_ms = elapsed;
+                self.record_grab(indexer.id, &grab, true, now).await;
+                if data.starts_with(b"magnet:") {
+                    return Ok(Downloaded::Redirect(String::from_utf8_lossy(&data).into_owned()));
+                }
+                Ok(Downloaded::File(data))
+            }
+            Err(e) => {
+                match &e {
+                    DownloadError::Unavailable(_) => {}
+                    DownloadError::TooManyRequests(_, retry) => {
+                        self.record_failure(indexer.id, retry.unwrap_or_else(Duration::zero), now)
+                            .await;
+                    }
+                    DownloadError::Failed(_) => self.record_failure(indexer.id, Duration::zero(), now).await,
+                }
+                self.record_grab(indexer.id, &grab, false, now).await;
+                Err(e)
+            }
+        }
+    }
+
+    // --- the test
+
+    /// `HttpIndexerBase.TestConnection` and `Newznab.TestCapabilities`:
+    /// the failures, worded as the original words them.
+    pub async fn test(&self, indexer: &NabIndexer) -> Vec<String> {
+        self.clear_capabilities();
+        let caps = match self.capabilities(indexer).await {
+            Ok(c) => c,
+            Err(e) => return vec![test_failure(&e)],
+        };
+        let criteria = Criteria {
+            search_type: "search".into(),
+            ..Criteria::default()
+        };
+        let (url, _) = request_url(&indexer.settings, &caps, &criteria);
+        match self.fetch_page(indexer, &caps, &url, None).await {
+            Ok((_, releases)) if releases.is_empty() => {
+                return vec!["Query successful, but no results were returned from your indexer. This may be an issue with the indexer, your indexer category settings, or other indexer settings such as search freeleech only etc. See the FAQ for details.".into()];
+            }
+            Ok(_) => {}
+            Err(e) => return vec![test_failure(&e)],
+        }
+        let any = |list: &[String], names: &[&str]| names.iter().any(|n| list.iter().any(|p| p == n));
+        let all = |list: &[String], names: &[&str]| names.iter().all(|n| list.iter().any(|p| p == n));
+        if caps.search.iter().any(|p| p == "q")
+            || any(&caps.movie, &["q", "imdbId", "tmdbId", "traktId"])
+            || (any(&caps.tv, &["q", "tvdbId", "imdbId", "tmdbId", "rId"])
+                && all(&caps.tv, &["season", "ep"]))
+            || any(&caps.music, &["q", "artist", "album"])
+            || any(&caps.book, &["q", "author", "title"])
+        {
+            return Vec::new();
+        }
+        vec!["This indexer does not support searching for tv, music, or movies :(. Tell your indexer staff to enable this or force add the indexer by disabling search, adding the indexer and then enabling it again.".into()]
+    }
+}
+
+/// What a grab writes to the history.
+pub struct Grab<'a> {
+    pub source: &'a str,
+    pub host: &'a str,
+    pub title: &'a str,
+    pub url: &'a str,
+    pub redirect: bool,
+    pub elapsed_ms: i64,
+    pub info_url: Option<&'a str>,
+    pub download_client: Option<&'a str>,
+    pub download_id: Option<&'a str>,
+    pub published: Option<DateTime<Utc>>,
+}
+
+/// The protocol of a stored indexer, for those this milestone knows.
+pub fn protocol_of(p: &Provider) -> Option<Protocol> {
+    match p.attributes["protocol"].as_str() {
+        Some("usenet") => return Some(Protocol::Usenet),
+        Some("torrent") => return Some(Protocol::Torrent),
+        _ => {}
+    }
+    match p.implementation.as_str() {
+        "Newznab" => Some(Protocol::Usenet),
+        "Torznab" => Some(Protocol::Torrent),
+        _ => None,
+    }
+}
+
+/// `HttpIndexerBase.IsValidRelease`: a title always; a size and a category
+/// too unless the search is interactive.
+fn valid(r: &Release, interactive: bool, indexer: &str) -> bool {
+    if r.title.as_deref().is_none_or(|t| t.trim().is_empty()) {
+        tracing::error!("Invalid Release from indexer: {indexer}. No title provided.");
+        return false;
+    }
+    if interactive {
+        return true;
+    }
+    if r.size.is_none() {
+        tracing::warn!("Invalid Release from indexer: {indexer}. No size provided.");
+        return false;
+    }
+    if r.categories.is_empty() {
+        tracing::warn!(
+            "Invalid Release: '{}' from indexer: {indexer}. No categories provided.",
+            r.title.as_deref().unwrap_or("")
+        );
+        return false;
+    }
+    true
+}
+
+fn transport_error(e: &reqwest::Error, url: &str) -> FetchError {
+    match crate::indexers::IndexerError::from_reqwest(e, url) {
+        crate::indexers::IndexerError::Timeout(m) => FetchError::Timeout(m),
+        other => FetchError::Transport(other.exception_message()),
+    }
+}
+
+/// `TestConnection`'s failure for an error.
+fn test_failure(e: &FetchError) -> String {
+    match e {
+        FetchError::Answered(_, AnswerError::Feed(FeedError::Auth(m))) => {
+            format!("Indexer returned result for RSS URL, Credentials appears to be invalid. Response: {m}")
+        }
+        FetchError::Answered(_, AnswerError::Feed(FeedError::Unsupported(m))) => format!("Indexer feed is not supported: {m}"),
+        FetchError::Answered(_, AnswerError::Feed(other)) => format!("Unable to connect to indexer. {}", other.message()),
+        FetchError::Answered(_, AnswerError::Server) => format!(
+            "Unable to connect to indexer, indexer's server is unavailable. Try again later. {}",
+            e.message()
+        ),
+        FetchError::Answered(..) => format!(
+            "Unable to connect to indexer, check the log above the ValidationFailure for more details. {}",
+            e.message()
+        ),
+        FetchError::Timeout(m) => format!("Unable to connect to indexer, possibly due to a timeout. Try again or check your network settings. {m}"),
+        FetchError::Transport(m) => format!("Unable to connect to indexer. This is typically caused by DNS/SSL issues. Check DNS settings, ensure IPv6 is working or disabled, consider using different DNS servers, or try a VPN/proxy if needed. See: 'https://wiki.servarr.com/prowlarr/troubleshooting#dns-ssl-connection-issues' {m}"),
+        FetchError::Unreadable(m) => format!("Unable to connect to indexer, check the log above the ValidationFailure for more details. {m}"),
+    }
+}
+
+impl Service {
+    /// `DownloadClientProvider.GetDownloadClient`: the indexer's own client
+    /// when it names one, else the enabled ones of the protocol, the best
+    /// priority first, in turn.
+    pub fn pick_client<'a>(
+        &self,
+        clients: &'a [crate::downloadclients::DownloadClientDefinition],
+        protocol: Protocol,
+        indexer: &NabIndexer,
+    ) -> Result<&'a crate::downloadclients::DownloadClientDefinition, GrabError> {
+        let wanted = match protocol {
+            Protocol::Usenet => crate::model::Protocol::Usenet,
+            Protocol::Torrent => crate::model::Protocol::Torrent,
+        };
+        let available: Vec<&crate::downloadclients::DownloadClientDefinition> = clients
+            .iter()
+            .filter(|c| c.enable && c.protocol() == wanted)
+            .collect();
+        if available.is_empty() {
+            let name = match protocol {
+                Protocol::Usenet => "Usenet",
+                Protocol::Torrent => "Torrent",
+            };
+            return Err(GrabError::NoClient(format!(
+                "{name} Download client isn't configured yet"
+            )));
+        }
+        if indexer.download_client_id > 0 {
+            return available
+                .into_iter()
+                .find(|c| c.id == indexer.download_client_id)
+                .ok_or_else(|| {
+                    GrabError::NoClient("Indexer specified download client is not available".into())
+                });
+        }
+        let best = available.iter().map(|c| c.priority).min().unwrap_or(1);
+        let mut first: Vec<&crate::downloadclients::DownloadClientDefinition> =
+            available.into_iter().filter(|c| c.priority == best).collect();
+        first.sort_by_key(|c| c.id);
+        let mut last = self.last_client.lock().recover();
+        let previous = last.get(protocol.as_str()).copied().unwrap_or(0);
+        let chosen = first
+            .iter()
+            .find(|c| c.id > previous)
+            .copied()
+            .unwrap_or(first[0]);
+        last.insert(protocol.as_str().to_string(), chosen.id);
+        Ok(chosen)
+    }
+
+    /// `DownloadService.SendReportToClient`: the release to the client,
+    /// its link (redirect) or its file fetched through the indexer, the
+    /// grab written to the history.
+    #[allow(clippy::too_many_arguments)]
+    pub async fn grab(
+        &self,
+        release: &Release,
+        indexer: &NabIndexer,
+        client: &crate::downloadclients::DownloadClientDefinition,
+        context: &crate::downloadclients::ClientContext,
+        source: &str,
+        host: &str,
+        now: DateTime<Utc>,
+    ) -> Result<Option<String>, GrabError> {
+        use crate::downloadclients::{Client, GrabRequest};
+        let redirect = indexer.redirect;
+        let info = crate::indexers::ReleaseInfo {
+            guid: release.guid.clone().unwrap_or_default(),
+            title: release.title.clone().unwrap_or_default(),
+            size: release.size.unwrap_or(0),
+            download_url: release.download_url.clone(),
+            info_url: release.info_url.clone(),
+            indexer_id: release.indexer_id,
+            indexer: release.indexer.clone(),
+            protocol: match release.protocol {
+                Protocol::Usenet => crate::model::Protocol::Usenet,
+                Protocol::Torrent => crate::model::Protocol::Torrent,
+            },
+            publish_date: release.publish_date.unwrap_or(DateTime::<Utc>::UNIX_EPOCH),
+            ..Default::default()
+        };
+        let request = GrabRequest {
+            release: &info,
+            recent: true,
+            seed: None,
+            source: crate::decision::ReleaseSource::InteractiveSearch,
+            noun: "release",
+        };
+        let bound = Client::new(client, context);
+        let title = release.title.clone().unwrap_or_default();
+        let link = release.download_url.clone().unwrap_or_default();
+        let outcome: Result<String, GrabError> = async {
+            match release.protocol {
+                Protocol::Usenet if redirect => {
+                    bound.add_nzb_link(&request, &link).await.map_err(client_error)
+                }
+                Protocol::Usenet => {
+                    let (nzb, _) = self.download_file(indexer, &link).await.map_err(download_error)?;
+                    let filename = format!("{}.nzb", clean_file_name(&title));
+                    bound
+                        .add_nzb(&request, &filename, nzb)
+                        .await
+                        .map_err(client_error)
+                }
+                Protocol::Torrent => {
+                    let magnet = release
+                        .torrent
+                        .as_ref()
+                        .and_then(|t| t.magnet_url.clone())
+                        .filter(|m| !m.trim().is_empty())
+                        .or_else(|| link.starts_with("magnet:").then(|| link.clone()));
+                    if let Some(magnet) = magnet {
+                        let hash = crate::torrent::magnet_info_hash(&magnet).unwrap_or_default();
+                        return bound
+                            .add_magnet(&request, &hash, &magnet)
+                            .await
+                            .map_err(client_error);
+                    }
+                    let (data, _) = self.download_file(indexer, &link).await.map_err(download_error)?;
+                    if data.starts_with(b"magnet:") {
+                        let magnet = String::from_utf8_lossy(&data).into_owned();
+                        let hash = crate::torrent::magnet_info_hash(&magnet).unwrap_or_default();
+                        return bound
+                            .add_magnet(&request, &hash, &magnet)
+                            .await
+                            .map_err(client_error);
+                    }
+                    let hash = crate::torrent::info_hash(&data).unwrap_or_default();
+                    let filename = format!("{}.torrent", clean_file_name(&title));
+                    bound
+                        .add_torrent(&request, &hash, &filename, data)
+                        .await
+                        .map_err(client_error)
+                }
+            }
+        }
+        .await;
+        let id = outcome.as_ref().ok().cloned();
+        let grab = Grab {
+            source,
+            host,
+            title: &title,
+            url: &link,
+            redirect,
+            elapsed_ms: 0,
+            info_url: release.info_url.as_deref(),
+            download_client: Some(&client.name),
+            download_id: id.as_deref().filter(|i| !i.is_empty()),
+            published: release.publish_date,
+        };
+        match &outcome {
+            Ok(_) => {
+                self.record_success(indexer.id).await;
+                self.record_grab(indexer.id, &grab, true, now).await;
+            }
+            Err(GrabError::Download(_)) => {
+                self.record_failure(indexer.id, Duration::zero(), now).await;
+                self.record_grab(indexer.id, &grab, false, now).await;
+            }
+            Err(GrabError::Rejected(_)) => self.record_grab(indexer.id, &grab, false, now).await,
+            Err(_) => {}
+        }
+        outcome.map(Some)
+    }
+}
+
+fn client_error(e: crate::downloadclients::ClientError) -> GrabError {
+    match e {
+        crate::downloadclients::ClientError::Rejected(m) => GrabError::Rejected(m),
+        other => GrabError::Other(other.message().to_string()),
+    }
+}
+
+fn download_error(e: DownloadError) -> GrabError {
+    match e {
+        DownloadError::Unavailable(m) | DownloadError::TooManyRequests(m, _) | DownloadError::Failed(m) => {
+            GrabError::Download(m)
+        }
+    }
+}
+
+/// `StringUtil.CleanFileName`: the characters a file name cannot hold.
+fn clean_file_name(name: &str) -> String {
+    let mut out = name.replace(": ", " - ");
+    for (bad, good) in [
+        ("\\", "+"),
+        ("/", "+"),
+        ("<", ""),
+        (">", ""),
+        ("?", "!"),
+        ("*", "-"),
+        (":", "-"),
+        ("|", ""),
+        ("\"", ""),
+    ] {
+        out = out.replace(bad, good);
+    }
+    out.trim().to_string()
+}

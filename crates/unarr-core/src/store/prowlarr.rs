@@ -143,6 +143,82 @@ pub fn insert_history(conn: &Connection, h: &HistoryRow) -> anyhow::Result<()> {
     Ok(())
 }
 
+/// A new row, numbered by the table (`HistoryRepository.Insert`).
+pub fn append_history(conn: &Connection, h: &HistoryRow) -> anyhow::Result<i64> {
+    let mut stmt = conn.prepare_cached(
+        "INSERT INTO history (indexer_id, date, data, event_type, download_id, successful)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+    )?;
+    stmt.execute(params![
+        h.indexer_id,
+        h.date,
+        serde_json::to_string(&h.data)?,
+        h.event_type,
+        h.download_id,
+        h.successful
+    ])?;
+    Ok(conn.last_insert_rowid())
+}
+
+/// `HistoryRepository.CountSince`: an indexer's rows of those kinds from a
+/// date on.
+pub fn count_history_since(
+    conn: &Connection,
+    indexer_id: i64,
+    since: DateTime<Utc>,
+    events: &[i64],
+) -> anyhow::Result<i64> {
+    let list = events.iter().map(i64::to_string).collect::<Vec<_>>().join(",");
+    Ok(conn.query_row(
+        &format!(
+            "SELECT COUNT(*) FROM history WHERE indexer_id = ?1 AND date >= ?2 AND event_type IN ({list})"
+        ),
+        params![indexer_id, history_date(since)],
+        |r| r.get(0),
+    )?)
+}
+
+/// `HistoryRepository.FindFirstForIndexerSince`: of an indexer's newest
+/// `limit` rows of those kinds from a date on, the oldest.
+pub fn first_history_since(
+    conn: &Connection,
+    indexer_id: i64,
+    since: DateTime<Utc>,
+    events: &[i64],
+    limit: i64,
+) -> anyhow::Result<Option<HistoryRow>> {
+    let list = events.iter().map(i64::to_string).collect::<Vec<_>>().join(",");
+    let mut stmt = conn.prepare(&format!(
+        "SELECT * FROM (SELECT * FROM history WHERE indexer_id = ?1 AND date >= ?2 AND event_type IN ({list})
+         ORDER BY date DESC LIMIT ?3) ORDER BY date ASC LIMIT 1"
+    ))?;
+    let row = stmt
+        .query_row(
+            params![
+                indexer_id,
+                history_date(since),
+                if limit > 0 { limit } else { -1 }
+            ],
+            history_from_row,
+        )
+        .optional()?;
+    Ok(row)
+}
+
+/// `HistoryRepository.DeleteForIndexers`.
+pub fn delete_history_of_indexers(conn: &Connection, ids: &[i64]) -> anyhow::Result<usize> {
+    let list = ids.iter().map(i64::to_string).collect::<Vec<_>>().join(",");
+    Ok(conn.execute(&format!("DELETE FROM history WHERE indexer_id IN ({list})"), [])?)
+}
+
+/// `HistoryRepository.Cleanup`: the rows from before a date.
+pub fn delete_history_before(conn: &Connection, before: DateTime<Utc>) -> anyhow::Result<usize> {
+    Ok(conn.execute(
+        "DELETE FROM history WHERE date <= ?1",
+        params![history_date(before)],
+    )?)
+}
+
 fn history_from_row(r: &Row) -> rusqlite::Result<HistoryRow> {
     let data: String = r.get("data")?;
     let data = serde_json::from_str(&data).map_err(|e| {

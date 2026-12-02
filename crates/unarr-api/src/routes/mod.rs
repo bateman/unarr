@@ -61,7 +61,11 @@ pub fn feed_router(state: &AppState) -> Router<AppState> {
         Personality::Sonarr | Personality::Lidarr => get(feed::calendar),
         Personality::Radarr => get(radarr::feed::calendar),
         // No calendar: `GET /api` alone, with Prowlarr's version.
-        Personality::Prowlarr => return Router::new().route("/api", get(prowlarr::system::api_root)),
+        Personality::Prowlarr => {
+            return Router::new()
+                .route("/api", get(prowlarr::system::api_root))
+                .merge(prowlarr::served_router())
+        }
     };
     // `GET /api`, which the originals answer with the versions they speak.
     Router::new()

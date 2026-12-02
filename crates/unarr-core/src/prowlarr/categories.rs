@@ -148,6 +148,57 @@ pub fn by_id(id: i32) -> Option<IndexerCategory> {
         .map(|(id, n, _)| IndexerCategory::new(*id, n))
 }
 
+/// `NewznabStandardCategory.AllCats`, in its order.
+pub fn all() -> impl Iterator<Item = IndexerCategory> {
+    STANDARD.iter().map(|(id, n, _)| IndexerCategory::new(*id, n))
+}
+
+/// `NewznabStandardCategory.ParentCats`, in its order.
+fn parents() -> impl Iterator<Item = IndexerCategory> {
+    PARENTS.iter().map(|&id| standard_parent(id))
+}
+
+fn name_of(c: &IndexerCategory) -> &str {
+    c.name.as_deref().unwrap_or("")
+}
+
+/// `string.Contains(value, OrdinalIgnoreCase)`.
+fn contains_ignore_case(haystack: &str, needle: &str) -> bool {
+    haystack.to_lowercase().contains(&needle.to_lowercase())
+}
+
+/// The standard category a site's parent category of a `t=caps` answer is
+/// mapped to (`NewznabCapabilitiesProvider.ParseCapabilities`): by name, by
+/// id and a name that holds it, by a parent's name it holds, by id, else
+/// `Other`.
+pub fn map_site_parent(id: i32, name: &str) -> IndexerCategory {
+    parents()
+        .find(|c| name_of(c).eq_ignore_ascii_case(name))
+        .or_else(|| all().find(|c| c.id == id && contains_ignore_case(name_of(c), name)))
+        .or_else(|| parents().find(|c| contains_ignore_case(name, name_of(c))))
+        .or_else(|| parents().find(|c| c.id == id))
+        .unwrap_or_else(|| standard_parent(8000))
+}
+
+/// The standard category a site's subcategory is mapped to, under the
+/// parent [`map_site_parent`] found: `<parent>/<name>`, by id,
+/// `<parent>/Other` (but under `Other`), else `Other/Misc`.
+pub fn map_site_child(parent: &IndexerCategory, id: i32, name: &str) -> IndexerCategory {
+    let wanted = format!("{}/{name}", name_of(parent));
+    all()
+        .find(|c| name_of(c).eq_ignore_ascii_case(&wanted))
+        .or_else(|| all().find(|c| c.id == id))
+        .or_else(|| {
+            (parent.id != 8000)
+                .then(|| {
+                    let other = format!("{}/Other", name_of(parent));
+                    all().find(|c| name_of(c).eq_ignore_ascii_case(&other))
+                })
+                .flatten()
+        })
+        .unwrap_or_else(|| IndexerCategory::new(8010, "Other/Misc"))
+}
+
 fn is_parent(id: i32) -> bool {
     PARENTS.contains(&id)
 }
@@ -204,6 +255,114 @@ impl CapabilitiesCategories {
     /// came.
     pub fn tree(&self) -> &[IndexerCategory] {
         &self.tree
+    }
+
+    /// `GetTorznabCategoryTree(sorted: true)`: the standard categories by
+    /// id, then the site's own by name, each with its subcategories by id.
+    pub fn tree_sorted(&self) -> Vec<IndexerCategory> {
+        let mut tree: Vec<IndexerCategory> = self
+            .tree
+            .iter()
+            .map(|c| {
+                let mut node = c.copy_without_sub_categories();
+                node.sub_categories = c.sub_categories.clone();
+                node.sub_categories.sort_by_key(|s| s.id);
+                node
+            })
+            .collect();
+        let key = |c: &IndexerCategory| {
+            if c.id >= 100_000 {
+                format!("zzz{}", c.name.as_deref().unwrap_or(""))
+            } else {
+                c.id.to_string()
+            }
+        };
+        // `OrderBy` on strings, culture-aware; ids and names compare as text.
+        tree.sort_by(|a, b| crate::collation::compare(&key(a), &key(b)));
+        tree
+    }
+
+    /// `GetTorznabCategoryList`: the tree flattened, each parent followed
+    /// by its subcategories.
+    pub fn flat_list(&self, sorted: bool) -> Vec<IndexerCategory> {
+        let tree = if sorted {
+            self.tree_sorted()
+        } else {
+            self.tree.clone()
+        };
+        let mut out = Vec::new();
+        for c in tree {
+            out.push(c.copy_without_sub_categories());
+            out.extend(c.sub_categories);
+        }
+        out
+    }
+
+    /// `ExpandTorznabQueryCategories`: each category asked for, and the
+    /// subcategories of a parent among them.
+    pub fn expand_query_categories(&self, query: &[i32]) -> Vec<i32> {
+        let mut out: Vec<i32> = Vec::new();
+        for &q in query {
+            out.push(q);
+            if q >= 100_000 {
+                continue;
+            }
+            if let Some(parent) = self.tree.iter().find(|c| c.id == q) {
+                out.extend(parent.sub_categories.iter().map(|c| c.id));
+            }
+        }
+        let mut seen = std::collections::HashSet::new();
+        out.retain(|c| seen.insert(*c));
+        out
+    }
+
+    /// `MapTorznabCapsToTrackers`: the site's categories for those asked.
+    pub fn map_to_trackers(&self, query: &[i32]) -> Vec<String> {
+        let expanded = self.expand_query_categories(query);
+        let mut out: Vec<String> = Vec::new();
+        for (tracker, _, newznab) in &self.mappings {
+            if expanded.contains(newznab) && !out.contains(tracker) {
+                out.push(tracker.clone());
+            }
+        }
+        out
+    }
+
+    /// `MapTrackerCatToNewznab`: the Newznab categories of a site's
+    /// category, a standard one by its name, another by its id alone.
+    pub fn map_tracker_to_newznab(&self, input: &str) -> Vec<IndexerCategory> {
+        if input.trim().is_empty() {
+            return Vec::new();
+        }
+        self.mappings
+            .iter()
+            .filter(|(tracker, _, _)| {
+                !tracker.trim().is_empty() && tracker.to_lowercase() == input.to_lowercase()
+            })
+            .map(|(_, _, id)| {
+                // The standard category itself, a parent with its children.
+                standard_tree()
+                    .into_iter()
+                    .find(|c| c.id == *id)
+                    .or_else(|| by_id(*id))
+                    .unwrap_or(IndexerCategory {
+                        id: *id,
+                        name: None,
+                        description: None,
+                        sub_categories: Vec::new(),
+                    })
+            })
+            .collect()
+    }
+
+    /// `SupportedCategories`: those asked for that the tree holds.
+    pub fn supported(&self, query: &[i32]) -> Vec<i32> {
+        self.tree
+            .iter()
+            .chain(self.tree.iter().flat_map(|c| c.sub_categories.iter()))
+            .filter(|c| query.contains(&c.id))
+            .map(|c| c.id)
+            .collect()
     }
 
     /// `AddTorznabCategoryTree`.
