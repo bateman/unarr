@@ -1,0 +1,43 @@
+{
+ "id": 105,
+ "name": "Unarr Engine Captcha",
+ "implementation": "Cardigann",
+ "configContract": "CardigannSettings",
+ "enable": true,
+ "priority": 25,
+ "appProfileId": 1,
+ "redirect": false,
+ "protocol": "torrent",
+ "privacy": "private",
+ "indexerUrls": [
+  "https://engine.test/captcha/"
+ ],
+ "legacyUrls": [],
+ "tags": [],
+ "fields": [
+  {
+   "name": "definitionFile",
+   "value": "unarr-engine-captcha"
+  },
+  {
+   "name": "baseUrl",
+   "value": "https://engine.test/captcha/"
+  },
+  {
+   "name": "username",
+   "value": "fixture"
+  },
+  {
+   "name": "password",
+   "value": "fixture"
+  },
+  {
+   "name": "baseSettings.limitsUnit",
+   "value": 0
+  },
+  {
+   "name": "torrentBaseSettings.preferMagnetUrl",
+   "value": false
+  }
+ ]
+}

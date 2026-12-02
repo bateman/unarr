@@ -1,0 +1,94 @@
+---
+id: unarr-engine-json
+name: Unarr Engine JSON
+description: "Hand-made for Unarr's tests: the cookie login, JSON rows with an attribute, several per row, an info hash download"
+language: en-US
+type: private
+encoding: UTF-8
+links:
+  - https://engine.test/json/
+
+caps:
+  categorymappings:
+    - {id: "10", cat: Movies/HD, desc: "HD Movies"}
+    - {id: "20", cat: TV/HD, desc: "HD TV"}
+
+  modes:
+    search: [q]
+
+settings:
+  - name: cookie
+    type: text
+    label: Cookie
+  - name: info_cookie
+    type: info_cookie
+    label: About the cookie
+
+login:
+  method: cookie
+  inputs:
+    cookie: "{{ .Config.cookie }}"
+  test:
+    path: api/torrents
+
+download:
+  infohash:
+    hash:
+      selector: span.hash
+    title:
+      selector: h1
+
+search:
+  paths:
+    - path: api/torrents
+      response:
+        type: json
+        noResultsMessage: "No torrents found"
+  inputs:
+    q: "{{ .Keywords }}"
+
+  rows:
+    selector: "data.groups:has(torrents):not(hidden)"
+    attribute: torrents
+    multiple: true
+    count:
+      selector: total
+
+  fields:
+    _group:
+      selector: ..name
+    _id:
+      selector: id
+    title:
+      selector: release
+      filters:
+        - name: prepend
+          args: "{{ .Result._group }} "
+    category:
+      selector: cat
+    details:
+      text: "torrent/{{ .Result._id }}"
+    download:
+      text: "torrent/{{ .Result._id }}"
+    size:
+      selector: size
+    date:
+      selector: added
+    seeders:
+      selector: stats.seeders
+    leechers:
+      selector: stats.leechers
+    genre:
+      selector: ..genres
+    description:
+      text: "{\"tags\":[\"HDR\",\"DV\"]}"
+      filters:
+        - name: jsonjoinarray
+          args: ["$.tags", "|"]
+    downloadvolumefactor:
+      selector: freeleech
+      case:
+        "True": 0
+        "*": 1
+    uploadvolumefactor:
+      text: 1

@@ -1,0 +1,59 @@
+---
+id: unarr-engine-captcha
+name: Unarr Engine Captcha
+description: "Hand-made for Unarr's tests: a form login that shows a captcha"
+language: en-US
+type: private
+encoding: UTF-8
+links:
+  - https://engine.test/captcha/
+
+caps:
+  categories:
+    1: Other
+  modes:
+    search: [q]
+
+settings:
+  - name: username
+    type: text
+    label: Username
+  - name: password
+    type: password
+    label: Password
+
+login:
+  path: login.php
+  method: form
+  inputs:
+    u: "{{ .Config.username }}"
+    p: "{{ .Config.password }}"
+  captcha:
+    type: image
+    selector: img#captcha
+    input: code
+  test:
+    path: index.php
+    selector: a#logout
+
+search:
+  paths:
+    - path: index.php
+  inputs:
+    q: "{{ .Keywords }}"
+  rows:
+    selector: ul.results > li
+  fields:
+    title:
+      selector: a
+    download:
+      selector: a
+      attribute: href
+    size:
+      text: "1 GB"
+    category:
+      text: 1
+    seeders:
+      text: 1
+    leechers:
+      text: 0

@@ -1,0 +1,598 @@
+{
+  "body": [
+    {
+      "age": 2,
+      "ageHours": 53.72799749516667,
+      "ageMinutes": 3223.6798504,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 112696,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/101/download?apikey=0123456789abcdef0123456789abcdef&link=Y21vMzRJWE91R210bEJBb0dadnNFT0ZXMWkwNzZUaG5pVXNBRXEzUWIzNi82ZlVYOElwZzdKMGZrNEtmMzFIeUY1YzVnc2xYTHdNVVdTQmhZN2E4eGc9PQ&file=Nightmare+Alley+%26+Friends+2021+1080p",
+      "fileName": "Nightmare Alley & Friends 2021 1080p.torrent",
+      "guid": "https://engine.test/xml/download.php?id=11",
+      "imdbId": 7740496,
+      "indexer": "Unarr Engine XML",
+      "indexerFlags": [
+        "internal"
+      ],
+      "indexerId": 101,
+      "infoUrl": "https://engine.test/xml/details.php?id=11",
+      "leechers": 37,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T18:00:00Z",
+      "seeders": 412,
+      "size": 2287070085,
+      "sortTitle": "nightmare alley friends 2021 1080p",
+      "title": "Nightmare Alley & Friends 2021 1080p",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 87.22799989525,
+      "ageMinutes": 5233.679993728333,
+      "categories": [
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 103583,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/101/download?apikey=0123456789abcdef0123456789abcdef&link=UllScGNyd1BaakhQT3VQYXBreERVck0zZjd0VVNXa3NycC90OUZkbi8xR0dyblVzOERWVVdFeFdDamJDUGU5YW9mRHlDdnVWOXlBSEp1RDlxR2F3YWc9PQ&file=The+Pitt+S01E02+1080p",
+      "fileName": "The Pitt S01E02 1080p.torrent",
+      "guid": "https://engine.test/xml/download.php?id=12",
+      "imdbId": 0,
+      "indexer": "Unarr Engine XML",
+      "indexerFlags": [],
+      "indexerId": 101,
+      "infoUrl": "https://engine.test/xml/details.php?id=12",
+      "leechers": 120,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T08:30:00Z",
+      "seeders": 980,
+      "size": 1610612736,
+      "sortTitle": "pitt s01e02 1080p",
+      "title": "The Pitt S01E02 1080p",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 71.72799991022222,
+      "ageMinutes": 4303.679994615,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/102/download?apikey=0123456789abcdef0123456789abcdef&link=NlpBWU10NDhHL2dYc3lmWlRLenVIbE55Yy9rSzZ3cEw2RlN5bnEwVmZ4NUU0U1VXRzV6WXdUMytpVHl5OVNLYnhCOGxGeVYrQWY2VlZ3a0FYemlXdVE9PQ&file=Nightmare+Alley+2021+1080p+BluRay+x264",
+      "fileName": "Nightmare Alley 2021 1080p BluRay x264.torrent",
+      "grabs": 1024,
+      "guid": "https://engine.test/post/download.php?id=21",
+      "imdbId": 0,
+      "indexer": "Unarr Engine Post",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 102,
+      "infoUrl": "https://engine.test/post/details.php?id=21",
+      "leechers": 37,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T00:00:00Z",
+      "seeders": 412,
+      "size": 2287070085,
+      "sortTitle": "nightmare alley 2021 1080p bluray x264",
+      "title": "Nightmare Alley 2021 1080p BluRay x264",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 4,
+      "ageHours": 119.72799991577777,
+      "ageMinutes": 7183.679994948333,
+      "categories": [
+        {
+          "id": 3000,
+          "name": "Audio",
+          "subCategories": [
+            {
+              "id": 3010,
+              "name": "Audio/MP3",
+              "subCategories": []
+            },
+            {
+              "id": 3020,
+              "name": "Audio/Video",
+              "subCategories": []
+            },
+            {
+              "id": 3030,
+              "name": "Audio/Audiobook",
+              "subCategories": []
+            },
+            {
+              "id": 3040,
+              "name": "Audio/Lossless",
+              "subCategories": []
+            },
+            {
+              "id": 3050,
+              "name": "Audio/Other",
+              "subCategories": []
+            },
+            {
+              "id": 3060,
+              "name": "Audio/Foreign",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/102/download?apikey=0123456789abcdef0123456789abcdef&link=NWJ0VzBKMkNMVTBsT29leGNnQ25XbURRbXVlU1Nlck83YWIvTkNVZm9LZmVwSkcwc1Z0U29Vb0tBWTQvd2YvRkc2U2VKOVBqcCtsa2o4SExCeWxXTXc9PQ&file=Daft+Punk%3A+Discovery%3F+(2001)+FLAC",
+      "fileName": "Daft Punk: Discovery? (2001) FLAC.torrent",
+      "grabs": 88,
+      "guid": "https://engine.test/post/download.php?id=22",
+      "imdbId": 0,
+      "indexer": "Unarr Engine Post",
+      "indexerFlags": [
+        "halfleech"
+      ],
+      "indexerId": 102,
+      "infoUrl": "https://engine.test/post/details.php?id=22",
+      "leechers": 4,
+      "protocol": "torrent",
+      "publishDate": "2026-11-28T00:00:00Z",
+      "seeders": 55,
+      "size": 432537600,
+      "sortTitle": "daft punk discovery 2001 flac",
+      "title": "Daft Punk: Discovery? (2001) FLAC",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 95.72799992013888,
+      "ageMinutes": 5743.67999521,
+      "categories": [
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/102/download?apikey=0123456789abcdef0123456789abcdef&link=ZDRZKzd4MHdEeFFMSHFSSEYzSDVRSmxXS1hVWThBT3QrMW5zcGgvN0xjdmtSeTUrbUdkRDNodlVrSHhXOHBLWDlKb09VWVZOWm41d2RGVC9NL1pnMmc9PQ&file=The+Pitt+S01E02+1080p+WEB+H264",
+      "fileName": "The Pitt S01E02 1080p WEB H264.torrent",
+      "grabs": 3000,
+      "guid": "https://engine.test/post/download.php?id=31",
+      "imdbId": 0,
+      "indexer": "Unarr Engine Post",
+      "indexerFlags": [],
+      "indexerId": 102,
+      "infoUrl": "https://engine.test/post/details.php?id=31",
+      "leechers": 120,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T00:00:00Z",
+      "seeders": 980,
+      "size": 1589137899,
+      "sortTitle": "pitt s01e02 1080p web h264",
+      "title": "The Pitt S01E02 1080p WEB H264",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 53.727999925,
+      "ageMinutes": 3223.6799955,
+      "categories": [
+        {
+          "id": 2040,
+          "name": "Movies/HD",
+          "subCategories": []
+        },
+        {
+          "id": 100010,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/103/download?apikey=0123456789abcdef0123456789abcdef&link=M21salpsMW1YWVJUYjVSODVwZmVERDRka2UzZ2ZQMy9BMy9memdGY0U0NzdYTS9WaUcrZWRXZVoxQUVDbmNkVk5rYkdXR2QxM3FOdDZoU2tLM2I0Unc9PQ&file=Nightmare+Alley+2021+1080p+BluRay+x264",
+      "fileName": "Nightmare Alley 2021 1080p BluRay x264.torrent",
+      "guid": "https://engine.test/json/api/torrent/501",
+      "imdbId": 0,
+      "indexer": "Unarr Engine JSON",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 103,
+      "infoUrl": "https://engine.test/json/api/torrent/501",
+      "leechers": 37,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T18:00:00Z",
+      "seeders": 412,
+      "size": 2287070085,
+      "sortTitle": "nightmare alley 2021 1080p bluray x264",
+      "title": "Nightmare Alley 2021 1080p BluRay x264",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 1,
+      "ageHours": 41.46966659705556,
+      "ageMinutes": 2488.179995825,
+      "categories": [
+        {
+          "id": 2040,
+          "name": "Movies/HD",
+          "subCategories": []
+        },
+        {
+          "id": 100010,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/103/download?apikey=0123456789abcdef0123456789abcdef&link=emt5bW9QZEtwRkhTVTk1TDNNQ0hHSDFTcG00T2x6NFJ4ZzdaZUt2aGoxRHowclR3TWtIQjkyWGVVaCs0aXFjSTlSaVhVaGkvaUw1eklvL0ROeWtod2c9PQ&file=Nightmare+Alley+2021+2160p+WEB-DL",
+      "fileName": "Nightmare Alley 2021 2160p WEB-DL.torrent",
+      "guid": "https://engine.test/json/api/torrent/502",
+      "imdbId": 0,
+      "indexer": "Unarr Engine JSON",
+      "indexerFlags": [],
+      "indexerId": 103,
+      "infoUrl": "https://engine.test/json/api/torrent/502",
+      "leechers": 9,
+      "protocol": "torrent",
+      "publishDate": "2026-12-01T06:15:30Z",
+      "seeders": 85,
+      "size": 16106127360,
+      "sortTitle": "nightmare alley 2021 2160p web dl",
+      "title": "Nightmare Alley 2021 2160p WEB-DL",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 87.22799993447222,
+      "ageMinutes": 5233.679996068333,
+      "categories": [
+        {
+          "id": 5040,
+          "name": "TV/HD",
+          "subCategories": []
+        },
+        {
+          "id": 100020,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/103/download?apikey=0123456789abcdef0123456789abcdef&link=UGNiMGt4elZEMjdNWnJDejBIUFBlWGoyYW9iRzJNR0tuR2t3K25MK2tVOFdLZDVyS2JkRzg5WFpHTzlhZHhjSms1ZUhJQnN3T3JRSGRjbU5jNzNEQ2c9PQ&file=The+Pitt+S01E02+1080p+WEB",
+      "fileName": "The Pitt S01E02 1080p WEB.torrent",
+      "guid": "https://engine.test/json/api/torrent/601",
+      "imdbId": 0,
+      "indexer": "Unarr Engine JSON",
+      "indexerFlags": [],
+      "indexerId": 103,
+      "infoUrl": "https://engine.test/json/api/torrent/601",
+      "leechers": 120,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T08:30:00Z",
+      "seeders": 980,
+      "size": 1589137899,
+      "sortTitle": "pitt s01e02 1080p web",
+      "title": "The Pitt S01E02 1080p WEB",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 48.00077771647222,
+      "ageMinutes": 2880.04666299,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/104/download?apikey=0123456789abcdef0123456789abcdef&link=Y2xKN1hyY0QyeWN2VG16dkYrcWc2cUROaFRIa1pmREVyTEdSc1N2dXBBM0cwTitzNU5TdEdwbklrVUtOUTl6ZjZ0MlhYNG1RaEVGM1ZpcHUveGlMOEE9PQ&file=Ubuntu+24.04.1+Desktop+amd64",
+      "fileName": "Ubuntu 24.04.1 Desktop amd64.torrent",
+      "guid": "https://engine.test/form/dl/71.torrent",
+      "imdbId": 0,
+      "indexer": "Unarr Engine Form",
+      "indexerFlags": [],
+      "indexerId": 104,
+      "infoUrl": "https://engine.test/form/dl/71.torrent",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T23:43:38Z",
+      "seeders": 1,
+      "size": 1073741824,
+      "sortTitle": "ubuntu 24 04 1 desktop amd64",
+      "title": "Ubuntu 24.04.1 Desktop amd64",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 21,
+      "ageHours": 504.00077772313887,
+      "ageMinutes": 30240.046663403333,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/104/download?apikey=0123456789abcdef0123456789abcdef&link=c0pyLzU4dStwYlBrNWdvWElUTi9VMVN1QVNtSmc4MVFvbjVvWk1aYWx0ZDBHSVVvV2ZkM1c4Z09MUDhBVXFOZzlocmxoVk0xeVBHT3RSRnB3d1BBWHc9PQ&file=Debian+13+netinst",
+      "fileName": "Debian 13 netinst.torrent",
+      "guid": "https://engine.test/form/dl/72.torrent",
+      "imdbId": 0,
+      "indexer": "Unarr Engine Form",
+      "indexerFlags": [],
+      "indexerId": 104,
+      "infoUrl": "https://engine.test/form/dl/72.torrent",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-11T23:43:38Z",
+      "seeders": 1,
+      "size": 1073741824,
+      "sortTitle": "debian 13 netinst",
+      "title": "Debian 13 netinst",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-02T23:43:40Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=Nightmare&type=search&indexerIds=101&indexerIds=102&indexerIds=103&indexerIds=104&limit=100&offset=0"
+  },
+  "status": 200
+}

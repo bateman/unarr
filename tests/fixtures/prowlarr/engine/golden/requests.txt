@@ -1,0 +1,25 @@
+# The engine suite of milestone 5c: the features of the Cardigann engine
+# no definition of the maintainer's list uses, on the hand-made
+# definitions of engine/definitions and their pages on engine.test
+# (trackers/routes.json). Recorded with GOLDEN_SETUP=engine/setup.sh.
+engine-caps-xml GET /101/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+engine-xml-rss GET /101/api?t=search&apikey=0123456789abcdef0123456789abcdef
+engine-post-rss GET /102/api?t=search&apikey=0123456789abcdef0123456789abcdef
+engine-json-rss GET /103/api?t=search&apikey=0123456789abcdef0123456789abcdef
+engine-form-rss GET /104/api?t=search&apikey=0123456789abcdef0123456789abcdef
+engine-captcha-rss GET /105/api?t=search&apikey=0123456789abcdef0123456789abcdef
+engine-xml-movie GET /101/api?t=movie&imdbid=tt7740496&apikey=0123456789abcdef0123456789abcdef
+engine-post-search GET /102/api?t=search&q=night.alley.&apikey=0123456789abcdef0123456789abcdef
+engine-post-tv GET /102/api?t=tvsearch&cat=5000&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+engine-json-search GET /103/api?t=search&q=Nightmare&apikey=0123456789abcdef0123456789abcdef
+engine-json-no-results GET /103/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+engine-search GET /api/v1/search?query=Nightmare&type=search&indexerIds=101&indexerIds=102&indexerIds=103&indexerIds=104&limit=100&offset=0
+engine-download-xml GET /101/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMWlOMVFtRWd4SDNtaFlGUHg1eVJlN3lvWVh5T2xEQU1ua2krd2hjZXFsWllYNGlFcElCbkM0R3hLZGFCOVRLUWc9PQ&file=Nightmare
+engine-download-post GET /102/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMWlOMVFtRWd4SDNtaFlGUHg1eVJlNEwwc3N4ZSt6MHhDV3pDSFF2ZkhYdmxOT1pMSkdrV3BpSUpiZzNBT255VlE9PQ&file=Nightmare
+engine-download-json GET /103/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMWlOMVFtRWd4SDNtaFlGUHg1eVJlNzFtQ2UrclNSVDZmZXEzY2JRa0NjOEw3OUNvZzBBa1ZrQ2kwN3cvTm96cVE9PQ&file=Nightmare
+engine-download-form GET /104/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMWlOMVFtRWd4SDNtaFlGUHg1eVJlNG1PS28ySG5Ga1V0elZvVndGVURsZWxzVGVBMVVLODhGbHZsNVh5Skcyc0E9PQ&file=Ubuntu
+engine-captcha-action POST /api/v1/indexer/action/checkCaptcha bodies/engine-captcha.json
+engine-test-form POST /api/v1/indexer/test bodies/engine-form.json
+sleep 2
+engine-indexerstatus GET /api/v1/indexerstatus
+engine-history GET /api/v1/history?page=1&pageSize=50&sortKey=date&sortDirection=descending&indexerIds=101&indexerIds=102&indexerIds=103&indexerIds=104&indexerIds=105

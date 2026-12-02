@@ -518,6 +518,7 @@ pub async fn action(
                 Ok(Some(c)) => {
                     use base64::Engine as _;
                     Ok(Json(json!({ "captchaRequest": {
+                        "type": "image",
                         "contentType": c.content_type,
                         "imageData": base64::engine::general_purpose::STANDARD.encode(&c.image),
                     }})))

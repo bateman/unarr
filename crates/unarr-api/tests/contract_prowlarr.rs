@@ -76,14 +76,18 @@ fn mode(name: &str) -> Mode {
         // them (`DirectoryInfo.GetFiles`), which no other folder repeats.
         "indexer-schema" => Mode::Multiset(&[]),
         // The searches' rows: their clock, their ids and their timings.
-        "history-after-5b" | "history-after-5c" => Mode::Multiset(&["id", "date", "elapsedTime"]),
+        "history-after-5b" | "history-after-5c" | "engine-history" => {
+            Mode::Multiset(&["id", "date", "elapsedTime"])
+        }
         "history-indexer-after-5b" => Mode::Exact(&["id", "date", "elapsedTime"]),
         // Response times are the machine's.
         "indexerstats-after-5b" | "indexerstats-after-5c" => {
             Mode::Exact(&["averageResponseTime", "averageGrabResponseTime"])
         }
         // A release's age is counted to the millisecond.
-        n if n.starts_with("search") => Mode::Exact(&["ageHours", "ageMinutes", "description", "traceId"]),
+        n if n.starts_with("search") || n.starts_with("engine-search") => {
+            Mode::Exact(&["ageHours", "ageMinutes", "description", "traceId"])
+        }
         n if n.starts_with("download-") => Mode::Exact(&["description"]),
         // The commands' clocks, ids and progress are the run's.
         n if n.starts_with("command-") => Mode::Exact(&[
@@ -121,10 +125,18 @@ fn readable(name: &str, body: &Value) -> Value {
     if RELATIVE_DATES.iter().any(|s| name.contains(s)) {
         body = blank_relative_dates(&body);
     }
+    // A back-off ends at the run's clock.
+    if let Value::String(text) = &body {
+        if let Some((head, rest)) = text.split_once("is disabled till ") {
+            if let Some((_, tail)) = rest.split_once(" due to") {
+                body = Value::String(format!("{head}is disabled till <time> due to{tail}"));
+            }
+        }
+    }
     match name {
         // Concurrent searches write their rows in any order, with their
         // own clocks and ids.
-        "history-after-5b" | "history-after-5c" => body["records"].clone(),
+        "history-after-5b" | "history-after-5c" | "engine-history" => body["records"].clone(),
         // The indexer proxies' check: FlareSolverr is milestone 5c's,
         // the other proxies 5e's. The original's FlareSolverr proxy, on
         // the LAN, fails it.
@@ -152,6 +164,9 @@ const RELATIVE_DATES: &[&str] = &[
     "-ilcorsaroblu",
     "search-cardigann",
     "history-after-5c",
+    "engine-form",
+    "engine-search",
+    "engine-history",
 ];
 
 fn blank_relative_dates(v: &Value) -> Value {
@@ -213,7 +228,7 @@ fn fixture_dir() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/prowlarr")
 }
 
-fn build_state(root: &Path) -> AppState {
+fn build_state(root: &Path, engine: bool) -> AppState {
     let dir = fixture_dir();
     let db = Db::open_in_memory_for(Personality::Prowlarr).expect("in-memory db");
     // The copy the recording ran on: the download clients at the mock.
@@ -224,6 +239,21 @@ fn build_state(root: &Path) -> AppState {
     rusqlite::Connection::open(&copy)
         .and_then(|c| c.execute_batch(&setup))
         .expect("setup.sql applied");
+    // The engine suite: its indexers, its definitions in Custom.
+    if engine {
+        let setup = std::fs::read_to_string(dir.join("engine/setup.sql")).expect("engine/setup.sql");
+        rusqlite::Connection::open(&copy)
+            .and_then(|c| c.execute_batch(&setup))
+            .expect("engine/setup.sql applied");
+        let custom = root.join("appdata/Definitions/Custom");
+        std::fs::create_dir_all(&custom).expect("Definitions/Custom");
+        for e in std::fs::read_dir(dir.join("engine/definitions"))
+            .expect("engine/definitions")
+            .flatten()
+        {
+            std::fs::copy(e.path(), custom.join(e.file_name())).expect("a definition copied");
+        }
+    }
     unarr_import::prowlarr::import(&copy, &db).expect("import fixture");
     let host = unarr_import::config_xml::read(&dir.join("config.xml"), Personality::Prowlarr.default_port())
         .expect("config.xml");
@@ -301,9 +331,25 @@ async fn send(app: &axum::Router, g: &Golden, session: &str) -> (StatusCode, Val
 
 #[tokio::test]
 async fn prowlarr_golden_responses_match() {
-    let root = std::env::temp_dir().join(format!("unarr-prowlarr-contract-{}", std::process::id()));
-    let state = build_state(&root);
-    let goldens = load_goldens(&fixture_dir().join("golden"));
+    // The main list, then the engine suite on a copy of its own; one after
+    // the other, as both need the mock's port.
+    let (mut failures, mut checked) = replay(false).await;
+    let (more, count) = replay(true).await;
+    failures.extend(more);
+    checked += count;
+    assert!(
+        failures.is_empty(),
+        "{} of {checked} Prowlarr goldens differ:\n{}",
+        failures.len(),
+        failures.join("\n")
+    );
+}
+
+async fn replay(engine: bool) -> (Vec<String>, usize) {
+    let suite = if engine { "engine" } else { "main" };
+    let root = std::env::temp_dir().join(format!("unarr-prowlarr-contract-{}-{suite}", std::process::id()));
+    let state = build_state(&root, engine);
+    let goldens = load_goldens(&fixture_dir().join(if engine { "engine/golden" } else { "golden" }));
     // The recorder marks every scheduled task as just run before it starts
     // (scripts/prowlarr-fixture.sh), so that nothing scheduled runs while
     // it records; the replay starts the same way.
@@ -411,10 +457,5 @@ async fn prowlarr_golden_responses_match() {
     }
     drop(mock);
     let _ = std::fs::remove_dir_all(&root);
-    assert!(
-        failures.is_empty(),
-        "{} of {checked} Prowlarr goldens differ:\n{}",
-        failures.len(),
-        failures.join("\n")
-    );
+    (failures, checked)
 }

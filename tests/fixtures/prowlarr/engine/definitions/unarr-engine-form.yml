@@ -1,0 +1,74 @@
+---
+id: unarr-engine-form
+name: Unarr Engine Form
+description: "Hand-made for Unarr's tests: a form login by selectors, with selector inputs and a submit path"
+language: en-US
+type: private
+encoding: UTF-8
+links:
+  - https://engine.test/form/
+
+caps:
+  categories:
+    1: Other
+  modes:
+    search: [q]
+
+settings:
+  - name: username
+    type: text
+    label: Username
+  - name: password
+    type: password
+    label: Password
+
+login:
+  path: login.php
+  method: form
+  form: form#login
+  selectors: true
+  submitpath: dologin.php
+  inputs:
+    input[name="u"]: "{{ .Config.username }}"
+    input[name="p"]: "{{ .Config.password }}"
+  selectorinputs:
+    token:
+      selector: input[name="csrf"]
+      attribute: value
+  getselectorinputs:
+    stamp:
+      selector: span#stamp
+  error:
+    - selector: p.error
+  test:
+    path: index.php
+    selector: a#logout
+
+search:
+  paths:
+    - path: index.php
+  inputs:
+    q: "{{ .Keywords }}"
+  rows:
+    selector: ul.results > li
+  fields:
+    title:
+      selector: a
+    details:
+      selector: a
+      attribute: href
+    download:
+      selector: a
+      attribute: href
+    size:
+      text: "1 GB"
+    category:
+      text: 1
+    seeders:
+      text: 1
+    leechers:
+      text: 0
+    date:
+      selector: span.added
+      filters:
+        - name: reltime

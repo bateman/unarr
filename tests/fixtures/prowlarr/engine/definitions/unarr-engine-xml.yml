@@ -1,0 +1,99 @@
+---
+id: unarr-engine-xml
+name: Unarr Engine XML
+description: "Hand-made for Unarr's tests: XML answers, the get login, a request before the download"
+language: en-US
+type: private
+encoding: UTF-8
+links:
+  - https://engine.test/xml/
+
+caps:
+  categorymappings:
+    - {id: movies, cat: Movies, desc: "Movies"}
+    - {id: tv, cat: TV, desc: "TV"}
+    - {id: music, cat: Audio, desc: "Music"}
+
+  modes:
+    search: [q]
+    tv-search: [q, season, ep]
+    movie-search: [q, imdbid]
+
+settings:
+  - name: username
+    type: text
+    label: Username
+  - name: password
+    type: password
+    label: Password
+
+login:
+  path: login.php
+  method: get
+  inputs:
+    user: "{{ .Config.username }}"
+    pass: "{{ .Config.password }}"
+  error:
+    - selector: div.error
+
+download:
+  before:
+    path: thanks.php
+    method: post
+    inputs:
+      id: "{{ .DownloadUri.Query.id }}"
+  selectors:
+    - selector: a.real
+      attribute: href
+      usebeforeresponse: true
+
+search:
+  paths:
+    - path: rss.php
+      response:
+        type: xml
+  inputs:
+    q: "{{ .Keywords }}"
+    imdb: "{{ .Query.IMDBID }}"
+    cats: "{{ join .Categories \",\" }}"
+  preprocessingfilters:
+    - name: replace
+      args: ["<junk/>", ""]
+
+  rows:
+    selector: item
+
+  fields:
+    title:
+      selector: title
+      filters:
+        - name: htmldecode
+    details:
+      selector: comments
+    download:
+      selector: link
+      filters:
+        - name: urldecode
+    category:
+      selector: category
+    size:
+      selector: size
+    date:
+      selector: pubDate
+      filters:
+        - name: fuzzytime
+    seeders:
+      selector: seeders
+    leechers:
+      selector: peers
+    description:
+      selector: description
+      filters:
+        - name: base64decode
+    imdbid:
+      selector: imdb
+      optional: true
+    downloadvolumefactor:
+      text: 1
+    uploadvolumefactor:
+      text: 1

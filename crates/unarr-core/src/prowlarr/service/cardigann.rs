@@ -272,7 +272,13 @@ impl Service {
         let rate = Self::rate_of(engine);
         let ctx = Self::context(indexer, rate);
         let mut request = search.request.clone();
-        if let Some(cookies) = self.stored_cookies(indexer.id, now).await {
+        // `Cardigann.GetCookies`: a definition's `cookie` setting, else the
+        // cookies the indexer keeps.
+        let cookies = match engine.settings.extra.get("cookie").and_then(|v| v.as_str()) {
+            Some(c) => Some(cookie_header_to_pairs(c)),
+            None => self.stored_cookies(indexer.id, now).await,
+        };
+        if let Some(cookies) = cookies {
             request.set_cookies(&cookies);
         }
         request.suppress_http_error = true;
