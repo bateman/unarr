@@ -7,14 +7,14 @@
  "originalLanguage": "eng",
  "language": "eng",
  "firstAired": "2025-01-09",
- "lastAired": "2026-04-16",
+ "lastAired": "2027-04-15",
  "tvMazeId": 75632,
  "tmdbId": 250307,
  "imdbId": "tt31938062",
  "malIds": [],
  "anidbIds": [],
  "aniListIds": [],
- "lastUpdated": "2026-11-03T16:47:58Z",
+ "lastUpdated": "2026-11-26T12:54:06Z",
  "status": "Continuing",
  "runtime": 48,
  "timeOfDay": {
@@ -26,8 +26,9 @@
  "genres": [
   "Drama"
  ],
+ "contentRating": "TV-MA",
  "rating": {
-  "count": 179144,
+  "count": 181006,
   "value": "8.9"
  },
  "actors": [
@@ -172,6 +173,9 @@
      "url": "https://artworks.thetvdb.com/banners/v4/season/2199878/posters/694b10d733447.jpg"
     }
    ]
+  },
+  {
+   "seasonNumber": 3
   }
  ],
  "episodes": [
@@ -566,6 +570,142 @@
    "finaleType": "season",
    "overview": "Al-Hashimi reveals details from her medical history, forcing Robby to face an ethical dilemma as he prepares to leave for his sabbatical. Note: Credit scene",
    "image": "https://artworks.thetvdb.com/banners/v4/episode/11532949/screencap/69e18651637ca.jpg"
+  },
+  {
+   "tvdbShowId": 448176,
+   "tvdbId": 12108865,
+   "seasonNumber": 3,
+   "episodeNumber": 1,
+   "title": "TBA",
+   "airDate": "2027-01-07",
+   "airDateUtc": "2027-01-08T02:00:00Z"
+  },
+  {
+   "tvdbShowId": 448176,
+   "tvdbId": 12109906,
+   "seasonNumber": 3,
+   "episodeNumber": 2,
+   "title": "TBA",
+   "airDate": "2027-01-14",
+   "airDateUtc": "2027-01-15T02:00:00Z"
+  },
+  {
+   "tvdbShowId": 448176,
+   "tvdbId": 12109907,
+   "seasonNumber": 3,
+   "episodeNumber": 3,
+   "title": "TBA",
+   "airDate": "2027-01-21",
+   "airDateUtc": "2027-01-22T02:00:00Z"
+  },
+  {
+   "tvdbShowId": 448176,
+   "tvdbId": 12109908,
+   "seasonNumber": 3,
+   "episodeNumber": 4,
+   "title": "TBA",
+   "airDate": "2027-01-28",
+   "airDateUtc": "2027-01-29T02:00:00Z"
+  },
+  {
+   "tvdbShowId": 448176,
+   "tvdbId": 12109909,
+   "seasonNumber": 3,
+   "episodeNumber": 5,
+   "title": "TBA",
+   "airDate": "2027-02-04",
+   "airDateUtc": "2027-02-05T02:00:00Z"
+  },
+  {
+   "tvdbShowId": 448176,
+   "tvdbId": 12109910,
+   "seasonNumber": 3,
+   "episodeNumber": 6,
+   "title": "TBA",
+   "airDate": "2027-02-11",
+   "airDateUtc": "2027-02-12T02:00:00Z"
+  },
+  {
+   "tvdbShowId": 448176,
+   "tvdbId": 12109911,
+   "seasonNumber": 3,
+   "episodeNumber": 7,
+   "title": "TBA",
+   "airDate": "2027-02-18",
+   "airDateUtc": "2027-02-19T02:00:00Z"
+  },
+  {
+   "tvdbShowId": 448176,
+   "tvdbId": 12109912,
+   "seasonNumber": 3,
+   "episodeNumber": 8,
+   "title": "TBA",
+   "airDate": "2027-02-25",
+   "airDateUtc": "2027-02-26T02:00:00Z"
+  },
+  {
+   "tvdbShowId": 448176,
+   "tvdbId": 12109913,
+   "seasonNumber": 3,
+   "episodeNumber": 9,
+   "title": "TBA",
+   "airDate": "2027-03-04",
+   "airDateUtc": "2027-03-05T02:00:00Z"
+  },
+  {
+   "tvdbShowId": 448176,
+   "tvdbId": 12109914,
+   "seasonNumber": 3,
+   "episodeNumber": 10,
+   "title": "TBA",
+   "airDate": "2027-03-11",
+   "airDateUtc": "2027-03-12T02:00:00Z"
+  },
+  {
+   "tvdbShowId": 448176,
+   "tvdbId": 12109915,
+   "seasonNumber": 3,
+   "episodeNumber": 11,
+   "title": "TBA",
+   "airDate": "2027-03-18",
+   "airDateUtc": "2027-03-19T01:00:00Z"
+  },
+  {
+   "tvdbShowId": 448176,
+   "tvdbId": 12109916,
+   "seasonNumber": 3,
+   "episodeNumber": 12,
+   "title": "TBA",
+   "airDate": "2027-03-25",
+   "airDateUtc": "2027-03-26T01:00:00Z"
+  },
+  {
+   "tvdbShowId": 448176,
+   "tvdbId": 12109917,
+   "seasonNumber": 3,
+   "episodeNumber": 13,
+   "title": "TBA",
+   "airDate": "2027-04-01",
+   "airDateUtc": "2027-04-02T01:00:00Z"
+  },
+  {
+   "tvdbShowId": 448176,
+   "tvdbId": 12109918,
+   "seasonNumber": 3,
+   "episodeNumber": 14,
+   "title": "TBA",
+   "airDate": "2027-04-08",
+   "airDateUtc": "2027-04-09T01:00:00Z"
+  },
+  {
+   "tvdbShowId": 448176,
+   "tvdbId": 12109919,
+   "seasonNumber": 3,
+   "episodeNumber": 15,
+   "title": "TBA",
+   "airDate": "2027-04-15",
+   "airDateUtc": "2027-04-16T01:00:00Z",
+   "finaleType": "season"
   }
  ]
 }
