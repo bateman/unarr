@@ -207,7 +207,6 @@ const RELEASE_CACHE_TTL: chrono::Duration = chrono::Duration::minutes(30);
 pub struct AppState(Arc<Inner>);
 
 impl AppState {
-    /// Prowlarr's indexer definitions.
     /// Prowlarr's indexer layer, on this personality's database and HTTP
     /// clients.
     pub fn prowlarr(&self) -> &Arc<unarr_core::prowlarr::service::Service> {
@@ -220,6 +219,7 @@ impl AppState {
         })
     }
 
+    /// Prowlarr's indexer definitions.
     pub fn prowlarr_definitions(&self) -> crate::prowlarr::Catalogue {
         self.0
             .prowlarr

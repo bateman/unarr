@@ -821,6 +821,24 @@ class Handler(http.server.BaseHTTPRequestHandler):
             )
         if mode == "fullstatus":
             return self.json({"status": {"completedir": dl("/complete")}}, "sabnzbd/fullstatus")
+        if mode == "addurl":
+            # By link (Prowlarr's redirect grabs): SABnzbd fetches it and
+            # names the item after the file.
+            link = q.get("name", "")
+            if not link.startswith(("http://", "https://")):
+                return self.json({"status": False, "error": "no url"}, "sabnzbd/addurl-empty")
+            file = re.split(r"[?#]", link)[0].rsplit("/", 1)[-1]
+            item = {
+                "id": f"SABnzbd_nzo_mock{STATE.next_seq()}",
+                "title": file[:-4] if file.lower().endswith(".nzb") else file,
+                "category": q.get("cat") or "*",
+                "priority": int(q.get("priority", "-100")),
+                "size": ITEM_SIZE,
+                "done": 0,
+                "state": "downloading",
+            }
+            STATE.sab.append(item)
+            return self.json({"status": True, "nzo_ids": [item["id"]]}, "sabnzbd/addurl")
         if mode == "addfile":
             parts = parse_multipart(body, self.headers.get("Content-Type", ""))
             filename, data = parts.get("name", (None, b""))

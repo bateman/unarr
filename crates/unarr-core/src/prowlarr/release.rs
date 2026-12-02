@@ -786,6 +786,39 @@ mod tests {
     use super::*;
 
     #[test]
+    fn markup_in_a_release_is_escaped_in_the_served_xml() {
+        let title = "The <Pitt> & Co ]]> \"S01\" 'E01'";
+        let link = "https://indexer.example/get?id=1&apikey=k&name=<x>";
+        let mut r = Release::new(Protocol::Usenet);
+        r.title = Some(title.into());
+        r.description = Some("a ]]> b <![CDATA[ c".into());
+        r.download_url = Some(link.into());
+        r.artist = Some("AC/DC & <friends>".into());
+        let xml = to_xml(&[r], Protocol::Usenet, false, Utc::now());
+        let doc = roxmltree::Document::parse(&xml).expect("well-formed XML");
+        let item = doc
+            .descendants()
+            .find(|n| n.has_tag_name("item"))
+            .expect("the item");
+        let text = |name: &str| {
+            item.children()
+                .find(|n| n.has_tag_name(name))
+                .and_then(|n| n.text())
+                .map(str::to_string)
+        };
+        assert_eq!(text("title").as_deref(), Some(title));
+        assert_eq!(text("description").as_deref(), Some("a ]]> b <![CDATA[ c"));
+        assert_eq!(text("link").as_deref(), Some(link));
+        let enclosure = item.children().find(|n| n.has_tag_name("enclosure")).unwrap();
+        assert_eq!(enclosure.attribute("url"), Some(link));
+        let artist = item
+            .children()
+            .find(|n| n.attribute("name") == Some("artist"))
+            .and_then(|n| n.attribute("value"));
+        assert_eq!(artist, Some("AC/DC & <friends>"));
+    }
+
+    #[test]
     fn a_comments_link_loses_its_anchor_for_the_info_url() {
         assert_eq!(
             trim_end_comments("http://x/details/1#comments"),

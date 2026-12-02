@@ -119,31 +119,6 @@ pub fn url_encode(text: &str) -> String {
     out
 }
 
-/// `WebUtility.UrlDecode`.
-pub fn url_decode(text: &str) -> String {
-    let bytes = text.as_bytes();
-    let mut out = Vec::with_capacity(bytes.len());
-    let mut i = 0;
-    while i < bytes.len() {
-        match bytes[i] {
-            b'+' => out.push(b' '),
-            b'%' if i + 2 < bytes.len() => {
-                let hex = std::str::from_utf8(&bytes[i + 1..i + 3]).ok();
-                match hex.and_then(|h| u8::from_str_radix(h, 16).ok()) {
-                    Some(v) => {
-                        out.push(v);
-                        i += 2;
-                    }
-                    None => out.push(b'%'),
-                }
-            }
-            b => out.push(b),
-        }
-        i += 1;
-    }
-    String::from_utf8_lossy(&out).into_owned()
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -181,6 +156,5 @@ mod tests {
             url_encode("The Pitt S01E01 [1080p]"),
             "The+Pitt+S01E01+%5B1080p%5D"
         );
-        assert_eq!(url_decode("The+Pitt+%5B1080p%5D"), "The Pitt [1080p]");
     }
 }

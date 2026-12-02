@@ -58,7 +58,8 @@ fn pairs(uri: &axum::http::Uri) -> Vec<(String, String)> {
 /// What `GetSource`, `GetHostName` and `GetServerUrl` read of a request.
 pub struct Caller {
     pub source: String,
-    pub host: String,
+    /// The client's address, named by `host()` when the history needs it.
+    pub address: Option<IpAddr>,
     pub server: String,
 }
 
@@ -83,9 +84,19 @@ impl Caller {
             .or(remote);
         Caller {
             source,
-            host: address.map(host_name).unwrap_or_default(),
+            address,
             server: server_url(request_headers, host_header),
         }
+    }
+
+    /// `GetHostName`, off the async workers: a reverse lookup blocks.
+    pub async fn host(&self) -> String {
+        let Some(ip) = self.address else {
+            return String::new();
+        };
+        tokio::task::spawn_blocking(move || host_name(ip))
+            .await
+            .unwrap_or_else(|_| ip.to_string())
     }
 
     pub fn from_request(state: &AppState, request: &Request) -> Caller {
@@ -278,7 +289,6 @@ pub async fn served(
     let mut nz = NewznabRequest::from_pairs(&pairs(request.uri()));
     nz.source = caller.source.clone();
     nz.server = caller.server.clone();
-    nz.host = caller.host.clone();
     let Some(t) = nz.t.clone().filter(|t| !t.trim().is_empty()) else {
         return Ok(error_xml(StatusCode::BAD_REQUEST, 200, "Missing parameter (t)"));
     };
@@ -359,6 +369,7 @@ pub async fn served(
             Ok(xml_response(StatusCode::OK, caps.to_xml()))
         }
         "search" | "tvsearch" | "music" | "book" | "movie" => {
+            nz.host = caller.host().await;
             let criteria = Criteria::from_request(&nz, vec![id], false);
             let releases = match service.search(&criteria, now).await {
                 Ok(r) => r,
@@ -442,7 +453,7 @@ pub async fn download(
     let Some(indexer) = NabIndexer::from_provider(&row) else {
         return Ok(error_xml(
             StatusCode::INTERNAL_SERVER_ERROR,
-            500,
+            900,
             &format!(
                 "{} indexers are not served before the definitions engine (milestone 5c)",
                 row.implementation
@@ -478,14 +489,21 @@ pub async fn download(
     ) else {
         return Err(bad_request("Invalid Prowlarr link"));
     };
-    let file = protection::url_decode(&file);
+    let file = crate::auth::percent_decode(&file);
     let key = protection_key(&state).await?;
     let unprotected = protection::normal_link(&key, &link).filter(|l| !l.trim().is_empty());
     let Some(unprotected) = unprotected else {
         return Err(bad_request("Failed to normalize provided link"));
     };
     match service
-        .serve_download(&indexer, &unprotected, &caller.source, &caller.host, &file, now)
+        .serve_download(
+            &indexer,
+            &unprotected,
+            &caller.source,
+            &caller.host().await,
+            &file,
+            now,
+        )
         .await
     {
         Ok(Downloaded::Redirect(to)) => Ok(redirect_permanent(&to)),

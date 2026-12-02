@@ -3163,8 +3163,10 @@ could not settle it. What changed, and what was decided on the way:
   on; an id-less TV or movie search becomes `t=search`, and the history
   keeps the type sent. Two more tries on a 5xx or a 408, the
   delay doubling from the rate limit, no jitter. The rate limit is the
-  original's two seconds between two requests to one host; the tests
-  take none.
+  original's two seconds between two requests to one host (its
+  `HttpClient` keys it on `request.Url.Host`, not on the indexer); the
+  tests take none. An indexer in its back-off is left out of a search
+  (`IndexerFactory.Enabled()`).
 - **The history is written before the answer.** The original writes a
   query or a grab to the history after answering (an asynchronous
   handler): two grabs in the same instant can both pass a grab limit of
@@ -3172,9 +3174,27 @@ could not settle it. What changed, and what was decided on the way:
   every grab and query already answered. A deliberate difference, on the
   safe side of the indexers' rules.
 - **An unreachable indexer's capabilities end the search**, as the
-  original's exception does: `/{id}/api` answers 500 with the runtime's
-  message, Prowlarr's own search answers nothing, and the indexer's
-  status is not touched (no back-off, no health issue), as there.
+  original's exception does, when the search names categories (the
+  original reads the capabilities live to choose the indexers):
+  `/{id}/api` answers 500 with the runtime's message, Prowlarr's own
+  search answers nothing, and the indexer's status is not touched (no
+  back-off, no health issue), as there (golden
+  `indexerstatus-after-failure`). Without categories the capabilities
+  are fetched with the feed, and their failure is the indexer's, as in
+  the original's `FetchReleases`.
+- **No indexer key in a text served to a client.** The original's
+  `HttpException` message names the request's full URL, `apikey`
+  included, and its `/{id}/api` and `/{id}/download` serve that message;
+  Unarr blanks the secret values (`http::redact`), as the originals do
+  in their logs. A deliberate difference no golden covers.
+- **A download reads at most 64 MiB**, the limit of every answer Unarr
+  reads: past it the link fails rather than filling the memory. The
+  original reads any size. A `Retry-After` counts at most a year, and an
+  age filter past what a date holds keeps every release (`maxage`) or
+  none (`minage`), where the original would throw.
+- **A query or grab limit, when set, is above zero**, as the original's
+  `IndexerCommonSettingsValidator` asks on save; one of zero already
+  stored is read as no limit.
 - **Prowlarr runs the command runtime**, the queue, workers and
   scheduler of the others, with its own commands and tasks
   (`CommandBody::runs_in`): `CheckHealth`, `Housekeeping`,
@@ -3186,16 +3206,18 @@ could not settle it. What changed, and what was decided on the way:
   status, with Prowlarr's wiki; the indexer proxies' check is 5c's
   (FlareSolverr) and 5e's.
 - **A grab from Prowlarr's search goes to the client as there**: NZBGet
-  by link for an indexer set to redirect (Usenet always is), the file
+  by link (`append`) or SABnzbd by link (`addurl`, a `POST`) for an
+  indexer set to redirect (Usenet always is), the file
   fetched through the indexer otherwise, a magnet or a torrent file to
   qBittorrent or Transmission; the client by the indexer's choice, else
   the best priority in turn. The clients read Prowlarr's settings (one
-  `category`, one `priority`). SABnzbd by link is left out: no
-  installation in sight uses it with Prowlarr.
+  `category`, one `priority`). A client that takes no link gets the
+  file.
 - **The client and host of a request** are the original's:
   `UserAgentParser.ParseSource` over the `User-Agent` (or `Prowlarr` for
   the UI's `X-Prowlarr-Client`), and the client's name by reverse DNS,
-  its first label, else its address.
+  its first label, else its address. The lookup blocks, so it runs on
+  the blocking pool and only where the history needs the name.
 - **Tests reach the mock by the indexers' own hosts.** The recording
   goes through the Python mock as the original's proxy, over TLS with
   the mock's certificate (decision 4, B); the replay rewrites each

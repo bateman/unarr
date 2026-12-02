@@ -34,6 +34,9 @@ const RELEASE_TTL: StdDuration = StdDuration::from_secs(30 * 60);
 const MIN_QUERY_TIMEOUT: i64 = 2;
 const MAX_QUERY_TIMEOUT: i64 = 600;
 const MAX_REDIRECTS: usize = 5;
+/// The largest NZB or torrent file a download reads: past it the link is
+/// refused rather than held in memory.
+const MAX_DOWNLOAD_BYTES: usize = crate::http::MAX_RESPONSE_BYTES;
 
 /// A Newznab or Torznab indexer as the search reads it.
 #[derive(Debug, Clone, PartialEq)]
@@ -161,7 +164,7 @@ impl FetchError {
                         "HTTP request failed: [{}:{}] [GET] at [{}]",
                         a.status,
                         crate::indexers::reason_phrase(a.status),
-                        a.url
+                        crate::http::redact(&a.url)
                     )
                 }
                 AnswerError::UnexpectedStatus => format!(
@@ -334,9 +337,7 @@ impl Service {
                 .map(str::to_string)
         };
         let content_type = header(reqwest::header::CONTENT_TYPE);
-        let retry_after = header(reqwest::header::RETRY_AFTER)
-            .and_then(|v| v.trim().parse::<i64>().ok())
-            .map(Duration::seconds);
+        let retry_after = header(reqwest::header::RETRY_AFTER).and_then(|v| retry_after_seconds(&v));
         let body = crate::http::read_text(response, crate::http::MAX_RESPONSE_BYTES)
             .await
             .map_err(|e| match e {
@@ -395,7 +396,16 @@ impl Service {
         criteria: &Criteria,
         now: DateTime<Utc>,
     ) -> Result<Fetched, FetchError> {
-        let caps = self.capabilities(indexer).await?;
+        // The original fetches them inside `FetchReleases`' `try`: their
+        // failure is the indexer's.
+        let caps = match self.capabilities(indexer).await {
+            Ok(c) => c,
+            Err(e) => {
+                tracing::warn!("{}: {}", indexer.name, e.message());
+                self.record_failure(indexer.id, back_off(&e), now).await;
+                return Err(e);
+            }
+        };
         if criteria.unsupported_by(&caps) {
             tracing::debug!(
                 "Search skipped due to unsupported capabilities used: {}",
@@ -426,17 +436,6 @@ impl Service {
                 self.record_success(indexer.id).await;
             }
             Err(e) => {
-                let minimum = match &e {
-                    FetchError::Answered(a, AnswerError::TooManyRequests) => Some(
-                        a.retry_after
-                            .filter(|r| *r > Duration::zero())
-                            .unwrap_or(Duration::hours(1)),
-                    ),
-                    FetchError::Answered(_, AnswerError::Feed(FeedError::RequestLimit)) => {
-                        Some(Duration::hours(1))
-                    }
-                    _ => None,
-                };
                 if let FetchError::Answered(answer, kind) = &e {
                     if !matches!(kind, AnswerError::Feed(FeedError::Auth(_))) {
                         out.queries.push(Query {
@@ -446,8 +445,7 @@ impl Service {
                     }
                 }
                 tracing::warn!("{} {}: {}", indexer.name, crate::http::redact(&url), e.message());
-                self.record_failure(indexer.id, minimum.unwrap_or_else(Duration::zero), now)
-                    .await;
+                self.record_failure(indexer.id, back_off(&e), now).await;
             }
         }
         let privacy = "private";
@@ -508,37 +506,41 @@ impl Service {
             .unwrap_or_default()
     }
 
-    async fn store_status(&self, id: i64, status: store::provider_status::ProviderStatus) {
-        if let Err(e) = self
+    /// The indexer's status read, changed and written back in one call to
+    /// the database, so two failures at once both count.
+    async fn update_status(
+        &self,
+        id: i64,
+        change: impl FnOnce(&mut store::provider_status::ProviderStatus) -> bool + Send + 'static,
+    ) {
+        let saved = self
             .db
             .call(move |c| {
-                store::provider_status::upsert_provider_status(c, ProviderKind::Indexer, id, &status)
+                let mut status = store::provider_status::provider_status(c, ProviderKind::Indexer, id)?;
+                if change(&mut status) {
+                    store::provider_status::upsert_provider_status(c, ProviderKind::Indexer, id, &status)?;
+                }
+                Ok(())
             })
-            .await
-        {
+            .await;
+        if let Err(e) = saved {
             tracing::warn!("indexer {id}: status not saved: {e:#}");
         }
     }
 
     /// `RecordSuccess`.
     pub async fn record_success(&self, id: i64) {
-        let mut status = self.status(id).await;
-        if status_rules::record_success(&mut status) {
-            self.store_status(id, status).await;
-        }
+        self.update_status(id, status_rules::record_success).await;
     }
 
     /// `RecordFailure`, escalating; `minimum` is the back-off a limit asks.
     pub async fn record_failure(&self, id: i64, minimum: Duration, now: DateTime<Utc>) {
-        let mut status = self.status(id).await;
-        status_rules::record_failure_with(
-            &mut status,
-            now,
-            minimum,
-            true,
-            &Policy::indexer(Some(crate::time::process_start())),
-        );
-        self.store_status(id, status).await;
+        let policy = Policy::indexer(Some(crate::time::process_start()));
+        self.update_status(id, move |status| {
+            status_rules::record_failure_with(status, now, minimum, true, &policy);
+            true
+        })
+        .await;
     }
 
     /// `UpdateCookies(request.Cookies, Now + 30 days)`: what every answer
@@ -570,7 +572,9 @@ impl Service {
     /// `AtQueryLimit`.
     pub async fn at_query_limit(&self, indexer: &NabIndexer, now: DateTime<Utc>) -> bool {
         match indexer.query_limit {
-            Some(limit) if indexer.id > 0 => self.count_since(indexer, now, &[2, 3]).await >= limit,
+            Some(limit) if indexer.id > 0 && limit > 0 => {
+                self.count_since(indexer, now, &[2, 3]).await >= limit
+            }
             _ => false,
         }
     }
@@ -578,7 +582,7 @@ impl Service {
     /// `AtDownloadLimit`.
     pub async fn at_grab_limit(&self, indexer: &NabIndexer, now: DateTime<Utc>) -> bool {
         match indexer.grab_limit {
-            Some(limit) if indexer.id > 0 => self.count_since(indexer, now, &[1]).await >= limit,
+            Some(limit) if indexer.id > 0 && limit > 0 => self.count_since(indexer, now, &[1]).await >= limit,
             _ => false,
         }
     }
@@ -590,7 +594,8 @@ impl Service {
             indexer.grab_limit
         } else {
             indexer.query_limit
-        }) else {
+        })
+        .filter(|l| *l > 0) else {
             return 0;
         };
         let events: &'static [i64] = if grabs { &[1] } else { &[2, 3] };
@@ -682,7 +687,6 @@ impl Service {
     }
 
     /// `HistoryService.HandleAsync(IndexerDownloadEvent)`.
-    #[allow(clippy::too_many_arguments)]
     pub async fn record_grab(&self, indexer_id: i64, grab: &Grab<'_>, successful: bool, now: DateTime<Utc>) {
         let mut data = BTreeMap::new();
         data.insert("source".into(), grab.source.to_string());
@@ -746,9 +750,26 @@ impl Service {
             .indexers()
             .await
             .map_err(|e| SearchError::Failed(FetchError::Unreadable(e.to_string())))?;
+        // `IndexerFactory.Enabled()`: the enabled ones not in a back-off.
+        let blocked: std::collections::HashSet<i64> = self
+            .db
+            .call(|c| store::provider_status::provider_statuses(c, ProviderKind::Indexer))
+            .await
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|(_, s)| s.disabled_till.is_some_and(|t| t > now))
+            .map(|(id, _)| id)
+            .collect();
         let enabled: Vec<&Provider> = all
             .iter()
             .filter(|p| p.attributes["enable"].as_bool().unwrap_or(false))
+            .filter(|p| {
+                let out = blocked.contains(&p.id);
+                if out {
+                    tracing::debug!("Temporarily ignoring indexer {} due to recent failures.", p.name);
+                }
+                !out
+            })
             .collect();
         let mut chosen: Vec<&Provider> = enabled.clone();
         if !criteria.indexer_ids.is_empty() {
@@ -847,13 +868,19 @@ impl Service {
                 });
             }
         }
+        // An age past what a date holds: older than any release, so none
+        // is old enough and all are recent enough.
+        let cutoff = |days: i64| Duration::try_days(days).and_then(|d| now.checked_sub_signed(d));
         if let Some(days) = criteria.min_age.filter(|d| *d > 0) {
-            let cutoff = now - Duration::days(days as i64);
-            releases.retain(|r| r.publish_date.is_none_or(|d| d <= cutoff));
+            match cutoff(days as i64) {
+                Some(cutoff) => releases.retain(|r| r.publish_date.is_none_or(|d| d <= cutoff)),
+                None => releases.retain(|r| r.publish_date.is_none()),
+            }
         }
         if let Some(days) = criteria.max_age.filter(|d| *d > 0) {
-            let cutoff = now - Duration::days(days as i64);
-            releases.retain(|r| r.publish_date.is_some_and(|d| d >= cutoff));
+            if let Some(cutoff) = cutoff(days as i64) {
+                releases.retain(|r| r.publish_date.is_some_and(|d| d >= cutoff));
+            }
         }
         if let Some(min) = criteria.min_size.filter(|s| *s > 0) {
             releases.retain(|r| r.size.is_some_and(|s| s >= min));
@@ -874,16 +901,19 @@ impl Service {
 
     // --- the releases of Prowlarr's own search
 
-    /// Keep a release of Prowlarr's search for a grab, half an hour.
-    pub fn remember(&self, release: &Release) {
-        let key = format!(
-            "{}_{}",
-            release.indexer_id,
-            release.guid.clone().unwrap_or_default()
-        );
+    /// Keep the releases of a Prowlarr search for a grab, half an hour.
+    pub fn remember(&self, releases: &[Release]) {
         let mut cache = self.releases.lock().recover();
         cache.retain(|_, (_, at)| at.elapsed() < RELEASE_TTL);
-        cache.insert(key, (release.clone(), Instant::now()));
+        let now = Instant::now();
+        for release in releases {
+            let key = format!(
+                "{}_{}",
+                release.indexer_id,
+                release.guid.as_deref().unwrap_or_default()
+            );
+            cache.insert(key, (release.clone(), now));
+        }
     }
 
     /// A release of Prowlarr's search, by indexer and guid.
@@ -943,7 +973,11 @@ impl Service {
                 if chain.len() > MAX_REDIRECTS {
                     return Err(DownloadError::Failed(format!(
                         "Too many download redirections were attempted for {}",
-                        chain.join(" -> ")
+                        chain
+                            .iter()
+                            .map(|u| crate::http::redact(u))
+                            .collect::<Vec<_>>()
+                            .join(" -> ")
                     )));
                 }
                 continue;
@@ -957,12 +991,18 @@ impl Service {
                 .headers()
                 .get(reqwest::header::RETRY_AFTER)
                 .and_then(|v| v.to_str().ok())
-                .and_then(|v| v.trim().parse::<i64>().ok())
-                .map(Duration::seconds);
-            let bytes = response
-                .bytes()
+                .and_then(retry_after_seconds);
+            let data = crate::http::read_body(response, MAX_DOWNLOAD_BYTES)
                 .await
-                .map_err(|e| DownloadError::Failed(transport_error(&e, &url).message()))?;
+                .map_err(|e| match e {
+                    crate::http::BodyError::Transport(e) => {
+                        DownloadError::Failed(transport_error(&e, &url).message())
+                    }
+                    crate::http::BodyError::TooLarge { limit } => DownloadError::Failed(format!(
+                        "Download failed: the file is larger than {} MiB",
+                        limit / (1024 * 1024)
+                    )),
+                })?;
             if status == 404 {
                 return Err(DownloadError::Unavailable("Download failed".into()));
             }
@@ -975,7 +1015,6 @@ impl Service {
             if status >= 400 || html {
                 return Err(DownloadError::Failed("Download failed".into()));
             }
-            let data = bytes.to_vec();
             if indexer.protocol == Protocol::Torrent
                 && !data.starts_with(b"magnet:")
                 && crate::torrent::info_hash(&data).is_none()
@@ -1010,7 +1049,6 @@ impl Service {
             elapsed_ms: 0,
             info_url: None,
             download_client: None,
-            download_id: None,
             published: None,
         };
         if indexer.protocol == Protocol::Usenet || indexer.redirect {
@@ -1090,7 +1128,6 @@ pub struct Grab<'a> {
     pub elapsed_ms: i64,
     pub info_url: Option<&'a str>,
     pub download_client: Option<&'a str>,
-    pub download_id: Option<&'a str>,
     pub published: Option<DateTime<Utc>>,
 }
 
@@ -1130,6 +1167,27 @@ fn valid(r: &Release, interactive: bool, indexer: &str) -> bool {
         return false;
     }
     true
+}
+
+/// The back-off a failure asks: the indexer's `Retry-After` (an hour when
+/// it names none) on a 429, an hour on a request limit, the escalation's
+/// otherwise.
+fn back_off(e: &FetchError) -> Duration {
+    match e {
+        FetchError::Answered(a, AnswerError::TooManyRequests) => a
+            .retry_after
+            .filter(|r| *r > Duration::zero())
+            .unwrap_or(Duration::hours(1)),
+        FetchError::Answered(_, AnswerError::Feed(FeedError::RequestLimit)) => Duration::hours(1),
+        _ => Duration::zero(),
+    }
+}
+
+/// A `Retry-After` in seconds, at most a year: a larger number is the
+/// indexer's mistake, not a wait.
+fn retry_after_seconds(value: &str) -> Option<Duration> {
+    let seconds = value.trim().parse::<i64>().ok()?;
+    Duration::try_seconds(seconds.clamp(0, 366 * 24 * 3600))
 }
 
 fn transport_error(e: &reqwest::Error, url: &str) -> FetchError {
@@ -1254,10 +1312,14 @@ impl Service {
         let link = release.download_url.clone().unwrap_or_default();
         let outcome: Result<String, GrabError> = async {
             match release.protocol {
-                Protocol::Usenet if redirect => {
-                    bound.add_nzb_link(&request, &link).await.map_err(client_error)
-                }
                 Protocol::Usenet => {
+                    if redirect {
+                        // A client that cannot fetch a link gets the file.
+                        match bound.add_nzb_link(&request, &link).await {
+                            Err(crate::downloadclients::ClientError::NotSupported(_)) => {}
+                            other => return other.map_err(client_error),
+                        }
+                    }
                     let (nzb, _) = self.download_file(indexer, &link).await.map_err(download_error)?;
                     let filename = format!("{}.nzb", clean_file_name(&title));
                     bound
@@ -1298,7 +1360,6 @@ impl Service {
             }
         }
         .await;
-        let id = outcome.as_ref().ok().cloned();
         let grab = Grab {
             source,
             host,
@@ -1308,7 +1369,6 @@ impl Service {
             elapsed_ms: 0,
             info_url: release.info_url.as_deref(),
             download_client: Some(&client.name),
-            download_id: id.as_deref().filter(|i| !i.is_empty()),
             published: release.publish_date,
         };
         match &outcome {

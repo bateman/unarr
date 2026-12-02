@@ -238,6 +238,18 @@ impl<'a> Sabnzbd<'a> {
         params: &[(&str, String)],
         upload: Option<(String, Vec<u8>)>,
     ) -> ClientResult<String> {
+        self.send(mode, params, upload, false).await
+    }
+
+    /// The API call; `post` sends one with no file as a `POST`, as the
+    /// original's `addurl`.
+    async fn send(
+        &self,
+        mode: &str,
+        params: &[(&str, String)],
+        upload: Option<(String, Vec<u8>)>,
+        post: bool,
+    ) -> ClientResult<String> {
         let s = self.settings;
         let mut query: Vec<(String, String)> = vec![("mode".into(), mode.into())];
         query.extend(params.iter().map(|(k, v)| (k.to_string(), v.clone())));
@@ -259,6 +271,7 @@ impl<'a> Sabnzbd<'a> {
                 let form = reqwest::multipart::Form::new().part("name", part);
                 ("POST", http.post(&url).multipart(form))
             }
+            None if post => ("POST", http.post(&url)),
             None => ("GET", http.get(&url)),
         };
         let response = builder
@@ -425,6 +438,25 @@ impl<'a> Sabnzbd<'a> {
             .add_nzb_file(nzb, filename, &self.settings.category, priority)
             .await?;
         ids.into_iter()
+            .next()
+            .ok_or_else(|| ClientError::Rejected(format!("{NAME} rejected the NZB for an unknown reason")))
+    }
+
+    /// `AddFromLink` (Prowlarr's redirect grabs): SABnzbd fetches the NZB
+    /// itself (`DownloadNzbByUrl`, `mode=addurl`).
+    pub async fn add_nzb_link(&self, request: &GrabRequest<'_>, url: &str) -> ClientResult<String> {
+        let priority = self.settings.priority(request.recent);
+        let params = [
+            ("name", url.to_string()),
+            ("cat", self.settings.category.clone()),
+            ("priority", priority.to_string()),
+        ];
+        let content = self.send("addurl", &params, None, true).await?;
+        serde_json::from_str::<Value>(&content)
+            .ok()
+            .map(|v| strings(&v["nzo_ids"]))
+            .unwrap_or_default()
+            .into_iter()
             .next()
             .ok_or_else(|| ClientError::Rejected(format!("{NAME} rejected the NZB for an unknown reason")))
     }

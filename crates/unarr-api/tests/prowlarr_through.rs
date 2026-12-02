@@ -190,3 +190,43 @@ async fn sonarr_and_radarr_search_and_grab_through_prowlarr() {
     drop(mock);
     let _ = std::fs::remove_dir_all(&root);
 }
+
+#[tokio::test]
+async fn a_limit_of_zero_is_refused_on_save() {
+    // `IndexerCommonSettingsValidator`: a query or grab limit, when set,
+    // above zero; one of zero would block the indexer for good.
+    let root = std::env::temp_dir().join(format!("unarr-prowlarr-limits-{}", std::process::id()));
+    let mock = unarr_mock::Mock::start(unarr_mock::fixtures_dir(), 0)
+        .await
+        .expect("mock");
+    let (_state, address) = prowlarr(&root, &mock).await;
+    let http = unarr_core::http::Clients::new(Personality::Prowlarr).client;
+    let url = format!("http://{address}/api/v1/indexer/1");
+    let mut indexer: serde_json::Value = http
+        .get(&url)
+        .header("X-Api-Key", API_KEY)
+        .send()
+        .await
+        .expect("the indexer")
+        .json()
+        .await
+        .expect("its JSON");
+    for field in indexer["fields"].as_array_mut().expect("fields") {
+        if field["name"] == "baseSettings.queryLimit" {
+            field["value"] = serde_json::json!(0);
+        }
+    }
+    let answer = http
+        .put(format!("{url}?forceSave=true"))
+        .header("X-Api-Key", API_KEY)
+        .json(&indexer)
+        .send()
+        .await
+        .expect("the update");
+    assert_eq!(answer.status(), 400);
+    let failures: serde_json::Value = answer.json().await.expect("the failures");
+    assert_eq!(failures[0]["propertyName"], "BaseSettings.QueryLimit");
+    assert_eq!(failures[0]["errorMessage"], "Should be greater than zero");
+    drop(mock);
+    let _ = std::fs::remove_dir_all(&root);
+}

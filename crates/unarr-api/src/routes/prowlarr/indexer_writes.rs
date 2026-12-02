@@ -224,7 +224,19 @@ fn validate_definition(p: &Provider, include_warnings: bool) -> ApiResult<()> {
         )]));
     }
     let torznab = indexer.protocol == unarr_core::prowlarr::release::Protocol::Torrent;
-    let failures = unarr_core::indexers::NewznabSettings::from_value(&p.settings).validate(torznab);
+    let mut failures = unarr_core::indexers::NewznabSettings::from_value(&p.settings).validate(torznab);
+    // `IndexerCommonSettingsValidator`: a limit, when set, above zero.
+    for (key, property) in [
+        ("queryLimit", "BaseSettings.QueryLimit"),
+        ("grabLimit", "BaseSettings.GrabLimit"),
+    ] {
+        let value = &p.settings["baseSettings"][key];
+        if value.as_i64().is_some_and(|v| v <= 0) {
+            let mut f = ValidationFailure::greater_than(property, value.clone(), 0);
+            f.error_message = "Should be greater than zero".into();
+            failures.push(f);
+        }
+    }
     verify(failures, include_warnings)
 }
 

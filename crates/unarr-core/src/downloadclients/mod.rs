@@ -505,6 +505,7 @@ impl<'a> Client<'a> {
     pub async fn add_nzb_link(&self, request: &GrabRequest<'_>, url: &str) -> ClientResult<String> {
         match &self.definition.settings {
             ClientSettings::Nzbget(s) => nzbget::Nzbget::new(self, s).add_nzb_link(request, url).await,
+            ClientSettings::Sabnzbd(s) => sabnzbd::Sabnzbd::new(self, s).add_nzb_link(request, url).await,
             _ => Err(ClientError::NotSupported(format!(
                 "{} does not take NZB links",
                 self.kind().display_name()

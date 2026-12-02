@@ -47,7 +47,7 @@ pub async fn search(State(state): State<AppState>, request: Request) -> ApiResul
                 .join(","),
         ),
         server: caller.server.clone(),
-        host: caller.host.clone(),
+        host: caller.host().await,
         limit: params.get("limit").and_then(|v| v.trim().parse().ok()),
         offset: params.get("offset").and_then(|v| v.trim().parse().ok()),
         ..NewznabRequest::default()
@@ -70,11 +70,11 @@ pub async fn search(State(state): State<AppState>, request: Request) -> ApiResul
         }
     };
     let key = protection_key(&state).await?;
+    service.remember(&releases);
     Ok(Json(
         releases
             .iter()
             .map(|r| {
-                service.remember(r);
                 let title = r.title.clone().unwrap_or_default();
                 let download = proxy_link(
                     &state,
@@ -216,7 +216,7 @@ async fn grab_one(
             client,
             &grabber.context,
             &caller.source,
-            &caller.host,
+            &caller.host().await,
             state.now(),
         )
         .await

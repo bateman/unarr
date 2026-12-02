@@ -869,8 +869,8 @@ What 5b delivered against its seven points:
    its twin, the links protected with the fixture's key, the redirect,
    the file through Prowlarr, a magnet, the grab limit, the `Retry-After`.
 4. **Prowlarr's own search.** `GET` and `POST /search`, `/search/bulk`,
-   the release kept half an hour for the grab, NZBGet by link and the
-   torrent clients by file or magnet.
+   the release kept half an hour for the grab, NZBGet and SABnzbd by
+   link and the torrent clients by file or magnet.
 5. **History and statistics** of queries, RSS and grabs as the original
    writes them, the source from the user agent (section 21.13) and the
    host by reverse DNS; the statistics read them as in 5a.
@@ -888,12 +888,12 @@ XML).
 
 Deliberate differences (DESIGN.md section 24): the history is written
 before the answer, so two grabs in one instant cannot both pass a grab
-limit of one; the Cardigann and native indexers are left out of a search
-until 5c and 5d.
+limit of one; no indexer key in an error served to a client; a download
+reads at most 64 MiB; the Cardigann and native indexers are left out of
+a search until 5c and 5d.
 
 Not done, left to the milestones that own them: the Cardigann engine and
 FlareSolverr (5c), the native indexers (5d), the indexer proxies by tag,
-the applications' sync and the other writes (5e); SABnzbd by link for a
-redirect grab (no installation uses it with Prowlarr); `indexer/action`
+the applications' sync and the other writes (5e); `indexer/action`
 (the definitions' `getUrls`); a scaled Prowlarr fixture, and Prowlarr in
 `scripts/compare-originals.py`.
