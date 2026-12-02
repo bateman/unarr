@@ -3,12 +3,14 @@
 //! indexers and their definitions, applications, app profiles, indexer
 //! proxies, history and statistics).
 //!
-//! Milestone 5a is read-only: a write answers 405 until its milestone
-//! (5e), a route of a later milestone (`search`, the served Newznab and
-//! Torznab) the originals' empty 404.
+//! Milestone 5b adds the search, the served Newznab and Torznab and the
+//! indexer writes; the other writes answer 405 until their milestone (5e).
 
 pub mod activity;
+pub mod indexer_writes;
 pub mod indexers;
+pub mod newznab;
+pub mod search;
 pub mod system;
 
 use axum::middleware::map_response;
@@ -70,10 +72,25 @@ pub fn api_router() -> Router<AppState> {
         .route("/tag/{id}", get(shared_catalog::tag))
         .route("/customfilter", get(shared_providers::custom_filters))
         .route("/customfilter/{id}", get(shared_providers::custom_filter))
-        .route("/indexer", get(indexers::list))
+        .route("/indexer", get(indexers::list).post(indexer_writes::create))
         .route("/indexer/schema", get(indexers::schema))
         .route("/indexer/categories", get(indexers::categories))
-        .route("/indexer/{id}", get(indexers::get))
+        .route("/indexer/test", post(indexer_writes::test))
+        .route("/indexer/testall", post(indexer_writes::test_all))
+        .route(
+            "/indexer/bulk",
+            axum::routing::put(indexer_writes::bulk_update).delete(indexer_writes::bulk_delete),
+        )
+        .route(
+            "/indexer/{id}",
+            get(indexers::get)
+                .put(indexer_writes::update)
+                .delete(indexer_writes::delete),
+        )
+        .route("/indexer/{id}/newznab", get(newznab::served_by_api_route))
+        .route("/indexer/{id}/download", get(newznab::download_by_api_route))
+        .route("/search", get(search::search).post(search::grab))
+        .route("/search/bulk", post(search::grab_bulk))
         .route("/indexerstatus", get(indexers::statuses))
         .route("/indexerstats", get(activity::indexer_stats))
         .route("/indexerproxy", get(indexers::proxies))
@@ -94,4 +111,12 @@ pub fn api_router() -> Router<AppState> {
         .route("/history", get(activity::history))
         .route("/history/since", get(activity::history_since))
         .route("/history/indexer", get(activity::history_indexer))
+}
+
+/// The served side, outside the API prefix and keyed by `apikey` like it:
+/// each indexer's Newznab or Torznab API and its downloads.
+pub fn served_router() -> Router<AppState> {
+    Router::new()
+        .route("/{id}/api", get(newznab::served))
+        .route("/{id}/download", get(newznab::download))
 }

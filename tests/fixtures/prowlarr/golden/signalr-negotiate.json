@@ -22,10 +22,10 @@
         "transport": "LongPolling"
       }
     ],
-    "connectionId": "3aGMZZ9Hz3WPy_oh2BIzhg",
+    "connectionId": "MVZlRMYDPRHMtrigDgnvfQ",
     "negotiateVersion": 0
   },
-  "recordedAt": "2026-12-02T13:30:49Z",
+  "recordedAt": "2026-12-02T19:22:38Z",
   "request": {
     "method": "POST",
     "path": "/signalr/messages/negotiate?access_token=0123456789abcdef0123456789abcdef"

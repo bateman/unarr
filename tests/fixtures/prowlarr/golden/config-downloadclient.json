@@ -2,7 +2,7 @@
   "body": {
     "id": 1
   },
-  "recordedAt": "2026-12-02T13:30:54Z",
+  "recordedAt": "2026-12-02T19:22:44Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/config/downloadclient"

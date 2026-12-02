@@ -1,0 +1,34 @@
+{
+  "body": {
+    "body": {
+      "clientUserAgent": "Python-urllib/3.13",
+      "isExclusive": false,
+      "isTypeExclusive": false,
+      "name": "Housekeeping",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "suppressMessages": true,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "clientUserAgent": "Python-urllib/3.13",
+    "commandName": "Housekeeping",
+    "id": 62332,
+    "name": "Housekeeping",
+    "priority": "normal",
+    "queued": "2026-12-02T19:23:25Z",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-02T19:23:25Z",
+    "stateChangeTime": "2026-12-02T19:23:25Z",
+    "status": "started",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-02T19:23:25Z",
+  "request": {
+    "body": "bodies/command-housekeeping.json",
+    "method": "POST",
+    "path": "/api/v1/command"
+  },
+  "status": 201
+}

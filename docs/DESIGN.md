@@ -3136,3 +3136,90 @@ could not settle it. What changed, and what was decided on the way:
   answer empty, `system/task` shows the imported rows, nothing runs in
   the background; a write answers 405. A task that does not exist is 204,
   as `TaskController` returns null.
+
+## 24. Decisions taken in phase 5b
+
+- **The served protocol is the original's, byte for byte.** `/{id}/api`
+  and `/api/v1/indexer/{id}/newznab` write their XML as `System.Xml.Linq`
+  prints it (`prowlarr::xml`): the declaration line, two spaces of
+  indent, `<name />` for an empty element and `<name></name>` for an
+  empty text. The served XML of every request the real Sonarr, Radarr
+  and Lidarr make is compared as text with the original's, once the
+  protected links are read back (`tests/contract_prowlarr.rs`).
+- **The download links are protected as the original protects them**
+  (`ProtectionService`): AES-CBC with the `DownloadProtectionKey` of the
+  imported `Config` table, a random IV before the cipher text, then
+  Base64url. So a link the original handed out before the move keeps
+  working with Unarr, and one Unarr hands out works with the original.
+  A database that has no key gets one on first use, as there. `aes` and
+  `cbc` (RustCrypto) do the cipher: ring has no CBC.
+- **Only Newznab and Torznab are searched until 5c and 5d.** A search
+  across indexers leaves the Cardigann definitions and the native
+  indexers out; their served endpoints answer an error that names the
+  milestone. Prowlarr's own search page and the applications' indexers
+  pointing at those keep answering, with nothing from them.
+- **One request per indexer and query, as the original's generator.**
+  The applications page with `offset` and `limit`, which Prowlarr passes
+  on; an id-less TV or movie search becomes `t=search`, and the history
+  keeps the type sent. Two more tries on a 5xx or a 408, the
+  delay doubling from the rate limit, no jitter. The rate limit is the
+  original's two seconds between two requests to one host (its
+  `HttpClient` keys it on `request.Url.Host`, not on the indexer); the
+  tests take none. An indexer in its back-off is left out of a search
+  (`IndexerFactory.Enabled()`).
+- **The history is written before the answer.** The original writes a
+  query or a grab to the history after answering (an asynchronous
+  handler): two grabs in the same instant can both pass a grab limit of
+  one, and the recording had to wait between them. Unarr's limits see
+  every grab and query already answered. A deliberate difference, on the
+  safe side of the indexers' rules.
+- **An unreachable indexer's capabilities end the search**, as the
+  original's exception does, when the search names categories (the
+  original reads the capabilities live to choose the indexers):
+  `/{id}/api` answers 500 with the runtime's message, Prowlarr's own
+  search answers nothing, and the indexer's status is not touched (no
+  back-off, no health issue), as there (golden
+  `indexerstatus-after-failure`). Without categories the capabilities
+  are fetched with the feed, and their failure is the indexer's, as in
+  the original's `FetchReleases`.
+- **No indexer key in a text served to a client.** The original's
+  `HttpException` message names the request's full URL, `apikey`
+  included, and its `/{id}/api` and `/{id}/download` serve that message;
+  Unarr blanks the secret values (`http::redact`), as the originals do
+  in their logs. A deliberate difference no golden covers.
+- **A download reads at most 64 MiB**, the limit of every answer Unarr
+  reads: past it the link fails rather than filling the memory. The
+  original reads any size. A `Retry-After` counts at most a year, and an
+  age filter past what a date holds keeps every release (`maxage`) or
+  none (`minage`), where the original would throw.
+- **A query or grab limit, when set, is above zero**, as the original's
+  `IndexerCommonSettingsValidator` asks on save; one of zero already
+  stored is read as no limit.
+- **Prowlarr runs the command runtime**, the queue, workers and
+  scheduler of the others, with its own commands and tasks
+  (`CommandBody::runs_in`): `CheckHealth`, `Housekeeping`,
+  `CleanUpHistory`, `MessagingCleanup`, `Backup`, the log and update
+  ones. Listed and not run: the definitions' update (5c), the
+  applications' sync (5e), `ClearExpiredCache` (no such caches). Its
+  health checks are the indexers' status and long-term status, the
+  indexers' download clients, the download clients' and notifications'
+  status, with Prowlarr's wiki; the indexer proxies' check is 5c's
+  (FlareSolverr) and 5e's.
+- **A grab from Prowlarr's search goes to the client as there**: NZBGet
+  by link (`append`) or SABnzbd by link (`addurl`, a `POST`) for an
+  indexer set to redirect (Usenet always is), the file
+  fetched through the indexer otherwise, a magnet or a torrent file to
+  qBittorrent or Transmission; the client by the indexer's choice, else
+  the best priority in turn. The clients read Prowlarr's settings (one
+  `category`, one `priority`). A client that takes no link gets the
+  file.
+- **The client and host of a request** are the original's:
+  `UserAgentParser.ParseSource` over the `User-Agent` (or `Prowlarr` for
+  the UI's `X-Prowlarr-Client`), and the client's name by reverse DNS,
+  its first label, else its address. The lookup blocks, so it runs on
+  the blocking pool and only where the history needs the name.
+- **Tests reach the mock by the indexers' own hosts.** The recording
+  goes through the Python mock as the original's proxy, over TLS with
+  the mock's certificate (decision 4, B); the replay rewrites each
+  indexer URL to the Rust mock, `http://<mock>/<host>/<path>`, as the
+  metadata hosts are, so the URLs the history keeps are the indexers'.

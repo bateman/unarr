@@ -2,8 +2,8 @@
 # against Unarr by the contract tests. Format: <name> <METHOD> <path> [body],
 # as for Sonarr and Radarr (tests/fixtures/radarr/golden/requests.txt).
 # Names starting with "noauth" are sent without the X-Api-Key header, names
-# starting with "session" with the cookie of a forms login. Milestone 5a is
-# read-only: no request here writes.
+# starting with "session" with the cookie of a forms login. Milestone 5a's
+# requests only read; 5b's, at the end, search, grab and write.
 
 # system
 system-status GET /api/v1/system/status
@@ -129,3 +129,116 @@ history-since-event-name GET /api/v1/history/since?date=2026-12-01T18:00:00Z&eve
 history-since-event-undefined GET /api/v1/history/since?date=2026-12-01T18:00:00Z&eventType=99
 history-indexer-event-name GET /api/v1/history/indexer?indexerId=20&eventType=ReleaseGrabbed&limit=3
 history-indexer-limit-invalid GET /api/v1/history/indexer?indexerId=20&limit=many
+
+# Milestone 5b. Everything above reads the fixture as committed; what follows
+# searches, grabs and writes, so it comes last. The indexers are the mock
+# (scripts/mock-servarr.py, the original's proxy): the fixture's Newznab and
+# Torznab hosts answer as its fixture indexers. The download links are
+# protected with the fixture's DownloadProtectionKey and a fixed IV, as the
+# original would with a random one (scripts/prowlarr-link.py makes them).
+
+# the served side: capabilities, through both routes, the aggregate id 0
+served-caps-newznab GET /1/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+served-caps-newznab-api-route GET /api/v1/indexer/1/newznab?t=caps&apikey=0123456789abcdef0123456789abcdef
+served-caps-torznab GET /23/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+served-caps-aggregate GET /0/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+served-caps-header-key GET /3/api?t=caps
+noauth-served-caps GET /1/api?t=caps
+noauth-served-caps-wrong-key GET /1/api?t=caps&apikey=ffffffffffffffffffffffffffffffff
+served-missing-t GET /1/api?apikey=0123456789abcdef0123456789abcdef
+served-unknown-function GET /1/api?t=details&apikey=0123456789abcdef0123456789abcdef
+served-bad-imdbid GET /1/api?t=movie&imdbid=tt0&apikey=0123456789abcdef0123456789abcdef
+served-404 GET /999/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+
+# the served side: what Sonarr asks (RSS, by id, by text, paging)
+served-sonarr-rss GET /1/api?t=tvsearch&cat=5030,5040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100
+served-sonarr-rss-page-2 GET /1/api?t=tvsearch&cat=5030,5040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=100&limit=100
+served-sonarr-tvdbid GET /1/api?t=tvsearch&cat=5030,5040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&tvdbid=448176&season=1&ep=1
+served-sonarr-season GET /3/api?t=tvsearch&cat=5030,5040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&tvdbid=448176&season=1
+served-sonarr-text GET /24/api?t=tvsearch&cat=5030,5040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&q=The%20Pitt&season=1&ep=1
+served-sonarr-search GET /1/api?t=search&cat=5030,5040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&q=The%20Pitt
+served-sonarr-torznab-rss GET /23/api?t=tvsearch&cat=5030,5040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100
+served-sonarr-torznab-tvdbid GET /23/api?t=tvsearch&cat=5030,5040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&tvdbid=448176&season=1&ep=1
+served-sonarr-torznab-imdbid GET /23/api?t=tvsearch&cat=5000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&imdbid=tt14849194&season=1&ep=1
+served-sonarr-no-category GET /25/api?t=tvsearch&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&tvdbid=448176&season=1&ep=2
+served-sonarr-unsupported-category GET /23/api?t=tvsearch&cat=7000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100
+
+# the served side: what Radarr asks
+served-radarr-rss GET /1/api?t=movie&cat=2000,2040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100
+served-radarr-ids GET /1/api?t=movie&cat=2000,2040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&imdbid=tt14849194&tmdbid=840430
+served-radarr-text GET /1/api?t=movie&cat=2000,2040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&q=Nightmare%20Alley%202021
+served-radarr-torznab-imdbid GET /23/api?t=movie&cat=2000,2040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&imdbid=tt14849194
+served-radarr-torznab-rss GET /23/api?t=movie&cat=2000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100
+
+# the served side: what Lidarr and the others ask (replayed: no fixture of theirs)
+served-lidarr-rss GET /1/api?t=music&cat=3000,3010,3040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100
+served-lidarr-artist GET /1/api?t=music&cat=3000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&artist=Daft%20Punk&album=Discovery
+served-book GET /1/api?t=book&cat=7000&extended=1&apikey=0123456789abcdef0123456789abcdef&author=Tolkien&title=Silmarillion
+served-query-to-params GET /1/api?t=tvsearch&q=%7Btvdbid:448176%7D%7Bseason:1%7D%7Bepisode:1%7D&apikey=0123456789abcdef0123456789abcdef
+served-filters GET /1/api?t=tvsearch&cat=5000&apikey=0123456789abcdef0123456789abcdef&tvdbid=448176&season=1&ep=1&minsize=2000000000&maxage=36500
+
+# downloads: Usenet redirects to the indexer, a torrent goes through, a
+# magnet redirects; the link refused; the grab limit (NzbNoob: 1 a day)
+download-newznab GET /1/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMG9jZXg5eTRRaC9qOXRVNjNwaTcwL0JwYWc1bDlRV3pFUGRYbnZUc0ZhdUlodUwxQkhjRzM3LzRiSjZuNTF0NzkyUDhjR0kyUGdXRTlrOHQvRnVYdHZwZERSelN0ZGxaOW9EYVNIeWNyQkk&file=The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX
+download-newznab-api-route GET /api/v1/indexer/3/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMG9jZXg5eTRRaC9qOXRVNjNwaTcwL0JwYWc1bDlRV3pFUGRYbnZUc0ZhdXcxby8wdFJILzJtblYreVMvaEhTSFVJc0pFdExIL1d2WTRJbTArMmMzTkxPNGRkeklHU1ptK2hTUThJQW5CQ0w&file=The.Pitt.S01E01.720p.WEB.h264-ETHEL
+download-torznab GET /23/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMG9jZXg5eTRRaC9qOXRVNjNwaTcwOUROQXpYVVVTRWtSd1EzZTZuVC9idk5SazNobzg0K2l5bktuMi9LNTRBYUpDYi9ZcXdIOCtLcE5kdUIreDExdXNhbVpsaE5Fb1BpdHZyakRxSWpZYzZtZjUvb0NCeEZkK1pVTHN3UFlLNEpRPT0&file=The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX
+download-magnet GET /23/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EODFLMWQ3VmVLSWQvWWY2UmVHTEhFRGpPQ1d6M0FuZXYwcHNrNWRraFN3ZUNWUkRYdU9wSG9NWkREb0JieWxzZmZSLzQ1ZjZ4YUVpa2NGdW54eElXMkpQc1E3Ri95SWQ0dGkzOTV2N3puSkM&file=The.Pitt
+download-bad-link GET /1/download?apikey=0123456789abcdef0123456789abcdef&link=bm90IGEgbGluaw&file=x
+download-no-link GET /1/download?apikey=0123456789abcdef0123456789abcdef&file=x
+download-404 GET /999/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMG9jZXg5eTRRaC9qOXRVNjNwaTcwL0JwYWc1bDlRV3pFUGRYbnZUc0ZhdUlodUwxQkhjRzM3LzRiSjZuNTF0NzkyUDhjR0kyUGdXRTlrOHQvRnVYdHZwZERSelN0ZGxaOW9EYVNIeWNyQkk&file=x
+download-grab-limit-first GET /29/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMG9jZXg5eTRRaC9qOXRVNjNwaTcwL0JwYWc1bDlRV3pFUGRYbnZUc0ZhdUlodUwxQkhjRzM3LzRiSjZuNTF0NzkyUDhjR0kyUGdXRTlrOHQvRnVYdHZwZERSelN0ZGxaOW9EYVNIeWNyQkk&file=First
+# the original writes a grab to the history after answering: give it time
+sleep 2
+download-grab-limit-reached GET /29/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMG9jZXg5eTRRaC9qOXRVNjNwaTcwL0JwYWc1bDlRV3pFUGRYbnZUc0ZhdUlodUwxQkhjRzM3LzRiSjZuNTF0NzkyUDhjR0kyUGdXRTlrOHQvRnVYdHZwZERSelN0ZGxaOW9EYVNIeWNyQkk&file=Second
+
+# Prowlarr's own search: the UI's request, by kind, its errors
+search GET /api/v1/search?query=The%20Pitt&type=search&indexerIds=1&indexerIds=23&categories=5000&limit=100&offset=0
+search-tvsearch GET /api/v1/search?query=%7Btvdbid:448176%7D%7Bseason:1%7D%7Bepisode:1%7D&type=tvsearch&indexerIds=1&indexerIds=23
+search-movie GET /api/v1/search?query=%7Bimdbid:tt14849194%7D&type=movie&indexerIds=1&indexerIds=23&categories=2000
+search-usenet GET /api/v1/search?query=The%20Pitt&type=search&indexerIds=-1&categories=5000
+search-unavailable GET /api/v1/search?query=x&type=search&indexerIds=999
+search-unsupported-categories GET /api/v1/search?query=x&type=search&indexerIds=23&categories=8000
+search-grab POST /api/v1/search bodies/search-grab.json
+search-grab-torrent POST /api/v1/search bodies/search-grab-torrent.json
+search-grab-not-cached POST /api/v1/search bodies/search-grab-not-cached.json
+search-grab-invalid POST /api/v1/search bodies/search-grab-invalid.json
+search-bulk POST /api/v1/search/bulk bodies/search-bulk.json
+search-bulk-none POST /api/v1/search/bulk bodies/search-grab-not-cached-list.json
+
+# what the searches and grabs left: history, statistics, status
+history-after-5b GET /api/v1/history?page=1&pageSize=60&sortKey=date&sortDirection=descending
+history-indexer-after-5b GET /api/v1/history/indexer?indexerId=23
+indexerstats-after-5b GET /api/v1/indexerstats?startDate=2026-12-01T00:00:00Z
+indexerstatus-after-5b GET /api/v1/indexerstatus
+
+# indexer writes, Newznab and Torznab: test, add, update, bulk, delete
+indexer-test POST /api/v1/indexer/test bodies/indexer-test.json
+indexer-test-bad-key POST /api/v1/indexer/test bodies/indexer-test-bad-key.json
+indexer-add POST /api/v1/indexer bodies/indexer-add.json
+indexer-add-invalid POST /api/v1/indexer bodies/indexer-add-invalid.json
+indexer-update PUT /api/v1/indexer/{id:indexer-add} bodies/indexer-update.json
+indexer-disable PUT /api/v1/indexer/28 bodies/indexer-disable.json
+served-disabled GET /28/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+download-disabled GET /28/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMG9jZXg5eTRRaC9qOXRVNjNwaTcwL0JwYWc1bDlRV3pFUGRYbnZUc0ZhdUlodUwxQkhjRzM3LzRiSjZuNTF0NzkyUDhjR0kyUGdXRTlrOHQvRnVYdHZwZERSelN0ZGxaOW9EYVNIeWNyQkk&file=x
+indexer-bulk PUT /api/v1/indexer/bulk bodies/indexer-bulk.json
+indexer-after-writes GET /api/v1/indexer/{id:indexer-add}
+indexer-delete DELETE /api/v1/indexer/{id:indexer-add}
+indexer-delete-404 DELETE /api/v1/indexer/999
+indexer-bulk-delete DELETE /api/v1/indexer/bulk bodies/indexer-bulk-delete.json
+indexer-list-after-writes GET /api/v1/indexer
+
+# health and commands: an indexer that cannot be reached (Mularr, on the
+# LAN, whose name no resolver knows), the status and health it leaves, the
+# health checked, the history and the database cleaned up
+served-unreachable GET /32/api?t=search&cat=2000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100
+sleep 8
+health-after-failure GET /api/v1/health
+indexerstatus-after-failure GET /api/v1/indexerstatus
+command-check-health POST /api/v1/command bodies/command-check-health.json
+command-clean-up-history POST /api/v1/command bodies/command-clean-up-history.json
+command-housekeeping POST /api/v1/command bodies/command-housekeeping.json
+sleep 8
+command-check-health-done GET /api/v1/command/{id:command-check-health}
+command-clean-up-history-done GET /api/v1/command/{id:command-clean-up-history}
+history-after-clean-up GET /api/v1/history?page=1&pageSize=5&sortKey=date&sortDirection=ascending
+health-after-check GET /api/v1/health

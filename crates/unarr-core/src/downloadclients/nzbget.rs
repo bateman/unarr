@@ -325,6 +325,36 @@ impl<'a> Nzbget<'a> {
         .ok_or_else(|| ClientError::Rejected(format!("{NAME} rejected the NZB for an unknown reason")))
     }
 
+    /// `AddFromLink`: `append` with the URL as the content and no name.
+    pub async fn add_nzb_link(&self, request: &GrabRequest<'_>, url: &str) -> ClientResult<String> {
+        let priority = self.settings.priority(request.recent);
+        let drone = random_hex();
+        let id: i64 = self
+            .call(
+                "append",
+                vec![
+                    json!(""),
+                    json!(url),
+                    json!(self.settings.category),
+                    json!(priority),
+                    json!(false),
+                    json!(self.settings.add_paused),
+                    json!(""),
+                    json!(0),
+                    json!("all"),
+                    json!(["drone", drone]),
+                ],
+            )
+            .await?;
+        if id > 0 {
+            Ok(drone)
+        } else {
+            Err(ClientError::Rejected(format!(
+                "{NAME} rejected the NZB for an unknown reason"
+            )))
+        }
+    }
+
     async fn queue_items(&self) -> ClientResult<Vec<DownloadClientItem>> {
         let global = self.global_status().await?;
         let queue = self.queue().await?;

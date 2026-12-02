@@ -1,0 +1,11 @@
+{
+ "ids": [
+  "{id:indexer-add}",
+  30
+ ],
+ "priority": 7,
+ "applyTags": "add",
+ "tags": [
+  4
+ ]
+}

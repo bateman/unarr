@@ -280,6 +280,9 @@ pub enum CommandBody {
     },
     CheckHealth,
     Housekeeping,
+    /// Prowlarr's `CleanUpHistoryCommand`: history older than the
+    /// configured days removed.
+    CleanUpHistory,
     ApplicationUpdateCheck {
         install_major_update: bool,
     },
@@ -445,6 +448,7 @@ const NAMES: &[(&str, &str)] = &[
     ),
     ("CheckHealth", "NzbDrone.Core.HealthCheck.CheckHealthCommand"),
     ("Housekeeping", "NzbDrone.Core.Housekeeping.HousekeepingCommand"),
+    ("CleanUpHistory", "NzbDrone.Core.History.CleanUpHistoryCommand"),
     (
         "ApplicationUpdateCheck",
         "NzbDrone.Core.Update.Commands.ApplicationUpdateCheckCommand",
@@ -744,7 +748,22 @@ impl CommandBody {
                             | CommandBody::RenameMovieFolder { .. }
                     )
             }
-            _ => !movies,
+            // Prowlarr has what its milestones brought so far: the
+            // commands about what it stores, and those with no media.
+            crate::Personality::Prowlarr => matches!(
+                self,
+                CommandBody::MessagingCleanup
+                    | CommandBody::CheckHealth
+                    | CommandBody::Housekeeping
+                    | CommandBody::CleanUpHistory
+                    | CommandBody::Backup { .. }
+                    | CommandBody::ClearLog
+                    | CommandBody::DeleteLogFiles
+                    | CommandBody::DeleteUpdateLogFiles
+                    | CommandBody::ResetApiKey
+                    | CommandBody::ApplicationUpdateCheck { .. }
+            ),
+            _ => !movies && !matches!(self, CommandBody::CleanUpHistory),
         }
     }
 
@@ -865,6 +884,7 @@ impl CommandBody {
             },
             "CheckHealth" => CommandBody::CheckHealth,
             "Housekeeping" => CommandBody::Housekeeping,
+            "CleanUpHistory" => CommandBody::CleanUpHistory,
             "ApplicationUpdateCheck" => CommandBody::ApplicationUpdateCheck {
                 install_major_update: body["installMajorUpdate"].as_bool().unwrap_or(false),
             },
@@ -972,6 +992,7 @@ impl CommandBody {
             CommandBody::BulkMoveSeries { .. } => "BulkMoveSeries",
             CommandBody::CheckHealth => "CheckHealth",
             CommandBody::Housekeeping => "Housekeeping",
+            CommandBody::CleanUpHistory => "CleanUpHistory",
             CommandBody::ApplicationUpdateCheck { .. } => "ApplicationUpdateCheck",
             CommandBody::UpdateSceneMapping => "UpdateSceneMapping",
             CommandBody::CleanUpRecycleBin => "CleanUpRecycleBin",
@@ -1034,6 +1055,7 @@ impl CommandBody {
                 | CommandBody::MessagingCleanup
                 | CommandBody::CheckHealth
                 | CommandBody::Housekeeping
+                | CommandBody::CleanUpHistory
                 | CommandBody::UpdateSceneMapping
                 | CommandBody::CleanUpRecycleBin
                 | CommandBody::ResetQualityDefinitions { .. }
@@ -1359,10 +1381,20 @@ impl CommandModel {
             json!(self.body.requires_disk_access()),
         );
         m.insert("isExclusive".into(), json!(self.body.is_exclusive()));
-        if let Some(exclusive) = self.type_exclusive {
-            m.insert("isTypeExclusive".into(), json!(exclusive));
+        match self.type_exclusive {
+            Some(exclusive) => {
+                m.insert("isTypeExclusive".into(), json!(exclusive));
+            }
+            // Prowlarr's every command says it.
+            None if personality == crate::Personality::Prowlarr => {
+                m.insert("isTypeExclusive".into(), json!(self.body.type_exclusive()));
+            }
+            None => {}
         }
-        m.insert("isLongRunning".into(), json!(self.body.is_long_running()));
+        // Prowlarr's commands have no such property.
+        if personality != crate::Personality::Prowlarr {
+            m.insert("isLongRunning".into(), json!(self.body.is_long_running()));
+        }
         m.insert("name".into(), json!(self.body.name_in(personality)));
         if let Some(t) = self.last_execution_time {
             m.insert("lastExecutionTime".into(), json!(crate::time::format_utc(t)));

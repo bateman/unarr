@@ -1,0 +1,35 @@
+{
+  "body": {
+    "body": {
+      "clientUserAgent": "Python-urllib/3.13",
+      "isExclusive": false,
+      "isTypeExclusive": false,
+      "name": "CheckHealth",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "suppressMessages": true,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "clientUserAgent": "Python-urllib/3.13",
+    "commandName": "Check Health",
+    "duration": "00:00:00.4876939",
+    "ended": "2026-12-02T19:23:26Z",
+    "id": 62330,
+    "name": "CheckHealth",
+    "priority": "normal",
+    "queued": "2026-12-02T19:23:25Z",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-02T19:23:25Z",
+    "stateChangeTime": "2026-12-02T19:23:25Z",
+    "status": "completed",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-02T19:23:33Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/command/62330"
+  },
+  "status": 200
+}

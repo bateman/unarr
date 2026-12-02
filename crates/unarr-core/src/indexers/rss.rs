@@ -222,7 +222,7 @@ fn parse_date_raw(text: &str) -> Option<DateTime<Utc>> {
 }
 
 /// `RssParser.ParseUrl`: resolve against the request URL, as `HttpUri +` does.
-fn parse_url(value: Option<&str>, request_url: &str) -> Option<String> {
+pub(crate) fn parse_url(value: Option<&str>, request_url: &str) -> Option<String> {
     let value = value?.trim();
     if value.is_empty() {
         return None;
@@ -330,7 +330,7 @@ pub fn parse_feed(xml: &str, kind: IndexerKind, request_url: &str) -> Result<Vec
 }
 
 /// `XmlCleaner`: entities feeds get wrong, and characters XML forbids.
-fn clean_xml(xml: &str) -> String {
+pub(crate) fn clean_xml(xml: &str) -> String {
     let mut out = String::with_capacity(xml.len());
     for c in xml.chars() {
         let keep = matches!(c, '\t' | '\n' | '\r')

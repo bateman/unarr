@@ -28,6 +28,10 @@ pub enum ApiError {
     BadRequest(String),
     /// `ValidationException`: a 400 listing the failures.
     Validation(Vec<unarr_core::validation::ValidationFailure>),
+    /// `ValidationException` as Prowlarr writes it: its serializer leaves
+    /// the placeholder names as FluentValidation spells them
+    /// (`PropertyName`), where Sonarr's camel-cases them.
+    ValidationPascal(Vec<unarr_core::validation::ValidationFailure>),
     /// A `ValidationException` a service raised with bare
     /// `ValidationFailure`s: only what is set shows.
     ValidationPlain(Vec<unarr_core::validation::ValidationFailure>),
@@ -124,6 +128,13 @@ impl ApiError {
             }
             ApiError::Validation(failures) => {
                 let body: Vec<serde_json::Value> = failures.iter().map(|f| f.to_json()).collect();
+                (StatusCode::BAD_REQUEST, Json(body)).into_response()
+            }
+            ApiError::ValidationPascal(failures) => {
+                let body: Vec<serde_json::Value> = failures
+                    .iter()
+                    .map(|f| pascal_placeholders(f.to_json()))
+                    .collect();
                 (StatusCode::BAD_REQUEST, Json(body)).into_response()
             }
             ApiError::ValidationPlain(failures) => {
@@ -250,6 +261,26 @@ pub fn validation_problem(document: &str, content_type: &'static str, errors: se
 /// The section a 400 of Radarr's runtime names; Sonarr's names RFC 7231.
 pub const BAD_REQUEST_TYPE_RFC9110: &str = "https://tools.ietf.org/html/rfc9110#section-15.5.1";
 pub const BAD_REQUEST_TYPE_RFC7231: &str = "https://tools.ietf.org/html/rfc7231#section-6.5.1";
+
+/// A failure's `formattedMessagePlaceholderValues` with their names as
+/// FluentValidation gives them, first letter up.
+fn pascal_placeholders(mut failure: serde_json::Value) -> serde_json::Value {
+    if let Some(serde_json::Value::Object(values)) = failure.get_mut("formattedMessagePlaceholderValues") {
+        let renamed = std::mem::take(values)
+            .into_iter()
+            .map(|(k, v)| {
+                let mut chars = k.chars();
+                let name = chars
+                    .next()
+                    .map(|c| c.to_uppercase().chain(chars).collect())
+                    .unwrap_or_default();
+                (name, v)
+            })
+            .collect();
+        *values = renamed;
+    }
+    failure
+}
 
 /// The body of an `NzbDroneClientException`: the message, and a description
 /// that the originals fill with the exception and its stack.

@@ -416,6 +416,9 @@ pub async fn run(ctx: &Context<'_>, sets: &[CheckSet], standing: &[HealthCheck])
             seen.push(source);
             match check(ctx).await {
                 Ok(mut result) => {
+                    if ctx.personality == crate::Personality::Prowlarr {
+                        result.wiki_url = result.wiki_url.replace("/sonarr/", "/prowlarr/");
+                    }
                     if ctx.personality == crate::Personality::Radarr {
                         // The same pages under the other application's name.
                         result.wiki_url = result
@@ -441,6 +444,16 @@ pub async fn run(ctx: &Context<'_>, sets: &[CheckSet], standing: &[HealthCheck])
 /// behind it.
 fn runs_for(personality: crate::Personality, source: &str) -> bool {
     match personality {
+        // Prowlarr's checks this far: its indexers' and download
+        // clients' statuses, the indexers' clients, the notifications.
+        crate::Personality::Prowlarr => matches!(
+            source,
+            "IndexerStatusCheck"
+                | "IndexerLongTermStatusCheck"
+                | "IndexerDownloadClientCheck"
+                | "DownloadClientStatusCheck"
+                | "NotificationStatusCheck"
+        ),
         // Import lists are Radarr's with a later milestone.
         crate::Personality::Radarr => source != "ImportListRootFolderCheck",
         // Collections, movies TMDB dropped and the movie folder format
@@ -498,7 +511,38 @@ fn names<'a>(it: impl Iterator<Item = &'a str>) -> String {
 }
 
 async fn indexer_definitions(ctx: &Context<'_>) -> anyhow::Result<Vec<IndexerDefinition>> {
+    if ctx.personality == crate::Personality::Prowlarr {
+        return prowlarr_indexers(ctx).await;
+    }
     ctx.indexers.definitions().await
+}
+
+/// Prowlarr's indexers, every implementation, as the checks read them:
+/// one `enable` flag stands for the three of the other applications.
+async fn prowlarr_indexers(ctx: &Context<'_>) -> anyhow::Result<Vec<IndexerDefinition>> {
+    let all = ctx
+        .db
+        .call(|conn| store::providers::list_providers(conn, ProviderKind::Indexer))
+        .await?;
+    Ok(all
+        .iter()
+        .map(|p| {
+            let enable = p.attributes["enable"].as_bool().unwrap_or(false);
+            IndexerDefinition {
+                id: p.id,
+                name: p.name.clone(),
+                kind: crate::indexers::IndexerKind::Newznab,
+                settings: crate::indexers::NewznabSettings::from_value(&p.settings),
+                enable_rss: enable,
+                enable_automatic_search: enable,
+                enable_interactive_search: enable,
+                priority: p.attributes["priority"].as_i64().unwrap_or(25),
+                download_client_id: p.attributes["downloadClientId"].as_i64().unwrap_or(0),
+                season_search_maximum_single_episode_age: 0,
+                tags: p.tags.clone(),
+            }
+        })
+        .collect())
 }
 
 async fn indexer_statuses(ctx: &Context<'_>) -> anyhow::Result<Vec<(i64, ProviderStatus)>> {

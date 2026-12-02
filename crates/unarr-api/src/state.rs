@@ -164,6 +164,8 @@ struct Inner {
     commands: OnceLock<Arc<Runtime>>,
     /// Prowlarr's indexer definitions, found on first use.
     prowlarr: OnceLock<crate::prowlarr::Catalogue>,
+    /// Prowlarr's search, served protocol and grabs, made on first use.
+    prowlarr_service: OnceLock<Arc<unarr_core::prowlarr::service::Service>>,
     /// `ReleasePushController.PushLock`: one push decided and processed
     /// at a time, so two pushes of one episode do not both grab.
     push_lock: tokio::sync::Mutex<()>,
@@ -205,6 +207,18 @@ const RELEASE_CACHE_TTL: chrono::Duration = chrono::Duration::minutes(30);
 pub struct AppState(Arc<Inner>);
 
 impl AppState {
+    /// Prowlarr's indexer layer, on this personality's database and HTTP
+    /// clients.
+    pub fn prowlarr(&self) -> &Arc<unarr_core::prowlarr::service::Service> {
+        self.0.prowlarr_service.get_or_init(|| {
+            Arc::new(unarr_core::prowlarr::service::Service::new(
+                self.0.db.clone(),
+                self.0.http.client.clone(),
+                self.0.http.no_redirect.clone(),
+            ))
+        })
+    }
+
     /// Prowlarr's indexer definitions.
     pub fn prowlarr_definitions(&self) -> crate::prowlarr::Catalogue {
         self.0
@@ -269,6 +283,7 @@ impl AppState {
             movie_releases: Mutex::new(HashMap::new()),
             commands: OnceLock::new(),
             prowlarr: OnceLock::new(),
+            prowlarr_service: OnceLock::new(),
             push_lock: tokio::sync::Mutex::new(()),
             auth_cookie: std::sync::OnceLock::new(),
             url_base: std::sync::OnceLock::new(),
@@ -290,11 +305,6 @@ impl AppState {
             return Ok(());
         }
         self.apply_network_settings().await?;
-        // Prowlarr runs no command, scheduler or health check until its
-        // search milestone (5b): its tables are none of the series side's.
-        if self.personality() == Personality::Prowlarr {
-            return Ok(());
-        }
         let fixed = self.0.fixed_now.clone();
         let clock: unarr_core::commands::executor::Clock =
             Arc::new(move || fixed.lock().recover().unwrap_or_else(Utc::now));
@@ -318,6 +328,8 @@ impl AppState {
                 };
                 Runtime::new_radarr(self.db().clone(), side, clock, identity).await?
             }
+            // Prowlarr: its own commands and tasks, no media.
+            Personality::Prowlarr => Runtime::new_prowlarr(self.db().clone(), clock, identity).await?,
             _ => Runtime::new(self.db().clone(), self.downloads().clone(), clock, identity).await?,
         };
         if let Some(upstreams) = self.0.metadata.lock().recover().clone() {

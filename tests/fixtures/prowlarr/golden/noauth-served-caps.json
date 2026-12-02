@@ -1,0 +1,9 @@
+{
+  "body": null,
+  "recordedAt": "2026-12-02T19:22:44Z",
+  "request": {
+    "method": "GET",
+    "path": "/1/api?t=caps"
+  },
+  "status": 401
+}

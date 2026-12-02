@@ -887,6 +887,27 @@ fn sabnzbd(state: &mut ClientState, q: &BTreeMap<String, String>, headers: &Head
             json!({"status": {"completedir": state.dl("/complete")}}),
             "fullstatus",
         ),
+        "addurl" => {
+            // By link (Prowlarr's redirect grabs): SABnzbd fetches it and
+            // names the item after the file.
+            let link = get("name");
+            if !(link.starts_with("http://") || link.starts_with("https://")) {
+                return ok(json!({"status": false, "error": "no url"}), "addurl-empty");
+            }
+            let path = link.split(['?', '#']).next().unwrap_or("");
+            let file = path.rsplit('/').next().unwrap_or("");
+            let title = file.strip_suffix(".nzb").unwrap_or(file).to_string();
+            let id = format!("SABnzbd_nzo_mock{}", state.next_seq());
+            let category = match get("cat") {
+                "" => "*".to_string(),
+                c => c.to_string(),
+            };
+            let mut item = new_item(id.clone(), 0, title, category, ITEM_SIZE);
+            item.priority = get("priority").parse().unwrap_or(-100);
+            item.added_with = q.clone();
+            state.sabnzbd.push(item);
+            ok(json!({"status": true, "nzo_ids": [id]}), "addurl")
+        }
         "addfile" => {
             let content_type = headers
                 .get("content-type")
@@ -1085,9 +1106,16 @@ fn nzbget(state: &mut ClientState, headers: &HeaderMap, body: &[u8]) -> Reply {
             if params.len() < 10 {
                 return ok(json!(0), "append-short");
             }
-            let title = params[0].as_str().unwrap_or("").to_string();
+            let mut title = params[0].as_str().unwrap_or("").to_string();
             let content = params[1].as_str().unwrap_or("");
-            if base64::engine::general_purpose::STANDARD.decode(content).is_err() {
+            if content.starts_with("http://") || content.starts_with("https://") {
+                // By link (Prowlarr's redirect grabs): NZBGet fetches it and
+                // names the item after the file, with no title given.
+                if title.is_empty() {
+                    let path = content.split(['?', '#']).next().unwrap_or("");
+                    title = path.rsplit('/').next().unwrap_or("").to_string();
+                }
+            } else if base64::engine::general_purpose::STANDARD.decode(content).is_err() {
                 return ok(json!(0), "append-bad-content");
             }
             let category = params[2].as_str().unwrap_or("").to_string();

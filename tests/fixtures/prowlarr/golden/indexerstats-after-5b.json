@@ -1,0 +1,308 @@
+{
+  "body": {
+    "hosts": [
+      {
+        "host": "lidarr",
+        "numberOfGrabs": 0,
+        "numberOfQueries": 109
+      },
+      {
+        "host": "unarr",
+        "numberOfGrabs": 23,
+        "numberOfQueries": 1401
+      },
+      {
+        "host": "localhost",
+        "numberOfGrabs": 8,
+        "numberOfQueries": 30
+      }
+    ],
+    "indexers": [
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 760,
+        "indexerId": 13,
+        "indexerName": "Knaben",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 0,
+        "numberOfQueries": 52,
+        "numberOfRssQueries": 30
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 7072,
+        "indexerId": 11,
+        "indexerName": "The Pirate Bay",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 0,
+        "numberOfQueries": 52,
+        "numberOfRssQueries": 30
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 338,
+        "indexerId": 24,
+        "indexerName": "altHUB",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 0,
+        "numberOfQueries": 58,
+        "numberOfRssQueries": 86
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 910,
+        "indexerId": 1,
+        "indexerName": "NZBgeek",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 7,
+        "numberOfQueries": 66,
+        "numberOfRssQueries": 96
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 357,
+        "indexerId": 3,
+        "indexerName": "NzbPlanet",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 1,
+        "numberOfQueries": 55,
+        "numberOfRssQueries": 67
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 599,
+        "indexerId": 25,
+        "indexerName": "Miatrix",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 1,
+        "numberOfQueries": 59,
+        "numberOfRssQueries": 34
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 23063,
+        "indexerId": 32,
+        "indexerName": "Mularr",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 4,
+        "numberOfQueries": 57,
+        "numberOfRssQueries": 30
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 394,
+        "indexerId": 26,
+        "indexerName": "NinjaCentral",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 2,
+        "numberOfQueries": 61,
+        "numberOfRssQueries": 49
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 997,
+        "indexerId": 9,
+        "indexerName": "TorrentDownload",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 0,
+        "numberOfQueries": 52,
+        "numberOfRssQueries": 30
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 319,
+        "indexerId": 28,
+        "indexerName": "Usenet Crawler",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 1,
+        "numberOfQueries": 58,
+        "numberOfRssQueries": 77
+      },
+      {
+        "averageGrabResponseTime": 604,
+        "averageResponseTime": 723,
+        "indexerId": 20,
+        "indexerName": "Il Corsaro Blu",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 5,
+        "numberOfQueries": 52,
+        "numberOfRssQueries": 30
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 422,
+        "indexerId": 18,
+        "indexerName": "Uindex",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 0,
+        "numberOfQueries": 52,
+        "numberOfRssQueries": 30
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 636,
+        "indexerId": 17,
+        "indexerName": "kickasstorrents.ws",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 0,
+        "numberOfQueries": 52,
+        "numberOfRssQueries": 22
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 350,
+        "indexerId": 33,
+        "indexerName": "Treasure Maps",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 0,
+        "numberOfQueries": 51,
+        "numberOfRssQueries": 0
+      },
+      {
+        "averageGrabResponseTime": 2,
+        "averageResponseTime": 198,
+        "indexerId": 23,
+        "indexerName": "TheRarBg",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 9,
+        "numberOfQueries": 59,
+        "numberOfRssQueries": 1
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 427,
+        "indexerId": 29,
+        "indexerName": "NzbNoob",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 1,
+        "numberOfQueries": 55,
+        "numberOfRssQueries": 0
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 689,
+        "indexerId": 30,
+        "indexerName": "DrunkenSlug",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 0,
+        "numberOfQueries": 21,
+        "numberOfRssQueries": 0
+      },
+      {
+        "averageGrabResponseTime": 0,
+        "averageResponseTime": 333,
+        "indexerId": 2,
+        "indexerName": "NZBFinder",
+        "numberOfAuthQueries": 0,
+        "numberOfFailedAuthQueries": 0,
+        "numberOfFailedGrabs": 0,
+        "numberOfFailedQueries": 0,
+        "numberOfFailedRssQueries": 0,
+        "numberOfGrabs": 0,
+        "numberOfQueries": 16,
+        "numberOfRssQueries": 0
+      }
+    ],
+    "userAgents": [
+      {
+        "numberOfGrabs": 0,
+        "numberOfQueries": 109,
+        "userAgent": "Lidarr"
+      },
+      {
+        "numberOfGrabs": 0,
+        "numberOfQueries": 386,
+        "userAgent": "Sonarr"
+      },
+      {
+        "numberOfGrabs": 23,
+        "numberOfQueries": 1015,
+        "userAgent": "Radarr"
+      },
+      {
+        "numberOfGrabs": 8,
+        "numberOfQueries": 15,
+        "userAgent": "Other"
+      },
+      {
+        "numberOfGrabs": 0,
+        "numberOfQueries": 15,
+        "userAgent": "Prowlarr"
+      }
+    ]
+  },
+  "recordedAt": "2026-12-02T19:23:13Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/indexerstats?startDate=2026-12-01T00:00:00Z"
+  },
+  "status": 200
+}

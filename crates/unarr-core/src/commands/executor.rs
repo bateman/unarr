@@ -217,6 +217,17 @@ impl Runtime {
         .await
     }
 
+    /// Prowlarr's runtime: the same queue, workers and scheduler, with
+    /// Prowlarr's commands and tasks; the series side is built and left
+    /// alone.
+    pub async fn new_prowlarr(db: Db, clock: Clock, identity: Identity) -> anyhow::Result<Arc<Runtime>> {
+        let downloads = Arc::new(Downloads::new(
+            db.clone(),
+            crate::downloadclients::DownloadClientService::new(db.clone()),
+        ));
+        Self::new_for(crate::Personality::Prowlarr, None, db, downloads, clock, identity).await
+    }
+
     /// The runtime of one application: its commands, its default tasks.
     async fn new_for(
         personality: crate::Personality,
@@ -1013,13 +1024,44 @@ impl Runtime {
         if let Some(side) = &self.movies {
             return self.run_radarr(side, model, trigger).await;
         }
+        if self.personality == crate::Personality::Prowlarr {
+            return self.run_prowlarr(model, id, trigger).await;
+        }
         self.run_shared(model, id, trigger).await
+    }
+
+    /// Prowlarr's commands: the health, the clean-ups of what it stores,
+    /// and the shared ones with no media in them.
+    async fn run_prowlarr(&self, model: &CommandModel, id: i64, trigger: Trigger) -> anyhow::Result<()> {
+        let now = self.now();
+        match &model.body {
+            CommandBody::MessagingCleanup => self.queue.clean(now).await,
+            CommandBody::CheckHealth => {
+                self.check_health(CheckSet::All).await;
+                Ok(())
+            }
+            CommandBody::Housekeeping => {
+                self.db
+                    .call(move |conn| Ok(crate::prowlarr::housekeeping::run(conn, now)))
+                    .await?;
+                Ok(())
+            }
+            CommandBody::CleanUpHistory => {
+                self.db
+                    .call(move |conn| crate::prowlarr::housekeeping::clean_up_history(conn, now))
+                    .await?;
+                Ok(())
+            }
+            _ => self.run_shared(model, id, trigger).await,
+        }
     }
 
     /// The arms both applications share, and Radarr's own dispatch falls
     /// back to for the commands with no media in them.
     async fn run_shared(&self, model: &CommandModel, id: i64, trigger: Trigger) -> anyhow::Result<()> {
         match &model.body {
+            // Prowlarr's alone, run by `run_prowlarr`.
+            CommandBody::CleanUpHistory => Ok(()),
             CommandBody::RssSync => self.rss_sync(id).await,
             // Run as the refresh by `run`: never seen here.
             CommandBody::RefreshMonitoredDownloads | CommandBody::CheckForFinishedDownload => {

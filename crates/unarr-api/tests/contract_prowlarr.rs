@@ -3,10 +3,16 @@
 //! Unarr on the imported fixture and compare status and JSON body.
 //!
 //! The comparison modes are those of the Sonarr and Radarr replays
-//! (`tests/common`). Milestone 5a is read-only: no runtime, no mock. The
-//! indexer definitions are the pinned copy `make ui` leaves in
-//! `crates/unarr-core/definitions/prowlarr`, which the recording's original
-//! read from its `Definitions` folder.
+//! (`tests/common`). The indexer definitions are the pinned copy `make ui`
+//! leaves in `crates/unarr-core/definitions/prowlarr`, which the
+//! recording's original read from its `Definitions` folder.
+//!
+//! From milestone 5b the replay searches and grabs: the Rust mock answers
+//! on the recording's port, 18989, for the fixture's Newznab and Torznab
+//! hosts (the recording reached them through the Python mock as its proxy)
+//! and as the two download clients, which `golden/setup.sql` points at it
+//! in both copies of the database. The links the original protected with
+//! a random IV are compared once read back.
 
 use std::path::{Path, PathBuf};
 
@@ -69,8 +75,94 @@ fn mode(name: &str) -> Mode {
         // The original lists the definitions in the order its folder reads
         // them (`DirectoryInfo.GetFiles`), which no other folder repeats.
         "indexer-schema" => Mode::Multiset(&[]),
+        // The searches' rows: their clock, their ids and their timings.
+        "history-after-5b" => Mode::Multiset(&["id", "date", "elapsedTime"]),
+        "history-indexer-after-5b" => Mode::Exact(&["id", "date", "elapsedTime"]),
+        // Response times are the machine's.
+        "indexerstats-after-5b" => Mode::Exact(&["averageResponseTime", "averageGrabResponseTime"]),
+        // A release's age is counted to the millisecond.
+        n if n.starts_with("search") => Mode::Exact(&["ageHours", "ageMinutes", "description", "traceId"]),
+        n if n.starts_with("download-") => Mode::Exact(&["description"]),
+        // The commands' clocks, ids and progress are the run's.
+        n if n.starts_with("command-") => Mode::Exact(&[
+            "id",
+            "queued",
+            "started",
+            "ended",
+            "duration",
+            "stateChangeTime",
+            "status",
+            "lastExecutionTime",
+            "lastStartTime",
+        ]),
+        "served-unreachable" => Mode::Exact(&["description"]),
+        // When the indexer was added.
+        "indexer-add"
+        | "indexer-update"
+        | "indexer-after-writes"
+        | "indexer-list-after-writes"
+        | "indexer-bulk" => Mode::Exact(&["added"]),
         _ => Mode::Exact(&[]),
     }
+}
+
+/// The fixture's `DownloadProtectionKey`.
+const PROTECTION_KEY: &str = "f94597e223cd40ab8f8ab5a9665eb541";
+
+/// A body as it can be compared: each protected link read back (the
+/// original drew a random IV), and the lists whose order or clock the
+/// original does not fix taken apart.
+fn readable(name: &str, body: &Value) -> Value {
+    let body = unprotect(body);
+    match name {
+        // Concurrent searches write their rows in any order, with their
+        // own clocks and ids.
+        "history-after-5b" => body["records"].clone(),
+        // The indexer proxies' check: FlareSolverr is milestone 5c's,
+        // the other proxies 5e's. The original's FlareSolverr proxy, on
+        // the LAN, fails it.
+        n if n.starts_with("health") => Value::Array(
+            body.as_array()
+                .map(|checks| {
+                    checks
+                        .iter()
+                        .filter(|c| c["source"] != "IndexerProxyStatusCheck")
+                        .cloned()
+                        .collect()
+                })
+                .unwrap_or_default(),
+        ),
+        _ => body,
+    }
+}
+
+fn unprotect(v: &Value) -> Value {
+    match v {
+        Value::String(s) => Value::String(unprotect_text(s)),
+        Value::Array(a) => Value::Array(a.iter().map(unprotect).collect()),
+        Value::Object(o) => Value::Object(o.iter().map(|(k, v)| (k.clone(), unprotect(v))).collect()),
+        other => other.clone(),
+    }
+}
+
+/// Every `link=<protected>` of a text, the link read back.
+fn unprotect_text(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut rest = s;
+    while let Some(at) = rest.find("link=") {
+        let start = at + "link=".len();
+        out.push_str(&rest[..start]);
+        let tail = &rest[start..];
+        let end = tail.find(['&', '"', '<', ' ']).unwrap_or(tail.len());
+        let token = &tail[..end];
+        match unarr_core::prowlarr::protection::normal_link(PROTECTION_KEY, token).filter(|l| !l.is_empty()) {
+            Some(plain) => out.push_str(&format!("<{plain}>")),
+            None => out.push_str(token),
+        }
+        rest = &tail[end..];
+    }
+    out.push_str(rest);
+    out
 }
 
 fn fixture_dir() -> PathBuf {
@@ -80,7 +172,15 @@ fn fixture_dir() -> PathBuf {
 fn build_state(root: &Path) -> AppState {
     let dir = fixture_dir();
     let db = Db::open_in_memory_for(Personality::Prowlarr).expect("in-memory db");
-    unarr_import::prowlarr::import(&dir.join("prowlarr.db"), &db).expect("import fixture");
+    // The copy the recording ran on: the download clients at the mock.
+    std::fs::create_dir_all(root).expect("test folder");
+    let copy = root.join("prowlarr.db");
+    std::fs::copy(dir.join("prowlarr.db"), &copy).expect("fixture copy");
+    let setup = std::fs::read_to_string(dir.join("golden/setup.sql")).expect("golden/setup.sql");
+    rusqlite::Connection::open(&copy)
+        .and_then(|c| c.execute_batch(&setup))
+        .expect("setup.sql applied");
+    unarr_import::prowlarr::import(&copy, &db).expect("import fixture");
     let host = unarr_import::config_xml::read(&dir.join("config.xml"), Personality::Prowlarr.default_port())
         .expect("config.xml");
     let settings = Settings::from_host_config(host, Personality::Prowlarr);
@@ -95,7 +195,18 @@ fn build_state(root: &Path) -> AppState {
 }
 
 async fn send(app: &axum::Router, g: &Golden, session: &str) -> (StatusCode, Value) {
+    // As the recorder reached the original: its address and port, from
+    // the loopback.
     let mut req = Request::builder().method(g.method.as_str()).uri(&g.path);
+    if !g.name.starts_with("noauth") && !g.name.starts_with("session") {
+        req = req
+            .header("host", "127.0.0.1:9696")
+            .header("user-agent", "Python-urllib/3.13")
+            .extension(axum::extract::ConnectInfo(std::net::SocketAddr::from((
+                [127, 0, 0, 1],
+                40000,
+            ))));
+    }
     if g.name.starts_with("session") {
         req = req.header("cookie", session);
     } else if !g.name.starts_with("noauth") && !g.path.contains("apikey=") {
@@ -109,14 +220,18 @@ async fn send(app: &axum::Router, g: &Golden, session: &str) -> (StatusCode, Val
         None => Body::empty(),
     };
     let mut response = app.clone().oneshot(req.body(body).unwrap()).await.unwrap();
-    // The recorder (urllib) follows redirects; do the same, once.
+    // The recorder (urllib) follows redirects within the application, once;
+    // one away from it is kept as its location.
     if response.status().is_redirection() {
-        if let Some(location) = response
+        let location = response
             .headers()
             .get("location")
             .and_then(|v| v.to_str().ok())
-            .map(str::to_string)
-        {
+            .map(str::to_string);
+        if let Some(away) = location.as_deref().filter(|l| !l.starts_with('/')) {
+            return (response.status(), serde_json::json!({ "location": away }));
+        }
+        if let Some(location) = location {
             response = app
                 .clone()
                 .oneshot(Request::builder().uri(&location).body(Body::empty()).unwrap())
@@ -129,8 +244,13 @@ async fn send(app: &axum::Router, g: &Golden, session: &str) -> (StatusCode, Val
     let body = if bytes.is_empty() {
         Value::Null
     } else {
-        serde_json::from_slice(&bytes)
-            .unwrap_or_else(|_| Value::String(String::from_utf8_lossy(&bytes).into_owned()))
+        serde_json::from_slice(&bytes).unwrap_or_else(|_| match std::str::from_utf8(&bytes) {
+            Ok(text) => Value::String(text.to_string()),
+            Err(_) => {
+                use base64::Engine;
+                serde_json::json!({ "base64": base64::engine::general_purpose::STANDARD.encode(&bytes) })
+            }
+        })
     };
     (status, body)
 }
@@ -140,16 +260,55 @@ async fn prowlarr_golden_responses_match() {
     let root = std::env::temp_dir().join(format!("unarr-prowlarr-contract-{}", std::process::id()));
     let state = build_state(&root);
     let goldens = load_goldens(&fixture_dir().join("golden"));
+    // The recorder marks every scheduled task as just run before it starts
+    // (scripts/prowlarr-fixture.sh), so that nothing scheduled runs while
+    // it records; the replay starts the same way.
+    if let Some(start) = goldens.iter().filter_map(|g| g.recorded_at).min() {
+        state
+            .db()
+            .call(move |conn| {
+                let ids: Vec<i64> = conn
+                    .prepare("SELECT id FROM scheduled_tasks")?
+                    .query_map([], |r| r.get(0))?
+                    .collect::<Result<_, _>>()?;
+                for id in ids {
+                    unarr_core::store::providers::set_scheduled_task_execution(conn, id, start, start)?;
+                }
+                Ok(())
+            })
+            .await
+            .expect("freeze the scheduled tasks");
+    }
     state.start_runtime().await.expect("the runtime");
+    let mock = unarr_mock::Mock::start(unarr_mock::fixtures_dir(), 18989)
+        .await
+        .expect("port 18989 free for the mock indexers (stop a stale scripts/mock-servarr.py)");
+    state.prowlarr().set_upstream(Some(mock.url()));
+    state.prowlarr().set_rate_limit(std::time::Duration::ZERO);
     let app = unarr_api::router(state.clone());
     let session = login_cookie(&app).await;
     let mut failures = Vec::new();
     let mut checked = 0;
+    let mut ids = std::collections::HashMap::new();
     // `UNARR_CONTRACT_ONLY=prefix,prefix` replays part of the list.
     let only: Vec<String> = std::env::var("UNARR_CONTRACT_ONLY")
         .map(|v| v.split(',').map(str::to_string).collect())
         .unwrap_or_default();
     for g in &goldens {
+        if g.method == "sleep" {
+            // The recording's clock moved on while the original's background
+            // work ran; the replay waits for Unarr's on the same clock.
+            let seconds: i64 = g.path.parse().expect("sleep seconds");
+            let now = state.now() + chrono::Duration::seconds(seconds);
+            state.set_now(Some(now));
+            tokio::time::timeout(
+                std::time::Duration::from_secs(60),
+                state.commands().expect("the runtime").wait_idle(),
+            )
+            .await
+            .expect("commands finish within a minute");
+            continue;
+        }
         if PENDING.contains(&g.name.as_str()) && std::env::var_os("UNARR_CONTRACT_ALL").is_none() {
             continue;
         }
@@ -158,7 +317,21 @@ async fn prowlarr_golden_responses_match() {
         }
         checked += 1;
         state.set_now(g.recorded_at);
-        let (status, body) = send(&app, g, &session).await;
+        // A path or a body names the id an earlier answer carried.
+        let mut sent = g.clone();
+        sent.path = substitute_ids(&g.path, &ids);
+        sent.request_body = g.request_body.as_ref().map(|body| {
+            ids.iter().fold(body.clone(), |body, (name, id)| {
+                body.replace(&format!("\"{{id:{name}}}\""), &id.to_string())
+            })
+        });
+        let (status, body) = send(&app, &sent, &session).await;
+        let answered = body
+            .get("id")
+            .or_else(|| body.get(0).and_then(|first| first.get("id")));
+        if let Some(id) = answered.and_then(Value::as_i64) {
+            ids.insert(g.name.clone(), id);
+        }
         // `UNARR_CONTRACT_DUMP=name,name` prints what Unarr answered.
         if std::env::var("UNARR_CONTRACT_DUMP")
             .map(|v| v.split(',').any(|n| n == g.name))
@@ -177,7 +350,11 @@ async fn prowlarr_golden_responses_match() {
             ));
             continue;
         }
-        let problems = compare(mode(&g.name), &g.body, &body);
+        let problems = compare(
+            mode(&g.name),
+            &readable(&g.name, &g.body),
+            &readable(&g.name, &body),
+        );
         if !problems.is_empty() {
             failures.push(format!(
                 "{} ({} {}):\n    {}",
@@ -188,6 +365,7 @@ async fn prowlarr_golden_responses_match() {
             ));
         }
     }
+    drop(mock);
     let _ = std::fs::remove_dir_all(&root);
     assert!(
         failures.is_empty(),

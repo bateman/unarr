@@ -118,10 +118,41 @@ fn radarr_tasks(conn: &Connection) -> anyhow::Result<Vec<(String, i64)>> {
     .collect())
 }
 
+/// Prowlarr's default tasks (its `TaskManager`): those whose commands a
+/// later milestone brings (the definitions' update, the applications'
+/// sync) are listed and not run yet.
+fn prowlarr_tasks(conn: &Connection) -> anyhow::Result<Vec<(String, i64)>> {
+    let backup_days = store::config::config(conn, "BackupInterval")?
+        .and_then(|v| v.trim().parse::<i64>().ok())
+        .unwrap_or(7)
+        .clamp(1, 7);
+    Ok([
+        ("NzbDrone.Core.Messaging.Commands.MessagingCleanupCommand", 5),
+        (
+            "NzbDrone.Core.Update.Commands.ApplicationUpdateCheckCommand",
+            6 * 60,
+        ),
+        ("NzbDrone.Core.HealthCheck.CheckHealthCommand", 6 * 60),
+        ("NzbDrone.Core.Housekeeping.HousekeepingCommand", 24 * 60),
+        ("NzbDrone.Core.History.CleanUpHistoryCommand", 24 * 60),
+        (
+            "NzbDrone.Core.IndexerVersions.IndexerDefinitionUpdateCommand",
+            24 * 60,
+        ),
+        ("NzbDrone.Core.Applications.ApplicationIndexerSyncCommand", 6 * 60),
+        ("NzbDrone.Core.Backup.BackupCommand", backup_days * 24 * 60),
+        ("NzbDrone.Core.Caching.ClearExpiredCacheCommand", 5),
+    ]
+    .into_iter()
+    .map(|(name, interval)| (name.to_string(), interval))
+    .collect())
+}
+
 /// The default tasks of an application, `(type name, interval)`.
 fn tasks_for(conn: &Connection, personality: crate::Personality) -> anyhow::Result<Vec<(String, i64)>> {
     match personality {
         crate::Personality::Radarr => radarr_tasks(conn),
+        crate::Personality::Prowlarr => prowlarr_tasks(conn),
         _ => Ok(default_tasks(conn)?
             .into_iter()
             .map(|(body, interval, _)| (body.type_name().to_string(), interval))

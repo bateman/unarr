@@ -142,8 +142,20 @@ cmd_definitions() {
 MOCK_PORT="${MOCK_PORT:-18989}"
 MOCK_PID=""
 
-# The mock the original is pointed at: the Servarr services, and, from
-# milestone 5b, the indexers.
+# The mock the original is pointed at: the Servarr services and the
+# fixture's Newznab and Torznab indexers.
+# The names the mock's certificate covers: the Servarr services and the
+# fixture's Newznab and Torznab indexers (INDEXER_HOSTS of the mock).
+mock_names() {
+    python3 -I -c 'import ast,sys
+tree = ast.parse(open(sys.argv[1], encoding="utf-8").read())
+hosts = ["prowlarr.servarr.com"]
+for node in tree.body:
+    if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "INDEXER_HOSTS":
+        hosts += [k.value for k in node.value.keys]
+print(",".join("DNS:" + h for h in hosts))' "$REPO/scripts/mock-servarr.py"
+}
+
 start_mock() {
     local logfile="$CACHE/mock-requests.jsonl"
     mkdir -p "$CACHE"
@@ -153,7 +165,7 @@ start_mock() {
     fi
     local cert="$CACHE/mock-tls.crt" key="$CACHE/mock-tls.key" record=()
     openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=unarr-mock" \
-        -addext "subjectAltName=DNS:prowlarr.servarr.com" \
+        -addext "subjectAltName=$(mock_names)" \
         -keyout "$key" -out "$cert" 2>/dev/null || die "openssl could not make the mock's certificate"
     [ "${RECORD_METADATA:-0}" = 1 ] && record=(--record-metadata) && log "metadata fixtures missing from tests/fixtures/metadata are fetched from the real hosts"
     python3 -I "$REPO/scripts/mock-servarr.py" --listen "127.0.0.1:$MOCK_PORT" --fixtures "$REPO/tests/fixtures" --log "$logfile" \
@@ -275,6 +287,12 @@ start_on_fixture_copy() {
         blank_config "$data"
     fi
     copy_definitions "$data/Definitions"
+    # The download clients at the mock (golden/setup.sql), which Unarr's
+    # contract test applies to its copy as well.
+    if [ -f "$data/prowlarr.db" ] && [ -f "$GOLDEN_DIR/setup.sql" ]; then
+        python3 -I -c "import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); c.executescript(open(sys.argv[2], encoding='utf-8').read()); c.commit(); c.close()" \
+            "$data/prowlarr.db" "$GOLDEN_DIR/setup.sql"
+    fi
     if [ -n "${GOLDEN_SETUP:-}" ]; then
         log "preparing the copy with $GOLDEN_SETUP"
         bash "$GOLDEN_SETUP" "$data" prowlarr.db

@@ -1,0 +1,9 @@
+{
+  "body": [],
+  "recordedAt": "2026-12-02T19:23:09Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=%7Bimdbid:tt14849194%7D&type=movie&indexerIds=1&indexerIds=23&categories=2000"
+  },
+  "status": 200
+}

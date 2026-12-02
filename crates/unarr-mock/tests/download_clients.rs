@@ -549,3 +549,35 @@ async fn radarr_takes_transmissions_category_as_a_label_only() {
         "{failures:?}"
     );
 }
+
+#[tokio::test]
+async fn usenet_clients_take_an_nzb_by_link() {
+    // Prowlarr's redirect grabs: the client fetches the NZB itself, NZBGet
+    // by `append` with the link, SABnzbd by `addurl`.
+    let mock = Mock::start(fixtures_dir(), 0).await.unwrap();
+    let context = ClientContext::new(http(), now());
+    let release = ReleaseInfo {
+        title: "The.Pitt.S01E03".into(),
+        protocol: Protocol::Usenet,
+        ..Default::default()
+    };
+    let request = unarr_core::downloadclients::GrabRequest {
+        release: &release,
+        recent: true,
+        seed: None,
+        source: unarr_core::decision::ReleaseSource::InteractiveSearch,
+        noun: "release",
+    };
+    let link = format!("{}/newznab/download/The.Pitt.S01E03.nzb?apikey=k", mock.url());
+    for kind in [ClientKind::Sabnzbd, ClientKind::Nzbget] {
+        let def = definition(1, kind, mock.port(), json!({}));
+        let client = Client::new(&def, &context);
+        let id = client.add_nzb_link(&request, &link).await.unwrap();
+        let items = client.items().await.unwrap();
+        assert_eq!(items.len(), 1, "{kind:?}");
+        assert_eq!(items[0].download_id, id, "{kind:?}");
+        assert_eq!(items[0].title, "The.Pitt.S01E03", "{kind:?}");
+        assert_eq!(items[0].category.as_deref(), Some("tv"), "{kind:?}");
+        client.remove(&items[0], false).await.unwrap();
+    }
+}
