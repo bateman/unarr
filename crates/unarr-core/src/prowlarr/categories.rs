@@ -253,6 +253,26 @@ fn dotnet_int_parse(s: &str) -> Option<i32> {
     t.parse::<i32>().ok()
 }
 
+/// `NewznabStandardCategory.ParentCats`, each with its subcategories, as
+/// `GET /indexer/categories` answers.
+pub fn standard_tree() -> Vec<IndexerCategory> {
+    PARENTS
+        .iter()
+        .map(|&parent| {
+            let mut cat = standard_parent(parent);
+            cat.sub_categories = STANDARD
+                .iter()
+                .filter(|(_, _, p)| *p == Some(parent))
+                .map(|(id, name, _)| IndexerCategory::new(*id, name))
+                .collect();
+            // The table lists `Other/Hashed` before `Other/Misc` under the
+            // parent 0, for `GetCatByName`; the tree has them by id.
+            cat.sub_categories.sort_by_key(|c| c.id);
+            cat
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -274,24 +294,4 @@ mod tests {
         let id = cats.tree()[1].id;
         assert!((100_000..165_536).contains(&id));
     }
-}
-
-/// `NewznabStandardCategory.ParentCats`, each with its subcategories, as
-/// `GET /indexer/categories` answers.
-pub fn standard_tree() -> Vec<IndexerCategory> {
-    PARENTS
-        .iter()
-        .map(|&parent| {
-            let mut cat = standard_parent(parent);
-            cat.sub_categories = STANDARD
-                .iter()
-                .filter(|(_, _, p)| *p == Some(parent))
-                .map(|(id, name, _)| IndexerCategory::new(*id, name))
-                .collect();
-            // The table lists `Other/Hashed` before `Other/Misc` under the
-            // parent 0, for `GetCatByName`; the tree has them by id.
-            cat.sub_categories.sort_by_key(|c| c.id);
-            cat
-        })
-        .collect()
 }
