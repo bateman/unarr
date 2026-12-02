@@ -781,3 +781,58 @@ body that says why; one branch per milestone, named as `CLAUDE.md` asks
 (`prowlarr/...`, above); `docs/DESIGN.md` kept current, a decisions section per
 milestone, the open questions last; the status table appended here;
 `docs/originals-comparison.md` with Prowlarr's table from 5a.
+
+## Status of 5a, December 2026
+
+Recorded and replayed on the maintainer's Prowlarr 3.1.0.5799 installation
+(migration 44), anonymised: 20 indexers, 3 applications, 1 indexer proxy,
+21,185 history rows; the definitions of `Prowlarr/Indexers` at
+`e33e63b` (1 December 2026), 583 files.
+
+| Exit criterion | Status |
+|----------------|--------|
+| `make ui && make check` green | Yes, with the Sonarr and Radarr replays unchanged: no golden of theirs re-recorded. |
+| The Prowlarr UI browses indexers, search (the page), history, statistics, every settings page and the system pages on 9696, Sonarr and Radarr beside it in one process | Yes, with `make ui-smoke` (Playwright, headless Chromium) against the release binary running the three personalities in one process on their fixtures: 19 Prowlarr pages, 30 Sonarr's, 31 Radarr's, no console error, no failed request, no page left loading. The smoke test listens on free ports; the three on 8989, 7878 and 9696 at once were measured by hand (below). |
+| The read goldens replay | 96 of 96 (`tests/contract_prowlarr.rs`), recorded from the original before each shape was written; `indexer/schema` compared as a multiset (the original lists the definitions in its folder's order). |
+| Three personalities' idle memory is measured | Yes: 63 MiB with the three, 59 with Sonarr and Radarr, 24 with Prowlarr alone; the original Prowlarr 303 MiB on the same fixture (`docs/originals-comparison.md`, Prowlarr; DESIGN.md section 9). |
+
+What 5a delivered against its six points:
+
+1. **The fourth personality.** `Personality::Prowlarr` (9696, `/api/v1`,
+   `prowlarr.db`, `unarr-prowlarr.db`), in its own commit; DESIGN.md
+   section 4.
+2. **Oracle and fixture.** `upstream/prowlarr.pin`,
+   `upstream/prowlarr-definitions.pin` (a second pin: the definitions),
+   `scripts/prowlarr-fixture.sh`, `make ui-prowlarr`,
+   `make prowlarr-definitions`, `make golden-prowlarr`, `make prowlarr`
+   (the sync replay became `make prowlarr-sync`);
+   `scripts/arr-anonymize.py --app prowlarr`, by allowlist with the refusal
+   kept, and its tests; `tests/fixtures/prowlarr/`.
+3. **Plumbing.** Migration set, router, schemas and strings, embedded UI,
+   HTTP clients, importer and defaults (the Standard app profile of an
+   empty database), the replay, CI caching the third tarball and the
+   definitions, the image embedding the three UIs and the definitions.
+4. **The definitions, read.** `unarr_core::prowlarr`: the YAML parsed when
+   needed, the Cardigann mapping, the category tree, the resources of
+   `indexer` and `indexer/schema`; the 78 non-Cardigann entries recorded.
+   Unarr reads the data folder's `Definitions` when it holds any, else the
+   copy built in.
+5. **Importer.** `unarr_import::prowlarr`, migrations 37 to 44 accepted,
+   44 verified; every table of the map; the `Definitions` folder of a data
+   directory imported in place; nothing skipped on the fixture
+   (`Commands`, the queue's past, is not imported and would be logged).
+6. **Read endpoints.** All of the list. Deviations, all deliberate: no
+   command runtime, so `command` and `health` answer empty and
+   `system/task` shows the imported rows; every write answers 405.
+
+Size: some 4,200 lines of Rust and 96 goldens, under the estimate (5 to 6
+thousand lines, about 180 goldens). The goldens cover every endpoint of
+point 6; the estimate counted more variants per endpoint than the
+read-only endpoints have.
+
+Not done, left to the milestones that own them: the hub's messages are
+recorded (`signalr.json`) but not compared; `system/routes` is not
+recorded; a provider whose implementation is gone is not removed at
+start for Prowlarr's kinds (the original's `ProviderFactory` does it);
+the definitions server and its daily update (5c); a scaled Prowlarr
+fixture, and Prowlarr in `scripts/compare-originals.py`.
