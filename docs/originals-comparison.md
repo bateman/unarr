@@ -382,33 +382,33 @@ without it: about what the table above gives for the unwinding (28 to
 
 ### Real library (38 series, 193 movies)
 
-Library `real`; Unarr `7ea7105, sha256 694f590da87d`; Sonarr 4.0.20.3014, Radarr 7.0.3.10918; first start 300 s, idle 900 s, tail 300 s; .NET heap limit 768 MiB; 5 warm-up passes; 2026-12-02.
+Library `real`; Unarr `10485d2, sha256 9b0908b4f423`; Sonarr 4.0.20.3014, Radarr 7.0.3.10918; first start 300 s, idle 900 s, tail 300 s; .NET heap limit 768 MiB; 5 warm-up passes; 2026-12-02.
 
 | | Sonarr + Radarr | Unarr | Less |
 |---|--:|--:|--:|
-| First answer on both ports | 2.60 s | 0.22 s | 11.7× sooner |
-| Idle, at the end of the idle window: RSS | 510 MiB | 37 MiB | 93 % |
-| Same, anonymous memory | 289 MiB | 16 MiB | 95 % |
-| Idle CPU, from minute 5 of the window | 19.3 s/h | 1.3 s/h | 93 % |
-| The reads: CPU | 3.01 s | 1.02 s | 66 % |
-| The reads: time | 2.96 s | 1.13 s | 62 % |
-| Peak anonymous memory during the reads | 380 MiB | 47 MiB | 88 % |
-| Anonymous memory at the end of the tail | 380 MiB | 39 MiB | 90 % |
-| Idle CPU in the tail, from its first minute | 8.1 s/h | 0.9 s/h | 89 % |
+| First answer on both ports | 1.94 s | 0.28 s | 7.1× sooner |
+| Idle, at the end of the idle window: RSS | 523 MiB | 38 MiB | 93 % |
+| Same, anonymous memory | 300 MiB | 17 MiB | 94 % |
+| Idle CPU, from minute 5 of the window | 21.8 s/h | 1.6 s/h | 93 % |
+| The reads: CPU | 3.80 s | 0.97 s | 74 % |
+| The reads: time | 3.73 s | 1.11 s | 70 % |
+| Peak anonymous memory during the reads | 398 MiB | 47 MiB | 88 % |
+| Anonymous memory at the end of the tail | 398 MiB | 38 MiB | 90 % |
+| Idle CPU in the tail, from its first minute | 10.3 s/h | 1.0 s/h | 90 % |
 
 | p50 / max, ms | Originals | Unarr |
 |---|--:|--:|
-| Sonarr /api/v3/series | 12.0 / 16.4 | 3.3 / 3.9 |
-| Sonarr /api/v3/history | 30.2 / 46.5 | 3.6 / 4.4 |
-| Sonarr /api/v3/wanted/missing | 5.6 / 29.3 | 2.6 / 4.8 |
-| Sonarr /api/v3/calendar | 5.3 / 8.1 | 1.8 / 5.6 |
-| Sonarr /api/v3/queue | 1.4 / 1.6 | 0.5 / 4.5 |
-| Radarr /api/v3/movie | 22.2 / 27.3 | 21.1 / 34.2 |
-| Radarr /api/v3/history | 22.5 / 27.2 | 10.9 / 11.6 |
-| Radarr /api/v3/wanted/missing | 20.2 / 29.8 | 4.9 / 5.3 |
-| Radarr /api/v3/calendar | 12.9 / 15.9 | 3.6 / 4.3 |
-| Radarr /api/v3/queue | 1.3 / 1.8 | 0.4 / 0.8 |
-| Sonarr /api/v3/episode | 6.1 / 49.2 | 2.3 / 4.7 |
+| Sonarr /api/v3/series | 12.1 / 17.4 | 3.7 / 4.2 |
+| Sonarr /api/v3/history | 38.2 / 47.3 | 4.4 / 5.3 |
+| Sonarr /api/v3/wanted/missing | 6.7 / 14.6 | 2.6 / 3.2 |
+| Sonarr /api/v3/calendar | 7.3 / 10.8 | 1.8 / 2.1 |
+| Sonarr /api/v3/queue | 2.1 / 3.7 | 0.6 / 0.9 |
+| Radarr /api/v3/movie | 37.1 / 45.8 | 21.2 / 24.8 |
+| Radarr /api/v3/history | 25.7 / 39.6 | 8.0 / 11.7 |
+| Radarr /api/v3/wanted/missing | 24.2 / 42.5 | 3.9 / 4.6 |
+| Radarr /api/v3/calendar | 13.5 / 26.0 | 3.8 / 20.5 |
+| Radarr /api/v3/queue | 1.6 / 3.9 | 0.4 / 0.9 |
+| Sonarr /api/v3/episode | 7.3 / 59.9 | 2.5 / 6.0 |
 
 ### Scaled library (950 series, 2,123 movies)
 
@@ -443,11 +443,9 @@ Library `scaled`; Unarr `49e41d3, sha256 4bdb0470d63d`; Sonarr 4.0.20.3014, Rada
 Where Unarr is slower than the original, in these tables (whoever updates
 the tables updates this list from them, as CLAUDE.md says):
 
-On the real library, at p50 none: Radarr's `/movie` comes closest, 21.1
-ms against 22.2. At the maximum, two in the `7ea7105` run: Radarr's
-`/movie`, 34.2 ms against 27.3, and Sonarr's `/queue`, 4.5 ms against
-1.6; each a single slow request among the five passes (their p50 are
-21.1 and 0.5 ms), which the earlier runs did not have.
+On the real library, none, at p50 or at the maximum, in the `10485d2`
+run: Radarr's `/movie` comes closest, 21.2 ms at p50 against 37.1. The
+two slow single requests of the `7ea7105` run did not come back.
 
 On the scaled library, none: Sonarr's `/wanted/missing` comes closest,
 14.4 ms at p50 against 14.5.
@@ -849,6 +847,7 @@ idle CPU of each side.
 
 | Date | Library | Unarr | Runs | Originals: idle RSS / CPU | Unarr: idle RSS / CPU | Note |
 |---|---|---|--:|--:|--:|---|
+| 2026-12-02 | real | `10485d2` | 1 | 523 MiB / 21.8 s/h | 38 MiB / 1.6 s/h | milestone 5b (Prowlarr search and served protocol), Sonarr and Radarr measured as before: Prowlarr's code in the binary, not run with two personalities; Unarr's idle 1 MiB above the `7ea7105` run, not separated from the machine; the scaled library not measured again (no change to Sonarr's or Radarr's routes); no route slower than the original's, at p50 or at the maximum |
 | 2026-12-02 | Prowlarr fixture | `prowlarr/phase-5b-search` | 1 | 307 MiB / not measured | 24 MiB alone, 31 MiB after the searches and downloads / not measured | milestone 5b, by hand: Prowlarr at work, the served searches and downloads through the mock; the section above |
 | 2026-12-02 | Prowlarr fixture | `prowlarr/phase-5a-readonly` | 1 | 303 MiB / not measured | 24 MiB alone, +4 MiB beside Sonarr and Radarr / not measured | milestone 5a, by hand (the script does not cover Prowlarr): Prowlarr 3.1.0.5799 against Unarr's read-only Prowlarr; the section above |
 | 2026-12-02 | real | `7ea7105` | 1 | 510 MiB / 19.3 s/h | 37 MiB / 1.3 s/h | milestone 5a (Prowlarr read-only), Sonarr and Radarr measured as before: Prowlarr's definitions built into the binary (47 MiB, from about 35) and its code, not run with two personalities; Unarr's idle 6 MiB above the `ff4c366` run, 5 of it anonymous, not separated from the machine (another container); the scaled library not measured again; two routes slower than the original's at the maximum, one request each (above) |
