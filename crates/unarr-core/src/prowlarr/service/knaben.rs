@@ -96,12 +96,14 @@ const CATEGORIES: &[(i64, &str, &str)] = &[
 
 /// `Knaben.SetCapabilities`.
 pub fn capabilities() -> Capabilities {
-    let mut caps = Capabilities::default();
-    caps.search = vec!["q".into()];
-    caps.tv = vec!["q".into(), "season".into(), "ep".into()];
-    caps.movie = vec!["q".into()];
-    caps.music = vec!["q".into()];
-    caps.book = vec!["q".into()];
+    let mut caps = Capabilities {
+        search: vec!["q".into()],
+        tv: vec!["q".into(), "season".into(), "ep".into()],
+        movie: vec!["q".into()],
+        music: vec!["q".into()],
+        book: vec!["q".into()],
+        ..Capabilities::default()
+    };
     for (id, name, desc) in CATEGORIES {
         if let Some(cat) = categories::by_name(name) {
             caps.categories.add_mapping(&id.to_string(), &cat, Some(desc));

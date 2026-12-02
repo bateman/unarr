@@ -8,7 +8,9 @@
 //! pinned copy can tell a key the engine does not know from one the
 //! original does not know either.
 
-use super::super::definitions::{boolean, load_yaml, mapping, string, string_map, strings, Node, Pairs, R};
+use super::super::definitions::{
+    boolean, load_yaml, mapping, string, string_map, strings, Modes, Node, Pairs, R,
+};
 
 /// A filter's arguments (`dynamic Args`): YamlDotNet gives a scalar as a
 /// string, a sequence as a list, a mapping as a dictionary.
@@ -104,7 +106,7 @@ pub struct CategoryMapping {
 pub struct Caps {
     pub categories: Option<Pairs>,
     pub categorymappings: Option<Vec<CategoryMapping>>,
-    pub modes: Option<Vec<(String, Option<Vec<Option<String>>>)>>,
+    pub modes: Option<Modes>,
     pub allowrawsearch: bool,
 }
 

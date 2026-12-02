@@ -3223,3 +3223,91 @@ could not settle it. What changed, and what was decided on the way:
   the mock's certificate (decision 4, B); the replay rewrites each
   indexer URL to the Rust mock, `http://<mock>/<host>/<path>`, as the
   metadata hosts are, so the URLs the history keeps are the indexers'.
+
+## 25. Decisions taken in phase 5c
+
+- **The engine is a port, not a reinterpretation.** `prowlarr::cardigann`
+  follows `CardigannBase`, `CardigannRequestGenerator` and
+  `CardigannParser` step by step, quirks included: Go templates done by
+  regular expressions in the original's order (an `if` needs an `else`,
+  a missing variable fails the search), a select's options sorted as
+  .NET's culture-aware `OrderBy` sorts them, a required field that fails
+  in an HTML row skipped while the same failure in a JSON row ends the
+  page, the variables of one search path seen by the next. What .NET
+  libraries do is ported with them, each module checked against the
+  original's own code: AngleSharp 1.10.5's CSS selectors over an arena
+  DOM that html5ever and roxmltree fill (`dom`, `css`: `:contains`,
+  `:has`, `!=`, `:root` and the rest as AngleSharp reads them, 8,566
+  selectors of the definitions parsed); Newtonsoft's `SelectToken` and
+  its JSON, objects in their order and ISO dates read as dates, so a
+  date becomes `MM/dd/yyyy HH:mm:ss` when a field reads it (`jsonpath`);
+  `DateTimeUtil`, `ParseUtil` and `MagnetLinkBuilder` (`dates`,
+  `parseutil`, `magnet`), compared with the original's assembly on some
+  35,000 inputs. The machine's zone is a fixed offset (no daylight
+  saving inside a run), as the original runs in its container's.
+- **.NET's regular expressions are translated, not rewritten.** The
+  definitions' patterns go to fancy-regex after three rewrites where
+  Rust reads the same text otherwise: a `[` inside a character class is
+  escaped (a nested class in Rust), a doubled `&`, `-` or `~` inside a
+  class is escaped (set operators in Rust), a `-` beside a shorthand
+  (`[\s-_]`) is a dash, and the named blocks (`\p{IsCyrillic}`,
+  `\p{IsCJKUnifiedIdeographs}`) become their ranges.
+- **Every pinned definition is swept** (`tests/cardigann_sweep.rs`): it
+  loads, and its keys, filters, setting types, login method, selectors,
+  JSON paths and patterns are the engine's, and its RSS search renders.
+  Three keys some definitions write (`replaces`, `testlinktorrent`,
+  `caps.allowtvsearchimdb`) the original's classes ignore, and so does
+  Unarr. Three definitions cannot search until their settings are saved
+  (a select whose default is none of its options, a checkbox with no
+  default), with the original's error.
+- **The definitions' source** (decision 7): the copy built into the
+  binary under everything, `<data>/Definitions` over it, its `Custom`
+  folder for the user's own; on start and every day the Servarr
+  server's `package.zip` laid over the folder, as
+  `UpdateLocalDefinitions` does, through Prowlarr's own client and user
+  agent (section 21.13 and section 7 unchanged). Two departures: the
+  catalogue is read from the folder rather than from the server's list
+  on each call (the package is that list's content), and a definition
+  the folder lacks comes from the built-in copy rather than from one
+  request to the server. A parsed definition is kept until the next
+  update, as the original's cache.
+- **FlareSolverr as the original applies it**: the request is first sent
+  as it is; only an answer Cloudflare guards (its `Server` and its
+  challenge pages) goes to the solver, whose cookies and user agent the
+  request is sent again with; the user agent is kept per host, the
+  cookies go to the indexer's status with the rest. The proxy is chosen
+  by the indexer's tags, any one for an indexer not saved yet. HTTP and
+  SOCKS proxies are 5e's.
+- **Cookies as the original keeps them**: each request carries its own,
+  the indexer's status keeps those of the last request for 30 days, a
+  login's replace them, a redirect to `login.php` forgets them, and a
+  definition's `cookie` setting is sent with each search
+  (`Cardigann.GetCookies`).
+- **Links are protected as `Uri.ToString()` prints them**: an escaped
+  space or letter is shown, the escaped characters that mean something
+  in a URL stay escaped. A magnet whose name has `%20` is protected with
+  spaces, as the original's.
+- **Issue #31 is the site's, not Prowlarr's.** Recorded with the
+  original at the pin, at trace level: LimeTorrents' keyword-less page
+  (`/latest100`) labels each release with the site's category, `Other`
+  for most and `TV shows` for an episode, and the definition says so
+  (`info_category_8000`); `ReleaseSearchService` then drops the four
+  releases of Radarr's RSS: "4 releases from LimeTorrents (Cardigann)
+  which didn't contain search categories [2000] were filtered". A search
+  with a term gets the site's real categories, as the issue saw. Unarr
+  answers the same (goldens `served-lime-radarr-rss` and
+  `served-lime-radarr-rss-other`), and decision 8 asks for no change: the
+  cause is not Prowlarr's code. The maintainer's tags stay the way to
+  keep LimeTorrents out of Radarr, or the 8000 category in Radarr's.
+- **The mock trackers are one table** (`tests/fixtures/prowlarr/trackers`):
+  the pages of the eight sites of the list, hand-made from their
+  definitions' selectors, the login, the solver and Cloudflare's
+  challenge, served alike by the Python mock (the recording) and the
+  Rust one (the replay). No tracker was contacted. The features no
+  definition of the list uses run on five hand-made definitions in
+  `Definitions/Custom` (`tests/fixtures/prowlarr/engine`), each recorded
+  from the original first.
+- **Cardigann definitions and Knaben are searched** with the Newznab and
+  Torznab indexers, in the same search, served protocol, limits and
+  history (section 24); the other native indexers stay out until 5d,
+  their served endpoints naming that milestone.

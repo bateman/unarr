@@ -322,10 +322,7 @@ pub fn apply(template: &str, vars: &Vars, modifier: Option<Modifier>) -> Result<
 
     // and, or, eq, ne: matched again from the start after each, so that
     // they nest.
-    loop {
-        let Some(m) = LOGIC.captures(template.as_str()).ok().flatten() else {
-            break;
-        };
+    while let Some(m) = LOGIC.captures(template.as_str()).ok().flatten() {
         let whole = m.get(0).expect("group 0");
         let start = whole.start();
         let mut length = whole.end() - start;

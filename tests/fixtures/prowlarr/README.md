@@ -45,11 +45,19 @@ original's only way out: it answers for `prowlarr.servarr.com` (the update
 check, the notifications, the clock) from `tests/fixtures/metadata`, and,
 from milestone 5b, for the fixture's Newznab and Torznab hosts as its
 fixture indexers (`INDEXER_HOSTS`, over TLS with its certificate, which
-names them); it refuses every other host at once, the definitions server
-and the Cardigann and native indexers included. Before the original
+names them); from milestone 5c, for the Cardigann definitions' and Knaben's trackers,
+the FlareSolverr proxy and the engine suite's `engine.test`
+(`trackers/routes.json`, see `trackers/README.md`); it refuses every other
+host at once, the definitions server included. Before the original
 starts, `golden/setup.sql` points the two download clients at the mock,
 so a grab from Prowlarr's search reaches one; the contract test applies
 it to its copy too. The download links in `requests.txt` are protected
 with the fixture's key and a fixed IV (`scripts/prowlarr-link.py`). ICU must be installed, as for the others. `make prowlarr` starts
 the real application on a copy of the fixture for manual comparison
 (`PROWLARR_PORT` moves it off 9696).
+
+## The engine suite
+
+`engine/` holds the Cardigann features no definition of the list uses,
+on hand-made definitions recorded from the original on a copy of their
+own: `make golden-prowlarr-engine` (see `engine/README.md`).

@@ -411,10 +411,7 @@ impl Service {
                 self.check_login_error(engine, &response, login.error.as_deref())?;
                 response.cookies
             }
-            "form" => {
-                self.form_login(engine, indexer, &login, &vars, &headers, &path)
-                    .await?
-            }
+            "form" => self.form_login(engine, indexer, &login, &headers, &path).await?,
             "cookie" => {
                 self.store_cookies(indexer.id, None, None).await;
                 let cookie = engine.settings.text("cookie").unwrap_or_default();
@@ -586,7 +583,6 @@ impl Service {
         engine: &Engine,
         indexer: &NabIndexer,
         login: &crate::prowlarr::cardigann::model::Login,
-        vars: &crate::prowlarr::cardigann::template::Vars,
         headers: &[(String, String)],
         path: &str,
     ) -> Result<Vec<(String, String)>, FetchError> {
@@ -608,7 +604,7 @@ impl Service {
             submit = p.clone();
         }
         let mut pairs: Vec<(String, String)> = Vec::new();
-        let mut put = |pairs: &mut Vec<(String, String)>, k: String, v: String| match pairs
+        let put = |pairs: &mut Vec<(String, String)>, k: String, v: String| match pairs
             .iter_mut()
             .find(|(n, _)| *n == k)
         {

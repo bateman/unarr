@@ -4,7 +4,7 @@ NAME  ?= unarr
 IMAGE ?= ghcr.io/bateman/unarr
 TAG   ?= dev
 
-.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-prowlarr sonarr radarr prowlarr ui ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals route-percentiles test-scripts upstream-sonarr upstream-radarr bump-sonarr bump-radarr ui-smoke \
+.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-prowlarr golden-prowlarr-engine sonarr radarr prowlarr ui ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals route-percentiles test-scripts upstream-sonarr upstream-radarr bump-sonarr bump-radarr ui-smoke \
 	upstream-plan-sonarr upstream-plan-radarr upstream-announce-sonarr upstream-announce-radarr \
 	upstream-assemble-sonarr upstream-assemble-radarr upstream-pr-sonarr upstream-pr-radarr \
 	upstream-apply-sonarr upstream-apply-radarr metadata-check metadata-check-issue
@@ -105,6 +105,10 @@ radarr: ## Run the real Radarr on a copy of the fixture, for manual comparison
 
 golden-prowlarr: ## Re-record tests/fixtures/prowlarr/golden from the real Prowlarr on the fixture
 	@scripts/prowlarr-fixture.sh golden
+
+golden-prowlarr-engine: ## Re-record tests/fixtures/prowlarr/engine/golden (the Cardigann engine's features on hand-made definitions) from the real Prowlarr
+	@GOLDEN_SETUP=tests/fixtures/prowlarr/engine/setup.sh GOLDEN_REQUESTS=tests/fixtures/prowlarr/engine/golden/requests.txt \
+		GOLDEN_OUT=tests/fixtures/prowlarr/engine/golden SCHEMAS_OUT=.cache/prowlarr/engine-schemas scripts/prowlarr-fixture.sh golden
 
 prowlarr: ## Run the real Prowlarr on a copy of the fixture, for manual comparison
 	@scripts/prowlarr-fixture.sh shell
