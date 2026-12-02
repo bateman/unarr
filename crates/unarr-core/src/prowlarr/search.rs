@@ -681,7 +681,7 @@ mod tests {
 
     #[test]
     fn sources_as_prowlarr_reads_them() {
-        assert_eq!(parse_source(Some("Sonarr/4.0.20.3014 (ubuntu 24.04)")), "Sonarr");
+        assert_eq!(parse_source(Some("Sonarr/4.0.0.1 (ubuntu 24.04)")), "Sonarr");
         assert_eq!(parse_source(Some("Python-urllib/3.13")), "Other");
         assert_eq!(parse_source(Some("Mozilla/5.0 (X11)")), "Other");
         assert_eq!(parse_source(None), "Other");
