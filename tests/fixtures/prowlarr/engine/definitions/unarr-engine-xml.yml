@@ -93,6 +93,16 @@ search:
     imdbid:
       selector: imdb
       optional: true
+    _encoded:
+      text: "{{ .Result.title }}"
+      filters:
+        - name: urlencode
+        - name: base64encode
+        - name: hexdump
+        - name: strdump
+          args: encoded
+    poster:
+      text: "img/{{ .Result._encoded }}.jpg"
     downloadvolumefactor:
       text: 1
     uploadvolumefactor:

@@ -6,7 +6,7 @@
       "type": "image"
     }
   },
-  "recordedAt": "2026-12-02T23:43:56Z",
+  "recordedAt": "2026-12-02T23:51:44Z",
   "request": {
     "body": "bodies/engine-captcha.json",
     "method": "POST",

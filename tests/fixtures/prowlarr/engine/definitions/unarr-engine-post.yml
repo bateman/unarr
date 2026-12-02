@@ -83,7 +83,7 @@ search:
     dateheaders:
       selector: td.date-header
       filters:
-        - name: dateparse
+        - name: timeparse
           args: "2006-01-02"
 
   fields:
