@@ -18,24 +18,11 @@ use unarr_core::prowlarr::indexers::{self, IndexerRow};
 pub struct Catalogue(Arc<Definitions>);
 
 impl Catalogue {
-    /// The definitions of `app_data/Definitions` when the folder holds any,
-    /// else those built in.
+    /// The definitions of `app_data/Definitions` (the update fills it, the
+    /// user's own are in its `Custom` folder), the copy built in under it
+    /// for any it lacks.
     pub fn for_app_data(app_data: &Path) -> Catalogue {
-        let dir = app_data.join("Definitions");
-        let has_any = std::fs::read_dir(&dir).is_ok_and(|entries| {
-            entries.flatten().any(|e| {
-                e.path()
-                    .extension()
-                    .is_some_and(|x| x.eq_ignore_ascii_case("yml"))
-            })
-        });
-        let definitions = if has_any {
-            tracing::debug!(dir = %dir.display(), "Prowlarr's definitions read from the data folder");
-            Definitions::from_dir(dir)
-        } else {
-            Definitions::embedded()
-        };
-        Catalogue(Arc::new(definitions))
+        Catalogue(Arc::new(Definitions::from_dir(app_data.join("Definitions"))))
     }
 
     /// The definitions themselves.

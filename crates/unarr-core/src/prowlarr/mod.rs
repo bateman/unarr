@@ -11,4 +11,5 @@ pub mod protection;
 pub mod release;
 pub mod search;
 pub mod service;
+pub mod source;
 pub mod xml;

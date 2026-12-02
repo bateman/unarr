@@ -1002,6 +1002,13 @@ async fn serve(
         .await
         .with_context(|| format!("starting the command runtime for {personality:?}"))?;
     state.set_starting(false);
+    // Prowlarr fetches its definitions on start (`ApplicationStartedEvent`).
+    if personality == Personality::Prowlarr {
+        if let Ok(runtime) = state.commands() {
+            let runtime = runtime.clone();
+            tokio::spawn(async move { runtime.update_definitions().await });
+        }
+    }
     // The import read whole tables into memory; the allocator keeps the
     // pages unless told otherwise.
     unarr_core::fs::release_memory();

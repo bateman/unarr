@@ -340,6 +340,14 @@ impl AppState {
         runtime.set_backup(self.backup_context());
         runtime.set_media_cover_dir(self.runtime().media_cover_dir.clone());
         runtime.set_host_hooks(self.host_hooks());
+        if self.personality() == Personality::Prowlarr {
+            let service = self.prowlarr().clone();
+            runtime.set_definition_hooks(unarr_core::commands::DefinitionHooks {
+                dir: self.runtime().app_data.join("Definitions"),
+                http: self.http().client.clone(),
+                updated: Arc::new(move || service.clear_definitions()),
+            });
+        }
         runtime.start();
         let mut events = runtime.subscribe();
         let state = self.clone();

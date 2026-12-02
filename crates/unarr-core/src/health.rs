@@ -170,6 +170,8 @@ pub struct Context<'a> {
     /// certificate settings: the proxy check asks through it, as each
     /// original's `ProxyCheck` asks through its own `IHttpClient`.
     pub http: &'a reqwest::Client,
+    /// Prowlarr's `Definitions` folder, when the runtime knows it.
+    pub definitions_dir: Option<std::path::PathBuf>,
     /// What `config.xml` says, as the server applies it; `None` where no
     /// server runs (the checks that read it then pass).
     pub host: Option<HostFacts>,
@@ -233,6 +235,8 @@ fn checks(set: CheckSet) -> Vec<(&'static str, Condition, Check)> {
                         Always,
                         check!(indexer_download_client),
                     ),
+                    ("IndexerNoDefinitionCheck", Always, check!(indexer_no_definition)),
+                    ("OutdatedDefinitionCheck", Always, check!(outdated_definition)),
                     (
                         "DownloadClientSortingCheck",
                         Always,
@@ -450,6 +454,8 @@ fn runs_for(personality: crate::Personality, source: &str) -> bool {
             source,
             "IndexerStatusCheck"
                 | "IndexerLongTermStatusCheck"
+                | "IndexerNoDefinitionCheck"
+                | "OutdatedDefinitionCheck"
                 | "IndexerDownloadClientCheck"
                 | "DownloadClientStatusCheck"
                 | "NotificationStatusCheck"
@@ -690,6 +696,77 @@ async fn indexer_status(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
 
 async fn indexer_long_term_status(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
     indexer_back_off(ctx, "IndexerLongTermStatusCheck", false).await
+}
+
+/// The Cardigann indexers of Prowlarr: name and definition file.
+async fn cardigann_indexers(ctx: &Context<'_>) -> anyhow::Result<Vec<(String, String)>> {
+    let all = ctx
+        .db
+        .call(|conn| store::providers::list_providers(conn, ProviderKind::Indexer))
+        .await?;
+    let mut out: Vec<(i64, String, String)> = all
+        .into_iter()
+        .filter(|p| p.implementation == "Cardigann")
+        .map(|p| {
+            let file = p.settings["definitionFile"].as_str().unwrap_or("").to_string();
+            (p.id, p.name, file)
+        })
+        .collect();
+    out.sort_by_key(|(id, _, _)| *id);
+    Ok(out.into_iter().map(|(_, n, f)| (n, f)).collect())
+}
+
+/// `IndexerNoDefinitionCheck`: Cardigann indexers whose definition is
+/// in none of the definitions read.
+async fn indexer_no_definition(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
+    const SOURCE: &str = "IndexerNoDefinitionCheck";
+    let defs = match &ctx.definitions_dir {
+        Some(dir) => crate::prowlarr::definitions::Definitions::from_dir(dir.clone()),
+        None => crate::prowlarr::definitions::Definitions::embedded(),
+    };
+    let files = tokio::task::spawn_blocking(move || defs.files()).await?;
+    let missing: Vec<String> = cardigann_indexers(ctx)
+        .await?
+        .into_iter()
+        .filter(|(_, f)| !files.contains(f))
+        .map(|(n, _)| n)
+        .collect();
+    if missing.is_empty() {
+        return Ok(HealthCheck::ok(SOURCE));
+    }
+    Ok(HealthCheck::new(
+        SOURCE,
+        HealthType::Error,
+        format!(
+            "Indexers have no definition and will not work: {}. Please remove and (or) re-add to Prowlarr.",
+            missing.join(", ")
+        ),
+        "#indexers-have-no-definition",
+    ))
+}
+
+/// `OutdatedDefinitionCheck`: Cardigann indexers whose definition moved to
+/// C# (the update service's blocklist).
+async fn outdated_definition(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
+    const SOURCE: &str = "OutdatedDefinitionCheck";
+    let old: Vec<String> = cardigann_indexers(ctx)
+        .await?
+        .into_iter()
+        .filter(|(_, f)| crate::prowlarr::source::BLOCKLIST.contains(&f.as_str()))
+        .map(|(n, _)| n)
+        .collect();
+    if old.is_empty() {
+        return Ok(HealthCheck::ok(SOURCE));
+    }
+    Ok(HealthCheck::new(
+        SOURCE,
+        HealthType::Warning,
+        format!(
+            "Indexers are obsolete or have been updated: {}. Please remove and (or) re-add to Prowlarr",
+            old.join(", ")
+        ),
+        "#indexers-are-obsolete",
+    ))
 }
 
 /// `IndexerDownloadClientCheck`: indexers naming a client that is gone or
