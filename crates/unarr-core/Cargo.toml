@@ -39,6 +39,12 @@ zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
 flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 # Cover thumbnails, as the originals' ImageSharp resizes them: JPEG and PNG only.
 image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+# Prowlarr's Cardigann definitions. serde_yaml and serde_yml carry RustSec
+# advisories; the event parser also gives each scalar as written, which is
+# how YamlDotNet hands one to a text property.
+yaml-rust2 = { version = "0.13.2", default-features = false }
+# The same definitions compiled into the binary (already used by unarr-api).
+rust-embed = { version = "8", features = ["include-exclude"] }
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros"] }

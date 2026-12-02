@@ -30,6 +30,7 @@ pub mod panics;
 pub mod parser;
 pub mod pin;
 pub mod profile;
+pub mod prowlarr;
 pub mod quality;
 pub mod random;
 pub mod search;
