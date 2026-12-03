@@ -874,9 +874,14 @@ impl Service {
         }
         // Only Newznab and Torznab are searched until the definitions
         // engine and the native indexers come.
+        // `ProviderFactory.Active()`: a native indexer whose settings do
+        // not validate is left out.
         let nab: Vec<NabIndexer> = chosen
             .iter()
             .filter_map(|p| NabIndexer::from_provider(p))
+            .filter(|i| {
+                i.engine != IndexerEngine::Native || Self::native_site(i).is_some_and(|s| s.settings_valid())
+            })
             .collect();
         let mut searched = Vec::new();
         for indexer in nab {

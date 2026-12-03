@@ -1,5 +1,98 @@
 {
- "_comment": "The mock trackers of the shazbat family of native indexers (../README.md): none yet.",
- "routes": [],
+ "_comment": "The mock trackers of the shazbat family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "www.shazbat.tube",
+   "method": "POST",
+   "path": "/login",
+   "form": {
+    "username": "fixture",
+    "password": "fixture",
+    "tv_timezone": "0"
+   },
+   "status": 302,
+   "location": "/torrents",
+   "setCookies": [
+    "shazbat_session=mock-shazbat; path=/"
+   ]
+  },
+  {
+   "host": "www.shazbat.tube",
+   "method": "POST",
+   "path": "/login",
+   "file": "natives/shazbat/login-failed.html"
+  },
+  {
+   "host": "www.shazbat.tube",
+   "path": "/torrents",
+   "cookies": {
+    "shazbat_session": "mock-shazbat"
+   },
+   "file": "natives/shazbat/torrents.html"
+  },
+  {
+   "host": "www.shazbat.tube",
+   "path": "/search",
+   "query": {
+    "search": "nomatch"
+   },
+   "cookies": {
+    "shazbat_session": "mock-shazbat"
+   },
+   "file": "natives/shazbat/nothing.html"
+  },
+  {
+   "host": "www.shazbat.tube",
+   "path": "/search",
+   "cookies": {
+    "shazbat_session": "mock-shazbat"
+   },
+   "file": "natives/shazbat/search.html"
+  },
+  {
+   "host": "www.shazbat.tube",
+   "path": "/show",
+   "query": {
+    "id": "101",
+    "show_mode": "torrents"
+   },
+   "cookies": {
+    "shazbat_session": "mock-shazbat"
+   },
+   "file": "natives/shazbat/show-101.html"
+  },
+  {
+   "host": "www.shazbat.tube",
+   "path": "/show",
+   "query": {
+    "id": "102",
+    "show_mode": "torrents"
+   },
+   "cookies": {
+    "shazbat_session": "mock-shazbat"
+   },
+   "file": "natives/shazbat/show-102.html"
+  },
+  {
+   "host": "www.shazbat.tube",
+   "path": "/load_torrent",
+   "cookies": {
+    "shazbat_session": "mock-shazbat"
+   },
+   "torrent": true
+  },
+  {
+   "host": "www.shazbat.tube",
+   "path": "/torrents",
+   "status": 302,
+   "location": "/login"
+  },
+  {
+   "host": "www.shazbat.tube",
+   "path": "/search",
+   "status": 302,
+   "location": "/login"
+  }
+ ],
  "protected": []
 }

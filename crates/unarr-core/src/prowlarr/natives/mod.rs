@@ -229,6 +229,13 @@ pub trait Site: Send + Sync {
         response.status == 401
     }
 
+    /// Whether the settings pass the class's validator
+    /// (`Settings.Validate().IsValid`): a search leaves the indexer out
+    /// otherwise (`ProviderFactory.Active()`).
+    fn settings_valid(&self) -> bool {
+        true
+    }
+
     /// `CheckIfLoginNeeded` of a class whose check throws (IPTorrents'
     /// refused cookie): the error ends the search before any login.
     fn check_login(&self, response: &Response) -> Result<bool, ParseError> {
