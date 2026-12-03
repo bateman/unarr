@@ -1,5 +1,101 @@
 {
- "_comment": "The mock trackers of the anidub family of native indexers (../README.md): none yet.",
- "routes": [],
+ "_comment": "The mock trackers of the anidub family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "tr.anidub.com",
+   "method": "POST",
+   "path": "/index.php",
+   "query": {
+    "do": "search"
+   },
+   "cookies": {
+    "dle_user_id": "4242",
+    "dle_password": "mock-anidub"
+   },
+   "form": {
+    "story": "Frieren"
+   },
+   "file": "natives/anidub/search.html"
+  },
+  {
+   "host": "tr.anidub.com",
+   "method": "POST",
+   "path": "/index.php",
+   "query": {
+    "do": "search"
+   },
+   "cookies": {
+    "dle_user_id": "4242",
+    "dle_password": "mock-anidub"
+   },
+   "file": "natives/anidub/search-empty.html"
+  },
+  {
+   "host": "tr.anidub.com",
+   "method": "POST",
+   "path": "/index.php",
+   "cookies": {
+    "PHPSESSID": "mock-guest"
+   },
+   "form": {
+    "login_name": "fixture",
+    "login_password": "fixture",
+    "login": "submit"
+   },
+   "status": 302,
+   "location": "/",
+   "setCookies": [
+    "dle_user_id=4242; path=/",
+    "dle_password=mock-anidub; path=/"
+   ]
+  },
+  {
+   "host": "tr.anidub.com",
+   "method": "POST",
+   "path": "/index.php",
+   "file": "natives/anidub/login-failed.html"
+  },
+  {
+   "host": "tr.anidub.com",
+   "path": "/",
+   "cookies": {
+    "dle_user_id": "4242",
+    "dle_password": "mock-anidub"
+   },
+   "file": "natives/anidub/front.html"
+  },
+  {
+   "host": "tr.anidub.com",
+   "path": "/",
+   "file": "natives/anidub/guest.html",
+   "setCookies": [
+    "PHPSESSID=mock-guest; path=/"
+   ]
+  },
+  {
+   "host": "tr.anidub.com",
+   "path": "/engine/download.php",
+   "cookies": {
+    "dle_user_id": "4242",
+    "dle_password": "mock-anidub"
+   },
+   "torrent": true
+  },
+  {
+   "host": "tr.anidub.com",
+   "path": "/anime_tv/full/11111-frieren.html",
+   "file": "natives/anidub_anime_tv_full_11111-frieren.html"
+  },
+  {
+   "host": "tr.anidub.com",
+   "path": "/anime_movie/22222-suzume.html",
+   "file": "natives/anidub_anime_movie_22222-suzume.html"
+  },
+  {
+   "host": "tr.anidub.com",
+   "path": "/dorama/korea_dorama/33333-some.html",
+   "file": "natives/anidub_dorama_korea_dorama_33333-some.html"
+  }
+ ],
  "protected": []
 }

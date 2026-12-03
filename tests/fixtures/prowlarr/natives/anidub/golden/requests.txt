@@ -1,0 +1,13 @@
+# The anidub family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=anidub; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-anidub-caps GET /731/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-anidub-rss GET /731/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-anidub-tv GET /731/api?t=tvsearch&q=Frieren&season=1&ep=28&apikey=0123456789abcdef0123456789abcdef
+native-anidub-movie GET /731/api?t=movie&q=Nothing%20Here&apikey=0123456789abcdef0123456789abcdef
+native-anidub-download GET /731/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EOVpXaldiTUgzZnhldjFoeXZSamdiZzZlcVdmeE4wRk9RNVZMQXgwcG81UHQrQUEzZktSVFc4WUF6RTBnQ3dYNGc1VWVIaXlzSU8xUXlxblFTZDVLZHM9&file=Frieren
+native-anidub-refused GET /732/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-anidub-indexerstatus GET /api/v1/indexerstatus
+native-anidub-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending
