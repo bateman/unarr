@@ -183,6 +183,10 @@ async fn a_failed_update_leaves_the_folder_and_the_parsed_definitions_alone() {
         std::fs::read_to_string(dir.join("unarrtest.yml")).unwrap(),
         "id: unarrtest\nname: Before\n"
     );
-    assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1, "no partial file left");
+    assert_eq!(
+        std::fs::read_dir(&dir).unwrap().count(),
+        1,
+        "no partial file left"
+    );
     std::fs::remove_dir_all(&dir).unwrap();
 }

@@ -145,12 +145,16 @@ mod tests {
             zip.start_file("a.yml", options).unwrap();
             zip.write_all(b"id: a\n").unwrap();
             zip.start_file("big.yml", options).unwrap();
-            zip.write_all(&vec![b' '; MAX_DEFINITION_BYTES as usize + 1]).unwrap();
+            zip.write_all(&vec![b' '; MAX_DEFINITION_BYTES as usize + 1])
+                .unwrap();
             zip.finish().unwrap();
         }
         let whole = buf.into_inner();
         // An entry past the limit: nothing written, the first one included.
-        assert!(extract(&whole, &dir).unwrap_err().to_string().contains("big.yml is larger"));
+        assert!(extract(&whole, &dir)
+            .unwrap_err()
+            .to_string()
+            .contains("big.yml is larger"));
         // A package cut short.
         assert!(extract(&whole[..whole.len() / 2], &dir).is_err());
         assert_eq!(std::fs::read_to_string(dir.join("a.yml")).unwrap(), "old");

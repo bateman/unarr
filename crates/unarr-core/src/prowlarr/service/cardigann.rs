@@ -91,7 +91,9 @@ impl Service {
         match engine.def.request_delay {
             // A delay past what a duration holds (`1e20`, `inf`) keeps
             // the limit rather than failing.
-            Some(d) if d > RATE_LIMIT.as_secs_f64() => StdDuration::try_from_secs_f64(d).unwrap_or(RATE_LIMIT),
+            Some(d) if d > RATE_LIMIT.as_secs_f64() => {
+                StdDuration::try_from_secs_f64(d).unwrap_or(RATE_LIMIT)
+            }
             _ => RATE_LIMIT,
         }
     }
@@ -1134,12 +1136,19 @@ mod tests {
              search:\n  paths:\n    - path: /\n  rows:\n    selector: tr\n  fields:\n    title:\n      selector: a\n"
         );
         let def = Definition::parse("slow", &yml).unwrap();
-        Engine::new(Arc::new(def), Default::default(), crate::prowlarr::cardigann::dates_now())
+        Engine::new(
+            Arc::new(def),
+            Default::default(),
+            crate::prowlarr::cardigann::dates_now(),
+        )
     }
 
     #[test]
     fn a_request_delay_past_any_duration_keeps_the_rate_limit() {
-        assert_eq!(Service::rate_of(&engine_with_delay("5")), StdDuration::from_secs(5));
+        assert_eq!(
+            Service::rate_of(&engine_with_delay("5")),
+            StdDuration::from_secs(5)
+        );
         assert_eq!(Service::rate_of(&engine_with_delay("1")), RATE_LIMIT);
         assert_eq!(Service::rate_of(&engine_with_delay("1e20")), RATE_LIMIT);
         assert_eq!(Service::rate_of(&engine_with_delay("1e400")), RATE_LIMIT);
@@ -1152,7 +1161,11 @@ mod tests {
         let app = axum::Router::new().route(
             "/browse",
             axum::routing::get(|| async {
-                (StatusCode::FOUND, [(header::LOCATION, "/login.php?returnto=browse")]).into_response()
+                (
+                    StatusCode::FOUND,
+                    [(header::LOCATION, "/login.php?returnto=browse")],
+                )
+                    .into_response()
             }),
         );
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -1186,7 +1199,11 @@ mod tests {
         service.set_rate_limit(StdDuration::ZERO);
         let now = Utc::now();
         service
-            .store_cookies(9, Some(&[("session".into(), "s3cr3t".into())]), Some(now + Duration::days(1)))
+            .store_cookies(
+                9,
+                Some(&[("session".into(), "s3cr3t".into())]),
+                Some(now + Duration::days(1)),
+            )
             .await;
         assert!(service.stored_cookies(9, now).await.is_some());
 
@@ -1205,6 +1222,10 @@ mod tests {
             matches!(&err, FetchError::Answered(_, AnswerError::Indexer(m)) if m.starts_with("We are being redirected to the login page")),
             "{err:?}"
         );
-        assert_eq!(service.stored_cookies(9, now).await, None, "the cookies are forgotten");
+        assert_eq!(
+            service.stored_cookies(9, now).await,
+            None,
+            "the cookies are forgotten"
+        );
     }
 }

@@ -2037,8 +2037,13 @@ mod tests {
                 .unwrap();
             for offset in offsets {
                 for kind in [DateTimeKind::Utc, DateTimeKind::Local, DateTimeKind::Unspecified] {
-                    let dt = NetDateTime::from_naive(naive, kind, FixedOffset::east_opt(offset).unwrap()).unwrap();
-                    assert_eq!(dt.rfc1123z(), dt.format(RFC1123Z_PATTERN).unwrap(), "{naive} {kind:?} {offset}");
+                    let dt =
+                        NetDateTime::from_naive(naive, kind, FixedOffset::east_opt(offset).unwrap()).unwrap();
+                    assert_eq!(
+                        dt.rfc1123z(),
+                        dt.format(RFC1123Z_PATTERN).unwrap(),
+                        "{naive} {kind:?} {offset}"
+                    );
                 }
             }
         }

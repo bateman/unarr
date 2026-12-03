@@ -361,7 +361,9 @@ impl Service {
         }
         let proxy = Value::Object(proxy);
         let body = match request.method {
-            Method::Get => json!({"cmd": "request.get", "url": request.url, "proxy": proxy, "maxTimeout": max_timeout}),
+            Method::Get => {
+                json!({"cmd": "request.get", "url": request.url, "proxy": proxy, "maxTimeout": max_timeout})
+            }
             Method::Post => {
                 let content_type = request.body.as_ref().map(|(c, _)| c.clone()).unwrap_or_default();
                 let lower = content_type.to_lowercase();
@@ -452,14 +454,23 @@ mod tests {
 
     async fn guarded(State(s): State<Arc<Stand>>, headers: HeaderMap) -> AxumResponse {
         *s.guarded_hits.lock().unwrap() += 1;
-        let cookie = headers.get(header::COOKIE).and_then(|v| v.to_str().ok()).unwrap_or("");
-        let ua = headers.get(header::USER_AGENT).and_then(|v| v.to_str().ok()).unwrap_or("");
+        let cookie = headers
+            .get(header::COOKIE)
+            .and_then(|v| v.to_str().ok())
+            .unwrap_or("");
+        let ua = headers
+            .get(header::USER_AGENT)
+            .and_then(|v| v.to_str().ok())
+            .unwrap_or("");
         if cookie.contains("cf_clearance=solved") && ua == "Solved/1.0" {
             return "the page".into_response();
         }
         (
             StatusCode::SERVICE_UNAVAILABLE,
-            [(header::SERVER, "cloudflare"), (header::CONTENT_TYPE, "text/html")],
+            [
+                (header::SERVER, "cloudflare"),
+                (header::CONTENT_TYPE, "text/html"),
+            ],
             CHALLENGE,
         )
             .into_response()
@@ -569,12 +580,18 @@ mod tests {
         let FetchError::Transport(message) = err else {
             panic!("a transport error, not {err:?}");
         };
-        assert!(message.contains("'Socks5 1' (Socks5) is not supported yet"), "{message}");
+        assert!(
+            message.contains("'Socks5 1' (Socks5) is not supported yet"),
+            "{message}"
+        );
         assert_eq!(*stand.guarded_hits.lock().unwrap(), 0, "nothing left the machine");
         // A proxy of other tags is not the indexer's.
         let request = Request::new(Method::Get, format!("{base}/guarded"));
         let err = service.execute_proxied(request, &ctx(vec![4])).await.unwrap_err();
-        assert!(matches!(err, FetchError::Answered(_, AnswerError::Server)), "{err:?}");
+        assert!(
+            matches!(err, FetchError::Answered(_, AnswerError::Server)),
+            "{err:?}"
+        );
         assert_eq!(*stand.guarded_hits.lock().unwrap(), 1);
     }
 
@@ -630,7 +647,10 @@ mod tests {
         let sent = stand.solver_bodies.lock().unwrap()[0].clone();
         assert_eq!(sent["cmd"], "request.post");
         assert_eq!(sent["postData"], "user=a+b&pass=x%26y");
-        assert_eq!(sent["headers"]["contentType"], "application/x-www-form-urlencoded");
+        assert_eq!(
+            sent["headers"]["contentType"],
+            "application/x-www-form-urlencoded"
+        );
     }
 
     #[tokio::test]

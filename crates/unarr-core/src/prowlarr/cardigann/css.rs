@@ -2504,10 +2504,18 @@ mod tests {
         let started = std::time::Instant::now();
         let found = query_selector_all(&doc, doc.root(), &Selector::parse("form div div a").unwrap());
         assert_eq!(found.len(), depth - 1);
-        let found = query_selector_all(&doc, doc.root(), &Selector::parse("[id^=\"details-\"] div div img").unwrap());
+        let found = query_selector_all(
+            &doc,
+            doc.root(),
+            &Selector::parse("[id^=\"details-\"] div div img").unwrap(),
+        );
         assert_eq!(found.len(), 1);
         let none = query_selector_all(&doc, doc.root(), &Selector::parse("table div div a").unwrap());
         assert!(none.is_empty());
-        assert!(started.elapsed() < std::time::Duration::from_secs(5), "{:?}", started.elapsed());
+        assert!(
+            started.elapsed() < std::time::Duration::from_secs(5),
+            "{:?}",
+            started.elapsed()
+        );
     }
 }

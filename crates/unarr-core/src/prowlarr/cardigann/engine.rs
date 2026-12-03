@@ -1253,10 +1253,9 @@ impl Engine {
                             }
                         }
                     }
-                    self.row_filters(
-                        rows_block.selector.filters.as_deref(),
-                        || jsonpath::to_string_indented(row),
-                    );
+                    self.row_filters(rows_block.selector.filters.as_deref(), || {
+                        jsonpath::to_string_indented(row)
+                    });
                     releases.push(release);
                 }
             }
@@ -1908,7 +1907,10 @@ mod tests {
         assert_eq!(html_decode("a &amp; b &#39;c&#39; &lt;d&gt;"), "a & b 'c' <d>");
         // As `WebUtility.HtmlDecode`: an entity without its `;` stays, the
         // HTML 4 names are known.
-        assert_eq!(html_decode("Tom &amp Jerry &eacute;&Omega;&euro;&bogus;"), "Tom &amp Jerry éΩ€&bogus;");
+        assert_eq!(
+            html_decode("Tom &amp Jerry &eacute;&Omega;&euro;&bogus;"),
+            "Tom &amp Jerry éΩ€&bogus;"
+        );
         assert_eq!(html_encode("a & <b> é"), "a &amp; &lt;b&gt; &#233;");
     }
 }

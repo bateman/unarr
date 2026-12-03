@@ -309,7 +309,6 @@ mod tests {
         assert_eq!(get_bytes("GB"), Ok(0));
     }
 
-
     // ParseUtilFixture.should_parse_int_from_string
     #[test]
     fn parses_ints() {
@@ -381,7 +380,6 @@ mod tests {
         assert_eq!(get_long_from_string("none"), Ok(Some(0)));
     }
 
-
     #[test]
     fn reads_query_string_arguments() {
         let url = "magnet:?xt=urn:btih:ABC&dn=A+b%20c%C3%A9%ZZ%FF&XT=second#frag";
@@ -411,5 +409,4 @@ mod tests {
     }
 
     // CookieUtilFixture
-
 }
