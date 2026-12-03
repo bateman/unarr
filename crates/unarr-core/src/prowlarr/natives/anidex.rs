@@ -41,14 +41,25 @@ pub fn site(implementation: &str, settings: &Value) -> Option<Box<dyn Site>> {
 impl Anidex {
     /// `AnidexRequestGenerator.GetPagedRequests`.
     fn request(&self, term: &str, categories: &[i32], caps: &Capabilities) -> Chain {
-        let mut p = Nvc::of(&[("page", "search"), ("s", "upload_timestamp"), ("o", "desc"), ("group_id", "0")]);
+        let mut p = Nvc::of(&[
+            ("page", "search"),
+            ("s", "upload_timestamp"),
+            ("o", "desc"),
+            ("group_id", "0"),
+        ]);
         p.add("q", term);
         if self.authorised_only {
             p.add("a", "1");
         }
         let mut url = format!("{}?{}", self.base_url, p.query_string());
         let cats = caps.categories.map_to_trackers(categories);
-        if !cats.is_empty() && caps.categories.tracker_categories().iter().any(|c| !cats.contains(c)) {
+        if !cats.is_empty()
+            && caps
+                .categories
+                .tracker_categories()
+                .iter()
+                .any(|c| !cats.contains(c))
+        {
             url.push_str(&format!("&id={}", cats.join(",")));
         }
         if !self.languages.is_empty() {
@@ -120,8 +131,16 @@ impl Site for Anidex {
         let mut out = Vec::new();
         for row in page.qa(page.root(), "div#content table > tbody > tr") {
             let attr = |sel: &str, name: &str| page.q_attr(row, sel, name);
-            let download = format!("{}{}", self.base_url, attr("a[href^=\"/dl/\"]", "href").unwrap_or_default());
-            let info = format!("{}{}", self.base_url, attr("td:nth-child(3) a", "href").unwrap_or_default());
+            let download = format!(
+                "{}{}",
+                self.base_url,
+                attr("a[href^=\"/dl/\"]", "href").unwrap_or_default()
+            );
+            let info = format!(
+                "{}{}",
+                self.base_url,
+                attr("td:nth-child(3) a", "href").unwrap_or_default()
+            );
             let mut title = attr("td:nth-child(3) span", "title").map(|t| t.trim().to_string());
             if let Some(language) = attr("td:nth-child(1) img", "title")
                 .map(|l| l.trim().to_string())
@@ -129,9 +148,7 @@ impl Site for Anidex {
             {
                 title = Some(format!("{} [{language}]", title.unwrap_or_default()));
             }
-            let cat_link = page
-                .q(row, "td:nth-child(1) a")
-                .ok_or_else(null)?;
+            let cat_link = page.q(row, "td:nth-child(1) a").ok_or_else(null)?;
             let cat_link = page.attr(cat_link, "href").ok_or_else(null)?;
             let cat = parseutil::get_argument_from_query_string(&cat_link, "id").map_err(other)?;
             let text = |sel: &str| page.q_text(row, sel).unwrap_or_default();
@@ -141,8 +158,13 @@ impl Site for Anidex {
                 .q(row, "td:nth-child(8)")
                 .and_then(|n| page.attr(n, "title"))
                 .ok_or_else(null)?;
-            let published = NaiveDateTime::parse_from_str(added.trim(), "%Y-%m-%d %H:%M:%S UTC")
-                .map_err(|_| other(format!("String '{}' was not recognized as a valid DateTime.", added.trim())))?;
+            let published =
+                NaiveDateTime::parse_from_str(added.trim(), "%Y-%m-%d %H:%M:%S UTC").map_err(|_| {
+                    other(format!(
+                        "String '{}' was not recognized as a valid DateTime.",
+                        added.trim()
+                    ))
+                })?;
             let mut release = Release::new(Protocol::Torrent);
             release.guid = Some(info.clone());
             release.info_url = Some(info);
