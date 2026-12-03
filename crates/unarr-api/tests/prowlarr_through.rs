@@ -230,3 +230,72 @@ async fn a_limit_of_zero_is_refused_on_save() {
     drop(mock);
     let _ = std::fs::remove_dir_all(&root);
 }
+
+#[tokio::test]
+async fn a_save_whose_capabilities_fail_is_refused_as_the_originals() {
+    // `IndexerFactory.Update` fetches an enabled Newznab's `t=caps` and
+    // lets the request's exception out: the save fails and the stored
+    // indexer, its capabilities with it, stays as it was (`forceSave`,
+    // which skips the test, included). Issue #12: Unarr stored it without
+    // them, and one failed fetch later the sync took it off the apps.
+    let root = std::env::temp_dir().join(format!("unarr-prowlarr-caps-{}", std::process::id()));
+    let mock = unarr_mock::Mock::start(unarr_mock::fixtures_dir(), 0)
+        .await
+        .expect("mock");
+    let (_state, address) = prowlarr(&root, &mock).await;
+    let failing = tokio::net::TcpListener::bind("127.0.0.1:0")
+        .await
+        .expect("a free port");
+    let failing_url = format!("http://{}", failing.local_addr().expect("address"));
+    tokio::spawn(async move {
+        let app = axum::Router::new().fallback(|| async { axum::http::StatusCode::INTERNAL_SERVER_ERROR });
+        axum::serve(failing, app).await.expect("serve");
+    });
+    let http = unarr_core::http::Clients::new(Personality::Prowlarr).client;
+    let url = format!("http://{address}/api/v1/indexer/1");
+    let get = || async {
+        http.get(&url)
+            .header("X-Api-Key", API_KEY)
+            .send()
+            .await
+            .expect("the indexer")
+            .json::<serde_json::Value>()
+            .await
+            .expect("its JSON")
+    };
+    let before = get().await;
+    assert_eq!(before["implementation"], "Newznab");
+    assert_eq!(before["enable"], true);
+    let mut indexer = before.clone();
+    for field in indexer["fields"].as_array_mut().expect("fields") {
+        if field["name"] == "baseUrl" {
+            field["value"] = serde_json::json!(failing_url);
+        }
+    }
+    let answer = http
+        .put(format!("{url}?forceSave=true"))
+        .header("X-Api-Key", API_KEY)
+        .json(&indexer)
+        .send()
+        .await
+        .expect("the update");
+    assert_eq!(answer.status(), 500);
+    let error: serde_json::Value = answer.json().await.expect("the error");
+    let message = error["message"].as_str().expect("a message");
+    assert!(
+        message.starts_with(&format!(
+            "HTTP request failed: [500:InternalServerError] [GET] at [{failing_url}/api?t=caps"
+        )),
+        "{message}"
+    );
+    assert!(!message.contains(API_KEY), "{message}");
+    assert!(
+        error["description"]
+            .as_str()
+            .is_some_and(|d| d.starts_with("NzbDrone.Common.Http.HttpException: ")),
+        "{error}"
+    );
+    assert_eq!(get().await, before, "nothing was stored");
+    drop(mock);
+    let _ = std::fs::remove_dir_all(&root);
+}
