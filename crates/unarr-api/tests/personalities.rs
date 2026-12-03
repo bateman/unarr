@@ -243,14 +243,14 @@ async fn prowlarr_serves_its_own_routes_beside_the_others() {
     assert!(strings.starts_with("{\"Strings\":") && strings.contains("AddApplication"));
     let (_, schema) = get(&prowlarr, "/api/v1/applications/schema").await;
     assert!(schema.contains("\"implementation\":\"Sonarr\"") && schema.contains("prowlarrUrl"));
-    // The writes of milestone 5e are methods the routes lack; the indexer
-    // writes are 5b's.
+    // The writes of milestone 5e are served: a request without a body is
+    // refused by the action, not by the router.
     for (method, uri) in [
         ("POST", "/api/v1/applications"),
         ("PUT", "/api/v1/appprofile/1"),
         ("POST", "/api/v1/tag"),
     ] {
-        assert_eq!(
+        assert_ne!(
             send(&prowlarr, method, uri).await,
             StatusCode::METHOD_NOT_ALLOWED,
             "{method} {uri}"
@@ -376,4 +376,18 @@ async fn the_strings_are_json_as_each_original_answers_them() {
             .0,
         StatusCode::NOT_ACCEPTABLE
     );
+}
+
+/// Prowlarr's served feed and its route listing carry the original's
+/// content types, without a charset (audit 10): a missing `t` is answered
+/// in the feed's XML without asking the indexer.
+#[tokio::test]
+async fn prowlarr_types_its_feed_and_its_routes_as_the_original() {
+    let prowlarr = unarr_api::router(build_state(Personality::Prowlarr));
+    let (status, feed) = content_type(&prowlarr, &format!("/1/api?apikey={API_KEY}"), None).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(feed, "application/rss+xml");
+    let (status, routes) = content_type(&prowlarr, "/api/v1/system/routes", None).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(routes, "text/plain");
 }

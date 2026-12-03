@@ -1,0 +1,23 @@
+{
+  "body": [
+    {
+      "attemptedValue": "Hook",
+      "errorCode": "PredicateValidator",
+      "errorMessage": "Should be unique",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "PropertyName": "Name",
+        "PropertyValue": "Hook"
+      },
+      "propertyName": "Name",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:48Z",
+  "request": {
+    "body": "bodies/notification-create-invalid.json",
+    "method": "POST",
+    "path": "/api/v1/notification"
+  },
+  "status": 400
+}

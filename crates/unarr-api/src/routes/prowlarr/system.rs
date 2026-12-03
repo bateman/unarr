@@ -201,3 +201,120 @@ pub async fn config_host(state: State<AppState>) -> ApiResult<Json<Value>> {
     out["historyCleanupDays"] = json!(v.int("HistoryCleanupDays", 30));
     Ok(Json(out))
 }
+
+// --- app profiles written (`AppProfileController`, milestone 5e)
+
+fn app_profile_of(body: &Value, id: i64) -> store::prowlarr::AppSyncProfile {
+    let flag = |k: &str| body[k].as_bool().unwrap_or(false);
+    store::prowlarr::AppSyncProfile {
+        id,
+        name: body["name"].as_str().unwrap_or("").to_string(),
+        enable_rss: flag("enableRss"),
+        enable_interactive_search: flag("enableInteractiveSearch"),
+        enable_automatic_search: flag("enableAutomaticSearch"),
+        minimum_seeders: body["minimumSeeders"].as_i64().unwrap_or(0),
+    }
+}
+
+/// `SharedValidator.RuleFor(c => c.Name).NotEmpty()`.
+fn validate_app_profile(body: &Value) -> ApiResult<()> {
+    if body["name"].as_str().is_none_or(|n| n.trim().is_empty()) {
+        return Err(ApiError::ValidationPascal(vec![
+            unarr_core::validation::ValidationFailure::not_empty("Name", body["name"].clone()),
+        ]));
+    }
+    Ok(())
+}
+
+fn broadcast_app_profile(state: &AppState, action: &str, resource: Value) {
+    state
+        .hub()
+        .broadcast("appprofile", json!({ "action": action, "resource": resource }));
+}
+
+/// `POST /appprofile`: 201 with the profile.
+pub async fn app_profile_create(
+    State(state): State<AppState>,
+    Json(body): Json<Value>,
+) -> ApiResult<Response> {
+    validate_app_profile(&body)?;
+    let mut profile = app_profile_of(&body, 0);
+    let saved = profile.clone();
+    profile.id = state
+        .db()
+        .call(move |c| store::prowlarr::add_app_sync_profile(c, &saved))
+        .await?;
+    let resource = app_profile_resource(&profile);
+    broadcast_app_profile(&state, "created", resource.clone());
+    Ok((axum::http::StatusCode::CREATED, Json(resource)).into_response())
+}
+
+/// `PUT /appprofile/{id}`: 202 with the profile.
+pub async fn app_profile_update(
+    State(state): State<AppState>,
+    Path(id): Path<i64>,
+    Json(body): Json<Value>,
+) -> ApiResult<Response> {
+    validate_app_profile(&body)?;
+    let id = body["id"].as_i64().filter(|i| *i > 0).unwrap_or(id);
+    let profile = app_profile_of(&body, id);
+    let saved = profile.clone();
+    state
+        .db()
+        .call(move |c| store::prowlarr::update_app_sync_profile(c, &saved))
+        .await?;
+    let resource = app_profile_resource(&profile);
+    broadcast_app_profile(&state, "updated", resource.clone());
+    Ok((axum::http::StatusCode::ACCEPTED, Json(resource)).into_response())
+}
+
+/// `DELETE /appprofile/{id}`: refused while an indexer uses the profile
+/// or when it is the last one (`ProfileInUseException`).
+pub async fn app_profile_delete(
+    State(state): State<AppState>,
+    Path(id): Path<i64>,
+) -> ApiResult<Json<Value>> {
+    let in_use = state
+        .db()
+        .call(move |c| {
+            let indexers = store::providers::list_providers(c, unarr_core::model::ProviderKind::Indexer)?;
+            let profiles = store::prowlarr::list_app_sync_profiles(c)?;
+            Ok(indexers
+                .iter()
+                .any(|p| p.attributes["appProfileId"].as_i64() == Some(id))
+                || profiles.len() == 1)
+        })
+        .await?;
+    if in_use {
+        return Err(ApiError::ServerException {
+            message: format!("Profile [{id}] is in use."),
+            exception: "NzbDrone.Core.Profiles.ProfileInUseException".into(),
+        });
+    }
+    state
+        .db()
+        .call(move |c| store::prowlarr::delete_app_sync_profile(c, id))
+        .await?;
+    broadcast_app_profile(&state, "deleted", json!({ "id": id }));
+    Ok(Json(json!({})))
+}
+
+/// `GET /system/routes`: the original's endpoint graph (`DfaGraphWriter`),
+/// recorded from it; Unarr answers the same routes.
+pub async fn routes() -> Response {
+    (
+        [(header::CONTENT_TYPE, "text/plain")],
+        include_str!("../../../schemas/prowlarr/system-routes.txt"),
+    )
+        .into_response()
+}
+
+/// `GET /system/routes/duplicate`: the endpoints the original declares
+/// twice (`DuplicateEndpointDetector`), recorded with the graph.
+pub async fn duplicate_routes() -> Response {
+    (
+        [(header::CONTENT_TYPE, "application/json; charset=utf-8")],
+        include_str!("../../../schemas/prowlarr/system-routes-duplicate.json"),
+    )
+        .into_response()
+}

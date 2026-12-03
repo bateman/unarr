@@ -1,0 +1,12 @@
+{
+  "body": {
+    "id": 1
+  },
+  "recordedAt": "2026-12-03T11:13:47Z",
+  "request": {
+    "body": "bodies/config-downloadclient-update.json",
+    "method": "PUT",
+    "path": "/api/v1/config/downloadclient"
+  },
+  "status": 202
+}

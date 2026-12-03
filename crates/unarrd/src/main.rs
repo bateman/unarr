@@ -600,6 +600,11 @@ fn open_database(
             unarr_api::routes::metadata_writes::insert_missing_consumers(conn, personality)
         })?;
     }
+    if personality == Personality::Prowlarr {
+        db.call_blocking(move |conn| {
+            unarr_api::routes::providers::remove_missing_implementations(conn, personality).map(|_| ())
+        })?;
+    }
     // `UserService.Handle(ApplicationStartedEvent)`: the user and password
     // of a `config.xml` from before Sonarr v3, when there is no user yet.
     let mut host = host;

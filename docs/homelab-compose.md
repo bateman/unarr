@@ -263,6 +263,200 @@ What to watch, from what this milestone left open:
 - The Discover page's recommendations, trending and popular lists are not
   fetched (`docs/audit/8-radarr.md`).
 
+## The Prowlarr service, from milestone 5e
+
+Prowlarr becomes the third personality of the same container, as Radarr
+did: one process, the `prowlarr` alias added to the network, its port
+9696 added to Traefik. Not yet run on the NAS: what follows is the plan
+and the checklist for that run.
+
+```yaml
+  unarr:
+    # ... as above, with Prowlarr's data and port added
+    command:
+      ["--data", "/config",
+       "--import-from", "/sonarr-config,/radarr-config,/prowlarr-config"]
+    environment:
+      TZ: ${TZ}
+      UNARR_PERSONALITIES: sonarr,radarr,prowlarr
+    volumes:
+      - ./config/unarr:/config
+      - ./config/sonarr:/sonarr-config:ro
+      - ./config/radarr-import:/radarr-config
+      # A copy of Prowlarr's whole data folder, writable: see below.
+      - ./config/prowlarr-import:/prowlarr-config
+      - /share/data:/data
+    networks:
+      media_net:
+        aliases: [sonarr, radarr, prowlarr]   # later: lidarr
+      proxy:
+    labels:
+      # the Sonarr and Radarr routers as they are, plus Prowlarr's on 9696
+      - traefik.http.services.prowlarr.loadbalancer.server.port=9696
+      - traefik.http.routers.prowlarr.service=prowlarr
+      # ... the router, the middlewares and the host rule as prowlarr has them
+```
+
+The import source is a copy of Prowlarr's **data folder**, not of a
+backup, made with Prowlarr stopped, for the same WAL reason as Radarr's:
+
+```sh
+docker compose stop prowlarr
+sudo mkdir -p config/prowlarr-import
+sudo cp -a config/prowlarr/. config/prowlarr-import/
+ls -la config/prowlarr-import/prowlarr.db config/prowlarr-import/Definitions
+```
+
+The folder matters, not only the database: Unarr imports `prowlarr.db`
+and `config.xml` and copies the `Definitions` folder the original fetched,
+`Custom` included, into `config/unarr/prowlarr/Definitions`. A backup's
+zip holds no definitions (`docs/phase-5-prowlarr.md`, "The definitions
+and where they come from"); without them Unarr starts from the copy in
+its image and the first update from the Servarr server.
+
+What keeps working unchanged, through the alias and the imported data:
+
+- Unarr keeps Prowlarr's API key, so Sonarr's, Radarr's and Lidarr's
+  indexers (`http://prowlarr:9696/<id>/api`) and their keys stay valid.
+- The three applications keep their entries: `http://sonarr:8989` and
+  `http://radarr:7878` (Unarr itself, over the network, through the
+  aliases), `http://lidarr:8686` (the original Lidarr), and the Prowlarr
+  server `http://prowlarr:9696` they are told to call back. The first sync
+  after the start rewrites nothing that is already equal: the mappings
+  come with the import.
+- Byparr stays the one indexer proxy, of the FlareSolverr kind, on the
+  `flaresolverr` tag; the download clients (NZBGet, qBittorrent) and the
+  Discord notification come with the import, their secrets included
+  (decision 3 of the work order).
+
+To tell which application answers on 9696: `GET /api/v1/system/status`
+says `"packageAuthor": "Unarr"` and `"appData": "/config/prowlarr"` for
+Unarr.
+
+The `prowlarr` service is disabled (`profiles: ["disabled"]`) in
+`compose.media.yml` itself, and taken out of the `depends_on` of every
+service that names it, as `radarr` was; the same `auto-recover-cron.sh`
+caveat holds.
+
+### The run's checklist for Prowlarr
+
+Before, on the NAS, with the original Prowlarr still running:
+
+- [ ] **The captures of the public trackers** (decision 4, C: 5c and 5d
+      hand-made every page). In the original, open
+      `http://nas:9696/settings/development` (not linked from the menu),
+      turn on **Log Indexer Response**, and set Settings > General > Log
+      Level to **Trace**. Then, for each public indexer of the list
+      (LimeTorrents, TorrentDownload, The Pirate Bay, kickasstorrents.ws,
+      Uindex, EZTV, Knaben): Test it, and run one search from Prowlarr's
+      Search page with a title it has (a series for EZTV and
+      LimeTorrents). Every page then sits in `logs/prowlarr.trace*.txt` as
+      `Response content (N bytes): ...`. Copy the trace files at once
+      (they roll over at 1 MB, five kept), and put both settings back
+      (Log Indexer Response off, Log Level Info).
+- [ ] **What must not leave the NAS from those logs**: they also hold the
+      Newznab indexers' API keys (in the URLs), Il Corsaro Blu's login and
+      cookies, the applications' API keys. Hand over only the response
+      bodies of the seven public hosts, cut from the logs on the NAS, not
+      the files; Il Corsaro Blu stays hand-made (semi-private, decision
+      4). The pages are then checked and turned into the mocks'
+      `routes.json` entries in the repository, and the goldens of 5c
+      re-recorded against them from the original.
+- [ ] **Scrub the cut pages before they leave the NAS.** Search them,
+      case-insensitively, for the NAS's public address and its LAN
+      addresses, `cf_clearance`, `__cf_bm`, `PHPSESSID`, `Set-Cookie`,
+      `apikey=`, `passkey`, and each real key of the indexers and the
+      applications (from Prowlarr's Indexers and Apps pages), e.g.:
+
+      ```sh
+      grep -rniE 'cf_clearance|__cf_bm|phpsessid|set-cookie|apikey=|passkey|<public IP>|192\.168\.' captures/
+      grep -rnF -f real-keys.txt captures/     # one real key per line, kept on the NAS
+      ```
+
+      Hand the files over only when both print nothing; remove or replace
+      what they find, then search again.
+- [ ] **The definitions update against `indexers.prowlarr.com`**, which
+      the cloud session could not reach: after Unarr's first start,
+      `config/unarr/prowlarr/Definitions` holds the server's
+      `package.zip` (some 580 `.yml`, newer than the image's copy), and
+      the log has no `Definition update failed` line. System > Tasks shows
+      "Indexer Definition Update" run at the start; running it again by
+      hand succeeds. The request goes out with the original's user agent
+      (`Prowlarr/3.1.0.5799 (...)`), as for the other Servarr servers.
+- [ ] The three applications' indexer lists noted (Settings > Indexers
+      in Sonarr, Radarr and Lidarr: names, priorities, tags), to compare
+      after the run, or after going back (below).
+- [ ] A backup of `config/prowlarr` beside the others (its `Definitions`
+      folder too, which the original's backups leave out).
+- [ ] The writable copy `config/prowlarr-import`, taken with Prowlarr
+      stopped, with `prowlarr.db` and `Definitions/` directly inside it.
+- [ ] The `prowlarr` service has `profiles: ["disabled"]` and no service
+      lists it in `depends_on`; `docker compose config --quiet` passes.
+- [ ] The memory limit covers three personalities: 50 MiB idle for the
+      three on the fixtures, 78 MiB after a sync and a search, against
+      914 and 1,096 for the three originals
+      (`docs/originals-comparison.md`, milestone 5e).
+
+The run itself:
+
+- [ ] The UI answers on `http://nas:9696`, logged in with the existing
+      session; Indexers lists the twenty, each with its status.
+- [ ] Test All on the indexers: the twelve Newznab and Torznab, Knaben
+      and the seven definitions green, the four tagged `flaresolverr`
+      through Byparr, Il Corsaro Blu logged in.
+- [ ] Settings > Apps: Test All green for Sonarr, Radarr and Lidarr;
+      "Sync App Indexers" runs, and the three applications' indexer lists
+      are unchanged (same names with ` (Prowlarr)`, same priorities,
+      categories and tags: LimeTorrents in Sonarr only).
+- [ ] An indexer added from the UI (a public definition not in the list,
+      e.g. one from Add Indexer's search), saved, synced into the three
+      apps, then deleted, and removed from them.
+- [ ] Sonarr, Radarr and the original Lidarr search through it: an
+      interactive search in each returns the indexers' releases, and a
+      grab goes to the download client (the history shows the `Api`
+      grab with the application as source).
+- [ ] Prowlarr's own Search page: a search fanned out to all twenty, a
+      grab sent to NZBGet or qBittorrent, the Discord message "Release
+      Grabbed" when the notification includes manual grabs.
+- [ ] Every settings page saved once without change (General, UI,
+      Download Clients, Connections, Apps, Indexers' proxies, Tags).
+- [ ] The backup task writes a zip under `config/unarr/prowlarr/Backups`.
+- [ ] After a day: the scheduled sync (every six hours) and the
+      definitions update ran, `make check-health` is green for 9696, and
+      the history reads as the original's.
+
+Going back to the original Prowlarr, if the run fails:
+
+1. In `compose.media.yml`, on the `unarr` service: remove `prowlarr` from
+   the `media_net` aliases, the two Traefik labels of port 9696, and
+   `prowlarr` from `UNARR_PERSONALITIES` (and `/prowlarr-config` from
+   `--import-from` and its volume).
+2. On the `prowlarr` service: remove `profiles: ["disabled"]`, and put
+   `prowlarr` back in the `depends_on` it was taken out of.
+3. `docker compose config --quiet`, then `docker compose up -d`.
+4. `config/prowlarr` was never written by Unarr (it imported from the
+   copy), so the original starts where it stopped; Unarr's data stays in
+   `config/unarr/prowlarr`, unused.
+5. After the original's first sync (System > Tasks, "Application Indexer
+   Sync", or six hours), compare Sonarr's, Radarr's and Lidarr's indexer
+   lists with those noted before the run: an indexer that Unarr added or
+   renamed while it ran is reconciled by that sync; one it removed is
+   added again.
+
+What to watch:
+
+- Unarr runs one sync at a time and the syncs started by an indexer's
+  save run in the background, after the response (`docs/DESIGN.md`
+  section 27): a save followed at once by a look at Sonarr's indexers may
+  show the old list for a second.
+- An indexer whose definition is in neither the server's package nor the
+  image's copy stays, and the health check says so
+  (`IndexerNoDefinitionCheck`), as in the original; an indexer of a C#
+  class the original no longer has is removed at start, as its
+  `ProviderFactory` does, and the log says which.
+- The searches behind Byparr: their time is Byparr's. A `Request Failed`
+  or a status that does not clear is a bug to report.
+
 ## Other files of the homelab repository
 
 Its `CLAUDE.md` asks to search the whole repository before a compose

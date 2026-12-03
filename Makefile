@@ -4,18 +4,20 @@ NAME  ?= unarr
 IMAGE ?= ghcr.io/bateman/unarr
 TAG   ?= dev
 
-.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives sonarr radarr prowlarr ui ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals route-percentiles test-scripts upstream-sonarr upstream-radarr bump-sonarr bump-radarr ui-smoke \
+.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr prowlarr ui ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr route-percentiles test-scripts upstream-sonarr upstream-radarr bump-sonarr bump-radarr ui-smoke \
 	upstream-plan-sonarr upstream-plan-radarr upstream-announce-sonarr upstream-announce-radarr \
 	upstream-assemble-sonarr upstream-assemble-radarr upstream-pr-sonarr upstream-pr-radarr \
 	upstream-apply-sonarr upstream-apply-radarr metadata-check metadata-check-issue
 UNARR_URL ?= http://127.0.0.1:8989
 RADARR_URL ?= http://127.0.0.1:7878
+PROWLARR_URL ?= http://127.0.0.1:9696
 UNARR_API_KEY ?= 0123456789abcdef0123456789abcdef
 OUT ?= .cache/anonymized
 APP ?= sonarr
-# http-audit: Radarr unless AUDIT_APP=sonarr, which asks UNARR_URL and replays Sonarr's list.
+# http-audit: Radarr unless AUDIT_APP=sonarr (asks UNARR_URL) or prowlarr
+# (asks PROWLARR_URL), each replaying its own list.
 AUDIT_APP ?= radarr
-AUDIT_URL = $(if $(filter sonarr,$(AUDIT_APP)),$(UNARR_URL),$(RADARR_URL))
+AUDIT_URL = $(if $(filter sonarr,$(AUDIT_APP)),$(UNARR_URL),$(if $(filter prowlarr,$(AUDIT_APP)),$(PROWLARR_URL),$(RADARR_URL)))
 AUDIT_REQUESTS = $(or $(REQUESTS),tests/fixtures/$(AUDIT_APP)/golden/requests.txt)
 # ui-smoke: the personalities to open, and where its Python packages live.
 SMOKE_APP ?= sonarr,radarr,prowlarr
@@ -116,7 +118,15 @@ golden-prowlarr-natives: ## Re-record the goldens of one family of native indexe
 		GOLDEN_REQUESTS=tests/fixtures/prowlarr/natives/$(GROUP)/golden/requests.txt \
 		GOLDEN_OUT=tests/fixtures/prowlarr/natives/$(GROUP)/golden SCHEMAS_OUT=.cache/prowlarr/natives-schemas scripts/prowlarr-fixture.sh golden
 
-prowlarr: ## Run the real Prowlarr on a copy of the fixture, for manual comparison
+golden-prowlarr-sync: ## Re-record tests/fixtures/prowlarr/sync/golden: the original Prowlarr syncing its indexers into the real Sonarr and Radarr (beside it, each on its fixture) and into the mock's Lidarr
+	@GOLDEN_APPS=1 GOLDEN_SETUP=tests/fixtures/prowlarr/sync/setup.sh GOLDEN_REQUESTS=tests/fixtures/prowlarr/sync/golden/requests.txt \
+		GOLDEN_OUT=tests/fixtures/prowlarr/sync/golden SCHEMAS_OUT=.cache/prowlarr/sync-schemas scripts/prowlarr-fixture.sh golden
+
+golden-prowlarr-writes: ## Re-record tests/fixtures/prowlarr/writes/golden: the remaining writes (tags, custom filters, config, download clients, notifications, indexer proxies, indexers of every kind) from the real Prowlarr
+	@GOLDEN_SETUP=tests/fixtures/prowlarr/writes/setup.sh GOLDEN_REQUESTS=tests/fixtures/prowlarr/writes/golden/requests.txt \
+		GOLDEN_OUT=tests/fixtures/prowlarr/writes/golden SCHEMAS_OUT=.cache/prowlarr/writes-schemas scripts/prowlarr-fixture.sh golden
+
+prowlarr: ## Run the real Prowlarr on a copy of the fixture, for manual comparison; the mock is its only way out (SHELL_DIRECT=1 lets it out, with a warning)
 	@scripts/prowlarr-fixture.sh shell
 
 ui: ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ## Fetch the official web UIs into crates/unarr-api/ui for embedding, and Prowlarr's pinned indexer definitions
@@ -139,6 +149,9 @@ scale-fixture: ## Grow the fixtures to 950 series and 2,123 movies with 50,000 h
 
 compare-originals: ## Measure RAM, CPU and latency of the original Sonarr and Radarr beside Unarr (LIBRARY=real|scaled, REPEAT=n; about an hour a run; needs make ui, and make scale-fixture for scaled)
 	@python3 -I scripts/compare-originals.py --library $(or $(LIBRARY),real) --repeat $(or $(REPEAT),1)
+
+compare-prowlarr: ## Measure the original Prowlarr, Sonarr and Radarr beside Unarr's three: idle, a sync, a search fanned out to every indexer (needs make ui and a release build of unarrd)
+	@python3 -I scripts/compare-prowlarr.py
 
 route-percentiles: ## p50, p95, p99 of the routes with a target in docs/DESIGN.md section 9, originals beside Unarr (LIBRARY=real|scaled; builds unarrd first; needs make ui, and make scale-fixture for scaled)
 	cargo build --release --bin unarrd
@@ -222,8 +235,8 @@ recyclarr: ## Replay the recorded Recyclarr sync into Sonarr (tests/fixtures/rec
 recyclarr-radarr: ## Replay the recorded Recyclarr sync into Radarr against a running unarrd on a fresh fixture (RADARR_URL, UNARR_API_KEY)
 	@python3 -I scripts/recyclarr-replay.py --app radarr --base-url $(RADARR_URL) --api-key $(UNARR_API_KEY)
 
-http-audit: ## Compare status and headers of the original and of unarrd, both running on one fixture (ORIGINAL_URL, AUDIT_APP=radarr|sonarr, RADARR_URL or UNARR_URL, REQUESTS)
-	@test -n "$(ORIGINAL_URL)" || { echo "usage: make http-audit ORIGINAL_URL=http://127.0.0.1:7880 [AUDIT_APP=sonarr] [RADARR_URL=...|UNARR_URL=...] [REQUESTS=...]"; exit 2; }
+http-audit: ## Compare status and headers of the original and of unarrd, both running on one fixture (ORIGINAL_URL, AUDIT_APP=radarr|sonarr|prowlarr, RADARR_URL, UNARR_URL or PROWLARR_URL, REQUESTS)
+	@test -n "$(ORIGINAL_URL)" || { echo "usage: make http-audit ORIGINAL_URL=http://127.0.0.1:7880 [AUDIT_APP=sonarr|prowlarr] [RADARR_URL=...|UNARR_URL=...|PROWLARR_URL=...] [REQUESTS=...]"; exit 2; }
 	@python3 -I scripts/http-audit.py --app $(AUDIT_APP) --original $(ORIGINAL_URL) --unarr $(AUDIT_URL) --requests $(AUDIT_REQUESTS)
 
 anonymize: ## Anonymised copy of a Sonarr, Radarr or Prowlarr backup zip or config dir (FROM=..., APP=sonarr, OUT=.cache/anonymized)

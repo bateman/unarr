@@ -1,0 +1,15 @@
+{
+  "body": [
+    {
+      "id": 1,
+      "isValid": true,
+      "validationFailures": []
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:50Z",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/indexerproxy/testall"
+  },
+  "status": 200
+}

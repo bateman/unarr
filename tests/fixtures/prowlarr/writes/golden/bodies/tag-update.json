@@ -1,0 +1,6 @@
+{
+ "$from": "tag-create",
+ "$set": {
+  "label": "routed"
+ }
+}

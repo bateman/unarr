@@ -1,0 +1,10 @@
+{
+  "body": null,
+  "recordedAt": "2026-12-03T11:13:50Z",
+  "request": {
+    "body": "bodies/indexerproxy-bulk.json",
+    "method": "PUT",
+    "path": "/api/v1/indexerproxy/bulk"
+  },
+  "status": 404
+}

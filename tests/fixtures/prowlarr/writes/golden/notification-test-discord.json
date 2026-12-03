@@ -1,0 +1,10 @@
+{
+  "body": {},
+  "recordedAt": "2026-12-03T11:13:48Z",
+  "request": {
+    "body": "bodies/notification-test-discord.json",
+    "method": "POST",
+    "path": "/api/v1/notification/test"
+  },
+  "status": 200
+}

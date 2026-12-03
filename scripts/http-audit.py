@@ -8,8 +8,8 @@ depend on differ. It only reads: the GET lines of a golden request list,
 plus probes of the edges (no key, a wrong key, an unknown route, a method
 the route does not take, a body that is not JSON, a preflight, an
 ``Accept`` without JSON). ``--app``
-says whose routes the probes ask for (``radarr``, the default, or
-``sonarr``).
+says whose routes the probes ask for (``radarr``, the default,
+``sonarr``, or ``prowlarr``, whose probes add the GET paths its UI reads).
 
     scripts/radarr-fixture.sh shell &                 # the original on 7878
     unarrd --personalities radarr ...                  # Unarr on another port
@@ -23,6 +23,8 @@ Exit status 1 when something differs, so it can gate a release; what
 
 import argparse
 import http.client
+import importlib.util
+import json
 import sys
 import urllib.parse
 from pathlib import Path
@@ -58,8 +60,77 @@ PRESENCE = ["set-cookie", "etag", "last-modified"]
 DELIBERATE = {("/ping", "cache-control"), ("/ping", "last-modified")}
 
 
+# The GET paths Prowlarr's UI asks for (its `frontend/src` at the pin), each
+# compared as a probe: a route the UI needs and Unarr lacks shows here.
+PROWLARR_UI_GETS = [
+    "applications", "applications/schema", "appprofile", "appprofile/schema", "command",
+    "config/development", "config/host", "config/ui", "config/downloadclient", "customfilter",
+    "diskspace", "downloadclient", "downloadclient/schema", "health", "history?page=1&pageSize=20",
+    "history/indexer?indexerId=1", "indexer", "indexer/categories", "indexerproxy",
+    "indexerproxy/schema", "indexerstats", "indexerstatus", "localization", "localization/options",
+    "log?page=1&pageSize=50", "log/file", "log/file/update", "notification", "notification/schema",
+    "system/backup", "system/status", "system/task", "tag", "tag/detail", "update",
+    "filesystem?path=/&includeFiles=false", "filesystem/type?path=/", "system/routes",
+]
+
+
+def prowlarr_probes(api: str) -> list[tuple[str, str, str, dict[str, str], bytes | None]]:
+    """Prowlarr's edges: the shared ones that apply, its served feed, and
+    the UI's reads."""
+    key = {"X-Api-Key": API_KEY}
+    json = {"X-Api-Key": API_KEY, "Content-Type": "application/json"}
+    return [
+        ("no-key", "GET", f"{api}/system/status", {}, None),
+        ("wrong-key", "GET", f"{api}/system/status", {"X-Api-Key": "nope"}, None),
+        ("key-in-query", "GET", f"{api}/system/status?apikey={API_KEY}", {}, None),
+        ("bearer-key", "GET", f"{api}/system/status", {"Authorization": f"Bearer {API_KEY}"}, None),
+        ("unknown-route", "GET", f"{api}/nosuchthing", key, None),
+        ("unknown-id", "GET", f"{api}/indexer/999999", key, None),
+        ("id-not-a-number", "GET", f"{api}/indexer/abc", key, None),
+        ("method-not-taken", "DELETE", f"{api}/system/status", key, None),
+        ("delete-without-id", "DELETE", f"{api}/tag", key, None),
+        ("search-by-id", "GET", f"{api}/search/1", key, None),
+        ("head", "HEAD", f"{api}/system/status", key, None),
+        ("preflight", "OPTIONS", f"{api}/indexer", {"Origin": "http://example.invalid", "Access-Control-Request-Method": "GET"}, None),
+        ("gzip", "GET", f"{api}/indexer", {**key, "Accept-Encoding": "gzip"}, None),
+        ("trailing-slash", "GET", f"{api}/tag/", key, None),
+        ("upper-case-path", "GET", f"{api.upper()}/TAG", key, None),
+        ("not-json", "POST", f"{api}/command", json, b"{not json"),
+        ("empty-body", "POST", f"{api}/command", json, b""),
+        ("form-body", "POST", f"{api}/command", {**key, "Content-Type": "application/x-www-form-urlencoded"}, b"name=ApplicationIndexerSync"),
+        ("command-no-name", "POST", f"{api}/command", json, b"{}"),
+        ("command-unknown", "POST", f"{api}/command", json, b'{"name":"Nope"}'),
+        ("command-get-missing", "GET", f"{api}/command/999999", key, None),
+        ("command-cancel-missing", "DELETE", f"{api}/command/999999", key, None),
+        ("search-invalid", "POST", f"{api}/search", json, b'{"guid":"","indexerId":0}'),
+        ("feed-caps-no-key", "GET", "/1/api?t=caps", {}, None),
+        ("feed-caps", "GET", f"/1/api?t=caps&apikey={API_KEY}", {}, None),
+        ("feed-unknown-indexer", "GET", f"/999/api?t=caps&apikey={API_KEY}", {}, None),
+        ("download-no-link", "GET", f"/1/download?apikey={API_KEY}", {}, None),
+        ("ping", "GET", "/ping", {}, None),
+        ("root", "GET", "/", {}, None),
+        ("login-page", "GET", "/login", {}, None),
+        ("initialize", "GET", "/initialize.json", {}, None),
+        ("unbound-page", "GET", f"{api}/history?page=x", key, None),
+        ("unbound-page-size", "GET", f"{api}/log?pageSize=x", key, None),
+        ("unbound-bool-blank", "GET", f"{api}/history?eventType=&page=1", key, None),
+    ] + [
+        (f"accept-{accept}-{name}", method, path, {**headers, "Accept": accept}, body)
+        for accept in ("application/xml", "text/html", "text/json", "text/*")
+        for name, method, path, headers, body in [
+            ("system-status", "GET", f"{api}/system/status", key, None),
+            ("tag", "GET", f"{api}/tag", key, None),
+            ("config-host", "GET", f"{api}/config/host", key, None),
+            ("not-json", "POST", f"{api}/tag", json, b"{not json"),
+            ("ping", "GET", "/ping", {}, None),
+        ]
+    ] + [(f"ui-{path}", "GET", f"{api}/{path}", key, None) for path in PROWLARR_UI_GETS]
+
+
 def probes(api: str, app: str) -> list[tuple[str, str, str, dict[str, str], bytes | None]]:
     """The edges: `(name, method, path, headers, body)`."""
+    if app == "prowlarr":
+        return prowlarr_probes(api)
     key = {"X-Api-Key": API_KEY}
     json = {"X-Api-Key": API_KEY, "Content-Type": "application/json"}
     # The resource a library is made of, and the name of the calendar feed.
@@ -171,14 +242,42 @@ def ask(base: str, method: str, path: str, headers: dict[str, str], body: bytes 
         conn.close()
 
 
+def confinement_problem(base: str, api: str) -> str | None:
+    """Why Unarr's Prowlarr is not confined to the mock
+    (`scripts/confine-to-mock.py`), or None. The golden list's searches
+    would otherwise reach the fixture's real indexers."""
+    spec = importlib.util.spec_from_file_location("confine_to_mock", Path(__file__).with_name("confine-to-mock.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    url = urllib.parse.urlsplit(base)
+    conn = http.client.HTTPConnection(url.hostname, url.port, timeout=30)
+    try:
+        conn.request("GET", f"{api}/config/host", headers={"X-Api-Key": API_KEY})
+        response = conn.getresponse()
+        body = response.read()
+        if response.status != 200:
+            return f"config/host answered {response.status}"
+        return module.check(json.loads(body))
+    finally:
+        conn.close()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--original", required=True, help="base URL of the original")
     parser.add_argument("--unarr", required=True, help="base URL of Unarr")
     parser.add_argument("--requests", type=Path, help="a golden request list; its GET lines are replayed")
-    parser.add_argument("--api", default="/api/v3")
-    parser.add_argument("--app", choices=["sonarr", "radarr"], default="radarr", help="whose routes the probes ask for")
+    parser.add_argument("--api", help="the API's prefix: /api/v3, /api/v1 for Prowlarr")
+    parser.add_argument("--app", choices=["sonarr", "radarr", "prowlarr"], default="radarr", help="whose routes the probes ask for")
     args = parser.parse_args()
+    args.api = args.api or ("/api/v1" if args.app == "prowlarr" else "/api/v3")
+
+    if args.app == "prowlarr":
+        problem = confinement_problem(args.unarr, args.api)
+        if problem:
+            print(f"refused: Unarr's Prowlarr at {args.unarr} is not confined to the mock: {problem}. "
+                  "Run scripts/confine-to-mock.py on its copy before the import.", file=sys.stderr)
+            return 2
 
     cases = probes(args.api, args.app)
     if args.requests:

@@ -86,18 +86,46 @@ pub fn build_with(
 /// proxy and the certificate checks of Settings > General, read anew for
 /// each request.
 fn builder(outbound: &crate::outbound::Handle, personality: crate::Personality) -> reqwest::ClientBuilder {
-    install_crypto_provider();
     let proxy = {
         let outbound = outbound.clone();
         reqwest::Proxy::custom(move |url| outbound.proxy_for(url))
     };
+    base_builder(outbound, personality).proxy(proxy)
+}
+
+/// The clients of one of Prowlarr's indexer proxies (an HTTP or SOCKS
+/// proxy by tag, `HttpProxySettings`): every request through it, in
+/// place of Settings > General's proxy, with the personality's name and
+/// certificate checks; one that follows redirects and one that does not.
+pub fn proxied_clients(
+    outbound: &crate::outbound::Handle,
+    personality: crate::Personality,
+    proxy: &str,
+) -> Result<(reqwest::Client, reqwest::Client), reqwest::Error> {
+    let make = |policy: reqwest::redirect::Policy| -> Result<reqwest::Client, reqwest::Error> {
+        base_builder(outbound, personality)
+            .proxy(reqwest::Proxy::all(proxy)?)
+            .timeout(Duration::from_secs(100))
+            .redirect(policy)
+            .build()
+    };
+    Ok((
+        make(reqwest::redirect::Policy::limited(5))?,
+        make(reqwest::redirect::Policy::none())?,
+    ))
+}
+
+fn base_builder(
+    outbound: &crate::outbound::Handle,
+    personality: crate::Personality,
+) -> reqwest::ClientBuilder {
+    install_crypto_provider();
     let builder = reqwest::Client::builder()
         .user_agent(user_agent(personality))
         .connect_timeout(Duration::from_secs(10))
         // A redirect would otherwise carry the first URL, API key included,
         // to the next host in `Referer`.
-        .referer(false)
-        .proxy(proxy);
+        .referer(false);
     match outbound.tls_config() {
         Ok(tls) => builder.tls_backend_preconfigured(tls),
         Err(e) => {

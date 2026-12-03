@@ -1,0 +1,206 @@
+{
+ "categories": [],
+ "configContract": "QBittorrentSettings",
+ "enable": true,
+ "fields": [
+  {
+   "advanced": false,
+   "isFloat": false,
+   "label": "Host",
+   "name": "host",
+   "order": 0,
+   "privacy": "normal",
+   "type": "textbox",
+   "value": "127.0.0.1"
+  },
+  {
+   "advanced": false,
+   "isFloat": false,
+   "label": "Port",
+   "name": "port",
+   "order": 1,
+   "privacy": "normal",
+   "type": "textbox",
+   "value": 18989
+  },
+  {
+   "advanced": false,
+   "helpText": "Use a secure connection. See Options -> Web UI -> 'Use HTTPS instead of HTTP' in qBittorrent.",
+   "isFloat": false,
+   "label": "Use SSL",
+   "name": "useSsl",
+   "order": 2,
+   "privacy": "normal",
+   "type": "checkbox",
+   "value": false
+  },
+  {
+   "advanced": true,
+   "helpText": "Adds a prefix to the qBittorrent url, such as http://[host]:[port]/[urlBase]/api",
+   "isFloat": false,
+   "label": "URL Base",
+   "name": "urlBase",
+   "order": 3,
+   "privacy": "normal",
+   "type": "textbox",
+   "value": "/qbittorrent"
+  },
+  {
+   "advanced": false,
+   "isFloat": false,
+   "label": "API Key",
+   "name": "apiKey",
+   "order": 4,
+   "privacy": "apiKey",
+   "type": "textbox"
+  },
+  {
+   "advanced": false,
+   "isFloat": false,
+   "label": "Username",
+   "name": "username",
+   "order": 5,
+   "privacy": "userName",
+   "type": "textbox",
+   "value": "mock"
+  },
+  {
+   "advanced": false,
+   "isFloat": false,
+   "label": "Password",
+   "name": "password",
+   "order": 6,
+   "privacy": "password",
+   "type": "password",
+   "value": "mock"
+  },
+  {
+   "advanced": false,
+   "helpText": "Default fallback category if no mapped category exists for a release. Adding a category specific to Prowlarr avoids conflicts with unrelated non-Prowlarr downloads. Using a category is optional, but strongly recommended.",
+   "isFloat": false,
+   "label": "Default Category",
+   "name": "category",
+   "order": 7,
+   "privacy": "normal",
+   "type": "textbox",
+   "value": "prowlarr"
+  },
+  {
+   "advanced": false,
+   "helpText": "Priority to use when grabbing items",
+   "isFloat": false,
+   "label": "Priority",
+   "name": "priority",
+   "order": 8,
+   "privacy": "normal",
+   "selectOptions": [
+    {
+     "hint": "(0)",
+     "name": "Last",
+     "order": 0,
+     "value": 0
+    },
+    {
+     "hint": "(1)",
+     "name": "First",
+     "order": 1,
+     "value": 1
+    }
+   ],
+   "type": "select",
+   "value": 0
+  },
+  {
+   "advanced": false,
+   "helpText": "Initial state for torrents added to qBittorrent. Note that Forced Torrents do not abide by seed restrictions",
+   "isFloat": false,
+   "label": "Initial State",
+   "name": "initialState",
+   "order": 9,
+   "privacy": "normal",
+   "selectOptions": [
+    {
+     "hint": "(0)",
+     "name": "Started",
+     "order": 7,
+     "value": 0
+    },
+    {
+     "hint": "(1)",
+     "name": "Force Started",
+     "order": 10,
+     "value": 1
+    },
+    {
+     "hint": "(2)",
+     "name": "Stopped",
+     "order": 13,
+     "value": 2
+    }
+   ],
+   "type": "select",
+   "value": 0
+  },
+  {
+   "advanced": false,
+   "helpText": "Download in sequential order (qBittorrent 4.1.0+)",
+   "isFloat": false,
+   "label": "Sequential Order",
+   "name": "sequentialOrder",
+   "order": 10,
+   "privacy": "normal",
+   "type": "checkbox",
+   "value": false
+  },
+  {
+   "advanced": false,
+   "helpText": "Download first and last pieces first (qBittorrent 4.1.0+)",
+   "isFloat": false,
+   "label": "First and Last First",
+   "name": "firstAndLast",
+   "order": 11,
+   "privacy": "normal",
+   "type": "checkbox",
+   "value": false
+  },
+  {
+   "advanced": false,
+   "helpText": "Whether to use qBittorrent's configured content layout, the original layout from the torrent or always create a subfolder (qBittorrent 4.3.2+)",
+   "isFloat": false,
+   "label": "Content Layout",
+   "name": "contentLayout",
+   "order": 12,
+   "privacy": "normal",
+   "selectOptions": [
+    {
+     "hint": "(0)",
+     "name": "Default",
+     "order": 0,
+     "value": 0
+    },
+    {
+     "hint": "(1)",
+     "name": "Original",
+     "order": 1,
+     "value": 1
+    },
+    {
+     "hint": "(2)",
+     "name": "Subfolder",
+     "order": 2,
+     "value": 2
+    }
+   ],
+   "type": "select",
+   "value": 0
+  }
+ ],
+ "implementation": "QBittorrent",
+ "implementationName": "qBittorrent",
+ "infoLink": "https://wiki.servarr.com/prowlarr/supported#qbittorrent",
+ "name": "qBit Two",
+ "priority": 2,
+ "protocol": "torrent",
+ "supportsCategories": true,
+ "tags": []
+}

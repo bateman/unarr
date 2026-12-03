@@ -1,0 +1,17 @@
+{
+  "body": {
+    "enableAutomaticSearch": false,
+    "enableInteractiveSearch": false,
+    "enableRss": true,
+    "id": 3,
+    "minimumSeeders": 3,
+    "name": "RSS only"
+  },
+  "recordedAt": "2026-12-03T10:42:22Z",
+  "request": {
+    "body": "bodies/appprofile-create.json",
+    "method": "POST",
+    "path": "/api/v1/appprofile"
+  },
+  "status": 201
+}

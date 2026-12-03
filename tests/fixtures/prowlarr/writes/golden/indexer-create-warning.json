@@ -1,0 +1,21 @@
+{
+  "body": [
+    {
+      "attemptedValue": 0,
+      "customState": {
+        "isWarning": true
+      },
+      "errorMessage": "Should be greater than zero",
+      "isWarning": true,
+      "propertyName": "TorrentBaseSettings.SeedRatio",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:50Z",
+  "request": {
+    "body": "bodies/indexer-create-warning.json",
+    "method": "POST",
+    "path": "/api/v1/indexer"
+  },
+  "status": 400
+}

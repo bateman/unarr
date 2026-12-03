@@ -1,0 +1,17 @@
+{
+  "body": [
+    {
+      "errorMessage": "API Key is invalid",
+      "isWarning": false,
+      "propertyName": "ApiKey",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T10:37:35Z",
+  "request": {
+    "body": "bodies/app-test-bad-key.json",
+    "method": "POST",
+    "path": "/api/v1/applications/test"
+  },
+  "status": 400
+}

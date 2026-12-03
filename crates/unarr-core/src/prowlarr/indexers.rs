@@ -155,6 +155,35 @@ pub fn normalize_title(title: &str) -> String {
     t.trim().to_lowercase()
 }
 
+/// The classes the original marks obsolete: it cannot add them, but they
+/// are still its types, so an indexer of one stays.
+const OBSOLETE_CLASSES: [&str; 11] = [
+    "Animedia",
+    "BinSearch",
+    "CGPeers",
+    "FunFile",
+    "HDSpace",
+    "PornoLab",
+    "Rarbg",
+    "SceneTime",
+    "Shizaproject",
+    "Xthor",
+    "ZonaQ",
+];
+
+/// Whether an indexer's implementation is one of the original's classes
+/// (`ProviderFactory.RemoveMissingImplementations` keeps it): Cardigann,
+/// a class of the recorded schema, or an obsolete one.
+pub fn is_known_implementation(implementation: &str) -> bool {
+    implementation.eq_ignore_ascii_case("Cardigann")
+        || OBSOLETE_CLASSES
+            .iter()
+            .any(|c| c.eq_ignore_ascii_case(implementation))
+        || native_entries()
+            .iter()
+            .any(|e| str_of(e, "implementation").eq_ignore_ascii_case(implementation))
+}
+
 // ---------------------------------------------------------------------------
 
 fn native_entries() -> Vec<Value> {

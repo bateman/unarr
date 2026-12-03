@@ -3384,3 +3384,82 @@ could not settle it. What changed, and what was decided on the way:
   a refused AvistaZ or SpeedApp login writes a failed auth row the
   original does not write. The tag patterns of RuTracker, written with
   .NET balancing groups, are matched by hand.
+
+## 27. Decisions taken in phase 5e
+
+- **The applications are the original's three classes.** Sonarr, Radarr
+  and Lidarr (`Applications/{Sonarr,Radarr,Lidarr}`, with their V3 and V1
+  proxies) are providers of `prowlarr::applications`: settings, schema,
+  test, status (`ApplicationStatusService`, the same back-off as the
+  download clients'), and the sync of `ApplicationService`: the indexers
+  in the original's order (by name, ignoring case), the mappings matched
+  by `AppIndexerRegex` and kept in `ApplicationIndexerMapping`, an
+  indexer added, updated only when the original's `Equals` says it
+  changed, removed when it no longer belongs, the retry with
+  `forceSave=true` when the application refuses a test, the
+  application's indexer schema kept seven days by its URL. Lidarr is
+  written from `LidarrV1Proxy` and replayed (decision 5, C), Sonarr and
+  Radarr recorded against the real ones and against Unarr's own.
+- **A sync at a time, events in the background.** The full sync
+  (`ApplicationIndexerSync`, every six hours and on demand) and the
+  syncs an event raises (an indexer added, saved, deleted, an
+  application saved, the API key changed) take one lock, so two never
+  interleave their requests to one application; an event's sync runs
+  after the write that raised it has answered, as the original's
+  `HandleAsync`. The tests wait for them to end.
+- **The class validators of every indexer.** Each class's settings
+  validator (`prowlarr::validators`), from its C# at the pin: the
+  Newznab and Torznab rules with the original's allow list of API-key
+  free hosts and its VIP expiry warning, the base rules (credentials,
+  cookie, passkey, the limits and the query timeout), each class's own.
+  A save answers their failures as the original's, in Prowlarr's
+  placeholders (`{PropertyName}`, not Sonarr's `'{PropertyName}'`);
+  a search leaves out an indexer whose settings fail them, as
+  `ProviderFactory.Active()`. Shazbat's, alone in 5d, is now one of
+  them.
+- **A Cardigann indexer is added from its definition.** A save of a new
+  Cardigann indexer reads the definition's settings into
+  `extraFieldData` as the original's `CardigannBase`, so what the UI
+  sends from Add Indexer is what is stored and searched with.
+- **Indexer proxies by tag, as `GetProxies`.** HTTP, SOCKS4 and SOCKS5
+  proxies are clients of their own, one per address, made anew when a
+  proxy is saved; an indexer takes the first HTTP or SOCKS proxy and the
+  first FlareSolverr whose tags meet its own, none when it has no tags.
+  Their test asks the Servarr ping (`prowlarr.servarr.com/v1/ping`)
+  through the proxy, with the user agent the other Servarr requests
+  carry.
+- **Prowlarr's notifications.** Grab (`IndexerDownloadEvent`, an
+  application's download or Prowlarr's own search, the manual ones when
+  the connection includes them), health, health restored and
+  application update, to Discord and to the webhook, worded and laid out
+  as Prowlarr's (its icon, its instance name, its "Release Grabbed"
+  embed). The other kinds keep their settings and send nothing, as in
+  the other personalities. The instance name follows Settings > General
+  without a restart.
+- **Providers whose class is gone.** At start, the indexers of the
+  eleven classes the original marks obsolete are removed, as its
+  `ProviderFactory` removes a definition with no implementation; the log
+  names them.
+- **`system/routes` is the original's, recorded.** Its endpoint graph is
+  ASP.NET's, which Unarr does not have: the two routes answer the text
+  and the JSON recorded from the original at the pin. A route Unarr
+  serves and the original lacks, or the reverse, is the route audit's
+  business (`scripts/route-audit.py`), not this page's.
+- **Deliberate differences.** An application saved with another
+  server's address (its `baseUrl`, ignoring case and a trailing slash)
+  forgets its indexer mappings: they name the old server's indexer ids,
+  which on the new server may be the user's own indexers, and the
+  original's next sync overwrites or deletes them. Unarr's sync then
+  adopts what the new server holds of Prowlarr's, by its URLs, as the
+  original does for an application added fresh. An indexer Unarr cannot
+  run (a class the original marks obsolete) stays in the applications,
+  as in the original, whose `All()` keeps it. Nothing else differs in
+  what the API answers or sends to the applications: the syncs, the
+  writes and the notifications are compared with the original's request
+  by request. The hub's messages are compared too, a message the
+  original delivers after the next request's answer accepted at either
+  place.
+- **SOCKS5 proxies resolve the trackers' names**, as .NET's SOCKS5
+  client asks them to (`socks5h`); an HTTP or SOCKS proxy of an
+  indexer's tags with no host fails the request instead of letting it
+  go out directly.

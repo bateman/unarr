@@ -1,0 +1,17 @@
+{
+  "body": [
+    {
+      "errorMessage": "Unable to complete application test, cannot connect to Sonarr. Connection refused (127.0.0.1:9)",
+      "isWarning": false,
+      "propertyName": "BaseUrl",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T10:37:35Z",
+  "request": {
+    "body": "bodies/app-test-unreachable.json",
+    "method": "POST",
+    "path": "/api/v1/applications/test"
+  },
+  "status": 400
+}

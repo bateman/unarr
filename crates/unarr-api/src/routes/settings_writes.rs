@@ -1111,8 +1111,19 @@ pub async fn host(
         }
     }
     let mut failures = Vec::new();
+    let prowlarr = state.personality() == unarr_core::Personality::Prowlarr;
     let port = int(&body, "port");
     failures.extend(between("Port", port, 1, 65535));
+    // Prowlarr's `ValidPort` also refuses the privileged ports but 80 and
+    // 443, with FluentValidation's default message.
+    if prowlarr && port <= 1024 && port != 80 && port != 443 {
+        failures.push(rule(
+            "Port",
+            "PredicateValidator",
+            "The specified condition was not met for 'Port'.",
+            json!(port),
+        ));
+    }
     let hosts = text(&body, "allowedHosts");
     let auth_required = text(&body, "authenticationRequired");
     if !auth_required.eq_ignore_ascii_case("enabled") && parse_hosts(&hosts).is_empty() {
@@ -1157,10 +1168,28 @@ pub async fn host(
             json!(url_base),
         ));
     }
-    if text(&body, "branch").trim().is_empty() {
+    // Prowlarr's `ContainsProwlarr`.
+    let instance = text(&body, "instanceName");
+    if prowlarr && !instance.trim().is_empty() && !instance.to_lowercase().contains("prowlarr") {
+        failures.push(rule(
+            "InstanceName",
+            "RegularExpressionValidator",
+            "Must contain Prowlarr",
+            json!(instance),
+        ));
+    }
+    // Prowlarr checks the branch after the log size, and names its own.
+    let branch_failure = text(&body, "branch").trim().is_empty().then(|| {
         let mut f = ValidationFailure::not_empty("Branch", json!(text(&body, "branch")));
-        f.error_message = "Branch name is required, 'main' is the default".into();
-        failures.push(f);
+        f.error_message = if prowlarr {
+            "Branch name is required, 'master' is the default".into()
+        } else {
+            "Branch name is required, 'main' is the default".into()
+        };
+        f
+    });
+    if !prowlarr {
+        failures.extend(branch_failure.clone());
     }
     // Forms and Basic log somebody in: without a name and a password
     // nobody could pass the login the save would switch on.
@@ -1222,8 +1251,28 @@ pub async fn host(
         }
     }
     failures.extend(between("LogSizeLimit", int(&body, "logSizeLimit"), 1, 10));
+    if prowlarr {
+        failures.extend(branch_failure);
+    }
     failures.extend(between("BackupInterval", int(&body, "backupInterval"), 1, 7));
     failures.extend(between("BackupRetention", int(&body, "backupRetention"), 1, 90));
+    // Prowlarr's FluentValidation names the value an `InclusiveBetween`
+    // saw, and the pattern a `Matches` wanted.
+    if prowlarr {
+        for f in &mut failures {
+            match f.error_code.as_deref() {
+                Some("InclusiveBetweenValidator") => {
+                    let value = f.attempted_value.clone().unwrap_or(Value::Null);
+                    f.placeholders.push(("value".into(), value));
+                }
+                Some("RegularExpressionValidator") if f.property_name == "InstanceName" => {
+                    f.placeholders
+                        .push(("regularExpression".into(), json!("prowlarr")));
+                }
+                _ => {}
+            }
+        }
+    }
     check(failures)?;
     use Kind::*;
     save_config(
@@ -1246,6 +1295,10 @@ pub async fn host(
         ],
     )
     .await?;
+    // Prowlarr keeps its history's age with the host settings.
+    if prowlarr {
+        save_config(&state, &body, &[("historyCleanupDays", Int)]).await?;
+    }
     let mut overrides = host_overrides(&state).await?;
     for key in [
         "bindAddress",
@@ -1306,6 +1359,10 @@ pub async fn host(
     }
     state.apply_network_settings().await?;
     state.apply_log_level();
+    if prowlarr {
+        let Json(out) = crate::routes::prowlarr::system::config_host(State(state)).await?;
+        return Ok(accepted(out));
+    }
     let Json(out) = crate::routes::config::host(State(state)).await?;
     Ok(accepted(out))
 }
@@ -1425,9 +1482,18 @@ fn radarr(state: &AppState) -> bool {
     state.personality() == unarr_core::Personality::Radarr
 }
 
+/// Radarr's and Prowlarr's `TagController` check the label and look it up
+/// as sent; Sonarr's pin does neither.
+fn tag_rules(state: &AppState) -> bool {
+    matches!(
+        state.personality(),
+        unarr_core::Personality::Radarr | unarr_core::Personality::Prowlarr
+    )
+}
+
 pub async fn tag_create(State(state): State<AppState>, Json(body): Json<Value>) -> ApiResult<Response> {
     let label = text(&body, "label");
-    if radarr(&state) {
+    if tag_rules(&state) {
         check(radarr_label_failures(&label))?;
     }
     let existing = state
@@ -1444,7 +1510,7 @@ pub async fn tag_create(State(state): State<AppState>, Json(body): Json<Value>) 
     let id = match existing {
         Some(t) => t.id,
         None => {
-            if radarr(&state) {
+            if tag_rules(&state) {
                 radarr_label_taken(&state, &label, 0).await?;
             }
             let tag = unarr_core::model::Tag {
@@ -1467,7 +1533,7 @@ pub async fn tag_update(
 ) -> ApiResult<Response> {
     let id = body.get("id").and_then(Value::as_i64).unwrap_or(id);
     let label = text(&body, "label");
-    if radarr(&state) {
+    if tag_rules(&state) {
         check(radarr_label_failures(&label))?;
         radarr_label_taken(&state, &label, id).await?;
     }
@@ -1476,7 +1542,7 @@ pub async fn tag_update(
         label: label.to_lowercase(),
     };
     if !replace(&state, "tags", id, tag, store::catalog::insert_tag).await? {
-        if radarr(&state) {
+        if tag_rules(&state) {
             // Radarr's update of nothing passes; the answer, read back by
             // the id, does not.
             return Err(ApiError::ModelNotFound(format!(
@@ -1492,7 +1558,7 @@ pub async fn tag_update(
 
 /// `DELETE /tag/{id}`: refused while something uses it.
 pub async fn tag_delete(State(state): State<AppState>, Path(id): Path<i64>) -> ApiResult<Response> {
-    if radarr(&state) {
+    if tag_rules(&state) {
         return radarr_tag_delete(&state, id).await;
     }
     let details = crate::routes::catalog::tag_detail(State(state.clone()), Path(id)).await;
@@ -2161,6 +2227,10 @@ pub async fn custom_filter_update(
 
 pub async fn custom_filter_delete(State(state): State<AppState>, Path(id): Path<i64>) -> ApiResult<Response> {
     delete_from(&state, "custom_filters", id).await?;
+    // Prowlarr's controller answers an empty object.
+    if state.personality() == unarr_core::Personality::Prowlarr {
+        return Ok(Json(json!({})).into_response());
+    }
     Ok(ok_empty())
 }
 

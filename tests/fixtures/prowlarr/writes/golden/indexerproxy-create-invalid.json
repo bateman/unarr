@@ -1,0 +1,25 @@
+{
+  "body": [
+    {
+      "attemptedValue": "",
+      "errorMessage": "'Host' must not be empty.",
+      "isWarning": false,
+      "propertyName": "Host",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": 0,
+      "errorMessage": "'Port' must not be empty.",
+      "isWarning": false,
+      "propertyName": "Port",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:50Z",
+  "request": {
+    "body": "bodies/indexerproxy-create-invalid.json",
+    "method": "POST",
+    "path": "/api/v1/indexerproxy"
+  },
+  "status": 400
+}

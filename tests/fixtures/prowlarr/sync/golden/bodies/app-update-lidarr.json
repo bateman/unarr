@@ -1,0 +1,6 @@
+{
+ "$from": "app-lidarr-created",
+ "$set": {
+  "syncLevel": "fullSync"
+ }
+}

@@ -199,6 +199,74 @@ fn to_model(
     }
 }
 
+/// `IndexerResourceMapper.ToModel` for a Cardigann indexer: the fields the
+/// definition declares go to `extraFieldData`, each as its type reads it
+/// (`MapValue`); one the definition does not know is refused.
+async fn with_definition_fields(state: &AppState, body: &Value, mut p: Provider) -> ApiResult<Provider> {
+    if p.implementation != "Cardigann" {
+        return Ok(p);
+    }
+    let file = p.settings["definitionFile"].as_str().unwrap_or("").to_string();
+    if file.trim().is_empty() {
+        return Ok(p);
+    }
+    let definitions = state.prowlarr_definitions().definitions();
+    let definition = tokio::task::spawn_blocking(move || definitions.load(&file))
+        .await
+        .map_err(anyhow::Error::from)?
+        .ok();
+    let settings = definition.and_then(|d| d.settings).unwrap_or_default();
+    let standard = |name: &str| {
+        name == "definitionFile"
+            || name == "baseUrl"
+            || name.starts_with("baseSettings.")
+            || name.starts_with("torrentBaseSettings.")
+    };
+    let mut extra = p.settings["extraFieldData"]
+        .as_object()
+        .cloned()
+        .unwrap_or_default();
+    for field in body["fields"].as_array().into_iter().flatten() {
+        let Some(name) = field["name"].as_str() else {
+            continue;
+        };
+        if standard(name) {
+            continue;
+        }
+        let value = field.get("value").cloned().unwrap_or(Value::Null);
+        let text = match &value {
+            Value::String(s) => s.clone(),
+            Value::Null => String::new(),
+            Value::Bool(b) => if *b { "True" } else { "False" }.to_string(),
+            other => other.to_string(),
+        };
+        if name == "cardigannCaptcha" {
+            extra.insert("CAPTCHA".into(), json!(text));
+            continue;
+        }
+        let Some(setting) = settings.iter().find(|s| s.name.as_deref() == Some(name)) else {
+            return Err(ApiError::ServerException {
+                message: format!("Unknown Cardigann setting. (Parameter '{name}')"),
+                exception: "System.ArgumentOutOfRangeException".into(),
+            });
+        };
+        let mapped = match setting.kind.as_deref() {
+            Some("select") => json!(text.trim().parse::<i64>().unwrap_or(0)),
+            Some("checkbox") => json!(text.trim().eq_ignore_ascii_case("true")),
+            _ => json!(text),
+        };
+        extra.insert(name.to_string(), mapped);
+    }
+    if let Some(o) = p.settings.as_object_mut() {
+        for name in extra.keys() {
+            o.remove(name);
+        }
+        o.remove("cardigannCaptcha");
+        o.insert("extraFieldData".into(), Value::Object(extra));
+    }
+    Ok(p)
+}
+
 fn nab_of(p: &Provider) -> ApiResult<NabIndexer> {
     NabIndexer::from_provider(p).ok_or_else(|| {
         ApiError::Validation(vec![ValidationFailure::error(
@@ -223,26 +291,8 @@ fn validate_definition(p: &Provider, include_warnings: bool) -> ApiResult<()> {
             "Redirect must be enabled for Usenet indexers",
         )]));
     }
-    let torznab = indexer.protocol == unarr_core::prowlarr::release::Protocol::Torrent;
-    // The settings' own rules: Newznab's and Torznab's; the other classes'
-    // validators are not ported (their indexers are read and tested).
-    let mut failures = if matches!(p.implementation.as_str(), "Newznab" | "Torznab") {
-        unarr_core::indexers::NewznabSettings::from_value(&p.settings).validate(torznab)
-    } else {
-        Vec::new()
-    };
-    // `IndexerCommonSettingsValidator`: a limit, when set, above zero.
-    for (key, property) in [
-        ("queryLimit", "BaseSettings.QueryLimit"),
-        ("grabLimit", "BaseSettings.GrabLimit"),
-    ] {
-        let value = &p.settings["baseSettings"][key];
-        if value.as_i64().is_some_and(|v| v <= 0) {
-            let mut f = ValidationFailure::greater_than(property, value.clone(), 0);
-            f.error_message = "Should be greater than zero".into();
-            failures.push(f);
-        }
-    }
+    // The settings' own rules (`*SettingsValidator`).
+    let failures = unarr_core::prowlarr::validators::validate(p);
     verify(failures, include_warnings)
 }
 
@@ -299,6 +349,7 @@ pub async fn create(State(state): State<AppState>, request: Request) -> ApiResul
     let force = params.bool("forceSave", false);
     validate_resource(&state, &body, 0, true).await?;
     let model = to_model(&body, 0, None, state.now());
+    let model = with_definition_fields(&state, &body, model).await?;
     let enable = model.attributes["enable"].as_bool().unwrap_or(false);
     if enable {
         validate_definition(&model, !force)?;
@@ -316,7 +367,12 @@ pub async fn create(State(state): State<AppState>, request: Request) -> ApiResul
         .await?;
     state.prowlarr().clear_capabilities();
     let resource = resource(&state, id).await?;
-    broadcast(&state, "updated", resource.clone());
+    broadcast(&state, "created", resource.clone());
+    // `ProviderAddedEvent<IIndexer>`: the applications get it.
+    let now = state.now();
+    state
+        .applications()
+        .spawn(move |a| async move { a.indexer_added(id, now).await });
     Ok((StatusCode::CREATED, Json(resource)).into_response())
 }
 
@@ -332,6 +388,7 @@ pub async fn update(
     validate_resource(&state, &body, id, false).await?;
     let existing = find(&state, id).await?.ok_or_else(|| not_found(KIND, id))?;
     let model = to_model(&body, id, Some(&existing), state.now());
+    let model = with_definition_fields(&state, &body, model).await?;
     let enable = model.attributes["enable"].as_bool().unwrap_or(false);
     if enable {
         validate_definition(&model, !force)?;
@@ -348,10 +405,18 @@ pub async fn update(
     state.prowlarr().clear_capabilities();
     let resource = resource(&state, id).await?;
     broadcast(&state, "updated", resource.clone());
+    // `ProviderUpdatedEvent<IIndexer>`: the applications at full sync.
+    let now = state.now();
+    state
+        .applications()
+        .spawn(move |a| async move { a.indexer_updated(id, now).await });
     Ok((StatusCode::ACCEPTED, Json(resource)).into_response())
 }
 
-async fn delete_ids(state: &AppState, ids: Vec<i64>) -> ApiResult<()> {
+/// `Delete(id)` raises `ProviderDeletedEvent`, which removes the indexer
+/// from the applications; `Delete(ids)` raises the bulk event, which the
+/// sync does not handle (the next scheduled sync removes them).
+async fn delete_ids(state: &AppState, ids: Vec<i64>, event: bool) -> ApiResult<()> {
     let deleted = ids.clone();
     state
         .db()
@@ -365,14 +430,24 @@ async fn delete_ids(state: &AppState, ids: Vec<i64>) -> ApiResult<()> {
         })
         .await?;
     for id in ids {
-        broadcast(state, "deleted", json!({ "id": id }));
+        // `ProviderDeletedEvent` is what the controller relays; the bulk
+        // event it does not.
+        if event {
+            broadcast(state, "deleted", json!({ "id": id }));
+        }
+        if event {
+            let now = state.now();
+            state
+                .applications()
+                .spawn(move |a| async move { a.indexer_deleted(id, now).await });
+        }
     }
     Ok(())
 }
 
 /// `DELETE /indexer/{id}`: `{}`, whether it was there or not.
 pub async fn delete(State(state): State<AppState>, Path(id): Path<i64>) -> ApiResult<Json<Value>> {
-    delete_ids(&state, vec![id]).await?;
+    delete_ids(&state, vec![id], true).await?;
     Ok(Json(json!({})))
 }
 
@@ -383,7 +458,7 @@ pub async fn bulk_delete(State(state): State<AppState>, request: Request) -> Api
         .as_array()
         .map(|a| a.iter().filter_map(Value::as_i64).collect())
         .unwrap_or_default();
-    delete_ids(&state, ids).await?;
+    delete_ids(&state, ids, false).await?;
     Ok(Json(json!({})))
 }
 
@@ -461,6 +536,12 @@ pub async fn bulk_update(State(state): State<AppState>, request: Request) -> Api
             Ok(())
         })
         .await?;
+    // `ProviderBulkUpdatedEvent<IIndexer>`.
+    let now = state.now();
+    let bulk = ids.clone();
+    state
+        .applications()
+        .spawn(move |a| async move { a.indexers_bulk_updated(&bulk, now).await });
     let mut out = Vec::new();
     for p in updated {
         let mut r = resource(&state, p.id).await?;
@@ -482,6 +563,7 @@ pub async fn test(State(state): State<AppState>, request: Request) -> ApiResult<
     let id = body["id"].as_i64().unwrap_or(0);
     let existing = if id > 0 { find(&state, id).await? } else { None };
     let model = to_model(&body, id, existing.as_ref(), state.now());
+    let model = with_definition_fields(&state, &body, model).await?;
     validate_definition(&model, !force)?;
     let failures = test_provider(&state, &model).await?;
     verify(failures, true)?;

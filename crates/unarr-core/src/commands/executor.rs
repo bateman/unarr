@@ -168,6 +168,8 @@ pub struct Runtime {
     /// What only the host of the runtime can do, when it said how.
     host: std::sync::RwLock<Option<HostHooks>>,
     definitions: std::sync::RwLock<Option<DefinitionHooks>>,
+    /// Prowlarr's applications' sync.
+    applications: std::sync::RwLock<Option<Arc<crate::prowlarr::applications::Applications>>>,
     /// `EpisodeRefreshedService._searchCache`: recently aired episodes a
     /// refresh added, searched for once the series is scanned.
     refreshed_search: Mutex<std::collections::HashMap<i64, Vec<i64>>>,
@@ -330,6 +332,7 @@ impl Runtime {
             backup: std::sync::RwLock::new(None),
             host: std::sync::RwLock::new(None),
             definitions: std::sync::RwLock::new(None),
+            applications: std::sync::RwLock::new(None),
             refreshed_search: Mutex::new(std::collections::HashMap::new()),
         });
         *runtime.me.lock().recover() = Arc::downgrade(&runtime);
@@ -372,6 +375,11 @@ impl Runtime {
     /// Where the series covers live (`<app data>/MediaCover`).
     pub fn set_media_cover_dir(&self, dir: std::path::PathBuf) {
         *self.media_cover_dir.write().recover() = Some(dir);
+    }
+
+    /// Prowlarr's applications, which `ApplicationIndexerSync` syncs.
+    pub fn set_applications(&self, applications: Arc<crate::prowlarr::applications::Applications>) {
+        *self.applications.write().recover() = Some(applications);
     }
 
     /// Where Prowlarr's definitions are kept and how their update reaches
@@ -1093,8 +1101,19 @@ impl Runtime {
                     .await?;
                 Ok(())
             }
+            CommandBody::ClearHistory => {
+                self.db.call(crate::prowlarr::housekeeping::clear_history).await?;
+                Ok(())
+            }
             CommandBody::IndexerDefinitionUpdate => {
                 self.update_definitions().await;
+                Ok(())
+            }
+            CommandBody::ApplicationIndexerSync { force_sync } => {
+                let sync = self.applications.read().recover().clone();
+                if let Some(sync) = sync {
+                    sync.run_sync(*force_sync, now).await;
+                }
                 Ok(())
             }
             _ => self.run_shared(model, id, trigger).await,
@@ -1106,7 +1125,10 @@ impl Runtime {
     async fn run_shared(&self, model: &CommandModel, id: i64, trigger: Trigger) -> anyhow::Result<()> {
         match &model.body {
             // Prowlarr's alone, run by `run_prowlarr`.
-            CommandBody::CleanUpHistory | CommandBody::IndexerDefinitionUpdate => Ok(()),
+            CommandBody::CleanUpHistory
+            | CommandBody::ClearHistory
+            | CommandBody::IndexerDefinitionUpdate
+            | CommandBody::ApplicationIndexerSync { .. } => Ok(()),
             CommandBody::RssSync => self.rss_sync(id).await,
             // Run as the refresh by `run`: never seen here.
             CommandBody::RefreshMonitoredDownloads | CommandBody::CheckForFinishedDownload => {

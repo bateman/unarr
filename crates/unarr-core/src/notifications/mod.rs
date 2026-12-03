@@ -82,6 +82,8 @@ pub struct NotificationDefinition {
     pub on_application_update: bool,
     pub on_manual_interaction_required: bool,
     pub include_health_warnings: bool,
+    /// Prowlarr's: a grab made from its own search counts too.
+    pub include_manual_grabs: bool,
 }
 
 /// The `on*` attributes a notification resource carries, in the originals'
@@ -126,6 +128,7 @@ impl NotificationDefinition {
             on_application_update: flag("onApplicationUpdate"),
             on_manual_interaction_required: flag("onManualInteractionRequired"),
             include_health_warnings: flag("includeHealthWarnings"),
+            include_manual_grabs: flag("includeManualGrabs"),
         }
     }
 
@@ -340,7 +343,9 @@ impl Context<'_> {
 pub struct Notifier {
     db: Db,
     http: reqwest::Client,
-    identity: Identity,
+    /// Who sends: read at each send, as the originals read their
+    /// configuration (a saved instance name shows at once).
+    identity: std::sync::RwLock<Identity>,
     /// `PlexServerService._versionCache`: the version seen per host, for
     /// two hours.
     plex_versions: Mutex<HashMap<String, (String, DateTime<Utc>)>>,
@@ -381,7 +386,7 @@ impl Notifier {
         Notifier {
             db,
             http,
-            identity,
+            identity: std::sync::RwLock::new(identity),
             plex_versions: Mutex::new(HashMap::new()),
             plex_pending: Mutex::new(HashMap::new()),
             plex_tv_pings: Mutex::new(HashMap::new()),
@@ -415,8 +420,13 @@ impl Notifier {
         }
     }
 
-    pub fn identity(&self) -> &Identity {
-        &self.identity
+    pub fn identity(&self) -> Identity {
+        self.identity.read().recover().clone()
+    }
+
+    /// `InstanceName` saved in Settings > General.
+    pub fn set_instance_name(&self, name: &str) {
+        self.identity.write().recover().instance_name = name.to_string();
     }
 
     /// The stored connections of kind Notification, by id.
@@ -451,7 +461,11 @@ impl Notifier {
 
     /// `GetAvailableProviders` through `FilterBlockedNotifications`: the
     /// enabled ones not in back-off, when `filter_blocked`.
-    async fn available(&self, now: DateTime<Utc>, filter_blocked: bool) -> Vec<NotificationDefinition> {
+    pub(crate) async fn available(
+        &self,
+        now: DateTime<Utc>,
+        filter_blocked: bool,
+    ) -> Vec<NotificationDefinition> {
         let defs = match self.definitions().await {
             Ok(defs) => defs,
             Err(e) => {
@@ -534,7 +548,7 @@ impl Notifier {
 
     /// Send through one connection and record the outcome, as each of the
     /// originals' handlers does per notification.
-    async fn deliver(
+    pub(crate) async fn deliver(
         &self,
         def: &NotificationDefinition,
         what: &str,
@@ -589,7 +603,7 @@ impl Notifier {
         };
         let (application_url, tags) = self.context_parts().await;
         let ctx = Context {
-            identity: &self.identity,
+            identity: &self.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -747,7 +761,7 @@ impl Notifier {
     pub async fn on_series_add(&self, series: &Series, now: DateTime<Utc>) {
         let (application_url, tags) = self.context_parts().await;
         let ctx = Context {
-            identity: &self.identity,
+            identity: &self.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -770,7 +784,7 @@ impl Notifier {
     pub async fn on_series_delete(&self, series: &[Series], deleted_files: bool, now: DateTime<Utc>) {
         let (application_url, tags) = self.context_parts().await;
         let ctx = Context {
-            identity: &self.identity,
+            identity: &self.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -804,7 +818,7 @@ impl Notifier {
     async fn on_download(&self, message: &DownloadMessage<'_>, now: DateTime<Utc>) {
         let (application_url, tags) = self.context_parts().await;
         let ctx = Context {
-            identity: &self.identity,
+            identity: &self.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -834,7 +848,7 @@ impl Notifier {
     pub async fn on_import_complete(&self, message: &ImportCompleteMessage<'_>, now: DateTime<Utc>) {
         let (application_url, tags) = self.context_parts().await;
         let ctx = Context {
-            identity: &self.identity,
+            identity: &self.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -860,7 +874,7 @@ impl Notifier {
     async fn on_episode_file_delete(&self, message: &DeleteMessage<'_>, now: DateTime<Utc>) {
         let (application_url, tags) = self.context_parts().await;
         let ctx = Context {
-            identity: &self.identity,
+            identity: &self.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -892,7 +906,7 @@ impl Notifier {
     async fn on_rename(&self, series: &Series, renamed: &[EpisodeFileRenamed], now: DateTime<Utc>) {
         let (application_url, tags) = self.context_parts().await;
         let ctx = Context {
-            identity: &self.identity,
+            identity: &self.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -927,7 +941,7 @@ impl Notifier {
         }
         let (application_url, tags) = self.context_parts().await;
         let ctx = Context {
-            identity: &self.identity,
+            identity: &self.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -974,10 +988,12 @@ impl Notifier {
             }
             let result = match def.kind() {
                 Some(Kind::Discord) => {
-                    discord::on_health_issue(&self.http, &def, check, &self.identity, now).await
+                    discord::on_health_issue(&self.http, &def, check, &self.identity(), now).await
                 }
                 Some(Kind::Webhook) => {
-                    webhook::on_health(&self.http, &def, check, &self.identity, false).await
+                    let (application_url, _) = self.context_parts().await;
+                    webhook::on_health(&self.http, &def, check, &self.identity(), false, &application_url)
+                        .await
                 }
                 _ => Ok(()),
             };
@@ -993,10 +1009,10 @@ impl Notifier {
             }
             let result = match def.kind() {
                 Some(Kind::Discord) => {
-                    discord::on_health_restored(&self.http, &def, previous, &self.identity, now).await
+                    discord::on_health_restored(&self.http, &def, previous, &self.identity(), now).await
                 }
                 Some(Kind::Webhook) => {
-                    webhook::on_health(&self.http, &def, previous, &self.identity, true).await
+                    webhook::on_health(&self.http, &def, previous, &self.identity(), true, "").await
                 }
                 _ => Ok(()),
             };
@@ -1014,10 +1030,18 @@ impl Notifier {
             }
             let result = match def.kind() {
                 Some(Kind::Discord) => {
-                    discord::on_application_update(&self.http, &def, update, &self.identity, now).await
+                    discord::on_application_update(&self.http, &def, update, &self.identity(), now).await
                 }
                 Some(Kind::Webhook) => {
-                    webhook::on_application_update(&self.http, &def, update, &self.identity).await
+                    let (application_url, _) = self.context_parts().await;
+                    webhook::on_application_update(
+                        &self.http,
+                        &def,
+                        update,
+                        &self.identity(),
+                        &application_url,
+                    )
+                    .await
                 }
                 _ => Ok(()),
             };
@@ -1070,11 +1094,11 @@ impl Notifier {
     /// notification factory does not record one.
     pub async fn test(&self, def: &NotificationDefinition, now: DateTime<Utc>) -> TestOutcome {
         match def.kind() {
-            Some(Kind::Discord) => discord::test(&self.http, def, &self.identity, now).await,
+            Some(Kind::Discord) => discord::test(&self.http, def, &self.identity(), now).await,
             Some(Kind::Webhook) => {
                 let (application_url, tags) = self.context_parts().await;
                 let ctx = Context {
-                    identity: &self.identity,
+                    identity: &self.identity(),
                     application_url: &application_url,
                     tags: &tags,
                     now,
@@ -1296,7 +1320,7 @@ mod tests {
         let update = ApplicationUpdateMessage::new("Sonarr", "0.1.0", "0.2.0");
         // No application URL in Sonarr's payload.
         assert_eq!(
-            webhook::application_update_payload(&update, &identity),
+            webhook::application_update_payload(&update, &identity, ""),
             serde_json::json!({
                 "eventType": "ApplicationUpdate",
                 "instanceName": "Sonarr",

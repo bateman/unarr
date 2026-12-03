@@ -1,0 +1,23 @@
+{
+  "body": [
+    {
+      "attemptedValue": "",
+      "errorCode": "NotEmptyValidator",
+      "errorMessage": "'Name' must not be empty.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "PropertyName": "Name",
+        "PropertyValue": ""
+      },
+      "propertyName": "Name",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T10:42:22Z",
+  "request": {
+    "body": "bodies/appprofile-create-empty.json",
+    "method": "POST",
+    "path": "/api/v1/appprofile"
+  },
+  "status": 400
+}

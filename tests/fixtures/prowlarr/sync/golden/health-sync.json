@@ -1,0 +1,9 @@
+{
+  "body": [],
+  "recordedAt": "2026-12-03T10:36:42Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/health"
+  },
+  "status": 200
+}

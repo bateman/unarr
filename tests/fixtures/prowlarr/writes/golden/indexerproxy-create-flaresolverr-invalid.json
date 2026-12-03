@@ -1,0 +1,18 @@
+{
+  "body": [
+    {
+      "attemptedValue": 200,
+      "errorMessage": "'Request Timeout' must be between 1 and 180. You entered 200.",
+      "isWarning": false,
+      "propertyName": "RequestTimeout",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:50Z",
+  "request": {
+    "body": "bodies/indexerproxy-create-flaresolverr-invalid.json",
+    "method": "POST",
+    "path": "/api/v1/indexerproxy"
+  },
+  "status": 400
+}

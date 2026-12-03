@@ -1,0 +1,13 @@
+{
+ "type": "indexers",
+ "label": "Usenet",
+ "filters": [
+  {
+   "key": "protocol",
+   "value": [
+    "usenet"
+   ],
+   "type": "equal"
+  }
+ ]
+}

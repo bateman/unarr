@@ -1,0 +1,10 @@
+{
+ "$from": "config-host",
+ "$set": {
+  "port": 0,
+  "instanceName": "Indexers",
+  "backupInterval": 9,
+  "logSizeLimit": 11,
+  "branch": ""
+ }
+}

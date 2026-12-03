@@ -1,0 +1,281 @@
+{
+  "body": [
+    {
+      "app": "lidarr.test",
+      "body": {
+        "configContract": "NewznabSettings",
+        "enableAutomaticSearch": false,
+        "enableInteractiveSearch": false,
+        "enableRss": false,
+        "fields": [
+          {
+            "advanced": false,
+            "name": "baseUrl",
+            "type": "textbox",
+            "value": "http://prowlarr.test:9696/0/"
+          },
+          {
+            "advanced": true,
+            "name": "apiPath",
+            "type": "textbox",
+            "value": "/api"
+          },
+          {
+            "advanced": false,
+            "name": "apiKey",
+            "type": "textbox",
+            "value": "0123456789abcdef0123456789abcdef"
+          },
+          {
+            "advanced": false,
+            "name": "categories",
+            "type": "select",
+            "value": [
+              3000,
+              7000
+            ]
+          },
+          {
+            "advanced": true,
+            "name": "earlyReleaseLimit",
+            "type": "number"
+          },
+          {
+            "advanced": true,
+            "name": "additionalParameters",
+            "type": "textbox"
+          }
+        ],
+        "id": 0,
+        "implementation": "Newznab",
+        "name": "Test (Prowlarr)",
+        "priority": 25,
+        "tags": []
+      },
+      "method": "POST",
+      "path": "/api/v1/indexer/test",
+      "response": {},
+      "status": 200
+    },
+    {
+      "app": "lidarr.test",
+      "body": null,
+      "method": "GET",
+      "path": "/api/v1/indexer",
+      "response": [
+        {
+          "configContract": "TorznabSettings",
+          "enableAutomaticSearch": true,
+          "enableInteractiveSearch": true,
+          "enableRss": true,
+          "fields": [
+            {
+              "advanced": false,
+              "name": "baseUrl",
+              "type": "textbox",
+              "value": "http://prowlarr.test:9696/11/"
+            },
+            {
+              "advanced": true,
+              "name": "apiPath",
+              "type": "textbox",
+              "value": "/api"
+            },
+            {
+              "advanced": false,
+              "name": "apiKey",
+              "type": "textbox",
+              "value": "0123456789abcdef0123456789abcdef"
+            },
+            {
+              "advanced": false,
+              "name": "categories",
+              "type": "select",
+              "value": [
+                3000,
+                3030,
+                3040,
+                3050
+              ]
+            },
+            {
+              "advanced": true,
+              "name": "minimumSeeders",
+              "type": "number",
+              "value": 1
+            },
+            {
+              "advanced": false,
+              "name": "seedCriteria.seedRatio",
+              "type": "number"
+            },
+            {
+              "advanced": true,
+              "name": "seedCriteria.seedTime",
+              "type": "number"
+            },
+            {
+              "advanced": true,
+              "name": "seedCriteria.discographySeedTime",
+              "type": "textbox"
+            },
+            {
+              "advanced": true,
+              "name": "rejectBlocklistedTorrentHashesWhileGrabbing",
+              "type": "checkbox",
+              "value": false
+            }
+          ],
+          "id": 1,
+          "implementation": "Torznab",
+          "name": "The Pirate Bay (Prowlarr)",
+          "priority": 25,
+          "tags": []
+        },
+        {
+          "configContract": "TorznabSettings",
+          "enableAutomaticSearch": true,
+          "enableInteractiveSearch": true,
+          "enableRss": true,
+          "fields": [
+            {
+              "advanced": false,
+              "name": "baseUrl",
+              "type": "textbox",
+              "value": "http://prowlarr.test:9696/9/"
+            },
+            {
+              "advanced": true,
+              "name": "apiPath",
+              "type": "textbox",
+              "value": "/api"
+            },
+            {
+              "advanced": false,
+              "name": "apiKey",
+              "type": "textbox",
+              "value": "0123456789abcdef0123456789abcdef"
+            },
+            {
+              "advanced": false,
+              "name": "categories",
+              "type": "select",
+              "value": [
+                3000,
+                3030,
+                3040,
+                3010
+              ]
+            },
+            {
+              "advanced": true,
+              "name": "minimumSeeders",
+              "type": "number",
+              "value": 1
+            },
+            {
+              "advanced": false,
+              "name": "seedCriteria.seedRatio",
+              "type": "number"
+            },
+            {
+              "advanced": true,
+              "name": "seedCriteria.seedTime",
+              "type": "number"
+            },
+            {
+              "advanced": true,
+              "name": "seedCriteria.discographySeedTime",
+              "type": "textbox"
+            },
+            {
+              "advanced": true,
+              "name": "rejectBlocklistedTorrentHashesWhileGrabbing",
+              "type": "checkbox",
+              "value": false
+            }
+          ],
+          "id": 2,
+          "implementation": "Torznab",
+          "name": "TorrentDownload (Prowlarr)",
+          "priority": 35,
+          "tags": []
+        },
+        {
+          "configContract": "TorznabSettings",
+          "enableAutomaticSearch": true,
+          "enableInteractiveSearch": true,
+          "enableRss": true,
+          "fields": [
+            {
+              "advanced": false,
+              "name": "baseUrl",
+              "type": "textbox",
+              "value": "http://prowlarr.test:9696/18/"
+            },
+            {
+              "advanced": true,
+              "name": "apiPath",
+              "type": "textbox",
+              "value": "/api"
+            },
+            {
+              "advanced": false,
+              "name": "apiKey",
+              "type": "textbox",
+              "value": "0123456789abcdef0123456789abcdef"
+            },
+            {
+              "advanced": false,
+              "name": "categories",
+              "type": "select",
+              "value": [
+                3000
+              ]
+            },
+            {
+              "advanced": true,
+              "name": "minimumSeeders",
+              "type": "number",
+              "value": 1
+            },
+            {
+              "advanced": false,
+              "name": "seedCriteria.seedRatio",
+              "type": "number"
+            },
+            {
+              "advanced": true,
+              "name": "seedCriteria.seedTime",
+              "type": "number"
+            },
+            {
+              "advanced": true,
+              "name": "seedCriteria.discographySeedTime",
+              "type": "textbox"
+            },
+            {
+              "advanced": true,
+              "name": "rejectBlocklistedTorrentHashesWhileGrabbing",
+              "type": "checkbox",
+              "value": false
+            }
+          ],
+          "id": 3,
+          "implementation": "Torznab",
+          "name": "Uindex (Prowlarr)",
+          "priority": 25,
+          "tags": []
+        }
+      ],
+      "status": 200
+    }
+  ],
+  "recordedAt": "2026-12-03T10:41:22Z",
+  "request": {
+    "method": "GET",
+    "path": "/mock/exchanges",
+    "target": "mock"
+  },
+  "status": 200
+}

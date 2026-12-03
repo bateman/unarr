@@ -1,0 +1,6 @@
+{
+ "$from": "notification-create-webhook",
+ "$set": {
+  "onApplicationUpdate": false
+ }
+}

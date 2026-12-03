@@ -1,0 +1,9 @@
+{
+  "body": {},
+  "recordedAt": "2026-12-03T11:13:50Z",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/notification/2"
+  },
+  "status": 200
+}

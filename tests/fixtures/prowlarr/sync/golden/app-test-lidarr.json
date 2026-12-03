@@ -1,0 +1,10 @@
+{
+  "body": {},
+  "recordedAt": "2026-12-03T10:37:35Z",
+  "request": {
+    "body": "bodies/app-test-lidarr.json",
+    "method": "POST",
+    "path": "/api/v1/applications/test"
+  },
+  "status": 200
+}

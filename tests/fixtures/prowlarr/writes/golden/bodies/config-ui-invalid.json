@@ -1,0 +1,6 @@
+{
+ "$from": "config-ui",
+ "$set": {
+  "uiLanguage": "zz"
+ }
+}

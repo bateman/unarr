@@ -1,0 +1,25 @@
+{
+ "name": "Sonarr",
+ "implementation": "Sonarr",
+ "implementationName": "Sonarr",
+ "configContract": "SonarrSettings",
+ "syncLevel": "fullSync",
+ "fields": [
+  {
+   "name": "prowlarrUrl",
+   "value": "http://prowlarr.test:9696"
+  },
+  {
+   "name": "baseUrl",
+   "value": "http://sonarr.test:8989"
+  },
+  {
+   "name": "apiKey",
+   "value": "0123456789abcdef0123456789abcdef"
+  }
+ ],
+ "tags": [
+  6
+ ],
+ "id": 2
+}

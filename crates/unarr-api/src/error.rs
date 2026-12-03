@@ -264,7 +264,7 @@ pub const BAD_REQUEST_TYPE_RFC7231: &str = "https://tools.ietf.org/html/rfc7231#
 
 /// A failure's `formattedMessagePlaceholderValues` with their names as
 /// FluentValidation gives them, first letter up.
-fn pascal_placeholders(mut failure: serde_json::Value) -> serde_json::Value {
+pub(crate) fn pascal_placeholders(mut failure: serde_json::Value) -> serde_json::Value {
     if let Some(serde_json::Value::Object(values)) = failure.get_mut("formattedMessagePlaceholderValues") {
         let renamed = std::mem::take(values)
             .into_iter()

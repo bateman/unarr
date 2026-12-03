@@ -1,0 +1,220 @@
+{
+  "body": [
+    {
+      "AppId": 1,
+      "IndexerId": 1,
+      "RemoteIndexerId": 1,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 1,
+      "IndexerId": 2,
+      "RemoteIndexerId": 2,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 1,
+      "IndexerId": 3,
+      "RemoteIndexerId": 3,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 1,
+      "IndexerId": 9,
+      "RemoteIndexerId": 6,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 1,
+      "IndexerId": 11,
+      "RemoteIndexerId": 7,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 1,
+      "IndexerId": 13,
+      "RemoteIndexerId": 9,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 1,
+      "IndexerId": 17,
+      "RemoteIndexerId": 12,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 1,
+      "IndexerId": 18,
+      "RemoteIndexerId": 15,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 1,
+      "IndexerId": 20,
+      "RemoteIndexerId": 17,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 1,
+      "IndexerId": 24,
+      "RemoteIndexerId": 19,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 1,
+      "RemoteIndexerId": 1,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 2,
+      "RemoteIndexerId": 2,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 3,
+      "RemoteIndexerId": 3,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 9,
+      "RemoteIndexerId": 7,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 11,
+      "RemoteIndexerId": 8,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 13,
+      "RemoteIndexerId": 10,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 17,
+      "RemoteIndexerId": 13,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 18,
+      "RemoteIndexerId": 15,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 20,
+      "RemoteIndexerId": 17,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 21,
+      "RemoteIndexerId": 18,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 22,
+      "RemoteIndexerId": 19,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 23,
+      "RemoteIndexerId": 20,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 24,
+      "RemoteIndexerId": 20,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 25,
+      "RemoteIndexerId": 22,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 26,
+      "RemoteIndexerId": 23,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 28,
+      "RemoteIndexerId": 25,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 29,
+      "RemoteIndexerId": 24,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 30,
+      "RemoteIndexerId": 21,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 32,
+      "RemoteIndexerId": 23,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 2,
+      "IndexerId": 34,
+      "RemoteIndexerId": 26,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 3,
+      "IndexerId": 9,
+      "RemoteIndexerId": 2,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 3,
+      "IndexerId": 11,
+      "RemoteIndexerId": 1,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 3,
+      "IndexerId": 13,
+      "RemoteIndexerId": 2,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 3,
+      "IndexerId": 18,
+      "RemoteIndexerId": 3,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 3,
+      "IndexerId": 20,
+      "RemoteIndexerId": 1,
+      "RemoteIndexerName": null
+    }
+  ],
+  "recordedAt": "2026-12-03T10:42:22Z",
+  "request": {
+    "method": "SQL",
+    "path": "SELECT AppId, IndexerId, RemoteIndexerId, RemoteIndexerName FROM ApplicationIndexerMapping ORDER BY AppId, IndexerId"
+  },
+  "status": 0
+}

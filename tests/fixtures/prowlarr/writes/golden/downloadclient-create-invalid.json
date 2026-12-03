@@ -1,0 +1,23 @@
+{
+  "body": [
+    {
+      "attemptedValue": "",
+      "errorCode": "NotEmptyValidator",
+      "errorMessage": "'Name' must not be empty.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "PropertyName": "Name",
+        "PropertyValue": ""
+      },
+      "propertyName": "Name",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:48Z",
+  "request": {
+    "body": "bodies/downloadclient-create-invalid.json",
+    "method": "POST",
+    "path": "/api/v1/downloadclient"
+  },
+  "status": 400
+}

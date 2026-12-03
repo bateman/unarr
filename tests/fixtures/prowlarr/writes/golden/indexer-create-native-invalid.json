@@ -1,0 +1,18 @@
+{
+  "body": [
+    {
+      "attemptedValue": "",
+      "errorMessage": "'Pid' must not be empty.",
+      "isWarning": false,
+      "propertyName": "Pid",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:50Z",
+  "request": {
+    "body": "bodies/indexer-create-native-invalid.json",
+    "method": "POST",
+    "path": "/api/v1/indexer"
+  },
+  "status": 400
+}

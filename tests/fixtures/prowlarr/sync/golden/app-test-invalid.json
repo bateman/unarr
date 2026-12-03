@@ -1,0 +1,25 @@
+{
+  "body": [
+    {
+      "attemptedValue": "not a url",
+      "errorMessage": "Invalid Url: 'not a url'",
+      "isWarning": false,
+      "propertyName": "BaseUrl",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": "",
+      "errorMessage": "'Api Key' must not be empty.",
+      "isWarning": false,
+      "propertyName": "ApiKey",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T10:37:35Z",
+  "request": {
+    "body": "bodies/app-test-invalid.json",
+    "method": "POST",
+    "path": "/api/v1/applications/test"
+  },
+  "status": 400
+}

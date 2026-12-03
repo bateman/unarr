@@ -1,0 +1,24 @@
+{
+ "name": "Lidarr Two",
+ "implementation": "Lidarr",
+ "implementationName": "Lidarr",
+ "configContract": "LidarrSettings",
+ "syncLevel": "disabled",
+ "fields": [
+  {
+   "name": "prowlarrUrl",
+   "value": "http://prowlarr.test:9696"
+  },
+  {
+   "name": "baseUrl",
+   "value": "http://lidarr.test:8686"
+  },
+  {
+   "name": "apiKey",
+   "value": "0123456789abcdef0123456789abcdef"
+  }
+ ],
+ "tags": [
+  4
+ ]
+}

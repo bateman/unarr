@@ -1,0 +1,20 @@
+{
+  "body": {
+    "calendarWeekColumnHeader": "ddd M/D",
+    "enableColorImpairedMode": false,
+    "firstDayOfWeek": 1,
+    "id": 1,
+    "longDateFormat": "dddd, D MMMM YYYY",
+    "shortDateFormat": "DD MMM YYYY",
+    "showRelativeDates": true,
+    "theme": "auto",
+    "timeFormat": "HH:mm",
+    "uiLanguage": "en"
+  },
+  "recordedAt": "2026-12-03T11:13:47Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/config/ui"
+  },
+  "status": 200
+}

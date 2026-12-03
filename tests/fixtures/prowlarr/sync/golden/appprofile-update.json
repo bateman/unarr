@@ -1,0 +1,17 @@
+{
+  "body": {
+    "enableAutomaticSearch": true,
+    "enableInteractiveSearch": false,
+    "enableRss": false,
+    "id": 2,
+    "minimumSeeders": 2,
+    "name": "Search only"
+  },
+  "recordedAt": "2026-12-03T10:42:23Z",
+  "request": {
+    "body": "bodies/appprofile-update.json",
+    "method": "PUT",
+    "path": "/api/v1/appprofile/2"
+  },
+  "status": 202
+}

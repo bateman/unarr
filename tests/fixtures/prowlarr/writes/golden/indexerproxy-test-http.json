@@ -1,0 +1,17 @@
+{
+  "body": [
+    {
+      "errorMessage": "Unable to connect to proxy: HTTP request failed: [404:NotFound] [GET] at [https://prowlarr.servarr.com/v1/ping]. Check the log surrounding this error for details",
+      "isWarning": false,
+      "propertyName": "Host",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:50Z",
+  "request": {
+    "body": "bodies/indexerproxy-test-http.json",
+    "method": "POST",
+    "path": "/api/v1/indexerproxy/test"
+  },
+  "status": 400
+}

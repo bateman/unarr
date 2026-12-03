@@ -1,0 +1,19 @@
+{
+  "body": [
+    {
+      "app": "sonarr.test",
+      "body": null,
+      "method": "DELETE",
+      "path": "/api/v3/indexer/25",
+      "response": {},
+      "status": 200
+    }
+  ],
+  "recordedAt": "2026-12-03T10:40:22Z",
+  "request": {
+    "method": "GET",
+    "path": "/mock/exchanges",
+    "target": "mock"
+  },
+  "status": 200
+}

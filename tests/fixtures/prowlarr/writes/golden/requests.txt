@@ -1,0 +1,85 @@
+# The remaining writes (milestone 5e), recorded from the original Prowlarr
+# on a copy of the fixture whose applications are disabled (setup.sql):
+# `make golden-prowlarr-writes`. Format as golden/requests.txt.
+
+# Tags and custom filters.
+tag-create POST /api/v1/tag bodies/tag-create.json
+tag-create-invalid POST /api/v1/tag bodies/tag-create-invalid.json
+tag-update PUT /api/v1/tag/{id:tag-create} bodies/tag-update.json
+tag-detail-after GET /api/v1/tag/detail
+customfilter-create POST /api/v1/customfilter bodies/customfilter-create.json
+customfilter-update PUT /api/v1/customfilter/{id:customfilter-create} bodies/customfilter-update.json
+customfilter-delete DELETE /api/v1/customfilter/{id:customfilter-create}
+customfilter-after GET /api/v1/customfilter
+
+# Settings > General, UI, Development, Download clients.
+config-host GET /api/v1/config/host
+config-host-same PUT /api/v1/config/host bodies/config-host-same.json
+config-host-invalid PUT /api/v1/config/host bodies/config-host-invalid.json
+config-host-instance PUT /api/v1/config/host bodies/config-host-instance.json
+config-host-after GET /api/v1/config/host
+config-ui GET /api/v1/config/ui
+config-ui-update PUT /api/v1/config/ui bodies/config-ui-update.json
+config-ui-invalid PUT /api/v1/config/ui bodies/config-ui-invalid.json
+config-ui-after GET /api/v1/config/ui
+config-development GET /api/v1/config/development
+config-development-update PUT /api/v1/config/development bodies/config-development-update.json
+config-development-after GET /api/v1/config/development
+config-downloadclient GET /api/v1/config/downloadclient
+config-downloadclient-update PUT /api/v1/config/downloadclient bodies/config-downloadclient-update.json
+
+# Download clients (the fixture's two at the mock).
+downloadclient-1 GET /api/v1/downloadclient/1
+downloadclient-test-existing POST /api/v1/downloadclient/test bodies/downloadclient-test-existing.json
+downloadclient-create POST /api/v1/downloadclient bodies/downloadclient-create.json
+downloadclient-create-invalid POST /api/v1/downloadclient bodies/downloadclient-create-invalid.json
+downloadclient-update PUT /api/v1/downloadclient/{id:downloadclient-create} bodies/downloadclient-update.json
+downloadclient-bulk PUT /api/v1/downloadclient/bulk bodies/downloadclient-bulk.json
+downloadclient-testall POST /api/v1/downloadclient/testall
+downloadclient-delete DELETE /api/v1/downloadclient/{id:downloadclient-create}
+downloadclient-after GET /api/v1/downloadclient
+
+# Notifications (the webhook and Discord at the mock).
+mock - POST /mock/notifications/clear
+notification-test-discord POST /api/v1/notification/test bodies/notification-test-discord.json
+notification-create-webhook POST /api/v1/notification bodies/notification-create-webhook.json
+notification-create-invalid POST /api/v1/notification bodies/notification-create-invalid.json
+notification-update PUT /api/v1/notification/{id:notification-create-webhook} bodies/notification-update.json
+notification-testall POST /api/v1/notification/testall
+# A grab an application makes through Prowlarr, which the webhook hears of.
+download-newznab GET /1/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMG9jZXg5eTRRaC9qOXRVNjNwaTcwL0JwYWc1bDlRV3pFUGRYbnZUc0ZhdUlodUwxQkhjRzM3LzRiSjZuNTF0NzkyUDhjR0kyUGdXRTlrOHQvRnVYdHZwZERSelN0ZGxaOW9EYVNIeWNyQkk&file=The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX
+sleep 2
+mock notifications-sent GET /mock/notifications
+notification-delete DELETE /api/v1/notification/{id:notification-create-webhook}
+notification-after GET /api/v1/notification
+
+# Indexer proxies: HTTP through the mock (the original's proxy), a SOCKS5
+# proxy nobody runs, a FlareSolverr with a timeout out of range.
+indexerproxy-create-invalid POST /api/v1/indexerproxy bodies/indexerproxy-create-invalid.json
+indexerproxy-create-http POST /api/v1/indexerproxy bodies/indexerproxy-create-http.json
+indexerproxy-test-http POST /api/v1/indexerproxy/test bodies/indexerproxy-test-http.json
+indexerproxy-create-socks5 POST /api/v1/indexerproxy bodies/indexerproxy-create-socks5.json
+indexerproxy-test-socks5 POST /api/v1/indexerproxy/test bodies/indexerproxy-test-socks5.json
+indexerproxy-create-flaresolverr-invalid POST /api/v1/indexerproxy bodies/indexerproxy-create-flaresolverr-invalid.json
+indexerproxy-update PUT /api/v1/indexerproxy/{id:indexerproxy-create-http} bodies/indexerproxy-update.json
+indexerproxy-bulk PUT /api/v1/indexerproxy/bulk bodies/indexerproxy-bulk.json
+notification-bulk-delete DELETE /api/v1/notification/bulk bodies/indexerproxy-bulk.json
+indexerproxy-testall POST /api/v1/indexerproxy/testall
+indexerproxy-after GET /api/v1/indexerproxy
+indexerproxy-delete DELETE /api/v1/indexerproxy/{id:indexerproxy-create-socks5}
+indexerproxy-after-delete GET /api/v1/indexerproxy
+
+# Indexers of every kind: a definition added from the UI, a native class
+# with a setting missing, a Newznab with a limit and a date the validator
+# refuses, a seed ratio of zero (a warning, then forced).
+indexer-create-cardigann POST /api/v1/indexer bodies/indexer-create-cardigann.json
+indexer-create-native-invalid POST /api/v1/indexer bodies/indexer-create-native-invalid.json
+indexer-create-newznab-invalid POST /api/v1/indexer bodies/indexer-create-newznab-invalid.json
+indexer-create-warning POST /api/v1/indexer bodies/indexer-create-warning.json
+indexer-create-warning-forced POST /api/v1/indexer?forceSave=true bodies/indexer-create-warning-forced.json
+indexer-cardigann-after GET /api/v1/indexer/{id:indexer-create-cardigann}
+
+# The routes and the health once written.
+system-routes GET /api/v1/system/routes
+system-routes-duplicate GET /api/v1/system/routes/duplicate
+health-after-writes GET /api/v1/health

@@ -1,0 +1,6 @@
+{
+ "$from": "indexer-1",
+ "$set": {
+  "priority": 11
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "body": [
+    {
+      "id": 1,
+      "isValid": true,
+      "validationFailures": []
+    },
+    {
+      "id": 2,
+      "isValid": true,
+      "validationFailures": []
+    },
+    {
+      "id": 3,
+      "isValid": true,
+      "validationFailures": []
+    }
+  ],
+  "recordedAt": "2026-12-03T10:37:37Z",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/applications/testall"
+  },
+  "status": 200
+}

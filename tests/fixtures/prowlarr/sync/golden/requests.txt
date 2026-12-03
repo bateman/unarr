@@ -1,0 +1,118 @@
+# The applications' sync (milestone 5e), recorded from the original
+# Prowlarr syncing into the original Sonarr and Radarr (each on a copy of
+# its own fixture) and into the mock's Lidarr: `make golden-prowlarr-sync`.
+# Format as golden/requests.txt; `exchanges-*` are what Prowlarr asked of
+# each application and what it was answered, in order; `mapping-*` the
+# table that maps Prowlarr's indexers to the applications' (`sql`), which
+# no answer shows.
+
+applications GET /api/v1/applications
+app-sonarr GET /api/v1/applications/2
+app-lidarr GET /api/v1/applications/3
+mock - POST /mock/exchanges/clear
+
+# The scheduled sync, on the fixture's mappings.
+sync POST /api/v1/command bodies/sync.json
+wait /api/v1/command/{id:sync} 900
+sync-done GET /api/v1/command/{id:sync}
+mock exchanges-sync GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+sql mapping-sync SELECT AppId, IndexerId, RemoteIndexerId, RemoteIndexerName FROM ApplicationIndexerMapping ORDER BY AppId, IndexerId
+mock sonarr-indexers-sync GET /mock/app/sonarr.test/api/v3/indexer
+mock radarr-indexers-sync GET /mock/app/radarr.test/api/v3/indexer
+mock lidarr-indexers-sync GET /mock/lidarr
+health-sync GET /api/v1/health
+
+# Again: nothing changed, so only what is read.
+sync-again POST /api/v1/command bodies/sync.json
+wait /api/v1/command/{id:sync-again} 900
+mock exchanges-sync-again GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+
+# Forced, as the UI's button.
+sync-forced POST /api/v1/command bodies/sync-forced.json
+wait /api/v1/command/{id:sync-forced} 900
+mock exchanges-sync-forced GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+
+# The applications' tests.
+app-test-sonarr POST /api/v1/applications/test bodies/app-test-sonarr.json
+app-test-lidarr POST /api/v1/applications/test bodies/app-test-lidarr.json
+app-test-bad-key POST /api/v1/applications/test bodies/app-test-bad-key.json
+app-test-unreachable POST /api/v1/applications/test bodies/app-test-unreachable.json
+app-test-invalid POST /api/v1/applications/test bodies/app-test-invalid.json
+app-testall POST /api/v1/applications/testall
+mock exchanges-tests GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+
+# Indexers changed: each change is synced to the applications it concerns.
+indexer-add POST /api/v1/indexer bodies/indexer-add.json
+sleep 30
+mock exchanges-indexer-add GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+indexer-1 GET /api/v1/indexer/1
+indexer-update PUT /api/v1/indexer/1 bodies/indexer-update.json
+sleep 30
+mock exchanges-indexer-update GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+indexer-22 GET /api/v1/indexer/22
+indexer-retag PUT /api/v1/indexer/22 bodies/indexer-retag.json
+sleep 30
+mock exchanges-indexer-retag GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+indexer-29 GET /api/v1/indexer/29
+indexer-disable PUT /api/v1/indexer/29 bodies/indexer-disable.json
+sleep 30
+mock exchanges-indexer-disable GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+indexer-bulk PUT /api/v1/indexer/bulk bodies/indexer-bulk.json
+sleep 30
+mock exchanges-indexer-bulk GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+indexer-delete DELETE /api/v1/indexer/33
+sleep 15
+mock exchanges-indexer-delete GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+sql mapping-indexers SELECT AppId, IndexerId, RemoteIndexerId, RemoteIndexerName FROM ApplicationIndexerMapping ORDER BY AppId, IndexerId
+
+# The applications written.
+app-create-duplicate POST /api/v1/applications bodies/app-create-duplicate.json
+app-create-disabled POST /api/v1/applications bodies/app-create-disabled.json
+app-create-lidarr POST /api/v1/applications bodies/app-create-lidarr.json
+sleep 30
+mock exchanges-app-create GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+app-lidarr-created GET /api/v1/applications/{id:app-create-lidarr}
+app-update-lidarr PUT /api/v1/applications/{id:app-create-lidarr} bodies/app-update-lidarr.json
+sleep 30
+mock exchanges-app-update GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+app-update-lidarr-addonly PUT /api/v1/applications/3 bodies/app-update-lidarr-addonly.json
+sleep 30
+mock exchanges-app-update-addonly GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+app-bulk PUT /api/v1/applications/bulk bodies/app-bulk.json
+sleep 30
+mock exchanges-app-bulk GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+app-delete DELETE /api/v1/applications/{id:app-create-lidarr}
+app-bulk-delete DELETE /api/v1/applications/bulk bodies/app-bulk-delete.json
+applications-after GET /api/v1/applications
+sql mapping-apps SELECT AppId, IndexerId, RemoteIndexerId, RemoteIndexerName FROM ApplicationIndexerMapping ORDER BY AppId, IndexerId
+mock lidarr-indexers-after GET /mock/lidarr
+
+# App profiles.
+appprofile-create POST /api/v1/appprofile bodies/appprofile-create.json
+appprofile-create-empty POST /api/v1/appprofile bodies/appprofile-create-empty.json
+appprofile-2 GET /api/v1/appprofile/2
+appprofile-update PUT /api/v1/appprofile/2 bodies/appprofile-update.json
+sleep 30
+mock exchanges-appprofile-update GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+appprofile-delete-in-use DELETE /api/v1/appprofile/2
+appprofile-delete DELETE /api/v1/appprofile/{id:appprofile-create}
+appprofile-after GET /api/v1/appprofile
+
+# The final state of each application.
+mock sonarr-indexers-after GET /mock/app/sonarr.test/api/v3/indexer
+mock radarr-indexers-after GET /mock/app/radarr.test/api/v3/indexer

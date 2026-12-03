@@ -1,0 +1,53 @@
+{
+ "configContract": "HttpSettings",
+ "fields": [
+  {
+   "advanced": false,
+   "isFloat": false,
+   "label": "Host",
+   "name": "host",
+   "order": 0,
+   "privacy": "normal",
+   "type": "textbox",
+   "value": "127.0.0.1"
+  },
+  {
+   "advanced": false,
+   "isFloat": false,
+   "label": "Port",
+   "name": "port",
+   "order": 1,
+   "privacy": "normal",
+   "type": "textbox",
+   "value": 18989
+  },
+  {
+   "advanced": false,
+   "isFloat": false,
+   "label": "Username",
+   "name": "username",
+   "order": 2,
+   "privacy": "userName",
+   "type": "textbox",
+   "value": ""
+  },
+  {
+   "advanced": false,
+   "isFloat": false,
+   "label": "Password",
+   "name": "password",
+   "order": 3,
+   "privacy": "password",
+   "type": "password",
+   "value": ""
+  }
+ ],
+ "implementation": "Http",
+ "implementationName": "Http",
+ "includeHealthWarnings": false,
+ "infoLink": "https://wiki.servarr.com/prowlarr/supported#http",
+ "name": "Squid test",
+ "onHealthIssue": false,
+ "supportsOnHealthIssue": false,
+ "tags": []
+}

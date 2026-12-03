@@ -1,0 +1,7 @@
+{
+ "$from": "appprofile-2",
+ "$set": {
+  "enableInteractiveSearch": false,
+  "minimumSeeders": 2
+ }
+}
