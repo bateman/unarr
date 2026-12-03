@@ -89,7 +89,9 @@ impl Service {
     /// `Cardigann.RateLimit`: the definition's delay when longer.
     fn rate_of(engine: &Engine) -> StdDuration {
         match engine.def.request_delay {
-            Some(d) if d > RATE_LIMIT.as_secs_f64() => StdDuration::from_secs_f64(d),
+            // A delay past what a duration holds (`1e20`, `inf`) keeps
+            // the limit rather than failing.
+            Some(d) if d > RATE_LIMIT.as_secs_f64() => StdDuration::try_from_secs_f64(d).unwrap_or(RATE_LIMIT),
             _ => RATE_LIMIT,
         }
     }
@@ -286,15 +288,7 @@ impl Service {
         if let Some(t) = indexer.query_timeout.filter(|t| *t > 0) {
             request.timeout = Some(StdDuration::from_secs(t.clamp(2, 600) as u64));
         }
-        let mut response = self.execute_proxied(request.clone(), &ctx).await?;
-        for attempt in 0..2u32 {
-            if !(response.has_server_error() || response.status == 408) {
-                break;
-            }
-            let interval = *self.rate_limit.read().recover();
-            tokio::time::sleep(interval.min(rate) * 2u32.pow(attempt)).await;
-            response = self.execute_proxied(request.clone(), &ctx).await?;
-        }
+        let mut response = self.execute_with_retries(&request, &ctx).await?;
         if engine.login_needed(&response) {
             tracing::trace!("Attempting to re-auth based on indexer search response");
             let cookies = self.cardigann_login(engine, indexer, now).await?;
@@ -1127,4 +1121,27 @@ fn site_host(engine: &Engine) -> String {
         .ok()
         .and_then(|u| u.host_str().map(str::to_string))
         .unwrap_or_default()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn engine_with_delay(delay: &str) -> Engine {
+        let yml = format!(
+            "id: slow\nname: Slow\nlinks: [https://slow.example/]\nrequestDelay: {delay}\n\
+             caps:\n  categories:\n    1: Movies\n  modes:\n    search: [q]\n\
+             search:\n  paths:\n    - path: /\n  rows:\n    selector: tr\n  fields:\n    title:\n      selector: a\n"
+        );
+        let def = Definition::parse("slow", &yml).unwrap();
+        Engine::new(Arc::new(def), Default::default(), crate::prowlarr::cardigann::dates_now())
+    }
+
+    #[test]
+    fn a_request_delay_past_any_duration_keeps_the_rate_limit() {
+        assert_eq!(Service::rate_of(&engine_with_delay("5")), StdDuration::from_secs(5));
+        assert_eq!(Service::rate_of(&engine_with_delay("1")), RATE_LIMIT);
+        assert_eq!(Service::rate_of(&engine_with_delay("1e20")), RATE_LIMIT);
+        assert_eq!(Service::rate_of(&engine_with_delay("1e400")), RATE_LIMIT);
+    }
 }

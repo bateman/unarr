@@ -313,6 +313,27 @@ impl Service {
         self.execute(again, ctx.rate_limit).await
     }
 
+    /// `HttpIndexerBase.ExecuteRequestAsync`'s retry: an answer of 5xx or
+    /// 408 asked again twice, after the indexer's rate limit, then twice
+    /// that (the service's limit caps the wait, so the tests' zero is
+    /// none).
+    pub(crate) async fn execute_with_retries(
+        &self,
+        request: &Request,
+        ctx: &ProxyContext,
+    ) -> Result<Response, FetchError> {
+        let mut response = self.execute_proxied(request.clone(), ctx).await?;
+        for attempt in 0..2u32 {
+            if !(response.has_server_error() || response.status == 408) {
+                break;
+            }
+            let interval = *self.rate_limit.read().recover();
+            tokio::time::sleep(interval.min(ctx.rate_limit) * 2u32.pow(attempt)).await;
+            response = self.execute_proxied(request.clone(), ctx).await?;
+        }
+        Ok(response)
+    }
+
     /// The solver's cookies and user agent for a request.
     async fn solve(
         &self,

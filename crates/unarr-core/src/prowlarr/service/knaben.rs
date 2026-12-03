@@ -13,7 +13,6 @@ use crate::prowlarr::cardigann::http::{Method, Request, Response};
 use crate::prowlarr::categories;
 use crate::prowlarr::release::{Protocol, Release, Torrent};
 use crate::prowlarr::search::{Criteria, Kind};
-use crate::sync::Recover;
 
 const API: &str = "https://api.knaben.org/v1";
 
@@ -354,15 +353,7 @@ impl Service {
         if let Some(t) = indexer.query_timeout.filter(|t| *t > 0) {
             request.timeout = Some(StdDuration::from_secs(t.clamp(2, 600) as u64));
         }
-        let mut response = self.execute_proxied(request.clone(), &ctx).await?;
-        for attempt in 0..2u32 {
-            if !(response.has_server_error() || response.status == 408) {
-                break;
-            }
-            let interval = *self.rate_limit.read().recover();
-            tokio::time::sleep(interval * 2u32.pow(attempt)).await;
-            response = self.execute_proxied(request.clone(), &ctx).await?;
-        }
+        let response = self.execute_with_retries(&request, &ctx).await?;
         if is_cloudflare_protected(&response) {
             return Err(FetchError::Answered(
                 Box::new(answer_of(&response)),
