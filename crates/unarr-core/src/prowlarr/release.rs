@@ -40,6 +40,10 @@ impl Protocol {
 pub struct Flag(pub &'static str, pub &'static str);
 
 pub const INTERNAL: Flag = Flag("internal", "Uploader is an internal release group");
+pub const EXCLUSIVE: Flag = Flag(
+    "exclusive",
+    "An exclusive release that must not be uploaded anywhere else",
+);
 pub const FREELEECH: Flag = Flag("freeleech", "Download doesn't count toward ratio");
 pub const NEUTRALLEECH: Flag = Flag("neutralleech", "Download and upload doesn't count toward ratio");
 pub const HALFLEECH: Flag = Flag("halfleech", "Release counts 50% to ratio");
@@ -148,7 +152,7 @@ impl Release {
         }
     }
 
-    fn add_flag(&mut self, flag: Flag) {
+    pub fn add_flag(&mut self, flag: Flag) {
         if !self.flags.contains(&flag) {
             self.flags.push(flag);
         }

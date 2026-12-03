@@ -230,6 +230,39 @@ pub trait Site: Send + Sync {
         Ok(r)
     }
 
+    /// `Download` that first asks the site for the file's link (M-Team's
+    /// token): the request whose answer names it.
+    fn download_lookup(&self, _link: &str, _cookies: Option<&[(String, String)]>) -> Option<Request> {
+        None
+    }
+
+    /// The link the answer of `download_lookup` names.
+    fn download_link(&self, link: &str, _answer: &Response) -> Result<String, ParseError> {
+        Ok(link.to_string())
+    }
+
+    /// A request the parser needs the answer of before it reads an answer
+    /// (MyAnonamouse's user class), `None` when it needs none.
+    fn lookup(&self, _response: &Response) -> Option<Request> {
+        None
+    }
+
+    /// `parse` with the answer of `lookup`, when there was one.
+    fn parse_with(
+        &self,
+        response: &Response,
+        caps: &Capabilities,
+        side: &mut Side,
+        _looked_up: Option<&Response>,
+    ) -> Result<Vec<Release>, ParseError> {
+        self.parse(response, caps, side)
+    }
+
+    /// Whether `Test` forgets the stored cookies first (`UpdateCookies(null, null)`).
+    fn clears_cookies_on_test(&self) -> bool {
+        false
+    }
+
     /// `CleanupReleases` past the base's.
     fn cleanup(&self, releases: Vec<Release>, _criteria: &Criteria) -> Vec<Release> {
         releases

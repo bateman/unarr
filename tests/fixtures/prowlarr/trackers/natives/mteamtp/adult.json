@@ -1,0 +1,52 @@
+{
+ "code": "0",
+ "message": "SUCCESS",
+ "data": {
+  "pageNumber": "1",
+  "pageSize": "100",
+  "total": "1",
+  "totalPages": "1",
+  "data": [
+   {
+    "id": "820004",
+    "createdDate": "2026-11-28 08:00:00",
+    "lastModifiedDate": "2026-11-28 08:00:00",
+    "name": "Adult Title 2026 1080p",
+    "smallDescr": "",
+    "imdb": "",
+    "imdbRating": null,
+    "douban": "",
+    "category": "410",
+    "source": "1",
+    "medium": "1",
+    "standard": "1",
+    "videoCodec": "1",
+    "audioCodec": "1",
+    "team": "1",
+    "numfiles": "3",
+    "size": "3221225472",
+    "status": {
+     "id": "820004",
+     "createdDate": "2026-11-28 08:00:00",
+     "lastModifiedDate": "2026-11-28 08:00:00",
+     "pickType": "normal",
+     "toppingLevel": "0",
+     "toppingEndTime": null,
+     "discount": "PERCENT_70",
+     "discountEndTime": null,
+     "timesCompleted": "21",
+     "comments": "0",
+     "lastAction": "2026-11-28 08:00:00",
+     "views": "100",
+     "hits": "10",
+     "support": 0,
+     "oppose": 0,
+     "status": "NORMAL",
+     "seeders": "5",
+     "leechers": "1",
+     "banned": false
+    }
+   }
+  ]
+ }
+}

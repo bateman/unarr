@@ -232,8 +232,15 @@ impl Service {
         self.store_cookies(indexer.id, Some(&sent), Some(now + Duration::days(COOKIE_DAYS)))
             .await;
         let answer = answer_of(&response);
+        let looked_up = match site.lookup(&response) {
+            Some(mut lookup) => {
+                lookup.suppress_http_error = true;
+                Some(self.execute_proxied(lookup, &ctx).await?)
+            }
+            None => None,
+        };
         let mut side = Side::default();
-        let parsed = site.parse(&response, caps, &mut side);
+        let parsed = site.parse_with(&response, caps, &mut side, looked_up.as_ref());
         if side.forget_cookies {
             self.store_cookies(indexer.id, None, None).await;
         }
@@ -322,6 +329,18 @@ impl Service {
         let site =
             Self::native_site(indexer).ok_or_else(|| DownloadError::Failed("Download failed".into()))?;
         let cookies = site.cookies(self.stored_cookies(indexer.id, now).await);
+        let mut link = link.to_string();
+        if let Some(lookup) = site.download_lookup(&link, cookies.as_deref()) {
+            let ctx = Self::native_context(indexer, site.as_ref());
+            let answer = self
+                .execute_proxied(lookup, &ctx)
+                .await
+                .map_err(|_| DownloadError::Failed("Download failed".into()))?;
+            link = site
+                .download_link(&link, &answer)
+                .map_err(|e| DownloadError::Failed(e.message()))?;
+        }
+        let link = link.as_str();
         let mut request = site
             .download_request(link, cookies.as_deref())
             .map_err(|e| DownloadError::Failed(e.message()))?;
@@ -345,6 +364,9 @@ impl Service {
         };
         if !site.spec().supports_rss {
             criteria.search_term = Some("test".into());
+        }
+        if site.clears_cookies_on_test() {
+            self.store_cookies(indexer.id, None, None).await;
         }
         let caps = site.capabilities();
         let chain = site.requests(&criteria, &caps);

@@ -261,6 +261,58 @@ pub fn group(re: &fancy_regex::Regex, text: &str, n: usize) -> Option<String> {
         .and_then(|c| c.get(n).map(|m| m.as_str().to_string()))
 }
 
+// --- JSON bodies
+
+/// `ToJson()` of a model or a dictionary: Newtonsoft's indented text, the
+/// properties in the order given (two spaces of indent).
+pub fn indented_json(properties: &[(&str, Value)]) -> String {
+    if properties.is_empty() {
+        return "{}".into();
+    }
+    let mut out = String::from("{\n");
+    for (i, (k, v)) in properties.iter().enumerate() {
+        let value = serde_json::to_string_pretty(v)
+            .unwrap_or_default()
+            .replace('\n', "\n  ");
+        out.push_str(&format!("  {}: {value}", Value::String(k.to_string())));
+        out.push_str(if i + 1 < properties.len() { ",\n" } else { "\n" });
+    }
+    out.push('}');
+    out
+}
+
+/// A JSON object's string properties in the order written (the models'
+/// `Dictionary<string, string>`, which keeps it); `None` when the text is
+/// not an object.
+pub fn ordered_strings(text: &str) -> Option<Vec<(String, String)>> {
+    struct Pairs(Vec<(String, String)>);
+    impl<'de> serde::Deserialize<'de> for Pairs {
+        fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+            struct V;
+            impl<'de> serde::de::Visitor<'de> for V {
+                type Value = Pairs;
+                fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+                    f.write_str("an object")
+                }
+                fn visit_map<A: serde::de::MapAccess<'de>>(self, mut map: A) -> Result<Pairs, A::Error> {
+                    let mut out = Vec::new();
+                    while let Some((k, v)) = map.next_entry::<String, Value>()? {
+                        let v = match v {
+                            Value::String(s) => s,
+                            Value::Null => String::new(),
+                            other => other.to_string(),
+                        };
+                        out.push((k, v));
+                    }
+                    Ok(Pairs(out))
+                }
+            }
+            d.deserialize_map(V)
+        }
+    }
+    serde_json::from_str::<Pairs>(text).ok().map(|p| p.0)
+}
+
 // --- search terms
 
 /// `SearchCriteriaBase.SanitizedSearchTerm`: dashes made one `-`, quotes
@@ -338,6 +390,50 @@ pub fn sanitized_of(c: &Criteria) -> String {
         crate::prowlarr::search::Kind::Tv => sanitized_tv(c),
         _ => sanitized(c.search_term.as_deref()),
     }
+}
+
+/// `IndexerBase.FilterReleasesByQuery`: for a search with a term, the
+/// releases whose title or description holds a term of it (two when it
+/// has more than one), short and common words left out.
+pub fn filter_by_query(
+    releases: Vec<crate::prowlarr::release::Release>,
+    criteria: &Criteria,
+) -> Vec<crate::prowlarr::release::Release> {
+    if criteria.is_rss() || criteria.is_id_search() {
+        return releases;
+    }
+    const COMMON: [&str; 4] = ["and", "the", "an", "of"];
+    static SPLIT: Re = Re::new(|| regex(r"[^\w]+"));
+    let term = criteria.search_term.clone().unwrap_or_default();
+    let terms: Vec<String> = SPLIT
+        .split(&term)
+        .filter_map(Result::ok)
+        .filter(|t| {
+            !t.trim().is_empty() && t.chars().count() > 1 && !COMMON.iter().any(|c| c.eq_ignore_ascii_case(t))
+        })
+        .map(str::to_lowercase)
+        .collect();
+    releases
+        .into_iter()
+        .filter(|r| {
+            let hits = terms
+                .iter()
+                .filter(|t| {
+                    r.title
+                        .as_deref()
+                        .is_some_and(|x| x.to_lowercase().contains(t.as_str()))
+                        || r.description
+                            .as_deref()
+                            .is_some_and(|x| x.to_lowercase().contains(t.as_str()))
+                })
+                .count();
+            if terms.len() > 1 {
+                hits > 1
+            } else {
+                hits > 0
+            }
+        })
+        .collect()
 }
 
 fn nonblank(s: &Option<String>) -> Option<&str> {

@@ -1,0 +1,18 @@
+# The beyondhd family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=beyondhd; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-beyondhd-caps GET /521/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-beyondhd-rss GET /521/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-beyondhd-search GET /521/api?t=search&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+native-beyondhd-movie GET /521/api?t=movie&imdbid=tt7740496&cat=2000&apikey=0123456789abcdef0123456789abcdef
+native-beyondhd-tv GET /521/api?t=tvsearch&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-beyondhd-daily GET /521/api?t=tvsearch&q=The%20Daily%20Show&season=2026&ep=11%2F30&apikey=0123456789abcdef0123456789abcdef
+native-beyondhd-page2 GET /521/api?t=search&offset=100&limit=100&apikey=0123456789abcdef0123456789abcdef
+native-beyondhd-download GET /521/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENmxsS2pNT1Aydm1OekxxZWdiR3ArSGtDVHJRYTFHTGVZQ3NNNDhWNXBmZm1qN1VQeDNjU0VrUmhMeGJWTlNxSzQyMGg3S2VsMGorMnV5U1NDZWp3M2owL29HNjFoOXNBc3lPeUxOaklRQ3k&file=Nightmare%20Alley
+native-beyondhd-error GET /522/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-beyondhd-badkey GET /523/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-search-beyondhd GET /api/v1/search?query=Alley&type=search&indexerIds=521&limit=100&offset=0
+sleep 2
+native-beyondhd-indexerstatus GET /api/v1/indexerstatus
+native-beyondhd-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

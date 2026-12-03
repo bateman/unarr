@@ -1,0 +1,158 @@
+{
+  "body": [
+    {
+      "age": 2,
+      "ageHours": 68.20914974383334,
+      "ageMinutes": 4092.548985075,
+      "categories": [
+        {
+          "id": 3030,
+          "name": "Audio/Audiobook",
+          "subCategories": []
+        },
+        {
+          "id": 100013,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/511/download?apikey=0123456789abcdef0123456789abcdef&link=aFdEY2tBNXFtUXRVbTBUNXNXenFGcTZPT0dxMWRrOEtRTC9BNmYwdXZQT0RwRndid215a0YrYXNqd1BYRUcxeUxtaU5zZWszcXNPdDZLT0oxbWVuSU1ON3JNREVMaHczcjdLN2Z5bFRkQkU9&file=Project+Hail+Mary+by+Andy+Weir+%5BENG+%2F+M4B%5D",
+      "fileName": "Project Hail Mary by Andy Weir [ENG / M4B].torrent",
+      "files": 2,
+      "grabs": 12,
+      "guid": "https://www.myanonamouse.net/t/1001",
+      "imdbId": 0,
+      "indexer": "MyAnonamouse",
+      "indexerFlags": [],
+      "indexerId": 511,
+      "infoUrl": "https://www.myanonamouse.net/t/1001",
+      "leechers": 2,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T10:00:00Z",
+      "seeders": 120,
+      "size": 537185484,
+      "sortTitle": "project hail mary by andy weir eng m4b",
+      "title": "Project Hail Mary by Andy Weir [ENG / M4B]",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 93.2091533136389,
+      "ageMinutes": 5592.54919884,
+      "categories": [
+        {
+          "id": 7020,
+          "name": "Books/EBook",
+          "subCategories": []
+        },
+        {
+          "id": 100014,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/511/download?apikey=0123456789abcdef0123456789abcdef&link=YXpQc3dudWQyYnRjWklGK2NkdUcwUmdaWCtOUndoMlpJdUIrdHZ3L2JVdytpUHV1NzZjMFNQSC9FeDZ1THlpYnpmbXhjb3dNQXR4WVIxUCs4ZkYrelNHOW9CZ1J4eXV2cVE4UkpmNmdVMEE9&file=The+Name+of+the+Wind+by+Patrick+Rothfuss+%5BENG+%2F+EPUB%5D+%5BVIP%5D",
+      "fileName": "The Name of the Wind by Patrick Rothfuss [ENG / EPUB] [VIP].torrent",
+      "files": 2,
+      "grabs": 12,
+      "guid": "https://www.myanonamouse.net/t/1002",
+      "imdbId": 0,
+      "indexer": "MyAnonamouse",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 511,
+      "infoUrl": "https://www.myanonamouse.net/t/1002",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T09:00:00Z",
+      "seeders": 300,
+      "size": 2202009,
+      "sortTitle": "name wind by patrick rothfuss eng epub vip",
+      "title": "The Name of the Wind by Patrick Rothfuss [ENG / EPUB] [VIP]",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 4,
+      "ageHours": 118.209153327,
+      "ageMinutes": 7092.54919962,
+      "categories": [
+        {
+          "id": 7020,
+          "name": "Books/EBook",
+          "subCategories": []
+        },
+        {
+          "id": 100014,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/511/download?apikey=0123456789abcdef0123456789abcdef&link=bkRpMkZ6V056U2cvWUt6all2a0hYL1piRnN2Mm1sNG0wWkNjRm15VGVUcVE0MjdHaXZ2WDNVQ2ZGaGlQanlBUUtCSTVIL2xUSFo2ZEdNcGoxR0pMQVJJbDd1ckdVT3Vqd3RhMzRlbmxDUHc9&file=Good+Omens+by+Terry+Pratchett%2C+Neil+Gaiman+%26+co+%5BENG+%2F+MOBI%5D",
+      "fileName": "Good Omens by Terry Pratchett, Neil Gaiman & co [ENG / MOBI].torrent",
+      "files": 2,
+      "grabs": 12,
+      "guid": "https://www.myanonamouse.net/t/1003",
+      "imdbId": 0,
+      "indexer": "MyAnonamouse",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 511,
+      "infoUrl": "https://www.myanonamouse.net/t/1003",
+      "leechers": 1,
+      "protocol": "torrent",
+      "publishDate": "2026-11-28T08:00:00Z",
+      "seeders": 50,
+      "size": 1572864,
+      "sortTitle": "good omens by terry pratchett neil gaiman co eng mobi",
+      "title": "Good Omens by Terry Pratchett, Neil Gaiman & co [ENG / MOBI]",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 5,
+      "ageHours": 142.20915333311112,
+      "ageMinutes": 8532.549199986666,
+      "categories": [
+        {
+          "id": 7020,
+          "name": "Books/EBook",
+          "subCategories": []
+        },
+        {
+          "id": 100014,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/511/download?apikey=0123456789abcdef0123456789abcdef&link=Vkt6V0lsQm43Q0VQVW11TE5uVzB2SFkzdnE3NHA5d3hxRUZvU2FxdHNqVC9DUWdpZUdrQzlsZStRUlpTdkdTT1AwK0doWFdkcGptNnVRcW9IUGJZaCtYTlJOOHdZaUtYZ1ZTOWY4ZS9FMms9&file=Untitled+Notes",
+      "fileName": "Untitled Notes.torrent",
+      "files": 2,
+      "grabs": 12,
+      "guid": "https://www.myanonamouse.net/t/1004",
+      "imdbId": 0,
+      "indexer": "MyAnonamouse",
+      "indexerFlags": [],
+      "indexerId": 511,
+      "infoUrl": "https://www.myanonamouse.net/t/1004",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-27T08:00:00Z",
+      "seeders": 5,
+      "size": 102400,
+      "sortTitle": "untitled notes",
+      "title": "Untitled Notes",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-03T06:12:32Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=Hail&type=search&indexerIds=511&limit=100&offset=0"
+  },
+  "status": 200
+}
