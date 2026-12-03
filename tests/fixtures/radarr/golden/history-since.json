@@ -88712,7 +88712,7 @@
         "torrentInfoHash": "c17891dc3a58b7a04dc2bfb5a4d34c0560575adb"
       },
       "date": "2026-11-01T15:07:56Z",
-      "downloadId": "0a1fa7e7e14e67cde5158a6c6792969f29082764",
+      "downloadId": "500cd3b7e4b38f8543ccae1e522d80f0b76e52bd",
       "eventType": "grabbed",
       "id": 907,
       "languages": [
@@ -90085,7 +90085,7 @@
         "size": "10517328906"
       },
       "date": "2026-11-01T16:07:51Z",
-      "downloadId": "0a1fa7e7e14e67cde5158a6c6792969f29082764",
+      "downloadId": "500cd3b7e4b38f8543ccae1e522d80f0b76e52bd",
       "eventType": "downloadFailed",
       "id": 916,
       "languages": [
@@ -97720,10 +97720,10 @@
         "releaseSource": "Search",
         "size": "7773890805",
         "tmdbId": "0",
-        "torrentInfoHash": "0c9d42d7ed9da591cdbb8beabeae15acc859d87c"
+        "torrentInfoHash": "778579c0f76247a01db4c920f4e0481c2a65b3db"
       },
       "date": "2026-11-01T16:36:49Z",
-      "downloadId": "0c9d42d7ed9da591cdbb8beabeae15acc859d87c",
+      "downloadId": "778579c0f76247a01db4c920f4e0481c2a65b3db",
       "eventType": "grabbed",
       "id": 967,
       "languages": [
@@ -98377,7 +98377,7 @@
         "size": "0"
       },
       "date": "2026-11-01T16:38:33Z",
-      "downloadId": "0c9d42d7ed9da591cdbb8beabeae15acc859d87c",
+      "downloadId": "778579c0f76247a01db4c920f4e0481c2a65b3db",
       "eventType": "downloadFailed",
       "id": 971,
       "languages": [
@@ -100032,7 +100032,7 @@
         "torrentInfoHash": "7ca445718fceaedb03628f6f588835285489346e"
       },
       "date": "2026-11-02T14:28:19Z",
-      "downloadId": "617995ad69f8a15902d72bee95c40f576cd88c3e",
+      "downloadId": "f4f8e55a2f8aab6f57591532e6769e04b3e8d014",
       "eventType": "grabbed",
       "id": 981,
       "languages": [
@@ -100203,10 +100203,10 @@
         "releaseSource": "Search",
         "size": "6012954214",
         "tmdbId": "0",
-        "torrentInfoHash": "a4d261c85f6b6a450f82ac3a513505909a5b41dd"
+        "torrentInfoHash": "053b4ee9ad60e2766b01cb548efae3139e085329"
       },
       "date": "2026-11-02T14:28:32Z",
-      "downloadId": "a4d261c85f6b6a450f82ac3a513505909a5b41dd",
+      "downloadId": "053b4ee9ad60e2766b01cb548efae3139e085329",
       "eventType": "grabbed",
       "id": 982,
       "languages": [
@@ -100369,7 +100369,7 @@
         "size": "0"
       },
       "date": "2026-11-02T14:44:28Z",
-      "downloadId": "a4d261c85f6b6a450f82ac3a513505909a5b41dd",
+      "downloadId": "053b4ee9ad60e2766b01cb548efae3139e085329",
       "eventType": "downloadFailed",
       "id": 983,
       "languages": [
@@ -100526,7 +100526,7 @@
         "size": "8738160055"
       },
       "date": "2026-11-02T16:02:07Z",
-      "downloadId": "617995ad69f8a15902d72bee95c40f576cd88c3e",
+      "downloadId": "f4f8e55a2f8aab6f57591532e6769e04b3e8d014",
       "eventType": "downloadFolderImported",
       "id": 984,
       "languages": [
@@ -101643,7 +101643,7 @@
         "torrentInfoHash": "278f2b6a6c55f7bd0330373ac1d752acb3659f7b"
       },
       "date": "2026-11-08T16:48:45Z",
-      "downloadId": "b1edd99508c29a520c904f1bc2da120f435163fa",
+      "downloadId": "3f6d8a1f88606e9e129cc06599e5b999b07aaff1",
       "eventType": "grabbed",
       "id": 998,
       "languages": [
@@ -102680,10 +102680,10 @@
         "releaseSource": "Rss",
         "size": "2963527434",
         "tmdbId": "0",
-        "torrentInfoHash": "1cbe166dd34596cc4fba469f1d7781e91e3e8072"
+        "torrentInfoHash": "daa348a39ae801901ac88a51410f3f07cf249d1b"
       },
       "date": "2026-11-11T06:55:37Z",
-      "downloadId": "1cbe166dd34596cc4fba469f1d7781e91e3e8072",
+      "downloadId": "daa348a39ae801901ac88a51410f3f07cf249d1b",
       "eventType": "grabbed",
       "id": 1005,
       "languages": [
@@ -102819,7 +102819,7 @@
         "size": "2959421173"
       },
       "date": "2026-11-11T07:00:10Z",
-      "downloadId": "1cbe166dd34596cc4fba469f1d7781e91e3e8072",
+      "downloadId": "daa348a39ae801901ac88a51410f3f07cf249d1b",
       "eventType": "downloadFolderImported",
       "id": 1006,
       "languages": [
@@ -102959,7 +102959,7 @@
         "torrentInfoHash": "03c05d18105e259cbc7fff4eef9033733e52e80b"
       },
       "date": "2026-11-11T07:54:57Z",
-      "downloadId": "932161398c8420b934b0d047c43b66b8d1337383",
+      "downloadId": "1b8ad8ff9ba6433c97e543891cd70007a83e38a4",
       "eventType": "grabbed",
       "id": 1007,
       "languages": [
@@ -103115,7 +103115,7 @@
         "size": "8735974490"
       },
       "date": "2026-11-11T11:53:43Z",
-      "downloadId": "932161398c8420b934b0d047c43b66b8d1337383",
+      "downloadId": "1b8ad8ff9ba6433c97e543891cd70007a83e38a4",
       "eventType": "downloadFolderImported",
       "id": 1008,
       "languages": [
