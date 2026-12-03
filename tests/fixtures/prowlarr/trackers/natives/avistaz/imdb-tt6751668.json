@@ -1,0 +1,44 @@
+{
+ "current_page": 1,
+ "data": [
+  {
+   "id": 5002,
+   "url": "https://avistaz.to/torrent/5002-parasite-2019-2160p-uhd-bluray-remux-hdr-hevc-atmos-grp",
+   "download": "https://avistaz.to/rss/download/fixture-key/5002.torrent",
+   "type": "Movie",
+   "info_hash": "000000000000000000000000000000000000138a",
+   "file_name": "Parasite 2019 2160p UHD BluRay REMUX HDR HEVC Atmos-GRP",
+   "file_size": 69914591044,
+   "file_count": 3,
+   "seed": 25,
+   "leech": 5,
+   "completed": 7,
+   "upload_multiply": 1,
+   "download_multiply": 0.5,
+   "video_quality": "2160p",
+   "created_at": "2026-11-29 10:00:00",
+   "created_at_iso": "2026-11-29T10:00:00+00:00",
+   "movie_tv": {
+    "imdb": "tt6751668",
+    "tmdb": "496243",
+    "tvdb": ""
+   },
+   "audio": [
+    {
+     "id": 1,
+     "language": "Korean"
+    }
+   ],
+   "subtitle": [
+    {
+     "id": 2,
+     "language": "English"
+    },
+    {
+     "id": 3,
+     "language": "Italian"
+    }
+   ]
+  }
+ ]
+}

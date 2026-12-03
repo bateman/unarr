@@ -1,0 +1,55 @@
+{
+ "Matches": 1,
+ "Limit": 50,
+ "Results": "1",
+ "Groups": [
+  {
+   "ID": 7002,
+   "CategoryName": "Anime",
+   "FullName": "Cowboy Bebop: Tengoku no Tobira - Movie&nbsp;&nbsp;[2001]",
+   "GroupName": "Movie",
+   "SeriesID": "1",
+   "SeriesName": "Cowboy Bebop: Tengoku no Tobira",
+   "Year": "2001",
+   "Image": "https://mei.animebytes.test/x.jpg",
+   "SynonymnsV2": {
+    "Japanese": "カウボーイビバップ天国の扉",
+    "Romaji": "",
+    "Alternative": "Cowboy Bebop: Knockin' on Heaven's Door"
+   },
+   "Description": "A description.",
+   "Tags": [
+    "fantasy"
+   ],
+   "Torrents": [
+    {
+     "ID": 90003,
+     "EditionData": {
+      "EditionTitle": ""
+     },
+     "RawDownMultiplier": 0,
+     "RawUpMultiplier": 1,
+     "Link": "https://animebytes.tv/torrent/90003/download/fixturepasskeyfixturepasskeyfixt",
+     "Property": "Blu-ray | MKV | h265 10-bit | 1080p | Opus 5.1 | Softsubs (Polarwindz) | Freeleech",
+     "Snatched": 10,
+     "Seeders": 5,
+     "Leechers": 1,
+     "Status": 0,
+     "Size": 13090646841,
+     "FileCount": 2,
+     "FileList": [
+      {
+       "filename": "[Polarwindz] Cowboy Bebop The Movie 2001 [BD 1080p].mkv",
+       "size": 6545323420
+      },
+      {
+       "filename": "Fonts/a.ttf",
+       "size": 6545323420
+      }
+     ],
+     "UploadTime": "2026-11-28 05:00:43"
+    }
+   ]
+  }
+ ]
+}

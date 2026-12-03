@@ -1,0 +1,77 @@
+{
+ "_comment": "The mock trackers of the bakabt family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "bakabt.me",
+   "path": "/login.php",
+   "method": "GET",
+   "file": "natives/bakabt/login.html",
+   "setCookies": [
+    "bakabt_pre=mock-pre; path=/"
+   ]
+  },
+  {
+   "host": "bakabt.me",
+   "path": "/login.php",
+   "method": "POST",
+   "cookies": {
+    "bakabt_pre": "mock-pre"
+   },
+   "form": {
+    "loginKey": "fixture-login-key",
+    "username": "fixture",
+    "password": "fixture",
+    "returnto": "/index.php"
+   },
+   "status": 302,
+   "location": "/index.php",
+   "setCookies": [
+    "bakabt_session=mock-bakabt; path=/"
+   ]
+  },
+  {
+   "host": "bakabt.me",
+   "path": "/login.php",
+   "method": "POST",
+   "file": "natives/bakabt/login-failed.html"
+  },
+  {
+   "host": "bakabt.me",
+   "path": "/index.php",
+   "cookies": {
+    "bakabt_session": "mock-bakabt"
+   },
+   "file": "natives/bakabt/home.html"
+  },
+  {
+   "host": "bakabt.me",
+   "path": "/browse.php",
+   "cookies": {
+    "bakabt_session": "mock-bakabt"
+   },
+   "file": "natives/bakabt/browse.html"
+  },
+  {
+   "host": "bakabt.me",
+   "path": "/browse.php",
+   "file": "natives/bakabt/login.html"
+  },
+  {
+   "host": "bakabt.me",
+   "path": "/torrent/*",
+   "cookies": {
+    "bakabt_session": "mock-bakabt"
+   },
+   "file": "natives/bakabt/release.html"
+  },
+  {
+   "host": "bakabt.me",
+   "path": "/download/*",
+   "cookies": {
+    "bakabt_session": "mock-bakabt"
+   },
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

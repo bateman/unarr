@@ -1,0 +1,57 @@
+[
+  {
+    "after": "native-animebytes-caps",
+    "messages": [
+      {
+        "body": {
+          "version": "3.1.0.5799"
+        },
+        "name": "version"
+      }
+    ]
+  },
+  {
+    "after": "native-animebytes-tv",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  },
+  {
+    "after": "native-animebytes-movie",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  },
+  {
+    "after": "native-animebytes-wrongkey",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "indexerstatus"
+      }
+    ]
+  },
+  {
+    "after": "native-search-animebytes",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  }
+]

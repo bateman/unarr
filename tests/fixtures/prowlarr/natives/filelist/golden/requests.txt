@@ -1,0 +1,14 @@
+# The filelist family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=filelist; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-filelist-caps GET /321/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-filelist-rss GET /321/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-filelist-movie GET /321/api?t=movie&imdbid=tt7740496&apikey=0123456789abcdef0123456789abcdef
+native-filelist-tv GET /321/api?t=tvsearch&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-filelist-daily GET /321/api?t=tvsearch&q=Late%20Show&season=2026&ep=11%2F30&apikey=0123456789abcdef0123456789abcdef
+native-filelist-search GET /321/api?t=search&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+native-filelist-download GET /321/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMFpQK29OZHAza0cwcmxVSnB4T1lQc0RMRXMvUVBraGY4K2NJVWtjTzZZZFJ2aWxEb3FtbWowOXViZmYveHRTRVI2RHorSGxTVEhVWnZkeTlKVC9NVVFNUjRmR1AxWDRZcGVwSEdIWUh2R2s&file=Nightmare%20Alley
+sleep 2
+native-filelist-indexerstatus GET /api/v1/indexerstatus
+native-filelist-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

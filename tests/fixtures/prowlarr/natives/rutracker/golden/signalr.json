@@ -1,0 +1,57 @@
+[
+  {
+    "after": "native-rutracker-caps",
+    "messages": [
+      {
+        "body": {
+          "version": "3.1.0.5799"
+        },
+        "name": "version"
+      }
+    ]
+  },
+  {
+    "after": "native-rutracker-rss",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  },
+  {
+    "after": "native-rutracker-search",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  },
+  {
+    "after": "native-rutracker-wrong-rss",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "indexerstatus"
+      }
+    ]
+  },
+  {
+    "after": "native-search-rutracker",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  }
+]

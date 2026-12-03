@@ -1,0 +1,61 @@
+{
+ "_comment": "The mock trackers of the hdbits family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "hdbits.org",
+   "method": "POST",
+   "path": "/api/torrents",
+   "bodyContains": "\"passkey\": \"wrong\"",
+   "file": "natives/hdbits/auth-failed.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "hdbits.org",
+   "method": "POST",
+   "path": "/api/torrents",
+   "bodyContains": "\"id\": 7740496",
+   "file": "natives/hdbits/imdb.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "hdbits.org",
+   "method": "POST",
+   "path": "/api/torrents",
+   "bodyContains": "\"id\": 448176",
+   "file": "natives/hdbits/tvdb.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "hdbits.org",
+   "method": "POST",
+   "path": "/api/torrents",
+   "bodyContains": "\"search\": \"Nightmare Alley\"",
+   "file": "natives/hdbits/search.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "hdbits.org",
+   "method": "POST",
+   "path": "/api/torrents",
+   "bodyContains": "\"username\": \"fixture\",\n  \"passkey\": \"fixture-passkey\"",
+   "file": "natives/hdbits/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "hdbits.org",
+   "method": "POST",
+   "path": "/api/torrents",
+   "file": "natives/hdbits/missing.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "hdbits.org",
+   "path": "/download.php",
+   "query": {
+    "passkey": "fixture-passkey"
+   },
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

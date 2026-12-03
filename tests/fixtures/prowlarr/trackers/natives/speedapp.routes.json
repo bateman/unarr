@@ -1,0 +1,134 @@
+{
+ "_comment": "The mock trackers of the speedapp family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "speedapp.io",
+   "method": "POST",
+   "path": "/api/login",
+   "bodyContains": "\"username\":\"fixture@example.invalid\",\"password\":\"fixture\"",
+   "file": "natives/speedapp/login.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "speedapp.io",
+   "method": "POST",
+   "path": "/api/login",
+   "status": 401,
+   "file": "natives/speedapp/login-failed.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "speedapp.io",
+   "path": "/api/torrent",
+   "query": {
+    "imdbId": "tt31938062"
+   },
+   "headers": {
+    "Authorization": "Bearer mock-speedapp-key"
+   },
+   "file": "natives/speedapp/imdbid-tt31938062.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "speedapp.io",
+   "path": "/api/torrent",
+   "query": {
+    "search": "Nightmare Alley"
+   },
+   "headers": {
+    "Authorization": "Bearer mock-speedapp-key"
+   },
+   "file": "natives/speedapp/search-nightmare-alley.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "speedapp.io",
+   "path": "/api/torrent",
+   "query": {
+    "search": "Alpha Zulu"
+   },
+   "headers": {
+    "Authorization": "Bearer mock-speedapp-key"
+   },
+   "file": "natives/speedapp/search-alpha-zulu.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "speedapp.io",
+   "path": "/api/torrent",
+   "headers": {
+    "Authorization": "Bearer mock-speedapp-key"
+   },
+   "file": "natives/speedapp/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "speedapp.io",
+   "path": "/api/torrent",
+   "status": 401,
+   "file": "natives/speedapp/unauthorized.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "speedapp.io",
+   "path": "/api/torrent/*/download",
+   "headers": {
+    "Authorization": "Bearer mock-speedapp-key"
+   },
+   "torrent": true
+  },
+  {
+   "host": "retroflix.club",
+   "method": "POST",
+   "path": "/api/login",
+   "bodyContains": "\"username\":\"fixture@example.invalid\",\"password\":\"fixture\"",
+   "file": "natives/retroflix/login.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "retroflix.club",
+   "method": "POST",
+   "path": "/api/login",
+   "status": 401,
+   "file": "natives/retroflix/login-failed.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "retroflix.club",
+   "path": "/api/torrent",
+   "query": {
+    "imdbId": "tt0034583"
+   },
+   "headers": {
+    "Authorization": "Bearer mock-retroflix-key"
+   },
+   "file": "natives/retroflix/imdbid-tt0034583.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "retroflix.club",
+   "path": "/api/torrent",
+   "headers": {
+    "Authorization": "Bearer mock-retroflix-key"
+   },
+   "file": "natives/retroflix/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "retroflix.club",
+   "path": "/api/torrent",
+   "status": 401,
+   "file": "natives/retroflix/unauthorized.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "retroflix.club",
+   "path": "/api/torrent/*/download",
+   "headers": {
+    "Authorization": "Bearer mock-retroflix-key"
+   },
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

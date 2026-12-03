@@ -1,0 +1,252 @@
+{
+  "body": [
+    {
+      "age": 3,
+      "ageHours": 78.92375568888889,
+      "ageMinutes": 4735.42534177,
+      "categories": [
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100124,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/711/download?apikey=0123456789abcdef0123456789abcdef&link=TFlBMW84KzRtRksyb3dVNTRxblZ0MXNSL3ZydFJiOHh1NEMwUkFBb2EyK3E0K1ZKY0ZkOXlQc0ZWNHN1S0ZlTHNGUGRMSVpMVHlBeHZtMFNFMUxiNmc9PQ&file=The+Pitt+(S1E1-2)+(2025)+WEB-DL+1080p+Ukr%2FEng+(S1E1-2+of+15)",
+      "fileName": "The Pitt (S1E1-2) (2025) WEB-DL 1080p Ukr/Eng (S1E1-2 of 15).torrent",
+      "grabs": 300,
+      "guid": "https://toloka.to/t701001",
+      "imdbId": 0,
+      "indexer": "Toloka",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 711,
+      "infoUrl": "https://toloka.to/t701001",
+      "leechers": 3,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T00:00:00Z",
+      "seeders": 41,
+      "size": 4509715660,
+      "sortTitle": "pitt s1e1 2 2025 web dl 1080p ukreng s1e1 2 15",
+      "title": "The Pitt (S1E1-2) (2025) WEB-DL 1080p Ukr/Eng (S1E1-2 of 15)",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 4,
+      "ageHours": 102.9237574996389,
+      "ageMinutes": 6175.425449985,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100042,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/711/download?apikey=0123456789abcdef0123456789abcdef&link=WWIveXlLNk01cHkrQ2pGREhCRlYwOGd0RTdBeS82MFJhWHppRGR1eDFxNCtkK0hGdi81WVphNlZJYk01UHBLQUx3ZVI1UkZ0TUN1UmpBOUlwZTA2Zmc9PQ&file=Nightmare+Alley+(2021)+BDRip+1080p+H.265+%5BUkr%2FEng%5D+%5BSub+Eng%5D",
+      "fileName": "Nightmare Alley (2021) BDRip 1080p H.265 [Ukr/Eng] [Sub Eng].torrent",
+      "grabs": 120,
+      "guid": "https://toloka.to/t701002",
+      "imdbId": 0,
+      "indexer": "Toloka",
+      "indexerFlags": [
+        "halfleech"
+      ],
+      "indexerId": 711,
+      "infoUrl": "https://toloka.to/t701002",
+      "leechers": 2,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T00:00:00Z",
+      "seeders": 17,
+      "size": 13421772800,
+      "sortTitle": "nightmare alley 2021 bdrip 1080p h 265 ukreng sub eng",
+      "title": "Nightmare Alley (2021) BDRip 1080p H.265 [Ukr/Eng] [Sub Eng]",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 5,
+      "ageHours": 126.9237575095,
+      "ageMinutes": 7615.425450571666,
+      "categories": [
+        {
+          "id": 7000,
+          "name": "Books",
+          "subCategories": [
+            {
+              "id": 7010,
+              "name": "Books/Mags",
+              "subCategories": []
+            },
+            {
+              "id": 7020,
+              "name": "Books/EBook",
+              "subCategories": []
+            },
+            {
+              "id": 7030,
+              "name": "Books/Comics",
+              "subCategories": []
+            },
+            {
+              "id": 7040,
+              "name": "Books/Technical",
+              "subCategories": []
+            },
+            {
+              "id": 7050,
+              "name": "Books/Other",
+              "subCategories": []
+            },
+            {
+              "id": 7060,
+              "name": "Books/Foreign",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100177,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/711/download?apikey=0123456789abcdef0123456789abcdef&link=M2h0SUZyajk2ZmV5N2t5SlJ0QitUbTVHZVBDTDByRjBHL25aMTRYMk44M0ZKRGhjRXRDc2R4QWpuTmN3UVJpWUVlT0lISzJiUDN2djJjazl1MnZSdnc9PQ&file=(2017)+%5BPDF%5D",
+      "fileName": "(2017) [PDF].torrent",
+      "grabs": 9,
+      "guid": "https://toloka.to/t701003",
+      "imdbId": 0,
+      "indexer": "Toloka",
+      "indexerFlags": [],
+      "indexerId": 711,
+      "infoUrl": "https://toloka.to/t701003",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-28T00:00:00Z",
+      "seeders": 4,
+      "size": 3250585,
+      "sortTitle": "2017 pdf",
+      "title": "(2017) [PDF]",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-03T06:55:25Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=Nightmare&type=search&indexerIds=711&indexerIds=712&limit=100&offset=0"
+  },
+  "status": 200
+}

@@ -1,0 +1,63 @@
+{
+ "status": "success",
+ "response": {
+  "currentPage": 1,
+  "pages": 1,
+  "results": [
+   {
+    "groupId": 16721,
+    "groupName": "The Wall",
+    "artist": "Pink Floyd &amp; Friends",
+    "cover": "https://ptpimg.test/c.jpg",
+    "tags": [
+     "rock"
+    ],
+    "bookmarked": false,
+    "vanityHouse": false,
+    "groupYear": 1979,
+    "releaseType": "Unknown",
+    "groupTime": "1796061600",
+    "maxSize": 1,
+    "totalSnatched": 1,
+    "totalSeeders": 1,
+    "totalLeechers": 0,
+    "torrents": [
+     {
+      "torrentId": 3892400,
+      "editionId": 1,
+      "artists": [
+       {
+        "id": 1,
+        "name": "A",
+        "aliasid": 1
+       }
+      ],
+      "remastered": false,
+      "remasterYear": "",
+      "remasterTitle": "",
+      "media": "SACD",
+      "encoding": "Lossless",
+      "format": "FLAC",
+      "hasLog": false,
+      "logScore": 0,
+      "hasCue": false,
+      "scene": false,
+      "vanityHouse": false,
+      "fileCount": 14,
+      "time": "2026-11-28 10:00:00",
+      "size": 2147483648,
+      "snatches": 9,
+      "seeders": 7,
+      "leechers": 0,
+      "category": "Music",
+      "isFreeleech": false,
+      "isNeutralLeech": true,
+      "isFreeload": false,
+      "isPersonalFreeleech": false,
+      "canUseToken": true
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "_comment": "The mock trackers of the btn family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "api.broadcasthe.net",
+   "method": "POST",
+   "path": "/",
+   "bodyContains": "\"wrong-key\"",
+   "status": 401,
+   "file": "natives/btn/unauthorized.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "api.broadcasthe.net",
+   "method": "POST",
+   "path": "/",
+   "bodyContains": "\"name\": \"S01E%02%\"",
+   "file": "natives/btn/episode.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "api.broadcasthe.net",
+   "method": "POST",
+   "path": "/",
+   "bodyContains": "\"name\": \"Season 1%\"",
+   "file": "natives/btn/season.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "api.broadcasthe.net",
+   "method": "POST",
+   "path": "/",
+   "bodyContains": "\"name\": \"S01E%\"",
+   "file": "natives/btn/season-episodes.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "api.broadcasthe.net",
+   "method": "POST",
+   "path": "/",
+   "bodyContains": "\"search\": \"nomatch\"",
+   "file": "natives/btn/empty.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "api.broadcasthe.net",
+   "method": "POST",
+   "path": "/",
+   "bodyContains": "\"search\": \"The%Pitt\"",
+   "file": "natives/btn/search.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "api.broadcasthe.net",
+   "method": "POST",
+   "path": "/",
+   "bodyContains": "\"method\": \"getTorrents\"",
+   "file": "natives/btn/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "broadcasthe.net",
+   "path": "/torrents.php",
+   "query": {
+    "action": "download",
+    "torrent_pass": "fixture-pass"
+   },
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

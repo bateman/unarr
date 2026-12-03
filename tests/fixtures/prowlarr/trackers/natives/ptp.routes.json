@@ -1,0 +1,73 @@
+{
+ "_comment": "The mock trackers of the ptp family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "passthepopcorn.me",
+   "path": "/torrents.php",
+   "query": {
+    "action": "download"
+   },
+   "headers": {
+    "ApiUser": "fixture-user",
+    "ApiKey": "fixture-ptp-key"
+   },
+   "torrent": true
+  },
+  {
+   "host": "passthepopcorn.me",
+   "path": "/torrents.php",
+   "query": {
+    "action": "advanced",
+    "searchstr": "tt7740496"
+   },
+   "headers": {
+    "ApiUser": "fixture-user",
+    "ApiKey": "fixture-ptp-key"
+   },
+   "file": "natives/passthepopcorn/imdb.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "passthepopcorn.me",
+   "path": "/torrents.php",
+   "query": {
+    "action": "advanced",
+    "searchstr": "nomatch"
+   },
+   "headers": {
+    "ApiUser": "fixture-user",
+    "ApiKey": "fixture-ptp-key"
+   },
+   "file": "natives/passthepopcorn/empty.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "passthepopcorn.me",
+   "path": "/torrents.php",
+   "query": {
+    "action": "advanced",
+    "page": "2"
+   },
+   "headers": {
+    "ApiUser": "fixture-user",
+    "ApiKey": "fixture-ptp-key"
+   },
+   "file": "natives/passthepopcorn/page2.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "passthepopcorn.me",
+   "path": "/torrents.php",
+   "query": {
+    "action": "advanced"
+   },
+   "headers": {
+    "ApiUser": "fixture-user",
+    "ApiKey": "fixture-ptp-key"
+   },
+   "file": "natives/passthepopcorn/browse.json",
+   "contentType": "application/json"
+  }
+ ],
+ "protected": []
+}

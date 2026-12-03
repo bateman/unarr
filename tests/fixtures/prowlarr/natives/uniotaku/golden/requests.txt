@@ -1,0 +1,13 @@
+# The uniotaku family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=uniotaku; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-uniotaku-caps GET /821/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-uniotaku-rss GET /821/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-uniotaku-tv GET /821/api?t=tvsearch&cat=5070&q=Sousou%20no%20Frieren&season=1&ep=28&apikey=0123456789abcdef0123456789abcdef
+native-uniotaku-movie GET /821/api?t=movie&q=Kimi%20no%20Na%20wa&cat=2020&apikey=0123456789abcdef0123456789abcdef
+native-uniotaku-download GET /821/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENFlybjE5Z0FmT3BlYmZiL2xnZzFhT1BUL1VYWngvUXBuRUVyYnhuYytXbjlCRzRXckVodjFSaUllTE5aendsNWtEZGpkUzNEMDNaRkN4b3gwU3FLVUE9&file=Sousou%20no%20Frieren
+native-uniotaku-wrong-password GET /822/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-uniotaku-indexerstatus GET /api/v1/indexerstatus
+native-uniotaku-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

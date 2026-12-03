@@ -1,0 +1,35 @@
+{
+ "id": "fixture1",
+ "result": {
+  "torrents": {
+   "500001": {
+    "GroupName": "S01E02",
+    "GroupID": "50000",
+    "TorrentID": "500001",
+    "SeriesID": "77777",
+    "Series": "The Pitt",
+    "SeriesBanner": "",
+    "SeriesPoster": "",
+    "YoutubeTrailer": "",
+    "Category": "Season",
+    "Snatched": "15",
+    "Seeders": "10",
+    "Leechers": "0",
+    "Source": "WEB-DL",
+    "Container": "M2TS",
+    "Codec": "H.264",
+    "Resolution": "1080p",
+    "Origin": "Internal",
+    "ReleaseName": "The.Pitt.S01.1080p.BluRay.H.264-INTERNAL",
+    "Size": "64424509440",
+    "Time": "1795986000",
+    "TvdbID": "448176",
+    "TvrageID": "0",
+    "ImdbID": "31938062",
+    "InfoHash": "000000000000000000000000000000000007A121",
+    "DownloadURL": "https://broadcasthe.net/torrents.php?action=download&id=500001&authkey=fixture&torrent_pass=fixture-pass"
+   }
+  },
+  "results": "1"
+ }
+}

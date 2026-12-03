@@ -112,6 +112,11 @@ impl Service {
             Method::Post => self.no_redirect.post(&target),
         };
         for (name, value) in &request.headers {
+            // A body carries its own content type, as .NET's content
+            // headers do: one `Content-Type` goes.
+            if request.body.is_some() && name.eq_ignore_ascii_case("content-type") {
+                continue;
+            }
             builder = builder.header(name.as_str(), value.as_str());
         }
         if let Some(cookie) = request.cookie_header() {

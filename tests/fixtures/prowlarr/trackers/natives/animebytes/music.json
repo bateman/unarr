@@ -1,0 +1,53 @@
+{
+ "Matches": 1,
+ "Limit": 50,
+ "Results": "1",
+ "Groups": [
+  {
+   "ID": 7005,
+   "CategoryName": "Soundtrack",
+   "FullName": "Cowboy Bebop Original Soundtrack",
+   "GroupName": "Soundtrack",
+   "SeriesID": "1",
+   "SeriesName": "",
+   "Year": "1998",
+   "Image": "https://mei.animebytes.test/x.jpg",
+   "SynonymnsV2": {
+    "Romaji": "Bebop OST"
+   },
+   "Description": "A description.",
+   "Tags": [
+    "fantasy"
+   ],
+   "Torrents": [
+    {
+     "ID": 90006,
+     "EditionData": {
+      "EditionTitle": ""
+     },
+     "RawDownMultiplier": 1,
+     "RawUpMultiplier": 1,
+     "Link": "https://animebytes.tv/torrent/90006/download/fixturepasskeyfixturepasskeyfixt",
+     "Property": "FLAC | Lossless | Log (100%) | Cue | CD",
+     "Snatched": 10,
+     "Seeders": 40,
+     "Leechers": 2,
+     "Status": 0,
+     "Size": 524288000,
+     "FileCount": 2,
+     "FileList": [
+      {
+       "filename": "01.flac",
+       "size": 262144000
+      },
+      {
+       "filename": "02.flac",
+       "size": 262144000
+      }
+     ],
+     "UploadTime": "2026-11-25 05:00:00"
+    }
+   ]
+  }
+ ]
+}

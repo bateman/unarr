@@ -1,0 +1,93 @@
+{
+ "_comment": "The mock trackers of the public family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "nzbindex.com",
+   "path": "/api/search",
+   "query": {
+    "q": "The Pitt S01E02"
+   },
+   "file": "natives/nzbindex/tv.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "nzbindex.com",
+   "path": "/api/search",
+   "query": {
+    "q": "Nightmare Alley"
+   },
+   "file": "natives/nzbindex/movie.json",
+   "contentType": "application/json; charset=utf-8"
+  },
+  {
+   "host": "nzbindex.com",
+   "path": "/api/search",
+   "query": {
+    "q": "broken"
+   },
+   "file": "natives/nzbindex/error.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "nzbindex.com",
+   "path": "/api/search",
+   "file": "natives/nzbindex/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "torrents-csv.com",
+   "path": "/service/search",
+   "query": {
+    "q": "nomatch"
+   },
+   "file": "natives/torrentscsv/empty.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "torrents-csv.com",
+   "path": "/service/search",
+   "file": "natives/torrentscsv/search.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "subsplease.org",
+   "path": "/api/",
+   "query": {
+    "f": "latest",
+    "tz": "UTC"
+   },
+   "file": "natives/subsplease/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "subsplease.org",
+   "path": "/api/",
+   "query": {
+    "f": "search",
+    "s": "Jujutsu Kaisen  S2 05"
+   },
+   "file": "natives/subsplease/search.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "subsplease.org",
+   "path": "/api/",
+   "query": {
+    "f": "search",
+    "s": "Some Anime Film"
+   },
+   "file": "natives/subsplease/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "subsplease.org",
+   "path": "/api/",
+   "query": {
+    "f": "search"
+   },
+   "file": "natives/subsplease/empty.json",
+   "contentType": "application/json"
+  }
+ ],
+ "protected": []
+}

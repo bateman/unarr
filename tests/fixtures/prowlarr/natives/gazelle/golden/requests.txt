@@ -1,0 +1,31 @@
+# The gazelle family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=gazelle; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-alpharatio-caps GET /201/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-alpharatio-rss GET /201/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-alpharatio-tv GET /201/api?t=tvsearch&cat=5000%2C5030%2C5040&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-alpharatio-movie GET /201/api?t=movie&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+native-alpharatio-nomatch GET /201/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-alpharatio-page2 GET /201/api?t=search&offset=50&limit=50&apikey=0123456789abcdef0123456789abcdef
+native-alpharatio-download GET /201/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EM3FGMDB0QWdhbDZraUFIeVMrWFF6dTBYL0VNbWZZNkI0R2tMSnBpb21jL1I0Rm56VUo5V01GWHB4d0JKQSttWVRhYm9OMmgrbXduU2cyVktZNWNhUWViWVJ3QkU0MkZQQ1ZpRk1xSGhiUFc&file=The%20Pitt
+native-brokenstones-rss GET /202/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-brokenstones-search GET /202/api?t=search&q=Final%20Cut%20Pro&apikey=0123456789abcdef0123456789abcdef
+native-brokenstones-download GET /202/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EOEdrYXk4REJMRnZva3dHbFN5VTRQSHZDNG9lQW50TG12OTVpYXpSbzJiNUdoODd6MGVzL200V2RaMjJiNHp2a2w1bFUrWG5xYWdabHBFNkk0bFY4WXc9&file=Final%20Cut%20Pro
+native-desigaane-rss GET /203/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-desigaane-download GET /203/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EeXBpL2lFcHJHSytrTDFCRDlYQTNYTVNCdVVGRUV5SytRZituOFpTVTNXTTU3WFFmTGFIblc5WHVZMkRmdUJQNDE0Yk5wc25Ubldnam8yemxJV3BzL3lVTjdiTlBYY1pFczNxNnJNa25rbkw&file=Roja
+native-dicmusic-caps GET /204/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-dicmusic-rss GET /204/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-dicmusic-music GET /204/api?t=music&artist=Jay%20Chou&album=Greatest%20Works%20of%20Art&apikey=0123456789abcdef0123456789abcdef
+native-dicmusic-download GET /204/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EOGxMMWk2K0hJbk1WSk1RZ2UwQWQwaGZnYjlkUUU1MmFTSFNPc2hoVWFYOERhV0xtaEF2NUxsL0JYNWdkdnRrZUdPbDlVNmtwMzdJWmZ1cmVkQlZNRzA9&file=Jay%20Chou
+native-greatposterwall-rss GET /205/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-greatposterwall-movie GET /205/api?t=movie&imdbid=tt7740496&cat=2000&apikey=0123456789abcdef0123456789abcdef
+native-greatposterwall-download GET /205/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EM0JZYWZ5dGhpNm5Sd1ZWVDFFallMNHV4UEZ5aTZKTm9zVHlUZWkyUW0yVWFrTnlDeTFIMkdNemtwdmdOL3ZnYjhYZkVLUGppOE0ycXVXdzhOK2NLemV4R1o0UDJBRHNkaUg4aVJhNmZBWG8&file=Nightmare%20Alley
+native-secretcinema-rss GET /206/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-secretcinema-movie GET /206/api?t=movie&q=Singin%20in%20the%20Rain&apikey=0123456789abcdef0123456789abcdef
+native-secretcinema-music GET /206/api?t=music&artist=Miklos%20Rozsa&apikey=0123456789abcdef0123456789abcdef
+native-secretcinema-download GET /206/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EN05ZY3BoKzhIbTl3Q1U0c3VHUlJhSEpsdTJGVmxqYXhrZGFJMTNqMERlb09EWVhrSnVpNDk3SUVJeW9DdEg5aGVpdU16cnkyZUU0ZWRDMkpRblg1dDQ9&file=Singin
+native-search-gazelle GET /api/v1/search?query=Nightmare&type=search&indexerIds=201&indexerIds=205&limit=100&offset=0
+sleep 2
+native-gazelle-indexerstatus GET /api/v1/indexerstatus
+native-gazelle-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

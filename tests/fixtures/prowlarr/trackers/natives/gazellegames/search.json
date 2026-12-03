@@ -1,0 +1,93 @@
+{
+ "status": "success",
+ "response": {
+  "84781": {
+   "ID": "84781",
+   "Name": "Microsoft Flight Simulator",
+   "Year": 2020,
+   "Artists": [
+    {
+     "id": "0",
+     "name": "Windows"
+    }
+   ],
+   "Torrents": {
+    "303216": {
+     "ID": "303216",
+     "CategoryID": "1",
+     "Format": "",
+     "Encoding": "",
+     "Language": "Multi-Language",
+     "Region": "",
+     "RemasterYear": "",
+     "RemasterTitle": "",
+     "ReleaseTitle": "Microsoft_Flight_Simulator-HOODLUM",
+     "Miscellaneous": "Full ISO",
+     "Scene": 0,
+     "Dupable": 0,
+     "Time": "2026-11-30 06:39:11",
+     "TorrentType": "Torrent",
+     "FileCount": 3,
+     "Size": "80077617780",
+     "Snatched": 11,
+     "Seeders": 383,
+     "Leechers": 0,
+     "FreeTorrent": "0",
+     "PersonalFL": false,
+     "LowSeedFL": false,
+     "GameDOXType": null
+    },
+    "303217": {
+     "ID": "303217",
+     "CategoryID": "1",
+     "Format": "",
+     "Encoding": "",
+     "Language": "English",
+     "Region": "",
+     "RemasterYear": "2021",
+     "RemasterTitle": "Deluxe &amp; Co",
+     "ReleaseTitle": "Microsoft Flight Simulator Update",
+     "Miscellaneous": "",
+     "Scene": 0,
+     "Dupable": 1,
+     "Time": "2026-11-30 07:39:11",
+     "TorrentType": "Torrent",
+     "FileCount": 3,
+     "Size": "1073741824",
+     "Snatched": 11,
+     "Seeders": 20,
+     "Leechers": 2,
+     "FreeTorrent": "0",
+     "PersonalFL": false,
+     "LowSeedFL": false,
+     "GameDOXType": "Update"
+    },
+    "303218": {
+     "ID": "303218",
+     "CategoryID": "1",
+     "Format": "",
+     "Encoding": "",
+     "Language": "English",
+     "Region": "",
+     "RemasterYear": "",
+     "RemasterTitle": "",
+     "ReleaseTitle": "Flight Sim Link",
+     "Miscellaneous": "",
+     "Scene": 0,
+     "Dupable": 0,
+     "Time": "2026-11-30 08:00:00",
+     "TorrentType": "Link",
+     "FileCount": 3,
+     "Size": "1",
+     "Snatched": 11,
+     "Seeders": 0,
+     "Leechers": 0,
+     "FreeTorrent": "0",
+     "PersonalFL": false,
+     "LowSeedFL": false,
+     "GameDOXType": null
+    }
+   }
+  }
+ }
+}

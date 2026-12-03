@@ -1,0 +1,75 @@
+{
+ "_comment": "The mock trackers of the animebytes family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "animebytes.tv",
+   "path": "/scrape.php",
+   "query": {
+    "username": "fixture",
+    "torrent_pass": "fixturepasskeyfixturepasskeyfixt",
+    "type": "anime",
+    "searchstr": "Frieren"
+   },
+   "file": "natives/animebytes/frieren.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "animebytes.tv",
+   "path": "/scrape.php",
+   "query": {
+    "username": "fixture",
+    "torrent_pass": "fixturepasskeyfixturepasskeyfixt",
+    "type": "anime",
+    "searchstr": "Cowboy Bebop"
+   },
+   "file": "natives/animebytes/bebop.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "animebytes.tv",
+   "path": "/scrape.php",
+   "query": {
+    "username": "fixture",
+    "torrent_pass": "fixturepasskeyfixturepasskeyfixt",
+    "type": "anime",
+    "searchstr": "nomatch"
+   },
+   "file": "natives/animebytes/empty.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "animebytes.tv",
+   "path": "/scrape.php",
+   "query": {
+    "username": "fixture",
+    "torrent_pass": "fixturepasskeyfixturepasskeyfixt",
+    "type": "music"
+   },
+   "file": "natives/animebytes/music.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "animebytes.tv",
+   "path": "/scrape.php",
+   "query": {
+    "username": "fixture",
+    "torrent_pass": "fixturepasskeyfixturepasskeyfixt",
+    "type": "anime"
+   },
+   "file": "natives/animebytes/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "animebytes.tv",
+   "path": "/scrape.php",
+   "file": "natives/animebytes/error.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "animebytes.tv",
+   "path": "/torrent/*/download/fixturepasskeyfixturepasskeyfixt",
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

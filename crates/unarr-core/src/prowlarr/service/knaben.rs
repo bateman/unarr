@@ -111,58 +111,7 @@ pub fn capabilities() -> Capabilities {
     caps
 }
 
-/// `SearchCriteriaBase.SanitizedSearchTerm`: dashes made one `-`, quotes
-/// one `'`, then only letters, digits, spaces and a few signs kept.
-pub fn sanitized(term: Option<&str>) -> String {
-    let mut out = String::new();
-    let mut in_dashes = false;
-    for c in term.unwrap_or("").chars() {
-        if is_dash(c) {
-            if !in_dashes {
-                out.push('-');
-            }
-            in_dashes = true;
-            continue;
-        }
-        in_dashes = false;
-        let c = if matches!(c, '\u{60}' | '\u{b4}' | '\u{2018}' | '\u{2019}') {
-            '\''
-        } else {
-            c
-        };
-        if c.is_alphanumeric()
-            || c.is_whitespace()
-            || matches!(
-                c,
-                '.' | '_' | '(' | ')' | '@' | '/' | '\'' | '[' | ']' | '+' | '%'
-            )
-        {
-            out.push(c);
-        }
-    }
-    out
-}
-
-fn is_dash(c: char) -> bool {
-    matches!(
-        c,
-        '\u{2d}' | '\u{58a}' | '\u{5be}' | '\u{1400}' | '\u{1806}' | '\u{2010}'
-            ..='\u{2015}'
-                | '\u{2e17}'
-                | '\u{2e1a}'
-                | '\u{2e3a}'
-                | '\u{2e3b}'
-                | '\u{2e40}'
-                | '\u{301c}'
-                | '\u{3030}'
-                | '\u{30a0}'
-                | '\u{fe31}'
-                | '\u{fe32}'
-                | '\u{fe58}'
-                | '\u{fe63}'
-                | '\u{ff0d}'
-    )
-}
+pub use crate::prowlarr::natives::util::sanitized;
 
 /// `KnabenRequestGenerator.CreateRequest`.
 pub fn request(criteria: &Criteria) -> Request {

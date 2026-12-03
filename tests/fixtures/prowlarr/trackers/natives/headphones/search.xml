@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:newznab="http://www.newznab.com/DTD/2010/feeds/attributes/">
+ <channel>
+  <atom:link href="https://indexer.codeshy.com/api" rel="self" type="application/rss+xml" />
+  <title>Headphones VIP</title>
+  <newznab:response offset="0" total="1" />
+  <item>
+   <title>Daft Punk - Random Access Memories (2013) [FLAC]</title>
+   <guid isPermaLink="true">https://indexer.codeshy.com/details/hp0001</guid>
+   <link>https://indexer.codeshy.com/getnzb/hp0001.nzb&amp;i=1&amp;r=fixture</link>
+   <comments>https://indexer.codeshy.com/details/hp0001#comments</comments>
+   <pubDate>Mon, 30 Nov 2026 18:00:00 +0000</pubDate>
+   <category>Audio &gt; Lossless</category>
+   <description>Daft Punk - Random Access Memories (2013) [FLAC]</description>
+   <enclosure url="https://indexer.codeshy.com/getnzb/hp0001.nzb&amp;i=1&amp;r=fixture" length="524288000" type="application/x-nzb" />
+   <newznab:attr name="category" value="3000" /><newznab:attr name="category" value="3040" />
+   <newznab:attr name="size" value="524288000" />
+   <newznab:attr name="usenetdate" value="Sun, 29 Nov 2026 20:15:00 +0000" />
+   <newznab:attr name="grabs" value="12" />
+   <newznab:attr name="files" value="20" />
+  </item>
+ </channel>
+</rss>

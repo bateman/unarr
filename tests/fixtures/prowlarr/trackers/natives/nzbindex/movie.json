@@ -1,0 +1,26 @@
+{
+ "data": {
+  "content": [
+   {
+    "id": "1a2b3c4d-0002-4000-8000-000000000002",
+    "name": "[1/9] \"Nightmare.Alley.2021.1080p.BluRay.x264-GRP.nfo\" yEnc",
+    "poster": "poster@example.invalid",
+    "posted": 1796040000,
+    "size": 9663676416,
+    "fileCount": 9,
+    "complete": true,
+    "groups": [
+     "alt.binaries.test"
+    ]
+   }
+  ],
+  "page": {
+   "size": 100,
+   "number": 0,
+   "totalElements": 1,
+   "totalPages": 1
+  }
+ },
+ "error": false,
+ "errorMessage": null
+}

@@ -1,0 +1,43 @@
+{
+ "_comment": "The mock trackers of the torrentsyndikat family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "torrent-syndikat.org",
+   "path": "/download.php",
+   "query": {
+    "apikey": "fixture-ts-key"
+   },
+   "torrent": true
+  },
+  {
+   "host": "torrent-syndikat.org",
+   "path": "/api_9djWe8Tb2NE3p6opyqnh/v1/browse.php",
+   "query": {
+    "apikey": "fixture-ts-key",
+    "imdbId": "7740496"
+   },
+   "file": "natives/torrentsyndikat/movie.json",
+   "contentType": "application/json; charset=utf-8"
+  },
+  {
+   "host": "torrent-syndikat.org",
+   "path": "/api_9djWe8Tb2NE3p6opyqnh/v1/browse.php",
+   "query": {
+    "apikey": "fixture-ts-key",
+    "searchstring": "The Pitt S01*"
+   },
+   "file": "natives/torrentsyndikat/season.json",
+   "contentType": "application/json; charset=utf-8"
+  },
+  {
+   "host": "torrent-syndikat.org",
+   "path": "/api_9djWe8Tb2NE3p6opyqnh/v1/browse.php",
+   "query": {
+    "apikey": "fixture-ts-key"
+   },
+   "file": "natives/torrentsyndikat/browse.json",
+   "contentType": "application/json; charset=utf-8"
+  }
+ ],
+ "protected": []
+}

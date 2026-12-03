@@ -1,0 +1,27 @@
+{
+ "torrents": [
+  {
+   "rowid": 1,
+   "infohash": "0123456789abcdef0123456789abcdef01234567",
+   "name": "Ubuntu 24.04 LTS Desktop amd64",
+   "size_bytes": 6114770944,
+   "created_unix": 1795168800,
+   "seeders": 1200,
+   "leechers": 30,
+   "completed": 9000,
+   "scraped_date": 1795168800
+  },
+  {
+   "rowid": 1,
+   "infohash": "89abcdef0123456789abcdef0123456789abcdef",
+   "name": "Ubuntu 24.10 Server",
+   "size_bytes": 2147483648,
+   "created_unix": 1795600800,
+   "seeders": 300,
+   "leechers": null,
+   "completed": null,
+   "scraped_date": 1795600800
+  }
+ ],
+ "next": null
+}

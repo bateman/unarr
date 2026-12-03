@@ -1,0 +1,42 @@
+{
+ "_comment": "The mock trackers of the potato family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "potato.unarr.test",
+   "path": "/api/torrents",
+   "query": {
+    "passkey": "fixture-passkey",
+    "user": "fixture",
+    "imdbid": "tt7740496"
+   },
+   "file": "natives/potato/imdb.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "potato.unarr.test",
+   "path": "/api/torrents",
+   "query": {
+    "passkey": "fixture-passkey",
+    "search": "broken"
+   },
+   "file": "natives/potato/error.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "potato.unarr.test",
+   "path": "/api/torrents",
+   "query": {
+    "passkey": "fixture-passkey",
+    "user": "fixture"
+   },
+   "file": "natives/potato/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "potato.unarr.test",
+   "path": "/download/*",
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

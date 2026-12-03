@@ -18,8 +18,29 @@ fn table(fixtures: &Path) -> Option<&'static Value> {
     static TABLE: OnceLock<Option<Value>> = OnceLock::new();
     TABLE
         .get_or_init(|| {
-            let text = std::fs::read_to_string(fixtures.join("prowlarr/trackers/routes.json")).ok()?;
-            serde_json::from_str(&text).ok()
+            let base = fixtures.join("prowlarr/trackers");
+            let text = std::fs::read_to_string(base.join("routes.json")).ok()?;
+            let mut table: Value = serde_json::from_str(&text).ok()?;
+            // The files `include` lists: their routes and guarded hosts
+            // after the table's own, in order.
+            let included: Vec<String> = table["include"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(|v| v.as_str().map(str::to_string))
+                .collect();
+            for name in included {
+                let more: Value =
+                    serde_json::from_str(&std::fs::read_to_string(base.join(&name)).ok()?).ok()?;
+                for key in ["routes", "protected"] {
+                    let extra = more[key].as_array().cloned().unwrap_or_default();
+                    match table[key].as_array_mut() {
+                        Some(list) => list.extend(extra),
+                        None => table[key] = Value::Array(extra),
+                    }
+                }
+            }
+            Some(table)
         })
         .as_ref()
 }
@@ -189,6 +210,18 @@ pub fn handle(
         };
         if !subset("query", query) || !subset("form", &form) || !subset("cookies", &jar) {
             continue;
+        }
+        let header_ok = route["headers"].as_object().is_none_or(|m| {
+            m.iter()
+                .all(|(k, v)| headers.get(k.as_str()).and_then(|h| h.to_str().ok()) == v.as_str())
+        });
+        if !header_ok {
+            continue;
+        }
+        if let Some(part) = route["bodyContains"].as_str() {
+            if !String::from_utf8_lossy(body).contains(part) {
+                continue;
+            }
         }
         let status =
             StatusCode::from_u16(route["status"].as_u64().unwrap_or(200) as u16).unwrap_or(StatusCode::OK);

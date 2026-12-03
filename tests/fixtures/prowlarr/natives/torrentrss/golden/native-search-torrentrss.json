@@ -1,0 +1,304 @@
+{
+  "body": [
+    {
+      "age": 2,
+      "ageHours": 67.26913735930556,
+      "ageMinutes": 4036.1482420133334,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/651/download?apikey=0123456789abcdef0123456789abcdef&link=b011T2gwL05uSGVCZWNZOU9wOEVQemNDakpNNTBQcGJSZ2kxNG1ISmFIL1d1RlVJYjJ6WkNYV2NqQVdDQVRibjhONWhrbnljSjlaYm1ENFRWWG9KT0E9PQ&file=The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+      "fileName": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab.torrent",
+      "guid": "https://eztv.unarr.test/ep/1/",
+      "imdbId": 0,
+      "indexer": "EZTV RSS",
+      "indexerFlags": [],
+      "indexerId": 651,
+      "infoHash": "0123456789ABCDEF0123456789ABCDEF00000001",
+      "infoUrl": "https://eztv.unarr.test/ep/1/",
+      "leechers": 10,
+      "magnetUrl": "http://127.0.0.1:9696/651/download?apikey=0123456789abcdef0123456789abcdef&link=dWpHVzg1Z0JlVk5xYWdqaG5NQkJEUy9NdVk5bDhDMHVpNDk2RnNDN2V0c1NzTC9xQWl3Zy9iN2c3UVVFUS9icDN5YXhhMFBUbjRkRHhUcmpzMmo5Y29Jc3FKZEp0MDlCeU1uL1FwWG9yMFpqbXpPcHNMeEJ6b1crY0ZSMGU0YjVBc1NKTTc0amNuL0ZvRjNyeFBHY2t2QUIrQkxHaWxGclFDY0J6L09UakFVPQ&file=The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T11:00:00Z",
+      "seeders": 120,
+      "size": 2147483648,
+      "sortTitle": "pitt s01e02 1080p web h264 successfulcrab",
+      "title": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 66.26913984830556,
+      "ageMinutes": 3976.148390903333,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/651/download?apikey=0123456789abcdef0123456789abcdef&link=UVpTOEEydm94cjhFMXZWRnFYT1NoV01iT1VYQnlNWFdka1V3Wnk4M1dHa1lOaDBkYmE0VGs4T29Ta1pYb0hMaTR3em1YdFdYcjRuMTB6dkExWUFmM1E9PQ&file=The.Pitt.S01E01.720p.WEB.H264-SuccessfulCrab",
+      "fileName": "The.Pitt.S01E01.720p.WEB.H264-SuccessfulCrab.torrent",
+      "guid": "https://eztv.unarr.test/ep/2/",
+      "imdbId": 0,
+      "indexer": "EZTV RSS",
+      "indexerFlags": [],
+      "indexerId": 651,
+      "infoHash": "0123456789ABCDEF0123456789ABCDEF00000002",
+      "infoUrl": "https://eztv.unarr.test/ep/2/",
+      "leechers": 10,
+      "magnetUrl": "http://127.0.0.1:9696/651/download?apikey=0123456789abcdef0123456789abcdef&link=TWltR3NCa0NKNXZhcjlCWUlkM0l0Y0V6dFNSd0trRlBNRlVpMStaaVpyL0N2ejUrTVdXdFN6Q3daTUZ2V25GNkMzNm5HN1RmenptaGFBZjlGUTZxaCtzRDByME8xVk43T3Q3bWlrTzhmcjg4ZzhCalJPL3hicUFzbWt2RXhzL0pXOURqNG1oR3Y0MEFyNlg1YTJtTzlrYU5XMHJTOFRjdjVjQ0dHeUxCMjFrPQ&file=The.Pitt.S01E01.720p.WEB.H264-SuccessfulCrab",
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T12:00:00Z",
+      "seeders": 80,
+      "size": 1073741824,
+      "sortTitle": "pitt s01e01 720p web h264 successfulcrab",
+      "title": "The.Pitt.S01E01.720p.WEB.H264-SuccessfulCrab",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 4,
+      "ageHours": 101.26913986141666,
+      "ageMinutes": 6076.148391686666,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "commentUrl": "https://rss.unarr.test/details/1#comments",
+      "downloadUrl": "http://127.0.0.1:9696/652/download?apikey=0123456789abcdef0123456789abcdef&link=dUM2NXU1T2oybkNIWWhPQkUrUGF3SWFKYUtSZXo0THlKRkxsdmlxenRFNXRaYzZQTFZDUHp0aW15ZlFRL3liZ2l6VjdObFhoMTdycU9xVElhcVVLNmc9PQ&file=Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS",
+      "fileName": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS.torrent",
+      "guid": "gen-1",
+      "imdbId": 0,
+      "indexer": "Generic RSS",
+      "indexerFlags": [],
+      "indexerId": 652,
+      "leechers": 12,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T01:00:00Z",
+      "seeders": 12,
+      "size": 26843545600,
+      "sortTitle": "nightmare alley 2021 2160p uhd bluray x265 b0mbardiers",
+      "title": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 4,
+      "ageHours": 100.26913986608334,
+      "ageMinutes": 6016.148391965,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "commentUrl": "https://rss.unarr.test/details/2#comments",
+      "downloadUrl": "http://127.0.0.1:9696/652/download?apikey=0123456789abcdef0123456789abcdef&link=Nk1VWDVzK3dseXFoajJPTnBaN21FSnNweXFEZm42NlZqOWgxdW5ERE1iNktvR3p2UmczcmZRdTBSMFNxRjA3NytTVVh0QmVSYzA1YXJTaXVZT3g5bUE9PQ&file=Some.Movie.2026.1080p.WEB-DL",
+      "fileName": "Some.Movie.2026.1080p.WEB-DL.torrent",
+      "guid": "gen-2",
+      "imdbId": 0,
+      "indexer": "Generic RSS",
+      "indexerFlags": [],
+      "indexerId": 652,
+      "leechers": 2,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T02:00:00Z",
+      "seeders": 40,
+      "size": 4294967296,
+      "sortTitle": "some movie 2026 1080p web dl",
+      "title": "Some.Movie.2026.1080p.WEB-DL",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 5,
+      "ageHours": 125.26913987008334,
+      "ageMinutes": 7516.148392206666,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/653/download?apikey=0123456789abcdef0123456789abcdef&link=WDhEZzJ1dXppdWg5R0hNUnZ0d3pSditMU2J6S3A1Y0NZSmRFOWRQYUtjUWRjTTlpWXdIY1VJRjJseWVZMzcwQkZTdWQwL3ZzaVBPaU14VnN3MXRZVm8vc0p3Tmo0V1Z3K2hqeFdSMm4rcDd1b0d6UEpzazZFZmF2MEFKOEcrN2hYbVphb1k0Z3RpQ1hnaHVoZFZVbVNZQmRPdGkrbXIvYWQ2eHg1RGJhRm5FPQ&file=Daft.Punk-Random.Access.Memories-2013-FLAC",
+      "fileName": "Daft.Punk-Random.Access.Memories-2013-FLAC.torrent",
+      "guid": "desc-1",
+      "imdbId": 0,
+      "indexer": "Described RSS",
+      "indexerFlags": [],
+      "indexerId": 653,
+      "infoHash": "ABCDEF0123456789ABCDEF0123456789ABCDEF01",
+      "leechers": 9,
+      "magnetUrl": "http://127.0.0.1:9696/653/download?apikey=0123456789abcdef0123456789abcdef&link=c3lmTU9hOHZkNkJTQ3l3UmFGTWxpN1M2ZW5yZ0FHRVBMSTUzNlE5T2FLSWJ0WXUvUHBlTyt2Lzl1TDUvclh2ai9Zd2JWRmxNTnAwR2V6bTVhUTJLRTF1MXBUeDI4SnBzdVNLajZJZmhZQWphdzlmMkdCMlBNSWl4THFWQklvWTdGc0VvR3ltS1d3bzZPcnBNWWNvNmdVanIreVkrMnNZajYxL1hJaGlWREkwPQ&file=Daft.Punk-Random.Access.Memories-2013-FLAC",
+      "protocol": "torrent",
+      "publishDate": "2026-11-28T01:00:00Z",
+      "seeders": 0,
+      "size": 1471026299,
+      "sortTitle": "daft punk random access memories 2013 flac",
+      "title": "Daft.Punk-Random.Access.Memories-2013-FLAC",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 5,
+      "ageHours": 124.26913988041666,
+      "ageMinutes": 7456.148392825,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/653/download?apikey=0123456789abcdef0123456789abcdef&link=TmgzcmFMU2xFZzB0aklvMStEdEJXTDJvcHpRUUlGY2k5eUZsVHZKckJZeUEzdHZ6SlMrQk1HbEVMa2p5UGVjUmtSWFlLaXpMMkpibE5sNzlOVWFuN0lIV3ZpWVN5UzZUTGpzL0owWFhUdkNYZ0tSaktJRW5ueWZXN2pHQW11YW9HRmpnZnpBTEFxUTc5T3J1Nkw5YWx3PT0&file=Radiohead-OK.Computer-1997-FLAC",
+      "fileName": "Radiohead-OK.Computer-1997-FLAC.torrent",
+      "guid": "desc-2",
+      "imdbId": 0,
+      "indexer": "Described RSS",
+      "indexerFlags": [],
+      "indexerId": 653,
+      "infoHash": "ABCDEF0123456789ABCDEF0123456789ABCDEF02",
+      "leechers": 9,
+      "magnetUrl": "http://127.0.0.1:9696/653/download?apikey=0123456789abcdef0123456789abcdef&link=eW56VDJnaXYrSTRscUo3MVBGR2F0SFp6Sk9aRkZIS0dITkVqcks0YlJoTGFEUXZjZFYwaUp2Wk9GVGNVUWxyY0FDRzNjSHdGTDlWcXVDNkl5WjdORkJBLzYwT0x3RHlKMERFNXVlaFVDU0FjRUp4S05MeFpOajgvYUhxcVJSVWdXaGZINHBPOThYYmxjemp2R3BYVHJBPT0&file=Radiohead-OK.Computer-1997-FLAC",
+      "protocol": "torrent",
+      "publishDate": "2026-11-28T02:00:00Z",
+      "seeders": 0,
+      "size": 537395200,
+      "sortTitle": "radiohead ok computer 1997 flac",
+      "title": "Radiohead-OK.Computer-1997-FLAC",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 5,
+      "ageHours": 123.2691398888611,
+      "ageMinutes": 7396.148393333333,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/653/download?apikey=0123456789abcdef0123456789abcdef&link=OEU3cjNEYXlVeEUrQlRvbnNNbHFsazVVSXFxalA2OWFDd2tpSVFCK0x3MXhQQzlodkx6cVlKR2h3enJLeTRpazNITjNwSmFtSkhmcERIWnU4L09JaC9Scy85WlVoS3MvWmg0bmlrMnZ4QjgwYWpuVmhsUCtLVFdpM011ZnZXUVVuMWtnYTEwb3crWjR1OHFwd0RXc2ZBPT0&file=Small.Thing-2026",
+      "fileName": "Small.Thing-2026.torrent",
+      "guid": "desc-3",
+      "imdbId": 0,
+      "indexer": "Described RSS",
+      "indexerFlags": [],
+      "indexerId": 653,
+      "infoHash": "ABCDEF0123456789ABCDEF0123456789ABCDEF03",
+      "leechers": 9,
+      "magnetUrl": "http://127.0.0.1:9696/653/download?apikey=0123456789abcdef0123456789abcdef&link=anBtSlZ6NmJyeUovT1g4dlRxZTc1YmVmSUFwck9qeUVPYUNka2tvNWE1U2xZZklnRWIyMHdrcUlwK1Iwb2Z3QjBGVjNZRGs3MTVVMnNpTVEzY3dLL0lQaTFzZUdJN2U2ZUNJenBzaFMvMzNYUWx2K2tuZlM4Z0JlNGNjUFhPNk0vOG5WbEZYcnFHOVAzYTRLckdwcUJRPT0&file=Small.Thing-2026",
+      "protocol": "torrent",
+      "publishDate": "2026-11-28T03:00:00Z",
+      "seeders": 0,
+      "size": 2254857830,
+      "sortTitle": "small thing 2026",
+      "title": "Small.Thing-2026",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-03T06:16:08Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?type=search&indexerIds=651&indexerIds=652&indexerIds=653&limit=100&offset=0"
+  },
+  "status": 200
+}

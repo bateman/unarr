@@ -1,0 +1,62 @@
+{
+ "data": {
+  "content": [
+   {
+    "id": "1a2b3c4d-0001-4000-8000-000000000001",
+    "name": "[01/42] - \"The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab.part01.rar\" yEnc (1/200)",
+    "poster": "poster@example.invalid",
+    "posted": 1796061600,
+    "size": 2147483648,
+    "fileCount": 42,
+    "complete": true,
+    "groups": [
+     "alt.binaries.test"
+    ]
+   },
+   {
+    "id": "1a2b3c4d-0002-4000-8000-000000000002",
+    "name": "[1/9] \"Nightmare.Alley.2021.1080p.BluRay.x264-GRP.nfo\" yEnc",
+    "poster": "poster@example.invalid",
+    "posted": 1796040000,
+    "size": 9663676416,
+    "fileCount": 9,
+    "complete": true,
+    "groups": [
+     "alt.binaries.test"
+    ]
+   },
+   {
+    "id": "1a2b3c4d-0003-4000-8000-000000000003",
+    "name": "no quotes here, so no title",
+    "poster": "poster@example.invalid",
+    "posted": 1795953600,
+    "size": 1024,
+    "fileCount": 1,
+    "complete": true,
+    "groups": [
+     "alt.binaries.test"
+    ]
+   },
+   {
+    "id": "1a2b3c4d-0004-4000-8000-000000000004",
+    "name": "\"Daft.Punk-Random.Access.Memories-2013-FLAC.zip\"",
+    "poster": "poster@example.invalid",
+    "posted": 1795867200,
+    "size": 524288000,
+    "fileCount": 1,
+    "complete": true,
+    "groups": [
+     "alt.binaries.test"
+    ]
+   }
+  ],
+  "page": {
+   "size": 100,
+   "number": 0,
+   "totalElements": 4,
+   "totalPages": 1
+  }
+ },
+ "error": false,
+ "errorMessage": null
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+ <channel>
+  <title>Feed</title>
+  <link>https://rss.unarr.test/</link>
+  <item>
+   <title>Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS</title>
+   <guid isPermaLink="false">gen-1</guid>
+   <link>https://rss.unarr.test/details/1</link>
+   <comments>https://rss.unarr.test/details/1#comments</comments>
+   <pubDate>Sun, 29 Nov 2026 01:00:00 GMT</pubDate>
+   <description>Seeders: 12 Leechers: 3</description>
+   <enclosure url="https://rss.unarr.test/download/1.torrent" length="26843545600" type="application/x-bittorrent" />
+  </item>
+  <item>
+   <title>Some.Movie.2026.1080p.WEB-DL</title>
+   <guid isPermaLink="false">gen-2</guid>
+   <link>https://rss.unarr.test/details/2</link>
+   <comments>https://rss.unarr.test/details/2#comments</comments>
+   <pubDate>Sun, 29 Nov 2026 02:00:00 GMT</pubDate>
+   <description>40 seeders, 2 leechers</description>
+   <enclosure url="https://rss.unarr.test/download/2.torrent" length="4294967296" type="application/x-bittorrent" />
+  </item>
+ </channel>
+</rss>

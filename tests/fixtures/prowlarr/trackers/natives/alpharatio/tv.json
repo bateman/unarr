@@ -1,0 +1,29 @@
+{
+ "status": "success",
+ "response": {
+  "currentPage": 1,
+  "pages": 1,
+  "results": [
+   {
+    "groupId": "1001",
+    "groupName": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+    "torrentId": 5001,
+    "size": "2147483648",
+    "fileCount": 3,
+    "snatches": 12,
+    "seeders": "25",
+    "leechers": "2",
+    "category": "TvHD",
+    "groupTime": "1796061600",
+    "isFreeLeech": false,
+    "isNeutralLeech": false,
+    "isPersonalFreeLeech": false,
+    "canUseToken": true,
+    "tags": [
+     "tv"
+    ],
+    "cover": null
+   }
+  ]
+ }
+}

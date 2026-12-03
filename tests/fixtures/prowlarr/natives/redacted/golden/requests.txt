@@ -1,0 +1,19 @@
+# The redacted family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=redacted; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-redacted-caps GET /401/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-redacted-rss GET /401/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-redacted-music GET /401/api?t=music&artist=Pink%20Floyd&cat=3000&apikey=0123456789abcdef0123456789abcdef
+native-redacted-book GET /401/api?t=book&q=Dune&apikey=0123456789abcdef0123456789abcdef
+native-redacted-nomatch GET /401/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-redacted-movie GET /401/api?t=movie&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+native-redacted-download GET /401/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EKytrMHkvdy8zMEdZSmJYWTdVOWw1dy85V3g5emhoWFlPemYyMi9Db2hvcFVSNFRHUUc5U0NhbGNQeU1UWGZ2RXJrdFF1N2ZLdFU4VHRUaE5LL2FZZjRTdU9hWU53eGVMdFdReW81aEJRYlg&file=Californication
+native-orpheus-caps GET /402/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-orpheus-rss GET /402/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-orpheus-music GET /402/api?t=music&artist=The%20Beatles&album=Abbey%20Road&apikey=0123456789abcdef0123456789abcdef
+native-orpheus-download GET /402/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EOVQyK2FhVXlzRkNoQ04zNTRhU1UydGxEVFdpQUczd3JhaDlkY2pQSXEzaHpzYkhNa2MzdkNFeWdoWHlsSXZpaU4rY0lHVFQydmYzbWU0eXMyYitKYU09&file=Abbey%20Road
+native-search-redacted GET /api/v1/search?query=&type=search&indexerIds=401&indexerIds=402&limit=100&offset=0
+sleep 2
+native-redacted-indexerstatus GET /api/v1/indexerstatus
+native-redacted-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

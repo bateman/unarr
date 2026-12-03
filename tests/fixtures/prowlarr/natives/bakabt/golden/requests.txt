@@ -1,0 +1,14 @@
+# The bakabt family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=bakabt; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-bakabt-caps GET /741/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-bakabt-rss GET /741/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-bakabt-tv GET /741/api?t=tvsearch&q=Frieren&season=1&ep=28&apikey=0123456789abcdef0123456789abcdef
+native-bakabt-search GET /741/api?t=search&q=Frieren%2028&apikey=0123456789abcdef0123456789abcdef
+native-bakabt-music GET /741/api?t=music&q=Frieren%20Original%20Soundtrack&apikey=0123456789abcdef0123456789abcdef
+native-bakabt-download GET /741/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENVZwcElSVW9QYUhZNGQyUEVSMGZUVDdLNU5XR242aGtuSDhGVkMxbXJPMUpVZUxQQ3VxOUtxMFFMWFNCMWtnb1E9PQ&file=Frieren
+native-bakabt-refused GET /742/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-bakabt-indexerstatus GET /api/v1/indexerstatus
+native-bakabt-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

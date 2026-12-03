@@ -1,0 +1,44 @@
+{
+ "current_page": 1,
+ "data": [
+  {
+   "id": 5001,
+   "url": "https://avistaz.to/torrent/5001-running-man-e323-720p-web-dl-aac-h-264-grp",
+   "download": "https://avistaz.to/rss/download/fixture-key/5001.torrent",
+   "type": "TV-Show",
+   "info_hash": "0000000000000000000000000000000000001389",
+   "file_name": "Running Man E323 720p WEB-DL AAC H.264-GRP",
+   "file_size": 1395864371,
+   "file_count": 3,
+   "seed": 40,
+   "leech": 2,
+   "completed": 7,
+   "upload_multiply": 1,
+   "download_multiply": 1,
+   "video_quality": "720p",
+   "created_at": "2026-11-30 20:00:00",
+   "created_at_iso": "2026-11-30T20:00:00+09:00",
+   "movie_tv": {
+    "imdb": "",
+    "tmdb": "",
+    "tvdb": "113561"
+   },
+   "audio": [
+    {
+     "id": 1,
+     "language": "Korean"
+    }
+   ],
+   "subtitle": [
+    {
+     "id": 2,
+     "language": "English"
+    },
+    {
+     "id": 3,
+     "language": "Italian"
+    }
+   ]
+  }
+ ]
+}

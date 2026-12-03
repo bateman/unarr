@@ -1,0 +1,28 @@
+# The public family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=public; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-nzbindex-caps GET /601/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-nzbindex-rss GET /601/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-nzbindex-tv GET /601/api?t=tvsearch&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-nzbindex-movie GET /601/api?t=movie&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+native-nzbindex-music GET /601/api?t=music&q=Daft%20Punk&apikey=0123456789abcdef0123456789abcdef
+native-nzbindex-book GET /601/api?t=book&q=Dune&apikey=0123456789abcdef0123456789abcdef
+native-nzbindex-page2 GET /601/api?t=search&offset=100&limit=100&apikey=0123456789abcdef0123456789abcdef
+native-nzbindex-download GET /601/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9Eek1PQmxjSWxSY1hJMU0xeGZEUk5MSTJLTFU5SEphN01nTkVEclVocjFMRENwdFJJTkdRY1MrRkhJVktCa1gzZ0F1ejd2YjEvK3RlMGRwRHhIcFJoOGk2dFMxOWNZQTh6ZTdqZHV6bHJwVkI&file=The%20Pitt
+native-torrentscsv-caps GET /602/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-torrentscsv-rss GET /602/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-torrentscsv-search GET /602/api?t=search&q=Ubuntu&apikey=0123456789abcdef0123456789abcdef
+native-torrentscsv-short GET /602/api?t=search&q=ub&apikey=0123456789abcdef0123456789abcdef
+native-torrentscsv-tv GET /602/api?t=tvsearch&q=Ubuntu&season=1&apikey=0123456789abcdef0123456789abcdef
+native-torrentscsv-music GET /602/api?t=music&q=Ubuntu&apikey=0123456789abcdef0123456789abcdef
+native-subsplease-caps GET /603/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-subsplease-rss GET /603/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-subsplease-tv GET /603/api?t=tvsearch&q=%5BSubsPlease%5D%20Jujutsu%20Kaisen%201080p&season=2&ep=5&apikey=0123456789abcdef0123456789abcdef
+native-subsplease-movie GET /603/api?t=movie&q=Some%20Anime%20Film&apikey=0123456789abcdef0123456789abcdef
+native-subsplease-download GET /603/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EODFLMWQ3VmVLSWQvWWY2UmVHTEhFQVMwcENOdGFMd2V3QVRlOGlhUzZnQkRLZHJXZGowVXJJa01rWGN1N0hVakMySzJFaW9ReFZDc3JUTHY4cWF2S3ZFemZjZkdvamU2RUhXR29WdzBIY1RoSDhPVXRMaSt0eC9TeDdGWmE5alpsdWJGbmZrN0EyM2U5TVpYQWhHb2RtZ2xheCtESnFMbTJvRnd5T0JuM2VuNGN3NGE1YU9YZEFxSGVzblJHaXBOUT09&file=Jujutsu
+native-search-public GET /api/v1/search?query=Ubuntu&type=search&indexerIds=601&indexerIds=602&limit=100&offset=0
+native-nzbindex-error GET /601/api?t=search&q=broken&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-public-indexerstatus GET /api/v1/indexerstatus
+native-public-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

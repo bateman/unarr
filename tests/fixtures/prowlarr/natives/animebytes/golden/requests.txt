@@ -1,0 +1,16 @@
+# The animebytes family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=animebytes; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-animebytes-caps GET /501/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-animebytes-rss GET /501/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-animebytes-tv GET /501/api?t=tvsearch&cat=5000%2C5070&q=Frieren&season=1&ep=5&apikey=0123456789abcdef0123456789abcdef
+native-animebytes-movie GET /501/api?t=movie&q=Cowboy%20Bebop%20The%20Movie&apikey=0123456789abcdef0123456789abcdef
+native-animebytes-music GET /501/api?t=music&artist=Yoko%20Kanno&album=Cowboy%20Bebop&apikey=0123456789abcdef0123456789abcdef
+native-animebytes-nomatch GET /501/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-animebytes-download GET /501/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EeVlVVVNCQy80U2M1N0ZCVzY1N2duT090eGdxV0prbmxrQWcxVzNJMFMyZnF4b09vR1JzcjZYSDRyaWpOY2lrd05KUWIyYUJ3Vmp0cFB6L1N4WWl5emtZVGo5bEF0SnF1c2c4VDBHMVU2dXI&file=Frieren
+native-animebytes-wrongkey GET /502/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-search-animebytes GET /api/v1/search?query=Frieren&type=search&indexerIds=501&limit=100&offset=0
+sleep 2
+native-animebytes-indexerstatus GET /api/v1/indexerstatus
+native-animebytes-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

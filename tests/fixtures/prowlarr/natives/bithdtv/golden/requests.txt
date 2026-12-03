@@ -1,0 +1,13 @@
+# The bithdtv family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=bithdtv; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-bithdtv-caps GET /871/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-bithdtv-rss GET /871/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-bithdtv-tv GET /871/api?t=tvsearch&cat=5000&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-bithdtv-movie GET /871/api?t=movie&imdbid=tt7740496&cat=2000&apikey=0123456789abcdef0123456789abcdef
+native-bithdtv-nomatch GET /871/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-bithdtv-download GET /871/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENUgyRFF2TTU0ekNwNHZadFpVbDJiaEZmTFpBYmhhd00rdjZhd291UjBrZE1LRHQ5dDRwOThPTFhuT1ZGRll0Y3c9PQ&file=The%20Pitt
+sleep 2
+native-bithdtv-indexerstatus GET /api/v1/indexerstatus
+native-bithdtv-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

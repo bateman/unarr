@@ -1,0 +1,4024 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 200,
+    "records": [
+      {
+        "data": {
+          "elapsedTime": "10",
+          "grabMethod": "Proxy",
+          "grabTitle": "The Pitt",
+          "host": "localhost",
+          "source": "Other",
+          "url": "https://broadcasthe.net/torrents.php?action=download&id=900002&authkey=fixture&torrent_pass=fixture-pass"
+        },
+        "date": "2026-12-03T06:18:12Z",
+        "eventType": "releaseGrabbed",
+        "id": 379761,
+        "indexerId": 341,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "",
+          "elapsedTime": "10",
+          "host": "localhost",
+          "query": "nomatch",
+          "queryResults": "0",
+          "queryType": "search",
+          "source": "Other",
+          "url": "https://api.broadcasthe.net/"
+        },
+        "date": "2026-12-03T06:18:12Z",
+        "eventType": "indexerQuery",
+        "id": 379760,
+        "indexerId": 341,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "",
+          "elapsedTime": "15",
+          "host": "localhost",
+          "query": "The Pitt",
+          "queryResults": "3",
+          "queryType": "search",
+          "source": "Other",
+          "url": "https://api.broadcasthe.net/"
+        },
+        "date": "2026-12-03T06:18:07Z",
+        "eventType": "indexerQuery",
+        "id": 379759,
+        "indexerId": 341,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "",
+          "elapsedTime": "7",
+          "host": "localhost",
+          "query": "",
+          "queryResults": "2",
+          "queryType": "tvsearch",
+          "season": "1",
+          "source": "Other",
+          "tvdbId": "448176",
+          "url": "https://api.broadcasthe.net/"
+        },
+        "date": "2026-12-03T06:18:02Z",
+        "eventType": "indexerQuery",
+        "id": 379758,
+        "indexerId": 341,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "",
+          "elapsedTime": "4",
+          "host": "localhost",
+          "query": "",
+          "queryResults": "1",
+          "queryType": "tvsearch",
+          "season": "1",
+          "source": "Other",
+          "tvdbId": "448176",
+          "url": "https://api.broadcasthe.net/"
+        },
+        "date": "2026-12-03T06:18:02Z",
+        "eventType": "indexerQuery",
+        "id": 379757,
+        "indexerId": 341,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040",
+          "elapsedTime": "5",
+          "episode": "2",
+          "host": "localhost",
+          "query": "",
+          "queryResults": "2",
+          "queryType": "tvsearch",
+          "season": "1",
+          "source": "Other",
+          "tvdbId": "448176",
+          "url": "https://api.broadcasthe.net/"
+        },
+        "date": "2026-12-03T06:17:52Z",
+        "eventType": "indexerQuery",
+        "id": 379756,
+        "indexerId": 341,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "",
+          "elapsedTime": "24",
+          "host": "localhost",
+          "query": "",
+          "queryResults": "5",
+          "queryType": "search",
+          "source": "Other",
+          "url": "https://api.broadcasthe.net/"
+        },
+        "date": "2026-12-03T06:17:47Z",
+        "eventType": "indexerRss",
+        "id": 379755,
+        "indexerId": 341,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "265",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "200",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T19:22:25Z",
+        "eventType": "indexerRss",
+        "id": 379754,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "239",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T19:22:23Z",
+        "eventType": "indexerRss",
+        "id": 379753,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "81",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T19:22:23Z",
+        "eventType": "indexerRss",
+        "id": 379752,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5030,5045,5020,5050,5070",
+          "elapsedTime": "1879",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "96",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-01T19:22:22Z",
+        "eventType": "indexerRss",
+        "id": 379751,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5030",
+          "elapsedTime": "1053",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "15",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T19:22:22Z",
+        "eventType": "indexerRss",
+        "id": 379750,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "1055",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T19:22:22Z",
+        "eventType": "indexerRss",
+        "id": 379749,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5070",
+          "elapsedTime": "979",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T19:22:22Z",
+        "eventType": "indexerRss",
+        "id": 379748,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5050,5030,5045,5020,5070",
+          "elapsedTime": "760",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T19:22:22Z",
+        "eventType": "indexerRss",
+        "id": 379747,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "578",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T19:22:22Z",
+        "eventType": "indexerRss",
+        "id": 379745,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "577",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T19:22:21Z",
+        "eventType": "indexerRss",
+        "id": 379744,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "194",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://ninjacentral.co.za/api"
+        },
+        "date": "2026-12-01T19:22:21Z",
+        "eventType": "indexerRss",
+        "id": 379743,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000",
+          "elapsedTime": "155",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://kkickass.com/new/"
+        },
+        "date": "2026-12-01T19:22:21Z",
+        "eventType": "indexerRss",
+        "id": 379742,
+        "indexerId": 17,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5050,5070",
+          "elapsedTime": "213",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "67",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://www.torrentdownload.info/"
+        },
+        "date": "2026-12-01T19:22:21Z",
+        "eventType": "indexerRss",
+        "id": 379741,
+        "indexerId": 9,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5050,5040,5045",
+          "elapsedTime": "265",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://apibay.org/precompiled/data_top100_recent.json"
+        },
+        "date": "2026-12-01T19:22:21Z",
+        "eventType": "indexerRss",
+        "id": 379746,
+        "indexerId": 11,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040",
+          "elapsedTime": "21",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "http://indexer.invalid:8940"
+        },
+        "date": "2026-12-01T19:22:21Z",
+        "eventType": "indexerRss",
+        "id": 379740,
+        "indexerId": 32,
+        "successful": true
+      },
+      {
+        "data": {
+          "grabMethod": "Redirect",
+          "grabTitle": "Demons.1985.UNCUT.MULTi.1080p.BluRay.DTS-HDMA.x264-ZombiE",
+          "host": "unarr",
+          "source": "Radarr",
+          "url": "https://ninjacentral.co.za/getnzb/d57e030747c9aed76c8066581a9713fe.nzb&i=102654&r=dd1ad2264d8cbef8192627b89ae7f5fd"
+        },
+        "date": "2026-12-01T19:09:15Z",
+        "eventType": "releaseGrabbed",
+        "id": 379739,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2020,2040,2060,2030,2045",
+          "elapsedTime": "19910",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demoni 1985",
+          "queryResults": "3",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://apibay.org/q.php"
+        },
+        "date": "2026-12-01T19:09:14Z",
+        "eventType": "indexerQuery",
+        "id": 379738,
+        "indexerId": 11,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2020",
+          "elapsedTime": "15019",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demoni 1985",
+          "queryResults": "68",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "http://indexer.invalid:8940"
+        },
+        "date": "2026-12-01T19:09:01Z",
+        "eventType": "indexerQuery",
+        "id": 379737,
+        "indexerId": 32,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2020,2040,2060,2030,2045",
+          "elapsedTime": "20103",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demons 1985",
+          "queryResults": "23",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://apibay.org/q.php"
+        },
+        "date": "2026-12-01T19:08:54Z",
+        "eventType": "indexerQuery",
+        "id": 379736,
+        "indexerId": 11,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2020",
+          "elapsedTime": "12032",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demons 1985",
+          "queryResults": "29",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "http://indexer.invalid:8940"
+        },
+        "date": "2026-12-01T19:08:46Z",
+        "eventType": "indexerQuery",
+        "id": 379735,
+        "indexerId": 32,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2070,2040,2060,2020,2045",
+          "elapsedTime": "477",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demoni 1985",
+          "queryResults": "4",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T19:08:37Z",
+        "eventType": "indexerQuery",
+        "id": 379734,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "246",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demoni 1985",
+          "queryResults": "5",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://kkickass.com/usearch/Demoni%201985/"
+        },
+        "date": "2026-12-01T19:08:36Z",
+        "eventType": "indexerQuery",
+        "id": 379733,
+        "indexerId": 17,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2040,2030,2045,2070,2010,2060,2020",
+          "elapsedTime": "149",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demoni 1985",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-01T19:08:36Z",
+        "eventType": "indexerQuery",
+        "id": 379732,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "85",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demoni 1985",
+          "queryResults": "0",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T19:08:36Z",
+        "eventType": "indexerQuery",
+        "id": 379731,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "114",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demoni 1985",
+          "queryResults": "8",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://www.torrentdownload.info/searchd"
+        },
+        "date": "2026-12-01T19:08:36Z",
+        "eventType": "indexerQuery",
+        "id": 379730,
+        "indexerId": 9,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2070,2040,2060,2020,2045",
+          "elapsedTime": "827",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demons 1985",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379728,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "854",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "62",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://ninjacentral.co.za/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379726,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2040,2030,2045,2070,2010,2060,2020",
+          "elapsedTime": "940",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demons 1985",
+          "queryResults": "11",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379725,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "897",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "46",
+          "queryType": "movie",
+          "source": "Radarr",
+          "tmdbId": "14029",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379724,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "925",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demons 1985",
+          "queryResults": "5",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379727,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "1044",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demons 1985",
+          "queryResults": "50",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://www.torrentdownload.info/searchd"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379723,
+        "indexerId": 9,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2020,2030,2040,2045,2050,2060",
+          "elapsedTime": "790",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "24",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379722,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "677",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Demons 1985",
+          "queryResults": "45",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://kkickass.com/usearch/Demons%201985/"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379721,
+        "indexerId": 17,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2080,2010,2040,2020,2030,2045",
+          "elapsedTime": "806",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "24",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379720,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2030,2040,2020,2045,2050,2060",
+          "elapsedTime": "372",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "250",
+          "offset": "0",
+          "query": "",
+          "queryResults": "89",
+          "queryType": "movie",
+          "source": "Radarr",
+          "tmdbId": "14029",
+          "url": "https://treasure-maps.com/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379729,
+        "indexerId": 33,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "557",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "20",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://www.nzbnoob.com/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379719,
+        "indexerId": 29,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2030,2040,2045",
+          "elapsedTime": "410",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "29",
+          "queryType": "movie",
+          "source": "Radarr",
+          "tmdbId": "14029",
+          "url": "https://therarbg.com/api/torznab/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379718,
+        "indexerId": 23,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "443",
+          "host": "unarr",
+          "imdbId": "tt0089013",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "13",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T19:08:35Z",
+        "eventType": "indexerQuery",
+        "id": 379717,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "109",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Call of Cthulhu 2006",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T18:59:46Z",
+        "eventType": "indexerQuery",
+        "id": 379716,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2020,2040,2060,2030,2045",
+          "elapsedTime": "20005",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Call of Cthulhu 2006",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://apibay.org/q.php"
+        },
+        "date": "2026-12-01T18:59:26Z",
+        "eventType": "indexerQuery",
+        "id": 379715,
+        "indexerId": 11,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2020",
+          "elapsedTime": "12100",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Call of Cthulhu 2006",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "http://indexer.invalid:8940"
+        },
+        "date": "2026-12-01T18:59:18Z",
+        "eventType": "indexerQuery",
+        "id": 379714,
+        "indexerId": 32,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "79",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Call of Cthulhu 2006",
+          "queryResults": "0",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T18:59:09Z",
+        "eventType": "indexerQuery",
+        "id": 379713,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "123",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Call of Cthulhu 2006",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://www.nzbnoob.com/api"
+        },
+        "date": "2026-12-01T18:59:08Z",
+        "eventType": "indexerQuery",
+        "id": 379712,
+        "indexerId": 29,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "1568",
+          "host": "unarr",
+          "imdbId": "tt0478988",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "5",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://ninjacentral.co.za/api"
+        },
+        "date": "2026-12-01T18:59:08Z",
+        "eventType": "indexerQuery",
+        "id": 379710,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "1174",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Call of Cthulhu 2006",
+          "queryResults": "0",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://kkickass.com/usearch/Call%20of%20Cthulhu%202006/"
+        },
+        "date": "2026-12-01T18:59:08Z",
+        "eventType": "indexerQuery",
+        "id": 379708,
+        "indexerId": 17,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2030,2040,2020,2045,2050,2060",
+          "elapsedTime": "1123",
+          "host": "unarr",
+          "imdbId": "tt0478988",
+          "limit": "250",
+          "offset": "0",
+          "query": "",
+          "queryResults": "5",
+          "queryType": "movie",
+          "source": "Radarr",
+          "tmdbId": "20981",
+          "url": "https://treasure-maps.com/api"
+        },
+        "date": "2026-12-01T18:59:08Z",
+        "eventType": "indexerQuery",
+        "id": 379707,
+        "indexerId": 33,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2080,2010,2040,2020,2030,2045",
+          "elapsedTime": "942",
+          "host": "unarr",
+          "imdbId": "tt0478988",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "4",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T18:59:08Z",
+        "eventType": "indexerQuery",
+        "id": 379711,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "969",
+          "host": "unarr",
+          "imdbId": "tt0478988",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "9",
+          "queryType": "movie",
+          "source": "Radarr",
+          "tmdbId": "20981",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T18:59:08Z",
+        "eventType": "indexerQuery",
+        "id": 379709,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2070,2040,2060,2020,2045",
+          "elapsedTime": "617",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Call of Cthulhu 2006",
+          "queryResults": "0",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T18:59:08Z",
+        "eventType": "indexerQuery",
+        "id": 379705,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2040,2030,2045,2070,2010,2060,2020",
+          "elapsedTime": "989",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Call of Cthulhu 2006",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-01T18:59:08Z",
+        "eventType": "indexerQuery",
+        "id": 379704,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2070,2010,2040,2020,2030,2045",
+          "elapsedTime": "874",
+          "host": "unarr",
+          "imdbId": "tt0478988",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "7",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://www.miatrix.com/api"
+        },
+        "date": "2026-12-01T18:59:08Z",
+        "eventType": "indexerQuery",
+        "id": 379706,
+        "indexerId": 25,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "515",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "Call of Cthulhu 2006",
+          "queryResults": "3",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://www.torrentdownload.info/searchd"
+        },
+        "date": "2026-12-01T18:59:08Z",
+        "eventType": "indexerQuery",
+        "id": 379703,
+        "indexerId": 9,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "559",
+          "host": "unarr",
+          "imdbId": "tt0478988",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "0",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://www.nzbnoob.com/api"
+        },
+        "date": "2026-12-01T18:59:07Z",
+        "eventType": "indexerQuery",
+        "id": 379702,
+        "indexerId": 29,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "195",
+          "host": "unarr",
+          "imdbId": "tt0478988",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "0",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T18:59:07Z",
+        "eventType": "indexerQuery",
+        "id": 379700,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2020,2030,2040,2045,2050,2060",
+          "elapsedTime": "180",
+          "host": "unarr",
+          "imdbId": "tt0478988",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "2",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T18:59:07Z",
+        "eventType": "indexerQuery",
+        "id": 379699,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2030,2040,2045",
+          "elapsedTime": "370",
+          "host": "unarr",
+          "imdbId": "tt0478988",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "6",
+          "queryType": "movie",
+          "source": "Radarr",
+          "tmdbId": "20981",
+          "url": "https://therarbg.com/api/torznab/api"
+        },
+        "date": "2026-12-01T18:59:07Z",
+        "eventType": "indexerQuery",
+        "id": 379701,
+        "indexerId": 23,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "113",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T18:38:07Z",
+        "eventType": "indexerRss",
+        "id": 379698,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2070,2040,2060,2020,2045",
+          "elapsedTime": "1050",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "15",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T18:38:07Z",
+        "eventType": "indexerRss",
+        "id": 379697,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "1162",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://ninjacentral.co.za/api"
+        },
+        "date": "2026-12-01T18:38:07Z",
+        "eventType": "indexerRss",
+        "id": 379696,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2020,2030,2040,2045,2050,2060",
+          "elapsedTime": "1006",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T18:38:06Z",
+        "eventType": "indexerRss",
+        "id": 379694,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2040,2030,2045,2070,2010,2060,2020",
+          "elapsedTime": "1031",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "56",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-01T18:38:06Z",
+        "eventType": "indexerRss",
+        "id": 379693,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "907",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T18:38:06Z",
+        "eventType": "indexerRss",
+        "id": 379692,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "693",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T18:38:06Z",
+        "eventType": "indexerRss",
+        "id": 379695,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2070,2010,2040,2020,2030,2045",
+          "elapsedTime": "407",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://www.miatrix.com/api"
+        },
+        "date": "2026-12-01T18:38:06Z",
+        "eventType": "indexerRss",
+        "id": 379691,
+        "indexerId": 25,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "322",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T18:38:06Z",
+        "eventType": "indexerRss",
+        "id": 379690,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2080,2010,2040,2020,2030,2045",
+          "elapsedTime": "383",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T18:38:06Z",
+        "eventType": "indexerRss",
+        "id": 379689,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "214",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "67",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://www.torrentdownload.info/"
+        },
+        "date": "2026-12-01T18:38:05Z",
+        "eventType": "indexerRss",
+        "id": 379688,
+        "indexerId": 9,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2020,2040,2060,2030,2045",
+          "elapsedTime": "260",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://apibay.org/precompiled/data_top100_recent.json"
+        },
+        "date": "2026-12-01T18:38:05Z",
+        "eventType": "indexerRss",
+        "id": 379687,
+        "indexerId": 11,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "303",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://kkickass.com/new/"
+        },
+        "date": "2026-12-01T18:38:05Z",
+        "eventType": "indexerRss",
+        "id": 379686,
+        "indexerId": 17,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2020",
+          "elapsedTime": "202",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "http://indexer.invalid:8940"
+        },
+        "date": "2026-12-01T18:38:05Z",
+        "eventType": "indexerRss",
+        "id": 379685,
+        "indexerId": 32,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5050,5030,5045,5020,5070",
+          "elapsedTime": "126",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T18:21:52Z",
+        "eventType": "indexerRss",
+        "id": 379684,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "211",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T18:21:52Z",
+        "eventType": "indexerRss",
+        "id": 379683,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "92",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T18:21:52Z",
+        "eventType": "indexerRss",
+        "id": 379682,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "91",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://ninjacentral.co.za/api"
+        },
+        "date": "2026-12-01T18:21:52Z",
+        "eventType": "indexerRss",
+        "id": 379681,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "1938",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T18:21:52Z",
+        "eventType": "indexerRss",
+        "id": 379680,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5030",
+          "elapsedTime": "766",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "15",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T18:21:51Z",
+        "eventType": "indexerRss",
+        "id": 379679,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "1180",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T18:21:51Z",
+        "eventType": "indexerRss",
+        "id": 379677,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5010,5070",
+          "elapsedTime": "930",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://www.miatrix.com/api"
+        },
+        "date": "2026-12-01T18:21:51Z",
+        "eventType": "indexerRss",
+        "id": 379676,
+        "indexerId": 25,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5050,5030,5045,5020,5070",
+          "elapsedTime": "726",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T18:21:51Z",
+        "eventType": "indexerRss",
+        "id": 379675,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5030,5045,5020,5050,5070",
+          "elapsedTime": "658",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "80",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-01T18:21:51Z",
+        "eventType": "indexerRss",
+        "id": 379674,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5070",
+          "elapsedTime": "496",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T18:21:51Z",
+        "eventType": "indexerRss",
+        "id": 379678,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5050,5070",
+          "elapsedTime": "293",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "67",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://www.torrentdownload.info/"
+        },
+        "date": "2026-12-01T18:21:51Z",
+        "eventType": "indexerRss",
+        "id": 379673,
+        "indexerId": 9,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "427",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T18:21:51Z",
+        "eventType": "indexerRss",
+        "id": 379672,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "386",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://ninjacentral.co.za/api"
+        },
+        "date": "2026-12-01T18:21:51Z",
+        "eventType": "indexerRss",
+        "id": 379671,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000",
+          "elapsedTime": "311",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://kkickass.com/new/"
+        },
+        "date": "2026-12-01T18:21:51Z",
+        "eventType": "indexerRss",
+        "id": 379670,
+        "indexerId": 17,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5050,5040,5045",
+          "elapsedTime": "210",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://apibay.org/precompiled/data_top100_recent.json"
+        },
+        "date": "2026-12-01T18:21:50Z",
+        "eventType": "indexerRss",
+        "id": 379669,
+        "indexerId": 11,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040",
+          "elapsedTime": "131",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "http://indexer.invalid:8940"
+        },
+        "date": "2026-12-01T18:21:50Z",
+        "eventType": "indexerRss",
+        "id": 379668,
+        "indexerId": 32,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000",
+          "elapsedTime": "1211",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "music",
+          "source": "Lidarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T18:10:24Z",
+        "eventType": "indexerRss",
+        "id": 379667,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3010",
+          "elapsedTime": "853",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "15",
+          "queryType": "music",
+          "source": "Lidarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T18:09:37Z",
+        "eventType": "indexerRss",
+        "id": 379665,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3040,3010,3050",
+          "elapsedTime": "703",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Lidarr",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T18:09:37Z",
+        "eventType": "indexerRss",
+        "id": 379664,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3010,3030,3040",
+          "elapsedTime": "876",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Lidarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T18:09:37Z",
+        "eventType": "indexerRss",
+        "id": 379666,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3010,3040,3030,3050",
+          "elapsedTime": "813",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "83",
+          "queryType": "music",
+          "source": "Lidarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-01T18:09:37Z",
+        "eventType": "indexerRss",
+        "id": 379662,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3060,3040,3010,3050",
+          "elapsedTime": "420",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Lidarr",
+          "url": "https://www.miatrix.com/api"
+        },
+        "date": "2026-12-01T18:09:37Z",
+        "eventType": "indexerRss",
+        "id": 379663,
+        "indexerId": 25,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3040,3010,3050",
+          "elapsedTime": "217",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Lidarr",
+          "url": "https://ninjacentral.co.za/api"
+        },
+        "date": "2026-12-01T18:09:36Z",
+        "eventType": "indexerRss",
+        "id": 379661,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3040,3010,3050",
+          "elapsedTime": "260",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Lidarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T18:09:36Z",
+        "eventType": "indexerRss",
+        "id": 379660,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3040,3010,3050",
+          "elapsedTime": "269",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Lidarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T18:09:36Z",
+        "eventType": "indexerRss",
+        "id": 379659,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3040,3010",
+          "elapsedTime": "295",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "67",
+          "queryType": "music",
+          "source": "Lidarr",
+          "url": "https://www.torrentdownload.info/"
+        },
+        "date": "2026-12-01T18:09:36Z",
+        "eventType": "indexerRss",
+        "id": 379658,
+        "indexerId": 9,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3040,3050",
+          "elapsedTime": "220",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "music",
+          "source": "Lidarr",
+          "url": "https://apibay.org/precompiled/data_top100_recent.json"
+        },
+        "date": "2026-12-01T18:09:36Z",
+        "eventType": "indexerRss",
+        "id": 379657,
+        "indexerId": 11,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3010,3030,3040",
+          "elapsedTime": "16",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Lidarr",
+          "url": "http://indexer.invalid:8940"
+        },
+        "date": "2026-12-01T18:09:36Z",
+        "eventType": "indexerRss",
+        "id": 379656,
+        "indexerId": 32,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "1609",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "200",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T17:21:25Z",
+        "eventType": "indexerRss",
+        "id": 379655,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "243",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "200",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T17:21:24Z",
+        "eventType": "indexerRss",
+        "id": 379654,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "1401",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T17:21:23Z",
+        "eventType": "indexerRss",
+        "id": 379653,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "433",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T17:21:22Z",
+        "eventType": "indexerRss",
+        "id": 379652,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5050,5030,5045,5020,5070",
+          "elapsedTime": "128",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T17:21:22Z",
+        "eventType": "indexerRss",
+        "id": 379651,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "252",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://ninjacentral.co.za/api"
+        },
+        "date": "2026-12-01T17:21:22Z",
+        "eventType": "indexerRss",
+        "id": 379650,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "93",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T17:21:22Z",
+        "eventType": "indexerRss",
+        "id": 379649,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5030",
+          "elapsedTime": "524",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "15",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T17:21:21Z",
+        "eventType": "indexerRss",
+        "id": 379647,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5010,5070",
+          "elapsedTime": "704",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://www.miatrix.com/api"
+        },
+        "date": "2026-12-01T17:21:21Z",
+        "eventType": "indexerRss",
+        "id": 379645,
+        "indexerId": 25,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5050,5030,5045,5020,5070",
+          "elapsedTime": "508",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T17:21:21Z",
+        "eventType": "indexerRss",
+        "id": 379646,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5070",
+          "elapsedTime": "520",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T17:21:21Z",
+        "eventType": "indexerRss",
+        "id": 379644,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5030,5045,5020,5050,5070",
+          "elapsedTime": "543",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "84",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-01T17:21:21Z",
+        "eventType": "indexerRss",
+        "id": 379648,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "733",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T17:21:21Z",
+        "eventType": "indexerRss",
+        "id": 379643,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "482",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T17:21:20Z",
+        "eventType": "indexerRss",
+        "id": 379641,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "449",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://ninjacentral.co.za/api"
+        },
+        "date": "2026-12-01T17:21:20Z",
+        "eventType": "indexerRss",
+        "id": 379642,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "270",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T17:21:20Z",
+        "eventType": "indexerRss",
+        "id": 379640,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5050,5070",
+          "elapsedTime": "381",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "67",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://www.torrentdownload.info/"
+        },
+        "date": "2026-12-01T17:21:20Z",
+        "eventType": "indexerRss",
+        "id": 379639,
+        "indexerId": 9,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000",
+          "elapsedTime": "190",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://kkickass.com/new/"
+        },
+        "date": "2026-12-01T17:21:20Z",
+        "eventType": "indexerRss",
+        "id": 379638,
+        "indexerId": 17,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5050,5040,5045",
+          "elapsedTime": "138",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://apibay.org/precompiled/data_top100_recent.json"
+        },
+        "date": "2026-12-01T17:21:20Z",
+        "eventType": "indexerRss",
+        "id": 379637,
+        "indexerId": 11,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040",
+          "elapsedTime": "76",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "http://indexer.invalid:8940"
+        },
+        "date": "2026-12-01T17:21:20Z",
+        "eventType": "indexerRss",
+        "id": 379636,
+        "indexerId": 32,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "154",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T16:57:36Z",
+        "eventType": "indexerRss",
+        "id": 379635,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2070,2040,2060,2020,2045",
+          "elapsedTime": "1401",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "15",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T16:57:07Z",
+        "eventType": "indexerRss",
+        "id": 379634,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2020,2030,2040,2045,2050,2060",
+          "elapsedTime": "1234",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T16:57:06Z",
+        "eventType": "indexerRss",
+        "id": 379631,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2040,2030,2045,2070,2010,2060,2020",
+          "elapsedTime": "809",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "51",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-01T16:57:06Z",
+        "eventType": "indexerRss",
+        "id": 379630,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2070,2010,2040,2020,2030,2045",
+          "elapsedTime": "719",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://www.miatrix.com/api"
+        },
+        "date": "2026-12-01T16:57:06Z",
+        "eventType": "indexerRss",
+        "id": 379632,
+        "indexerId": 25,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "536",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T16:57:06Z",
+        "eventType": "indexerRss",
+        "id": 379629,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2080,2010,2040,2020,2030,2045",
+          "elapsedTime": "473",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T16:57:05Z",
+        "eventType": "indexerRss",
+        "id": 379628,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "390",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://ninjacentral.co.za/api"
+        },
+        "date": "2026-12-01T16:57:05Z",
+        "eventType": "indexerRss",
+        "id": 379627,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "307",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T16:57:05Z",
+        "eventType": "indexerRss",
+        "id": 379633,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "165",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://kkickass.com/new/"
+        },
+        "date": "2026-12-01T16:57:05Z",
+        "eventType": "indexerRss",
+        "id": 379626,
+        "indexerId": 17,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "417",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "67",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://www.torrentdownload.info/"
+        },
+        "date": "2026-12-01T16:57:05Z",
+        "eventType": "indexerRss",
+        "id": 379625,
+        "indexerId": 9,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2020,2040,2060,2030,2045",
+          "elapsedTime": "253",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://apibay.org/precompiled/data_top100_recent.json"
+        },
+        "date": "2026-12-01T16:57:05Z",
+        "eventType": "indexerRss",
+        "id": 379624,
+        "indexerId": 11,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2010,2020",
+          "elapsedTime": "162",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "http://indexer.invalid:8940"
+        },
+        "date": "2026-12-01T16:57:05Z",
+        "eventType": "indexerRss",
+        "id": 379623,
+        "indexerId": 32,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "1693",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "300",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T16:20:57Z",
+        "eventType": "indexerRss",
+        "id": 379622,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "212",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "300",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T16:20:56Z",
+        "eventType": "indexerRss",
+        "id": 379621,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5030,5045,5020,5050,5070",
+          "elapsedTime": "6390",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "86",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-01T16:20:56Z",
+        "eventType": "indexerRss",
+        "id": 379620,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "1474",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "200",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T16:20:55Z",
+        "eventType": "indexerRss",
+        "id": 379619,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "217",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "200",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T16:20:54Z",
+        "eventType": "indexerRss",
+        "id": 379618,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "243",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T16:20:52Z",
+        "eventType": "indexerRss",
+        "id": 379616,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "124",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T16:20:52Z",
+        "eventType": "indexerRss",
+        "id": 379617,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "107",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T16:20:52Z",
+        "eventType": "indexerRss",
+        "id": 379615,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5030",
+          "elapsedTime": "669",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "15",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T16:20:51Z",
+        "eventType": "indexerRss",
+        "id": 379614,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5010,5070",
+          "elapsedTime": "576",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://www.miatrix.com/api"
+        },
+        "date": "2026-12-01T16:20:51Z",
+        "eventType": "indexerRss",
+        "id": 379612,
+        "indexerId": 25,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "521",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T16:20:51Z",
+        "eventType": "indexerRss",
+        "id": 379611,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "398",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T16:20:51Z",
+        "eventType": "indexerRss",
+        "id": 379613,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5050,5070",
+          "elapsedTime": "417",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "67",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://www.torrentdownload.info/"
+        },
+        "date": "2026-12-01T16:20:51Z",
+        "eventType": "indexerRss",
+        "id": 379610,
+        "indexerId": 9,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5070",
+          "elapsedTime": "457",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T16:20:50Z",
+        "eventType": "indexerRss",
+        "id": 379609,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5050,5030,5045,5020,5070",
+          "elapsedTime": "245",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T16:20:50Z",
+        "eventType": "indexerRss",
+        "id": 379608,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "217",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://ninjacentral.co.za/api"
+        },
+        "date": "2026-12-01T16:20:50Z",
+        "eventType": "indexerRss",
+        "id": 379607,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "204",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T16:20:50Z",
+        "eventType": "indexerRss",
+        "id": 379606,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5050,5040,5045",
+          "elapsedTime": "106",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://apibay.org/precompiled/data_top100_recent.json"
+        },
+        "date": "2026-12-01T16:20:50Z",
+        "eventType": "indexerRss",
+        "id": 379605,
+        "indexerId": 11,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000",
+          "elapsedTime": "255",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://kkickass.com/new/"
+        },
+        "date": "2026-12-01T16:20:50Z",
+        "eventType": "indexerRss",
+        "id": 379604,
+        "indexerId": 17,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040",
+          "elapsedTime": "7",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "http://indexer.invalid:8940"
+        },
+        "date": "2026-12-01T16:20:50Z",
+        "eventType": "indexerRss",
+        "id": 379603,
+        "indexerId": 32,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000",
+          "elapsedTime": "150",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "music",
+          "source": "Lidarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T16:19:02Z",
+        "eventType": "indexerRss",
+        "id": 379602,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3010",
+          "elapsedTime": "963",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "15",
+          "queryType": "music",
+          "source": "Lidarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T16:18:29Z",
+        "eventType": "indexerRss",
+        "id": 379600,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3040,3010,3050",
+          "elapsedTime": "874",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Lidarr",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T16:18:29Z",
+        "eventType": "indexerRss",
+        "id": 379599,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3040,3010,3050",
+          "elapsedTime": "657",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Lidarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T16:18:29Z",
+        "eventType": "indexerRss",
+        "id": 379598,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3010,3040,3030,3050",
+          "elapsedTime": "986",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "84",
+          "queryType": "music",
+          "source": "Lidarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-01T16:18:29Z",
+        "eventType": "indexerRss",
+        "id": 379601,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3060,3040,3010,3050",
+          "elapsedTime": "689",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Lidarr",
+          "url": "https://www.miatrix.com/api"
+        },
+        "date": "2026-12-01T16:18:29Z",
+        "eventType": "indexerRss",
+        "id": 379597,
+        "indexerId": 25,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3010,3030,3040",
+          "elapsedTime": "641",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Lidarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T16:18:29Z",
+        "eventType": "indexerRss",
+        "id": 379596,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3040,3010,3050",
+          "elapsedTime": "256",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Lidarr",
+          "url": "https://ninjacentral.co.za/api"
+        },
+        "date": "2026-12-01T16:18:29Z",
+        "eventType": "indexerRss",
+        "id": 379595,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3040,3010,3050",
+          "elapsedTime": "337",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Lidarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T16:18:29Z",
+        "eventType": "indexerRss",
+        "id": 379594,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3040,3010",
+          "elapsedTime": "388",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "67",
+          "queryType": "music",
+          "source": "Lidarr",
+          "url": "https://www.torrentdownload.info/"
+        },
+        "date": "2026-12-01T16:18:29Z",
+        "eventType": "indexerRss",
+        "id": 379593,
+        "indexerId": 9,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3040,3050",
+          "elapsedTime": "308",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "music",
+          "source": "Lidarr",
+          "url": "https://apibay.org/precompiled/data_top100_recent.json"
+        },
+        "date": "2026-12-01T16:18:29Z",
+        "eventType": "indexerRss",
+        "id": 379592,
+        "indexerId": 11,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3010,3030,3040",
+          "elapsedTime": "85",
+          "host": "lidarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Lidarr",
+          "url": "http://indexer.invalid:8940"
+        },
+        "date": "2026-12-01T16:18:28Z",
+        "eventType": "indexerRss",
+        "id": 379591,
+        "indexerId": 32,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "1557",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "400",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T15:20:29Z",
+        "eventType": "indexerRss",
+        "id": 379590,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "1589",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "300",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T15:20:27Z",
+        "eventType": "indexerRss",
+        "id": 379589,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "2092",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "200",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T15:20:25Z",
+        "eventType": "indexerRss",
+        "id": 379588,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "232",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "200",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T15:20:24Z",
+        "eventType": "indexerRss",
+        "id": 379586,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "123",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "200",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T15:20:24Z",
+        "eventType": "indexerRss",
+        "id": 379585,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5050,5030,5045,5020,5070",
+          "elapsedTime": "107",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "200",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T15:20:23Z",
+        "eventType": "indexerRss",
+        "id": 379587,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "230",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T15:20:21Z",
+        "eventType": "indexerRss",
+        "id": 379584,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "135",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T15:20:21Z",
+        "eventType": "indexerRss",
+        "id": 379583,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "142",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T15:20:21Z",
+        "eventType": "indexerRss",
+        "id": 379582,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5050,5030,5045,5020,5070",
+          "elapsedTime": "92",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "100",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T15:20:21Z",
+        "eventType": "indexerRss",
+        "id": 379581,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "1212",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T15:20:21Z",
+        "eventType": "indexerRss",
+        "id": 379579,
+        "indexerId": 24,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5030",
+          "elapsedTime": "811",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "15",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T15:20:21Z",
+        "eventType": "indexerRss",
+        "id": 379578,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "1083",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://ninjacentral.co.za/api"
+        },
+        "date": "2026-12-01T15:20:21Z",
+        "eventType": "indexerRss",
+        "id": 379580,
+        "indexerId": 26,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5030,5045,5020,5050,5070",
+          "elapsedTime": "1287",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "88",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-01T15:20:21Z",
+        "eventType": "indexerRss",
+        "id": 379576,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5030,5040,5045,5050,5070",
+          "elapsedTime": "962",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbgeek.info/api"
+        },
+        "date": "2026-12-01T15:20:21Z",
+        "eventType": "indexerRss",
+        "id": 379577,
+        "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5010,5070",
+          "elapsedTime": "575",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://www.miatrix.com/api"
+        },
+        "date": "2026-12-01T15:20:20Z",
+        "eventType": "indexerRss",
+        "id": 379574,
+        "indexerId": 25,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040,5050,5030,5045,5070",
+          "elapsedTime": "154",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T15:20:20Z",
+        "eventType": "indexerRss",
+        "id": 379573,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5040,5050,5030,5045,5020,5070",
+          "elapsedTime": "315",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "https://www.usenet-crawler.com/api"
+        },
+        "date": "2026-12-01T15:20:20Z",
+        "eventType": "indexerRss",
+        "id": 379572,
+        "indexerId": 28,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5070",
+          "elapsedTime": "278",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T15:20:20Z",
+        "eventType": "indexerRss",
+        "id": 379575,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000",
+          "elapsedTime": "204",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://kkickass.com/new/"
+        },
+        "date": "2026-12-01T15:20:20Z",
+        "eventType": "indexerRss",
+        "id": 379570,
+        "indexerId": 17,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5050,5070",
+          "elapsedTime": "137",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "70",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://www.torrentdownload.info/"
+        },
+        "date": "2026-12-01T15:20:20Z",
+        "eventType": "indexerRss",
+        "id": 379569,
+        "indexerId": 9,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5020,5040",
+          "elapsedTime": "160",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "1",
+          "queryType": "search",
+          "source": "Sonarr",
+          "url": "http://indexer.invalid:8940"
+        },
+        "date": "2026-12-01T15:20:20Z",
+        "eventType": "indexerRss",
+        "id": 379571,
+        "indexerId": 32,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "5000,5050,5040,5045",
+          "elapsedTime": "239",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "tvsearch",
+          "source": "Sonarr",
+          "url": "https://apibay.org/precompiled/data_top100_recent.json"
+        },
+        "date": "2026-12-01T15:20:20Z",
+        "eventType": "indexerRss",
+        "id": 379568,
+        "indexerId": 11,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
+          "elapsedTime": "144",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://uindex.org/search.php"
+        },
+        "date": "2026-12-01T15:16:59Z",
+        "eventType": "indexerRss",
+        "id": 379567,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2020,2040,2060,2030,2045",
+          "elapsedTime": "13630",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "50",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://apibay.org/precompiled/data_top100_recent.json"
+        },
+        "date": "2026-12-01T15:16:43Z",
+        "eventType": "indexerRss",
+        "id": 379566,
+        "indexerId": 11,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2070,2040,2060,2020,2045",
+          "elapsedTime": "1342",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "15",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://ilcorsaroblu.org/index.php"
+        },
+        "date": "2026-12-01T15:16:32Z",
+        "eventType": "indexerRss",
+        "id": 379565,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2080,2010,2040,2020,2030,2045",
+          "elapsedTime": "1129",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.nzbplanet.net/api"
+        },
+        "date": "2026-12-01T15:16:32Z",
+        "eventType": "indexerRss",
+        "id": 379564,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2070,2010,2040,2020,2030,2045",
+          "elapsedTime": "979",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://www.miatrix.com/api"
+        },
+        "date": "2026-12-01T15:16:31Z",
+        "eventType": "indexerRss",
+        "id": 379563,
+        "indexerId": 25,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "694",
+          "host": "unarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-12-01T15:16:31Z",
+        "eventType": "indexerRss",
+        "id": 379561,
+        "indexerId": 24,
+        "successful": true
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 21192
+  },
+  "recordedAt": "2026-12-03T06:18:24Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending"
+  },
+  "status": 200
+}

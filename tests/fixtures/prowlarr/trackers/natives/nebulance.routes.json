@@ -1,0 +1,65 @@
+{
+ "_comment": "The mock trackers of the nebulance family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "nebulance.io",
+   "path": "/torrents.php",
+   "query": {
+    "action": "download"
+   },
+   "torrent": true
+  },
+  {
+   "host": "nebulance.io",
+   "path": "/api.php",
+   "query": {
+    "api_key": "fixture-nbl-key",
+    "release": "2026.11.30"
+   },
+   "file": "natives/nebulance/daily.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "nebulance.io",
+   "path": "/api.php",
+   "query": {
+    "api_key": "fixture-nbl-key",
+    "tvmaze": "79043"
+   },
+   "file": "natives/nebulance/tvmaze.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "nebulance.io",
+   "path": "/api.php",
+   "query": {
+    "api_key": "fixture-nbl-key",
+    "release": "The Pitt",
+    "season": "1",
+    "episode": "2"
+   },
+   "file": "natives/nebulance/episode.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "nebulance.io",
+   "path": "/api.php",
+   "query": {
+    "api_key": "fixture-nbl-key",
+    "release": "nomatch"
+   },
+   "file": "natives/nebulance/error.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "nebulance.io",
+   "path": "/api.php",
+   "query": {
+    "api_key": "fixture-nbl-key"
+   },
+   "file": "natives/nebulance/browse.json",
+   "contentType": "application/json"
+  }
+ ],
+ "protected": []
+}

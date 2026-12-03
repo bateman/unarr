@@ -1,0 +1,301 @@
+{
+ "_comment": "The mock trackers of the gazelle family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "alpharatio.cc",
+   "method": "POST",
+   "path": "/login.php",
+   "form": {
+    "username": "fixture",
+    "password": "fixture",
+    "keeplogged": "1"
+   },
+   "status": 200,
+   "contentType": "application/json",
+   "setCookies": [
+    "session=mock-alpharatio; path=/; HttpOnly"
+   ]
+  },
+  {
+   "host": "alpharatio.cc",
+   "method": "POST",
+   "path": "/login.php",
+   "status": 200,
+   "file": "natives/alpharatio/login-failed.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "alpharatio.cc",
+   "path": "/ajax.php",
+   "query": {
+    "searchstr": "The Pitt S01E02"
+   },
+   "cookies": {
+    "session": "mock-alpharatio"
+   },
+   "file": "natives/alpharatio/tv.json",
+   "contentType": "application/json; charset=utf-8"
+  },
+  {
+   "host": "alpharatio.cc",
+   "path": "/ajax.php",
+   "query": {
+    "searchstr": "Nightmare Alley"
+   },
+   "cookies": {
+    "session": "mock-alpharatio"
+   },
+   "file": "natives/alpharatio/movie.json",
+   "contentType": "application/json; charset=utf-8"
+  },
+  {
+   "host": "alpharatio.cc",
+   "path": "/ajax.php",
+   "query": {
+    "searchstr": "nomatch"
+   },
+   "cookies": {
+    "session": "mock-alpharatio"
+   },
+   "file": "natives/alpharatio/empty.json",
+   "contentType": "application/json; charset=utf-8"
+  },
+  {
+   "host": "alpharatio.cc",
+   "path": "/ajax.php",
+   "cookies": {
+    "session": "mock-alpharatio"
+   },
+   "file": "natives/alpharatio/browse.json",
+   "contentType": "application/json; charset=utf-8"
+  },
+  {
+   "host": "alpharatio.cc",
+   "path": "/ajax.php",
+   "status": 302,
+   "location": "login.php"
+  },
+  {
+   "host": "alpharatio.cc",
+   "path": "/torrents.php",
+   "query": {
+    "action": "download"
+   },
+   "cookies": {
+    "session": "mock-alpharatio"
+   },
+   "torrent": true
+  },
+  {
+   "host": "brokenstones.is",
+   "method": "POST",
+   "path": "/login.php",
+   "form": {
+    "username": "fixture",
+    "password": "fixture"
+   },
+   "status": 303,
+   "location": "/index.php",
+   "setCookies": [
+    "PHPSESSID=mock-brokenstones; path=/"
+   ]
+  },
+  {
+   "host": "brokenstones.is",
+   "path": "/ajax.php",
+   "query": {
+    "searchstr": "Final Cut Pro"
+   },
+   "cookies": {
+    "PHPSESSID": "mock-brokenstones"
+   },
+   "file": "natives/brokenstones/search.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "brokenstones.is",
+   "path": "/ajax.php",
+   "cookies": {
+    "PHPSESSID": "mock-brokenstones"
+   },
+   "file": "natives/brokenstones/browse.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "brokenstones.is",
+   "path": "/ajax.php",
+   "file": "natives/brokenstones/bad-credentials.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "brokenstones.is",
+   "path": "/torrents.php",
+   "query": {
+    "action": "download"
+   },
+   "cookies": {
+    "PHPSESSID": "mock-brokenstones"
+   },
+   "torrent": true
+  },
+  {
+   "host": "desigaane.rocks",
+   "method": "POST",
+   "path": "/login.php",
+   "form": {
+    "username": "fixture",
+    "password": "fixture"
+   },
+   "status": 200,
+   "setCookies": [
+    "session=mock-desigaane; path=/"
+   ]
+  },
+  {
+   "host": "desigaane.rocks",
+   "path": "/ajax.php",
+   "cookies": {
+    "session": "mock-desigaane"
+   },
+   "file": "natives/desigaane/browse.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "desigaane.rocks",
+   "path": "/ajax.php",
+   "status": 302,
+   "location": "login.php"
+  },
+  {
+   "host": "desigaane.rocks",
+   "path": "/torrents.php",
+   "query": {
+    "action": "download"
+   },
+   "cookies": {
+    "session": "mock-desigaane"
+   },
+   "torrent": true
+  },
+  {
+   "host": "dicmusic.com",
+   "path": "/ajax.php",
+   "query": {
+    "artistname": "Jay Chou"
+   },
+   "cookies": {
+    "session": "dic-cookie",
+    "keeplogged": "1"
+   },
+   "file": "natives/dicmusic/artist.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "dicmusic.com",
+   "path": "/ajax.php",
+   "cookies": {
+    "session": "dic-cookie",
+    "keeplogged": "1"
+   },
+   "file": "natives/dicmusic/browse.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "dicmusic.com",
+   "path": "/ajax.php",
+   "status": 302,
+   "location": "login.php"
+  },
+  {
+   "host": "dicmusic.com",
+   "path": "/torrents.php",
+   "query": {
+    "action": "download"
+   },
+   "cookies": {
+    "session": "dic-cookie",
+    "keeplogged": "1"
+   },
+   "torrent": true
+  },
+  {
+   "host": "greatposterwall.com",
+   "path": "/ajax.php",
+   "query": {
+    "searchstr": "tt7740496"
+   },
+   "cookies": {
+    "gpw": "gpw-cookie"
+   },
+   "file": "natives/greatposterwall/imdb.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "greatposterwall.com",
+   "path": "/ajax.php",
+   "cookies": {
+    "gpw": "gpw-cookie"
+   },
+   "file": "natives/greatposterwall/browse.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "greatposterwall.com",
+   "path": "/ajax.php",
+   "status": 302,
+   "location": "/login.php"
+  },
+  {
+   "host": "greatposterwall.com",
+   "path": "/torrents.php",
+   "query": {
+    "action": "download"
+   },
+   "cookies": {
+    "gpw": "gpw-cookie"
+   },
+   "torrent": true
+  },
+  {
+   "host": "secret-cinema.pw",
+   "method": "POST",
+   "path": "/login.php",
+   "form": {
+    "username": "fixture",
+    "password": "fixture"
+   },
+   "status": 302,
+   "location": "/index.php",
+   "setCookies": [
+    "session=mock-secretcinema; path=/"
+   ]
+  },
+  {
+   "host": "secret-cinema.pw",
+   "path": "/ajax.php",
+   "cookies": {
+    "session": "mock-secretcinema"
+   },
+   "file": "natives/secretcinema/browse.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "secret-cinema.pw",
+   "path": "/ajax.php",
+   "status": 302,
+   "location": "/login.php"
+  },
+  {
+   "host": "secret-cinema.pw",
+   "path": "/torrents.php",
+   "query": {
+    "action": "download"
+   },
+   "cookies": {
+    "session": "mock-secretcinema"
+   },
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

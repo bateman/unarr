@@ -1,0 +1,55 @@
+{
+ "TotalResults": "3",
+ "Page": "2",
+ "Movies": [
+  {
+   "GroupId": "148200",
+   "CategoryId": "2",
+   "Title": "A Short",
+   "Year": "2019",
+   "Cover": "not a link",
+   "Tags": [],
+   "ImdbId": "",
+   "Torrents": [
+    {
+     "Id": 452300,
+     "Quality": "High Definition",
+     "Source": "Blu-ray",
+     "Container": "MKV",
+     "Codec": "x264",
+     "Resolution": "720p",
+     "Scene": true,
+     "Size": "734003200",
+     "UploadTime": "2026-11-29 09:00:00",
+     "RemasterTitle": "",
+     "Snatched": "40",
+     "Seeders": "4",
+     "Leechers": "1",
+     "ReleaseName": "A.Short.2019.720p.WEB-DL-GRP",
+     "Checked": false,
+     "GoldenPopcorn": false,
+     "FreeleechType": "Half Leech"
+    },
+    {
+     "Id": 452301,
+     "Quality": "High Definition",
+     "Source": "Blu-ray",
+     "Container": "MKV",
+     "Codec": "x264",
+     "Resolution": "480p",
+     "Scene": false,
+     "Size": "734003200",
+     "UploadTime": "2026-11-29 08:00:00",
+     "RemasterTitle": "",
+     "Snatched": "40",
+     "Seeders": "2",
+     "Leechers": "0",
+     "ReleaseName": "A.Short.2019.DVDRip.x264-GRP",
+     "Checked": true,
+     "GoldenPopcorn": false,
+     "FreeleechType": "Neutral Leech"
+    }
+   ]
+  }
+ ]
+}

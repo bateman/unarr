@@ -1,0 +1,92 @@
+{
+ "_comment": "The mock trackers of the toloka family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "toloka.to",
+   "method": "POST",
+   "path": "/login.php",
+   "form": {
+    "username": "fixture",
+    "password": "fixture",
+    "autologin": "on",
+    "ssl": "on",
+    "redirect": "",
+    "login": "Вхід"
+   },
+   "status": 302,
+   "location": "/index.php",
+   "setCookies": [
+    "toloka_sid=mock-toloka; path=/"
+   ]
+  },
+  {
+   "host": "toloka.to",
+   "method": "POST",
+   "path": "/login.php",
+   "file": "natives/toloka/login-failed.html"
+  },
+  {
+   "host": "toloka.to",
+   "path": "/index.php",
+   "cookies": {
+    "toloka_sid": "mock-toloka"
+   },
+   "file": "natives/toloka/index.html"
+  },
+  {
+   "host": "toloka.to",
+   "path": "/tracker.php",
+   "query": {
+    "nm": "Nightmare Alley"
+   },
+   "cookies": {
+    "toloka_sid": "mock-toloka"
+   },
+   "file": "natives/toloka/search.html"
+  },
+  {
+   "host": "toloka.to",
+   "path": "/tracker.php",
+   "query": {
+    "nm": "The Pitt Сезон 1"
+   },
+   "cookies": {
+    "toloka_sid": "mock-toloka"
+   },
+   "file": "natives/toloka/tv.html"
+  },
+  {
+   "host": "toloka.to",
+   "path": "/tracker.php",
+   "query": {
+    "nm": "nomatch"
+   },
+   "cookies": {
+    "toloka_sid": "mock-toloka"
+   },
+   "file": "natives/toloka/empty.html"
+  },
+  {
+   "host": "toloka.to",
+   "path": "/tracker.php",
+   "cookies": {
+    "toloka_sid": "mock-toloka"
+   },
+   "file": "natives/toloka/tracker.html"
+  },
+  {
+   "host": "toloka.to",
+   "path": "/tracker.php",
+   "file": "natives/toloka/guest.html"
+  },
+  {
+   "host": "toloka.to",
+   "path": "/download.php",
+   "cookies": {
+    "toloka_sid": "mock-toloka"
+   },
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

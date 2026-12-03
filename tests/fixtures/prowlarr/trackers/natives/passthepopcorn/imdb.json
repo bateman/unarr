@@ -1,0 +1,58 @@
+{
+ "TotalResults": "1",
+ "Page": "1",
+ "Movies": [
+  {
+   "GroupId": "148131",
+   "CategoryId": "1",
+   "Title": "Nightmare Alley",
+   "Year": "2021",
+   "Cover": "https://ptpimg.me/cover.jpg",
+   "Tags": [
+    "drama",
+    "thriller"
+   ],
+   "ImdbId": "7740496",
+   "Torrents": [
+    {
+     "Id": 452135,
+     "Quality": "High Definition",
+     "Source": "Blu-ray",
+     "Container": "MKV",
+     "Codec": "x264",
+     "Resolution": "1080p",
+     "Scene": false,
+     "Size": "12884901888",
+     "UploadTime": "2026-11-30 12:13:42",
+     "RemasterTitle": "",
+     "Snatched": "40",
+     "Seeders": "26",
+     "Leechers": "2",
+     "ReleaseName": "Nightmare.Alley.2021.1080p.BluRay.DTS.x264-GRP",
+     "Checked": true,
+     "GoldenPopcorn": true,
+     "FreeleechType": null
+    },
+    {
+     "Id": 452136,
+     "Quality": "High Definition",
+     "Source": "Blu-ray",
+     "Container": "MKV",
+     "Codec": "x264",
+     "Resolution": "2160p",
+     "Scene": false,
+     "Size": "53687091200",
+     "UploadTime": "2026-11-30 13:13:42",
+     "RemasterTitle": "",
+     "Snatched": "40",
+     "Seeders": "10",
+     "Leechers": "0",
+     "ReleaseName": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-GRP",
+     "Checked": true,
+     "GoldenPopcorn": false,
+     "FreeleechType": "Freeleech"
+    }
+   ]
+  }
+ ]
+}

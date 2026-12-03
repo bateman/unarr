@@ -1,0 +1,569 @@
+{
+  "body": [
+    {
+      "age": 2,
+      "ageHours": 63.39946245452778,
+      "ageMinutes": 3803.967747771667,
+      "categories": [
+        {
+          "id": 7020,
+          "name": "Books/EBook",
+          "subCategories": []
+        },
+        {
+          "id": 100003,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/401/download?apikey=0123456789abcdef0123456789abcdef&link=REIvUDR5ZGpMQTZHRXFjM1B4TGtEMjVYNmJzaGJnU3JFem9HdGFkVjdXMHRYZXB3Y2dxNGc5RVZmR2s0V2dEVzRQaEYrcXA2a29YL3lrK3VWWTRoS1ArL24xTCtmbE1FcEJWOXdrVHFxYXRjOHV5S1RPQnhaQ28xVmd1ZzJIWmg&file=Dune+%26+Sons",
+      "fileName": "Dune & Sons.torrent",
+      "files": 2,
+      "grabs": 3,
+      "guid": "https://redacted.sh/torrents.php?id=16800&torrentid=3900001",
+      "imdbId": 0,
+      "indexer": "Redacted",
+      "indexerFlags": [],
+      "indexerId": 401,
+      "infoUrl": "https://redacted.sh/torrents.php?id=16800&torrentid=3900001",
+      "leechers": 1,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T14:46:40Z",
+      "seeders": 22,
+      "size": 5242880,
+      "sortTitle": "dune sons",
+      "title": "Dune & Sons",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 66.17724268733333,
+      "ageMinutes": 3970.63456125,
+      "categories": [
+        {
+          "id": 3000,
+          "name": "Audio",
+          "subCategories": [
+            {
+              "id": 3010,
+              "name": "Audio/MP3",
+              "subCategories": []
+            },
+            {
+              "id": 3020,
+              "name": "Audio/Video",
+              "subCategories": []
+            },
+            {
+              "id": 3030,
+              "name": "Audio/Audiobook",
+              "subCategories": []
+            },
+            {
+              "id": 3040,
+              "name": "Audio/Lossless",
+              "subCategories": []
+            },
+            {
+              "id": 3050,
+              "name": "Audio/Other",
+              "subCategories": []
+            },
+            {
+              "id": 3060,
+              "name": "Audio/Foreign",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100001,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/401/download?apikey=0123456789abcdef0123456789abcdef&link=RWpXYkVYY2dEREhvM09USGk3MjN0aFJtMlNNWFdPVFF1Rkx4MEVnNVZweEVZcjJKYzNMakN6cHRZTzZodkU4dzlsUjQ5U01KNkRxS2tQZVowVmFkemxhMGVJS2VGdFErdDhtS3ZIMWhuUjg9&file=Some+Course",
+      "fileName": "Some Course.torrent",
+      "files": 2,
+      "grabs": 3,
+      "guid": "https://redacted.sh/torrents.php?id=16801&torrentid=3900002",
+      "imdbId": 0,
+      "indexer": "Redacted",
+      "indexerFlags": [],
+      "indexerId": 401,
+      "infoUrl": "https://redacted.sh/torrents.php?id=16801&torrentid=3900002",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T12:00:00Z",
+      "seeders": 2,
+      "size": 1073741824,
+      "sortTitle": "some course",
+      "title": "Some Course",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 69.13418714897222,
+      "ageMinutes": 4148.05122894,
+      "categories": [
+        {
+          "id": 3000,
+          "name": "Audio",
+          "subCategories": [
+            {
+              "id": 3010,
+              "name": "Audio/MP3",
+              "subCategories": []
+            },
+            {
+              "id": 3020,
+              "name": "Audio/Video",
+              "subCategories": []
+            },
+            {
+              "id": 3030,
+              "name": "Audio/Audiobook",
+              "subCategories": []
+            },
+            {
+              "id": 3040,
+              "name": "Audio/Lossless",
+              "subCategories": []
+            },
+            {
+              "id": 3050,
+              "name": "Audio/Other",
+              "subCategories": []
+            },
+            {
+              "id": 3060,
+              "name": "Audio/Foreign",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100001,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/401/download?apikey=0123456789abcdef0123456789abcdef&link=SE1adk92NGNaWVlWaWIrVkkwY28rbUo3OVBBTldrL1JuRXo5Wm8rcXYxNmVBQlI3NEo4TGJLSTRweVBEUGJjZmE1WlN1MDU2aHd0MXVyLzJ5QnJFbHZiY2RYZWJHanZRRWw1SlZSeWJPSC9wd2RLNnMxT2hweGMvOUJER0QwT0E&file=Red+Hot+Chili+Peppers+-+Californication+(1999)+%5BAlbum%5D+%5BFLAC+Lossless+%2F+CD+%2F+Log+(100%25)+%2F+Cue%5D",
+      "fileName": "Red Hot Chili Peppers - Californication (1999) [Album] [FLAC Lossless / CD / Log (100%) / Cue].torrent",
+      "files": 14,
+      "grabs": 9,
+      "guid": "https://redacted.sh/torrents.php?id=16720&torrentid=3892314",
+      "imdbId": 0,
+      "indexer": "Redacted",
+      "indexerFlags": [],
+      "indexerId": 401,
+      "infoUrl": "https://redacted.sh/torrents.php?id=16720&torrentid=3892314",
+      "leechers": 2,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T09:02:35Z",
+      "seeders": 30,
+      "size": 512000000,
+      "sortTitle": "red hot chili peppers californication 1999 album flac lossless cd log 100 cue",
+      "title": "Red Hot Chili Peppers - Californication (1999) [Album] [FLAC Lossless / CD / Log (100%) / Cue]",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 70.13418715669444,
+      "ageMinutes": 4208.051229403333,
+      "categories": [
+        {
+          "id": 3000,
+          "name": "Audio",
+          "subCategories": [
+            {
+              "id": 3010,
+              "name": "Audio/MP3",
+              "subCategories": []
+            },
+            {
+              "id": 3020,
+              "name": "Audio/Video",
+              "subCategories": []
+            },
+            {
+              "id": 3030,
+              "name": "Audio/Audiobook",
+              "subCategories": []
+            },
+            {
+              "id": 3040,
+              "name": "Audio/Lossless",
+              "subCategories": []
+            },
+            {
+              "id": 3050,
+              "name": "Audio/Other",
+              "subCategories": []
+            },
+            {
+              "id": 3060,
+              "name": "Audio/Foreign",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100001,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/401/download?apikey=0123456789abcdef0123456789abcdef&link=Y2wrREJjWm9wRmF4UXdBbFVYeUh0T05GU09SVmZMNE5QbFNJN3FlVVhvVWhLQ0gwS1hKMTBya3lMc0x0Z080d2FjSnQ3cVZTRFBNVXpzWHViaUNnZGtzK1RWSGdmOURIbEIvbEdKZ1pJVW1aRmJmampHbi8yMGJZWVRnQ2dFUks&file=Red+Hot+Chili+Peppers+-+Californication+(1999)+%5BAlbum%5D+%5BUS+%2F+Reissue+2020%5D+%5BFLAC+24bit+Lossless+%2F+Vinyl%5D",
+      "fileName": "Red Hot Chili Peppers - Californication (1999) [Album] [US / Reissue 2020] [FLAC 24bit Lossless / Vinyl].torrent",
+      "files": 14,
+      "grabs": 9,
+      "guid": "https://redacted.sh/torrents.php?id=16720&torrentid=3892313",
+      "imdbId": 0,
+      "indexer": "Redacted",
+      "indexerFlags": [],
+      "indexerId": 401,
+      "infoUrl": "https://redacted.sh/torrents.php?id=16720&torrentid=3892313",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T08:02:35Z",
+      "seeders": 4,
+      "size": 1247137236,
+      "sortTitle": "red hot chili peppers californication 1999 album us reissue 2020 flac 24bit lossless vinyl",
+      "title": "Red Hot Chili Peppers - Californication (1999) [Album] [US / Reissue 2020] [FLAC 24bit Lossless / Vinyl]",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 93.13418716347222,
+      "ageMinutes": 5588.05122981,
+      "categories": [
+        {
+          "id": 3000,
+          "name": "Audio",
+          "subCategories": [
+            {
+              "id": 3010,
+              "name": "Audio/MP3",
+              "subCategories": []
+            },
+            {
+              "id": 3020,
+              "name": "Audio/Video",
+              "subCategories": []
+            },
+            {
+              "id": 3030,
+              "name": "Audio/Audiobook",
+              "subCategories": []
+            },
+            {
+              "id": 3040,
+              "name": "Audio/Lossless",
+              "subCategories": []
+            },
+            {
+              "id": 3050,
+              "name": "Audio/Other",
+              "subCategories": []
+            },
+            {
+              "id": 3060,
+              "name": "Audio/Foreign",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100001,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/401/download?apikey=0123456789abcdef0123456789abcdef&link=VUhiQlFNVWJ6RmNuMVhuWFpLcHFjTTk5MElUcHExZkwycEk5QUhuSExVYWt5dCtYalBCRHhUWFl0MDNMNnFHMTUvWWNnY29sM0tPbVF2WUZvL1pqelA5Nm9kZExHVE96UFRvZWZpWWdqS0U9&file=Red+Hot+Chili+Peppers+-+Californication+(1999)+%5BAlbum%5D+%5BMP3+V0+(VBR)+%2F+WEB%5D",
+      "fileName": "Red Hot Chili Peppers - Californication (1999) [Album] [MP3 V0 (VBR) / WEB].torrent",
+      "files": 14,
+      "grabs": 9,
+      "guid": "https://redacted.sh/torrents.php?id=16720&torrentid=3892315",
+      "imdbId": 0,
+      "indexer": "Redacted",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 401,
+      "infoUrl": "https://redacted.sh/torrents.php?id=16720&torrentid=3892315",
+      "leechers": 1,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T09:02:35Z",
+      "seeders": 12,
+      "size": 104857600,
+      "sortTitle": "red hot chili peppers californication 1999 album mp3 v0 vbr web",
+      "title": "Red Hot Chili Peppers - Californication (1999) [Album] [MP3 V0 (VBR) / WEB]",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 4,
+      "ageHours": 116.17724272475,
+      "ageMinutes": 6970.634563486667,
+      "categories": [
+        {
+          "id": 3000,
+          "name": "Audio",
+          "subCategories": [
+            {
+              "id": 3010,
+              "name": "Audio/MP3",
+              "subCategories": []
+            },
+            {
+              "id": 3020,
+              "name": "Audio/Video",
+              "subCategories": []
+            },
+            {
+              "id": 3030,
+              "name": "Audio/Audiobook",
+              "subCategories": []
+            },
+            {
+              "id": 3040,
+              "name": "Audio/Lossless",
+              "subCategories": []
+            },
+            {
+              "id": 3050,
+              "name": "Audio/Other",
+              "subCategories": []
+            },
+            {
+              "id": 3060,
+              "name": "Audio/Foreign",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100001,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/401/download?apikey=0123456789abcdef0123456789abcdef&link=MHNoSzhLOVZBRGJRUWxsVFpnREhLdjNoclVIdWo4aDRRVUhONlcvb2U1R1lUdU15SHNKWktqMlN6V0dqRzRBblJTbmh3WjBuV3RZMjlDNmpFMysxZ05LT0lEbURtU1M3SlorQTFTOUlwQXc9&file=Pink+Floyd+%26+Friends+-+The+Wall+(1979)+%5BFLAC+Lossless+%2F+SACD%5D",
+      "fileName": "Pink Floyd & Friends - The Wall (1979) [FLAC Lossless / SACD].torrent",
+      "files": 14,
+      "grabs": 9,
+      "guid": "https://redacted.sh/torrents.php?id=16721&torrentid=3892400",
+      "imdbId": 0,
+      "indexer": "Redacted",
+      "indexerFlags": [
+        "freeleech",
+        "neutralleech"
+      ],
+      "indexerId": 401,
+      "infoUrl": "https://redacted.sh/torrents.php?id=16721&torrentid=3892400",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-28T10:00:00Z",
+      "seeders": 7,
+      "size": 2147483648,
+      "sortTitle": "pink floyd friends wall 1979 flac lossless sacd",
+      "title": "Pink Floyd & Friends - The Wall (1979) [FLAC Lossless / SACD]",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 75.0497427313611,
+      "ageMinutes": 4502.984563883333,
+      "categories": [
+        {
+          "id": 3000,
+          "name": "Audio",
+          "subCategories": [
+            {
+              "id": 3010,
+              "name": "Audio/MP3",
+              "subCategories": []
+            },
+            {
+              "id": 3020,
+              "name": "Audio/Video",
+              "subCategories": []
+            },
+            {
+              "id": 3030,
+              "name": "Audio/Audiobook",
+              "subCategories": []
+            },
+            {
+              "id": 3040,
+              "name": "Audio/Lossless",
+              "subCategories": []
+            },
+            {
+              "id": 3050,
+              "name": "Audio/Other",
+              "subCategories": []
+            },
+            {
+              "id": 3060,
+              "name": "Audio/Foreign",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100001,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/402/download?apikey=0123456789abcdef0123456789abcdef&link=dGYxeHZaUE9QTkNVS1ZoZ0hIOU1QOGMxVVhaMyt0bHpyVnNpRkxpY3pJTnMydFZ5RE1UR2s2ZzBKNndBdHYrNnlUZVB3UGhqMkNUTGpPYXhHc3pnMkllMW9CbWVUZHZLcnkyUnpyQW54K1E9&file=The+Beatles+-+Abbey+Road+(1969)+%5BAlbum%5D+%5BFLAC+Lossless+%2F+CD+%2F+Log+(95%25)%5D",
+      "fileName": "The Beatles - Abbey Road (1969) [Album] [FLAC Lossless / CD / Log (95%)].torrent",
+      "files": 14,
+      "grabs": 9,
+      "guid": "https://orpheus.network/torrents.php?id=466&torrentid=1902449",
+      "imdbId": 0,
+      "indexer": "Orpheus",
+      "indexerFlags": [],
+      "indexerId": 402,
+      "infoUrl": "https://orpheus.network/torrents.php?id=466&torrentid=1902449",
+      "leechers": 1,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T03:07:39Z",
+      "seeders": 15,
+      "size": 368296866,
+      "sortTitle": "beatles abbey road 1969 album flac lossless cd log 95",
+      "title": "The Beatles - Abbey Road (1969) [Album] [FLAC Lossless / CD / Log (95%)]",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 76.04974273708333,
+      "ageMinutes": 4562.984564225,
+      "categories": [
+        {
+          "id": 3000,
+          "name": "Audio",
+          "subCategories": [
+            {
+              "id": 3010,
+              "name": "Audio/MP3",
+              "subCategories": []
+            },
+            {
+              "id": 3020,
+              "name": "Audio/Video",
+              "subCategories": []
+            },
+            {
+              "id": 3030,
+              "name": "Audio/Audiobook",
+              "subCategories": []
+            },
+            {
+              "id": 3040,
+              "name": "Audio/Lossless",
+              "subCategories": []
+            },
+            {
+              "id": 3050,
+              "name": "Audio/Other",
+              "subCategories": []
+            },
+            {
+              "id": 3060,
+              "name": "Audio/Foreign",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100001,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/402/download?apikey=0123456789abcdef0123456789abcdef&link=Y0tzb1hMSDNOdytGY3A0ZnZYQmd1SEVYcDNaZWZFSWphNEEwWktERmd4TUVvazFNZW04WmJjYWxCMjkyMldwaXp0TWYzdDVOcldsVjNBdnExcERiRU1ydFNjVy9kei9qblRkSUpIK0NIL289&file=The+Beatles+-+Abbey+Road+(1969)+%5BAlbum%5D+%5B2.0+Mix+2019%5D+%5BMP3+V2+(VBR)+%2F+BD%5D",
+      "fileName": "The Beatles - Abbey Road (1969) [Album] [2.0 Mix 2019] [MP3 V2 (VBR) / BD].torrent",
+      "files": 14,
+      "grabs": 9,
+      "guid": "https://orpheus.network/torrents.php?id=466&torrentid=1902448",
+      "imdbId": 0,
+      "indexer": "Orpheus",
+      "indexerFlags": [],
+      "indexerId": 402,
+      "infoUrl": "https://orpheus.network/torrents.php?id=466&torrentid=1902448",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T02:07:39Z",
+      "seeders": 0,
+      "size": 68296866,
+      "sortTitle": "beatles abbey road 1969 album 2 0 mix 2019 mp3 v2 vbr bd",
+      "title": "The Beatles - Abbey Road (1969) [Album] [2.0 Mix 2019] [MP3 V2 (VBR) / BD]",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 90.1772427455,
+      "ageMinutes": 5410.634564751666,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100005,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/402/download?apikey=0123456789abcdef0123456789abcdef&link=SDFYaEQzR0JQRVgvbStYU09qdlNjU1dvTlRobFI5ODBmRGlIMlhKNjV1bWUwdEJ5TmhweVF3TnQ0N1V0bUJYVmVjWFlXMXhCcmo3TkZEUURudis0MmkyY2JGRWZ5SGNuejBQRXplYmNKd2c9&file=Learn+Guitar",
+      "fileName": "Learn Guitar.torrent",
+      "files": 2,
+      "grabs": 3,
+      "guid": "https://orpheus.network/torrents.php?id=500&torrentid=1903000",
+      "imdbId": 0,
+      "indexer": "Orpheus",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 402,
+      "infoUrl": "https://orpheus.network/torrents.php?id=500&torrentid=1903000",
+      "leechers": 1,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T12:00:00Z",
+      "seeders": 4,
+      "size": 3221225472,
+      "sortTitle": "learn guitar",
+      "title": "Learn Guitar",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-03T06:10:38Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=&type=search&indexerIds=401&indexerIds=402&limit=100&offset=0"
+  },
+  "status": 200
+}

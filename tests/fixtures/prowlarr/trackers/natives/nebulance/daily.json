@@ -1,0 +1,26 @@
+{
+ "total_results": 1,
+ "items": [
+  {
+   "rls_name": "Daily.Show.2026.11.30.HDTV.x264-GRP",
+   "cat": "Episode",
+   "size": 367001600,
+   "seed": 8,
+   "leech": 0,
+   "snatch": 21,
+   "download": "https://nebulance.io/torrents.php?action=download&id=7003&authkey=a&torrent_pass=fixture",
+   "file_list": [
+    "Daily.Show.2026.11.30.HDTV.x264-GRP.mkv",
+    "Daily.Show.2026.11.30.HDTV.x264-GRP.nfo"
+   ],
+   "group_name": "Daily Show 2026 11 30 HDTV x264-GRP",
+   "group_id": 7003,
+   "imdb_id": "",
+   "tvmaze_id": null,
+   "rls_utc": "2026-11-30 23:30:00",
+   "tags": [
+    "tv"
+   ]
+  }
+ ]
+}

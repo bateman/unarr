@@ -1,0 +1,97 @@
+{
+ "status": "success",
+ "response": {
+  "currentPage": 1,
+  "pages": 1,
+  "results": [
+   {
+    "groupId": 466,
+    "groupName": "Abbey Road",
+    "artist": "The Beatles",
+    "cover": "https://ptpimg.test/c.jpg",
+    "tags": [
+     "rock"
+    ],
+    "bookmarked": false,
+    "vanityHouse": false,
+    "groupYear": 1969,
+    "releaseType": "Album",
+    "groupTime": "1796061600",
+    "maxSize": 1,
+    "totalSnatched": 1,
+    "totalSeeders": 1,
+    "totalLeechers": 0,
+    "torrents": [
+     {
+      "torrentId": 1902448,
+      "editionId": 1,
+      "artists": [
+       {
+        "id": 1,
+        "name": "A",
+        "aliasid": 1
+       }
+      ],
+      "remastered": true,
+      "remasterYear": "2019",
+      "remasterTitle": "2.0 Mix",
+      "media": "BD",
+      "encoding": "V2 (VBR)",
+      "format": "MP3",
+      "hasLog": false,
+      "logScore": 0,
+      "hasCue": false,
+      "scene": false,
+      "vanityHouse": false,
+      "fileCount": 14,
+      "time": "2026-11-30 02:07:39",
+      "size": 68296866,
+      "snatches": 9,
+      "seeders": 0,
+      "leechers": 0,
+      "category": "Music",
+      "isFreeleech": false,
+      "isNeutralLeech": false,
+      "isFreeload": false,
+      "isPersonalFreeleech": false,
+      "canUseToken": true
+     },
+     {
+      "torrentId": 1902449,
+      "editionId": 1,
+      "artists": [
+       {
+        "id": 1,
+        "name": "A",
+        "aliasid": 1
+       }
+      ],
+      "remastered": false,
+      "remasterYear": "",
+      "remasterTitle": "",
+      "media": "CD",
+      "encoding": "Lossless",
+      "format": "FLAC",
+      "hasLog": true,
+      "logScore": 95,
+      "hasCue": false,
+      "scene": false,
+      "vanityHouse": false,
+      "fileCount": 14,
+      "time": "2026-11-30 03:07:39",
+      "size": 368296866,
+      "snatches": 9,
+      "seeders": 15,
+      "leechers": 1,
+      "category": "Music",
+      "isFreeleech": false,
+      "isNeutralLeech": false,
+      "isFreeload": false,
+      "isPersonalFreeleech": false,
+      "canUseToken": true
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+# The torrentsyndikat family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=torrentsyndikat; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-torrentsyndikat-caps GET /441/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-torrentsyndikat-rss GET /441/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-torrentsyndikat-movie GET /441/api?t=movie&imdbid=tt7740496&cat=2000&apikey=0123456789abcdef0123456789abcdef
+native-torrentsyndikat-tv GET /441/api?t=tvsearch&q=The%20Pitt&season=1&apikey=0123456789abcdef0123456789abcdef
+native-torrentsyndikat-music GET /441/api?t=music&q=Some%20App&apikey=0123456789abcdef0123456789abcdef
+native-torrentsyndikat-download GET /441/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EeVc1NkErNkNlVXpVVXR4VUxEaHowR29idHF3RCt5U1BDYWxEbEFXOGZQV2lzU0ZKNUlpY3U2Z1NvakZ6c21pbDRzWnhmWHRveG1ITC85RG9FVE1OaEJNMzRaaWtVQjdUTFNLenRFSXJ5OWY&file=Nightmare%20Alley
+native-search-torrentsyndikat GET /api/v1/search?query=&type=search&indexerIds=441&limit=100&offset=0
+sleep 2
+native-torrentsyndikat-indexerstatus GET /api/v1/indexerstatus
+native-torrentsyndikat-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

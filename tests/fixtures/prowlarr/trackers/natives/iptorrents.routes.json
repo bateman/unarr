@@ -1,0 +1,47 @@
+{
+ "_comment": "The mock trackers of the iptorrents family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "iptorrents.com",
+   "path": "/t",
+   "query": {
+    "q": "+(nomatch)"
+   },
+   "cookies": {
+    "uid": "4242",
+    "pass": "fixture-pass"
+   },
+   "headers": {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Fixture/1.0"
+   },
+   "file": "natives/iptorrents/empty.html"
+  },
+  {
+   "host": "iptorrents.com",
+   "path": "/t",
+   "cookies": {
+    "uid": "4242",
+    "pass": "fixture-pass"
+   },
+   "headers": {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Fixture/1.0"
+   },
+   "file": "natives/iptorrents/t.html"
+  },
+  {
+   "host": "iptorrents.com",
+   "path": "/t",
+   "file": "natives/iptorrents/login.html"
+  },
+  {
+   "host": "iptorrents.com",
+   "path": "/download.php/*",
+   "cookies": {
+    "uid": "4242",
+    "pass": "fixture-pass"
+   },
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

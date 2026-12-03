@@ -1,0 +1,50 @@
+[
+ {
+  "t": 900001,
+  "name": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+  "c": 7,
+  "size": 2147483648,
+  "ctime": 1796061600,
+  "seeders": 120,
+  "leechers": 4,
+  "files": 3,
+  "completed": 10,
+  "imdb-id": "tt31938062"
+ },
+ {
+  "t": 900002,
+  "name": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS",
+  "c": 96,
+  "size": 26843545600,
+  "ctime": 1796040000,
+  "seeders": 33,
+  "leechers": 0,
+  "files": 3,
+  "completed": 10,
+  "imdb-id": "tt7740496",
+  "download-multiplier": 0
+ },
+ {
+  "t": 900003,
+  "name": "Daft.Punk-Random.Access.Memories-2013-FLAC",
+  "c": 27,
+  "size": 524288000,
+  "ctime": 1795953600,
+  "seeders": 8,
+  "leechers": 1,
+  "files": 3,
+  "completed": 10,
+  "download-multiplier": 0.5
+ },
+ {
+  "t": 900004,
+  "name": "Some.Book.2026.EPUB",
+  "c": "20",
+  "size": 10485760,
+  "ctime": 1795867200,
+  "seeders": 2,
+  "leechers": 0,
+  "files": 3,
+  "completed": 10
+ }
+]

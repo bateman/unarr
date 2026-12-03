@@ -1,0 +1,157 @@
+{
+  "body": [
+    {
+      "age": 2,
+      "ageHours": 60.86847109538889,
+      "ageMinutes": 3652.10826621,
+      "categories": [
+        {
+          "id": 5040,
+          "name": "TV/HD",
+          "subCategories": []
+        },
+        {
+          "id": 100030,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/831/download?apikey=0123456789abcdef0123456789abcdef&link=cERrSkpQTDRyWVZqUk9NdmFpNmxyanVCQXFGUGwvQUZjcTE3ZkI5c0ZNNkQ4U05HbzM0QUwySzJScnlNZFlzRHc0MHpoWE1ocDBzRXB4WEM1aDJjSFpaUFUwY3RMS3NEUlFnMjFLSXQ5eDBKaTN5R0FrcVgyR2ZVK3FKK0VDa0FUZnNXekRzYU9TWjFWSE14UnVRTkNnPT0&file=The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+      "fileName": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab.torrent",
+      "grabs": 12,
+      "guid": "https://hdts.ru/details.php?id=aaa111",
+      "imdbId": 31938062,
+      "indexer": "HD-Torrents",
+      "indexerFlags": [
+        "internal",
+        "freeleech"
+      ],
+      "indexerId": 831,
+      "infoUrl": "https://hdts.ru/details.php?id=aaa111",
+      "leechers": 2,
+      "posterUrl": "https://hdts.ru/torrents/images/aaa111.jpg",
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T18:00:00Z",
+      "seeders": 25,
+      "size": 2147483648,
+      "sortTitle": "pitt s01e02 1080p web h264 successfulcrab",
+      "title": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 66.86847337658334,
+      "ageMinutes": 4012.1084026,
+      "categories": [
+        {
+          "id": 2045,
+          "name": "Movies/UHD",
+          "subCategories": []
+        },
+        {
+          "id": 100064,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/831/download?apikey=0123456789abcdef0123456789abcdef&link=bWVwR1RGakhqSlpLV0NUbTFFWTJHUmpSRGVtUGhVT3d3b25vcFNVU1ZBSXJaQjFPVEh1Nm8relhFaEZYT1hqL3FSWDIyWFlRaVI2NkNUNXg3L1doUVZNZ3pnVERMMXpOUm43VFluMS8zb3k5TDk1WFZ6THdnTHg3Q1QybDdRcjJmQ1BSRy9VMllsTDJYMFI4OEFOZDBRPT0&file=Nightmare.Alley.2021.2160p.UHD.BluRay.x265-GRP",
+      "fileName": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-GRP.torrent",
+      "grabs": 4,
+      "guid": "https://hdts.ru/details.php?id=bbb222",
+      "imdbId": 7740496,
+      "indexer": "HD-Torrents",
+      "indexerFlags": [
+        "halfleech"
+      ],
+      "indexerId": 831,
+      "infoUrl": "https://hdts.ru/details.php?id=bbb222",
+      "leechers": 0,
+      "posterUrl": "https://hdts.ru/torrents/images/bbb222.jpg",
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T12:00:00Z",
+      "seeders": 9,
+      "size": 26843545600,
+      "sortTitle": "nightmare alley 2021 2160p uhd bluray x265 grp",
+      "title": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-GRP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 94.36847338952778,
+      "ageMinutes": 5662.108403373333,
+      "categories": [
+        {
+          "id": 3000,
+          "name": "Audio",
+          "subCategories": [
+            {
+              "id": 3010,
+              "name": "Audio/MP3",
+              "subCategories": []
+            },
+            {
+              "id": 3020,
+              "name": "Audio/Video",
+              "subCategories": []
+            },
+            {
+              "id": 3030,
+              "name": "Audio/Audiobook",
+              "subCategories": []
+            },
+            {
+              "id": 3040,
+              "name": "Audio/Lossless",
+              "subCategories": []
+            },
+            {
+              "id": 3050,
+              "name": "Audio/Other",
+              "subCategories": []
+            },
+            {
+              "id": 3060,
+              "name": "Audio/Foreign",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100044,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/831/download?apikey=0123456789abcdef0123456789abcdef&link=UFNPNVNrQVkvdXVKQ2owd20zZTAxc2N1c1l0YndoQU1FK2UyWTFySXNscDBEYWtKUFh6YzdiZlpaenpCSlBWOUpZckFWN1NEd0ZCVG5wcHRvd0Z1Z3ExazljRzFVYkRLc1FjQ3J0SC9aT3lKN1d5VlBEeEs2S0xKa1dDWjliTnFsZ3RMbFhuZnJpdGJyY0pNRks4THJBPT0&file=Daft.Punk-Random.Access.Memories-2013-FLAC",
+      "fileName": "Daft.Punk-Random.Access.Memories-2013-FLAC.torrent",
+      "grabs": 0,
+      "guid": "https://hdts.ru/details.php?id=ccc333",
+      "imdbId": 0,
+      "indexer": "HD-Torrents",
+      "indexerFlags": [
+        "freeleech",
+        "neutralleech"
+      ],
+      "indexerId": 831,
+      "infoUrl": "https://hdts.ru/details.php?id=ccc333",
+      "leechers": 1,
+      "posterUrl": "https://hdts.ru/torrents/images/ccc333.jpg",
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T08:30:00Z",
+      "seeders": 0,
+      "size": 536870912,
+      "sortTitle": "daft punk random access memories 2013 flac",
+      "title": "Daft.Punk-Random.Access.Memories-2013-FLAC",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-03T06:52:06Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=&type=search&indexerIds=831&limit=100&offset=0"
+  },
+  "status": 200
+}

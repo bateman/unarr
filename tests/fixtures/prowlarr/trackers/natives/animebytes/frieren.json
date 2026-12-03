@@ -1,0 +1,122 @@
+{
+ "Matches": 2,
+ "Limit": 50,
+ "Results": "2",
+ "Groups": [
+  {
+   "ID": 7001,
+   "CategoryName": "Anime",
+   "FullName": "Sousou no Frieren",
+   "GroupName": "TV Series",
+   "SeriesID": "1",
+   "SeriesName": "Sousou no Frieren",
+   "Year": "2023",
+   "Image": "https://mei.animebytes.test/x.jpg",
+   "SynonymnsV2": {
+    "Japanese": "葬送のフリーレン",
+    "Romaji": "Sousou no Frieren",
+    "Alternative": "Frieren: Beyond Journey's End, Frieren 2nd Season"
+   },
+   "Description": "A description.",
+   "Tags": [
+    "fantasy"
+   ],
+   "Torrents": [
+    {
+     "ID": 90001,
+     "EditionData": {
+      "EditionTitle": "Episode 5"
+     },
+     "RawDownMultiplier": 1,
+     "RawUpMultiplier": 1,
+     "Link": "https://animebytes.tv/torrent/90001/download/fixturepasskeyfixturepasskeyfixt",
+     "Property": "Web | MKV | h264 | 1080p | AAC 2.0 | Softsubs (SubsPlease)",
+     "Snatched": 10,
+     "Seeders": 220,
+     "Leechers": 4,
+     "Status": 0,
+     "Size": 1453453312,
+     "FileCount": 1,
+     "FileList": [
+      {
+       "filename": "[SubsPlease] Sousou no Frieren - 05 (1080p).mkv",
+       "size": 1453453312
+      }
+     ],
+     "UploadTime": "2026-11-30 17:00:00"
+    },
+    {
+     "ID": 90002,
+     "EditionData": {
+      "EditionTitle": ""
+     },
+     "RawDownMultiplier": 0,
+     "RawUpMultiplier": 1,
+     "Link": "https://animebytes.tv/torrent/90002/download/fixturepasskeyfixturepasskeyfixt",
+     "Property": "Blu-ray | M2TS | H.264 | 1080p | LPCM 2.0 | RAW (JP) | Freeleech",
+     "Snatched": 10,
+     "Seeders": 15,
+     "Leechers": 1,
+     "Status": 0,
+     "Size": 47244640256,
+     "FileCount": 3,
+     "FileList": [
+      {
+       "filename": "BDMV/STREAM/00000.m2ts",
+       "size": 15748213418
+      },
+      {
+       "filename": "BDMV/STREAM/00001.m2ts",
+       "size": 15748213418
+      },
+      {
+       "filename": "Sousou no Frieren Remux.nfo",
+       "size": 15748213418
+      }
+     ],
+     "UploadTime": "2026-11-29 12:00:00"
+    }
+   ]
+  },
+  {
+   "ID": 7003,
+   "CategoryName": "Anime",
+   "FullName": "Sousou no Frieren: Specials",
+   "GroupName": "TV Special",
+   "SeriesID": "1",
+   "SeriesName": "",
+   "Year": "2024",
+   "Image": "https://mei.animebytes.test/x.jpg",
+   "SynonymnsV2": {},
+   "Description": "A description.",
+   "Tags": [
+    "fantasy"
+   ],
+   "Torrents": [
+    {
+     "ID": 90004,
+     "EditionData": {
+      "EditionTitle": ""
+     },
+     "RawDownMultiplier": 1,
+     "RawUpMultiplier": 1,
+     "Link": "https://animebytes.tv/torrent/90004/download/fixturepasskeyfixturepasskeyfixt",
+     "Property": "Web | MKV | h264 | 720p | AAC 2.0 | Softsubs (Erai-raws)",
+     "Snatched": 10,
+     "Seeders": 3,
+     "Leechers": 0,
+     "Status": 0,
+     "Size": 314572800,
+     "FileCount": 1,
+     "FileList": [
+      {
+       "filename": "x.mkv",
+       "size": 314572800
+      }
+     ],
+     "UploadTime": "2026-11-27 05:00:00"
+    }
+   ]
+  }
+ ]
+}

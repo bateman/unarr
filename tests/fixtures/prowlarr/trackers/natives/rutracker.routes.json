@@ -1,0 +1,109 @@
+{
+ "_comment": "The mock trackers of the rutracker family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "rutracker.org",
+   "method": "POST",
+   "path": "/forum/login.php",
+   "form": {
+    "login_username": "fixture",
+    "login_password": "fixture",
+    "login": "Login",
+    "redirect": "index.php"
+   },
+   "status": 302,
+   "location": "/forum/index.php",
+   "setCookies": [
+    "bb_session=0-4242-mock-rutracker; path=/forum/; HttpOnly"
+   ]
+  },
+  {
+   "host": "rutracker.org",
+   "method": "POST",
+   "path": "/forum/login.php",
+   "file": "natives/rutracker/login-failed.html",
+   "contentType": "text/html; charset=windows-1251"
+  },
+  {
+   "host": "rutracker.org",
+   "path": "/forum/index.php",
+   "cookies": {
+    "bb_session": "0-4242-mock-rutracker"
+   },
+   "file": "natives/rutracker/index.html",
+   "contentType": "text/html; charset=windows-1251"
+  },
+  {
+   "host": "rutracker.org",
+   "path": "/forum/tracker.php",
+   "query": {
+    "nm": "Nightmare%Alley"
+   },
+   "cookies": {
+    "bb_session": "0-4242-mock-rutracker"
+   },
+   "file": "natives/rutracker/search.html",
+   "contentType": "text/html; charset=windows-1251"
+  },
+  {
+   "host": "rutracker.org",
+   "path": "/forum/tracker.php",
+   "query": {
+    "nm": "The%Pitt ТВ | Сезон: 1"
+   },
+   "cookies": {
+    "bb_session": "0-4242-mock-rutracker"
+   },
+   "file": "natives/rutracker/tv.html",
+   "contentType": "text/html; charset=windows-1251"
+  },
+  {
+   "host": "rutracker.org",
+   "path": "/forum/tracker.php",
+   "query": {
+    "nm": "nomatch"
+   },
+   "cookies": {
+    "bb_session": "0-4242-mock-rutracker"
+   },
+   "file": "natives/rutracker/empty.html",
+   "contentType": "text/html; charset=windows-1251"
+  },
+  {
+   "host": "rutracker.org",
+   "path": "/forum/tracker.php",
+   "cookies": {
+    "bb_session": "0-4242-mock-rutracker"
+   },
+   "file": "natives/rutracker/tracker.html",
+   "contentType": "text/html; charset=windows-1251"
+  },
+  {
+   "host": "rutracker.org",
+   "path": "/forum/tracker.php",
+   "file": "natives/rutracker/guest.html",
+   "contentType": "text/html; charset=windows-1251"
+  },
+  {
+   "host": "rutracker.org",
+   "path": "/forum/dl.php",
+   "cookies": {
+    "bb_session": "0-4242-mock-rutracker"
+   },
+   "torrent": true
+  },
+  {
+   "host": "rutracker.org",
+   "path": "/forum/viewtopic.php",
+   "query": {
+    "t": "6501003"
+   },
+   "cookies": {
+    "bb_session": "0-4242-mock-rutracker"
+   },
+   "file": "natives/rutracker/topic.html",
+   "contentType": "text/html; charset=windows-1251"
+  }
+ ],
+ "protected": []
+}

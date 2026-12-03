@@ -1,0 +1,115 @@
+{
+ "_comment": "The mock trackers of the revolutiontt family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "revott.me",
+   "path": "/login.php",
+   "file": "natives/revolutiontt/login.html",
+   "contentType": "text/html; charset=utf-8",
+   "setCookies": [
+    "PHPSESSID=rtt-session; path=/"
+   ]
+  },
+  {
+   "host": "revott.me",
+   "method": "POST",
+   "path": "/takelogin.php",
+   "form": {
+    "username": "fixture",
+    "password": "fixture"
+   },
+   "cookies": {
+    "PHPSESSID": "rtt-session"
+   },
+   "status": 302,
+   "location": "/index.php",
+   "setCookies": [
+    "uid=77; path=/",
+    "pass=fixture-rtt; path=/"
+   ]
+  },
+  {
+   "host": "revott.me",
+   "method": "POST",
+   "path": "/takelogin.php",
+   "file": "natives/revolutiontt/failed.html",
+   "contentType": "text/html; charset=utf-8"
+  },
+  {
+   "host": "revott.me",
+   "path": "/index.php",
+   "cookies": {
+    "uid": "77",
+    "pass": "fixture-rtt"
+   },
+   "file": "natives/revolutiontt/index.html",
+   "contentType": "text/html; charset=utf-8"
+  },
+  {
+   "host": "revott.me",
+   "path": "/browse.php",
+   "query": {
+    "search": "tt7740496",
+    "titleonly": "0"
+   },
+   "cookies": {
+    "uid": "77",
+    "pass": "fixture-rtt"
+   },
+   "file": "natives/revolutiontt/imdb.html",
+   "contentType": "text/html; charset=utf-8"
+  },
+  {
+   "host": "revott.me",
+   "path": "/browse.php",
+   "query": {
+    "search": "The Pitt S01E02"
+   },
+   "cookies": {
+    "uid": "77",
+    "pass": "fixture-rtt"
+   },
+   "file": "natives/revolutiontt/tv.html",
+   "contentType": "text/html; charset=utf-8"
+  },
+  {
+   "host": "revott.me",
+   "path": "/browse.php",
+   "query": {
+    "search": "Some Book"
+   },
+   "cookies": {
+    "uid": "77",
+    "pass": "fixture-rtt"
+   },
+   "file": "natives/revolutiontt/book.html",
+   "contentType": "text/html; charset=utf-8"
+  },
+  {
+   "host": "revott.me",
+   "path": "/browse.php",
+   "cookies": {
+    "uid": "77",
+    "pass": "fixture-rtt"
+   },
+   "file": "natives/revolutiontt/browse.html",
+   "contentType": "text/html; charset=utf-8"
+  },
+  {
+   "host": "revott.me",
+   "path": "/browse.php",
+   "status": 302,
+   "location": "/login.php"
+  },
+  {
+   "host": "revott.me",
+   "path": "/download.php/*",
+   "cookies": {
+    "uid": "77",
+    "pass": "fixture-rtt"
+   },
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

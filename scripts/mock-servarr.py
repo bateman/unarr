@@ -227,6 +227,20 @@ INDEXER_HOSTS = {
 TRACKERS: dict = {"routes": [], "protected": [], "solver": {}}
 
 
+def load_trackers(base: Path) -> dict:
+    """`routes.json`, with the routes and guarded hosts of the files its
+    `include` lists (relative to it) appended in order."""
+    routes = base / "routes.json"
+    if not routes.is_file():
+        return {"routes": [], "protected": [], "solver": {}}
+    table = json.loads(routes.read_text(encoding="utf-8"))
+    for name in table.get("include", []):
+        more = json.loads((base / name).read_text(encoding="utf-8"))
+        table["routes"] = table.get("routes", []) + more.get("routes", [])
+        table["protected"] = table.get("protected", []) + more.get("protected", [])
+    return table
+
+
 def tracker_hosts() -> set[str]:
     return {r["host"] for r in TRACKERS["routes"]}
 
@@ -1256,6 +1270,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 continue
             if any(cookies.get(k) != v for k, v in route.get("cookies", {}).items()):
                 continue
+            if any(self.headers.get(k) != v for k, v in route.get("headers", {}).items()):
+                continue
+            if "bodyContains" in route and route["bodyContains"] not in body.decode("utf-8", "replace"):
+                continue
             status = route.get("status", 200)
             if route.get("torrent"):
                 data = synth_torrent(path.rsplit("/", 1)[-1].split(".")[0].upper())
@@ -1339,9 +1357,7 @@ def main() -> None:
     STATE.reset()
     host, _, port = args.listen.rpartition(":")
     Handler.fixtures = args.fixtures
-    routes = args.fixtures / "prowlarr" / "trackers" / "routes.json"
-    if routes.is_file():
-        TRACKERS.update(json.loads(routes.read_text(encoding="utf-8")))
+    TRACKERS.update(load_trackers(args.fixtures / "prowlarr" / "trackers"))
     Handler.logfile = args.log
     if args.log:
         args.log.parent.mkdir(parents=True, exist_ok=True)

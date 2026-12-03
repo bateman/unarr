@@ -1,0 +1,13 @@
+# The pixelhd family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=pixelhd; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-pixelhd-caps GET /881/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-pixelhd-rss GET /881/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-pixelhd-movie GET /881/api?t=movie&imdbid=tt7740496&cat=2000&apikey=0123456789abcdef0123456789abcdef
+native-pixelhd-tv GET /881/api?t=tvsearch&q=The%20Pitt&apikey=0123456789abcdef0123456789abcdef
+native-pixelhd-download GET /881/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EOEFsKzVTR25xUkp4dzZySnNycCtiMkxBeUFqTldBZGM0ZFBmcjBzaXBLdjEzTXhhb0djZ3VhVTFVelpvRk9zc1k2cUFIcW1kamVzVlZ1TXRPRTZQN3prMncrclJQRmhSVHVYU3lzbHZYODE&file=Nightmare%20Alley
+native-pixelhd-forbidden GET /881/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-pixelhd-indexerstatus GET /api/v1/indexerstatus
+native-pixelhd-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

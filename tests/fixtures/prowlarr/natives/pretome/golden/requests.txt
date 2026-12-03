@@ -1,0 +1,14 @@
+# The pretome family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=pretome; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-pretome-caps GET /841/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-pretome-rss GET /841/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-pretome-tv GET /841/api?t=tvsearch&cat=5040&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-pretome-movie GET /841/api?t=movie&imdbid=tt7740496&cat=2000&apikey=0123456789abcdef0123456789abcdef
+native-pretome-download GET /841/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EOHVOVWlndzhrVzJSaTAvQjNBRlVUYmE1akRZM3F4M2hsUlByMlc5Q0wyclRYYkRpcEdYN1kzSVJaNlFvU2VpT00wdnZqNkkxOERmRTdBN1pCamF0MUVOWVJreXVOT3NlVkJNcDA3OVVBbkRCRldwYVhTVFlJbW1kZ0Z6cGFBUVR3PT0&file=The%20Pitt
+native-search-pretome GET /api/v1/search?query=&type=search&indexerIds=841&limit=100&offset=0
+native-pretome-wrong GET /842/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-pretome-indexerstatus GET /api/v1/indexerstatus
+native-pretome-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

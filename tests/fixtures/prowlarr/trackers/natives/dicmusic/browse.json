@@ -1,0 +1,95 @@
+{
+ "status": "success",
+ "response": {
+  "currentPage": 1,
+  "pages": 1,
+  "results": [
+   {
+    "groupId": "4001",
+    "groupName": "Greatest Works of Art",
+    "artist": "Jay Chou",
+    "groupYear": "2022",
+    "cover": "/static/jay.jpg",
+    "tags": [
+     "bollywood"
+    ],
+    "releaseType": "Album",
+    "groupTime": "1796061600",
+    "maxSize": 1,
+    "totalSnatched": 1,
+    "totalSeeders": 1,
+    "totalLeechers": 0,
+    "torrents": [
+     {
+      "torrentId": 8001,
+      "editionId": 1,
+      "artists": [
+       {
+        "name": "X",
+        "id": "1",
+        "aliasid": "1"
+       }
+      ],
+      "remastered": false,
+      "remasterYear": "0",
+      "remasterTitle": "",
+      "media": "WEB",
+      "encoding": "24bit Lossless",
+      "format": "FLAC",
+      "hasLog": false,
+      "logScore": 0,
+      "hasCue": false,
+      "scene": false,
+      "vanityHouse": false,
+      "fileCount": 12,
+      "time": "2026-11-29 22:00:00",
+      "size": "1073741824",
+      "snatches": 4,
+      "seeders": "50",
+      "leechers": "3",
+      "category": "Music",
+      "isFreeLeech": false,
+      "isNeutralLeech": false,
+      "isFreeload": false,
+      "isPersonalFreeLeech": false,
+      "canUseToken": true
+     },
+     {
+      "torrentId": 8002,
+      "editionId": 1,
+      "artists": [
+       {
+        "name": "X",
+        "id": "1",
+        "aliasid": "1"
+       }
+      ],
+      "remastered": false,
+      "remasterYear": "0",
+      "remasterTitle": "",
+      "media": "CD",
+      "encoding": "Lossless",
+      "format": "FLAC",
+      "hasLog": false,
+      "logScore": 0,
+      "hasCue": true,
+      "scene": true,
+      "vanityHouse": false,
+      "fileCount": 12,
+      "time": "2026-11-30 22:00:00",
+      "size": "524288000",
+      "snatches": 4,
+      "seeders": "20",
+      "leechers": "1",
+      "category": "Music",
+      "isFreeLeech": false,
+      "isNeutralLeech": false,
+      "isFreeload": false,
+      "isPersonalFreeLeech": false,
+      "canUseToken": true
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "_comment": "The mock trackers of the bithdtv family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "www.bit-hdtv.com",
+   "path": "/torrents.php",
+   "query": {
+    "search": "tt7740496",
+    "options": "4"
+   },
+   "cookies": {
+    "h_sl": "fixture",
+    "h_sp": "fixture-bit"
+   },
+   "file": "natives/bithdtv/imdb.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "www.bit-hdtv.com",
+   "path": "/torrents.php",
+   "query": {
+    "search": "The Pitt S01E02"
+   },
+   "cookies": {
+    "h_sl": "fixture",
+    "h_sp": "fixture-bit"
+   },
+   "file": "natives/bithdtv/tv.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "www.bit-hdtv.com",
+   "path": "/torrents.php",
+   "query": {
+    "search": "nomatch"
+   },
+   "cookies": {
+    "h_sl": "fixture",
+    "h_sp": "fixture-bit"
+   },
+   "file": "natives/bithdtv/empty.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "www.bit-hdtv.com",
+   "path": "/torrents.php",
+   "cookies": {
+    "h_sl": "fixture",
+    "h_sp": "fixture-bit"
+   },
+   "file": "natives/bithdtv/browse.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "www.bit-hdtv.com",
+   "path": "/download.php",
+   "cookies": {
+    "h_sl": "fixture",
+    "h_sp": "fixture-bit"
+   },
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

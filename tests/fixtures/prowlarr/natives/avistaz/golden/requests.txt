@@ -1,0 +1,30 @@
+# The avistaz family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=avistaz; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-avistaz-caps GET /301/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-avistaz-rss GET /301/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-avistaz-tv GET /301/api?t=tvsearch&q=Running%20Man&ep=323&apikey=0123456789abcdef0123456789abcdef
+native-avistaz-movie GET /301/api?t=movie&imdbid=tt6751668&cat=2000&apikey=0123456789abcdef0123456789abcdef
+native-avistaz-page2 GET /301/api?t=search&offset=50&limit=50&apikey=0123456789abcdef0123456789abcdef
+native-avistaz-download GET /301/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENk9icFpMdEV1R3l0VjVMSklKRk0wWVI3VzlINnVKL200dkx0YVlpbDg4ekFuUjJuV0FFWFluNjNKeFdOZU1jTENxQWpPQWFHWTYrVkFOZURlMWcvY2s9&file=Running%20Man
+native-animez-caps GET /302/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-animez-rss GET /302/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-animez-tv GET /302/api?t=tvsearch&cat=5070&q=Frieren&season=1&ep=28&apikey=0123456789abcdef0123456789abcdef
+native-animez-book GET /302/api?t=book&q=Chainsaw%20Man&apikey=0123456789abcdef0123456789abcdef
+native-animez-download GET /302/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENlJhTktRdUFKV1RSQnpELy8wcFlETjVNd3VJMStFTmE0cW5TU1h1elB3R2laK21QUGtqU3dMUGpqTWUrOVp0eFJGSHgra1laRGQ0bW4yVDEzaVU5Y3M9&file=Frieren
+native-cinemaz-rss GET /303/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-cinemaz-tv GET /303/api?t=tvsearch&cat=5040&imdbid=tt4378376&season=4&ep=1&apikey=0123456789abcdef0123456789abcdef
+native-cinemaz-movie GET /303/api?t=movie&cat=2040&q=Anatomy%20of%20a%20Fall&apikey=0123456789abcdef0123456789abcdef
+native-cinemaz-download GET /303/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENEhld2NOdElrb2M4dmxVcUxlUUZUbHl3RTZOQW1xVXNndTVaVDQ4OXdvS1FEanRHaWgxZ1dWOStxdUdYcEJXODJ1R2N4UnRGazU1T2hGNERMeXdFUjA9&file=Anatomy
+native-exoticaz-caps GET /304/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-exoticaz-rss GET /304/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-exoticaz-download GET /304/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EL1ZQWlR3TnlZRkd0aVNFQkYzV3h3cnhUaE5qTzFOZ1dZSzRlZWpwR1VpR0JsaFZZS2RwUGhlV3FoYmxCci96RW5Wc2xpUTRmZHB1T2FvTzd6QzJ5eTg9&file=Clip
+native-privatehd-rss GET /305/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-privatehd-movie GET /305/api?t=movie&tmdbid=124905&apikey=0123456789abcdef0123456789abcdef
+native-privatehd-tv GET /305/api?t=tvsearch&tvdbid=448176&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-privatehd-download GET /305/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EenF1TDUxUHZtVzdKQmsvMW9sdDMrNjlPalZmRlZYWnN5dFRzTFJBM2phVFN5VUFvK0dOZG1oSC9Pc2NNMHErbExZZ3g2NEh6SmJGeWE2d3FsQUJmc1E9&file=Godzilla
+native-search-avistaz GET /api/v1/search?query=Godzilla&type=search&indexerIds=301&indexerIds=305&limit=100&offset=0
+sleep 2
+native-avistaz-indexerstatus GET /api/v1/indexerstatus
+native-avistaz-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

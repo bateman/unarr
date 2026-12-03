@@ -1,0 +1,14 @@
+# The libble family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=libble; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-libble-caps GET /791/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-libble-rss GET /791/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-libble-music GET /791/api?t=music&artist=Massive%20Attack&album=Mezzanine%201998&apikey=0123456789abcdef0123456789abcdef
+native-libble-tv GET /791/api?t=tvsearch&q=The%20Pitt&apikey=0123456789abcdef0123456789abcdef
+native-libble-page2 GET /791/api?t=search&offset=50&limit=50&apikey=0123456789abcdef0123456789abcdef
+native-libble-download GET /791/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EejRxekNCY3psN1VJbjFJTFV2OW1UWFQ3OU9pU3BMQ1BOYTlFNFQ3RTBnNTdlcEpJbXlBeXExbkROaXhlYUhxYk94WUQ4TzZnNnV4RU1EWUR6OE9oY0hZN1F2UFhTQmFKOExIaEpTRVVGaDI&file=Mezzanine
+native-libble-wrong-password GET /792/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-libble-indexerstatus GET /api/v1/indexerstatus
+native-libble-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

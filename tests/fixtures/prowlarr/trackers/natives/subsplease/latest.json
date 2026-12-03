@@ -1,0 +1,40 @@
+{
+ "Jujutsu Kaisen - 29": {
+  "time": "New",
+  "release_date": "2026-11-30T16:00:00+00:00",
+  "show": "Jujutsu Kaisen",
+  "episode": "29",
+  "downloads": [
+   {
+    "res": "1080",
+    "magnet": "magnet:?xt=urn:btih:ABCDEF0123456789ABCDEF0123456789ABCDEF01&dn=%5BSubsPlease%5D%20Jujutsu%20Kaisen%20-%2029%20%281080p%29.mkv&xl=1456789012&tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce"
+   },
+   {
+    "res": "720",
+    "magnet": "magnet:?xt=urn:btih:ABCDEF0123456789ABCDEF0123456789ABCDEF02&dn=%5BSubsPlease%5D%20Jujutsu%20Kaisen%20-%2029%20%28720p%29.mkv&tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce"
+   }
+  ],
+  "xdcc": "",
+  "image_url": "/wp-content/uploads/x.jpg",
+  "page": "jujutsu-kaisen"
+ },
+ "Some Movie": {
+  "time": "New",
+  "release_date": "2026-11-29T12:30:00+09:00",
+  "show": "Some Anime Film",
+  "episode": "Movie",
+  "downloads": [
+   {
+    "res": "480",
+    "magnet": "magnet:?xt=urn:btih:ABCDEF0123456789ABCDEF0123456789ABCDEF03&dn=film480&tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce"
+   },
+   {
+    "res": "540",
+    "magnet": "magnet:?xt=urn:btih:ABCDEF0123456789ABCDEF0123456789ABCDEF04&dn=film540&tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce"
+   }
+  ],
+  "xdcc": "",
+  "image_url": "",
+  "page": "some-anime-film"
+ }
+}

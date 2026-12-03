@@ -1,0 +1,19 @@
+# The rutracker family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=rutracker; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-rutracker-caps GET /701/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-rutracker-rss GET /701/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-rutracker-search GET /701/api?t=search&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+native-rutracker-tv GET /701/api?t=tvsearch&cat=5000%2C5040&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-rutracker-movie GET /701/api?t=movie&cat=2000&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+native-rutracker-nomatch GET /701/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-rutracker-download GET /701/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENFlENGlEL291VUNUZlZ2WDNYUUVWS1daS0lCVjlFUXRXcTEvMHl6R0pPZEwrb21wS3dwZlFaU2E0K05KRWFrNWc9PQ&file=The%20Pitt
+native-rutracker-magnets-rss GET /702/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-rutracker-magnets-download GET /702/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENFlENGlEL291VUNUZlZ2WDNYUUVWTHZCMXJScjQ4TmMyTVhubHNpc2pnQnpXQkY1ZnJKWW9GNkhTNHBpV2NXZlFGUVE5L2xQK0RNQmsyMUtnUlVSQkE9&file=Nightmare%20Alley
+native-rutracker-tags-rss GET /703/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-rutracker-wrong-rss GET /704/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-search-rutracker GET /api/v1/search?query=Nightmare&type=search&indexerIds=701&indexerIds=702&limit=100&offset=0
+sleep 2
+native-rutracker-indexerstatus GET /api/v1/indexerstatus
+native-rutracker-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

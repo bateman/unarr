@@ -1,0 +1,256 @@
+{
+ "Matches": 5,
+ "Limit": 50,
+ "Results": "5",
+ "Groups": [
+  {
+   "ID": 7001,
+   "CategoryName": "Anime",
+   "FullName": "Sousou no Frieren",
+   "GroupName": "TV Series",
+   "SeriesID": "1",
+   "SeriesName": "Sousou no Frieren",
+   "Year": "2023",
+   "Image": "https://mei.animebytes.test/x.jpg",
+   "SynonymnsV2": {
+    "Japanese": "葬送のフリーレン",
+    "Romaji": "Sousou no Frieren",
+    "Alternative": "Frieren: Beyond Journey's End, Frieren 2nd Season"
+   },
+   "Description": "A description.",
+   "Tags": [
+    "fantasy"
+   ],
+   "Torrents": [
+    {
+     "ID": 90001,
+     "EditionData": {
+      "EditionTitle": "Episode 5"
+     },
+     "RawDownMultiplier": 1,
+     "RawUpMultiplier": 1,
+     "Link": "https://animebytes.tv/torrent/90001/download/fixturepasskeyfixturepasskeyfixt",
+     "Property": "Web | MKV | h264 | 1080p | AAC 2.0 | Softsubs (SubsPlease)",
+     "Snatched": 10,
+     "Seeders": 220,
+     "Leechers": 4,
+     "Status": 0,
+     "Size": 1453453312,
+     "FileCount": 1,
+     "FileList": [
+      {
+       "filename": "[SubsPlease] Sousou no Frieren - 05 (1080p).mkv",
+       "size": 1453453312
+      }
+     ],
+     "UploadTime": "2026-11-30 17:00:00"
+    },
+    {
+     "ID": 90002,
+     "EditionData": {
+      "EditionTitle": ""
+     },
+     "RawDownMultiplier": 0,
+     "RawUpMultiplier": 1,
+     "Link": "https://animebytes.tv/torrent/90002/download/fixturepasskeyfixturepasskeyfixt",
+     "Property": "Blu-ray | M2TS | H.264 | 1080p | LPCM 2.0 | RAW (JP) | Freeleech",
+     "Snatched": 10,
+     "Seeders": 15,
+     "Leechers": 1,
+     "Status": 0,
+     "Size": 47244640256,
+     "FileCount": 3,
+     "FileList": [
+      {
+       "filename": "BDMV/STREAM/00000.m2ts",
+       "size": 15748213418
+      },
+      {
+       "filename": "BDMV/STREAM/00001.m2ts",
+       "size": 15748213418
+      },
+      {
+       "filename": "Sousou no Frieren Remux.nfo",
+       "size": 15748213418
+      }
+     ],
+     "UploadTime": "2026-11-29 12:00:00"
+    }
+   ]
+  },
+  {
+   "ID": 7002,
+   "CategoryName": "Anime",
+   "FullName": "Cowboy Bebop: Tengoku no Tobira - Movie&nbsp;&nbsp;[2001]",
+   "GroupName": "Movie",
+   "SeriesID": "1",
+   "SeriesName": "Cowboy Bebop: Tengoku no Tobira",
+   "Year": "2001",
+   "Image": "https://mei.animebytes.test/x.jpg",
+   "SynonymnsV2": {
+    "Japanese": "カウボーイビバップ天国の扉",
+    "Romaji": "",
+    "Alternative": "Cowboy Bebop: Knockin' on Heaven's Door"
+   },
+   "Description": "A description.",
+   "Tags": [
+    "fantasy"
+   ],
+   "Torrents": [
+    {
+     "ID": 90003,
+     "EditionData": {
+      "EditionTitle": ""
+     },
+     "RawDownMultiplier": 0,
+     "RawUpMultiplier": 1,
+     "Link": "https://animebytes.tv/torrent/90003/download/fixturepasskeyfixturepasskeyfixt",
+     "Property": "Blu-ray | MKV | h265 10-bit | 1080p | Opus 5.1 | Softsubs (Polarwindz) | Freeleech",
+     "Snatched": 10,
+     "Seeders": 5,
+     "Leechers": 1,
+     "Status": 0,
+     "Size": 13090646841,
+     "FileCount": 2,
+     "FileList": [
+      {
+       "filename": "[Polarwindz] Cowboy Bebop The Movie 2001 [BD 1080p].mkv",
+       "size": 6545323420
+      },
+      {
+       "filename": "Fonts/a.ttf",
+       "size": 6545323420
+      }
+     ],
+     "UploadTime": "2026-11-28 05:00:43"
+    }
+   ]
+  },
+  {
+   "ID": 7003,
+   "CategoryName": "Anime",
+   "FullName": "Sousou no Frieren: Specials",
+   "GroupName": "TV Special",
+   "SeriesID": "1",
+   "SeriesName": "",
+   "Year": "2024",
+   "Image": "https://mei.animebytes.test/x.jpg",
+   "SynonymnsV2": {},
+   "Description": "A description.",
+   "Tags": [
+    "fantasy"
+   ],
+   "Torrents": [
+    {
+     "ID": 90004,
+     "EditionData": {
+      "EditionTitle": ""
+     },
+     "RawDownMultiplier": 1,
+     "RawUpMultiplier": 1,
+     "Link": "https://animebytes.tv/torrent/90004/download/fixturepasskeyfixturepasskeyfixt",
+     "Property": "Web | MKV | h264 | 720p | AAC 2.0 | Softsubs (Erai-raws)",
+     "Snatched": 10,
+     "Seeders": 3,
+     "Leechers": 0,
+     "Status": 0,
+     "Size": 314572800,
+     "FileCount": 1,
+     "FileList": [
+      {
+       "filename": "x.mkv",
+       "size": 314572800
+      }
+     ],
+     "UploadTime": "2026-11-27 05:00:00"
+    }
+   ]
+  },
+  {
+   "ID": 7004,
+   "CategoryName": "Game",
+   "FullName": "Some Visual Game",
+   "GroupName": "Game",
+   "SeriesID": "1",
+   "SeriesName": "",
+   "Year": "2022",
+   "Image": "https://mei.animebytes.test/x.jpg",
+   "SynonymnsV2": {},
+   "Description": "A description.",
+   "Tags": [
+    "fantasy"
+   ],
+   "Torrents": [
+    {
+     "ID": 90005,
+     "EditionData": {
+      "EditionTitle": ""
+     },
+     "RawDownMultiplier": 1,
+     "RawUpMultiplier": 1,
+     "Link": "https://animebytes.tv/torrent/90005/download/fixturepasskeyfixturepasskeyfixt",
+     "Property": "PC | Translated (TLWiki) | Japanese",
+     "Snatched": 10,
+     "Seeders": 9,
+     "Leechers": 0,
+     "Status": 0,
+     "Size": 3221225472,
+     "FileCount": 1,
+     "FileList": [
+      {
+       "filename": "game.iso",
+       "size": 3221225472
+      }
+     ],
+     "UploadTime": "2026-11-26 05:00:00"
+    }
+   ]
+  },
+  {
+   "ID": 7005,
+   "CategoryName": "Soundtrack",
+   "FullName": "Cowboy Bebop Original Soundtrack",
+   "GroupName": "Soundtrack",
+   "SeriesID": "1",
+   "SeriesName": "",
+   "Year": "1998",
+   "Image": "https://mei.animebytes.test/x.jpg",
+   "SynonymnsV2": {
+    "Romaji": "Bebop OST"
+   },
+   "Description": "A description.",
+   "Tags": [
+    "fantasy"
+   ],
+   "Torrents": [
+    {
+     "ID": 90006,
+     "EditionData": {
+      "EditionTitle": ""
+     },
+     "RawDownMultiplier": 1,
+     "RawUpMultiplier": 1,
+     "Link": "https://animebytes.tv/torrent/90006/download/fixturepasskeyfixturepasskeyfixt",
+     "Property": "FLAC | Lossless | Log (100%) | Cue | CD",
+     "Snatched": 10,
+     "Seeders": 40,
+     "Leechers": 2,
+     "Status": 0,
+     "Size": 524288000,
+     "FileCount": 2,
+     "FileList": [
+      {
+       "filename": "01.flac",
+       "size": 262144000
+      },
+      {
+       "filename": "02.flac",
+       "size": 262144000
+      }
+     ],
+     "UploadTime": "2026-11-25 05:00:00"
+    }
+   ]
+  }
+ ]
+}

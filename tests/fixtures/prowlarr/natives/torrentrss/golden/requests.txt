@@ -1,0 +1,19 @@
+# The torrentrss family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=torrentrss; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-torrentrss-caps GET /651/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-torrentrss-eztv GET /651/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-torrentrss-eztv-tv GET /651/api?t=tvsearch&cat=5000&apikey=0123456789abcdef0123456789abcdef
+native-torrentrss-eztv-search GET /651/api?t=search&q=The%20Pitt&apikey=0123456789abcdef0123456789abcdef
+native-torrentrss-generic GET /652/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-torrentrss-described GET /653/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-torrentrss-private GET /654/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-torrentrss-eztv-download GET /651/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENnNYMXZUVUxBanVqWldkZGZ6Tmp3VnRTMXJ2cFFWS3F5YnNkRnlHZWdUNG5nRTRXSE5Zb2JGa2JZcXdadXluM0E9PQ&file=The%20Pitt
+native-torrentrss-magnet GET /653/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EODFLMWQ3VmVLSWQvWWY2UmVHTEhFQlNsRmd5RDVENFFZWmI1aU1YT2FNNVpZelExZGxvK1BIK3ZjZ2FZdU9NT21aVDlyenU1U2Z0Q3JuQ2RVZ0hnRzBydk1hU3o1Zlg2ekRINWtEcmtIQWtpZGFWVHBPbjNDOUtqNEpDeGltbE05bkFJc2pXbmg1dkNWY3FSd0Z4d3djPQ&file=Daft%20Punk
+native-torrentrss-private-download GET /654/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EK3p5cG1GYlMrZGs0VjRsSVdLVEpMWU9pTUhsdVBxQ3p6bDhoUXlybWpwNHAwY0hiM05wY2RZTndodktzVFZ4TjdFVEE0M2dFbEFXL3Y5TDRkTEdoMEE9&file=Show
+native-search-torrentrss GET /api/v1/search?type=search&indexerIds=651&indexerIds=652&indexerIds=653&limit=100&offset=0
+native-torrentrss-html GET /655/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-torrentrss-indexerstatus GET /api/v1/indexerstatus
+native-torrentrss-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

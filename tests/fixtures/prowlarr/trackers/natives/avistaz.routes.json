@@ -1,0 +1,287 @@
+{
+ "_comment": "The mock trackers of the avistaz family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "avistaz.to",
+   "method": "POST",
+   "path": "/api/v1/jackett/auth",
+   "form": {
+    "username": "fixture",
+    "password": "fixture",
+    "pid": "fixture"
+   },
+   "file": "natives/avistaz/auth.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "avistaz.to",
+   "method": "POST",
+   "path": "/api/v1/jackett/auth",
+   "status": 401,
+   "file": "natives/avistaz/auth-failed.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "avistaz.to",
+   "path": "/api/v1/jackett/torrents",
+   "query": {
+    "search": "Running Man E323"
+   },
+   "headers": {
+    "Authorization": "Bearer mock-avistaz-token"
+   },
+   "file": "natives/avistaz/search-running-man-e323.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "avistaz.to",
+   "path": "/api/v1/jackett/torrents",
+   "query": {
+    "imdb": "tt6751668"
+   },
+   "headers": {
+    "Authorization": "Bearer mock-avistaz-token"
+   },
+   "file": "natives/avistaz/imdb-tt6751668.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "avistaz.to",
+   "path": "/api/v1/jackett/torrents",
+   "headers": {
+    "Authorization": "Bearer mock-avistaz-token"
+   },
+   "file": "natives/avistaz/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "avistaz.to",
+   "path": "/api/v1/jackett/torrents",
+   "status": 401,
+   "file": "natives/avistaz/unauthenticated.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "avistaz.to",
+   "path": "/rss/download/*",
+   "torrent": true
+  },
+  {
+   "host": "animez.to",
+   "method": "POST",
+   "path": "/api/v1/jackett/auth",
+   "form": {
+    "username": "fixture",
+    "password": "fixture",
+    "pid": "fixture"
+   },
+   "file": "natives/animez/auth.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "animez.to",
+   "method": "POST",
+   "path": "/api/v1/jackett/auth",
+   "status": 401,
+   "file": "natives/animez/auth-failed.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "animez.to",
+   "path": "/api/v1/jackett/torrents",
+   "query": {
+    "search": "Frieren S01E28"
+   },
+   "headers": {
+    "Authorization": "Bearer mock-animez-token"
+   },
+   "file": "natives/animez/search-frieren-s01e28.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "animez.to",
+   "path": "/api/v1/jackett/torrents",
+   "headers": {
+    "Authorization": "Bearer mock-animez-token"
+   },
+   "file": "natives/animez/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "animez.to",
+   "path": "/api/v1/jackett/torrents",
+   "status": 401,
+   "file": "natives/animez/unauthenticated.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "animez.to",
+   "path": "/rss/download/*",
+   "torrent": true,
+   "headers": {
+    "Authorization": "Bearer mock-animez-token",
+    "Accept": "application/json"
+   }
+  },
+  {
+   "host": "cinemaz.to",
+   "method": "POST",
+   "path": "/api/v1/jackett/auth",
+   "form": {
+    "username": "fixture",
+    "password": "fixture",
+    "pid": "fixture"
+   },
+   "file": "natives/cinemaz/auth.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "cinemaz.to",
+   "method": "POST",
+   "path": "/api/v1/jackett/auth",
+   "status": 401,
+   "file": "natives/cinemaz/auth-failed.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "cinemaz.to",
+   "path": "/api/v1/jackett/torrents",
+   "query": {
+    "imdb": "tt4378376"
+   },
+   "headers": {
+    "Authorization": "Bearer mock-cinemaz-token"
+   },
+   "file": "natives/cinemaz/imdb-tt4378376.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "cinemaz.to",
+   "path": "/api/v1/jackett/torrents",
+   "headers": {
+    "Authorization": "Bearer mock-cinemaz-token"
+   },
+   "file": "natives/cinemaz/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "cinemaz.to",
+   "path": "/api/v1/jackett/torrents",
+   "status": 401,
+   "file": "natives/cinemaz/unauthenticated.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "cinemaz.to",
+   "path": "/rss/download/*",
+   "torrent": true
+  },
+  {
+   "host": "exoticaz.to",
+   "method": "POST",
+   "path": "/api/v1/jackett/auth",
+   "form": {
+    "username": "fixture",
+    "password": "fixture",
+    "pid": "fixture"
+   },
+   "file": "natives/exoticaz/auth.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "exoticaz.to",
+   "method": "POST",
+   "path": "/api/v1/jackett/auth",
+   "status": 401,
+   "file": "natives/exoticaz/auth-failed.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "exoticaz.to",
+   "path": "/api/v1/jackett/torrents",
+   "headers": {
+    "Authorization": "Bearer mock-exoticaz-token"
+   },
+   "file": "natives/exoticaz/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "exoticaz.to",
+   "path": "/api/v1/jackett/torrents",
+   "status": 401,
+   "file": "natives/exoticaz/unauthenticated.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "exoticaz.to",
+   "path": "/rss/download/*",
+   "torrent": true
+  },
+  {
+   "host": "privatehd.to",
+   "method": "POST",
+   "path": "/api/v1/jackett/auth",
+   "form": {
+    "username": "fixture",
+    "password": "fixture",
+    "pid": "fixture"
+   },
+   "file": "natives/privatehd/auth.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "privatehd.to",
+   "method": "POST",
+   "path": "/api/v1/jackett/auth",
+   "status": 401,
+   "file": "natives/privatehd/auth-failed.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "privatehd.to",
+   "path": "/api/v1/jackett/torrents",
+   "query": {
+    "tmdb": "124905"
+   },
+   "headers": {
+    "Authorization": "Bearer mock-privatehd-token"
+   },
+   "file": "natives/privatehd/tmdb-124905.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "privatehd.to",
+   "path": "/api/v1/jackett/torrents",
+   "query": {
+    "tvdb": "448176"
+   },
+   "headers": {
+    "Authorization": "Bearer mock-privatehd-token"
+   },
+   "file": "natives/privatehd/tvdb-448176.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "privatehd.to",
+   "path": "/api/v1/jackett/torrents",
+   "headers": {
+    "Authorization": "Bearer mock-privatehd-token"
+   },
+   "file": "natives/privatehd/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "privatehd.to",
+   "path": "/api/v1/jackett/torrents",
+   "status": 401,
+   "file": "natives/privatehd/unauthenticated.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "privatehd.to",
+   "path": "/rss/download/*",
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

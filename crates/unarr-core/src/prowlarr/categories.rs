@@ -328,6 +328,18 @@ impl CapabilitiesCategories {
         out
     }
 
+    /// `GetTrackerCategories`: the site's categories mapped onto a
+    /// standard one, each once, in the order they were added.
+    pub fn tracker_categories(&self) -> Vec<String> {
+        let mut out: Vec<String> = Vec::new();
+        for (tracker, _, newznab) in &self.mappings {
+            if *newznab < 100_000 && !out.contains(tracker) {
+                out.push(tracker.clone());
+            }
+        }
+        out
+    }
+
     /// `MapTrackerCatToNewznab`: the Newznab categories of a site's
     /// category, a standard one by its name, another by its id alone.
     pub fn map_tracker_to_newznab(&self, input: &str) -> Vec<IndexerCategory> {
@@ -368,12 +380,18 @@ impl CapabilitiesCategories {
                     .is_some_and(|d| !d.trim().is_empty() && d.to_lowercase() == desc.to_lowercase())
             })
             .map(|(_, _, id)| {
-                by_id(*id).unwrap_or(IndexerCategory {
-                    id: *id,
-                    name: None,
-                    description: None,
-                    sub_categories: Vec::new(),
-                })
+                // As `MapTrackerCatToNewznab`: the standard category itself,
+                // a parent with its children.
+                standard_tree()
+                    .into_iter()
+                    .find(|c| c.id == *id)
+                    .or_else(|| by_id(*id))
+                    .unwrap_or(IndexerCategory {
+                        id: *id,
+                        name: None,
+                        description: None,
+                        sub_categories: Vec::new(),
+                    })
             })
             .collect()
     }

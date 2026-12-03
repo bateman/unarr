@@ -1,0 +1,89 @@
+{
+ "status": "success",
+ "response": {
+  "currentPage": 1,
+  "pages": 1,
+  "results": [
+   {
+    "groupId": "1001",
+    "groupName": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+    "torrentId": 5001,
+    "size": "2147483648",
+    "fileCount": 3,
+    "snatches": 12,
+    "seeders": "25",
+    "leechers": "2",
+    "category": "TvHD",
+    "groupTime": "1796061600",
+    "isFreeLeech": false,
+    "isNeutralLeech": false,
+    "isPersonalFreeLeech": false,
+    "canUseToken": true,
+    "tags": [
+     "tv"
+    ],
+    "cover": "/static/covers/1001.jpg"
+   },
+   {
+    "groupId": "1002",
+    "groupName": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS",
+    "torrentId": 5002,
+    "size": "26843545600",
+    "fileCount": 3,
+    "snatches": 12,
+    "seeders": "25",
+    "leechers": "2",
+    "category": "MovieUHD",
+    "groupTime": "1796040000",
+    "isFreeLeech": true,
+    "isNeutralLeech": false,
+    "isPersonalFreeLeech": false,
+    "canUseToken": false,
+    "tags": [
+     "tv"
+    ],
+    "cover": "https://img.alpharatio.test/1002.jpg"
+   },
+   {
+    "groupId": "1003",
+    "groupName": "Some.Game.2026-RUNE",
+    "torrentId": 5003,
+    "size": "53687091200",
+    "fileCount": 3,
+    "snatches": 12,
+    "seeders": "0",
+    "leechers": "1",
+    "category": "GamesPC",
+    "groupTime": "1795941000",
+    "isFreeLeech": false,
+    "isNeutralLeech": false,
+    "isPersonalFreeLeech": false,
+    "canUseToken": true,
+    "tags": [
+     "tv"
+    ],
+    "cover": null
+   },
+   {
+    "groupId": "1004",
+    "groupName": "No.Category.Release-GRP",
+    "torrentId": 5004,
+    "size": "1048576",
+    "fileCount": 3,
+    "snatches": 12,
+    "seeders": "25",
+    "leechers": "2",
+    "category": "Select Category",
+    "groupTime": "1795854600",
+    "isFreeLeech": false,
+    "isNeutralLeech": false,
+    "isPersonalFreeLeech": false,
+    "canUseToken": true,
+    "tags": [
+     "tv"
+    ],
+    "cover": null
+   }
+  ]
+ }
+}

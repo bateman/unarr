@@ -1,0 +1,98 @@
+{
+ "_comment": "The mock trackers of the mteamtp family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "api.m-team.cc",
+   "method": "POST",
+   "path": "/api/torrent/search",
+   "headers": {
+    "x-api-key": "fixture-mteam-api-key"
+   },
+   "file": "natives/mteamtp/adult.json",
+   "contentType": "application/json",
+   "bodyContains": "\"mode\": \"adult\""
+  },
+  {
+   "host": "api.m-team.cc",
+   "method": "POST",
+   "path": "/api/torrent/search",
+   "headers": {
+    "x-api-key": "fixture-mteam-api-key"
+   },
+   "file": "natives/mteamtp/imdb.json",
+   "contentType": "application/json",
+   "bodyContains": "\"imdb\": \"tt7740496\""
+  },
+  {
+   "host": "api.m-team.cc",
+   "method": "POST",
+   "path": "/api/torrent/search",
+   "headers": {
+    "x-api-key": "fixture-mteam-api-key"
+   },
+   "file": "natives/mteamtp/tv.json",
+   "contentType": "application/json",
+   "bodyContains": "\"keyword\": \"The Pitt S01E02\""
+  },
+  {
+   "host": "api.m-team.cc",
+   "method": "POST",
+   "path": "/api/torrent/search",
+   "headers": {
+    "x-api-key": "fixture-mteam-api-key"
+   },
+   "file": "natives/mteamtp/empty.json",
+   "contentType": "application/json",
+   "bodyContains": "\"keyword\": \"nomatch\""
+  },
+  {
+   "host": "api.m-team.cc",
+   "method": "POST",
+   "path": "/api/torrent/search",
+   "headers": {
+    "x-api-key": "fixture-mteam-api-key"
+   },
+   "file": "natives/mteamtp/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "api.m-team.cc",
+   "method": "POST",
+   "path": "/api/torrent/search",
+   "file": "natives/mteamtp/key-invalid.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "api.m-team.cc",
+   "method": "POST",
+   "path": "/api/torrent/genDlToken",
+   "headers": {
+    "x-api-key": "fixture-mteam-api-key"
+   },
+   "query": {
+    "id": "820001"
+   },
+   "file": "natives/mteamtp/token.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "api.m-team.cc",
+   "method": "POST",
+   "path": "/api/torrent/genDlToken",
+   "headers": {
+    "x-api-key": "fixture-mteam-api-key"
+   },
+   "file": "natives/mteamtp/token-none.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "api.m-team.cc",
+   "path": "/api/rss/dlv2",
+   "query": {
+    "sign": "fixture"
+   },
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

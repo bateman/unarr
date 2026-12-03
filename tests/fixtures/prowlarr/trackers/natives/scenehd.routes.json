@@ -1,0 +1,62 @@
+{
+ "_comment": "The mock trackers of the scenehd family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "scenehd.org",
+   "path": "/browse.php",
+   "query": {
+    "passkey": "ffffffffffffffffffffffffffffffff"
+   },
+   "file": "natives/scenehd/no-user.html",
+   "contentType": "text/html; charset=utf-8"
+  },
+  {
+   "host": "scenehd.org",
+   "path": "/browse.php",
+   "query": {
+    "passkey": "0123456789abcdef0123456789abcdef",
+    "search": "tt7740496 Nightmare Alley"
+   },
+   "file": "natives/scenehd/movie.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "scenehd.org",
+   "path": "/browse.php",
+   "query": {
+    "passkey": "0123456789abcdef0123456789abcdef",
+    "search": "The Pitt S01E02"
+   },
+   "file": "natives/scenehd/tv.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "scenehd.org",
+   "path": "/browse.php",
+   "query": {
+    "passkey": "0123456789abcdef0123456789abcdef",
+    "search": "nomatch"
+   },
+   "file": "natives/scenehd/empty.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "scenehd.org",
+   "path": "/browse.php",
+   "query": {
+    "passkey": "0123456789abcdef0123456789abcdef"
+   },
+   "file": "natives/scenehd/browse.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "scenehd.org",
+   "path": "/download.php",
+   "query": {
+    "passkey": "0123456789abcdef0123456789abcdef"
+   },
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

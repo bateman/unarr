@@ -1,0 +1,60 @@
+{
+ "_comment": "The mock trackers of the pixelhd family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "pixelhd.me",
+   "path": "/torrents.php",
+   "query": {
+    "imdbid": "tt7740496"
+   },
+   "cookies": {
+    "session": "fixture-pxhd"
+   },
+   "headers": {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Fixture/1.0"
+   },
+   "file": "natives/pixelhd/imdb.html",
+   "contentType": "text/html; charset=utf-8"
+  },
+  {
+   "host": "pixelhd.me",
+   "path": "/torrents.php",
+   "query": {
+    "groupname": "nomatch"
+   },
+   "cookies": {
+    "session": "fixture-pxhd"
+   },
+   "headers": {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Fixture/1.0"
+   },
+   "status": 403,
+   "file": "natives/pixelhd/forbidden.html",
+   "contentType": "text/html; charset=utf-8"
+  },
+  {
+   "host": "pixelhd.me",
+   "path": "/torrents.php",
+   "query": {
+    "action": "download"
+   },
+   "cookies": {
+    "session": "fixture-pxhd"
+   },
+   "torrent": true
+  },
+  {
+   "host": "pixelhd.me",
+   "path": "/torrents.php",
+   "cookies": {
+    "session": "fixture-pxhd"
+   },
+   "headers": {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Fixture/1.0"
+   },
+   "file": "natives/pixelhd/browse.html",
+   "contentType": "text/html; charset=utf-8"
+  }
+ ],
+ "protected": []
+}

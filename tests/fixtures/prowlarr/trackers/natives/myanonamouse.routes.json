@@ -1,0 +1,130 @@
+{
+ "_comment": "The mock trackers of the myanonamouse family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "www.myanonamouse.net",
+   "path": "/tor/js/loadSearchJSONbasic.php",
+   "query": {
+    "tor[text]": "Project Hail Mary"
+   },
+   "cookies": {
+    "mam_id": "fixture-mam-id"
+   },
+   "file": "natives/myanonamouse/search.json",
+   "contentType": "application/json",
+   "setCookies": [
+    "mam_id=fixture-mam-id-renewed; path=/; secure"
+   ]
+  },
+  {
+   "host": "www.myanonamouse.net",
+   "path": "/tor/js/loadSearchJSONbasic.php",
+   "query": {
+    "tor[text]": "nomatch"
+   },
+   "cookies": {
+    "mam_id": "fixture-mam-id"
+   },
+   "file": "natives/myanonamouse/nothing.json",
+   "contentType": "application/json",
+   "setCookies": [
+    "mam_id=fixture-mam-id-renewed; path=/; secure"
+   ]
+  },
+  {
+   "host": "www.myanonamouse.net",
+   "path": "/tor/js/loadSearchJSONbasic.php",
+   "cookies": {
+    "mam_id": "fixture-mam-id"
+   },
+   "file": "natives/myanonamouse/latest.json",
+   "contentType": "application/json",
+   "setCookies": [
+    "mam_id=fixture-mam-id-renewed; path=/; secure"
+   ]
+  },
+  {
+   "host": "www.myanonamouse.net",
+   "path": "/jsonLoad.php",
+   "cookies": {
+    "mam_id": "fixture-mam-id"
+   },
+   "file": "natives/myanonamouse/user.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "www.myanonamouse.net",
+   "path": "/tor/download.php",
+   "cookies": {
+    "mam_id": "fixture-mam-id"
+   },
+   "torrent": true
+  },
+  {
+   "host": "www.myanonamouse.net",
+   "path": "/tor/js/loadSearchJSONbasic.php",
+   "query": {
+    "tor[text]": "Project Hail Mary"
+   },
+   "cookies": {
+    "mam_id": "fixture-mam-id-renewed"
+   },
+   "file": "natives/myanonamouse/search.json",
+   "contentType": "application/json",
+   "setCookies": [
+    "mam_id=fixture-mam-id-renewed; path=/; secure"
+   ]
+  },
+  {
+   "host": "www.myanonamouse.net",
+   "path": "/tor/js/loadSearchJSONbasic.php",
+   "query": {
+    "tor[text]": "nomatch"
+   },
+   "cookies": {
+    "mam_id": "fixture-mam-id-renewed"
+   },
+   "file": "natives/myanonamouse/nothing.json",
+   "contentType": "application/json",
+   "setCookies": [
+    "mam_id=fixture-mam-id-renewed; path=/; secure"
+   ]
+  },
+  {
+   "host": "www.myanonamouse.net",
+   "path": "/tor/js/loadSearchJSONbasic.php",
+   "cookies": {
+    "mam_id": "fixture-mam-id-renewed"
+   },
+   "file": "natives/myanonamouse/latest.json",
+   "contentType": "application/json",
+   "setCookies": [
+    "mam_id=fixture-mam-id-renewed; path=/; secure"
+   ]
+  },
+  {
+   "host": "www.myanonamouse.net",
+   "path": "/jsonLoad.php",
+   "cookies": {
+    "mam_id": "fixture-mam-id-renewed"
+   },
+   "file": "natives/myanonamouse/user.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "www.myanonamouse.net",
+   "path": "/tor/download.php",
+   "cookies": {
+    "mam_id": "fixture-mam-id-renewed"
+   },
+   "torrent": true
+  },
+  {
+   "host": "www.myanonamouse.net",
+   "path": "/tor/js/loadSearchJSONbasic.php",
+   "status": 403,
+   "file": "natives/myanonamouse/forbidden.html"
+  }
+ ],
+ "protected": []
+}

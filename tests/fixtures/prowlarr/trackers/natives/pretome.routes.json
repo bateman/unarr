@@ -1,0 +1,105 @@
+{
+ "_comment": "The mock trackers of the pretome family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "pretome.info",
+   "path": "/login.php",
+   "file": "natives/pretome/login.html",
+   "contentType": "text/html; charset=iso-8859-1",
+   "setCookies": [
+    "PHPSESSID=ptm-session; path=/"
+   ]
+  },
+  {
+   "host": "pretome.info",
+   "method": "POST",
+   "path": "/takelogin.php",
+   "form": {
+    "username": "fixture",
+    "password": "fixture",
+    "login_pin": "1234",
+    "returnto": "%2F",
+    "login": "Login"
+   },
+   "cookies": {
+    "PHPSESSID": "ptm-session"
+   },
+   "status": 302,
+   "location": "/index.php",
+   "setCookies": [
+    "uid=88; path=/",
+    "pass=fixture-ptm; path=/"
+   ]
+  },
+  {
+   "host": "pretome.info",
+   "method": "POST",
+   "path": "/takelogin.php",
+   "file": "natives/pretome/failed.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "pretome.info",
+   "path": "/index.php",
+   "cookies": {
+    "uid": "88",
+    "pass": "fixture-ptm"
+   },
+   "file": "natives/pretome/index.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "pretome.info",
+   "path": "/browse.php",
+   "query": {
+    "search": "tt7740496",
+    "sd": "1"
+   },
+   "cookies": {
+    "uid": "88",
+    "pass": "fixture-ptm"
+   },
+   "file": "natives/pretome/imdb.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "pretome.info",
+   "path": "/browse.php",
+   "query": {
+    "search": "The Pitt S01E02"
+   },
+   "cookies": {
+    "uid": "88",
+    "pass": "fixture-ptm"
+   },
+   "file": "natives/pretome/tv.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "pretome.info",
+   "path": "/browse.php",
+   "cookies": {
+    "uid": "88",
+    "pass": "fixture-ptm"
+   },
+   "file": "natives/pretome/browse.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "pretome.info",
+   "path": "/browse.php",
+   "status": 302,
+   "location": "/login.php"
+  },
+  {
+   "host": "pretome.info",
+   "path": "/download.php/*",
+   "cookies": {
+    "uid": "88",
+    "pass": "fixture-ptm"
+   },
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

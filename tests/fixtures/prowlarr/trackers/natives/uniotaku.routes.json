@@ -1,0 +1,75 @@
+{
+ "_comment": "The mock trackers of the uniotaku family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "tracker.uniotaku.com",
+   "method": "POST",
+   "path": "/account-login.php",
+   "form": {
+    "username": "fixture",
+    "password": "fixture",
+    "manter": "1"
+   },
+   "status": 302,
+   "location": "/index.php",
+   "setCookies": [
+    "uid=4242; path=/",
+    "pass=mock-uniotaku; path=/"
+   ]
+  },
+  {
+   "host": "tracker.uniotaku.com",
+   "method": "POST",
+   "path": "/account-login.php",
+   "file": "natives/uniotaku/login-failed.html"
+  },
+  {
+   "host": "tracker.uniotaku.com",
+   "path": "/torrents_.php",
+   "query": {
+    "search[value]": "%Sousou%no%Frieren%"
+   },
+   "cookies": {
+    "uid": "4242",
+    "pass": "mock-uniotaku"
+   },
+   "file": "natives/uniotaku/tv.json",
+   "contentType": "text/html; charset=UTF-8"
+  },
+  {
+   "host": "tracker.uniotaku.com",
+   "path": "/torrents_.php",
+   "cookies": {
+    "uid": "4242",
+    "pass": "mock-uniotaku"
+   },
+   "file": "natives/uniotaku/browse.json",
+   "contentType": "text/html; charset=UTF-8"
+  },
+  {
+   "host": "tracker.uniotaku.com",
+   "path": "/torrents_.php",
+   "file": "natives/uniotaku/anonymous.json",
+   "contentType": "text/html; charset=UTF-8"
+  },
+  {
+   "host": "tracker.uniotaku.com",
+   "path": "/torrents-details.php",
+   "cookies": {
+    "uid": "4242",
+    "pass": "mock-uniotaku"
+   },
+   "file": "natives/uniotaku/details.html"
+  },
+  {
+   "host": "tracker.uniotaku.com",
+   "path": "/download.php",
+   "cookies": {
+    "uid": "4242",
+    "pass": "mock-uniotaku"
+   },
+   "torrent": true
+  }
+ ],
+ "protected": []
+}

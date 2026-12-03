@@ -1,0 +1,95 @@
+{
+ "status": "success",
+ "response": {
+  "currentPage": 1,
+  "pages": 1,
+  "results": [
+   {
+    "groupId": "3001",
+    "groupName": "Roja &amp; More",
+    "artist": "A. R. Rahman",
+    "groupYear": "1992",
+    "cover": "https://img.desigaane.test/c.jpg",
+    "tags": [
+     "bollywood"
+    ],
+    "releaseType": "Album",
+    "groupTime": "1796061600",
+    "maxSize": 1,
+    "totalSnatched": 1,
+    "totalSeeders": 1,
+    "totalLeechers": 0,
+    "torrents": [
+     {
+      "torrentId": 7001,
+      "editionId": 1,
+      "artists": [
+       {
+        "name": "X",
+        "id": "1",
+        "aliasid": "1"
+       }
+      ],
+      "remastered": false,
+      "remasterYear": "0",
+      "remasterTitle": "",
+      "media": "CD",
+      "encoding": "Lossless",
+      "format": "FLAC",
+      "hasLog": false,
+      "logScore": 0,
+      "hasCue": true,
+      "scene": false,
+      "vanityHouse": false,
+      "fileCount": 12,
+      "time": "2026-11-30 09:00:00",
+      "size": "412316860",
+      "snatches": 4,
+      "seeders": "14",
+      "leechers": "1",
+      "category": "Music",
+      "isFreeLeech": false,
+      "isNeutralLeech": false,
+      "isFreeload": false,
+      "isPersonalFreeLeech": false,
+      "canUseToken": true
+     },
+     {
+      "torrentId": 7002,
+      "editionId": 1,
+      "artists": [
+       {
+        "name": "X",
+        "id": "1",
+        "aliasid": "1"
+       }
+      ],
+      "remastered": false,
+      "remasterYear": "0",
+      "remasterTitle": "",
+      "media": "WEB",
+      "encoding": "320",
+      "format": "MP3",
+      "hasLog": false,
+      "logScore": 0,
+      "hasCue": false,
+      "scene": false,
+      "vanityHouse": false,
+      "fileCount": 12,
+      "time": "2026-11-30 10:00:00",
+      "size": "104857600",
+      "snatches": 4,
+      "seeders": "30",
+      "leechers": "0",
+      "category": "Music",
+      "isFreeLeech": true,
+      "isNeutralLeech": false,
+      "isFreeload": false,
+      "isPersonalFreeLeech": false,
+      "canUseToken": true
+     }
+    ]
+   }
+  ]
+ }
+}
