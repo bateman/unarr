@@ -158,9 +158,18 @@ pub fn culture_cmp(a: &str, b: &str) -> Ordering {
             0
         }
     }
+    // ICU's root order of the common punctuation and symbols, which is not
+    // the code points'.
+    const PUNCTUATION: &str = "\t\n\r _-,;:!?.'\"()[]{}@*/\\&#%`^+<=>|~$";
     let key = |s: &str| -> Vec<(u8, String)> {
         s.chars()
-            .map(|c| (class(c), c.to_lowercase().collect::<String>()))
+            .map(|c| {
+                let text = match PUNCTUATION.find(c).filter(|_| class(c) == 0) {
+                    Some(rank) => format!("{}", char::from(b'!' + rank as u8)),
+                    None => c.to_lowercase().collect::<String>(),
+                };
+                (class(c), text)
+            })
             .collect()
     };
     match key(a).cmp(&key(b)) {
