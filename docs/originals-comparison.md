@@ -443,6 +443,11 @@ Library `scaled`; Unarr `49e41d3, sha256 4bdb0470d63d`; Sonarr 4.0.20.3014, Rada
 Where Unarr is slower than the original, in these tables (whoever updates
 the tables updates this list from them, as CLAUDE.md says):
 
+Prowlarr's forced sync into Sonarr and Radarr (milestone 5e, the section
+"Prowlarr, Sonarr and Radarr at work" below): 50.4 s against 44.0, the
+time of the applications' tests of the new indexers through Prowlarr,
+both sides paced by its rate limit. A single run, not repeated.
+
 On the real library, in the `d9c712e` run (milestone 5d), Radarr's
 `/movie`: 13.9 ms at p50 against 12.3, but 16.3 at the maximum against
 17.6. It was slower in the `6087468` run too (16.3 against 13.0); 5d
@@ -790,6 +795,45 @@ memory is 110 MiB above 5b's: with the Definitions folder filled and
 Cardigann indexers enabled it holds the parsed definitions; Unarr parses
 a definition when an indexer needs it and keeps it. Not measured: CPU,
 the scaled library (there is no scaled Prowlarr fixture), the sync (5e).
+
+### Prowlarr, Sonarr and Radarr at work (milestone 5e)
+
+Measured on 2026-12-03 in the cloud session by `scripts/compare-prowlarr.py`
+(`make compare-prowlarr`), one side at a time on the same machine: the
+original Prowlarr 3.1.0.5799, Sonarr 4.0.20.3014 and Radarr 7.0.3.10918,
+three processes (`GOLDEN_APPS=1 scripts/prowlarr-fixture.sh shell` with
+the sync suite's setup), against Unarr's release build at `9c0939c` with
+the changes of this branch, glibc's allocator, the three personalities
+in one process. Prowlarr's fixture (20 indexers, 21,185 history rows),
+Sonarr's and Radarr's real libraries; the mock the only way out of both
+sides, the applications reached through it as `sonarr.test` and
+`radarr.test`, Lidarr the mock's. Each side idle three minutes, then a
+forced `ApplicationIndexerSync` timed to its end, then a search with no
+indexer named (all twenty) twice, the second timed. The two sides left
+the same indexers in the applications (Sonarr 21, Radarr 11) and returned
+the same 17 releases. RSS and anonymous memory summed over the side's
+processes, from `/proc/<pid>/smaps_rollup`:
+
+| | The originals (three processes) | Unarr (one process) |
+|---|--:|--:|
+| Idle, after 180 s: RSS / anonymous, MiB | 914 / 560 | 50 / 20 |
+| Idle CPU, s/h | 122.4 | 1.6 |
+| A forced sync (`ApplicationIndexerSync`), s | 43.95 | 50.40 |
+| CPU of the sync, s | 17.18 | 0.63 |
+| After the sync: RSS / anonymous, MiB | 1091 / 695 | 77 / 45 |
+| A search fanned out to every indexer, second call, s | 1.97 | 2.00 |
+| Releases it returned | 17 | 17 |
+| CPU of the two searches, s | 0.99 | 0.05 |
+| After the searches: RSS / anonymous, MiB | 1096 / 698 | 78 / 46 |
+
+The sync's time is the applications': each new indexer is tested by the
+application that receives it, through Prowlarr, and Prowlarr's rate limit
+of two seconds per indexer paces those tests on both sides. Unarr's is
+6.4 s longer, in the list of what is slower below; its CPU is 27 times
+lower. The search of about two seconds is the rate limit too, as in 5b:
+the timed call is the second to each indexer. The originals' idle CPU
+includes the three .NET runtimes' start-up work in the first minutes. A
+single run, not repeated.
 
 ### The image's allocator
 

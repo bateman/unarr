@@ -1012,3 +1012,52 @@ three-minute query cache; the eleven obsolete classes and `Unit3dBase`,
 which the original cannot add or no class extends; captures of the
 public sites (hand-made instead). The deliberate differences are in
 DESIGN.md section 26.
+
+## Status of 5e, December 2026
+
+Recorded and replayed on the same fixture as 5a to 5d. The sync was
+recorded from the original Prowlarr syncing into the original Sonarr
+4.0.20.3014 and Radarr 7.0.3.10918 running beside it, each on its own
+fixture, and into the mock's Lidarr, written from `LidarrV1Proxy`
+(decision 5, A and C); the remaining writes from the original alone. No
+tracker, indexer or Discord was contacted by a test; the credentials are
+the fixture's placeholders.
+
+| Exit criterion | Status |
+|----------------|--------|
+| The UI adds an indexer and saves every settings page | Yes: 62 goldens of `writes/` (`tests/contract_prowlarr.rs`, suite Writes): a Cardigann indexer added from its definition, a Newznab and a native one refused by their class validators, a warning saved with `forceSave`; tags, custom filters, `config/host`, `ui`, `development`, `downloadclient`; download clients, notifications and indexer proxies (HTTP, SOCKS5, FlareSolverr) created, updated, tested, deleted; applications and app profiles the same way in the sync's goldens; the hub's messages compared with the original's. |
+| A sync into the real Sonarr, Radarr and Lidarr equals the original's, and into Unarr's own | Yes: 64 goldens of `sync/` (`tests/prowlarr_sync.rs`): every request Prowlarr sends to the three applications, in order, equal to the original's (`prowlarr_sync_matches_the_original`), and the same sync into Unarr's own Sonarr and Radarr in the same process, read back from them (`prowlarr_sync_into_unarr_matches_the_originals`). |
+| The audit's high and medium findings are closed | Yes: `docs/audit/10-prowlarr.md`, one medium (`ClearHistory`), closed; the low ones closed or said why. |
+| On the homelab Unarr replaces Prowlarr, and the applications search and grab through it unchanged | Not run: the maintainer's run. Everything up to it is ready: the `prowlarr` alias and the checklist in `docs/homelab-compose.md`. |
+| `make ui && make check` green | Yes. |
+
+What 5e delivered against its eight points:
+
+1. **Applications** (`prowlarr::applications`): Sonarr, Radarr and Lidarr
+   as providers with their schemas, tests and statuses; the sync levels;
+   the push, update and removal of each indexer with the mapping table;
+   `ApplicationIndexerSync` every six hours, on demand and on each change;
+   app profiles (DESIGN.md section 27).
+2. **The remaining writes**: every provider kind, tags, custom filters,
+   every `config/*`, with the original's validation, Prowlarr's
+   placeholders and the class validators of every indexer
+   (`prowlarr::validators`); providers of a class the original no longer
+   has removed at start.
+3. **Notifications**: grab, health, health restored and application update
+   to Discord and the webhook, as Prowlarr words them.
+4. **Indexer proxies** HTTP, SOCKS4 and SOCKS5 by tag, with their test.
+5. **Backups, log files, housekeeping**: the shared backup (a zip of
+   `prowlarr.db`, `config.xml`), the restore of an original's backup
+   through the importer, the log files, Prowlarr's housekeepers and
+   `CleanUpHistory`, and the History page's `ClearHistory`.
+6. **The audit**: `docs/audit/10-prowlarr.md`.
+7. **Measurements**: `scripts/compare-prowlarr.py` (`make
+   compare-prowlarr`), the three originals beside Unarr's three
+   personalities, idle, a sync and a search fanned out to every indexer;
+   `docs/originals-comparison.md`.
+8. **The homelab run**: prepared, not run (above).
+
+Not done: the homelab run; the captures of the public trackers and a
+definitions update against `indexers.prowlarr.com`, which the cloud
+session cannot do, are on the checklist for the NAS; `LogIndexerResponse`
+is not applied (audit 10, low).

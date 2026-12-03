@@ -1,0 +1,72 @@
+# Audit 10 — Prowlarr: routes, UI calls, settings, commands, events and the server outside the bodies
+
+December 2026, at the end of milestone 5e. Prowlarr tree: tag
+`v3.1.0.5799` (`upstream/prowlarr.pin`), checked out outside the
+repository and read, never compiled. Unarr: the branch
+`prowlarr/phase-5e-applications`.
+
+The method of audit 8, applied to Prowlarr, by machine where it could be:
+
+| Part | How | Examined | Gaps |
+|------|-----|----------|------|
+| Routes the original declares | `scripts/route-audit.py --app prowlarr` | 130 (method, path) rows | 11, all low (below) |
+| Requests the web UI makes | the API paths of `frontend/src`, each asked of both servers (`ui-*` probes of `scripts/http-audit.py --app prowlarr`) | 38 GET paths, and the writes the goldens of 5a to 5e record | none |
+| Settings stored but not applied | each key of Prowlarr's `config/host`, `config/ui`, `config/development`, `config/downloadclient` against its readers | 54 settings | 1, low |
+| Commands the original has | its `*Command` classes against `CommandBody` | 18 commands | 1 medium, closed; 2 low |
+| Event handlers | its `IHandle<T>` and `IHandleAsync<T>`, each event against what Unarr does on it | 31 events handled | none |
+| The server outside the API bodies | `make http-audit AUDIT_APP=prowlarr`, both running on one fixture, through the mock | 292 requests | 64 before, 2 after, both low |
+
+## What was found, and what was done
+
+1. **`ClearHistory` was refused.** The History page's Clear button posts
+   it; the original purges the table and compacts the database. Medium:
+   a button of the UI that failed. Fixed (`CommandBody::ClearHistory`,
+   `prowlarr::housekeeping::clear_history`), test
+   `store::prowlarr::tests::clear_history_removes_every_row`.
+2. **The served feeds' content type** carried `; charset=utf-8` where the
+   original writes `application/rss+xml` alone (60 of the 64 differences:
+   every `/{id}/api` and `/api/v1/indexer/{id}/newznab` answer). Low: the
+   applications read the XML either way. Fixed.
+3. **A torrent's `Content-Disposition`** quoted every file name; ASP.NET's
+   `File()` quotes one only when it is not a token. Low. Fixed, test
+   `a_file_name_is_quoted_only_when_it_is_not_a_token`.
+4. **`GET /system/routes`** answered `text/plain; charset=utf-8` where the
+   original writes `text/plain`. Low. Fixed.
+
+## Open, and why
+
+- **The id-less forms** (`DELETE /tag`, `DELETE /indexer` and nine more,
+  and `PUT /tag`, which the original lists in its `Allow`): the same
+  `{id:int?}` routes audit 8 left open for Radarr. Low.
+- **`GET /search/{id}`**: inherited, answered by the original with
+  `NotImplementedException`. Harmless.
+- **`GET /command/{id}` of a command that does not exist**: the same 404,
+  with the headers of Unarr's error path (`charset`, `Vary`,
+  `X-Application-Version`) where the original's exception middleware
+  writes none. Low.
+- **`LogIndexerResponse`** (Settings > Development, not in the menu) is
+  stored and not applied: Unarr does not write the indexers' pages to its
+  trace log. Low: a diagnostic of the original. It is what the homelab
+  checklist uses, on the original, to capture the trackers' pages.
+- **`ClearExpiredCache`**, the original's five-minute task, has nothing
+  to clear in Unarr (its caches expire on their own); **`ApplicationUpdate`**
+  installs an update, which a container does not do. Low.
+
+## How it was run, and what went wrong first
+
+The two servers ran on copies of the fixture (20 indexers), the original
+from `SHELL_VIA_MOCK=1 make prowlarr`, Unarr's Prowlarr alone on another
+port, the mock as the only way out of both. The first attempt did not
+confine them: the original ran from `make prowlarr` without
+`SHELL_VIA_MOCK=1`, and Unarr's copy had no proxy in its settings, which
+win over `HTTPS_PROXY`, on a machine whose network lets connections out.
+The search requests of the golden list then reached the real Usenet
+indexers of the fixture (NZBgeek, NzbPlanet, altHUB, Miatrix,
+NinjaCentral, NZBFinder, Usenet Crawler) and LimeTorrents, with the
+fixture's anonymised keys, which they refused. No real credential exists
+in the fixture, and none was sent. The audit was then run again with the
+mock as the proxy in the copy's own settings (`proxy*` and
+`certificatevalidation` in its `Config` table) before Unarr's first start,
+and `HTTPS_PROXY` pointing at a closed port; the mock's log shows every
+request of both servers. `scripts/compare-prowlarr.py` confines Unarr the
+same way.

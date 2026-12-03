@@ -303,7 +303,7 @@ pub async fn app_profile_delete(
 /// recorded from it; Unarr answers the same routes.
 pub async fn routes() -> Response {
     (
-        [(header::CONTENT_TYPE, "text/plain; charset=utf-8")],
+        [(header::CONTENT_TYPE, "text/plain")],
         include_str!("../../../schemas/prowlarr/system-routes.txt"),
     )
         .into_response()

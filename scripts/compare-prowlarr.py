@@ -14,7 +14,8 @@ Prowlarr fixture (20 indexers, 21,185 history rows) and the real library:
 - Unarr: `unarrd` (``--unarrd``, a release build by default) with the three
   personalities, imported from copies of the same fixtures, set up alike,
   the same mock as the HTTP proxy of each personality (Settings > General,
-  local addresses bypassed): one process.
+  local addresses bypassed, written into the copies before the import):
+  one process.
 
 Prowlarr reaches the applications as `sonarr.test` and `radarr.test`, which
 the mock passes on to the ports, and Lidarr as the mock's `lidarr.test`; the
@@ -245,15 +246,22 @@ def mock(cert: Path, key: Path) -> subprocess.Popen:
     return p
 
 
-def through_mock(app: str):
-    """Settings > General: the mock as the HTTP proxy, local addresses
-    bypassed, its certificate accepted."""
-    host = call(app, "/config/host")
-    host.update({
-        "proxyEnabled": True, "proxyType": "http", "proxyHostname": "127.0.0.1", "proxyPort": MOCK_PORT,
-        "proxyBypassFilter": "", "proxyBypassLocalAddresses": True, "certificateValidation": "disabled",
-    })
-    call(app, f"/config/host/{host['id']}", "PUT", host)
+def confine(db: Path):
+    """Settings > General written into the copy before Unarr first reads
+    it: the mock as the HTTP proxy, local addresses bypassed, its
+    certificate accepted. Unarr's own proxy settings win over the
+    environment's, and the machine may reach the Internet: without this,
+    an indexer's request would go to the real host."""
+    c = sqlite3.connect(db)
+    for key, value in [
+        ("proxyenabled", "True"), ("proxytype", "Http"), ("proxyhostname", "127.0.0.1"),
+        ("proxyport", str(MOCK_PORT)), ("proxybypassfilter", ""), ("proxybypasslocaladdresses", "True"),
+        ("certificatevalidation", "Disabled"),
+    ]:
+        c.execute("DELETE FROM Config WHERE Key = ?", (key,))
+        c.execute("INSERT INTO Config (Key, Value) VALUES (?, ?)", (key, value))
+    c.commit()
+    c.close()
 
 
 def unarr(unarrd: Path, idle: int, out: Path) -> dict:
@@ -265,6 +273,7 @@ def unarr(unarrd: Path, idle: int, out: Path) -> dict:
         shutil.copy(REPO / f"tests/fixtures/{app}/{app}.db", src / app)
         shutil.copy(REPO / f"tests/fixtures/{app}/config.xml", src / app)
         mark_tasks_run(src / app / f"{app}.db")
+        confine(src / app / f"{app}.db")
     db = src / "prowlarr/prowlarr.db"
     c = sqlite3.connect(db)
     c.executescript((REPO / "tests/fixtures/prowlarr/golden/setup.sql").read_text(encoding="utf-8"))
@@ -276,33 +285,36 @@ def unarr(unarrd: Path, idle: int, out: Path) -> dict:
     shutil.copy(unarrd, bin_copy)
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith(("UNARR_", "RUST_LOG")) and k.lower() not in ("https_proxy", "http_proxy", "all_proxy", "no_proxy")}
     env["UNARR_PERSONALITIES"] = ",".join(PORTS)
+    # Nothing that leaves the machine: a request the settings would not
+    # send to the mock is refused at a closed port.
+    env["HTTPS_PROXY"] = env["HTTP_PROXY"] = "http://127.0.0.1:9"
     cmd = [str(bin_copy), "--data", str(root / "data"), "--import-from", ",".join(str(src / a) for a in PORTS)]
 
     def start():
         return subprocess.Popen(cmd, env=env, stdout=open(root / "unarrd.log", "a"), stderr=subprocess.STDOUT, start_new_session=True)
 
-    first = start()
-    try:
-        wait_up(PORTS)
-        for app in PORTS:
-            through_mock(app)
-        time.sleep(30)
-    finally:
-        first.send_signal(signal.SIGTERM)
-        first.wait(timeout=60)
-    for app in PORTS:
-        mark_tasks_run(root / "data" / app / f"{app}.db")
     cert, key = CACHE / "prowlarr/mock-tls.crt", CACHE / "prowlarr/mock-tls.key"
     if not cert.is_file():
         raise SystemExit(f"no {cert}: run 'make prowlarr' once, which makes the mock's certificate")
     m = mock(cert, key)
-    proc = start()
     try:
-        wait_up(PORTS)
-        return measure(lambda: [proc.pid], idle)
+        # The first start imports (the scheduled tasks come marked as just
+        # run), and is not measured.
+        first = start()
+        try:
+            wait_up(PORTS)
+            time.sleep(30)
+        finally:
+            first.send_signal(signal.SIGTERM)
+            first.wait(timeout=60)
+        proc = start()
+        try:
+            wait_up(PORTS)
+            return measure(lambda: [proc.pid], idle)
+        finally:
+            proc.send_signal(signal.SIGTERM)
+            proc.wait(timeout=60)
     finally:
-        proc.send_signal(signal.SIGTERM)
-        proc.wait(timeout=60)
         os.killpg(m.pid, signal.SIGTERM)
         m.wait(timeout=30)
 

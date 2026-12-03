@@ -29,11 +29,25 @@ fn xml_response(status: StatusCode, body: String) -> Response {
         status,
         [(
             header::CONTENT_TYPE,
-            HeaderValue::from_static("application/rss+xml; charset=utf-8"),
+            HeaderValue::from_static("application/rss+xml"),
         )],
         body,
     )
         .into_response()
+}
+
+/// `ContentDispositionHeaderValue.FileName` as ASP.NET's `File()` sets
+/// it: a token as it is, anything else quoted.
+fn disposition_filename(name: &str) -> String {
+    let token = !name.is_empty()
+        && name
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"!#$%&'*+-.^_`|~".contains(&b));
+    if token {
+        name.to_string()
+    } else {
+        format!("\"{}\"", name.replace('\\', "\\\\").replace('"', "\\\""))
+    }
 }
 
 fn error_xml(status: StatusCode, code: u16, description: &str) -> Response {
@@ -508,8 +522,8 @@ pub async fn download(
             };
             let name = format!("{file}.{extension}");
             let disposition = format!(
-                "attachment; filename=\"{}\"; filename*=UTF-8''{}",
-                name.replace('"', ""),
+                "attachment; filename={}; filename*=UTF-8''{}",
+                disposition_filename(&name),
                 protection::url_encode(&name).replace('+', "%20")
             );
             let mut response = (StatusCode::OK, data).into_response();
@@ -542,6 +556,19 @@ fn redirect_permanent(to: &str) -> Response {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// As the original's `File()` writes it: a token bare, the rest quoted.
+    #[test]
+    fn a_file_name_is_quoted_only_when_it_is_not_a_token() {
+        assert_eq!(
+            disposition_filename("The.Pitt.S01E01.1080p-FLUX.torrent"),
+            "The.Pitt.S01E01.1080p-FLUX.torrent"
+        );
+        assert_eq!(
+            disposition_filename("Nightmare Alley 2021.torrent"),
+            "\"Nightmare Alley 2021.torrent\""
+        );
+    }
 
     #[test]
     fn the_server_url_is_the_requests() {

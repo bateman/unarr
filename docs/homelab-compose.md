@@ -376,8 +376,10 @@ Before, on the NAS, with the original Prowlarr still running:
       stopped, with `prowlarr.db` and `Definitions/` directly inside it.
 - [ ] The `prowlarr` service has `profiles: ["disabled"]` and no service
       lists it in `depends_on`; `docker compose config --quiet` passes.
-- [ ] The memory limit covers three personalities: Prowlarr idles at
-      some 30 MB more (`docs/originals-comparison.md`).
+- [ ] The memory limit covers three personalities: 50 MiB idle for the
+      three on the fixtures, 78 MiB after a sync and a search, against
+      914 and 1,096 for the three originals
+      (`docs/originals-comparison.md`, milestone 5e).
 
 The run itself:
 
