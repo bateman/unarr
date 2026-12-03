@@ -382,33 +382,33 @@ without it: about what the table above gives for the unwinding (28 to
 
 ### Real library (38 series, 193 movies)
 
-Library `real`; Unarr `d9c712e, sha256 0825d08063f8`; Sonarr 4.0.20.3014, Radarr 7.0.3.10918; first start 300 s, idle 900 s, tail 300 s; .NET heap limit 768 MiB; **warm-up not settled for originals: raise --warmup**; 5 warm-up passes; 2026-12-03.
+Library `real`; Unarr `ed16a60, sha256 8316ad7218a7`; Sonarr 4.0.20.3014, Radarr 7.0.3.10918; first start 300 s, idle 900 s, tail 300 s; .NET heap limit 768 MiB; **warm-up not settled for originals: raise --warmup**; 5 warm-up passes; 2026-12-03.
 
 | | Sonarr + Radarr | Unarr | Less |
 |---|--:|--:|--:|
-| First answer on both ports | 1.59 s | 0.15 s | 10.6× sooner |
-| Idle, at the end of the idle window: RSS | 522 MiB | 39 MiB | 92 % |
-| Same, anonymous memory | 301 MiB | 17 MiB | 94 % |
-| Idle CPU, from minute 5 of the window | 15.9 s/h | 1.2 s/h | 92 % |
-| The reads: CPU | 1.89 s | 0.66 s | 65 % |
-| The reads: time | 1.67 s | 0.71 s | 57 % |
-| Peak anonymous memory during the reads | 396 MiB | 48 MiB | 88 % |
-| Anonymous memory at the end of the tail | 402 MiB | 39 MiB | 90 % |
-| Idle CPU in the tail, from its first minute | 6.7 s/h | 1.0 s/h | 84 % |
+| First answer on both ports | 1.35 s | 0.15 s | 8.9× sooner |
+| Idle, at the end of the idle window: RSS | 510 MiB | 41 MiB | 92 % |
+| Same, anonymous memory | 290 MiB | 19 MiB | 94 % |
+| Idle CPU, from minute 5 of the window | 14.7 s/h | 1.2 s/h | 92 % |
+| The reads: CPU | 2.13 s | 0.87 s | 59 % |
+| The reads: time | 1.96 s | 0.94 s | 52 % |
+| Peak anonymous memory during the reads | 375 MiB | 48 MiB | 87 % |
+| Anonymous memory at the end of the tail | 383 MiB | 40 MiB | 90 % |
+| Idle CPU in the tail, from its first minute | 7.6 s/h | 0.7 s/h | 90 % |
 
 | p50 / max, ms | Originals | Unarr |
 |---|--:|--:|
-| Sonarr /api/v3/series | 5.5 / 8.1 | 2.8 / 3.2 |
-| Sonarr /api/v3/history | 18.1 / 18.8 | 3.4 / 3.8 |
-| Sonarr /api/v3/wanted/missing | 2.9 / 24.2 | 2.1 / 2.4 |
-| Sonarr /api/v3/calendar | 2.9 / 3.4 | 1.1 / 1.2 |
-| Sonarr /api/v3/queue | 0.9 / 2.1 | 0.2 / 0.3 |
-| Radarr /api/v3/movie | 12.3 / 17.6 | 13.9 / 16.3 |
-| Radarr /api/v3/history | 12.5 / 17.1 | 5.2 / 6.6 |
-| Radarr /api/v3/wanted/missing | 10.5 / 15.2 | 2.5 / 2.8 |
-| Radarr /api/v3/calendar | 6.3 / 7.0 | 2.2 / 2.6 |
-| Radarr /api/v3/queue | 0.8 / 1.0 | 0.2 / 0.7 |
-| Sonarr /api/v3/episode | 3.5 / 33.5 | 1.5 / 3.1 |
+| Sonarr /api/v3/series | 5.9 / 9.6 | 3.1 / 6.1 |
+| Sonarr /api/v3/history | 20.0 / 31.0 | 3.6 / 4.4 |
+| Sonarr /api/v3/wanted/missing | 3.5 / 6.6 | 2.3 / 2.7 |
+| Sonarr /api/v3/calendar | 3.3 / 4.5 | 1.7 / 1.9 |
+| Sonarr /api/v3/queue | 1.1 / 1.3 | 0.3 / 0.5 |
+| Radarr /api/v3/movie | 13.8 / 19.5 | 17.2 / 20.7 |
+| Radarr /api/v3/history | 17.4 / 23.7 | 7.0 / 11.4 |
+| Radarr /api/v3/wanted/missing | 11.3 / 15.6 | 4.0 / 4.9 |
+| Radarr /api/v3/calendar | 6.9 / 7.6 | 3.6 / 5.1 |
+| Radarr /api/v3/queue | 0.9 / 1.3 | 0.4 / 1.6 |
+| Sonarr /api/v3/episode | 4.1 / 30.1 | 1.9 / 5.1 |
 
 ### Scaled library (950 series, 2,123 movies)
 
@@ -448,12 +448,14 @@ Prowlarr's forced sync into Sonarr and Radarr (milestone 5e, the section
 time of the applications' tests of the new indexers through Prowlarr,
 both sides paced by its rate limit. A single run, not repeated.
 
-On the real library, in the `d9c712e` run (milestone 5d), Radarr's
-`/movie`: 13.9 ms at p50 against 12.3, but 16.3 at the maximum against
-17.6. It was slower in the `6087468` run too (16.3 against 13.0); 5d
-changes no Sonarr or Radarr route, and the originals' warm-up is flagged
-as not settled again: the originals were still getting faster when the
-measured passes began. Single runs, not repeated.
+On the real library, in the `ed16a60` run (milestone 5e), Radarr's
+`/movie`: 17.2 ms at p50 against 13.8, and 20.7 at the maximum against
+19.5; Radarr's `/queue` at the maximum, 1.6 ms against 1.3, one request.
+`/movie` was slower in the `d9c712e` and `6087468` runs too (13.9 against
+12.3, 16.3 against 13.0); 5e changes no Sonarr or Radarr route, the whole
+of Unarr's reads took 0.94 s where the `d9c712e` run took 0.71, and the
+originals' warm-up is flagged as not settled again. Single runs, not
+repeated.
 
 On the scaled library, none: Sonarr's `/wanted/missing` comes closest,
 14.4 ms at p50 against 14.5.
@@ -933,6 +935,8 @@ idle CPU of each side.
 
 | Date | Library | Unarr | Runs | Originals: idle RSS / CPU | Unarr: idle RSS / CPU | Note |
 |---|---|---|--:|--:|--:|---|
+| 2026-12-03 | real | `ed16a60` | 1 | 510 MiB / 14.7 s/h | 41 MiB / 1.2 s/h | milestone 5e (Prowlarr's applications and writes), Sonarr and Radarr measured as before: not run with two personalities; the originals' warm-up flagged; the scaled library not measured again (no change to Sonarr's or Radarr's routes); Radarr's `/movie` slower than the original's, 17.2 ms at p50 against 13.8, and `/queue` at the maximum (above) |
+| 2026-12-03 | Prowlarr fixture | `9c0939c` and this branch | 1 | 914 MiB / 122.4 s/h, the three originals | 50 MiB / 1.6 s/h, the three personalities | milestone 5e, `scripts/compare-prowlarr.py`: a sync and a search fanned out to every indexer; the sync 50.4 s against 44.0 (above) |
 | 2026-12-03 | real | `d9c712e` | 1 | 522 MiB / 15.9 s/h | 39 MiB / 1.2 s/h | milestone 5d (Prowlarr's native indexers), Sonarr and Radarr measured as before: the native classes in the binary, not run with two personalities; the originals' warm-up flagged; the scaled library not measured again (no change to Sonarr's or Radarr's routes); Radarr's `/movie` slower than the original's at p50, 13.9 ms against 12.3 (above) |
 | 2026-12-03 | real | `6087468` | 1 | 522 MiB / 17.7 s/h | 39 MiB / 1.1 s/h | milestone 5c (Prowlarr's definitions engine), Sonarr and Radarr measured as before: the Cardigann engine's code in the binary, not run with two personalities; the originals' warm-up flagged; the scaled library not measured again (no change to Sonarr's or Radarr's routes); Radarr's `/movie` slower than the original's, 16.3 ms at p50 against 13.0 (above) |
 | 2026-12-03 | Prowlarr fixture | `6087468` | 1 | 417 MiB / not measured | 28 MiB alone, 37 MiB after the searches / not measured | milestone 5c, by hand: Prowlarr at work on Cardigann and Knaben indexers, FlareSolverr and a login, through the mock; the section above |
