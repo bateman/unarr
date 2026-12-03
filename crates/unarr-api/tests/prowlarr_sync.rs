@@ -37,11 +37,12 @@ fn sync_dir() -> PathBuf {
     fixture_dir().join("sync/golden")
 }
 
-/// What an application answers with, as the real ones did.
+/// What an application answers with, as the real ones did: the pinned
+/// releases the recording ran.
 fn version_of(app: &str) -> &'static str {
     match app {
-        "sonarr.test" => "4.0.20.3014",
-        "radarr.test" => "7.0.3.10918",
+        "sonarr.test" => unarr_core::pin::SONARR.version,
+        "radarr.test" => unarr_core::pin::RADARR.version,
         _ => "2.14.5.4836",
     }
 }

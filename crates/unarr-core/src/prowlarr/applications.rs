@@ -1595,12 +1595,12 @@ mod tests {
 
     #[test]
     fn versions_below_the_minimum_fail_the_test() {
-        assert!(version_failure(AppKind::Sonarr, Some("4.0.20.3014")).is_none());
+        assert!(version_failure(AppKind::Sonarr, Some(crate::pin::SONARR.version)).is_none());
         assert!(version_failure(AppKind::Sonarr, Some("3.0.4.1")).is_some());
         assert!(version_failure(AppKind::Radarr, Some("3.1.0.1")).is_some());
         assert!(version_failure(AppKind::Radarr, Some("3.2.0.1")).is_none());
         assert!(version_failure(AppKind::Radarr, Some("4.0.3.1")).is_some());
-        assert!(version_failure(AppKind::Radarr, Some("7.0.3.10918")).is_none());
+        assert!(version_failure(AppKind::Radarr, Some(crate::pin::RADARR.version)).is_none());
         assert!(version_failure(AppKind::Lidarr, None).is_some());
     }
 
