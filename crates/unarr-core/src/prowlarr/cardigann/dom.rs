@@ -130,6 +130,9 @@ impl Document {
             .map(|h| (h.clone(), ROOT))
             .collect();
         while let Some((handle, parent)) = stack.pop() {
+            if super::budget::expired() {
+                break;
+            }
             let kind = match &handle.data {
                 NodeData::Element { name, attrs, .. } => {
                     let local = name.local.to_string();
@@ -339,6 +342,9 @@ impl Document {
     pub(crate) fn any_text(&self, id: NodeId, mut f: impl FnMut(&str) -> bool) -> bool {
         let mut stack: Vec<NodeId> = self.nodes[id].children.iter().rev().copied().collect();
         while let Some(n) = stack.pop() {
+            if super::budget::expired() {
+                return false;
+            }
             match &self.nodes[n].kind {
                 NodeKind::Text(t) => {
                     if f(t) {

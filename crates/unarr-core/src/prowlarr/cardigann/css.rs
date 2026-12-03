@@ -1906,6 +1906,9 @@ impl<'a> Cx<'a> {
         };
         push_children(&mut stack, root, 0);
         while let Some((n, depth)) = stack.pop() {
+            if super::budget::expired() {
+                return false;
+            }
             if f(n) {
                 return true;
             }
@@ -1971,6 +1974,9 @@ impl<'a> Cx<'a> {
                 let mut cur = doc.parent_element(el);
                 let result = loop {
                     let Some(c) = cur else { break false };
+                    if super::budget::expired() {
+                        break false;
+                    }
                     if let Some(&known) = self.up.borrow().get(&(ptr, pos, c, scope)) {
                         break known;
                     }
@@ -1989,6 +1995,9 @@ impl<'a> Cx<'a> {
             Comb::Sibling => {
                 let mut cur = doc.previous_element_sibling(el);
                 while let Some(c) = cur {
+                    if super::budget::expired() {
+                        return false;
+                    }
                     if test(c) {
                         return true;
                     }

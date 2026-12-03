@@ -1,0 +1,59 @@
+---
+id: unarr-timeout
+name: Unarr Timeout
+description: "Hand-made for Unarr's tests: a form login, then a page its rows selector takes minutes on"
+language: it-IT
+type: semi-private
+encoding: UTF-8
+links:
+  - https://timeout.test/
+
+caps:
+  categories:
+    1: Movies
+  modes:
+    search: [q]
+
+settings:
+  - name: username
+    type: text
+    label: Username
+  - name: password
+    type: password
+    label: Password
+
+login:
+  path: index.php?page=login&returnto=index.php
+  method: form
+  form: form[name="login"]
+  inputs:
+    uid: "{{ .Config.username }}"
+    pwd: "{{ .Config.password }}"
+  error:
+    - selector: span[style="color:#FF0000;"]
+  test:
+    path: index.php
+    selector: a[href="logout.php"]
+
+search:
+  paths:
+    - path: index.php
+  inputs:
+    page: torrents
+    search: "{{ .Keywords }}"
+  rows:
+    selector: "tr.never ~ tr ~ tr ~ tr"
+  fields:
+    title:
+      selector: td
+    download:
+      selector: a
+      attribute: href
+    size:
+      text: "1 GB"
+    category:
+      text: 1
+    seeders:
+      text: 1
+    leechers:
+      text: 0
