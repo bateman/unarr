@@ -18,31 +18,51 @@ use super::categories::{self, IndexerCategory};
 use super::release::{Protocol, Release};
 use super::search::Criteria;
 
+pub mod anidex;
+pub mod anidub;
 pub mod animebytes;
 pub mod avistaz;
+pub mod bakabt;
 pub mod beyondhd;
+pub mod bithdtv;
 pub mod broadcasthenet;
 pub mod filelist;
 pub mod gazelle;
 pub mod gazellegames;
 pub mod hdbits;
+pub mod hdtorrents;
 pub mod headphones;
+pub mod html;
+pub mod immortalseed;
+pub mod iptorrents;
+pub mod libble;
 pub mod mteamtp;
 pub mod myanonamouse;
 pub mod nebulance;
+pub mod norbits;
 pub mod nzbindex;
 pub mod orpheus;
 pub mod passthepopcorn;
+pub mod pixelhd;
+pub mod pretome;
 pub mod redacted;
+pub mod revolutiontt;
+pub mod rutracker;
 pub mod scenehd;
+pub mod shazbat;
 pub mod speedapp;
+pub mod speedcd;
 pub mod subsplease;
+pub mod toloka;
+pub mod torrentbytes;
 pub mod torrentday;
 pub mod torrentpotato;
 pub mod torrentrss;
 pub mod torrentscsv;
 pub mod torrentsyndikat;
+pub mod uniotaku;
 pub mod util;
+pub mod xspeeds;
 
 /// What a class declares of itself (`Name`, `IndexerUrls`, `Privacy`,
 /// `RateLimit`, `PageSize`...).
@@ -302,7 +322,7 @@ type Builder = fn(&str, &Value) -> Option<Box<dyn Site>>;
 
 /// The class of an implementation's name, with the indexer's settings.
 pub fn site(implementation: &str, settings: &Value) -> Option<Box<dyn Site>> {
-    let builders: [Builder; 24] = [
+    let builders: [Builder; 43] = [
         gazelle::site,
         avistaz::site,
         speedapp::site,
@@ -327,6 +347,25 @@ pub fn site(implementation: &str, settings: &Value) -> Option<Box<dyn Site>> {
         torrentpotato::site,
         headphones::site,
         torrentrss::site,
+        rutracker::site,
+        toloka::site,
+        iptorrents::site,
+        anidub::site,
+        bakabt::site,
+        anidex::site,
+        shazbat::site,
+        speedcd::site,
+        xspeeds::site,
+        libble::site,
+        norbits::site,
+        immortalseed::site,
+        uniotaku::site,
+        hdtorrents::site,
+        pretome::site,
+        revolutiontt::site,
+        torrentbytes::site,
+        bithdtv::site,
+        pixelhd::site,
     ];
     builders.iter().find_map(|b| b(implementation, settings))
 }

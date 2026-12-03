@@ -409,6 +409,25 @@
   "natives/scenehd.routes.json",
   "natives/potato.routes.json",
   "natives/headphones.routes.json",
-  "natives/torrentrss.routes.json"
+  "natives/torrentrss.routes.json",
+  "natives/rutracker.routes.json",
+  "natives/toloka.routes.json",
+  "natives/iptorrents.routes.json",
+  "natives/anidub.routes.json",
+  "natives/bakabt.routes.json",
+  "natives/anidex.routes.json",
+  "natives/shazbat.routes.json",
+  "natives/speedcd.routes.json",
+  "natives/xspeeds.routes.json",
+  "natives/libble.routes.json",
+  "natives/norbits.routes.json",
+  "natives/immortalseed.routes.json",
+  "natives/uniotaku.routes.json",
+  "natives/hdtorrents.routes.json",
+  "natives/pretome.routes.json",
+  "natives/revolutiontt.routes.json",
+  "natives/torrentbytes.routes.json",
+  "natives/bithdtv.routes.json",
+  "natives/pixelhd.routes.json"
  ]
 }
