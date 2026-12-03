@@ -1,0 +1,175 @@
+{
+ "status": "success",
+ "response": {
+  "currentPage": 1,
+  "pages": 1,
+  "results": [
+   {
+    "groupId": "2497",
+    "groupName": "Singin&#39; in the Rain",
+    "artist": "Gene Kelly &amp; Stanley Donen",
+    "groupYear": "1952",
+    "cover": "",
+    "tags": [
+     "musical"
+    ],
+    "groupTime": "1671129449",
+    "torrents": [
+     {
+      "torrentId": 3599,
+      "editionId": 1,
+      "artists": [
+       {
+        "name": "X",
+        "id": "1",
+        "aliasid": "1"
+       }
+      ],
+      "remastered": false,
+      "remasterYear": "0",
+      "remasterTitle": "",
+      "media": "1080p",
+      "encoding": "",
+      "format": "",
+      "hasLog": false,
+      "logScore": 0,
+      "hasCue": false,
+      "scene": false,
+      "vanityHouse": false,
+      "fileCount": 12,
+      "time": "2026-11-30 11:47:27",
+      "size": "24724893991",
+      "snatches": 4,
+      "seeders": "1",
+      "leechers": "0",
+      "category": "Movies",
+      "isFreeLeech": true,
+      "isNeutralLeech": false,
+      "isFreeload": false,
+      "isPersonalFreeLeech": false,
+      "canUseToken": true,
+      "releaseName": ""
+     },
+     {
+      "torrentId": 45068,
+      "editionId": 1,
+      "artists": [
+       {
+        "name": "X",
+        "id": "1",
+        "aliasid": "1"
+       }
+      ],
+      "remastered": false,
+      "remasterYear": "0",
+      "remasterTitle": "Criterion &amp; Co",
+      "media": "BDMV",
+      "encoding": "",
+      "format": "",
+      "hasLog": false,
+      "logScore": 0,
+      "hasCue": false,
+      "scene": false,
+      "vanityHouse": false,
+      "fileCount": 12,
+      "time": "2026-11-30 12:47:27",
+      "size": "57473058680",
+      "snatches": 4,
+      "seeders": "8",
+      "leechers": "0",
+      "category": "Movies",
+      "isFreeLeech": false,
+      "isNeutralLeech": false,
+      "isFreeload": false,
+      "isPersonalFreeLeech": false,
+      "canUseToken": true,
+      "releaseName": ""
+     },
+     {
+      "torrentId": 45069,
+      "editionId": 1,
+      "artists": [
+       {
+        "name": "X",
+        "id": "1",
+        "aliasid": "1"
+       }
+      ],
+      "remastered": false,
+      "remasterYear": "0",
+      "remasterTitle": "",
+      "media": "SD",
+      "encoding": "",
+      "format": "",
+      "hasLog": false,
+      "logScore": 0,
+      "hasCue": false,
+      "scene": false,
+      "vanityHouse": false,
+      "fileCount": 12,
+      "time": "2026-11-30 10:47:27",
+      "size": "4473058680",
+      "snatches": 4,
+      "seeders": "2",
+      "leechers": "0",
+      "category": "Movies",
+      "isFreeLeech": false,
+      "isNeutralLeech": false,
+      "isFreeload": false,
+      "isPersonalFreeLeech": false,
+      "canUseToken": true,
+      "releaseName": "Singin.in.the.Rain.1952.DVDRip.x264-GRP"
+     }
+    ]
+   },
+   {
+    "groupId": "3001",
+    "groupName": "Spellbound OST",
+    "artist": "Miklós Rózsa",
+    "groupYear": "1945",
+    "cover": "",
+    "tags": [
+     "score"
+    ],
+    "groupTime": "1671129449",
+    "torrents": [
+     {
+      "torrentId": 5001,
+      "editionId": 1,
+      "artists": [
+       {
+        "name": "X",
+        "id": "1",
+        "aliasid": "1"
+       }
+      ],
+      "remastered": false,
+      "remasterYear": "0",
+      "remasterTitle": "",
+      "media": "Vinyl",
+      "encoding": "24bit Lossless",
+      "format": "FLAC",
+      "hasLog": false,
+      "logScore": 0,
+      "hasCue": true,
+      "scene": false,
+      "vanityHouse": false,
+      "fileCount": 12,
+      "time": "2026-11-28 10:00:00",
+      "size": "314572800",
+      "snatches": 4,
+      "seeders": "4",
+      "leechers": "1",
+      "category": "Music",
+      "isFreeLeech": false,
+      "isNeutralLeech": false,
+      "isFreeload": false,
+      "isPersonalFreeLeech": false,
+      "canUseToken": true,
+      "releaseName": ""
+     }
+    ]
+   }
+  ]
+ }
+}

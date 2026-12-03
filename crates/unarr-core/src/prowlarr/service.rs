@@ -22,6 +22,7 @@ use super::search::{request_url, Criteria, NabSettings};
 
 mod cardigann;
 mod knaben;
+mod native;
 mod net;
 use super::cardigann::http as cardigann_http;
 use crate::db::Db;
@@ -81,6 +82,8 @@ pub enum IndexerEngine {
     },
     /// The native Knaben indexer.
     Knaben,
+    /// Another native class (`prowlarr::natives`), by its implementation.
+    Native,
 }
 
 impl NabIndexer {
@@ -97,7 +100,10 @@ impl NabIndexer {
                 },
             ),
             "Knaben" => (Protocol::Torrent, IndexerEngine::Knaben),
-            _ => return None,
+            other => (
+                super::natives::site(other, &p.settings)?.spec().protocol,
+                IndexerEngine::Native,
+            ),
         };
         let a = &p.attributes;
         let base = &p.settings["baseSettings"];
@@ -430,6 +436,7 @@ impl Service {
                     .map_err(FetchError::Unreadable)
             }
             IndexerEngine::Knaben => return Ok(Arc::new(knaben::capabilities())),
+            IndexerEngine::Native => return self.native_capabilities(indexer),
         }
         let key = indexer.settings_json.to_string();
         if let Some((caps, at)) = self.caps.lock().recover().get(&key) {
@@ -474,6 +481,7 @@ impl Service {
             IndexerEngine::Nab => {}
             IndexerEngine::Cardigann { .. } => return self.fetch_cardigann(indexer, criteria, now).await,
             IndexerEngine::Knaben => return self.fetch_knaben(indexer, criteria, now).await,
+            IndexerEngine::Native => return self.fetch_native(indexer, criteria, now).await,
         }
         // The original fetches them inside `FetchReleases`' `try`: their
         // failure is the indexer's.
@@ -1138,6 +1146,7 @@ impl Service {
         let fetched = match &indexer.engine {
             IndexerEngine::Nab => self.download_file(indexer, link).await,
             IndexerEngine::Cardigann { .. } => self.download_cardigann(indexer, link, now).await,
+            IndexerEngine::Native => self.download_native(indexer, link, now).await,
             IndexerEngine::Knaben => {
                 let mut request = cardigann_http::Request::new(cardigann_http::Method::Get, link);
                 request.allow_auto_redirect = false;
@@ -1175,6 +1184,9 @@ impl Service {
     /// `HttpIndexerBase.TestConnection` and `Newznab.TestCapabilities`:
     /// the failures, worded as the original words them.
     pub async fn test(&self, indexer: &NabIndexer) -> Vec<String> {
+        if indexer.engine == IndexerEngine::Native {
+            return self.test_native(indexer).await;
+        }
         if indexer.engine != IndexerEngine::Nab {
             return self.test_http(indexer).await;
         }
@@ -1233,7 +1245,7 @@ pub fn protocol_of(p: &Provider) -> Option<Protocol> {
     match p.implementation.as_str() {
         "Newznab" => Some(Protocol::Usenet),
         "Torznab" => Some(Protocol::Torrent),
-        _ => None,
+        other => super::natives::site(other, &p.settings).map(|s| s.spec().protocol),
     }
 }
 

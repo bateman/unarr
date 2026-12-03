@@ -387,5 +387,28 @@
    "path": "/captcha/index.php",
    "file": "engine/captcha-index.html"
   }
+ ],
+ "include": [
+  "natives/gazelle.routes.json",
+  "natives/avistaz.routes.json",
+  "natives/speedapp.routes.json",
+  "natives/filelist.routes.json",
+  "natives/hdbits.routes.json",
+  "natives/btn.routes.json",
+  "natives/redacted.routes.json",
+  "natives/gazellegames.routes.json",
+  "natives/ptp.routes.json",
+  "natives/nebulance.routes.json",
+  "natives/torrentsyndikat.routes.json",
+  "natives/animebytes.routes.json",
+  "natives/myanonamouse.routes.json",
+  "natives/beyondhd.routes.json",
+  "natives/mteamtp.routes.json",
+  "natives/public.routes.json",
+  "natives/torrentday.routes.json",
+  "natives/scenehd.routes.json",
+  "natives/potato.routes.json",
+  "natives/headphones.routes.json",
+  "natives/torrentrss.routes.json"
  ]
 }

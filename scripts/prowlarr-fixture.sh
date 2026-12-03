@@ -154,9 +154,14 @@ for node in tree.body:
     if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "INDEXER_HOSTS":
         hosts += [k.value for k in node.value.keys]
 import json, os
-routes = os.path.join(os.path.dirname(sys.argv[1]), "..", "tests", "fixtures", "prowlarr", "trackers", "routes.json")
+base = os.path.join(os.path.dirname(sys.argv[1]), "..", "tests", "fixtures", "prowlarr", "trackers")
+routes = os.path.join(base, "routes.json")
 if os.path.isfile(routes):
-    hosts += sorted({r["host"] for r in json.load(open(routes, encoding="utf-8"))["routes"]})
+    table = json.load(open(routes, encoding="utf-8"))
+    every = list(table["routes"])
+    for name in table.get("include", []):
+        every += json.load(open(os.path.join(base, name), encoding="utf-8")).get("routes", [])
+    hosts += sorted({r["host"] for r in every})
 print(",".join("DNS:" + h for h in hosts))' "$REPO/scripts/mock-servarr.py"
 }
 

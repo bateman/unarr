@@ -1,0 +1,432 @@
+{
+  "body": [
+    {
+      "age": 2,
+      "ageHours": 59.74517007083333,
+      "ageMinutes": 3584.71020469,
+      "categories": [
+        {
+          "id": 5040,
+          "name": "TV/HD",
+          "subCategories": []
+        },
+        {
+          "id": 100002,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/201/download?apikey=0123456789abcdef0123456789abcdef&link=aXVQcDZqb1hxYVBsenBVTGM1OEF0U00zR3JRNHpabGxjSk1XRGNiaXhEaXlsR2gvbHorSnkvNUlMOWNmNWhwVnV2RExoMVRUV1RmTGtUS2FmYmUzT3cvQThIc3NZQkhNRnd0UmI3d1JEbTZCdnV1UVFxWWxjeThRSHY4amhaVFU&file=The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+      "fileName": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab.torrent",
+      "files": 3,
+      "grabs": 12,
+      "guid": "https://alpharatio.cc/torrents.php?id=1001&torrentid=5001",
+      "imdbId": 0,
+      "indexer": "AlphaRatio",
+      "indexerFlags": [],
+      "indexerId": 201,
+      "infoUrl": "https://alpharatio.cc/torrents.php?id=1001&torrentid=5001",
+      "leechers": 2,
+      "posterUrl": "https://alpharatio.cc/static/covers/1001.jpg",
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T18:00:00Z",
+      "seeders": 25,
+      "size": 2147483648,
+      "sortTitle": "pitt s01e02 1080p web h264 successfulcrab",
+      "title": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 65.74517206633334,
+      "ageMinutes": 3944.710323983333,
+      "categories": [
+        {
+          "id": 2045,
+          "name": "Movies/UHD",
+          "subCategories": []
+        },
+        {
+          "id": 100010,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/201/download?apikey=0123456789abcdef0123456789abcdef&link=UXhIbUkrRjgzYjM4OGNMWXlrbGNjU1NlV3hyVEZaTkZWM2ZlOG9McTcwZHk4bnp2R2V6UER0UzF3Z3k0Z1RaOVZzQWI5aS9lcjdIQ1c2OGZMcjNFeHExejZBc2VkUEg5ckIwY1BEckJRM1k9&file=Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS",
+      "fileName": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS.torrent",
+      "files": 3,
+      "grabs": 12,
+      "guid": "https://alpharatio.cc/torrents.php?id=1002&torrentid=5002",
+      "imdbId": 0,
+      "indexer": "AlphaRatio",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 201,
+      "infoUrl": "https://alpharatio.cc/torrents.php?id=1002&torrentid=5002",
+      "leechers": 2,
+      "posterUrl": "https://img.alpharatio.test/1002.jpg",
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T12:00:00Z",
+      "seeders": 25,
+      "size": 26843545600,
+      "sortTitle": "nightmare alley 2021 2160p uhd bluray x265 b0mbardiers",
+      "title": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 93.24517207491667,
+      "ageMinutes": 5594.710324495,
+      "categories": [
+        {
+          "id": 4050,
+          "name": "PC/Games",
+          "subCategories": []
+        },
+        {
+          "id": 100018,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/201/download?apikey=0123456789abcdef0123456789abcdef&link=R0FmZzVwTHdTNWNDTFZ3bi9zMWNSU3grdGZoaFlTLzZmaG9WcWtGK1ZQMm5yNHhuaVVNQ0ttam1NOG5LU3c5KzUwNzJDb1pkVGdTOXQ0bC9QZll2QldoeDVrOTVSQUF4a0hWOXc3V2ZETjMzRExmajZ3cFVOQ0VheU9Hb3BZZGY&file=Some.Game.2026-RUNE",
+      "fileName": "Some.Game.2026-RUNE.torrent",
+      "files": 3,
+      "grabs": 12,
+      "guid": "https://alpharatio.cc/torrents.php?id=1003&torrentid=5003",
+      "imdbId": 0,
+      "indexer": "AlphaRatio",
+      "indexerFlags": [],
+      "indexerId": 201,
+      "infoUrl": "https://alpharatio.cc/torrents.php?id=1003&torrentid=5003",
+      "leechers": 1,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T08:30:00Z",
+      "seeders": 0,
+      "size": 53687091200,
+      "sortTitle": "some game 2026 rune",
+      "title": "Some.Game.2026-RUNE",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 4,
+      "ageHours": 117.24517207911111,
+      "ageMinutes": 7034.710324746667,
+      "categories": [
+        {
+          "id": 5030,
+          "name": "TV/SD",
+          "subCategories": []
+        },
+        {
+          "id": 100001,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/201/download?apikey=0123456789abcdef0123456789abcdef&link=S3FiRXJIWElLQ3FyMnd1RVlmNXpFdUdybTVpWktFbnNxSW5WcmZTc3pWWHVobFk3TVlWR0VDWHVjaFZDTkFJVmpTQWcxSVp4K01nVjQwYVkzVVB3M09jMkczMmdUY2pJK1NxbEVhcVZNd1FBQkJrMnlYTHFUdzR0UmF2em9hYnE&file=No.Category.Release-GRP",
+      "fileName": "No.Category.Release-GRP.torrent",
+      "files": 3,
+      "grabs": 12,
+      "guid": "https://alpharatio.cc/torrents.php?id=1004&torrentid=5004",
+      "imdbId": 0,
+      "indexer": "AlphaRatio",
+      "indexerFlags": [],
+      "indexerId": 201,
+      "infoUrl": "https://alpharatio.cc/torrents.php?id=1004&torrentid=5004",
+      "leechers": 2,
+      "protocol": "torrent",
+      "publishDate": "2026-11-28T08:30:00Z",
+      "seeders": 25,
+      "size": 1048576,
+      "sortTitle": "no category release grp",
+      "title": "No.Category.Release-GRP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 64.74517208258334,
+      "ageMinutes": 3884.7103249566667,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 2045,
+          "name": "Movies/UHD",
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/205/download?apikey=0123456789abcdef0123456789abcdef&link=bUMvMGFaeDFweXJ0V21BdTgydWdNaUNOdXg2Q3ZOTXhLVjJSNjhlZXJSWkE1ekpRL2lyUjN0bWg2NnNBd3ZrVUxJOTJ4QmFDMU44RnA2cDUyS0dMQWxaT2lzWUF3ZUMzZmZ4WXZvZmIzMUtvODBGbVNDRitDQnVBakhsa040Nis&file=Nightmare.Alley.2021.2160p.UHD.BluRay.x265-GRP",
+      "fileName": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-GRP.torrent",
+      "files": 2,
+      "grabs": 33,
+      "guid": "https://greatposterwall.com/torrents.php?id=9001&torrentid=92",
+      "imdbId": 7740496,
+      "indexer": "GreatPosterWall",
+      "indexerFlags": [
+        "freeleech",
+        "neutralleech"
+      ],
+      "indexerId": 205,
+      "infoUrl": "https://greatposterwall.com/torrents.php?id=9001&torrentid=92",
+      "leechers": 0,
+      "posterUrl": "https://img.gpw.test/na.jpg",
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T13:00:00Z",
+      "seeders": 12,
+      "size": 53687091200,
+      "sortTitle": "nightmare alley 2021 2160p uhd bluray x265 grp",
+      "title": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-GRP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 65.74517208694445,
+      "ageMinutes": 3944.7103252183333,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 2040,
+          "name": "Movies/HD",
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/205/download?apikey=0123456789abcdef0123456789abcdef&link=WUY1WnNXWkhtY0dETmVKWDJUckIxbXpnSFpsdndLeHIvVUJ5Q0lidER0ck1WRk9tMjVaRUZralAydVV0L29RVlh0aGpveEdnRE5nakdKeXRYbXFOR1hqdVhPczZNRXFSWXdqYmlzaXFDNTR0OW1qQk9nWHo1NVJXVU00YkJxVTQ&file=Nightmare.Alley.2021.1080p.BluRay.x264-GRP",
+      "fileName": "Nightmare.Alley.2021.1080p.BluRay.x264-GRP.torrent",
+      "files": 2,
+      "grabs": 33,
+      "guid": "https://greatposterwall.com/torrents.php?id=9001&torrentid=91",
+      "imdbId": 7740496,
+      "indexer": "GreatPosterWall",
+      "indexerFlags": [
+        "halfleech"
+      ],
+      "indexerId": 205,
+      "infoUrl": "https://greatposterwall.com/torrents.php?id=9001&torrentid=91",
+      "leechers": 2,
+      "posterUrl": "https://img.gpw.test/na.jpg",
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T12:00:00Z",
+      "seeders": 40,
+      "size": 12884901888,
+      "sortTitle": "nightmare alley 2021 1080p bluray x264 grp",
+      "title": "Nightmare.Alley.2021.1080p.BluRay.x264-GRP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 88.74517209052777,
+      "ageMinutes": 5324.710325433333,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 2030,
+          "name": "Movies/SD",
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/205/download?apikey=0123456789abcdef0123456789abcdef&link=blE4SlRqRnUxNzRoNDJpY3JRQnRQMHRBb1FUUE95cXdHYkMwYXU0aWZDNy93b0hLOC8rUHpybEFSaUFuQ0Erakhvc1F0VHI3Wk44UitLOHZvYWVLdis3enQrcTg1SzlmekxCeUcvWWtDTzg9&file=Nightmare.Alley.2021.DVDRip.x264-GRP",
+      "fileName": "Nightmare.Alley.2021.DVDRip.x264-GRP.torrent",
+      "files": 2,
+      "grabs": 33,
+      "guid": "https://greatposterwall.com/torrents.php?id=9001&torrentid=93",
+      "imdbId": 7740496,
+      "indexer": "GreatPosterWall",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 205,
+      "infoUrl": "https://greatposterwall.com/torrents.php?id=9001&torrentid=93",
+      "leechers": 1,
+      "posterUrl": "https://img.gpw.test/na.jpg",
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T13:00:00Z",
+      "seeders": 3,
+      "size": 1572864000,
+      "sortTitle": "nightmare alley 2021 dvdrip x264 grp",
+      "title": "Nightmare.Alley.2021.DVDRip.x264-GRP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-03T05:44:42Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=Nightmare&type=search&indexerIds=201&indexerIds=205&limit=100&offset=0"
+  },
+  "status": 200
+}

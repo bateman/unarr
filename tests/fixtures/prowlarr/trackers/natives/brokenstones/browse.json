@@ -1,0 +1,49 @@
+{
+ "status": "success",
+ "response": {
+  "currentPage": 1,
+  "pages": 1,
+  "results": [
+   {
+    "groupId": "2001",
+    "groupName": "Final Cut Pro 11.1",
+    "torrentId": 6001,
+    "size": "4294967296",
+    "fileCount": 3,
+    "snatches": 12,
+    "seeders": "25",
+    "leechers": "2",
+    "category": "MacOS Apps",
+    "groupTime": "1796032800",
+    "isFreeLeech": false,
+    "isNeutralLeech": false,
+    "isPersonalFreeLeech": false,
+    "canUseToken": true,
+    "tags": [
+     "tv"
+    ],
+    "cover": null
+   },
+   {
+    "groupId": "2002",
+    "groupName": "Some iOS Game 2.0",
+    "torrentId": 6002,
+    "size": "734003200",
+    "fileCount": 3,
+    "snatches": 12,
+    "seeders": "25",
+    "leechers": "2",
+    "category": "iOS Games",
+    "groupTime": "1795946400",
+    "isFreeLeech": true,
+    "isNeutralLeech": false,
+    "isPersonalFreeLeech": false,
+    "canUseToken": true,
+    "tags": [
+     "tv"
+    ],
+    "cover": null
+   }
+  ]
+ }
+}

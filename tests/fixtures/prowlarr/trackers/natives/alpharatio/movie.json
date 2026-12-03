@@ -1,0 +1,29 @@
+{
+ "status": "success",
+ "response": {
+  "currentPage": 1,
+  "pages": 1,
+  "results": [
+   {
+    "groupId": "1002",
+    "groupName": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS",
+    "torrentId": 5002,
+    "size": "26843545600",
+    "fileCount": 3,
+    "snatches": 12,
+    "seeders": "25",
+    "leechers": "2",
+    "category": "MovieUHD",
+    "groupTime": "1796040000",
+    "isFreeLeech": true,
+    "isNeutralLeech": false,
+    "isPersonalFreeLeech": false,
+    "canUseToken": false,
+    "tags": [
+     "tv"
+    ],
+    "cover": null
+   }
+  ]
+ }
+}

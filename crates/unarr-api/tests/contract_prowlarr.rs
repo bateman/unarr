@@ -79,13 +79,16 @@ fn mode(name: &str) -> Mode {
         "history-after-5b" | "history-after-5c" | "engine-history" => {
             Mode::Multiset(&["id", "date", "elapsedTime"])
         }
+        n if n.starts_with("native-") && n.ends_with("-history") => {
+            Mode::Multiset(&["id", "date", "elapsedTime"])
+        }
         "history-indexer-after-5b" => Mode::Exact(&["id", "date", "elapsedTime"]),
         // Response times are the machine's.
         "indexerstats-after-5b" | "indexerstats-after-5c" => {
             Mode::Exact(&["averageResponseTime", "averageGrabResponseTime"])
         }
         // A release's age is counted to the millisecond.
-        n if n.starts_with("search") || n.starts_with("engine-search") => {
+        n if n.starts_with("search") || n.starts_with("engine-search") || n.starts_with("native-search") => {
             Mode::Exact(&["ageHours", "ageMinutes", "description", "traceId"])
         }
         n if n.starts_with("download-") => Mode::Exact(&["description"]),
@@ -137,6 +140,7 @@ fn readable(name: &str, body: &Value) -> Value {
         // Concurrent searches write their rows in any order, with their
         // own clocks and ids.
         "history-after-5b" | "history-after-5c" | "engine-history" => body["records"].clone(),
+        n if n.starts_with("native-") && n.ends_with("-history") => body["records"].clone(),
         // The indexer proxies' check: FlareSolverr is milestone 5c's,
         // the other proxies 5e's. The original's FlareSolverr proxy, on
         // the LAN, fails it.
@@ -228,7 +232,50 @@ fn fixture_dir() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/prowlarr")
 }
 
-fn build_state(root: &Path, engine: bool) -> AppState {
+/// The suites of goldens, each replayed on a copy of its own: the main
+/// list, the engine's (5c), and one per family of native indexers (5d,
+/// each folder of `natives/` with a `setup.sql`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum Suite {
+    Main,
+    Engine,
+    Natives(String),
+}
+
+impl Suite {
+    fn name(&self) -> String {
+        match self {
+            Suite::Main => "main".into(),
+            Suite::Engine => "engine".into(),
+            Suite::Natives(group) => format!("natives-{group}"),
+        }
+    }
+
+    fn goldens(&self) -> PathBuf {
+        match self {
+            Suite::Main => fixture_dir().join("golden"),
+            Suite::Engine => fixture_dir().join("engine/golden"),
+            Suite::Natives(group) => fixture_dir().join("natives").join(group).join("golden"),
+        }
+    }
+
+    fn all() -> Vec<Suite> {
+        let mut groups: Vec<String> = std::fs::read_dir(fixture_dir().join("natives"))
+            .map(|d| {
+                d.flatten()
+                    .filter(|e| e.path().join("setup.sql").is_file())
+                    .map(|e| e.file_name().to_string_lossy().into_owned())
+                    .collect()
+            })
+            .unwrap_or_default();
+        groups.sort();
+        let mut out = vec![Suite::Main, Suite::Engine];
+        out.extend(groups.into_iter().map(Suite::Natives));
+        out
+    }
+}
+
+fn build_state(root: &Path, suite: &Suite) -> AppState {
     let dir = fixture_dir();
     let db = Db::open_in_memory_for(Personality::Prowlarr).expect("in-memory db");
     // The copy the recording ran on: the download clients at the mock.
@@ -239,8 +286,16 @@ fn build_state(root: &Path, engine: bool) -> AppState {
     rusqlite::Connection::open(&copy)
         .and_then(|c| c.execute_batch(&setup))
         .expect("setup.sql applied");
+    // A natives suite: the indexers of its family.
+    if let Suite::Natives(group) = suite {
+        let path = dir.join("natives").join(group).join("setup.sql");
+        let setup = std::fs::read_to_string(&path).expect("the family's setup.sql");
+        rusqlite::Connection::open(&copy)
+            .and_then(|c| c.execute_batch(&setup))
+            .expect("the family's setup.sql applied");
+    }
     // The engine suite: its indexers, its definitions in Custom.
-    if engine {
+    if *suite == Suite::Engine {
         let setup = std::fs::read_to_string(dir.join("engine/setup.sql")).expect("engine/setup.sql");
         rusqlite::Connection::open(&copy)
             .and_then(|c| c.execute_batch(&setup))
@@ -331,12 +386,22 @@ async fn send(app: &axum::Router, g: &Golden, session: &str) -> (StatusCode, Val
 
 #[tokio::test]
 async fn prowlarr_golden_responses_match() {
-    // The main list, then the engine suite on a copy of its own; one after
-    // the other, as both need the mock's port.
-    let (mut failures, mut checked) = replay(false).await;
-    let (more, count) = replay(true).await;
-    failures.extend(more);
-    checked += count;
+    // The main list, then the engine and natives suites, each on a copy
+    // of its own; one after the other, as all need the mock's port.
+    let mut failures = Vec::new();
+    let mut checked = 0;
+    // `UNARR_CONTRACT_SUITES=natives-gazelle,...` replays those suites alone.
+    let chosen: Vec<String> = std::env::var("UNARR_CONTRACT_SUITES")
+        .map(|v| v.split(',').map(str::to_string).collect())
+        .unwrap_or_default();
+    for suite in Suite::all() {
+        if !chosen.is_empty() && !chosen.contains(&suite.name()) {
+            continue;
+        }
+        let (more, count) = replay(&suite).await;
+        failures.extend(more);
+        checked += count;
+    }
     assert!(
         failures.is_empty(),
         "{} of {checked} Prowlarr goldens differ:\n{}",
@@ -345,11 +410,14 @@ async fn prowlarr_golden_responses_match() {
     );
 }
 
-async fn replay(engine: bool) -> (Vec<String>, usize) {
-    let suite = if engine { "engine" } else { "main" };
-    let root = std::env::temp_dir().join(format!("unarr-prowlarr-contract-{}-{suite}", std::process::id()));
-    let state = build_state(&root, engine);
-    let goldens = load_goldens(&fixture_dir().join(if engine { "engine/golden" } else { "golden" }));
+async fn replay(suite: &Suite) -> (Vec<String>, usize) {
+    let root = std::env::temp_dir().join(format!(
+        "unarr-prowlarr-contract-{}-{}",
+        std::process::id(),
+        suite.name()
+    ));
+    let state = build_state(&root, suite);
+    let goldens = load_goldens(&suite.goldens());
     // The recorder marks every scheduled task as just run before it starts
     // (scripts/prowlarr-fixture.sh), so that nothing scheduled runs while
     // it records; the replay starts the same way.
@@ -370,9 +438,19 @@ async fn replay(engine: bool) -> (Vec<String>, usize) {
             .expect("freeze the scheduled tasks");
     }
     state.start_runtime().await.expect("the runtime");
-    let mock = unarr_mock::Mock::start(unarr_mock::fixtures_dir(), 18989)
+    // The recording's port; a natives suite, which reaches no download
+    // client, can take another (`UNARR_CONTRACT_MOCK_PORT`), so that two
+    // replays run side by side.
+    let port = match suite {
+        Suite::Natives(_) => std::env::var("UNARR_CONTRACT_MOCK_PORT")
+            .ok()
+            .and_then(|p| p.parse().ok())
+            .unwrap_or(18989),
+        _ => 18989,
+    };
+    let mock = unarr_mock::Mock::start(unarr_mock::fixtures_dir(), port)
         .await
-        .expect("port 18989 free for the mock indexers (stop a stale scripts/mock-servarr.py)");
+        .expect("the mock's port free for the mock indexers (stop a stale scripts/mock-servarr.py)");
     state.prowlarr().set_upstream(Some(mock.url()));
     state.prowlarr().set_rate_limit(std::time::Duration::ZERO);
     let app = unarr_api::router(state.clone());
