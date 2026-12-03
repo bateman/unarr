@@ -1,7 +1,7 @@
 //! Writing Prowlarr's indexers (`IndexerController`, on
 //! `ProviderControllerBase`): add, update, delete, test, test all and bulk,
-//! for Newznab and Torznab. The other implementations are refused until
-//! their milestone (5d) can test them.
+//! for Newznab and Torznab; the test for every implementation Unarr runs
+//! (the other writes are milestone 5e's).
 
 use axum::extract::{Path, Request, State};
 use axum::http::StatusCode;
@@ -204,7 +204,7 @@ fn nab_of(p: &Provider) -> ApiResult<NabIndexer> {
         ApiError::Validation(vec![ValidationFailure::error(
             "",
             &format!(
-                "Test was aborted due to an error: {} indexers come with a later milestone of Unarr's Prowlarr",
+                "Test was aborted due to an error: {} indexers are not run by Unarr's Prowlarr",
                 p.implementation
             ),
         )])
@@ -224,7 +224,13 @@ fn validate_definition(p: &Provider, include_warnings: bool) -> ApiResult<()> {
         )]));
     }
     let torznab = indexer.protocol == unarr_core::prowlarr::release::Protocol::Torrent;
-    let mut failures = unarr_core::indexers::NewznabSettings::from_value(&p.settings).validate(torznab);
+    // The settings' own rules: Newznab's and Torznab's; the other classes'
+    // validators are not ported (their indexers are read and tested).
+    let mut failures = if matches!(p.implementation.as_str(), "Newznab" | "Torznab") {
+        unarr_core::indexers::NewznabSettings::from_value(&p.settings).validate(torznab)
+    } else {
+        Vec::new()
+    };
     // `IndexerCommonSettingsValidator`: a limit, when set, above zero.
     for (key, property) in [
         ("queryLimit", "BaseSettings.QueryLimit"),

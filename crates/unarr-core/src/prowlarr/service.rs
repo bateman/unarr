@@ -6,8 +6,8 @@
 //! (`HistoryService`), a release fetched through Prowlarr (`Download`) and
 //! the connection test.
 //!
-//! The other implementations (Cardigann definitions and the native
-//! indexers) come with milestones 5c and 5d: a search leaves them out.
+//! The Cardigann definitions run in `service::cardigann` (5c), Knaben in
+//! `service::knaben`, the other native classes in `service::native` (5d).
 
 use std::collections::{BTreeMap, HashMap};
 use std::sync::{Arc, Mutex, RwLock};
