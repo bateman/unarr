@@ -229,6 +229,38 @@ pub trait Site: Send + Sync {
         response.status == 401
     }
 
+    /// Whether the settings pass the class's validator
+    /// (`Settings.Validate().IsValid`): a search leaves the indexer out
+    /// otherwise (`ProviderFactory.Active()`).
+    fn settings_valid(&self) -> bool {
+        true
+    }
+
+    /// `CheckIfLoginNeeded` of a class whose check throws (IPTorrents'
+    /// refused cookie): the error ends the search before any login.
+    fn check_login(&self, response: &Response) -> Result<bool, ParseError> {
+        Ok(self.login_needed(response))
+    }
+
+    /// The requests the parser sends while it reads an answer (a page per
+    /// release or show found, Anidub's and Shazbat's), one after the other;
+    /// an error status of theirs fails the search.
+    fn follow_ups(&self, _response: &Response) -> Result<Vec<Request>, ParseError> {
+        Ok(Vec::new())
+    }
+
+    /// `parse` with the answers of `follow_ups` and of `lookup`.
+    fn parse_followed(
+        &self,
+        response: &Response,
+        caps: &Capabilities,
+        side: &mut Side,
+        looked_up: Option<&Response>,
+        _followed: &[Response],
+    ) -> Result<Vec<Release>, ParseError> {
+        self.parse_with(response, caps, side, looked_up)
+    }
+
     /// `DoLogin`, one step at a time; the default logs in to nothing.
     fn login(&self, _state: &LoginState<'_>) -> Result<Login, ParseError> {
         Ok(Login::Done(None))

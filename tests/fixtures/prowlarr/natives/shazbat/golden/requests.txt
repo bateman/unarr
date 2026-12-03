@@ -1,0 +1,15 @@
+# The shazbat family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=shazbat; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-shazbat-caps GET /761/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-shazbat-rss GET /761/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-shazbat-tv GET /761/api?t=tvsearch&cat=5000&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-shazbat-nomatch GET /761/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-shazbat-movie GET /761/api?t=movie&q=The%20Pitt&apikey=0123456789abcdef0123456789abcdef
+native-shazbat-download GET /761/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENWRZbmJza0dkaG5ZYURjSDR4WXRGajhONXdTSlJ6OWxUNjFtaDMrczZaRzY4NVc5Q0JLWkJCcmlpQ3NaeVVJdkFIcW96RCs2OWlENWZxWk5xQlg5TWM9&file=The%20Pitt
+native-shazbat-refused GET /762/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-shazbat-pages GET /763/api?t=search&q=The%20Pitt&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-shazbat-indexerstatus GET /api/v1/indexerstatus
+native-shazbat-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

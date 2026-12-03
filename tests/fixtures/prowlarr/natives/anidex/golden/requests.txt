@@ -1,0 +1,16 @@
+# The anidex family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=anidex; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-anidex-caps GET /751/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-anidex-rss GET /751/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-anidex-search GET /751/api?t=search&q=Frieren&apikey=0123456789abcdef0123456789abcdef
+native-anidex-tv GET /751/api?t=tvsearch&cat=5070&q=Frieren&ep=30&apikey=0123456789abcdef0123456789abcdef
+native-anidex-music GET /751/api?t=music&q=Frieren%20OST&apikey=0123456789abcdef0123456789abcdef
+native-anidex-movie GET /751/api?t=movie&q=Frieren&apikey=0123456789abcdef0123456789abcdef
+native-anidex-authorised GET /752/api?t=search&cat=3000%2C7000&apikey=0123456789abcdef0123456789abcdef
+native-anidex-download GET /751/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENnZ0dWlORDdOY2I3aStNRDZPMEVudmtBb3NpUnBmelBZd1RvS0QreUxyUQ&file=Frieren
+native-anidex-error GET /751/api?t=search&q=error&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-anidex-indexerstatus GET /api/v1/indexerstatus
+native-anidex-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

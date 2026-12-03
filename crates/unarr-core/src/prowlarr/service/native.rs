@@ -205,7 +205,7 @@ impl Service {
             }
         }
         let mut response = self.execute_with_retries(&request, &ctx).await?;
-        if site.login_needed(&response) {
+        if site.check_login(&response).map_err(bare_error)? {
             tracing::trace!("Attempting to re-auth based on indexer search response");
             let cookies = self.native_login(site, indexer, now).await?;
             request.url = original_url;
@@ -250,7 +250,16 @@ impl Service {
             None => None,
         };
         let mut side = Side::default();
-        let parsed = site.parse_with(&response, caps, &mut side, looked_up.as_ref());
+        let mut followed = Vec::new();
+        let parsed = match site.follow_ups(&response) {
+            Ok(requests) => {
+                for request in requests {
+                    followed.push(self.execute_proxied(request, &ctx).await?);
+                }
+                site.parse_followed(&response, caps, &mut side, looked_up.as_ref(), &followed)
+            }
+            Err(e) => Err(e),
+        };
         if side.forget_cookies {
             self.store_cookies(indexer.id, None, None).await;
         }

@@ -164,6 +164,7 @@ const RELATIVE_DATES: &[&str] = &[
     "-lime",
     "-pretome",
     "-pixelhd",
+    "-iptorrents",
     "-torrentdownload",
     "-kickass",
     "-eztv",
