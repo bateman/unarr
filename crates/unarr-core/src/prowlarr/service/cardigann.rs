@@ -1144,4 +1144,67 @@ mod tests {
         assert_eq!(Service::rate_of(&engine_with_delay("1e20")), RATE_LIMIT);
         assert_eq!(Service::rate_of(&engine_with_delay("1e400")), RATE_LIMIT);
     }
+
+    #[tokio::test]
+    async fn a_search_sent_to_the_login_page_forgets_the_stored_cookies() {
+        use axum::http::{header, StatusCode};
+        use axum::response::IntoResponse;
+        let app = axum::Router::new().route(
+            "/browse",
+            axum::routing::get(|| async {
+                (StatusCode::FOUND, [(header::LOCATION, "/login.php?returnto=browse")]).into_response()
+            }),
+        );
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let base = format!("http://{}/", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+
+        let yml = format!(
+            "id: gated\nname: Gated\nlinks: [{base}]\n\
+             caps:\n  categories:\n    1: Movies\n  modes:\n    search: [q]\n\
+             search:\n  paths:\n    - path: browse\n  rows:\n    selector: tr\n  fields:\n    title:\n      selector: a\n"
+        );
+        let engine = Engine::new(
+            Arc::new(Definition::parse("gated", &yml).unwrap()),
+            Default::default(),
+            crate::prowlarr::cardigann::dates_now(),
+        );
+        let provider = crate::model::Provider {
+            kind: crate::model::ProviderKind::Indexer,
+            id: 9,
+            name: "Gated".into(),
+            implementation: "Cardigann".into(),
+            config_contract: "CardigannSettings".into(),
+            settings: serde_json::json!({"definitionFile": "gated", "extraFieldData": {}}),
+            tags: Vec::new(),
+            attributes: serde_json::json!({"enable": true}),
+        };
+        let indexer = NabIndexer::from_provider(&provider).unwrap();
+        let db = crate::Db::open_in_memory_for(crate::Personality::Prowlarr).unwrap();
+        let http = crate::http::Clients::new(crate::Personality::Prowlarr);
+        let service = Service::new(db, http.client, http.no_redirect);
+        service.set_rate_limit(StdDuration::ZERO);
+        let now = Utc::now();
+        service
+            .store_cookies(9, Some(&[("session".into(), "s3cr3t".into())]), Some(now + Duration::days(1)))
+            .await;
+        assert!(service.stored_cookies(9, now).await.is_some());
+
+        let mut vars = engine.query_vars(&Default::default()).unwrap();
+        let mapped = engine.prepare_search(&mut vars).unwrap();
+        let path = engine.def.search_paths()[0].clone();
+        let search = engine
+            .search_request(&path, &mapped, &mut vars, &mut Vec::new())
+            .unwrap()
+            .unwrap();
+        let err = service
+            .cardigann_page(&engine, &indexer, &search, &mut vars, now)
+            .await
+            .unwrap_err();
+        assert!(
+            matches!(&err, FetchError::Answered(_, AnswerError::Indexer(m)) if m.starts_with("We are being redirected to the login page")),
+            "{err:?}"
+        );
+        assert_eq!(service.stored_cookies(9, now).await, None, "the cookies are forgotten");
+    }
 }
