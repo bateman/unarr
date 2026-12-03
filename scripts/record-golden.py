@@ -354,6 +354,7 @@ def main():
             position += 1
             wpath = substitute_ids(wpath, ids)
             deadline = time.time() + float(seconds)
+            state = None
             while time.time() < deadline:
                 req = urllib.request.Request(base + wpath, method="GET")
                 req.add_header("X-Api-Key", args.api_key)
@@ -363,6 +364,10 @@ def main():
                     break
                 time.sleep(0.5)
             print(f"[golden] waited for {wpath}: {state}", file=sys.stderr)
+            if state not in ("completed", "failed", "aborted"):
+                # What follows would record a state the command had not
+                # reached yet.
+                sys.exit(f"[golden] {wpath} did not end within {seconds}s (last status: {state}); stopping")
             continue
         name, method, path, *rest = line.split(maxsplit=3) if not line.startswith("sleep ") else (line.split()[0], line.split()[1], "", [])
         position += 1

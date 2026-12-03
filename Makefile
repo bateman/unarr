@@ -126,7 +126,7 @@ golden-prowlarr-writes: ## Re-record tests/fixtures/prowlarr/writes/golden: the 
 	@GOLDEN_SETUP=tests/fixtures/prowlarr/writes/setup.sh GOLDEN_REQUESTS=tests/fixtures/prowlarr/writes/golden/requests.txt \
 		GOLDEN_OUT=tests/fixtures/prowlarr/writes/golden SCHEMAS_OUT=.cache/prowlarr/writes-schemas scripts/prowlarr-fixture.sh golden
 
-prowlarr: ## Run the real Prowlarr on a copy of the fixture, for manual comparison
+prowlarr: ## Run the real Prowlarr on a copy of the fixture, for manual comparison; the mock is its only way out (SHELL_DIRECT=1 lets it out, with a warning)
 	@scripts/prowlarr-fixture.sh shell
 
 ui: ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ## Fetch the official web UIs into crates/unarr-api/ui for embedding, and Prowlarr's pinned indexer definitions

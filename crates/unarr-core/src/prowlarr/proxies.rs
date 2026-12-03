@@ -76,7 +76,9 @@ pub fn address(p: &Provider) -> Option<String> {
         ProxyKind::FlareSolverr => return None,
         ProxyKind::Http => "http",
         ProxyKind::Socks4 => "socks4",
-        ProxyKind::Socks5 => "socks5",
+        // The proxy resolves the tracker's name, as .NET's SOCKS5 client
+        // asks it to (a domain address); `socks5` would resolve it here.
+        ProxyKind::Socks5 => "socks5h",
     };
     let s = &p.settings;
     let host = s["host"].as_str().unwrap_or("").trim();
@@ -152,7 +154,7 @@ mod tests {
             "Socks5",
             json!({"host": "proxy.lan", "port": 1080, "username": "u", "password": "p w"}),
         );
-        assert_eq!(address(&p).as_deref(), Some("socks5://u:p%20w@proxy.lan:1080"));
+        assert_eq!(address(&p).as_deref(), Some("socks5h://u:p%20w@proxy.lan:1080"));
         let p = proxy(
             "Socks4",
             json!({"host": "proxy.lan", "port": 1080, "username": "u"}),

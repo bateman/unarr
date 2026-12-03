@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import importlib.util
 import json
 import os
 import shutil
@@ -58,7 +59,23 @@ MOCK_PORT = 18989
 TICK = os.sysconf("SC_CLK_TCK")
 MIB = 1 << 20
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-CACHE = Path(os.environ.get("UNARR_CACHE", REPO / ".cache"))
+OUT = REPO / ".cache/compare/prowlarr"
+
+
+def cached(app: str) -> Path:
+    """Where `make ui` and the fixture scripts keep an original: UNARR_CACHE
+    holds them all side by side (`Sonarr/`, `Radarr/`, `Prowlarr/`, the
+    mock's certificate), as in the fixture scripts and compare-originals.py."""
+    cache = os.environ.get("UNARR_CACHE")
+    return Path(cache) if cache else REPO / ".cache" / app
+
+
+def confinement():
+    """`scripts/confine-to-mock.py`, loaded by path (its name has hyphens)."""
+    spec = importlib.util.spec_from_file_location("confine_to_mock", Path(__file__).with_name("confine-to-mock.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 QUERY = "the pitt"
 
 
@@ -217,25 +234,31 @@ def mark_tasks_run(db: Path):
     c.close()
 
 
-def originals(idle: int) -> dict:
+def originals(idle: int, out: Path) -> dict:
     env = dict(os.environ, GOLDEN_APPS="1", GOLDEN_SETUP="tests/fixtures/prowlarr/sync/setup.sh")
-    proc = subprocess.Popen(
-        ["scripts/prowlarr-fixture.sh", "shell"], cwd=REPO, env=env, start_new_session=True,
-        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
-    )
+    env.pop("SHELL_DIRECT", None)
+    with open(out / "originals.log", "w") as fixture_log:
+        proc = subprocess.Popen(
+            ["scripts/prowlarr-fixture.sh", "shell"], cwd=REPO, env=env, start_new_session=True,
+            stdout=fixture_log, stderr=subprocess.STDOUT,
+        )
     try:
         wait_up(PORTS, 300)
-        binaries = [CACHE / "sonarr/Sonarr/Sonarr", CACHE / "radarr/Radarr/Radarr", CACHE / "prowlarr/Prowlarr/Prowlarr"]
+        binaries = [
+            cached("sonarr") / "Sonarr/Sonarr",
+            cached("radarr") / "Radarr/Radarr",
+            cached("prowlarr") / "Prowlarr/Prowlarr",
+        ]
         return measure(lambda: pids_of(binaries), idle)
     finally:
         os.killpg(proc.pid, signal.SIGTERM)
         proc.wait(timeout=120)
 
 
-def mock(cert: Path, key: Path) -> subprocess.Popen:
+def mock(cert: Path, key: Path, out: Path) -> subprocess.Popen:
     args = [
         sys.executable, "-I", str(REPO / "scripts/mock-servarr.py"), "--listen", f"127.0.0.1:{MOCK_PORT}",
-        "--fixtures", str(REPO / "tests/fixtures"), "--log", str(CACHE / "compare/prowlarr/mock.jsonl"),
+        "--fixtures", str(REPO / "tests/fixtures"), "--log", str(out / "mock.jsonl"),
         "--tls-cert", str(cert), "--tls-key", str(key),
         "--forward", f"sonarr.test=127.0.0.1:{PORTS['sonarr']}", "--forward", f"radarr.test=127.0.0.1:{PORTS['radarr']}",
         "--forward", f"prowlarr.test=127.0.0.1:{PORTS['prowlarr']}", "--forward-quiet", "prowlarr.test",
@@ -246,22 +269,12 @@ def mock(cert: Path, key: Path) -> subprocess.Popen:
     return p
 
 
-def confine(db: Path):
-    """Settings > General written into the copy before Unarr first reads
-    it: the mock as the HTTP proxy, local addresses bypassed, its
-    certificate accepted. Unarr's own proxy settings win over the
-    environment's, and the machine may reach the Internet: without this,
-    an indexer's request would go to the real host."""
-    c = sqlite3.connect(db)
-    for key, value in [
-        ("proxyenabled", "True"), ("proxytype", "Http"), ("proxyhostname", "127.0.0.1"),
-        ("proxyport", str(MOCK_PORT)), ("proxybypassfilter", ""), ("proxybypasslocaladdresses", "True"),
-        ("certificatevalidation", "Disabled"),
-    ]:
-        c.execute("DELETE FROM Config WHERE Key = ?", (key,))
-        c.execute("INSERT INTO Config (Key, Value) VALUES (?, ?)", (key, value))
-    c.commit()
-    c.close()
+def refuse_unconfined():
+    """Stop unless each personality's proxy is the mock on this machine."""
+    for app in PORTS:
+        problem = confinement().check(call(app, "/config/host"))
+        if problem:
+            raise SystemExit(f"Unarr's {app} is not confined to the mock: {problem}")
 
 
 def unarr(unarrd: Path, idle: int, out: Path) -> dict:
@@ -273,7 +286,7 @@ def unarr(unarrd: Path, idle: int, out: Path) -> dict:
         shutil.copy(REPO / f"tests/fixtures/{app}/{app}.db", src / app)
         shutil.copy(REPO / f"tests/fixtures/{app}/config.xml", src / app)
         mark_tasks_run(src / app / f"{app}.db")
-        confine(src / app / f"{app}.db")
+        confinement().confine(src / app / f"{app}.db", MOCK_PORT)
     db = src / "prowlarr/prowlarr.db"
     c = sqlite3.connect(db)
     c.executescript((REPO / "tests/fixtures/prowlarr/golden/setup.sql").read_text(encoding="utf-8"))
@@ -285,24 +298,24 @@ def unarr(unarrd: Path, idle: int, out: Path) -> dict:
     shutil.copy(unarrd, bin_copy)
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith(("UNARR_", "RUST_LOG")) and k.lower() not in ("https_proxy", "http_proxy", "all_proxy", "no_proxy")}
     env["UNARR_PERSONALITIES"] = ",".join(PORTS)
-    # Nothing that leaves the machine: a request the settings would not
-    # send to the mock is refused at a closed port.
-    env["HTTPS_PROXY"] = env["HTTP_PROXY"] = "http://127.0.0.1:9"
+    # The proxy is the copies' own settings (confine-to-mock.py, above):
+    # unarrd's clients carry them, and ignore the environment's proxy.
     cmd = [str(bin_copy), "--data", str(root / "data"), "--import-from", ",".join(str(src / a) for a in PORTS)]
 
     def start():
         return subprocess.Popen(cmd, env=env, stdout=open(root / "unarrd.log", "a"), stderr=subprocess.STDOUT, start_new_session=True)
 
-    cert, key = CACHE / "prowlarr/mock-tls.crt", CACHE / "prowlarr/mock-tls.key"
+    cert, key = cached("prowlarr") / "mock-tls.crt", cached("prowlarr") / "mock-tls.key"
     if not cert.is_file():
         raise SystemExit(f"no {cert}: run 'make prowlarr' once, which makes the mock's certificate")
-    m = mock(cert, key)
+    m = mock(cert, key, out)
     try:
         # The first start imports (the scheduled tasks come marked as just
         # run), and is not measured.
         first = start()
         try:
             wait_up(PORTS)
+            refuse_unconfined()
             time.sleep(30)
         finally:
             first.send_signal(signal.SIGTERM)
@@ -310,6 +323,7 @@ def unarr(unarrd: Path, idle: int, out: Path) -> dict:
         proc = start()
         try:
             wait_up(PORTS)
+            refuse_unconfined()
             return measure(lambda: [proc.pid], idle)
         finally:
             proc.send_signal(signal.SIGTERM)
@@ -350,7 +364,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--unarrd", type=Path, default=REPO / "target/release/unarrd")
     ap.add_argument("--idle", type=int, default=180)
-    ap.add_argument("--out", type=Path, default=CACHE / "compare/prowlarr")
+    ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--only", choices=("originals", "unarr"))
     a = ap.parse_args()
     if os.environ.get("UNARR_NO_ORIGINAL") and a.only != "unarr":
@@ -364,7 +378,7 @@ def main():
     res["unarr_build"] = build + ("+changes" if dirty else "")
     if a.only != "unarr":
         log("the originals")
-        res["originals"] = originals(a.idle)
+        res["originals"] = originals(a.idle, a.out)
     if a.only != "originals":
         log("Unarr")
         res["unarr"] = unarr(a.unarrd.resolve(), a.idle, a.out)

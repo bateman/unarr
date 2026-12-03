@@ -3445,8 +3445,21 @@ could not settle it. What changed, and what was decided on the way:
   and the JSON recorded from the original at the pin. A route Unarr
   serves and the original lacks, or the reverse, is the route audit's
   business (`scripts/route-audit.py`), not this page's.
-- **Deliberate differences.** None in what the API answers or sends
-  to the applications: the syncs, the writes and the notifications are
-  compared with the original's request by request. The hub's messages
-  are compared too, a message the original delivers after the next
-  request's answer accepted at either place.
+- **Deliberate differences.** An application saved with another
+  server's address (its `baseUrl`, ignoring case and a trailing slash)
+  forgets its indexer mappings: they name the old server's indexer ids,
+  which on the new server may be the user's own indexers, and the
+  original's next sync overwrites or deletes them. Unarr's sync then
+  adopts what the new server holds of Prowlarr's, by its URLs, as the
+  original does for an application added fresh. An indexer Unarr cannot
+  run (a class the original marks obsolete) stays in the applications,
+  as in the original, whose `All()` keeps it. Nothing else differs in
+  what the API answers or sends to the applications: the syncs, the
+  writes and the notifications are compared with the original's request
+  by request. The hub's messages are compared too, a message the
+  original delivers after the next request's answer accepted at either
+  place.
+- **SOCKS5 proxies resolve the trackers' names**, as .NET's SOCKS5
+  client asks them to (`socks5h`); an HTTP or SOCKS proxy of an
+  indexer's tags with no host fails the request instead of letting it
+  go out directly.

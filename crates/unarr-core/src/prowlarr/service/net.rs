@@ -262,11 +262,19 @@ impl Service {
             .await
             .map_err(|e| FetchError::Transport(e.to_string()))?;
         let tagged = |p: &&crate::model::Provider| p.tags.iter().any(|t| ctx.tags.contains(t));
-        let address = proxies
+        // A proxy of the indexer's tags with no address fails the request,
+        // as the original's `Uri` would: it never goes out directly.
+        let address = match proxies
             .iter()
             .filter(tagged)
             .find(|p| p.implementation != "FlareSolverr")
-            .and_then(crate::prowlarr::proxies::address);
+        {
+            Some(p) => Some(
+                crate::prowlarr::proxies::address(p)
+                    .ok_or_else(|| FetchError::Transport(format!("Invalid proxy: {} has no host", p.name)))?,
+            ),
+            None => None,
+        };
         let solvers: Vec<_> = proxies
             .iter()
             .filter(|p| p.implementation == "FlareSolverr")
@@ -658,6 +666,9 @@ mod tests {
     struct ProxySeen {
         connections: std::sync::atomic::AtomicUsize,
         user: Mutex<Option<String>>,
+        /// A SOCKS5 request's target as it came: `domain name:port` or
+        /// `ip:port`.
+        socks5_target: Mutex<Option<String>>,
     }
 
     async fn pipe(a: tokio::net::TcpStream, b: tokio::net::TcpStream) {
@@ -756,22 +767,23 @@ mod tests {
                             }
                             let mut request = [0u8; 4];
                             client.read_exact(&mut request).await.unwrap();
-                            let host = match request[3] {
+                            let (host, kind) = match request[3] {
                                 1 => {
                                     let mut ip = [0u8; 4];
                                     client.read_exact(&mut ip).await.unwrap();
-                                    std::net::Ipv4Addr::from(ip).to_string()
+                                    (std::net::Ipv4Addr::from(ip).to_string(), "ip")
                                 }
                                 _ => {
                                     let mut len = [0u8; 1];
                                     client.read_exact(&mut len).await.unwrap();
                                     let mut name = vec![0u8; len[0] as usize];
                                     client.read_exact(&mut name).await.unwrap();
-                                    String::from_utf8_lossy(&name).to_string()
+                                    (String::from_utf8_lossy(&name).to_string(), "domain name")
                                 }
                             };
                             let mut port = [0u8; 2];
                             client.read_exact(&mut port).await.unwrap();
+                            *seen.socks5_target.lock().unwrap() = Some(format!("{kind} {host}"));
                             client.write_all(&[5, 0, 0, 1, 0, 0, 0, 0, 0, 0]).await.unwrap();
                             format!("{host}:{}", u16::from_be_bytes(port))
                         }
@@ -822,7 +834,9 @@ mod tests {
         ] {
             let (address, seen) = stand_in_proxy(kind).await;
             add_hop_proxy(&service, id, implementation, &address, user, vec![10 + id]).await;
-            let mut request = Request::new(Method::Get, format!("{base}/echo"));
+            // By name: SOCKS5 hands the name to the proxy to resolve.
+            let named = base.replace("127.0.0.1", "localhost");
+            let mut request = Request::new(Method::Get, format!("{named}/echo"));
             request.cookies.push(("c".into(), Some("1".into())));
             let answer = service
                 .execute_proxied(request, &ctx(vec![10 + id]))
@@ -838,6 +852,13 @@ mod tests {
             if !user.is_empty() {
                 assert_eq!(seen.user.lock().unwrap().as_deref(), Some("someone:secret word"));
             }
+            if kind == "socks5" {
+                assert_eq!(
+                    seen.socks5_target.lock().unwrap().as_deref(),
+                    Some("domain name localhost"),
+                    "the proxy resolves the name"
+                );
+            }
             // An indexer of other tags goes its own way.
             let request = Request::new(Method::Get, format!("{base}/echo"));
             service.execute_proxied(request, &ctx(vec![99])).await.unwrap();
@@ -847,6 +868,14 @@ mod tests {
                 "{implementation} left alone"
             );
         }
+        // A proxy with no host: the request fails, it does not go direct.
+        add_hop_proxy(&service, 8, "Http", ":8080", "", vec![60]).await;
+        let request = Request::new(Method::Get, format!("{base}/echo"));
+        let err = service
+            .execute_proxied(request, &ctx(vec![60]))
+            .await
+            .unwrap_err();
+        assert!(matches!(err, FetchError::Transport(_)), "{err:?}");
         // A proxy that is not there: the request fails, it does not leave
         // from the machine's own address.
         add_hop_proxy(&service, 9, "Http", "127.0.0.1:9", "", vec![50]).await;

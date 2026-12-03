@@ -23,6 +23,8 @@ Exit status 1 when something differs, so it can gate a release; what
 
 import argparse
 import http.client
+import importlib.util
+import json
 import sys
 import urllib.parse
 from pathlib import Path
@@ -240,6 +242,26 @@ def ask(base: str, method: str, path: str, headers: dict[str, str], body: bytes 
         conn.close()
 
 
+def confinement_problem(base: str, api: str) -> str | None:
+    """Why Unarr's Prowlarr is not confined to the mock
+    (`scripts/confine-to-mock.py`), or None. The golden list's searches
+    would otherwise reach the fixture's real indexers."""
+    spec = importlib.util.spec_from_file_location("confine_to_mock", Path(__file__).with_name("confine-to-mock.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    url = urllib.parse.urlsplit(base)
+    conn = http.client.HTTPConnection(url.hostname, url.port, timeout=30)
+    try:
+        conn.request("GET", f"{api}/config/host", headers={"X-Api-Key": API_KEY})
+        response = conn.getresponse()
+        body = response.read()
+        if response.status != 200:
+            return f"config/host answered {response.status}"
+        return module.check(json.loads(body))
+    finally:
+        conn.close()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--original", required=True, help="base URL of the original")
@@ -249,6 +271,13 @@ def main() -> int:
     parser.add_argument("--app", choices=["sonarr", "radarr", "prowlarr"], default="radarr", help="whose routes the probes ask for")
     args = parser.parse_args()
     args.api = args.api or ("/api/v1" if args.app == "prowlarr" else "/api/v3")
+
+    if args.app == "prowlarr":
+        problem = confinement_problem(args.unarr, args.api)
+        if problem:
+            print(f"refused: Unarr's Prowlarr at {args.unarr} is not confined to the mock: {problem}. "
+                  "Run scripts/confine-to-mock.py on its copy before the import.", file=sys.stderr)
+            return 2
 
     cases = probes(args.api, args.app)
     if args.requests:

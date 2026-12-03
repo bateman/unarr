@@ -136,13 +136,11 @@ impl AppKind {
                 AppKind::Lidarr => caps.music_available(),
             }
     }
-
-    /// The fields of the application's resource Prowlarr serializes
-    /// (`SonarrField` and its twins).
-    fn field_keys(self) -> &'static [&'static str] {
-        &["name", "value", "type", "advanced", "section", "hidden"]
-    }
 }
+
+/// The fields of the application's resource Prowlarr serializes
+/// (`SonarrField` and its twins, alike for the three).
+const FIELD_KEYS: [&str; 6] = ["name", "value", "type", "advanced", "section", "hidden"];
 
 /// `ApplicationSyncLevel`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -288,6 +286,40 @@ impl Application {
     }
 }
 
+/// Why a mapping is removed from an application.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Stale {
+    NoLongerDefined,
+    NoLongerHandled,
+}
+
+/// The mappings the sync removes (`SyncIndexers`' last loop): an indexer
+/// Prowlarr no longer has, or, at full sync, one it no longer hands that
+/// application. Existence is read from every stored indexer, as
+/// `IndexerFactory.All()` keeps one Unarr cannot run (a class the original
+/// marks obsolete, a definition gone): such an indexer stays in the
+/// application, unhandled.
+fn stale_mappings(
+    mappings: &[store::prowlarr::IndexerMapping],
+    known: &[i64],
+    indexers: &[SyncIndexer],
+    full_sync: bool,
+    handles: impl Fn(&SyncIndexer) -> bool,
+) -> Vec<(i64, Stale)> {
+    mappings
+        .iter()
+        .filter_map(|m| {
+            if !known.contains(&m.indexer_id) {
+                return Some((m.indexer_id, Stale::NoLongerDefined));
+            }
+            match indexers.iter().find(|i| i.id == m.indexer_id) {
+                Some(i) if full_sync && !handles(i) => Some((m.indexer_id, Stale::NoLongerHandled)),
+                _ => None,
+            }
+        })
+        .collect()
+}
+
 /// An indexer as the sync reads it.
 #[derive(Debug, Clone)]
 pub struct SyncIndexer {
@@ -373,8 +405,8 @@ pub(crate) fn status_name(status: u16) -> &'static str {
     }
 }
 
+/// A successful answer (an error status is an `AppError`).
 struct Answer {
-    status: u16,
     version: Option<String>,
     body: String,
 }
@@ -447,12 +479,6 @@ impl Applications {
     /// Prowlarr's API key changed.
     pub fn set_api_key(&self, key: String) {
         *self.api_key.write().recover() = key;
-    }
-
-    /// The client the applications are reached with (the proxy settings
-    /// changed).
-    pub fn set_client(&self, http: reqwest::Client) {
-        *self.http.write().recover() = http;
     }
 
     /// The tests' mock answers for every application host
@@ -540,11 +566,7 @@ impl Applications {
                 retry_after,
             });
         }
-        Ok(Answer {
-            status,
-            version,
-            body,
-        })
+        Ok(Answer { version, body })
     }
 
     async fn json(
@@ -670,7 +692,7 @@ impl Applications {
             .into_iter()
             .flatten()
             .filter(|f| f["name"].as_str().is_some_and(|n| wanted.contains(&n)))
-            .map(|f| field_of(app.kind, f))
+            .map(field_of)
             .collect();
         let s = &app.settings;
         let set = |fields: &mut Vec<Map<String, Value>>, name: &str, value: Value| {
@@ -942,7 +964,6 @@ impl Applications {
             let answer = self
                 .request(app, reqwest::Method::POST, &route, "", Some(&body))
                 .await?;
-            let _ = answer.status;
             Ok::<_, AppError>(answer.version)
         }
         .await;
@@ -1203,29 +1224,27 @@ impl Applications {
                 }
             }
             if remove_remote {
-                let all = self.sync_indexers_of(&self.all_indexers().await).await;
-                for m in &mappings {
-                    match all.iter().find(|i| i.id == m.indexer_id) {
-                        None => {
-                            tracing::warn!(
-                                "Indexer with the ID {} was found within {} but is no longer defined within Prowlarr, this is being removed.",
-                                m.indexer_id,
-                                app.name
-                            );
-                            let r = self.remove_indexer(app, m.indexer_id).await;
-                            self.record(app, r, now).await;
-                        }
-                        Some(i) if app.sync_level == SyncLevel::FullSync && !Self::should_handle(app, i) => {
-                            tracing::warn!(
-                                "Indexer with the ID {} was found within {} but is no longer handled by Prowlarr, this is being removed.",
-                                m.indexer_id,
-                                app.name
-                            );
-                            let r = self.remove_indexer(app, m.indexer_id).await;
-                            self.record(app, r, now).await;
-                        }
-                        Some(_) => {}
+                let providers = self.all_indexers().await;
+                let known: Vec<i64> = providers.iter().map(|p| p.id).collect();
+                let all = self.sync_indexers_of(&providers).await;
+                let full = app.sync_level == SyncLevel::FullSync;
+                for (indexer_id, stale) in
+                    stale_mappings(&mappings, &known, &all, full, |i| Self::should_handle(app, i))
+                {
+                    match stale {
+                        Stale::NoLongerDefined => tracing::warn!(
+                            "Indexer with the ID {} was found within {} but is no longer defined within Prowlarr, this is being removed.",
+                            indexer_id,
+                            app.name
+                        ),
+                        Stale::NoLongerHandled => tracing::warn!(
+                            "Indexer with the ID {} was found within {} but is no longer handled by Prowlarr, this is being removed.",
+                            indexer_id,
+                            app.name
+                        ),
                     }
+                    let r = self.remove_indexer(app, indexer_id).await;
+                    self.record(app, r, now).await;
                 }
             }
         }
@@ -1337,9 +1356,9 @@ impl Applications {
 
 /// A field of the application's schema as Prowlarr reads and sends it:
 /// the six properties of `SonarrField`, those without a value left out.
-fn field_of(kind: AppKind, f: &Value) -> Map<String, Value> {
+fn field_of(f: &Value) -> Map<String, Value> {
     let mut out = Map::new();
-    for key in kind.field_keys() {
+    for key in &FIELD_KEYS {
         match f.get(*key) {
             Some(Value::Null) | None if *key == "advanced" => {
                 out.insert("advanced".into(), json!(false));
@@ -1367,7 +1386,7 @@ fn retain_remote(kind: AppKind, local: &mut Value, remote: &Value) {
         .into_iter()
         .flatten()
         .filter(|f| f["name"].as_str().is_some_and(|n| !names.iter().any(|x| x == n)))
-        .map(|f| Value::Object(field_of(kind, f)))
+        .map(|f| Value::Object(field_of(f)))
         .collect();
     if let Some(fields) = local["fields"].as_array_mut() {
         fields.extend(extra);
@@ -1602,6 +1621,44 @@ mod tests {
         assert!(version_failure(AppKind::Radarr, Some("4.0.3.1")).is_some());
         assert!(version_failure(AppKind::Radarr, Some(crate::pin::RADARR.version)).is_none());
         assert!(version_failure(AppKind::Lidarr, None).is_some());
+    }
+
+    #[test]
+    fn an_indexer_unarr_cannot_run_stays_in_the_application() {
+        let mapping = |indexer_id| store::prowlarr::IndexerMapping {
+            id: indexer_id,
+            indexer_id,
+            app_id: 1,
+            remote_indexer_id: indexer_id + 100,
+            remote_indexer_name: None,
+        };
+        let runnable = SyncIndexer {
+            id: 2,
+            name: "NZBgeek".into(),
+            enable: true,
+            priority: 25,
+            protocol: Protocol::Usenet,
+            tags: Vec::new(),
+            app_profile: store::prowlarr::AppSyncProfile {
+                id: 1,
+                name: "Standard".into(),
+                enable_rss: true,
+                enable_interactive_search: true,
+                enable_automatic_search: true,
+                minimum_seeders: 1,
+            },
+            torrent: json!({}),
+            settings_valid: true,
+            nab: None,
+            stored_caps: json!({}),
+        };
+        // 1: an obsolete class, stored and not run; 2: runnable, not
+        // handled; 3: deleted.
+        let mappings = [mapping(1), mapping(2), mapping(3)];
+        let stale = stale_mappings(&mappings, &[1, 2], &[runnable.clone()], true, |_| false);
+        assert_eq!(stale, [(2, Stale::NoLongerHandled), (3, Stale::NoLongerDefined)]);
+        let stale = stale_mappings(&mappings, &[1, 2], &[runnable], false, |_| false);
+        assert_eq!(stale, [(3, Stale::NoLongerDefined)]);
     }
 
     #[test]

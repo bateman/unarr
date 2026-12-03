@@ -362,6 +362,19 @@ Before, on the NAS, with the original Prowlarr still running:
       4). The pages are then checked and turned into the mocks'
       `routes.json` entries in the repository, and the goldens of 5c
       re-recorded against them from the original.
+- [ ] **Scrub the cut pages before they leave the NAS.** Search them,
+      case-insensitively, for the NAS's public address and its LAN
+      addresses, `cf_clearance`, `__cf_bm`, `PHPSESSID`, `Set-Cookie`,
+      `apikey=`, `passkey`, and each real key of the indexers and the
+      applications (from Prowlarr's Indexers and Apps pages), e.g.:
+
+      ```sh
+      grep -rniE 'cf_clearance|__cf_bm|phpsessid|set-cookie|apikey=|passkey|<public IP>|192\.168\.' captures/
+      grep -rnF -f real-keys.txt captures/     # one real key per line, kept on the NAS
+      ```
+
+      Hand the files over only when both print nothing; remove or replace
+      what they find, then search again.
 - [ ] **The definitions update against `indexers.prowlarr.com`**, which
       the cloud session could not reach: after Unarr's first start,
       `config/unarr/prowlarr/Definitions` holds the server's
@@ -370,6 +383,9 @@ Before, on the NAS, with the original Prowlarr still running:
       "Indexer Definition Update" run at the start; running it again by
       hand succeeds. The request goes out with the original's user agent
       (`Prowlarr/3.1.0.5799 (...)`), as for the other Servarr servers.
+- [ ] The three applications' indexer lists noted (Settings > Indexers
+      in Sonarr, Radarr and Lidarr: names, priorities, tags), to compare
+      after the run, or after going back (below).
 - [ ] A backup of `config/prowlarr` beside the others (its `Definitions`
       folder too, which the original's backups leave out).
 - [ ] The writable copy `config/prowlarr-import`, taken with Prowlarr
@@ -408,6 +424,24 @@ The run itself:
 - [ ] After a day: the scheduled sync (every six hours) and the
       definitions update ran, `make check-health` is green for 9696, and
       the history reads as the original's.
+
+Going back to the original Prowlarr, if the run fails:
+
+1. In `compose.media.yml`, on the `unarr` service: remove `prowlarr` from
+   the `media_net` aliases, the two Traefik labels of port 9696, and
+   `prowlarr` from `UNARR_PERSONALITIES` (and `/prowlarr-config` from
+   `--import-from` and its volume).
+2. On the `prowlarr` service: remove `profiles: ["disabled"]`, and put
+   `prowlarr` back in the `depends_on` it was taken out of.
+3. `docker compose config --quiet`, then `docker compose up -d`.
+4. `config/prowlarr` was never written by Unarr (it imported from the
+   copy), so the original starts where it stopped; Unarr's data stays in
+   `config/unarr/prowlarr`, unused.
+5. After the original's first sync (System > Tasks, "Application Indexer
+   Sync", or six hours), compare Sonarr's, Radarr's and Lidarr's indexer
+   lists with those noted before the run: an indexer that Unarr added or
+   renamed while it ran is reconciled by that sync; one it removed is
+   added again.
 
 What to watch:
 

@@ -603,3 +603,51 @@ async fn prowlarr_sync_into_unarr_matches_the_originals() {
     let _ = std::fs::remove_dir_all(&root);
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
+
+/// An application saved with another server's address forgets the indexer
+/// ids it knew on the old one, which on the new server may be the user's
+/// own indexers (DESIGN.md section 27); saved at the same address, with
+/// only the case or a trailing slash changed, it keeps them.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn an_application_moved_to_another_server_forgets_its_mappings() {
+    let root = std::env::temp_dir().join(format!("unarr-prowlarr-moved-{}", std::process::id()));
+    let state = build_state(&root);
+    let app = unarr_api::router(state.clone());
+    let mappings = |id: i64| {
+        let state = state.clone();
+        async move {
+            state
+                .db()
+                .call(move |c| unarr_core::store::prowlarr::indexer_mappings_of_app(c, id))
+                .await
+                .unwrap()
+                .len()
+        }
+    };
+    assert!(
+        mappings(1).await > 0 && mappings(2).await > 0,
+        "the fixture maps both"
+    );
+    // Saved with sync off: no test of the application, no sync.
+    for (id, url) in [(1, "HTTP://RADARR.TEST:7878/"), (2, "http://sonarr2.test:8989")] {
+        let (_, mut body) = send(&app, "GET", &format!("/api/v1/applications/{id}"), None).await;
+        body["syncLevel"] = Value::from("disabled");
+        for field in body["fields"].as_array_mut().unwrap() {
+            if field["name"] == "baseUrl" {
+                field["value"] = Value::from(url);
+            }
+        }
+        let (status, answer) = send(
+            &app,
+            "PUT",
+            &format!("/api/v1/applications/{id}"),
+            Some(body.to_string()),
+        )
+        .await;
+        assert_eq!(status, StatusCode::ACCEPTED, "{answer}");
+    }
+    state.applications().wait_idle().await;
+    assert!(mappings(1).await > 0, "the same server keeps its mappings");
+    assert_eq!(mappings(2).await, 0, "another server's are forgotten");
+    let _ = std::fs::remove_dir_all(&root);
+}

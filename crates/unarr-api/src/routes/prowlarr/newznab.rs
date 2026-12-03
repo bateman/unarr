@@ -36,9 +36,21 @@ fn xml_response(status: StatusCode, body: String) -> Response {
         .into_response()
 }
 
-/// `ContentDispositionHeaderValue.FileName` as ASP.NET's `File()` sets
-/// it: a token as it is, anything else quoted.
+/// `ContentDispositionHeaderValue.SetHttpFileName` as ASP.NET's `File()`
+/// uses it: the characters below 0x20 and above 0x7F become `_` (the
+/// `filename*` keeps them), then a token as it is, anything else quoted.
 fn disposition_filename(name: &str) -> String {
+    let name: String = name
+        .chars()
+        .map(|c| {
+            if (c as u32) < 0x20 || (c as u32) > 0x7f {
+                '_'
+            } else {
+                c
+            }
+        })
+        .collect();
+    let name = name.as_str();
     let token = !name.is_empty()
         && name
             .bytes()
@@ -568,6 +580,9 @@ mod tests {
             disposition_filename("Nightmare Alley 2021.torrent"),
             "\"Nightmare Alley 2021.torrent\""
         );
+        // A header cannot carry these: replaced, and the value still sent.
+        assert_eq!(disposition_filename("Amélie\u{1}.torrent"), "Am_lie_.torrent");
+        assert!(HeaderValue::from_str(&disposition_filename("Amélie\u{1}.torrent")).is_ok());
     }
 
     #[test]

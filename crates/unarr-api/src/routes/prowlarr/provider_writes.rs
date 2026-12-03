@@ -365,6 +365,24 @@ pub async fn create(state: AppState, kind: Kind, request: Request) -> ApiResult<
         .into_response())
 }
 
+/// An application saved with another server's address: its mappings name
+/// the old server's indexer ids, which on the new one may be the user's own
+/// indexers, that the next sync would overwrite or delete. They are
+/// forgotten, and the sync adopts what the new server holds of Prowlarr's
+/// (a deliberate difference, DESIGN.md section 27: the original keeps
+/// them).
+fn application_moved(before: &Provider, after: &Provider) -> bool {
+    let url = |p: &Provider| {
+        p.settings["baseUrl"]
+            .as_str()
+            .unwrap_or("")
+            .trim()
+            .trim_end_matches('/')
+            .to_ascii_lowercase()
+    };
+    url(before) != url(after)
+}
+
 /// `PUT /{kind}/{id}`: 202 with the resource.
 pub async fn update(state: AppState, kind: Kind, route_id: i64, request: Request) -> ApiResult<Response> {
     let (params, body) = body_of(request).await?;
@@ -382,9 +400,16 @@ pub async fn update(state: AppState, kind: Kind, route_id: i64, request: Request
         }
     }
     let saved = model.clone();
+    let moved = kind == Kind::Application && application_moved(&existing, &model);
     state
         .db()
-        .call(move |c| store::providers::update_provider(c, &saved))
+        .call(move |c| {
+            store::providers::update_provider(c, &saved)?;
+            if moved {
+                store::prowlarr::delete_indexer_mappings_of_app(c, saved.id)?;
+            }
+            Ok(())
+        })
         .await?;
     let resource = provider_resource(state.personality(), &model);
     broadcast(&state, kind, "updated", resource.clone());

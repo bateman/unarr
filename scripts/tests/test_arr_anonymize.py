@@ -143,10 +143,6 @@ class ProwlarrAllowlist(unittest.TestCase):
         self.assertEqual([value for value, _, _ in leaked], [TRACKER_PASSWORD])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 NATIVE_SCHEMA = SCRIPTS.parent / "crates/unarr-core/definitions/prowlarr-native-schema.json"
 
 
@@ -207,3 +203,27 @@ class NativeSettingsReviewed(unittest.TestCase):
             url = (e.get("indexerUrls") or [""])[0]
             if url.startswith("https://"):
                 self.assertEqual(kept["baseUrl"], url, e["implementation"])
+
+
+class StandInsAreKeyed(unittest.TestCase):
+    """A stand-in cannot be recomputed from the real value alone: an
+    indexer holding its users' keys could otherwise find the maintainer's
+    account in the fixture."""
+
+    def test_a_fake_key_is_not_a_plain_hash_and_holds_within_a_run(self):
+        import hashlib
+
+        con = sqlite3.connect(":memory:")
+        con.executescript(SCHEMA)
+        anon = anonymize.ProwlarrAnonymizer(con, set())
+        real = "b0b381fa236f017243f9410ca3f990d4"
+        fake = anon.fake_key(real)
+        plain = hashlib.sha256(("unarr-fixture:" + real).encode()).hexdigest()[: len(real)]
+        self.assertNotEqual(fake, plain)
+        self.assertEqual(len(fake), len(real))
+        self.assertEqual(fake, anon.fake_key(real))
+        self.assertNotEqual(anonymize.Anonymizer.pseudonym(real), hashlib.sha256(real.encode()).hexdigest()[:32])
+
+
+if __name__ == "__main__":
+    unittest.main()

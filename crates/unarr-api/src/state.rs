@@ -219,6 +219,9 @@ impl AppState {
                 self.0.http.no_redirect.clone(),
             ));
             service.set_definitions(self.prowlarr_definitions().definitions());
+            // The indexer proxies' clients follow Settings > General's
+            // certificate checks, as the shared clients do.
+            service.set_outbound(self.0.http.outbound.clone());
             service
         })
     }
@@ -579,6 +582,9 @@ impl AppState {
             .call(|conn| unarr_core::outbound::Outbound::load(conn))
             .await?;
         self.0.http.outbound.set(outbound);
+        if let Some(prowlarr) = self.0.prowlarr_service.get() {
+            prowlarr.proxies_changed();
+        }
         Ok(())
     }
 

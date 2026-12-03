@@ -55,6 +55,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import hmac
 import json
 import os
 import re
@@ -67,6 +68,24 @@ import urllib.parse
 import uuid
 import zipfile
 from pathlib import Path, PurePosixPath, PureWindowsPath
+
+
+def _stand_in_key() -> bytes:
+    """The key every stand-in is derived with (HMAC-SHA256). Without one, a
+    stand-in hashed from the real value alone could be recomputed by anyone
+    who holds the real value (an indexer, of its users' API keys) and tie
+    the fixture to the account. A fresh random key per run, never written
+    anywhere; UNARR_ANONYMIZE_SECRET, kept out of the repository, makes a
+    run repeatable."""
+    given = os.environ.get("UNARR_ANONYMIZE_SECRET")
+    return given.encode() if given else secrets.token_bytes(32)
+
+
+STAND_IN_KEY = _stand_in_key()
+
+
+def stand_in_digest(value: str) -> str:
+    return hmac.new(STAND_IN_KEY, value.encode(), hashlib.sha256).hexdigest()
 
 PROVIDER_TABLES = ["Indexers", "DownloadClients", "Notifications", "ImportLists", "Metadata"]
 STATUS_TABLES = ["IndexerStatus", "DownloadClientStatus", "ImportListStatus", "NotificationStatus"]
@@ -314,7 +333,7 @@ class Anonymizer:
     @staticmethod
     def pseudonym(value: str) -> str:
         """A stable stand-in of the same length for an opaque identifier."""
-        digest = hashlib.sha256(value.encode()).hexdigest()
+        digest = stand_in_digest(value)
         return (digest * 4)[: max(12, len(value))]
 
     def token(self, value, kind="release id"):
@@ -609,7 +628,7 @@ class ProwlarrAnonymizer(Anonymizer):
 
     def fake_key(self, value: str) -> str:
         """A stand-in of the same length, in hex: an API key keeps its shape."""
-        digest = hashlib.sha256(("unarr-fixture:" + value).encode()).hexdigest()
+        digest = stand_in_digest("unarr-fixture:" + value)
         return (digest * 4)[: len(value)]
 
     def replace_url(self, value: str, implementation: str) -> str:

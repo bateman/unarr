@@ -108,7 +108,7 @@ fn discord_payload(
     };
     embed.insert(
         "author".into(),
-        json!({"name": author, "icon_url": "https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png"}),
+        json!({"name": author, "icon_url": discord::PROWLARR_ICON_URL}),
     );
     embed.insert("title".into(), json!("Release Grabbed"));
     embed.insert("description".into(), json!(grab.message()));

@@ -29,7 +29,11 @@
 # clock) from tests/fixtures/metadata and refuses any other host at once,
 # the definitions server and the indexers included, so a recording waits on
 # nothing outside the machine (the hosts refused are printed at the end).
-# `shell`, for comparing on real data, leaves Prowlarr its direct way out.
+# `shell` does the same by default: Prowlarr's indexers are real hosts, and
+# a request let out would reach a real tracker or indexer with the
+# fixture's keys. SHELL_DIRECT=1 leaves it its direct way out, with a
+# warning, for comparing on real data deliberately. (SHELL_VIA_MOCK=1, the
+# other fixture scripts' switch, is accepted and changes nothing here.)
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -210,15 +214,16 @@ stop_mock() {
 }
 
 PROWLARR_PID=""
-# Set by `golden`: the original goes out only through the mock.
+# Set by `golden` and `shell`: the original goes out only through the
+# mock. Left at 0 only by `shell` with SHELL_DIRECT=1.
 MOCK_IS_PROXY=0
 start_prowlarr() {
     local data="$1"
     log "starting Prowlarr on port $PROWLARR_PORT, data dir $data"
     sed -i "s|<Port>[0-9]*</Port>|<Port>$PROWLARR_PORT</Port>|" "$data/config.xml"
-    # As scripts/radarr-fixture.sh: while recording, the mock is the
-    # original's only way out (HTTPS_PROXY, its certificate the only one
-    # trusted); `shell` goes out directly, without the environment's proxy.
+    # As scripts/radarr-fixture.sh: the mock is the original's only way out
+    # (HTTPS_PROXY, its certificate the only one trusted); `shell` with
+    # SHELL_DIRECT=1 goes out directly, without the environment's proxy.
     local network=(-u HTTPS_PROXY -u https_proxy -u HTTP_PROXY -u http_proxy -u ALL_PROXY -u all_proxy)
     if [ "$MOCK_IS_PROXY" = 1 ]; then
         network=(-u ALL_PROXY -u all_proxy -u https_proxy -u http_proxy -u no_proxy -u SSL_CERT_DIR
@@ -430,9 +435,13 @@ cmd_ui() {
 # docs/originals-comparison.md.
 cmd_shell() {
     start_mock
-    [ "${SHELL_VIA_MOCK:-0}" = 1 ] && MOCK_IS_PROXY=1
+    MOCK_IS_PROXY=1
+    if [ "${SHELL_DIRECT:-0}" = 1 ]; then
+        [ "${GOLDEN_APPS:-0}" = 1 ] && die "SHELL_DIRECT=1 and GOLDEN_APPS=1 together would let the applications out too; pick one"
+        MOCK_IS_PROXY=0
+        log "WARNING: SHELL_DIRECT=1: Prowlarr goes out directly; its indexers' requests reach the real hosts"
+    fi
     if [ "${GOLDEN_APPS:-0}" = 1 ]; then
-        MOCK_IS_PROXY=1
         start_app sonarr "$SONARR_CACHE/Sonarr/Sonarr" "$SONARR_APP_PORT"
         start_app radarr "$RADARR_CACHE/Radarr/Radarr" "$RADARR_APP_PORT"
     fi

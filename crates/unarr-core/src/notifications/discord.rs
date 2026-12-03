@@ -17,7 +17,8 @@ use crate::validation::ValidationFailure;
 
 const ICON_URL: &str = "https://raw.githubusercontent.com/Sonarr/Sonarr/develop/Logo/256.png";
 /// Prowlarr's embeds carry its own logo.
-const PROWLARR_ICON_URL: &str = "https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png";
+pub(crate) const PROWLARR_ICON_URL: &str =
+    "https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png";
 
 /// Whether the notifications are Prowlarr's, whose embeds name the
 /// instance rather than the machine and whose test words its failure
