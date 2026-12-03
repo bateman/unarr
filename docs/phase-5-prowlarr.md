@@ -949,7 +949,7 @@ takes from .NET are counted, which the estimate did not.
 Measured (`docs/originals-comparison.md`): the real library with the
 script, and Prowlarr at work by hand: idle 28 MiB against the original's
 417, the Cardigann and Knaben searches as fast or faster, the calls that
-wait for the rate limit equal. In the script's run Radarr's `/movie`
+wait for the rate limit within 0.1 s. In the script's run Radarr's `/movie`
 came out slower than the original's (16.3 ms against 13.0, the
 original's warm-up not settled); 5c changes no Radarr route.
 
