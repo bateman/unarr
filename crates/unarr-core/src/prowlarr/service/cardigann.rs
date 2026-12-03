@@ -335,7 +335,22 @@ impl Service {
         self.store_cookies(indexer.id, Some(&kept), Some(now + Duration::days(30)))
             .await;
         let answer = answer_of(&response);
-        match engine.parse(&response, search, vars) {
+        // The parser walks a page the site chose, whose nesting can cost
+        // seconds: off the runtime's workers.
+        let parsed = {
+            let engine = engine.clone();
+            let search = search.clone();
+            let mut owned = std::mem::take(vars);
+            let (parsed, back) = tokio::task::spawn_blocking(move || {
+                let parsed = engine.parse(&response, &search, &mut owned);
+                (parsed, owned)
+            })
+            .await
+            .map_err(|e| FetchError::Unreadable(format!("The parser failed: {e}")))?;
+            *vars = back;
+            parsed
+        };
+        match parsed {
             Ok(releases) => Ok((answer, releases)),
             Err((e, forget)) => {
                 if forget {

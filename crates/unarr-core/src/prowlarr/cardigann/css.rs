@@ -1804,6 +1804,15 @@ pub fn matches_str(doc: &Document, id: NodeId, selector: &str) -> Result<bool, S
 struct Cx<'a> {
     doc: &'a Document,
     doc_el: Option<NodeId>,
+    /// Whether the selector's left part from a position matches from an
+    /// element, by (selector, position, element, scope): each is computed
+    /// once per query, so a chain of descendant combinators over deep
+    /// nesting stays linear in the elements rather than cubic.
+    memo: std::cell::RefCell<std::collections::HashMap<(usize, usize, NodeId, Option<NodeId>), bool>>,
+    /// Whether an element or one of its ancestors passes that part, by the
+    /// same key: a descendant combinator asks it of the parent, and the
+    /// answer is shared by every element below.
+    up: std::cell::RefCell<std::collections::HashMap<(usize, usize, NodeId, Option<NodeId>), bool>>,
 }
 
 /// `String.Equals` with `OrdinalIgnoreCase`, close enough: simple case folding.
@@ -1859,6 +1868,8 @@ impl<'a> Cx<'a> {
         Cx {
             doc,
             doc_el: doc.document_element(),
+            memo: Default::default(),
+            up: Default::default(),
         }
     }
 
@@ -1929,6 +1940,16 @@ impl<'a> Cx<'a> {
     }
 
     fn cascade(&self, parts: &[(Sel, Comb)], pos: usize, el: NodeId, scope: Option<NodeId>) -> bool {
+        let key = (parts.as_ptr() as usize, pos, el, scope);
+        if let Some(&known) = self.memo.borrow().get(&key) {
+            return known;
+        }
+        let result = self.cascade_uncached(parts, pos, el, scope);
+        self.memo.borrow_mut().insert(key, result);
+        result
+    }
+
+    fn cascade_uncached(&self, parts: &[(Sel, Comb)], pos: usize, el: NodeId, scope: Option<NodeId>) -> bool {
         let (sel, comb) = &parts[pos];
         let test = |cand: NodeId| {
             self.matches(sel, cand, scope) && (pos == 0 || self.cascade(parts, pos - 1, cand, scope))
@@ -1938,14 +1959,27 @@ impl<'a> Cx<'a> {
             Comb::Child => doc.parent_element(el).is_some_and(test),
             Comb::Adjacent => doc.previous_element_sibling(el).is_some_and(test),
             Comb::Descendant => {
+                // Up the ancestors until one passes or one is known; the
+                // answer then holds for every element walked through.
+                let ptr = parts.as_ptr() as usize;
+                let mut walked = Vec::new();
                 let mut cur = doc.parent_element(el);
-                while let Some(c) = cur {
+                let result = loop {
+                    let Some(c) = cur else { break false };
+                    if let Some(&known) = self.up.borrow().get(&(ptr, pos, c, scope)) {
+                        break known;
+                    }
+                    walked.push(c);
                     if test(c) {
-                        return true;
+                        break true;
                     }
                     cur = doc.parent_element(c);
+                };
+                let mut up = self.up.borrow_mut();
+                for c in walked {
+                    up.insert((ptr, pos, c, scope), result);
                 }
-                false
+                result
             }
             Comb::Sibling => {
                 let mut cur = doc.previous_element_sibling(el);
@@ -2444,5 +2478,31 @@ mod tests {
         assert_eq!(rows.len(), 400);
         let n = select_all(&doc, doc.root(), "body *:contains(\"39\")").unwrap();
         assert!(!n.is_empty());
+    }
+
+    #[test]
+    fn descendant_chains_over_deep_nesting_stay_fast() {
+        // The shape of `div[id^="details-"] div div img`, over 4,000 nested
+        // elements: each element's ancestors are walked once, not once per
+        // element below them.
+        let depth = 4000;
+        let mut html = String::from("<form id=\"details-1\">");
+        for _ in 0..depth {
+            html.push_str("<div><a href=x>a</a>");
+        }
+        html.push_str("<img src=y>");
+        for _ in 0..depth {
+            html.push_str("</div>");
+        }
+        html.push_str("</form>");
+        let doc = Document::parse_html(&html);
+        let started = std::time::Instant::now();
+        let found = query_selector_all(&doc, doc.root(), &Selector::parse("form div div a").unwrap());
+        assert_eq!(found.len(), depth - 1);
+        let found = query_selector_all(&doc, doc.root(), &Selector::parse("[id^=\"details-\"] div div img").unwrap());
+        assert_eq!(found.len(), 1);
+        let none = query_selector_all(&doc, doc.root(), &Selector::parse("table div div a").unwrap());
+        assert!(none.is_empty());
+        assert!(started.elapsed() < std::time::Duration::from_secs(5), "{:?}", started.elapsed());
     }
 }
