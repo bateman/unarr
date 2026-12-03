@@ -709,6 +709,9 @@ fn copy_dir(from: &std::path::Path, to: &std::path::Path) -> std::io::Result<usi
     Ok(copied)
 }
 
+/// How long running commands get to finish at shutdown.
+const SHUTDOWN_GRACE: std::time::Duration = std::time::Duration::from_secs(7);
+
 /// Ctrl+C, or SIGTERM as `docker stop` sends it.
 async fn shutdown_signal() {
     let ctrl_c = tokio::signal::ctrl_c();
@@ -982,7 +985,6 @@ fn start(
 
 /// A personality being served.
 struct Running {
-    dispatch: tracing::Dispatch,
     runtime: tokio::runtime::Runtime,
     state: AppState,
 }
@@ -1125,11 +1127,7 @@ fn main() -> anyhow::Result<()> {
         match started {
             Ok((runtime, state, served)) => {
                 listening.push(served);
-                running.push(Running {
-                    dispatch,
-                    runtime,
-                    state,
-                });
+                running.push(Running { runtime, state });
             }
             Err(e) => {
                 tracing::error!(
@@ -1174,20 +1172,31 @@ fn main() -> anyhow::Result<()> {
         Lifecycle::Restart => tracing::info!("restarting"),
     }
     // Running commands get a moment to finish: a grab cut between the
-    // client and its history row would leave an untracked download.
-    for personality in &running {
-        tracing::dispatcher::with_default(&personality.dispatch, || {
-            personality.runtime.block_on(async {
-                if let Ok(commands) = personality.state.commands() {
-                    commands.shutdown(std::time::Duration::from_secs(8)).await;
-                }
-            });
-        });
+    // client and its history row would leave an untracked download. All
+    // personalities wait at once, within the 10 s `docker stop` grants.
+    let stopping: Vec<_> = running
+        .iter()
+        .filter_map(|p| {
+            let commands = p.state.commands().ok()?.clone();
+            let task = p
+                .runtime
+                .spawn(async move { commands.shutdown(SHUTDOWN_GRACE).await });
+            Some((p, task))
+        })
+        .collect();
+    for (personality, task) in stopping {
+        let _ = personality.runtime.block_on(task);
+    }
+    // The listeners and the databases go with the runtimes. Work that
+    // ignores the shutdown (a blocking parse) is not waited for: dropping
+    // a runtime would wait for it, and the process would not end.
+    for personality in running {
+        personality
+            .runtime
+            .shutdown_timeout(std::time::Duration::from_secs(1));
     }
     if asked == Lifecycle::Restart {
-        // The listeners and the databases go with the runtimes; then the
-        // same program takes this process's place, with its arguments.
-        drop(running);
+        // The same program takes this process's place, with its arguments.
         restart_in_place()?;
     }
     Ok(())
