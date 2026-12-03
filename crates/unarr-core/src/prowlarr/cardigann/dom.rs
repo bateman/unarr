@@ -170,6 +170,10 @@ impl TreeSink for Sink {
     fn maybe_clone_an_option_into_selectedcontent(&self, _option: &Handle) {}
 }
 
+/// The bytes of a page the parser is given at a time, between two looks at
+/// the deadline.
+const PARSE_CHUNK: usize = 64 * 1024;
+
 /// Elements whose text children are serialized without escaping.
 const RAW_TEXT: &[&str] = &[
     "style",
@@ -224,9 +228,23 @@ impl Document {
             },
             ..Default::default()
         };
-        let dom = html5ever::parse_document(Sink(RcDom::default()), opts)
-            .one(html)
-            .0;
+        // Fed in pieces, the step's deadline checked between them: a page
+        // the tree builder is slow on stops being parsed when its request
+        // has timed out (see `budget`), what is left unread.
+        let mut parser = html5ever::parse_document(Sink(RcDom::default()), opts);
+        let mut rest = html;
+        while !rest.is_empty() {
+            if super::budget::passed() {
+                break;
+            }
+            let mut end = rest.len().min(PARSE_CHUNK);
+            while !rest.is_char_boundary(end) {
+                end += 1;
+            }
+            parser.process(StrTendril::from_slice(&rest[..end]));
+            rest = &rest[end..];
+        }
+        let dom = parser.finish().0;
         let mut doc = Document::empty(true);
         let mut stack: Vec<(Handle, NodeId)> = dom
             .document

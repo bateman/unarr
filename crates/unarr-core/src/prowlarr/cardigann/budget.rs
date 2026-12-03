@@ -10,6 +10,7 @@
 //! `Service::bounded`).
 
 use std::cell::Cell;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Instant;
 
 /// What a step past its deadline fails with: .NET's message for a
@@ -24,9 +25,19 @@ thread_local! {
     static PASSED: Cell<bool> = const { Cell::new(false) };
 }
 
+/// The steps running under a deadline, on every thread.
+static RUNNING: AtomicUsize = AtomicUsize::new(0);
+
+/// How many steps are running under a deadline: none once every request
+/// has ended, its own steps included.
+pub fn running() -> usize {
+    RUNNING.load(Ordering::SeqCst)
+}
+
 /// Run `f` on this thread under `deadline`; the earlier deadline of the
 /// thread, if any, is back after.
 pub fn within<T>(deadline: Instant, f: impl FnOnce() -> T) -> T {
+    RUNNING.fetch_add(1, Ordering::SeqCst);
     let before = DEADLINE.with(|d| d.replace(Some(deadline)));
     let passed = PASSED.with(|p| p.replace(false));
     struct Restore(Option<Instant>, bool);
@@ -34,6 +45,7 @@ pub fn within<T>(deadline: Instant, f: impl FnOnce() -> T) -> T {
         fn drop(&mut self) {
             DEADLINE.with(|d| d.set(self.0));
             PASSED.with(|p| p.set(self.1));
+            RUNNING.fetch_sub(1, Ordering::SeqCst);
         }
     }
     let _restore = Restore(before, passed);

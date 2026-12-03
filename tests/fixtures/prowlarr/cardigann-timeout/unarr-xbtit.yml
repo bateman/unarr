@@ -1,0 +1,115 @@
+---
+id: unarr-xbtit
+name: Unarr Xbtit
+description: "Hand-made for Unarr's tests: an xbtit tracker's form login and torrents page, as Il Corsaro Blu's definition reads them"
+language: it-IT
+type: semi-private
+encoding: UTF-8
+links:
+  - https://xbtit.test/
+
+caps:
+  categorymappings:
+    - {id: 13, cat: Movies/HD, desc: "Movie 1080p"}
+    - {id: 14, cat: Movies/HD, desc: "Movie 720p"}
+    - {id: 19, cat: TV/HD, desc: "TV Show 1080p"}
+    - {id: 25, cat: Movies/UHD, desc: "Movie 4K"}
+    - {id: 48, cat: Audio/MP3, desc: "Music MP3"}
+  modes:
+    search: [q]
+
+settings:
+  - name: username
+    type: text
+    label: Username
+  - name: password
+    type: password
+    label: Password
+
+login:
+  path: index.php?page=login&returnto=index.php
+  method: form
+  form: form[name="login"]
+  inputs:
+    uid: "{{ .Config.username }}"
+    pwd: "{{ .Config.password }}"
+  error:
+    - selector: span[style="color:#FF0000;"]
+  test:
+    path: index.php
+    selector: a[href="logout.php"]
+
+search:
+  paths:
+    - path: index.php
+  keywordsfilters:
+    - name: re_replace
+      args: ["(?i)\\bS0*(\\d+)\\b", "$1"]
+  inputs:
+    page: torrents
+    search: "{{ .Keywords }}"
+    category: "{{ if .Categories }}{{ range .Categories }}{{.}};{{end}}{{ else }}0{{ end }}"
+  rows:
+    selector: "div.b-content > table > tbody > tr > td > table.lista > tbody > tr:has(a[href^=\"index.php?page=torrents&category=\"])"
+    filters:
+      - name: andmatch
+  fields:
+    category:
+      selector: a[href^="index.php?page=torrents&category="]
+      attribute: href
+      filters:
+        - name: querystring
+          args: category
+    title:
+      selector: td:nth-child(2) > a
+      filters:
+        - name: re_replace
+          args: ["[\\[!\"#$%&'()*+,\\-.\\/:;<=>?@[\\]^_`{|}~]", " "]
+        - name: re_replace
+          args: ["[ ]{2,}", " "]
+        - name: re_replace
+          args: ["(?i)\\bStagion[ei]\\s?(\\d{1})\\b|\\bSeason'?s?\\s?(\\d{1})\\b", "S0$1$2"]
+        - name: re_replace
+          args: ["(?i)\\b(?:[\\/\\|]?Episodio\\s?(\\d+)|Puntata\\s?(\\d+))", "E$1$2"]
+        - name: re_replace
+          args: ["(?i)AC3\\s?(\\d)\\s(\\d)", "AC3 $1.$2"]
+        - name: re_replace
+          args: ["(?i)WEB\\sDL", "WEB-DL"]
+    details:
+      selector: td:nth-child(2) > a
+      attribute: href
+    download:
+      selector: a[href^="download.php?id="]
+      attribute: href
+    magnet:
+      optional: true
+      selector: a[href^="magnet:?xt="]
+      attribute: href
+    size:
+      selector: td:nth-last-child(2)
+    date_ago:
+      selector: td:nth-last-child(7):contains('ago')
+      optional: true
+      filters:
+        - name: timeago
+    date_year:
+      selector: td:nth-last-child(7):contains('/')
+      optional: true
+      filters:
+        - name: dateparse
+          args: "dd/MM/yyyy"
+    date:
+      text: "{{ if or .Result.date_ago .Result.date_year }}{{ or .Result.date_ago .Result.date_year }}{{ else }}now{{ end }}"
+    grabs:
+      selector: td:nth-last-child(4)
+    seeders:
+      selector: td:nth-last-child(6)
+    leechers:
+      selector: td:nth-last-child(5)
+    downloadvolumefactor:
+      case:
+        img[src="images/gold.gif"]: 0
+        img[src="images/silver.gif"]: 0.5
+        "*": 1
+    uploadvolumefactor:
+      text: 1
