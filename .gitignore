@@ -2,6 +2,8 @@
 *.png
 # The artwork the metadata mock serves and the cover tests resize.
 !tests/fixtures/metadata/artwork/*.png
+# The captcha the mock tracker serves to the Cardigann engine.
+!tests/fixtures/prowlarr/trackers/engine/captcha.png
 /.cache
 *.db-wal
 *.db-shm
