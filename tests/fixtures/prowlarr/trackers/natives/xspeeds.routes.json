@@ -1,5 +1,88 @@
 {
- "_comment": "The mock trackers of the xspeeds family of native indexers (../README.md): none yet.",
- "routes": [],
+ "_comment": "The mock trackers of the xspeeds family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "www.xspeeds.eu",
+   "path": "/login.php",
+   "file": "natives/xspeeds/landing.html",
+   "setCookies": [
+    "PHPSESSID=mock-landing; path=/"
+   ]
+  },
+  {
+   "host": "www.xspeeds.eu",
+   "method": "POST",
+   "path": "/takelogin.php",
+   "form": {
+    "username": "fixture",
+    "password": "fixture"
+   },
+   "cookies": {
+    "PHPSESSID": "mock-landing"
+   },
+   "status": 302,
+   "location": "/index.php",
+   "setCookies": [
+    "PHPSESSID=mock-xspeeds; path=/"
+   ]
+  },
+  {
+   "host": "www.xspeeds.eu",
+   "method": "POST",
+   "path": "/takelogin.php",
+   "file": "natives/xspeeds/login-failed.html"
+  },
+  {
+   "host": "www.xspeeds.eu",
+   "path": "/index.php",
+   "cookies": {
+    "PHPSESSID": "mock-xspeeds"
+   },
+   "file": "natives/xspeeds/index.html"
+  },
+  {
+   "host": "www.xspeeds.eu",
+   "path": "/browse.php",
+   "query": {
+    "keywords": "Sousou no Frieren S02E01"
+   },
+   "cookies": {
+    "PHPSESSID": "mock-xspeeds"
+   },
+   "file": "natives/xspeeds/tv.html"
+  },
+  {
+   "host": "www.xspeeds.eu",
+   "path": "/browse.php",
+   "query": {
+    "keywords": "Nightmare Alley"
+   },
+   "cookies": {
+    "PHPSESSID": "mock-xspeeds"
+   },
+   "file": "natives/xspeeds/movie.html"
+  },
+  {
+   "host": "www.xspeeds.eu",
+   "path": "/browse.php",
+   "cookies": {
+    "PHPSESSID": "mock-xspeeds"
+   },
+   "file": "natives/xspeeds/browse.html"
+  },
+  {
+   "host": "www.xspeeds.eu",
+   "path": "/browse.php",
+   "file": "natives/xspeeds/login.html"
+  },
+  {
+   "host": "www.xspeeds.eu",
+   "path": "/download.php",
+   "cookies": {
+    "PHPSESSID": "mock-xspeeds"
+   },
+   "torrent": true
+  }
+ ],
  "protected": []
 }

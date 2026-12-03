@@ -1,0 +1,15 @@
+# The immortalseed family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=immortalseed; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-immortalseed-caps GET /811/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-immortalseed-rss GET /811/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-immortalseed-tv GET /811/api?t=tvsearch&cat=5000&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-immortalseed-movie GET /811/api?t=movie&q=Nightmare%20Alley&cat=2045&apikey=0123456789abcdef0123456789abcdef
+native-immortalseed-nomatch GET /811/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-immortalseed-download GET /811/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENlcwYzQyMmtXRDV4VDhaVVgwL3dCczhqSjg2ZWJ0YVFsK29MUjk0NzM4b2Uza1FpNVpHVlQ5SGtyNGszNnFYVU12ZjJ2aCtHelczbFJqZmlMbDlnM3M9&file=The%20Pitt
+native-immortalseed-wrong-password GET /812/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-search-immortalseed GET /api/v1/search?query=Nightmare&type=search&indexerIds=811&limit=100&offset=0
+sleep 2
+native-immortalseed-indexerstatus GET /api/v1/indexerstatus
+native-immortalseed-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

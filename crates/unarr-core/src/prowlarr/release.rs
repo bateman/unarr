@@ -35,6 +35,13 @@ impl Protocol {
     }
 }
 
+/// `DateTime.MinValue`, the date of a release that gave none.
+fn min_value() -> DateTime<Utc> {
+    chrono::TimeZone::with_ymd_and_hms(&Utc, 1, 1, 1, 0, 0, 0)
+        .single()
+        .unwrap_or(DateTime::<Utc>::MIN_UTC)
+}
+
 /// `IndexerFlag`: name and description.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Flag(pub &'static str, pub &'static str);
@@ -195,7 +202,7 @@ impl Release {
 
     /// `ReleaseInfo.Age*`: whole days, and hours and minutes as fractions.
     fn age(&self, now: DateTime<Utc>) -> (i64, f64, f64) {
-        let published = self.publish_date.unwrap_or(DateTime::<Utc>::MIN_UTC);
+        let published = self.publish_date.unwrap_or_else(min_value);
         let span = now - published;
         let ms = span.num_milliseconds() as f64;
         (span.num_days(), ms / 3_600_000.0, ms / 60_000.0)
@@ -236,7 +243,7 @@ impl Release {
             "tmdbId": self.tmdb_id,
             "tvdbId": self.tvdb_id,
             "tvMazeId": self.tvmaze_id,
-            "publishDate": crate::time::format_utc(self.publish_date.unwrap_or(DateTime::<Utc>::MIN_UTC)),
+            "publishDate": crate::time::format_utc(self.publish_date.unwrap_or_else(min_value)),
             "commentUrl": self.comment_url,
             "downloadUrl": download_url,
             "infoUrl": self.info_url,

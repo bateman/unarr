@@ -1,0 +1,131 @@
+{
+  "body": [
+    {
+      "age": 2,
+      "ageHours": 60.79433636080555,
+      "ageMinutes": 3647.6601821,
+      "categories": [
+        {
+          "id": 5040,
+          "name": "TV/HD",
+          "subCategories": []
+        },
+        {
+          "id": 100008,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/811/download?apikey=0123456789abcdef0123456789abcdef&link=cE85YUFUa2t6a1NYT2NvZU9zVkRVczFkYTJDWE5MVzUvNU9oVzBBem5qMFBiMGxCVG5MZGpTZFZMSVpFRFR0ekh4VUZVODFMbUZJM1dJQVAyT1l5cWFGUE9SREkwMld4NXZRY2tKVm9xWmc9&file=The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+      "fileName": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab.torrent",
+      "grabs": 12,
+      "guid": "https://immortalseed.me/details.php?id=6001",
+      "imdbId": 0,
+      "indexer": "ImmortalSeed",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 811,
+      "infoUrl": "https://immortalseed.me/details.php?id=6001",
+      "leechers": 2,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T18:00:00Z",
+      "seeders": 25,
+      "size": 2147483648,
+      "sortTitle": "pitt s01e02 1080p web h264 successfulcrab",
+      "title": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 66.79434082427778,
+      "ageMinutes": 4007.6604494616668,
+      "categories": [
+        {
+          "id": 2045,
+          "name": "Movies/UHD",
+          "subCategories": []
+        },
+        {
+          "id": 100059,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/811/download?apikey=0123456789abcdef0123456789abcdef&link=dW5vcE1yY3owOTArS21pcXViUlpRQTFZN2ViQzRTS0FvZzQyTm1vVklPSW1LaHZ0V2ZCaExIZkloSEZXVnJWTTIyRkxsbHJqcDhTQ2VtZ0t5eGZaRVR6UzNCQy8ybEhmd0dJT0tLN0lod3M9&file=Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS",
+      "fileName": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS.torrent",
+      "grabs": 4,
+      "guid": "https://immortalseed.me/details.php?id=6002",
+      "imdbId": 0,
+      "indexer": "ImmortalSeed",
+      "indexerFlags": [
+        "halfleech",
+        "doubleupload"
+      ],
+      "indexerId": 811,
+      "infoUrl": "https://immortalseed.me/details.php?id=6002",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T12:00:00Z",
+      "seeders": 12,
+      "size": 26843545600,
+      "sortTitle": "nightmare alley 2021 2160p uhd bluray x265 b0mbardiers",
+      "title": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 739952,
+      "ageHours": 17758854.79434084,
+      "ageMinutes": 1065531287.6604506,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100003,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/811/download?apikey=0123456789abcdef0123456789abcdef&link=cllGdVh3N3pmb2lOempNeVpvVHhSNlpQeFUybFdobGptZ3VFcHpEWjdSN29wUitNVzNycHZyMEFIMi9SSkx5VmhvNjlteUhVa2JrYWZ1N200MVduK29aRm5pTXJkTTBDQmR4SW5KU05xZzA9&file=Some.Nuked.Release-GRP",
+      "fileName": "Some.Nuked.Release-GRP.torrent",
+      "grabs": 0,
+      "guid": "https://immortalseed.me/details.php?id=6003",
+      "imdbId": 0,
+      "indexer": "ImmortalSeed",
+      "indexerFlags": [],
+      "indexerId": 811,
+      "infoUrl": "https://immortalseed.me/details.php?id=6003",
+      "leechers": 1,
+      "protocol": "torrent",
+      "publishDate": "0001-01-01T00:00:00Z",
+      "seeders": 0,
+      "size": 734003200,
+      "sortTitle": "some nuked release grp",
+      "title": "Some.Nuked.Release-GRP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-03T06:47:39Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=Nightmare&type=search&indexerIds=811&limit=100&offset=0"
+  },
+  "status": 200
+}

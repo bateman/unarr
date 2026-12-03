@@ -168,6 +168,9 @@ const RELATIVE_DATES: &[&str] = &[
     "-kickass",
     "-eztv",
     "-ilcorsaroblu",
+    // UniOtaku dates each release a minute before the one above, from the
+    // clock (milestone 5d).
+    "-uniotaku",
     "search-cardigann",
     "history-after-5c",
     "engine-form",

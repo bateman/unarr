@@ -1,5 +1,95 @@
 {
- "_comment": "The mock trackers of the speedcd family of native indexers (../README.md): none yet.",
- "routes": [],
+ "_comment": "The mock trackers of the speedcd family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "speed.cd",
+   "method": "POST",
+   "path": "/checkpoint/API",
+   "form": {
+    "username": "fixture"
+   },
+   "file": "natives/speedcd/checkpoint.json",
+   "contentType": "application/json",
+   "setCookies": [
+    "pre=mock-pre; path=/"
+   ]
+  },
+  {
+   "host": "speed.cd",
+   "method": "POST",
+   "path": "/checkpoint/",
+   "form": {
+    "pwd": "fixture",
+    "a": "mock-token-42"
+   },
+   "cookies": {
+    "pre": "mock-pre"
+   },
+   "status": 302,
+   "location": "/",
+   "setCookies": [
+    "speedcd=mock-speedcd; path=/"
+   ]
+  },
+  {
+   "host": "speed.cd",
+   "method": "POST",
+   "path": "/checkpoint/",
+   "file": "natives/speedcd/login-failed.html"
+  },
+  {
+   "host": "speed.cd",
+   "path": "/",
+   "cookies": {
+    "speedcd": "mock-speedcd"
+   },
+   "file": "natives/speedcd/home.html"
+  },
+  {
+   "host": "speed.cd",
+   "path": "/browse/*q/The*Pitt*",
+   "cookies": {
+    "speedcd": "mock-speedcd"
+   },
+   "file": "natives/speedcd/tv.html"
+  },
+  {
+   "host": "speed.cd",
+   "path": "/browse/*deep/q/tt7740496",
+   "cookies": {
+    "speedcd": "mock-speedcd"
+   },
+   "file": "natives/speedcd/movie.html"
+  },
+  {
+   "host": "speed.cd",
+   "path": "/browse/q/nomatch",
+   "cookies": {
+    "speedcd": "mock-speedcd"
+   },
+   "file": "natives/speedcd/empty.html"
+  },
+  {
+   "host": "speed.cd",
+   "path": "/browse/*",
+   "cookies": {
+    "speedcd": "mock-speedcd"
+   },
+   "file": "natives/speedcd/browse.html"
+  },
+  {
+   "host": "speed.cd",
+   "path": "/browse/*",
+   "file": "natives/speedcd/login.html"
+  },
+  {
+   "host": "speed.cd",
+   "path": "/download/*",
+   "cookies": {
+    "speedcd": "mock-speedcd"
+   },
+   "torrent": true
+  }
+ ],
  "protected": []
 }

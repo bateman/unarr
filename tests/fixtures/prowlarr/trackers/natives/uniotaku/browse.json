@@ -1,0 +1,37 @@
+{
+ "draw": 0,
+ "recordsTotal": 3,
+ "recordsFiltered": 3,
+ "data": [
+  [
+   "<a href=\"torrents-details.php?id=501\">Sousou no Frieren - 28</a> <img src=\"images/free.gif\" />",
+   "<img src=\"images/categorias/Anime.png\" alt=\"Anime\" />",
+   "",
+   30,
+   2,
+   100,
+   "1.40 GB",
+   "<a href=\"teams-view.php?id=9\">SubsTeam</a>"
+  ],
+  [
+   "<a href=\"torrents-details.php?id=502\">Kimi no Na wa</a> <img src=\"images/silverdownload.gif\" />",
+   "<img src=\"images/categorias/Filme.png\" alt=\"Filme\" />",
+   "",
+   "12",
+   "1",
+   "40",
+   "4.2 GB",
+   ""
+  ],
+  [
+   "<a href=\"torrents-details.php?id=503\">Some OVA - 01</a> ",
+   "<span>?</span>",
+   "",
+   3,
+   0,
+   5,
+   "350 MB",
+   ""
+  ]
+ ]
+}
