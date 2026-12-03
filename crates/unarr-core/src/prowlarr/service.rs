@@ -1456,6 +1456,27 @@ fn transport_error(e: &reqwest::Error, url: &str) -> FetchError {
     }
 }
 
+/// The exception a failed `t=caps` lets out of `IndexerFactory.Create` and
+/// `Update` (`NewznabCapabilitiesProvider.FetchCapabilities` rethrows what
+/// the request or the XML threw): its message and its .NET type, for the
+/// save it fails.
+pub fn capabilities_exception(e: &FetchError) -> (String, &'static str) {
+    match e {
+        FetchError::Answered(a, _) => (
+            format!(
+                "HTTP request failed: [{}:{}] [GET] at [{}]",
+                a.status,
+                super::applications::status_name(a.status),
+                crate::http::redact(&a.url)
+            ),
+            "NzbDrone.Common.Http.HttpException",
+        ),
+        FetchError::Timeout(m) => (m.clone(), "System.Threading.Tasks.TaskCanceledException"),
+        FetchError::Transport(m) => (m.clone(), "System.Net.Http.HttpRequestException"),
+        FetchError::Unreadable(m) => (m.clone(), "System.Xml.XmlException"),
+    }
+}
+
 /// `TestConnection`'s failure for an error.
 pub(crate) fn test_failure(e: &FetchError) -> String {
     match e {

@@ -316,15 +316,27 @@ async fn test_provider(state: &AppState, p: &Provider) -> ApiResult<Vec<Validati
 }
 
 /// `IndexerFactory.Create`/`Update` for Newznab and Torznab: the site's
-/// capabilities fetched and kept in the settings.
-async fn with_capabilities(state: &AppState, mut p: Provider) -> Provider {
+/// capabilities fetched and kept in the settings. A fetch that fails fails
+/// the save of a Newznab or Torznab, as the exception it throws there does:
+/// the indexer is not stored without them (an `<error>` answer gives the
+/// defaults, as there).
+async fn with_capabilities(state: &AppState, mut p: Provider) -> ApiResult<Provider> {
     let enable = p.attributes["enable"].as_bool().unwrap_or(false);
     if let (true, Some(indexer)) = (enable, NabIndexer::from_provider(&p)) {
-        if let Ok(caps) = state.prowlarr().capabilities(&indexer).await {
-            p.settings["capabilities"] = caps.to_stored();
+        let nab = indexer.engine == unarr_core::prowlarr::service::IndexerEngine::Nab;
+        match state.prowlarr().capabilities(&indexer).await {
+            Ok(caps) => p.settings["capabilities"] = caps.to_stored(),
+            Err(e) if nab => {
+                let (message, exception) = unarr_core::prowlarr::service::capabilities_exception(&e);
+                return Err(ApiError::ServerException {
+                    message,
+                    exception: exception.into(),
+                });
+            }
+            Err(_) => {}
         }
     }
-    p
+    Ok(p)
 }
 
 async fn resource(state: &AppState, id: i64) -> ApiResult<Value> {
@@ -356,7 +368,7 @@ pub async fn create(State(state): State<AppState>, request: Request) -> ApiResul
         let failures = test_provider(&state, &model).await?;
         verify(failures, !force)?;
     }
-    let mut model = with_capabilities(&state, model).await;
+    let mut model = with_capabilities(&state, model).await?;
     let id = state
         .db()
         .call(move |c| {
@@ -397,7 +409,7 @@ pub async fn update(
             verify(failures, true)?;
         }
     }
-    let model = with_capabilities(&state, model).await;
+    let model = with_capabilities(&state, model).await?;
     state
         .db()
         .call(move |c| store::providers::update_provider(c, &model))
