@@ -326,3 +326,53 @@ async fn no_indexer_key_in_the_texts_a_client_is_served() {
         assert!(!m.contains(KEY), "{m}");
     }
 }
+
+/// What the lines traced go to, read back by the test.
+#[derive(Clone, Default)]
+struct Lines(Arc<std::sync::Mutex<Vec<u8>>>);
+
+impl std::io::Write for Lines {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        self.0.lock().unwrap().extend_from_slice(buf);
+        Ok(buf.len())
+    }
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
+/// At trace, each request to an indexer and its answer are logged as the
+/// original's `HttpClient` logs them (`Req:`, `Res:` with the status and
+/// the time), the key cleansed from the URL: a search that hangs shows its
+/// last step.
+#[tokio::test]
+async fn requests_to_indexers_are_traced_without_their_keys() {
+    let (service, _db, _site, base) = setup().await;
+    let indexer = NabIndexer::from_provider(&provider(1, "Newznab", &base, json!({}))).unwrap();
+    let lines = Lines::default();
+    let writer = lines.clone();
+    let subscriber = tracing_subscriber::fmt()
+        .with_max_level(tracing::Level::TRACE)
+        .with_ansi(false)
+        .with_writer(move || writer.clone())
+        .finish();
+    {
+        let _guard = tracing::subscriber::set_default(subscriber);
+        service.fetch(&indexer, &criteria(), Utc::now()).await.unwrap();
+    }
+    let text = String::from_utf8(lines.0.lock().unwrap().clone()).unwrap();
+    assert!(
+        text.contains(&format!(
+            "HttpClient: Req: [GET] {base}/api?t=caps&apikey=(removed)"
+        )),
+        "{text}"
+    );
+    assert!(
+        text.contains(&format!(
+            "HttpClient: Res: HTTP/1.1 [GET] {base}/api?t=caps&apikey=(removed): 200.OK ("
+        )),
+        "{text}"
+    );
+    assert!(text.contains(" ms)"), "{text}");
+    assert!(!text.contains(KEY), "{text}");
+}

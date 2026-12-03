@@ -732,12 +732,23 @@ fn log_filter() -> tracing_subscriber::EnvFilter {
     tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| "info".into())
 }
 
+/// The lines the libraries write through the `log` crate (html5ever's
+/// "foster parenting not implemented" on every page a tracker serves,
+/// rustls, tungstenite): their errors alone. The originals log nothing of
+/// their own parsers and sockets; Unarr's own lines go through `tracing`
+/// and are never `log` records.
+fn library_log_filter() -> tracing_subscriber::filter::FilterFn<impl Fn(&tracing::Metadata<'_>) -> bool> {
+    tracing_subscriber::filter::filter_fn(|m| {
+        !matches!(m.name(), "log record" | "log event") || *m.level() <= tracing::Level::ERROR
+    })
+}
+
 /// What a level of Settings > General (`info`, `debug`, `trace`) has
 /// logged: Unarr's own code at that level, the libraries under it at info.
 fn settings_filter(level: &str) -> tracing_subscriber::EnvFilter {
     match level.trim().to_ascii_lowercase().as_str() {
         // The request log goes under the originals' logger names.
-        "trace" => "info,unarr=trace,Http=trace,Api=trace".into(),
+        "trace" => "info,unarr=trace,Http=trace,HttpClient=trace,Api=trace".into(),
         "debug" => "info,unarr=debug,Api=debug".into(),
         _ => "info".into(),
     }
@@ -881,6 +892,7 @@ fn personality_dispatch(
     let dispatch = tracing::Dispatch::new(
         tracing_subscriber::registry()
             .with(filter)
+            .with(library_log_filter())
             .with(console_layer(&console, logs.personality()))
             .with(
                 logs.clone()
@@ -1059,6 +1071,7 @@ fn main() -> anyhow::Result<()> {
     let process_console = console::Console::new(process_console_format(&args.personalities));
     tracing_subscriber::registry()
         .with(log_filter())
+        .with(library_log_filter())
         .with(console_layer(&process_console, None))
         .with(process_log.clone())
         .init();
@@ -1691,6 +1704,40 @@ mod tests {
         assert!(Args::try_parse_from(["unarrd", "healthcheck", "--bind", "10.0.0.5"]).is_err());
         assert!(Args::try_parse_from(["unarrd", "healthcheck", "--personalities", "radarr"]).is_err());
         let _ = std::fs::remove_dir_all(&data);
+    }
+
+    /// A library's `log` records below error (html5ever's "foster
+    /// parenting not implemented", on every tracker page) stay out of the
+    /// log at any level; its errors and Unarr's own warnings stay in.
+    #[test]
+    fn library_log_records_below_error_stay_out() {
+        let _ = tracing_log::LogTracer::init();
+        let dir = std::env::temp_dir().join(format!("unarr-log-libraries-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let logs = LogBuffer::new();
+        let files = LogFiles::open(&dir, "prowlarr");
+        let (dispatch, control) = personality_dispatch(
+            &logs,
+            &files,
+            "info".into(),
+            unarr_core::config::ConsoleLogFormat::Standard,
+        );
+        tracing::dispatcher::with_default(&dispatch, || {
+            control.apply("trace", LogLevel::Info);
+            log::warn!(target: "html5ever::tree_builder", "foster parenting not implemented");
+            log::info!(target: "rustls::client", "a library at info");
+            log::error!(target: "html5ever::tree_builder", "a library error");
+            tracing::warn!("our own warning");
+        });
+        let all = ["prowlarr.txt", "prowlarr.debug.txt", "prowlarr.trace.txt"]
+            .iter()
+            .map(|n| std::fs::read_to_string(dir.join(n)).unwrap_or_default())
+            .collect::<String>();
+        assert!(all.contains("our own warning"), "{all}");
+        assert!(all.contains("a library error"), "{all}");
+        assert!(!all.contains("foster parenting"), "{all}");
+        assert!(!all.contains("a library at info"), "{all}");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// The level of Settings > General changes what a personality logs

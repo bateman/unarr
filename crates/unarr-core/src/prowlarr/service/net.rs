@@ -75,6 +75,69 @@ pub(crate) fn answer_of(response: &Response) -> Answer {
     }
 }
 
+/// `HttpResponse.ToString`: the line the original's `HttpClient` traces
+/// for an answer, its content after it when it is an error that is not a
+/// page; the URL cleansed of its secrets.
+pub(crate) fn response_line(
+    method: &str,
+    url: &str,
+    status: u16,
+    version: reqwest::Version,
+    content_type: Option<&str>,
+    data: &[u8],
+) -> String {
+    let version = match version {
+        reqwest::Version::HTTP_09 => "0.9",
+        reqwest::Version::HTTP_10 => "1.0",
+        reqwest::Version::HTTP_2 => "2.0",
+        reqwest::Version::HTTP_3 => "3.0",
+        _ => "1.1",
+    };
+    let mut line = format!(
+        "Res: HTTP/{version} [{method}] {}: {status}.{} ({} bytes)",
+        crate::http::redact(url),
+        status_name(status),
+        data.len()
+    );
+    if status >= 400
+        && content_type.is_some_and(|c| !c.trim().is_empty() && !c.eq_ignore_ascii_case("text/html"))
+    {
+        line.push('\n');
+        line.push_str(&String::from_utf8_lossy(data));
+    }
+    line
+}
+
+/// `HttpStatusCode` as .NET names it: the reason phrase in one word.
+fn status_name(status: u16) -> String {
+    reqwest::StatusCode::from_u16(status)
+        .ok()
+        .and_then(|s| s.canonical_reason())
+        .map(|r| r.chars().filter(|c| c.is_ascii_alphanumeric()).collect())
+        .unwrap_or_else(|| status.to_string())
+}
+
+/// `HttpRequest.ToString`, traced before the request goes out.
+pub(crate) fn trace_request(method: &str, url: &str) {
+    tracing::trace!(target: "HttpClient", "Req: [{method}] {}", crate::http::redact(url));
+}
+
+/// The answer's line after it came, with the time it took.
+pub(crate) fn trace_response(
+    method: &str,
+    url: &str,
+    status: u16,
+    version: reqwest::Version,
+    content_type: Option<&str>,
+    data: &[u8],
+    elapsed_ms: i64,
+) {
+    if tracing::enabled!(target: "HttpClient", tracing::Level::TRACE) {
+        let line = response_line(method, url, status, version, content_type, data);
+        tracing::trace!(target: "HttpClient", "{line} ({elapsed_ms} ms)");
+    }
+}
+
 impl Service {
     /// `target`, also for the `.invalid` hosts the tests give the proxies.
     fn target_any(&self, url: &str) -> String {
@@ -101,6 +164,7 @@ impl Service {
         any_host: bool,
     ) -> Result<Response, FetchError> {
         self.wait_turn_at_least(&request.url, minimum).await;
+        trace_request(request.method.as_str(), &request.url);
         let started = Instant::now();
         let target = if any_host {
             self.target_any(&request.url)
@@ -139,6 +203,7 @@ impl Service {
             .await
             .map_err(|e| transport_error(&e, &request.url))?;
         let status = response.status().as_u16();
+        let version = response.version();
         let headers: Vec<(String, String)> = response
             .headers()
             .iter()
@@ -156,14 +221,24 @@ impl Service {
             .map(|(_, v)| v.clone())
             .collect();
         let cookies = response_cookies(request, &set_cookies, chrono::Utc::now());
-        Ok(Response {
+        let response = Response {
             request: request.clone(),
             status,
             headers,
             cookies,
             data,
             elapsed_ms: started.elapsed().as_millis() as i64,
-        })
+        };
+        trace_response(
+            request.method.as_str(),
+            &request.url,
+            status,
+            version,
+            response.content_type(),
+            &response.data,
+            response.elapsed_ms,
+        );
+        Ok(response)
     }
 
     /// `HttpClient.ExecuteAsync`: the redirects followed when the request
@@ -191,6 +266,7 @@ impl Service {
             loop {
                 let next = response.redirect_url();
                 request.url = next.clone();
+                tracing::trace!(target: "HttpClient", "Redirected to {}", crate::http::redact(&next));
                 chain.push(next);
                 if chain.len() > MAX_REDIRECTS {
                     return Err(FetchError::Unreadable(format!(

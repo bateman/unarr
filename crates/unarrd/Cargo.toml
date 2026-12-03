@@ -35,6 +35,12 @@ tracing-subscriber.workspace = true
 chrono.workspace = true
 serde_json.workspace = true
 
+[dev-dependencies]
+# A library's `log` records, as html5ever writes them, in the tests of the
+# log's filters.
+log.workspace = true
+tracing-log.workspace = true
+
 # The image is a static musl build, and musl's own allocator serialises the
 # threads that allocate at once: with four clients it served a fifth of the
 # requests glibc's does. jemalloc serves them as glibc does, for a few MiB
