@@ -145,3 +145,65 @@ class ProwlarrAllowlist(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+NATIVE_SCHEMA = SCRIPTS.parent / "crates/unarr-core/definitions/prowlarr-native-schema.json"
+
+
+class NativeSettingsReviewed(unittest.TestCase):
+    """Milestone 5d, point 3: every native class's settings, as its recorded
+    schema has them, go through the allowlist with nothing kept but the
+    public link, the numbers, the booleans and the lists of numbers."""
+
+    def setUp(self):
+        self.entries = [e for e in json.loads(NATIVE_SCHEMA.read_text(encoding="utf-8"))
+                        if e["implementation"] not in ("Newznab", "Torznab", "Cardigann")]
+
+    def string_fields(self, entry):
+        for f in entry["fields"]:
+            if f["name"] == "baseUrl" or f["name"].startswith(("baseSettings.", "torrentBaseSettings.")):
+                continue
+            if f["type"] in ("textbox", "password", "textArea") or isinstance(f.get("value"), str):
+                yield f["name"]
+
+    def test_every_string_field_was_reviewed(self):
+        found = {name for e in self.entries for name in self.string_fields(e)}
+        self.assertEqual(found - anonymize.NATIVE_STRING_SETTINGS_REVIEWED, set(),
+                         "a native class has a string setting no one reviewed (NATIVE_STRING_SETTINGS_REVIEWED)")
+
+    def test_their_secrets_are_replaced_and_the_rest_kept(self):
+        con = sqlite3.connect(":memory:")
+        con.executescript(SCHEMA)
+        con.execute("INSERT INTO Config VALUES (1, 'downloadprotectionkey', '0f0e0d0c0b0a09080706050403020100')")
+        secrets_set = {}
+        for i, e in enumerate(self.entries, 1):
+            settings = {"baseUrl": (e.get("indexerUrls") or [""])[0], "baseSettings": {"limitsUnit": 0, "queryLimit": 7}}
+            for f in e["fields"]:
+                name = f["name"]
+                if name == "baseUrl" or "." in name:
+                    continue
+                if name in set(self.string_fields(e)):
+                    value = f"{e['implementation']}-{name}-0123456789abcdef"
+                    secrets_set[(i, name)] = value
+                elif f["type"] == "checkbox":
+                    value = True
+                elif f["type"] in ("select", "number"):
+                    value = 1
+                else:
+                    value = [1, 2]
+                settings[name] = value
+            con.execute("INSERT INTO Indexers VALUES (?, ?, ?, ?, ?)",
+                        (i, e["implementation"], e["implementation"], json.dumps(settings), e["configContract"]))
+        hosts = {h.split("/")[2] for h in anonymize.NATIVE_PUBLIC_URLS if "://" in h} | set(anonymize.NATIVE_PUBLIC_URLS)
+        anon = anonymize.ProwlarrAnonymizer(con, hosts)
+        anon.run()
+        self.assertEqual(anon.verify({}), [])
+        for (i, name), value in secrets_set.items():
+            kept = json.loads(con.execute("SELECT Settings FROM Indexers WHERE Id=?", (i,)).fetchone()[0])
+            self.assertNotEqual(kept[name], value, f"indexer {i} kept its {name}")
+        for i, e in enumerate(self.entries, 1):
+            kept = json.loads(con.execute("SELECT Settings FROM Indexers WHERE Id=?", (i,)).fetchone()[0])
+            self.assertEqual(kept["baseSettings"], {"limitsUnit": 0, "queryLimit": 7})
+            url = (e.get("indexerUrls") or [""])[0]
+            if url.startswith("https://"):
+                self.assertEqual(kept["baseUrl"], url, e["implementation"])

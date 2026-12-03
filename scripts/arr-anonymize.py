@@ -528,6 +528,17 @@ tracker.uniotaku.com www.xspeeds.eu
 # keep is allowed by name): sites with an address of their own and no
 # account in it, which neither a definition nor a preset names.
 REVIEWED_PUBLIC_HOSTS = ["www.usenet-crawler.com", "therarbg.com", "treasure-maps.com"]
+# The string settings of the native indexer classes at the pin, reviewed
+# one by one for milestone 5d (decision 3): each is an account's secret
+# (a user name, a password, an API key or passkey, a PID, a cookie, a 2FA
+# code or PIN, a session id) or a browser's user agent sent with a cookie.
+# None is allowed: the allowlist replaces them all, and the refusal stays.
+# scripts/tests/test_arr_anonymize.py checks this list against the
+# classes' recorded schema, so a field a new pin adds has to be reviewed.
+NATIVE_STRING_SETTINGS_REVIEWED = {
+    "username", "password", "passkey", "pid", "apiKey", "apikey", "rssKey", "cookie", "email",
+    "twoFactorAuthCode", "mamId", "aPIUser", "aPIKey", "pin", "user", "userAgent",
+}
 # Settings keys whose strings are kept (matched on the key's last part).
 PROWLARR_SAFE_STRINGS = {"apiPath", "definitionFile", "vipExpiration", "category", "name"}
 # Cardigann settings whose strings are kept, by definition: a select whose
