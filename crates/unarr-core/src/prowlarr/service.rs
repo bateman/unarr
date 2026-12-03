@@ -471,6 +471,7 @@ impl Service {
         proxy: Option<&str>,
     ) -> Result<Answer, FetchError> {
         self.wait_turn(url).await;
+        net::trace_request("GET", url);
         let started = Instant::now();
         let client = match proxy {
             Some(address) => self.proxied(address)?.0,
@@ -488,6 +489,7 @@ impl Service {
         }
         let response = request.send().await.map_err(|e| transport_error(&e, url))?;
         let status = response.status().as_u16();
+        let version = response.version();
         let header = |name: reqwest::header::HeaderName| {
             response
                 .headers()
@@ -503,10 +505,20 @@ impl Service {
                 crate::http::BodyError::Transport(e) => transport_error(&e, url),
                 other => FetchError::Unreadable(other.to_string()),
             })?;
+        let elapsed_ms = started.elapsed().as_millis() as i64;
+        net::trace_response(
+            "GET",
+            url,
+            status,
+            version,
+            content_type.as_deref(),
+            body.as_bytes(),
+            elapsed_ms,
+        );
         Ok(Answer {
             url: url.to_string(),
             status,
-            elapsed_ms: started.elapsed().as_millis() as i64,
+            elapsed_ms,
             content_type,
             retry_after,
             body,

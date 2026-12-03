@@ -20,7 +20,7 @@ use crate::prowlarr::cardigann::http::{
     self, cookie_header_to_pairs, name_value_add, Method, Request, Response,
 };
 use crate::prowlarr::cardigann::model::Definition;
-use crate::prowlarr::cardigann::{css, magnet};
+use crate::prowlarr::cardigann::{budget, css, magnet};
 use crate::prowlarr::definitions::Definitions;
 use crate::prowlarr::search::Criteria;
 use crate::store;
@@ -38,6 +38,53 @@ pub struct Captcha {
 
 fn engine_error(e: EngineError) -> FetchError {
     FetchError::Unreadable(e.message().to_string())
+}
+
+/// `HttpClient`'s timeout when the indexer sets none.
+const DEFAULT_TIMEOUT: StdDuration = StdDuration::from_secs(100);
+
+/// The time an indexer's request may take: its query timeout (2 to 600
+/// seconds), else `HttpClient`'s 100. A page's parsing gets as long.
+pub(crate) fn request_timeout(indexer: &NabIndexer) -> StdDuration {
+    indexer
+        .query_timeout
+        .filter(|t| *t > 0)
+        .map(|t| StdDuration::from_secs(t.clamp(2, 600) as u64))
+        .unwrap_or(DEFAULT_TIMEOUT)
+}
+
+/// What a step past the request's timeout fails with, worded as the
+/// original's `HttpClient` words its own.
+fn timed_out(timeout: StdDuration) -> FetchError {
+    FetchError::Timeout(format!(
+        "The request was canceled due to the configured HttpClient.Timeout of {} seconds elapsing.",
+        timeout.as_secs()
+    ))
+}
+
+/// A CPU-bound step of an indexer's request (a page's tree, its
+/// selectors, filters and templates), off the runtime's workers and
+/// under the request's timeout: the loops a page can lengthen stop at the
+/// deadline ([`budget`]), and the request waits no longer than it in any
+/// case, so a test or a search ends with a timeout as the original's does,
+/// whatever the site served.
+pub(crate) async fn bounded<T: Send + 'static>(
+    timeout: StdDuration,
+    f: impl FnOnce() -> T + Send + 'static,
+) -> Result<T, FetchError> {
+    let deadline = std::time::Instant::now() + timeout;
+    let step = tokio::task::spawn_blocking(move || {
+        budget::within(deadline, || {
+            let out = f();
+            (out, budget::passed())
+        })
+    });
+    // A little past the deadline: the step's own check comes first.
+    match tokio::time::timeout(timeout + StdDuration::from_secs(1), step).await {
+        Ok(Ok((out, false))) => Ok(out),
+        Ok(Ok((_, true))) | Err(_) => Err(timed_out(timeout)),
+        Ok(Err(e)) => Err(FetchError::Unreadable(format!("The parser failed: {e}"))),
+    }
 }
 
 impl Service {
@@ -290,8 +337,13 @@ impl Service {
         if let Some(t) = indexer.query_timeout.filter(|t| *t > 0) {
             request.timeout = Some(StdDuration::from_secs(t.clamp(2, 600) as u64));
         }
+        let timeout = request_timeout(indexer);
         let mut response = self.execute_with_retries(&request, &ctx).await?;
-        if engine.login_needed(&response) {
+        let needed = {
+            let (engine, response) = (engine.clone(), response.clone());
+            bounded(timeout, move || engine.login_needed(&response)).await?
+        };
+        if needed {
             tracing::trace!("Attempting to re-auth based on indexer search response");
             let cookies = self.cardigann_login(engine, indexer, now).await?;
             // `ModifyRequest`: the request's cookies are the login's.
@@ -331,18 +383,17 @@ impl Service {
         self.store_cookies(indexer.id, Some(&kept), Some(now + Duration::days(30)))
             .await;
         let answer = answer_of(&response);
-        // The parser walks a page the site chose, whose nesting can cost
-        // seconds: off the runtime's workers.
+        // The parser walks a page the site chose: off the runtime's
+        // workers, under the request's timeout.
         let parsed = {
             let engine = engine.clone();
             let search = search.clone();
-            let mut owned = std::mem::take(vars);
-            let (parsed, back) = tokio::task::spawn_blocking(move || {
+            let mut owned = vars.clone();
+            let (parsed, back) = bounded(timeout, move || {
                 let parsed = engine.parse(&response, &search, &mut owned);
                 (parsed, owned)
             })
-            .await
-            .map_err(|e| FetchError::Unreadable(format!("The parser failed: {e}")))?;
+            .await?;
             *vars = back;
             parsed
         };
@@ -420,7 +471,8 @@ impl Service {
                 }
                 r.set_header("Referer", Some(&site));
                 let response = self.execute_proxied(r, &ctx).await?;
-                self.check_login_error(engine, &response, login.error.as_deref())?;
+                self.check_login_error(engine, indexer, &response, login.error.as_deref())
+                    .await?;
                 response.cookies
             }
             "form" => self.form_login(engine, indexer, &login, &headers, &path).await?,
@@ -465,7 +517,8 @@ impl Service {
                 r.suppress_http_error = true;
                 r.set_header("Referer", Some(&site));
                 let response = self.execute_proxied(r, &ctx).await?;
-                self.check_login_error(engine, &response, login.error.as_deref())?;
+                self.check_login_error(engine, indexer, &response, login.error.as_deref())
+                    .await?;
                 response.cookies
             }
             other => {
@@ -478,10 +531,11 @@ impl Service {
         Ok(Some(cookies))
     }
 
-    /// `CheckForError`.
-    fn check_login_error(
+    /// `CheckForError`, under the request's timeout.
+    async fn check_login_error(
         &self,
         engine: &Engine,
+        indexer: &NabIndexer,
         response: &Response,
         errors: Option<&[crate::prowlarr::cardigann::model::ErrorBlock]>,
     ) -> Result<(), FetchError> {
@@ -491,26 +545,30 @@ impl Service {
                 AnswerError::UnexpectedStatus,
             ));
         }
-        let Some(errors) = errors else {
+        let Some(errors) = errors.map(<[_]>::to_vec) else {
             return Ok(());
         };
-        let mut doc = Document::parse_html(&response.content());
-        let top = doc.document_element().unwrap_or(doc.root());
-        for e in errors {
-            let selector = e.selector.as_deref().unwrap_or("");
-            let sel = css::Selector::parse(selector).map_err(FetchError::Unreadable)?;
-            if let Some(found) = css::query_selector(&doc, doc.root(), &sel) {
-                let mut message = doc.text_content(found);
-                if let Some(m) = &e.message {
-                    message = engine
-                        .handle_selector(m, &mut doc, top, None, true)
-                        .map_err(engine_error)?
-                        .unwrap_or_default();
+        let (engine, content) = (engine.clone(), response.content());
+        bounded(request_timeout(indexer), move || {
+            let mut doc = Document::parse_html(&content);
+            let top = doc.document_element().unwrap_or(doc.root());
+            for e in &errors {
+                let selector = e.selector.as_deref().unwrap_or("");
+                let sel = css::Selector::parse(selector).map_err(FetchError::Unreadable)?;
+                if let Some(found) = css::query_selector(&doc, doc.root(), &sel) {
+                    let mut message = doc.text_content(found);
+                    if let Some(m) = &e.message {
+                        message = engine
+                            .handle_selector(m, &mut doc, top, None, true)
+                            .map_err(engine_error)?
+                            .unwrap_or_default();
+                    }
+                    return Err(FetchError::Unreadable(format!("Error: {}", message.trim())));
                 }
-                return Err(FetchError::Unreadable(format!("Error: {}", message.trim())));
             }
-        }
-        Ok(())
+            Ok(())
+        })
+        .await?
     }
 
     /// `GetConfigurationForSetup`: the login page, its cookies, and the
@@ -601,93 +659,25 @@ impl Service {
         let ctx = Self::context(indexer, Self::rate_of(engine));
         let login_url = engine.resolve(path, None).map_err(engine_error)?;
         let (landing, mut cookies, _) = self.landing(engine, indexer, true).await?;
-        let config = |m: String| FetchError::Unreadable(m);
-        let mut doc = Document::parse_html(&landing.content());
-        let form_selector = login.form.clone().unwrap_or_else(|| "form".into());
-        let form_sel = css::Selector::parse(&form_selector).map_err(config)?;
-        let form = css::query_selector(&doc, doc.root(), &form_sel).ok_or_else(|| {
-            config(format!(
-                "Login failed: No form found on {login_url} using form selector {form_selector}"
-            ))
-        })?;
-        let input_sel = css::Selector::parse("input").map_err(config)?;
-        let mut submit = doc.attr(form, "action").unwrap_or("").to_string();
-        if let Some(p) = &login.submitpath {
-            submit = p.clone();
-        }
-        let mut pairs: Vec<(String, String)> = Vec::new();
-        let put = |pairs: &mut Vec<(String, String)>, k: String, v: String| match pairs
-            .iter_mut()
-            .find(|(n, _)| *n == k)
-        {
-            Some(slot) => slot.1 = v,
-            None => pairs.push((k, v)),
+        // The landing page's form, read under the request's timeout.
+        let plan = {
+            let (engine, login, login_url) = (engine.clone(), login.clone(), login_url.clone());
+            let content = landing.content();
+            bounded(request_timeout(indexer), move || {
+                form_plan(&engine, &login, &login_url, &content)
+            })
+            .await??
         };
-        for input in css::query_selector_all(&doc, form, &input_sel) {
-            let Some(name) = doc.attr(input, "name").map(str::to_string) else {
-                continue;
-            };
-            if doc.is_disabled(input) {
-                continue;
-            }
-            let kind = doc.input_type(input);
-            if (kind == "checkbox" || kind == "radio") && !doc.is_checked(input) {
-                continue;
-            }
-            let value = doc.attr(input, "value").unwrap_or("").to_string();
-            put(&mut pairs, name, value);
-        }
-        for (key, value) in login.inputs.iter().flatten() {
-            let value = engine
-                .apply(value.as_deref().unwrap_or(""), None, None)
-                .map_err(engine_error)?;
-            let mut name = key.clone();
-            if login.selectors {
-                let sel = css::Selector::parse(key).map_err(config)?;
-                let element = css::query_selector(&doc, doc.root(), &sel)
-                    .ok_or_else(|| config(format!("Login failed: No input found using selector {key}")))?;
-                name = doc.attr(element, "name").unwrap_or("").to_string();
-            }
-            put(&mut pairs, name, value);
-        }
-        let top = doc.document_element().unwrap_or(doc.root());
-        for (key, sel) in login.selectorinputs.iter().flatten() {
-            match engine.handle_selector(sel, &mut doc, top, None, !sel.optional) {
-                Ok(None) if sel.optional => {}
-                Ok(v) => put(&mut pairs, key.clone(), v.unwrap_or_default()),
-                Err(e) => {
-                    return Err(FetchError::Unreadable(format!(
-                        "Error while parsing selector input={key}, selector={}: {}",
-                        sel.selector.as_deref().unwrap_or(""),
-                        e.message()
-                    )))
-                }
-            }
-        }
-        let mut query: Vec<(String, String)> = Vec::new();
-        for (key, sel) in login.getselectorinputs.iter().flatten() {
-            match engine.handle_selector(sel, &mut doc, top, None, !sel.optional) {
-                Ok(None) if sel.optional => {}
-                Ok(v) => match query.iter_mut().find(|(n, _)| n == key) {
-                    Some(slot) => slot.1 = v.unwrap_or_default(),
-                    None => query.push((key.clone(), v.unwrap_or_default())),
-                },
-                Err(e) => {
-                    return Err(FetchError::Unreadable(format!(
-                        "Error while parsing get selector input={key}, selector={}: {}",
-                        sel.selector.as_deref().unwrap_or(""),
-                        e.message()
-                    )))
-                }
-            }
-        }
-        if !query.is_empty() {
-            submit.push('?');
-            submit.push_str(&http::query_string(&query, encoding_rs::UTF_8, "&"));
-        }
-        let submit_url = engine.resolve(&submit, Some(&login_url)).map_err(engine_error)?;
+        let FormPlan {
+            submit_url,
+            mut pairs,
+            simple_captcha,
+            captcha,
+            multipart,
+        } = plan;
+        let put = put_pair;
         // simpleCaptcha, solved as the original solves it.
-        if css::select_first(&doc, doc.root(), "script[src*=\"simpleCaptcha\"]").is_ok_and(|f| f.is_some()) {
+        if simple_captcha {
             let url = engine
                 .resolve("simpleCaptcha.php?numImages=1", None)
                 .map_err(engine_error)?;
@@ -708,20 +698,10 @@ impl Service {
             put(&mut pairs, "captchaSelection".into(), hash);
             put(&mut pairs, "submitme".into(), "X".into());
         }
-        if let Some(captcha) = &login.captcha {
-            if let Some(text) = engine.settings.text("CAPTCHA").filter(|t| !t.trim().is_empty()) {
-                let mut input = captcha.input.clone().unwrap_or_default();
-                if login.selectors {
-                    let sel = css::Selector::parse(&input).map_err(config)?;
-                    let element = css::query_selector(&doc, doc.root(), &sel).ok_or_else(|| {
-                        config(format!("Login failed: No captcha input found using {input}"))
-                    })?;
-                    input = doc.attr(element, "name").unwrap_or("").to_string();
-                }
-                put(&mut pairs, input, text);
-            }
+        if let Some((input, text)) = captcha {
+            put(&mut pairs, input, text);
         }
-        let multipart = doc.attr(form, "enctype") == Some("multipart/form-data");
+
         let mut r = Request::new(Method::Post, submit_url);
         r.encoding = engine.encoding;
         r.allow_auto_redirect = true;
@@ -750,7 +730,8 @@ impl Service {
         }
         let result = self.execute_proxied(r, &ctx).await?;
         cookies = result.cookies.clone();
-        self.check_login_error(engine, &result, login.error.as_deref())?;
+        self.check_login_error(engine, indexer, &result, login.error.as_deref())
+            .await?;
         Ok(cookies)
     }
 
@@ -1085,6 +1066,137 @@ fn download_error(e: FetchError) -> DownloadError {
     }
 }
 
+/// What the landing page of a `form` login gives the request that logs in.
+struct FormPlan {
+    submit_url: String,
+    pairs: Vec<(String, String)>,
+    /// A `simpleCaptcha` script on the page, solved as the original does.
+    simple_captcha: bool,
+    /// The captcha's input and the text the settings give it.
+    captcha: Option<(String, String)>,
+    multipart: bool,
+}
+
+/// A name's value set, in its first place.
+fn put_pair(pairs: &mut Vec<(String, String)>, k: String, v: String) {
+    match pairs.iter_mut().find(|(n, _)| *n == k) {
+        Some(slot) => slot.1 = v,
+        None => pairs.push((k, v)),
+    }
+}
+
+/// The form of a `form` login read from its landing page (`DoLogin`): the
+/// form's inputs, the definition's, its selector inputs, where it posts.
+fn form_plan(
+    engine: &Engine,
+    login: &crate::prowlarr::cardigann::model::Login,
+    login_url: &str,
+    content: &str,
+) -> Result<FormPlan, FetchError> {
+    let config = |m: String| FetchError::Unreadable(m);
+    let mut doc = Document::parse_html(content);
+    let form_selector = login.form.clone().unwrap_or_else(|| "form".into());
+    let form_sel = css::Selector::parse(&form_selector).map_err(config)?;
+    let form = css::query_selector(&doc, doc.root(), &form_sel).ok_or_else(|| {
+        config(format!(
+            "Login failed: No form found on {login_url} using form selector {form_selector}"
+        ))
+    })?;
+    let input_sel = css::Selector::parse("input").map_err(config)?;
+    let mut submit = doc.attr(form, "action").unwrap_or("").to_string();
+    if let Some(p) = &login.submitpath {
+        submit = p.clone();
+    }
+    let mut pairs: Vec<(String, String)> = Vec::new();
+    let put = put_pair;
+    for input in css::query_selector_all(&doc, form, &input_sel) {
+        let Some(name) = doc.attr(input, "name").map(str::to_string) else {
+            continue;
+        };
+        if doc.is_disabled(input) {
+            continue;
+        }
+        let kind = doc.input_type(input);
+        if (kind == "checkbox" || kind == "radio") && !doc.is_checked(input) {
+            continue;
+        }
+        let value = doc.attr(input, "value").unwrap_or("").to_string();
+        put(&mut pairs, name, value);
+    }
+    for (key, value) in login.inputs.iter().flatten() {
+        let value = engine
+            .apply(value.as_deref().unwrap_or(""), None, None)
+            .map_err(engine_error)?;
+        let mut name = key.clone();
+        if login.selectors {
+            let sel = css::Selector::parse(key).map_err(config)?;
+            let element = css::query_selector(&doc, doc.root(), &sel)
+                .ok_or_else(|| config(format!("Login failed: No input found using selector {key}")))?;
+            name = doc.attr(element, "name").unwrap_or("").to_string();
+        }
+        put(&mut pairs, name, value);
+    }
+    let top = doc.document_element().unwrap_or(doc.root());
+    for (key, sel) in login.selectorinputs.iter().flatten() {
+        match engine.handle_selector(sel, &mut doc, top, None, !sel.optional) {
+            Ok(None) if sel.optional => {}
+            Ok(v) => put(&mut pairs, key.clone(), v.unwrap_or_default()),
+            Err(e) => {
+                return Err(FetchError::Unreadable(format!(
+                    "Error while parsing selector input={key}, selector={}: {}",
+                    sel.selector.as_deref().unwrap_or(""),
+                    e.message()
+                )))
+            }
+        }
+    }
+    let mut query: Vec<(String, String)> = Vec::new();
+    for (key, sel) in login.getselectorinputs.iter().flatten() {
+        match engine.handle_selector(sel, &mut doc, top, None, !sel.optional) {
+            Ok(None) if sel.optional => {}
+            Ok(v) => match query.iter_mut().find(|(n, _)| n == key) {
+                Some(slot) => slot.1 = v.unwrap_or_default(),
+                None => query.push((key.clone(), v.unwrap_or_default())),
+            },
+            Err(e) => {
+                return Err(FetchError::Unreadable(format!(
+                    "Error while parsing get selector input={key}, selector={}: {}",
+                    sel.selector.as_deref().unwrap_or(""),
+                    e.message()
+                )))
+            }
+        }
+    }
+    if !query.is_empty() {
+        submit.push('?');
+        submit.push_str(&http::query_string(&query, encoding_rs::UTF_8, "&"));
+    }
+    let submit_url = engine.resolve(&submit, Some(login_url)).map_err(engine_error)?;
+    let simple_captcha =
+        css::select_first(&doc, doc.root(), "script[src*=\"simpleCaptcha\"]").is_ok_and(|f| f.is_some());
+    let mut captcha_pair = None;
+    if let Some(captcha) = &login.captcha {
+        if let Some(text) = engine.settings.text("CAPTCHA").filter(|t| !t.trim().is_empty()) {
+            let mut input = captcha.input.clone().unwrap_or_default();
+            if login.selectors {
+                let sel = css::Selector::parse(&input).map_err(config)?;
+                let element = css::query_selector(&doc, doc.root(), &sel)
+                    .ok_or_else(|| config(format!("Login failed: No captcha input found using {input}")))?;
+                input = doc.attr(element, "name").unwrap_or("").to_string();
+            }
+            captcha_pair = Some((input, text));
+        }
+    }
+    let multipart = doc.attr(form, "enctype") == Some("multipart/form-data");
+    Ok(FormPlan {
+        submit_url,
+        pairs,
+        simple_captcha,
+        captcha: captcha_pair,
+        multipart,
+    })
+}
+
 /// The privacy of a definition's `type`.
 pub fn privacy_of(kind: Option<&str>) -> &'static str {
     match kind {
@@ -1166,6 +1278,41 @@ mod tests {
             Default::default(),
             crate::prowlarr::cardigann::dates_now(),
         )
+    }
+
+    /// A step that would run for good stops at its deadline: the request
+    /// fails with the timeout and the thread is not left spinning.
+    #[tokio::test]
+    async fn a_step_past_its_deadline_times_out_and_stops() {
+        use std::sync::atomic::{AtomicBool, Ordering};
+        let stopped = Arc::new(AtomicBool::new(false));
+        let flag = stopped.clone();
+        let started = std::time::Instant::now();
+        let outcome = bounded(StdDuration::from_millis(200), move || {
+            while !budget::expired() {
+                std::hint::spin_loop();
+            }
+            flag.store(true, Ordering::SeqCst);
+        })
+        .await;
+        assert!(
+            matches!(&outcome, Err(FetchError::Timeout(m)) if m.contains("HttpClient.Timeout")),
+            "{outcome:?}"
+        );
+        assert!(started.elapsed() < StdDuration::from_secs(2));
+        assert!(stopped.load(Ordering::SeqCst), "the step's own loop ended");
+
+        // A step that ignores the deadline: the request still ends.
+        let started = std::time::Instant::now();
+        let outcome = bounded(StdDuration::from_millis(200), || {
+            std::thread::sleep(StdDuration::from_secs(3));
+        })
+        .await;
+        assert!(matches!(outcome, Err(FetchError::Timeout(_))));
+        assert!(started.elapsed() < StdDuration::from_secs(2));
+
+        // In time: its value.
+        assert_eq!(bounded(StdDuration::from_secs(5), || 7).await.unwrap(), 7);
     }
 
     #[test]

@@ -1,6 +1,7 @@
 //! The Cardigann engine (`Indexers/Definitions/Cardigann`): a definition
 //! run against a tracker, as Prowlarr 3.1.0 runs it.
 
+pub mod budget;
 pub mod css;
 pub mod dates;
 pub mod dom;

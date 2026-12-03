@@ -1298,6 +1298,9 @@ impl Engine {
                 }
             }
             for row in rows {
+                if super::budget::expired() {
+                    return Err(EngineError::Other(super::budget::EXPIRED.into()));
+                }
                 match self.parse_row(&mut doc, row, &fields, &rows_block, vars, search_url) {
                     Ok(Some(r)) => releases.push(r),
                     Ok(None) => {}
