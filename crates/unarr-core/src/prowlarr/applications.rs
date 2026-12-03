@@ -1655,7 +1655,9 @@ mod tests {
         // 1: an obsolete class, stored and not run; 2: runnable, not
         // handled; 3: deleted.
         let mappings = [mapping(1), mapping(2), mapping(3)];
-        let stale = stale_mappings(&mappings, &[1, 2], &[runnable.clone()], true, |_| false);
+        let stale = stale_mappings(&mappings, &[1, 2], std::slice::from_ref(&runnable), true, |_| {
+            false
+        });
         assert_eq!(stale, [(2, Stale::NoLongerHandled), (3, Stale::NoLongerDefined)]);
         let stale = stale_mappings(&mappings, &[1, 2], &[runnable], false, |_| false);
         assert_eq!(stale, [(3, Stale::NoLongerDefined)]);
