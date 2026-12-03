@@ -1,0 +1,6 @@
+{
+ "$from": "app-lidarr",
+ "$set": {
+  "syncLevel": "addOnly"
+ }
+}

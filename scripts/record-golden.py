@@ -16,6 +16,13 @@ number): the ``id`` the response recorded as ``name`` returned,
 for resources the application numbers itself (commands). ``sleep N`` lines
 pause the recording for the application's background work.
 
+``sql <name> <query>`` records the rows a query reads from the
+application's database (``--database``), a list of objects: what no answer
+shows, such as Prowlarr's mapping of its indexers to the applications'.
+``wait <path> <seconds>`` asks ``<path>`` (a command, by ``{id:name}``)
+until its ``status`` is ``completed``, ``failed`` or ``aborted``, for at most
+that long, and records nothing.
+
 ``mock <name> <METHOD> <path> [body-file]`` sends the request to the mock
 services (``--mock-url``, the ``scripts/mock-servarr.py`` the application is
 pointed at) instead of the application: to complete a download, or to read
@@ -275,6 +282,7 @@ def main():
         "(a stack that names a folder), it is written down as `/config`, so a recording carries "
         "no path of the machine that made it",
     )
+    ap.add_argument("--database", type=Path, help="the database `sql` lines read")
     args = ap.parse_args()
 
     # The data directory of the machine that records, written down as the
@@ -324,6 +332,37 @@ def main():
     for line in args.requests.read_text().splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
+            continue
+        if line.startswith("sql "):
+            import sqlite3
+            _, name, query = line.split(maxsplit=2)
+            position += 1
+            if args.database is None:
+                sys.exit(f"[golden] {line}: no --database")
+            conn = sqlite3.connect(f"file:{args.database}?mode=ro", uri=True)
+            conn.row_factory = sqlite3.Row
+            rows = [dict(r) for r in conn.execute(query)]
+            conn.close()
+            golden = {"request": {"method": "SQL", "path": query}, "status": 0, "body": rows,
+                      "recordedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+            (args.out / f"{name}.json").write_text(json.dumps(golden, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+            print(f"[golden] sql -> {name}.json ({len(rows)} rows)", file=sys.stderr)
+            count += 1
+            continue
+        if line.startswith("wait "):
+            _, wpath, seconds = line.split()
+            position += 1
+            wpath = substitute_ids(wpath, ids)
+            deadline = time.time() + float(seconds)
+            while time.time() < deadline:
+                req = urllib.request.Request(base + wpath, method="GET")
+                req.add_header("X-Api-Key", args.api_key)
+                with bare.open(req, timeout=60) as resp:
+                    state = json.loads(resp.read()).get("status")
+                if state in ("completed", "failed", "aborted"):
+                    break
+                time.sleep(0.5)
+            print(f"[golden] waited for {wpath}: {state}", file=sys.stderr)
             continue
         name, method, path, *rest = line.split(maxsplit=3) if not line.startswith("sleep ") else (line.split()[0], line.split()[1], "", [])
         position += 1

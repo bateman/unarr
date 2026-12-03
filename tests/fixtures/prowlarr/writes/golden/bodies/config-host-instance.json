@@ -1,0 +1,8 @@
+{
+ "$from": "config-host",
+ "$set": {
+  "instanceName": "Prowlarr (NAS)",
+  "historyCleanupDays": 60,
+  "backupRetention": 14
+ }
+}

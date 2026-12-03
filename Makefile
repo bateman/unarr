@@ -4,7 +4,7 @@ NAME  ?= unarr
 IMAGE ?= ghcr.io/bateman/unarr
 TAG   ?= dev
 
-.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives sonarr radarr prowlarr ui ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals route-percentiles test-scripts upstream-sonarr upstream-radarr bump-sonarr bump-radarr ui-smoke \
+.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr prowlarr ui ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals route-percentiles test-scripts upstream-sonarr upstream-radarr bump-sonarr bump-radarr ui-smoke \
 	upstream-plan-sonarr upstream-plan-radarr upstream-announce-sonarr upstream-announce-radarr \
 	upstream-assemble-sonarr upstream-assemble-radarr upstream-pr-sonarr upstream-pr-radarr \
 	upstream-apply-sonarr upstream-apply-radarr metadata-check metadata-check-issue
@@ -115,6 +115,14 @@ golden-prowlarr-natives: ## Re-record the goldens of one family of native indexe
 	@NATIVES_GROUP=$(GROUP) GOLDEN_SETUP=tests/fixtures/prowlarr/natives/setup.sh \
 		GOLDEN_REQUESTS=tests/fixtures/prowlarr/natives/$(GROUP)/golden/requests.txt \
 		GOLDEN_OUT=tests/fixtures/prowlarr/natives/$(GROUP)/golden SCHEMAS_OUT=.cache/prowlarr/natives-schemas scripts/prowlarr-fixture.sh golden
+
+golden-prowlarr-sync: ## Re-record tests/fixtures/prowlarr/sync/golden: the original Prowlarr syncing its indexers into the real Sonarr and Radarr (beside it, each on its fixture) and into the mock's Lidarr
+	@GOLDEN_APPS=1 GOLDEN_SETUP=tests/fixtures/prowlarr/sync/setup.sh GOLDEN_REQUESTS=tests/fixtures/prowlarr/sync/golden/requests.txt \
+		GOLDEN_OUT=tests/fixtures/prowlarr/sync/golden SCHEMAS_OUT=.cache/prowlarr/sync-schemas scripts/prowlarr-fixture.sh golden
+
+golden-prowlarr-writes: ## Re-record tests/fixtures/prowlarr/writes/golden: the remaining writes (tags, custom filters, config, download clients, notifications, indexer proxies, indexers of every kind) from the real Prowlarr
+	@GOLDEN_SETUP=tests/fixtures/prowlarr/writes/setup.sh GOLDEN_REQUESTS=tests/fixtures/prowlarr/writes/golden/requests.txt \
+		GOLDEN_OUT=tests/fixtures/prowlarr/writes/golden SCHEMAS_OUT=.cache/prowlarr/writes-schemas scripts/prowlarr-fixture.sh golden
 
 prowlarr: ## Run the real Prowlarr on a copy of the fixture, for manual comparison
 	@scripts/prowlarr-fixture.sh shell

@@ -1,0 +1,23 @@
+{
+  "body": [
+    {
+      "attemptedValue": "lidarr",
+      "errorCode": "PredicateValidator",
+      "errorMessage": "Should be unique",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "PropertyName": "Name",
+        "PropertyValue": "lidarr"
+      },
+      "propertyName": "Name",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T10:40:22Z",
+  "request": {
+    "body": "bodies/app-create-duplicate.json",
+    "method": "POST",
+    "path": "/api/v1/applications"
+  },
+  "status": 400
+}

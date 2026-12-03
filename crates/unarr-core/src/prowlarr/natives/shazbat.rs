@@ -282,14 +282,6 @@ impl Site for Shazbat {
             || (content.contains("fullredirect") && content.contains("login"))
     }
 
-    /// `ShazbatSettingsValidator`: a user name and a password, and a show
-    /// pages limit from 1 to 5 when one is set.
-    fn settings_valid(&self) -> bool {
-        !self.username.trim().is_empty()
-            && !self.password.trim().is_empty()
-            && self.show_pages.is_none_or(|n| (1..=5).contains(&n))
-    }
-
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         match state.answers {
             [] => {

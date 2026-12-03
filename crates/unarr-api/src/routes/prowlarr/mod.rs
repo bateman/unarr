@@ -4,17 +4,18 @@
 //! proxies, history and statistics).
 //!
 //! Milestone 5b adds the search, the served Newznab and Torznab and the
-//! indexer writes; the other writes answer 405 until their milestone (5e).
+//! indexer writes; 5e the other writes and the applications' sync.
 
 pub mod activity;
 pub mod indexer_writes;
 pub mod indexers;
 pub mod newznab;
+pub mod provider_writes;
 pub mod search;
 pub mod system;
 
 use axum::middleware::map_response;
-use axum::routing::{delete, get, post};
+use axum::routing::{delete, get, post, put};
 use axum::Router;
 
 use crate::http::through_mvc;
@@ -22,6 +23,35 @@ use crate::routes::{
     backup, catalog as shared_catalog, providers as shared_providers, system as shared_system,
 };
 use crate::state::AppState;
+
+/// A provider kind's routes: the reads of `indexers`, the writes of
+/// `provider_writes`.
+macro_rules! provider_routes {
+    ($base:literal, $list:ident, $schema:ident, $get:ident, $writes:ident) => {
+        Router::new()
+            .route($base, get(indexers::$list).post(provider_writes::$writes::create))
+            .route(concat!($base, "/schema"), get(indexers::$schema))
+            .route(concat!($base, "/test"), post(provider_writes::$writes::test))
+            .route(
+                concat!($base, "/testall"),
+                post(provider_writes::$writes::test_all),
+            )
+            .route(
+                concat!($base, "/action/{name}"),
+                post(provider_writes::$writes::action),
+            )
+            .route(
+                concat!($base, "/bulk"),
+                put(provider_writes::$writes::bulk_update).delete(provider_writes::$writes::bulk_delete),
+            )
+            .route(
+                concat!($base, "/{id}"),
+                get(indexers::$get)
+                    .put(provider_writes::$writes::update)
+                    .delete(provider_writes::$writes::delete),
+            )
+    };
+}
 
 /// Routes under `/api/v1`.
 pub fn api_router() -> Router<AppState> {
@@ -94,21 +124,45 @@ pub fn api_router() -> Router<AppState> {
         .route("/search/bulk", post(search::grab_bulk))
         .route("/indexerstatus", get(indexers::statuses))
         .route("/indexerstats", get(activity::indexer_stats))
-        .route("/indexerproxy", get(indexers::proxies))
-        .route("/indexerproxy/schema", get(indexers::proxy_schema))
-        .route("/indexerproxy/{id}", get(indexers::proxy))
-        .route("/applications", get(indexers::applications))
-        .route("/applications/schema", get(indexers::application_schema))
-        .route("/applications/{id}", get(indexers::application))
-        .route("/appprofile", get(system::app_profiles))
+        .merge(provider_routes!(
+            "/indexerproxy",
+            proxies,
+            proxy_schema,
+            proxy,
+            proxies
+        ))
+        .merge(provider_routes!(
+            "/applications",
+            applications,
+            application_schema,
+            application,
+            applications
+        ))
+        .route(
+            "/appprofile",
+            get(system::app_profiles).post(system::app_profile_create),
+        )
         .route("/appprofile/schema", get(system::app_profile_schema))
-        .route("/appprofile/{id}", get(system::app_profile))
-        .route("/downloadclient", get(indexers::download_clients))
-        .route("/downloadclient/schema", get(indexers::download_client_schema))
-        .route("/downloadclient/{id}", get(indexers::download_client))
-        .route("/notification", get(indexers::notifications))
-        .route("/notification/schema", get(indexers::notification_schema))
-        .route("/notification/{id}", get(indexers::notification))
+        .route(
+            "/appprofile/{id}",
+            get(system::app_profile)
+                .put(system::app_profile_update)
+                .delete(system::app_profile_delete),
+        )
+        .merge(provider_routes!(
+            "/downloadclient",
+            download_clients,
+            download_client_schema,
+            download_client,
+            download_clients
+        ))
+        .merge(provider_routes!(
+            "/notification",
+            notifications,
+            notification_schema,
+            notification,
+            notifications
+        ))
         .route("/history", get(activity::history))
         .route("/history/since", get(activity::history_since))
         .route("/history/indexer", get(activity::history_indexer))

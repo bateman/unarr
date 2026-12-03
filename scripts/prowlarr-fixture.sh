@@ -178,7 +178,7 @@ start_mock() {
         -keyout "$key" -out "$cert" 2>/dev/null || die "openssl could not make the mock's certificate"
     [ "${RECORD_METADATA:-0}" = 1 ] && record=(--record-metadata) && log "metadata fixtures missing from tests/fixtures/metadata are fetched from the real hosts"
     python3 -I "$REPO/scripts/mock-servarr.py" --listen "127.0.0.1:$MOCK_PORT" --fixtures "$REPO/tests/fixtures" --log "$logfile" \
-        --tls-cert "$cert" --tls-key "$key" "${record[@]}" 2>"$CACHE/mock.stderr.log" &
+        --tls-cert "$cert" --tls-key "$key" "${record[@]}" "${MOCK_APPS[@]}" 2>"$CACHE/mock.stderr.log" &
     MOCK_PID=$!
     for _ in $(seq 1 20); do
         if curl -fsS -o /dev/null "http://127.0.0.1:$MOCK_PORT/movies/newznab/api?t=caps&apikey=$API_KEY" 2>/dev/null; then
@@ -250,7 +250,61 @@ stop_prowlarr() {
     wait "$PROWLARR_PID" 2>/dev/null || true
     PROWLARR_PID=""
 }
-trap 'stop_prowlarr; stop_mock' EXIT
+
+# GOLDEN_APPS=1 (the sync suite, milestone 5e): the real Sonarr and Radarr
+# run beside the recording Prowlarr, each on a copy of its own fixture,
+# with the mock as their only way out too. Prowlarr reaches them as
+# `sonarr.test` and `radarr.test`, plain proxy requests the mock passes on
+# and keeps (`/mock/exchanges`); they reach Prowlarr back as
+# `prowlarr.test` (an indexer's test on save). `lidarr.test` is the mock's
+# Lidarr. The binaries are those `make ui` extracted (SONARR_CACHE and
+# RADARR_CACHE name another place).
+SONARR_APP_PORT="${SONARR_APP_PORT:-8989}"
+RADARR_APP_PORT="${RADARR_APP_PORT:-7878}"
+SONARR_CACHE="${SONARR_CACHE:-$REPO/.cache/sonarr}"
+RADARR_CACHE="${RADARR_CACHE:-$REPO/.cache/radarr}"
+MOCK_APPS=()
+APP_PIDS=()
+if [ "${GOLDEN_APPS:-0}" = 1 ]; then
+    MOCK_APPS=(--forward "sonarr.test=127.0.0.1:$SONARR_APP_PORT" --forward "radarr.test=127.0.0.1:$RADARR_APP_PORT"
+        --forward "prowlarr.test=127.0.0.1:$PROWLARR_PORT" --forward-quiet prowlarr.test --lidarr lidarr.test)
+fi
+
+start_app() {
+    local name="$1" binary="$2" port="$3" data="$CACHE/golden-$1"
+    [ -x "$binary" ] || die "no $binary: run 'make ui' (without UNARR_NO_ORIGINAL) first"
+    rm -rf "$data"
+    mkdir -p "$data"
+    cp "$REPO/tests/fixtures/$name/$name.db" "$REPO/tests/fixtures/$name/config.xml" "$data/"
+    sed -i "s|<Port>[0-9]*</Port>|<Port>$port</Port>|" "$data/config.xml"
+    python3 -I -c "import sqlite3,sys,datetime; c=sqlite3.connect(sys.argv[1]); c.execute('update ScheduledTasks set LastExecution=?', (datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M:%SZ'),)); c.commit(); c.close()" "$data/$name.db"
+    log "starting the real $name on port $port, data dir $data"
+    env -u ALL_PROXY -u all_proxy -u https_proxy -u http_proxy -u no_proxy -u SSL_CERT_DIR \
+        HTTPS_PROXY="http://127.0.0.1:$MOCK_PORT" HTTP_PROXY="http://127.0.0.1:$MOCK_PORT" \
+        NO_PROXY="localhost,127.0.0.1,::1,.invalid" SSL_CERT_FILE="$CACHE/mock-tls.crt" \
+        "$binary" -nobrowser -data="$data" >"$data/$name.stdout.log" 2>&1 &
+    APP_PIDS+=($!)
+    for _ in $(seq 1 120); do
+        if curl -fsS -o /dev/null -H "X-Api-Key: $API_KEY" "http://127.0.0.1:$port/api/v3/system/status" 2>/dev/null; then
+            log "$name is up"
+            return
+        fi
+        sleep 1
+    done
+    die "$name did not come up, see $data/$name.stdout.log"
+}
+
+stop_apps() {
+    local pid
+    for pid in "${APP_PIDS[@]}"; do
+        kill -TERM "$pid" 2>/dev/null || true
+    done
+    for pid in "${APP_PIDS[@]}"; do
+        wait "$pid" 2>/dev/null || true
+    done
+    APP_PIDS=()
+}
+trap 'stop_prowlarr; stop_apps; stop_mock' EXIT
 
 # A config.xml for an empty data folder: the fixture's API key, forms
 # authentication off, so that `shell` works before the fixture is there.
@@ -313,17 +367,22 @@ cmd_golden() {
     [ "$HAVE_ICU" = 1 ] || die "libicu is needed to record: without it Prowlarr sorts and names things differently"
     start_mock
     MOCK_IS_PROXY=1
+    if [ "${GOLDEN_APPS:-0}" = 1 ]; then
+        start_app sonarr "$SONARR_CACHE/Sonarr/Sonarr" "$SONARR_APP_PORT"
+        start_app radarr "$RADARR_CACHE/Radarr/Radarr" "$RADARR_APP_PORT"
+    fi
     start_on_fixture_copy
     local requests="${GOLDEN_REQUESTS:-$GOLDEN_DIR/requests.txt}" out="${GOLDEN_OUT:-$GOLDEN_DIR}"
     mkdir -p "$out"
     python3 -I "$REPO/scripts/record-golden.py" \
         --base-url "http://127.0.0.1:$PROWLARR_PORT" --api-key "$API_KEY" --mock-url "http://127.0.0.1:$MOCK_PORT" \
         --requests "$requests" --out "$out" --login unarr:fixture --signalr \
-        --data-dir "$CACHE/golden-data"
+        --data-dir "$CACHE/golden-data" --database "$CACHE/golden-data/prowlarr.db"
     if [ -n "${SCHEMAS_OUT:-}" ] || [ "$out" = "$GOLDEN_DIR" ]; then
         record_schemas
     fi
     stop_prowlarr
+    stop_apps
     stop_mock
     report_refused
     log "golden files written to $out"

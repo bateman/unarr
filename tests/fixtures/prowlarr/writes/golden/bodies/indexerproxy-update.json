@@ -1,0 +1,6 @@
+{
+ "$from": "indexerproxy-create-http",
+ "$set": {
+  "name": "Squid two"
+ }
+}

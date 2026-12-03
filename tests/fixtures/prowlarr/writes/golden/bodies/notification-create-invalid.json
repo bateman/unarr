@@ -1,0 +1,75 @@
+{
+ "configContract": "WebhookSettings",
+ "fields": [
+  {
+   "advanced": false,
+   "isFloat": false,
+   "label": "Url",
+   "name": "url",
+   "order": 0,
+   "privacy": "normal",
+   "type": "url",
+   "value": "not a url"
+  },
+  {
+   "advanced": false,
+   "helpText": "Which HTTP method to use submit to the Webservice",
+   "isFloat": false,
+   "label": "Method",
+   "name": "method",
+   "order": 1,
+   "privacy": "normal",
+   "selectOptions": [
+    {
+     "hint": "(1)",
+     "name": "POST",
+     "order": 1,
+     "value": 1
+    },
+    {
+     "hint": "(2)",
+     "name": "PUT",
+     "order": 2,
+     "value": 2
+    }
+   ],
+   "type": "select",
+   "value": 1
+  },
+  {
+   "advanced": false,
+   "helpText": "Username",
+   "isFloat": false,
+   "label": "Username",
+   "name": "username",
+   "order": 2,
+   "privacy": "userName",
+   "type": "textbox"
+  },
+  {
+   "advanced": false,
+   "helpText": "Password",
+   "isFloat": false,
+   "label": "Password",
+   "name": "password",
+   "order": 3,
+   "privacy": "password",
+   "type": "password"
+  }
+ ],
+ "implementation": "Webhook",
+ "implementationName": "Webhook",
+ "includeHealthWarnings": true,
+ "includeManualGrabs": false,
+ "infoLink": "https://wiki.servarr.com/prowlarr/supported#webhook",
+ "name": "Hook",
+ "onApplicationUpdate": true,
+ "onGrab": true,
+ "onHealthIssue": true,
+ "onHealthRestored": true,
+ "supportsOnApplicationUpdate": true,
+ "supportsOnGrab": true,
+ "supportsOnHealthIssue": true,
+ "supportsOnHealthRestored": true,
+ "tags": []
+}

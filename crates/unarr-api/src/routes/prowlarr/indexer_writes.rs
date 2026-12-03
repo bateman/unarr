@@ -223,26 +223,8 @@ fn validate_definition(p: &Provider, include_warnings: bool) -> ApiResult<()> {
             "Redirect must be enabled for Usenet indexers",
         )]));
     }
-    let torznab = indexer.protocol == unarr_core::prowlarr::release::Protocol::Torrent;
-    // The settings' own rules: Newznab's and Torznab's; the other classes'
-    // validators are not ported (their indexers are read and tested).
-    let mut failures = if matches!(p.implementation.as_str(), "Newznab" | "Torznab") {
-        unarr_core::indexers::NewznabSettings::from_value(&p.settings).validate(torznab)
-    } else {
-        Vec::new()
-    };
-    // `IndexerCommonSettingsValidator`: a limit, when set, above zero.
-    for (key, property) in [
-        ("queryLimit", "BaseSettings.QueryLimit"),
-        ("grabLimit", "BaseSettings.GrabLimit"),
-    ] {
-        let value = &p.settings["baseSettings"][key];
-        if value.as_i64().is_some_and(|v| v <= 0) {
-            let mut f = ValidationFailure::greater_than(property, value.clone(), 0);
-            f.error_message = "Should be greater than zero".into();
-            failures.push(f);
-        }
-    }
+    // The settings' own rules (`*SettingsValidator`).
+    let failures = unarr_core::prowlarr::validators::validate(p);
     verify(failures, include_warnings)
 }
 
@@ -317,6 +299,11 @@ pub async fn create(State(state): State<AppState>, request: Request) -> ApiResul
     state.prowlarr().clear_capabilities();
     let resource = resource(&state, id).await?;
     broadcast(&state, "updated", resource.clone());
+    // `ProviderAddedEvent<IIndexer>`: the applications get it.
+    let now = state.now();
+    state
+        .applications()
+        .spawn(move |a| async move { a.indexer_added(id, now).await });
     Ok((StatusCode::CREATED, Json(resource)).into_response())
 }
 
@@ -348,10 +335,18 @@ pub async fn update(
     state.prowlarr().clear_capabilities();
     let resource = resource(&state, id).await?;
     broadcast(&state, "updated", resource.clone());
+    // `ProviderUpdatedEvent<IIndexer>`: the applications at full sync.
+    let now = state.now();
+    state
+        .applications()
+        .spawn(move |a| async move { a.indexer_updated(id, now).await });
     Ok((StatusCode::ACCEPTED, Json(resource)).into_response())
 }
 
-async fn delete_ids(state: &AppState, ids: Vec<i64>) -> ApiResult<()> {
+/// `Delete(id)` raises `ProviderDeletedEvent`, which removes the indexer
+/// from the applications; `Delete(ids)` raises the bulk event, which the
+/// sync does not handle (the next scheduled sync removes them).
+async fn delete_ids(state: &AppState, ids: Vec<i64>, event: bool) -> ApiResult<()> {
     let deleted = ids.clone();
     state
         .db()
@@ -366,13 +361,19 @@ async fn delete_ids(state: &AppState, ids: Vec<i64>) -> ApiResult<()> {
         .await?;
     for id in ids {
         broadcast(state, "deleted", json!({ "id": id }));
+        if event {
+            let now = state.now();
+            state
+                .applications()
+                .spawn(move |a| async move { a.indexer_deleted(id, now).await });
+        }
     }
     Ok(())
 }
 
 /// `DELETE /indexer/{id}`: `{}`, whether it was there or not.
 pub async fn delete(State(state): State<AppState>, Path(id): Path<i64>) -> ApiResult<Json<Value>> {
-    delete_ids(&state, vec![id]).await?;
+    delete_ids(&state, vec![id], true).await?;
     Ok(Json(json!({})))
 }
 
@@ -383,7 +384,7 @@ pub async fn bulk_delete(State(state): State<AppState>, request: Request) -> Api
         .as_array()
         .map(|a| a.iter().filter_map(Value::as_i64).collect())
         .unwrap_or_default();
-    delete_ids(&state, ids).await?;
+    delete_ids(&state, ids, false).await?;
     Ok(Json(json!({})))
 }
 
@@ -461,6 +462,12 @@ pub async fn bulk_update(State(state): State<AppState>, request: Request) -> Api
             Ok(())
         })
         .await?;
+    // `ProviderBulkUpdatedEvent<IIndexer>`.
+    let now = state.now();
+    let bulk = ids.clone();
+    state
+        .applications()
+        .spawn(move |a| async move { a.indexers_bulk_updated(&bulk, now).await });
     let mut out = Vec::new();
     for p in updated {
         let mut r = resource(&state, p.id).await?;

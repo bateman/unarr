@@ -295,6 +295,15 @@ pub struct Service {
     /// engine (`GetCachedDefinition`), until the next update.
     definitions: RwLock<Option<Arc<super::definitions::Definitions>>>,
     parsed: Mutex<HashMap<String, Arc<super::cardigann::model::Definition>>>,
+    /// Settings > General's handle, whose certificate checks the clients
+    /// of an indexer proxy follow.
+    outbound: RwLock<Option<crate::outbound::Handle>>,
+    /// The clients of each HTTP or SOCKS indexer proxy, by its address:
+    /// one that follows redirects and one that does not.
+    proxied: Mutex<HashMap<String, (reqwest::Client, reqwest::Client)>>,
+    /// `.invalid` hosts the tests' mock answers all the same, as the
+    /// recording's mock did (it was the original's proxy for them).
+    routed_invalid: RwLock<Vec<String>>,
 }
 
 impl Service {
@@ -312,7 +321,52 @@ impl Service {
             solver_agents: Mutex::new(HashMap::new()),
             definitions: RwLock::new(None),
             parsed: Mutex::new(HashMap::new()),
+            outbound: RwLock::new(None),
+            proxied: Mutex::new(HashMap::new()),
+            routed_invalid: RwLock::new(Vec::new()),
         }
+    }
+
+    /// An `.invalid` host the tests' mock answers (see `set_upstream`).
+    pub fn route_invalid_host(&self, host: &str) {
+        self.routed_invalid.write().recover().push(host.to_string());
+    }
+
+    /// Settings > General's handle (the certificate checks).
+    pub fn set_outbound(&self, outbound: crate::outbound::Handle) {
+        *self.outbound.write().recover() = Some(outbound);
+        self.proxies_changed();
+    }
+
+    /// An indexer proxy was saved or deleted: its clients are made anew.
+    pub fn proxies_changed(&self) {
+        self.proxied.lock().recover().clear();
+    }
+
+    /// The clients of an HTTP or SOCKS proxy, made on first use.
+    pub(crate) fn proxied(&self, address: &str) -> Result<(reqwest::Client, reqwest::Client), FetchError> {
+        if let Some(c) = self.proxied.lock().recover().get(address) {
+            return Ok(c.clone());
+        }
+        let outbound = self.outbound.read().recover().clone().unwrap_or_default();
+        let clients = crate::http::proxied_clients(&outbound, crate::Personality::Prowlarr, address)
+            .map_err(|e| FetchError::Transport(format!("Invalid proxy: {e}")))?;
+        self.proxied
+            .lock()
+            .recover()
+            .insert(address.to_string(), clients.clone());
+        Ok(clients)
+    }
+
+    /// The HTTP or SOCKS proxy of a Newznab or Torznab indexer's tags,
+    /// the first that shares one (`GetProxies`).
+    pub(crate) async fn nab_proxy(&self, indexer: &NabIndexer) -> Result<Option<String>, FetchError> {
+        let ctx = ProxyContext {
+            indexer_id: indexer.id,
+            tags: indexer.tags.clone(),
+            rate_limit: StdDuration::ZERO,
+        };
+        Ok(self.proxies_for(&ctx).await?.0)
     }
 
     /// The tests' mock answers for every indexer host
@@ -336,7 +390,12 @@ impl Service {
             return url.to_string();
         };
         let host = parsed.host_str().unwrap_or("");
-        if host == "127.0.0.1" || host == "localhost" || host == "::1" || host.ends_with(".invalid") {
+        let routed = self.routed_invalid.read().recover().iter().any(|h| h == host);
+        if host == "127.0.0.1"
+            || host == "localhost"
+            || host == "::1"
+            || (host.ends_with(".invalid") && !routed)
+        {
             return url.to_string();
         }
         let rest = url
@@ -393,10 +452,15 @@ impl Service {
         url: &str,
         timeout: Option<StdDuration>,
         accept_rss: bool,
+        proxy: Option<&str>,
     ) -> Result<Answer, FetchError> {
         self.wait_turn(url).await;
         let started = Instant::now();
-        let mut request = self.http.get(self.target(url));
+        let client = match proxy {
+            Some(address) => self.proxied(address)?.0,
+            None => self.http.clone(),
+        };
+        let mut request = client.get(self.target(url));
         if accept_rss {
             request = request.header(
                 reqwest::header::ACCEPT,
@@ -452,7 +516,10 @@ impl Service {
                 return Ok(caps.clone());
             }
         }
-        let answer = self.get(&indexer.settings.caps_url(), None, true).await?;
+        let proxy = self.nab_proxy(indexer).await?;
+        let answer = self
+            .get(&indexer.settings.caps_url(), None, true, proxy.as_deref())
+            .await?;
         if answer.status >= 400 {
             return Err(FetchError::Answered(
                 Box::new(answer),
@@ -561,7 +628,8 @@ impl Service {
         timeout: Option<StdDuration>,
     ) -> Result<(Answer, Vec<Release>), FetchError> {
         let interval = *self.rate_limit.read().recover();
-        let mut answer = self.get(url, timeout, true).await?;
+        let proxy = self.nab_proxy(indexer).await?;
+        let mut answer = self.get(url, timeout, true, proxy.as_deref()).await?;
         // Two more tries on a server error or a time-out, the delay
         // growing from the rate limit.
         for attempt in 0..2u32 {
@@ -569,7 +637,7 @@ impl Service {
                 break;
             }
             tokio::time::sleep(interval * 2u32.pow(attempt)).await;
-            answer = self.get(url, timeout, true).await?;
+            answer = self.get(url, timeout, true, proxy.as_deref()).await?;
         }
         if answer.status == 429 {
             return Err(FetchError::Answered(
@@ -880,16 +948,12 @@ impl Service {
                 ));
             }
         }
-        // Only Newznab and Torznab are searched until the definitions
-        // engine and the native indexers come.
-        // `ProviderFactory.Active()`: a native indexer whose settings do
-        // not validate is left out.
+        // `ProviderFactory.Active()`: an indexer whose settings do not
+        // validate is left out.
         let nab: Vec<NabIndexer> = chosen
             .iter()
+            .filter(|p| super::validators::settings_valid(p))
             .filter_map(|p| NabIndexer::from_provider(p))
-            .filter(|i| {
-                i.engine != IndexerEngine::Native || Self::native_site(i).is_some_and(|s| s.settings_valid())
-            })
             .collect();
         let mut searched = Vec::new();
         for indexer in nab {
@@ -1042,10 +1106,18 @@ impl Service {
         let started = Instant::now();
         let mut url = link.to_string();
         let mut chain = vec![url.clone()];
+        let client = match self.nab_proxy(indexer).await {
+            Ok(Some(address)) => {
+                self.proxied(&address)
+                    .map_err(|e| DownloadError::Failed(e.message()))?
+                    .1
+            }
+            Ok(None) => self.no_redirect.clone(),
+            Err(e) => return Err(DownloadError::Failed(e.message())),
+        };
         loop {
             self.wait_turn(&url).await;
-            let response = self
-                .no_redirect
+            let response = client
                 .get(self.target(&url))
                 .send()
                 .await

@@ -1,0 +1,6 @@
+{
+ "$from": "downloadclient-create",
+ "$set": {
+  "priority": 3
+ }
+}

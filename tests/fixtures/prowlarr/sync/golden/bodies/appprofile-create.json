@@ -1,0 +1,7 @@
+{
+ "name": "RSS only",
+ "enableRss": true,
+ "enableAutomaticSearch": false,
+ "enableInteractiveSearch": false,
+ "minimumSeeders": 3
+}

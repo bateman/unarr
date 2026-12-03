@@ -1,0 +1,8 @@
+{
+ "$from": "config-ui",
+ "$set": {
+  "firstDayOfWeek": 1,
+  "timeFormat": "HH:mm",
+  "uiLanguage": "en"
+ }
+}

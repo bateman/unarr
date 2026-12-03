@@ -286,6 +286,12 @@ pub enum CommandBody {
     /// Prowlarr's `IndexerDefinitionUpdateCommand`: the definitions
     /// fetched from the Servarr server.
     IndexerDefinitionUpdate,
+    /// Prowlarr's `ApplicationIndexerSyncCommand`: the indexers pushed to
+    /// the applications; `force_sync` sends an update even when nothing
+    /// changed.
+    ApplicationIndexerSync {
+        force_sync: bool,
+    },
     ApplicationUpdateCheck {
         install_major_update: bool,
     },
@@ -455,6 +461,10 @@ const NAMES: &[(&str, &str)] = &[
     (
         "IndexerDefinitionUpdate",
         "NzbDrone.Core.IndexerVersions.IndexerDefinitionUpdateCommand",
+    ),
+    (
+        "ApplicationIndexerSync",
+        "NzbDrone.Core.Applications.ApplicationIndexerSyncCommand",
     ),
     (
         "ApplicationUpdateCheck",
@@ -764,6 +774,7 @@ impl CommandBody {
                     | CommandBody::Housekeeping
                     | CommandBody::CleanUpHistory
                     | CommandBody::IndexerDefinitionUpdate
+                    | CommandBody::ApplicationIndexerSync { .. }
                     | CommandBody::Backup { .. }
                     | CommandBody::ClearLog
                     | CommandBody::DeleteLogFiles
@@ -775,7 +786,9 @@ impl CommandBody {
                 !movies
                     && !matches!(
                         self,
-                        CommandBody::CleanUpHistory | CommandBody::IndexerDefinitionUpdate
+                        CommandBody::CleanUpHistory
+                            | CommandBody::IndexerDefinitionUpdate
+                            | CommandBody::ApplicationIndexerSync { .. }
                     )
             }
         }
@@ -900,6 +913,9 @@ impl CommandBody {
             "Housekeeping" => CommandBody::Housekeeping,
             "CleanUpHistory" => CommandBody::CleanUpHistory,
             "IndexerDefinitionUpdate" => CommandBody::IndexerDefinitionUpdate,
+            "ApplicationIndexerSync" => CommandBody::ApplicationIndexerSync {
+                force_sync: body["forceSync"].as_bool().unwrap_or(false),
+            },
             "ApplicationUpdateCheck" => CommandBody::ApplicationUpdateCheck {
                 install_major_update: body["installMajorUpdate"].as_bool().unwrap_or(false),
             },
@@ -1009,6 +1025,7 @@ impl CommandBody {
             CommandBody::Housekeeping => "Housekeeping",
             CommandBody::CleanUpHistory => "CleanUpHistory",
             CommandBody::IndexerDefinitionUpdate => "IndexerDefinitionUpdate",
+            CommandBody::ApplicationIndexerSync { .. } => "ApplicationIndexerSync",
             CommandBody::ApplicationUpdateCheck { .. } => "ApplicationUpdateCheck",
             CommandBody::UpdateSceneMapping => "UpdateSceneMapping",
             CommandBody::CleanUpRecycleBin => "CleanUpRecycleBin",
@@ -1139,7 +1156,8 @@ impl CommandBody {
         match self {
             CommandBody::RefreshSeries { .. }
             | CommandBody::RefreshMovie { .. }
-            | CommandBody::RefreshCollections { .. } => Some("Completed"),
+            | CommandBody::RefreshCollections { .. }
+            | CommandBody::ApplicationIndexerSync { .. } => Some("Completed"),
             _ => None,
         }
     }
@@ -1235,6 +1253,9 @@ impl CommandBody {
             }
             CommandBody::ApplicationUpdateCheck { install_major_update } => {
                 m.insert("installMajorUpdate".into(), json!(install_major_update));
+            }
+            CommandBody::ApplicationIndexerSync { force_sync } => {
+                m.insert("forceSync".into(), json!(force_sync));
             }
             CommandBody::ImportListSync {
                 definition_id: Some(id),

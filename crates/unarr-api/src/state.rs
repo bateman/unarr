@@ -166,6 +166,8 @@ struct Inner {
     prowlarr: OnceLock<crate::prowlarr::Catalogue>,
     /// Prowlarr's search, served protocol and grabs, made on first use.
     prowlarr_service: OnceLock<Arc<unarr_core::prowlarr::service::Service>>,
+    /// Prowlarr's applications' sync, made on first use.
+    applications: OnceLock<Arc<unarr_core::prowlarr::applications::Applications>>,
     /// `ReleasePushController.PushLock`: one push decided and processed
     /// at a time, so two pushes of one episode do not both grab.
     push_lock: tokio::sync::Mutex<()>,
@@ -218,6 +220,18 @@ impl AppState {
             ));
             service.set_definitions(self.prowlarr_definitions().definitions());
             service
+        })
+    }
+
+    /// Prowlarr's applications and their sync.
+    pub fn applications(&self) -> &Arc<unarr_core::prowlarr::applications::Applications> {
+        self.0.applications.get_or_init(|| {
+            Arc::new(unarr_core::prowlarr::applications::Applications::new(
+                self.0.db.clone(),
+                self.0.http.client.clone(),
+                self.prowlarr().clone(),
+                self.settings().host.api_key.clone(),
+            ))
         })
     }
 
@@ -286,6 +300,7 @@ impl AppState {
             commands: OnceLock::new(),
             prowlarr: OnceLock::new(),
             prowlarr_service: OnceLock::new(),
+            applications: OnceLock::new(),
             push_lock: tokio::sync::Mutex::new(()),
             auth_cookie: std::sync::OnceLock::new(),
             url_base: std::sync::OnceLock::new(),
@@ -347,6 +362,7 @@ impl AppState {
                 http: self.http().client.clone(),
                 updated: Arc::new(move || service.clear_definitions()),
             });
+            runtime.set_applications(self.applications().clone());
         }
         runtime.start();
         let mut events = runtime.subscribe();
@@ -758,7 +774,19 @@ impl AppState {
 
     /// Install new host settings (a saved `config/host`).
     pub fn set_settings(&self, settings: Settings) {
+        let key = settings.host.api_key.clone();
+        let changed = self.settings().host.api_key != key;
         *self.0.settings.write().recover() = Arc::new(settings);
+        // `ApiKeyChangedEvent`: every application's indexers carry the key.
+        if changed && self.personality() == Personality::Prowlarr {
+            if let Some(applications) = self.0.applications.get() {
+                applications.set_api_key(key.clone());
+                if tokio::runtime::Handle::try_current().is_ok() {
+                    let now = self.now();
+                    applications.spawn(move |a| async move { a.api_key_changed(key, now).await });
+                }
+            }
+        }
     }
 
     pub fn runtime(&self) -> &RuntimeInfo {

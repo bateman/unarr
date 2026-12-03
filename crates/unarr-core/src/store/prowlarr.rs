@@ -403,6 +403,43 @@ pub fn get_app_sync_profile(conn: &Connection, id: i64) -> anyhow::Result<Option
         .optional()?)
 }
 
+/// A new app profile: its id.
+pub fn add_app_sync_profile(conn: &Connection, p: &AppSyncProfile) -> anyhow::Result<i64> {
+    conn.execute(
+        "INSERT INTO app_sync_profiles (name, enable_rss, enable_interactive_search,
+            enable_automatic_search, minimum_seeders) VALUES (?1, ?2, ?3, ?4, ?5)",
+        params![
+            p.name,
+            p.enable_rss,
+            p.enable_interactive_search,
+            p.enable_automatic_search,
+            p.minimum_seeders
+        ],
+    )?;
+    Ok(conn.last_insert_rowid())
+}
+
+pub fn update_app_sync_profile(conn: &Connection, p: &AppSyncProfile) -> anyhow::Result<()> {
+    conn.execute(
+        "UPDATE app_sync_profiles SET name = ?2, enable_rss = ?3, enable_interactive_search = ?4,
+            enable_automatic_search = ?5, minimum_seeders = ?6 WHERE id = ?1",
+        params![
+            p.id,
+            p.name,
+            p.enable_rss,
+            p.enable_interactive_search,
+            p.enable_automatic_search,
+            p.minimum_seeders
+        ],
+    )?;
+    Ok(())
+}
+
+pub fn delete_app_sync_profile(conn: &Connection, id: i64) -> anyhow::Result<()> {
+    conn.execute("DELETE FROM app_sync_profiles WHERE id = ?1", [id])?;
+    Ok(())
+}
+
 /// What Prowlarr puts in an empty database (`AppSyncProfileService`'s
 /// start): the "Standard" profile, every search allowed.
 pub fn ensure_default_app_sync_profile(conn: &Connection) -> anyhow::Result<()> {
@@ -456,6 +493,44 @@ pub fn list_indexer_mappings(conn: &Connection) -> anyhow::Result<Vec<IndexerMap
         })
     })?;
     Ok(rows.collect::<Result<Vec<_>, _>>()?)
+}
+
+/// `GetMappingsForApp`: an application's mappings, in the table's order.
+pub fn indexer_mappings_of_app(conn: &Connection, app_id: i64) -> anyhow::Result<Vec<IndexerMapping>> {
+    Ok(list_indexer_mappings(conn)?
+        .into_iter()
+        .filter(|m| m.app_id == app_id)
+        .collect())
+}
+
+/// `AppIndexerMapService.Insert`: the new mapping's id.
+pub fn add_indexer_mapping(
+    conn: &Connection,
+    app_id: i64,
+    indexer_id: i64,
+    remote_indexer_id: i64,
+    remote_indexer_name: Option<&str>,
+) -> anyhow::Result<i64> {
+    conn.execute(
+        "INSERT INTO application_indexer_mapping (indexer_id, app_id, remote_indexer_id, remote_indexer_name)
+         VALUES (?1, ?2, ?3, ?4)",
+        params![indexer_id, app_id, remote_indexer_id, remote_indexer_name],
+    )?;
+    Ok(conn.last_insert_rowid())
+}
+
+pub fn delete_indexer_mapping(conn: &Connection, id: i64) -> anyhow::Result<()> {
+    conn.execute("DELETE FROM application_indexer_mapping WHERE id = ?1", [id])?;
+    Ok(())
+}
+
+/// `DeleteAllForApp`: an application deleted takes its mappings along.
+pub fn delete_indexer_mappings_of_app(conn: &Connection, app_id: i64) -> anyhow::Result<()> {
+    conn.execute(
+        "DELETE FROM application_indexer_mapping WHERE app_id = ?1",
+        [app_id],
+    )?;
+    Ok(())
 }
 
 /// `IndexerDefinitionVersion`: the version of a definition fetched last.

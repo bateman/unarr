@@ -1,0 +1,7 @@
+{
+ "$from": "config-development",
+ "$set": {
+  "logIndexerResponse": true,
+  "consoleLogLevel": "info"
+ }
+}

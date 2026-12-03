@@ -41,6 +41,9 @@ pub struct Request {
     /// subdomains, a redirect elsewhere included (a deliberate difference,
     /// DESIGN.md section 25). `None` sends them anywhere, as the original.
     pub cookie_scope: Option<String>,
+    /// The HTTP or SOCKS indexer proxy the request goes through, by its
+    /// address (`HttpProxySettings`); `None` for Settings > General's.
+    pub proxy: Option<String>,
 }
 
 impl Request {
@@ -57,6 +60,7 @@ impl Request {
             encoding: encoding_rs::UTF_8,
             timeout: None,
             cookie_scope: None,
+            proxy: None,
         }
     }
 

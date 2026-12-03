@@ -29,7 +29,7 @@ pub struct ProxyContext {
 
 /// A FlareSolverr proxy (`FlareSolverrSettings`).
 #[derive(Debug, Clone, PartialEq)]
-struct Solver {
+pub(crate) struct Solver {
     host: String,
     request_timeout: i64,
 }
@@ -107,9 +107,13 @@ impl Service {
         } else {
             self.target(&request.url)
         };
+        let client = match &request.proxy {
+            Some(address) => self.proxied(address)?.1,
+            None => self.no_redirect.clone(),
+        };
         let mut builder = match request.method {
-            Method::Get => self.no_redirect.get(&target),
-            Method::Post => self.no_redirect.post(&target),
+            Method::Get => client.get(&target),
+            Method::Post => client.post(&target),
         };
         for (name, value) in &request.headers {
             // A body carries its own content type, as .NET's content
@@ -241,14 +245,16 @@ impl Service {
     }
 
     /// The proxies whose tags meet the indexer's
-    /// (`IndexerHttpClient.GetProxies`): an indexer with no tags has none;
-    /// an indexer not saved yet (a test of a new one) takes any
-    /// FlareSolverr. FlareSolverr is the one this milestone applies; an
-    /// HTTP or SOCKS proxy (5e) refuses the request rather than letting it
-    /// leave from the machine's own address.
-    async fn solver_for(&self, ctx: &ProxyContext) -> Result<Option<Solver>, FetchError> {
+    /// (`IndexerHttpClient.GetProxies`): the first HTTP or SOCKS one and
+    /// the first FlareSolverr; an indexer with no tags has none; an
+    /// indexer not saved yet (a test of a new one) with none of its own
+    /// takes any FlareSolverr.
+    pub(crate) async fn proxies_for(
+        &self,
+        ctx: &ProxyContext,
+    ) -> Result<(Option<String>, Option<Solver>), FetchError> {
         if ctx.indexer_id > 0 && ctx.tags.is_empty() {
-            return Ok(None);
+            return Ok((None, None));
         }
         let proxies = self
             .db
@@ -256,28 +262,26 @@ impl Service {
             .await
             .map_err(|e| FetchError::Transport(e.to_string()))?;
         let tagged = |p: &&crate::model::Provider| p.tags.iter().any(|t| ctx.tags.contains(t));
-        if let Some(other) = proxies
+        let address = proxies
             .iter()
             .filter(tagged)
             .find(|p| p.implementation != "FlareSolverr")
-        {
-            return Err(FetchError::Transport(format!(
-                "Indexer proxy '{}' ({}) is not supported yet: the request was not sent",
-                other.name, other.implementation
-            )));
-        }
+            .and_then(crate::prowlarr::proxies::address);
         let solvers: Vec<_> = proxies
             .iter()
             .filter(|p| p.implementation == "FlareSolverr")
             .collect();
-        let chosen = solvers
-            .iter()
-            .find(|p| tagged(p))
-            .or_else(|| (ctx.indexer_id == 0).then(|| solvers.first()).flatten());
-        Ok(chosen.map(|chosen| Solver {
-            host: chosen.settings["host"].as_str().unwrap_or("").to_string(),
-            request_timeout: chosen.settings["requestTimeout"].as_i64().unwrap_or(60),
-        }))
+        let mut chosen = solvers.iter().find(|p| tagged(p));
+        if chosen.is_none() && address.is_none() && ctx.indexer_id == 0 {
+            chosen = solvers.first();
+        }
+        Ok((
+            address,
+            chosen.map(|chosen| Solver {
+                host: chosen.settings["host"].as_str().unwrap_or("").to_string(),
+                request_timeout: chosen.settings["requestTimeout"].as_i64().unwrap_or(60),
+            }),
+        ))
     }
 
     /// `IndexerHttpClient.ExecuteProxiedAsync`.
@@ -286,7 +290,9 @@ impl Service {
         mut request: Request,
         ctx: &ProxyContext,
     ) -> Result<Response, FetchError> {
-        let Some(solver) = self.solver_for(ctx).await? else {
+        let (address, solver) = self.proxies_for(ctx).await?;
+        request.proxy = address;
+        let Some(solver) = solver else {
             return self.execute(request, ctx.rate_limit).await;
         };
         // PreRequest: tried as it is, its errors kept; the solved user
@@ -339,12 +345,60 @@ impl Service {
         Ok(response)
     }
 
-    /// The solver's cookies and user agent for a request.
-    async fn solve(
-        &self,
-        solver: &Solver,
-        request: &Request,
-    ) -> Result<(Vec<(String, String)>, String), FetchError> {
+    /// `IndexerProxyBase.Test`: the Servarr service's `/ping` asked
+    /// through the proxy (FlareSolverr: asked of the solver).
+    pub async fn test_proxy(&self, p: &crate::model::Provider) -> Vec<crate::validation::ValidationFailure> {
+        use crate::prowlarr::proxies::{self, ProxyKind};
+        let Some(kind) = ProxyKind::of(&p.implementation) else {
+            return Vec::new();
+        };
+        let mut request = match kind {
+            ProxyKind::FlareSolverr => {
+                let solver = Solver {
+                    host: p.settings["host"].as_str().unwrap_or("").to_string(),
+                    request_timeout: p.settings["requestTimeout"].as_i64().unwrap_or(60),
+                };
+                let mut ping = Request::new(Method::Get, proxies::PING_URL);
+                ping.allow_auto_redirect = true;
+                match self.solver_call(&solver, &ping).await {
+                    Ok(call) => call,
+                    Err(e) => return vec![proxies::unable_to_connect(&e.message())],
+                }
+            }
+            _ => {
+                let mut ping = Request::new(Method::Get, proxies::PING_URL);
+                ping.proxy = proxies::address(p);
+                ping
+            }
+        };
+        request.suppress_http_error = false;
+        let any_host = kind == ProxyKind::FlareSolverr;
+        match self.execute_on(request, StdDuration::ZERO, any_host).await {
+            Ok(response) => {
+                let mut failures = Vec::new();
+                if kind == ProxyKind::FlareSolverr && response.status != 200 {
+                    failures.push(proxies::bad_request(response.status));
+                }
+                if kind != ProxyKind::FlareSolverr && response.status == 400 {
+                    failures.push(proxies::bad_request(response.status));
+                }
+                if kind == ProxyKind::FlareSolverr
+                    && serde_json::from_slice::<Value>(&response.data).is_err()
+                    && !response.data.is_empty()
+                {
+                    failures.push(proxies::unable_to_connect(
+                        "Unexpected character encountered while parsing value",
+                    ));
+                }
+                failures
+            }
+            Err(e) => vec![proxies::unable_to_connect(&e.message())],
+        }
+    }
+
+    /// The solver's request for one of the indexer's
+    /// (`GenerateFlareSolverrRequest`).
+    async fn solver_call(&self, solver: &Solver, request: &Request) -> Result<Request, FetchError> {
         let failed = |m: String| FetchError::Unreadable(m);
         let max_timeout = solver.request_timeout * 1000;
         // The general proxy, whose address the clearance is bound to; its
@@ -398,6 +452,17 @@ impl Service {
         call.set_header("Accept", Some("application/json"));
         call.body = Some(("application/json".into(), body.to_string().into_bytes()));
         call.timeout = Some(StdDuration::from_secs((solver.request_timeout + 5).max(1) as u64));
+        Ok(call)
+    }
+
+    /// The solver's cookies and user agent for a request.
+    async fn solve(
+        &self,
+        solver: &Solver,
+        request: &Request,
+    ) -> Result<(Vec<(String, String)>, String), FetchError> {
+        let failed = |m: String| FetchError::Unreadable(m);
+        let call = self.solver_call(solver, request).await?;
         let answer = self.execute_on(call, StdDuration::ZERO, true).await?;
         if answer.status != 200 && answer.status != 500 {
             return Err(failed(format!(
@@ -575,29 +640,210 @@ mod tests {
         }
     }
 
-    #[tokio::test]
-    async fn an_http_or_socks_proxy_refuses_the_request_instead_of_sending_it_direct() {
-        let (service, stand, base) = setup().await;
-        add_proxy(&service, 1, "Socks5", "127.0.0.1", vec![3]).await;
-        add_proxy(&service, 2, "FlareSolverr", &base, vec![3]).await;
-        let request = Request::new(Method::Get, format!("{base}/guarded"));
-        let err = service.execute_proxied(request, &ctx(vec![3])).await.unwrap_err();
-        let FetchError::Transport(message) = err else {
-            panic!("a transport error, not {err:?}");
+    /// What a stand-in proxy saw: the connections and the user it was
+    /// given.
+    #[derive(Default)]
+    struct ProxySeen {
+        connections: std::sync::atomic::AtomicUsize,
+        user: Mutex<Option<String>>,
+    }
+
+    async fn pipe(a: tokio::net::TcpStream, b: tokio::net::TcpStream) {
+        let (mut ar, mut aw) = a.into_split();
+        let (mut br, mut bw) = b.into_split();
+        let _ = tokio::join!(
+            tokio::io::copy(&mut ar, &mut bw),
+            tokio::io::copy(&mut br, &mut aw)
+        );
+    }
+
+    /// A stand-in HTTP, SOCKS4 or SOCKS5 proxy on a free port, which
+    /// passes each connection on to where it was asked to.
+    async fn stand_in_proxy(kind: &'static str) -> (String, Arc<ProxySeen>) {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap().to_string();
+        let seen = Arc::new(ProxySeen::default());
+        let shared = seen.clone();
+        tokio::spawn(async move {
+            loop {
+                let Ok((mut client, _)) = listener.accept().await else {
+                    return;
+                };
+                let seen = shared.clone();
+                tokio::spawn(async move {
+                    seen.connections.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                    let target = match kind {
+                        "http" => {
+                            let mut head = Vec::new();
+                            let mut byte = [0u8; 1];
+                            while !head.ends_with(b"\r\n\r\n") {
+                                if client.read_exact(&mut byte).await.is_err() {
+                                    return;
+                                }
+                                head.push(byte[0]);
+                            }
+                            let text = String::from_utf8_lossy(&head).to_string();
+                            let first = text.lines().next().unwrap_or("").to_string();
+                            let mut parts = first.split(' ');
+                            let (method, uri) = (parts.next().unwrap_or(""), parts.next().unwrap_or(""));
+                            let url = reqwest::Url::parse(uri).unwrap();
+                            let authority = format!(
+                                "{}:{}",
+                                url.host_str().unwrap(),
+                                url.port_or_known_default().unwrap()
+                            );
+                            let mut upstream = tokio::net::TcpStream::connect(&authority).await.unwrap();
+                            let path = &uri[uri.find(url.path()).unwrap_or(0)..];
+                            let rest = &text[first.len()..];
+                            upstream
+                                .write_all(format!("{method} {path} HTTP/1.1{rest}").as_bytes())
+                                .await
+                                .unwrap();
+                            pipe(client, upstream).await;
+                            return;
+                        }
+                        "socks4" => {
+                            let mut head = [0u8; 8];
+                            client.read_exact(&mut head).await.unwrap();
+                            let mut byte = [0u8; 1];
+                            loop {
+                                client.read_exact(&mut byte).await.unwrap();
+                                if byte[0] == 0 {
+                                    break;
+                                }
+                            }
+                            let port = u16::from_be_bytes([head[2], head[3]]);
+                            let ip = std::net::Ipv4Addr::new(head[4], head[5], head[6], head[7]);
+                            client.write_all(&[0, 0x5a, 0, 0, 0, 0, 0, 0]).await.unwrap();
+                            format!("{ip}:{port}")
+                        }
+                        _ => {
+                            let mut greeting = [0u8; 2];
+                            client.read_exact(&mut greeting).await.unwrap();
+                            let mut methods = vec![0u8; greeting[1] as usize];
+                            client.read_exact(&mut methods).await.unwrap();
+                            if methods.contains(&2) {
+                                client.write_all(&[5, 2]).await.unwrap();
+                                let mut v = [0u8; 2];
+                                client.read_exact(&mut v).await.unwrap();
+                                let mut user = vec![0u8; v[1] as usize];
+                                client.read_exact(&mut user).await.unwrap();
+                                let mut len = [0u8; 1];
+                                client.read_exact(&mut len).await.unwrap();
+                                let mut password = vec![0u8; len[0] as usize];
+                                client.read_exact(&mut password).await.unwrap();
+                                *seen.user.lock().unwrap() = Some(format!(
+                                    "{}:{}",
+                                    String::from_utf8_lossy(&user),
+                                    String::from_utf8_lossy(&password)
+                                ));
+                                client.write_all(&[1, 0]).await.unwrap();
+                            } else {
+                                client.write_all(&[5, 0]).await.unwrap();
+                            }
+                            let mut request = [0u8; 4];
+                            client.read_exact(&mut request).await.unwrap();
+                            let host = match request[3] {
+                                1 => {
+                                    let mut ip = [0u8; 4];
+                                    client.read_exact(&mut ip).await.unwrap();
+                                    std::net::Ipv4Addr::from(ip).to_string()
+                                }
+                                _ => {
+                                    let mut len = [0u8; 1];
+                                    client.read_exact(&mut len).await.unwrap();
+                                    let mut name = vec![0u8; len[0] as usize];
+                                    client.read_exact(&mut name).await.unwrap();
+                                    String::from_utf8_lossy(&name).to_string()
+                                }
+                            };
+                            let mut port = [0u8; 2];
+                            client.read_exact(&mut port).await.unwrap();
+                            client.write_all(&[5, 0, 0, 1, 0, 0, 0, 0, 0, 0]).await.unwrap();
+                            format!("{host}:{}", u16::from_be_bytes(port))
+                        }
+                    };
+                    let upstream = tokio::net::TcpStream::connect(target).await.unwrap();
+                    pipe(client, upstream).await;
+                });
+            }
+        });
+        (address, seen)
+    }
+
+    async fn add_hop_proxy(
+        service: &Service,
+        id: i64,
+        implementation: &str,
+        address: &str,
+        user: &str,
+        tags: Vec<i64>,
+    ) {
+        let (host, port) = address.rsplit_once(':').unwrap();
+        let p = Provider {
+            kind: ProviderKind::IndexerProxy,
+            id,
+            name: format!("{implementation} {id}"),
+            implementation: implementation.into(),
+            config_contract: format!("{implementation}Settings"),
+            settings: json!({"host": host, "port": port.parse::<i64>().unwrap(), "username": user, "password": "secret word"}),
+            tags,
+            attributes: json!({}),
         };
-        assert!(
-            message.contains("'Socks5 1' (Socks5) is not supported yet"),
-            "{message}"
-        );
-        assert_eq!(*stand.guarded_hits.lock().unwrap(), 0, "nothing left the machine");
-        // A proxy of other tags is not the indexer's.
-        let request = Request::new(Method::Get, format!("{base}/guarded"));
-        let err = service.execute_proxied(request, &ctx(vec![4])).await.unwrap_err();
-        assert!(
-            matches!(err, FetchError::Answered(_, AnswerError::Server)),
-            "{err:?}"
-        );
-        assert_eq!(*stand.guarded_hits.lock().unwrap(), 1);
+        service
+            .db
+            .call(move |c| store::providers::insert_provider(c, &p))
+            .await
+            .unwrap();
+        service.proxies_changed();
+    }
+
+    #[tokio::test]
+    async fn http_and_socks_proxies_carry_the_requests_of_their_tags() {
+        use std::sync::atomic::Ordering;
+        let (service, _stand, base) = setup().await;
+        for (id, implementation, kind, user) in [
+            (1, "Http", "http", ""),
+            (2, "Socks4", "socks4", ""),
+            (3, "Socks5", "socks5", "someone"),
+        ] {
+            let (address, seen) = stand_in_proxy(kind).await;
+            add_hop_proxy(&service, id, implementation, &address, user, vec![10 + id]).await;
+            let mut request = Request::new(Method::Get, format!("{base}/echo"));
+            request.cookies.push(("c".into(), Some("1".into())));
+            let answer = service
+                .execute_proxied(request, &ctx(vec![10 + id]))
+                .await
+                .unwrap();
+            assert_eq!(answer.status, 200, "{implementation}");
+            assert_eq!(answer.content(), "c=1", "{implementation}");
+            assert_eq!(
+                seen.connections.load(Ordering::SeqCst),
+                1,
+                "{implementation} carried it"
+            );
+            if !user.is_empty() {
+                assert_eq!(seen.user.lock().unwrap().as_deref(), Some("someone:secret word"));
+            }
+            // An indexer of other tags goes its own way.
+            let request = Request::new(Method::Get, format!("{base}/echo"));
+            service.execute_proxied(request, &ctx(vec![99])).await.unwrap();
+            assert_eq!(
+                seen.connections.load(Ordering::SeqCst),
+                1,
+                "{implementation} left alone"
+            );
+        }
+        // A proxy that is not there: the request fails, it does not leave
+        // from the machine's own address.
+        add_hop_proxy(&service, 9, "Http", "127.0.0.1:9", "", vec![50]).await;
+        let request = Request::new(Method::Get, format!("{base}/echo"));
+        let err = service
+            .execute_proxied(request, &ctx(vec![50]))
+            .await
+            .unwrap_err();
+        assert!(matches!(err, FetchError::Transport(_)), "{err:?}");
     }
 
     #[tokio::test]

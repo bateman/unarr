@@ -1,0 +1,53 @@
+{
+ "configContract": "Socks5Settings",
+ "fields": [
+  {
+   "advanced": false,
+   "isFloat": false,
+   "label": "Host",
+   "name": "host",
+   "order": 0,
+   "privacy": "normal",
+   "type": "textbox",
+   "value": "127.0.0.1"
+  },
+  {
+   "advanced": false,
+   "isFloat": false,
+   "label": "Port",
+   "name": "port",
+   "order": 1,
+   "privacy": "normal",
+   "type": "textbox",
+   "value": 9
+  },
+  {
+   "advanced": false,
+   "isFloat": false,
+   "label": "Username",
+   "name": "username",
+   "order": 2,
+   "privacy": "userName",
+   "type": "textbox",
+   "value": "user"
+  },
+  {
+   "advanced": false,
+   "isFloat": false,
+   "label": "Password",
+   "name": "password",
+   "order": 3,
+   "privacy": "password",
+   "type": "password",
+   "value": "pass"
+  }
+ ],
+ "implementation": "Socks5",
+ "implementationName": "Socks5",
+ "includeHealthWarnings": false,
+ "infoLink": "https://wiki.servarr.com/prowlarr/supported#socks5",
+ "name": "Socks",
+ "onHealthIssue": false,
+ "supportsOnHealthIssue": false,
+ "tags": []
+}

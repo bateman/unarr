@@ -123,6 +123,18 @@ and the request answered 404. Images are never fetched: the stand-ins are
 small images of the originals' sizes.
 
     scripts/mock-servarr.py --listen 127.0.0.1:18989 --fixtures tests/fixtures --log .cache/mock-requests.jsonl
+
+The applications Prowlarr syncs (milestone 5e). `--forward <host>=<addr:port>`
+makes a plain proxy request for `<host>` go on to a running application
+(the real Sonarr or Radarr, the recording Prowlarr itself), its answer
+relayed as it came; the exchanges with the hosts of `--forward` other
+than `--forward-quiet` ones are kept and read back with `GET
+/mock/exchanges` (`/mock/exchanges/clear` forgets them). `--lidarr
+<host>` plays a Lidarr for Prowlarr's `LidarrV1Proxy`, written from
+Lidarr's own classes (there is no Lidarr fixture before phase 6): its
+indexers in memory, the schema of
+`tests/fixtures/prowlarr/sync/lidarr-indexer-schema.json`, a test that
+passes and reports Lidarr's version; its exchanges are kept the same way.
 """
 
 from __future__ import annotations
@@ -157,6 +169,12 @@ MOVIES = "/movies"
 # The movie section's location as Plex reports it, when a recording moves
 # it away from MOVIES (`POST /mock/plex/sections?movies=<path>`).
 PLEX_MOVIES = None
+# The applications a plain proxy request is passed on to (`--forward`),
+# those whose exchanges are not kept, and the hosts the fake Lidarr answers.
+FORWARDS: dict[str, tuple[str, int]] = {}
+QUIET_FORWARDS: set[str] = set()
+LIDARR_HOSTS: set[str] = set()
+LIDARR_VERSION = "2.14.5.4836"
 # The clips `complete` copies into the download folders.
 MEDIA = Path("tests/fixtures/media")
 
@@ -472,6 +490,8 @@ class ClientState:
         self.notifications: list[dict] = []
         self.transmission: list[dict] = []
         self.seq = 0
+        self.exchanges: list[dict] = []
+        self.lidarr: dict[int, dict] = {}
 
     def next_seq(self) -> int:
         self.seq += 1
@@ -654,6 +674,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.dispatch(self.rfile.read(length))
 
     do_PUT = do_POST
+    do_DELETE = do_POST
 
     def dispatch(self, body: bytes) -> None:
         # Inside a tunnel, or a plain proxy request with an absolute URI: the
@@ -662,6 +683,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.path = f"/{self.tunnel}{self.path}"
         elif self.path.startswith("http://"):
             absolute = urllib.parse.urlsplit(self.path)
+            target = (absolute.path or "/") + (f"?{absolute.query}" if absolute.query else "")
+            if absolute.hostname in FORWARDS:
+                return self.forward(absolute.hostname, target, body)
+            if absolute.hostname in LIDARR_HOSTS:
+                return self.lidarr(absolute.hostname, target, body)
             # A plain proxy request for any other host is refused at once,
             # as its CONNECT would be: nothing leaves the machine.
             if absolute.hostname not in METADATA_HOSTS and absolute.hostname not in INDEXER_HOSTS and absolute.hostname not in tracker_hosts():
@@ -750,6 +776,27 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.json({"ok": True}, "mock/reset")
         if rest == "notifications":
             return self.json(list(STATE.notifications), "mock/notifications")
+        if rest == "exchanges":
+            return self.json(list(STATE.exchanges), "mock/exchanges")
+        if rest == "exchanges/clear":
+            STATE.exchanges.clear()
+            return self.json({"ok": True}, "mock/exchanges/clear")
+        if rest == "lidarr":
+            return self.json(sorted(STATE.lidarr.values(), key=lambda i: i["id"]), "mock/lidarr")
+        if rest.startswith("app/"):
+            # `GET /mock/app/<host>/<path>`: what a forwarded application
+            # holds, asked with the fixtures' API key.
+            import http.client
+            host, _, tail = rest[len("app/"):].partition("/")
+            if host not in FORWARDS:
+                return self.json({"error": f"{host} is not forwarded"}, "mock/app", 404)
+            addr, port = FORWARDS[host]
+            conn = http.client.HTTPConnection(addr, port, timeout=60)
+            conn.request("GET", "/" + tail, headers={"X-Api-Key": API_KEY, "Accept": "application/json"})
+            response = conn.getresponse()
+            answer = json.loads(response.read() or b"null")
+            conn.close()
+            return self.json(answer, f"mock/app/{host}", response.status)
         if rest == "notifications/clear":
             STATE.notifications.clear()
             return self.json({"ok": True}, "mock/notifications/clear")
@@ -778,6 +825,94 @@ class Handler(http.server.BaseHTTPRequestHandler):
             removed = remove_path(path)
             return self.json({"ok": removed}, "mock/fs/remove", 200 if removed else 404)
         self.reply(404, b"not found\n", "text/plain", "404")
+
+    # --- The applications Prowlarr syncs
+
+    def exchange(self, host: str, target: str, body: bytes, status: int, answer: bytes) -> None:
+        """Keep one exchange with an application, its bodies decoded."""
+        def decoded(raw: bytes):
+            if not raw:
+                return None
+            try:
+                return json.loads(raw)
+            except ValueError:
+                return raw.decode(errors="replace")
+        STATE.exchanges.append({"app": host, "method": self.command, "path": target,
+                                "body": decoded(body), "status": status, "response": decoded(answer)})
+
+    def forward(self, host: str, target: str, body: bytes) -> None:
+        """A plain proxy request passed on to a running application."""
+        import http.client
+        addr, port = FORWARDS[host]
+        keep = {"accept", "content-type", "x-api-key", "authorization", "user-agent", "x-prowlarr-client"}
+        headers = {k: v for k, v in self.headers.items() if k.lower() in keep}
+        conn = http.client.HTTPConnection(addr, port, timeout=600)
+        try:
+            conn.request(self.command, target, body=body if body or self.command in ("POST", "PUT") else None, headers=headers)
+            response = conn.getresponse()
+            answer = response.read()
+            status = response.status
+            relayed = [(k, v) for k, v in response.getheaders()
+                       if k.lower() in ("content-type", "x-application-version", "location", "retry-after")]
+        except OSError as e:
+            self.close_connection = True
+            return self.reply(502, str(e).encode(), "text/plain", f"forward {host} failed")
+        finally:
+            conn.close()
+        if host not in QUIET_FORWARDS:
+            with STATE.lock:
+                self.exchange(host, target, body, status, answer)
+        self.send_response(status)
+        for k, v in relayed:
+            self.send_header(k, v)
+        self.send_header("Content-Length", str(len(answer)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(answer)
+        self.record(status, f"forward {host}")
+
+    def lidarr(self, host: str, target: str, body: bytes) -> None:
+        """Lidarr's indexer API as `LidarrV1Proxy` uses it."""
+        path = urllib.parse.urlsplit(target).path.rstrip("/")
+        headers = {"X-Application-Version": LIDARR_VERSION}
+        if self.headers.get("X-Api-Key") != API_KEY:
+            return self.answer_lidarr(host, target, body, 401, {"message": "Unauthorized"}, headers)
+        try:
+            sent = json.loads(body) if body else None
+        except ValueError:
+            sent = None
+        with STATE.lock:
+            items = STATE.lidarr
+            m = re.fullmatch(r"/api/v1/indexer/(\d+)", path)
+            if path == "/api/v1/system/status":
+                return self.answer_lidarr(host, target, body, 200, {"appName": "Lidarr", "version": LIDARR_VERSION}, headers)
+            if path == "/api/v1/indexer/schema" and self.command == "GET":
+                schema = json.loads((Handler.fixtures / "prowlarr" / "sync" / "lidarr-indexer-schema.json").read_text(encoding="utf-8"))
+                return self.answer_lidarr(host, target, body, 200, schema, headers)
+            if path == "/api/v1/indexer/test" and self.command == "POST":
+                return self.answer_lidarr(host, target, body, 200, {}, headers)
+            if path == "/api/v1/indexer" and self.command == "GET":
+                return self.answer_lidarr(host, target, body, 200, sorted(items.values(), key=lambda i: i["id"]), headers)
+            if path == "/api/v1/indexer" and self.command == "POST" and isinstance(sent, dict):
+                item = dict(sent, id=max(items, default=0) + 1)
+                items[item["id"]] = item
+                return self.answer_lidarr(host, target, body, 201, item, headers)
+            if m and int(m.group(1)) not in items:
+                return self.answer_lidarr(host, target, body, 404, {"message": "NotFound", "description": None}, headers)
+            if m and self.command == "GET":
+                return self.answer_lidarr(host, target, body, 200, items[int(m.group(1))], headers)
+            if m and self.command == "PUT" and isinstance(sent, dict):
+                item = dict(sent, id=int(m.group(1)))
+                items[item["id"]] = item
+                return self.answer_lidarr(host, target, body, 202, item, headers)
+            if m and self.command == "DELETE":
+                del items[int(m.group(1))]
+                return self.answer_lidarr(host, target, body, 200, {}, headers)
+        self.answer_lidarr(host, target, body, 404, {"message": "NotFound", "description": None}, headers)
+
+    def answer_lidarr(self, host: str, target: str, body: bytes, status: int, obj, headers: dict) -> None:
+        self.exchange(host, target, body, status, json.dumps(obj).encode())
+        self.json(obj, f"lidarr {status}", status, headers)
 
     # --- Notification targets: Plex Media Server, Discord, a generic webhook
 
@@ -1344,7 +1479,18 @@ def main() -> None:
     ap.add_argument("--tls-cert", type=Path, help="certificate for the metadata hosts' CONNECT tunnels")
     ap.add_argument("--tls-key", type=Path, help="its private key")
     ap.add_argument("--record-metadata", action="store_true", help="fetch a missing metadata fixture from the real host and keep it")
+    ap.add_argument("--forward", action="append", default=[], metavar="HOST=ADDR:PORT",
+                    help="pass a plain proxy request for HOST on to a running application at ADDR:PORT")
+    ap.add_argument("--forward-quiet", action="append", default=[], metavar="HOST",
+                    help="a --forward host whose exchanges are not kept")
+    ap.add_argument("--lidarr", action="append", default=[], metavar="HOST", help="play a Lidarr at HOST")
     args = ap.parse_args()
+    for spec in args.forward:
+        name, _, addr = spec.partition("=")
+        a, _, p = addr.rpartition(":")
+        FORWARDS[name] = (a or "127.0.0.1", int(p))
+    QUIET_FORWARDS.update(args.forward_quiet)
+    LIDARR_HOSTS.update(args.lidarr)
     if args.tls_cert:
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         context.load_cert_chain(args.tls_cert, args.tls_key)

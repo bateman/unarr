@@ -1,0 +1,265 @@
+{
+ "added": "0001-01-01T00:00:00Z",
+ "appProfileId": 1,
+ "capabilities": {
+  "bookSearchParams": [],
+  "categories": [
+   {
+    "id": 2000,
+    "name": "Movies",
+    "subCategories": [
+     {
+      "id": 2045,
+      "name": "Movies/UHD",
+      "subCategories": []
+     },
+     {
+      "id": 2040,
+      "name": "Movies/HD",
+      "subCategories": []
+     },
+     {
+      "id": 2030,
+      "name": "Movies/SD",
+      "subCategories": []
+     }
+    ]
+   },
+   {
+    "id": 5000,
+    "name": "TV",
+    "subCategories": [
+     {
+      "id": 5045,
+      "name": "TV/UHD",
+      "subCategories": []
+     },
+     {
+      "id": 5040,
+      "name": "TV/HD",
+      "subCategories": []
+     },
+     {
+      "id": 5030,
+      "name": "TV/SD",
+      "subCategories": []
+     }
+    ]
+   }
+  ],
+  "limitsDefault": 50,
+  "limitsMax": 50,
+  "movieSearchParams": [
+   "q",
+   "imdbId",
+   "tmdbId",
+   "genre"
+  ],
+  "musicSearchParams": [],
+  "searchParams": [
+   "q"
+  ],
+  "supportsRawSearch": false,
+  "tvSearchParams": [
+   "q",
+   "season",
+   "ep",
+   "imdbId",
+   "tvdbId",
+   "genre"
+  ]
+ },
+ "configContract": "AvistazSettings",
+ "definitionName": "AvistaZ",
+ "description": "Aka AsiaTorrents",
+ "downloadClientId": 0,
+ "enable": true,
+ "encoding": "Unicode (UTF-8)",
+ "fields": [
+  {
+   "advanced": false,
+   "helpText": "Select which base url Prowlarr will use for requests to the site",
+   "isFloat": false,
+   "label": "Base Url",
+   "name": "baseUrl",
+   "order": 0,
+   "privacy": "normal",
+   "selectOptionsProviderAction": "getUrls",
+   "type": "select",
+   "value": "https://avistaz.to/"
+  },
+  {
+   "advanced": false,
+   "helpText": "Site Username",
+   "helpTextWarning": "Only member rank and above can use the API on this indexer.",
+   "isFloat": false,
+   "label": "Username",
+   "name": "username",
+   "order": 1,
+   "privacy": "userName",
+   "type": "textbox",
+   "value": "fixture"
+  },
+  {
+   "advanced": false,
+   "helpText": "Site Password",
+   "isFloat": false,
+   "label": "Password",
+   "name": "password",
+   "order": 2,
+   "privacy": "password",
+   "type": "password",
+   "value": "fixture"
+  },
+  {
+   "advanced": false,
+   "helpText": "PID from My Account or My Profile page",
+   "isFloat": false,
+   "label": "PID",
+   "name": "pid",
+   "order": 3,
+   "privacy": "password",
+   "type": "password",
+   "value": ""
+  },
+  {
+   "advanced": false,
+   "helpText": "Search freeleech releases only",
+   "isFloat": false,
+   "label": "Freeleech Only",
+   "name": "freeleechOnly",
+   "order": 4,
+   "privacy": "normal",
+   "type": "checkbox",
+   "value": false
+  },
+  {
+   "advanced": true,
+   "helpText": "The number of max queries as specified by the respective unit that Prowlarr will allow to the site",
+   "isFloat": false,
+   "label": "Query Limit",
+   "name": "baseSettings.queryLimit",
+   "order": 5,
+   "privacy": "normal",
+   "type": "number"
+  },
+  {
+   "advanced": true,
+   "helpText": "The number of max grabs as specified by the respective unit that Prowlarr will allow to the site",
+   "isFloat": false,
+   "label": "Grab Limit",
+   "name": "baseSettings.grabLimit",
+   "order": 6,
+   "privacy": "normal",
+   "type": "number"
+  },
+  {
+   "advanced": true,
+   "helpText": "The unit of time for counting limits per indexer",
+   "isFloat": false,
+   "label": "Limits Unit",
+   "name": "baseSettings.limitsUnit",
+   "order": 7,
+   "privacy": "normal",
+   "selectOptions": [
+    {
+     "hint": "(0)",
+     "name": "Day",
+     "order": 0,
+     "value": 0
+    },
+    {
+     "hint": "(1)",
+     "name": "Hour",
+     "order": 1,
+     "value": 1
+    }
+   ],
+   "type": "select",
+   "value": 0
+  },
+  {
+   "advanced": true,
+   "helpText": "How long to wait for a response from this indexer before giving up. Leave empty to use the default (100 seconds)",
+   "isFloat": false,
+   "label": "Query Timeout",
+   "name": "baseSettings.queryTimeout",
+   "order": 8,
+   "privacy": "normal",
+   "type": "number",
+   "unit": "seconds"
+  },
+  {
+   "advanced": true,
+   "helpText": "Minimum seeders required by the Applications for the indexer to grab, empty is Sync profile's default",
+   "isFloat": false,
+   "label": "Apps Minimum Seeders",
+   "name": "torrentBaseSettings.appMinimumSeeders",
+   "order": 9,
+   "privacy": "normal",
+   "type": "number"
+  },
+  {
+   "advanced": false,
+   "helpText": "The ratio a torrent should reach before stopping, empty uses the download client's default. Ratio should be at least 1.0 and follow the indexers rules",
+   "isFloat": true,
+   "label": "Seed Ratio",
+   "name": "torrentBaseSettings.seedRatio",
+   "order": 10,
+   "privacy": "normal",
+   "type": "number"
+  },
+  {
+   "advanced": true,
+   "helpText": "The time a torrent should be seeded before stopping, empty uses the download client's default",
+   "isFloat": false,
+   "label": "Seed Time",
+   "name": "torrentBaseSettings.seedTime",
+   "order": 11,
+   "privacy": "normal",
+   "type": "number",
+   "unit": "minutes"
+  },
+  {
+   "advanced": true,
+   "helpText": "The time a pack (season or discography) torrent should be seeded before stopping, empty is app's default",
+   "isFloat": false,
+   "label": "Pack Seed Time",
+   "name": "torrentBaseSettings.packSeedTime",
+   "order": 12,
+   "privacy": "normal",
+   "type": "number",
+   "unit": "minutes"
+  },
+  {
+   "advanced": true,
+   "helpText": "When enabled, this indexer will prefer the use of magnet URLs for grabs with fallback to torrent links",
+   "isFloat": false,
+   "label": "Prefer Magnet URL",
+   "name": "torrentBaseSettings.preferMagnetUrl",
+   "order": 13,
+   "privacy": "normal",
+   "type": "checkbox",
+   "value": false
+  }
+ ],
+ "implementation": "AvistaZ",
+ "implementationName": "AvistaZ",
+ "indexerUrls": [
+  "https://avistaz.to/"
+ ],
+ "infoLink": "https://wiki.servarr.com/prowlarr/supported-indexers#avistaz",
+ "language": "en-US",
+ "legacyUrls": [],
+ "name": "AvistaZ",
+ "priority": 25,
+ "privacy": "private",
+ "protocol": "torrent",
+ "redirect": false,
+ "sortName": "avistaz",
+ "supportsPagination": false,
+ "supportsRedirect": false,
+ "supportsRss": true,
+ "supportsSearch": true,
+ "tags": []
+}
