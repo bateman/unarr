@@ -16,7 +16,11 @@
 
 use std::fmt::Write as _;
 
-use html5ever::tendril::TendrilSink;
+use std::borrow::Cow;
+
+use html5ever::interface::{ElementFlags, NodeOrText, QuirksMode, TreeSink};
+use html5ever::tendril::{StrTendril, TendrilSink};
+use html5ever::{Attribute, ExpandedName, QualName};
 use markup5ever_rcdom::{Handle, NodeData, RcDom};
 
 /// Index of a node in a [`Document`]. Ids stay valid for the life of the
@@ -64,6 +68,107 @@ pub struct Document {
 }
 
 const ROOT: NodeId = 0;
+
+/// `RcDom` without its `selectedcontent` support, the tree the parser
+/// builds the document in.
+///
+/// On each `</option>`, html5ever asks the sink to "maybe clone an option
+/// into selectedcontent" (customizable `<select>`, 2025), and RcDom walks
+/// the whole of the option's `<select>` looking for one: on a page whose
+/// select holds thousands of options, or the rest of the page, that is a
+/// walk per option and parsing takes minutes to hours (issue #12: Il
+/// Corsaro Blu's pages kept a core busy for good). AngleSharp, which the
+/// original parses with, has no `selectedcontent`, and no definition reads
+/// one: the clone is left out, and the walk with it.
+struct Sink(RcDom);
+
+impl TreeSink for Sink {
+    type Handle = Handle;
+    type Output = Self;
+    type ElemName<'a>
+        = ExpandedName<'a>
+    where
+        Self: 'a;
+
+    fn finish(self) -> Self {
+        self
+    }
+    fn parse_error(&self, msg: Cow<'static, str>) {
+        self.0.parse_error(msg)
+    }
+    fn get_document(&self) -> Handle {
+        self.0.get_document()
+    }
+    fn elem_name<'a>(&'a self, target: &'a Handle) -> ExpandedName<'a> {
+        self.0.elem_name(target)
+    }
+    fn create_element(&self, name: QualName, attrs: Vec<Attribute>, flags: ElementFlags) -> Handle {
+        self.0.create_element(name, attrs, flags)
+    }
+    fn create_comment(&self, text: StrTendril) -> Handle {
+        self.0.create_comment(text)
+    }
+    fn create_pi(&self, target: StrTendril, data: StrTendril) -> Handle {
+        self.0.create_pi(target, data)
+    }
+    fn append(&self, parent: &Handle, child: NodeOrText<Handle>) {
+        self.0.append(parent, child)
+    }
+    fn append_based_on_parent_node(
+        &self,
+        element: &Handle,
+        prev_element: &Handle,
+        child: NodeOrText<Handle>,
+    ) {
+        self.0.append_based_on_parent_node(element, prev_element, child)
+    }
+    fn append_doctype_to_document(&self, name: StrTendril, public_id: StrTendril, system_id: StrTendril) {
+        self.0.append_doctype_to_document(name, public_id, system_id)
+    }
+    fn mark_script_already_started(&self, node: &Handle) {
+        self.0.mark_script_already_started(node)
+    }
+    fn pop(&self, node: &Handle) {
+        self.0.pop(node)
+    }
+    fn get_template_contents(&self, target: &Handle) -> Handle {
+        self.0.get_template_contents(target)
+    }
+    fn same_node(&self, x: &Handle, y: &Handle) -> bool {
+        self.0.same_node(x, y)
+    }
+    fn set_quirks_mode(&self, mode: QuirksMode) {
+        self.0.set_quirks_mode(mode)
+    }
+    fn append_before_sibling(&self, sibling: &Handle, new_node: NodeOrText<Handle>) {
+        self.0.append_before_sibling(sibling, new_node)
+    }
+    fn add_attrs_if_missing(&self, target: &Handle, attrs: Vec<Attribute>) {
+        self.0.add_attrs_if_missing(target, attrs)
+    }
+    fn associate_with_form(&self, target: &Handle, form: &Handle, nodes: (&Handle, Option<&Handle>)) {
+        self.0.associate_with_form(target, form, nodes)
+    }
+    fn remove_from_parent(&self, target: &Handle) {
+        self.0.remove_from_parent(target)
+    }
+    fn reparent_children(&self, node: &Handle, new_parent: &Handle) {
+        self.0.reparent_children(node, new_parent)
+    }
+    fn is_mathml_annotation_xml_integration_point(&self, handle: &Handle) -> bool {
+        self.0.is_mathml_annotation_xml_integration_point(handle)
+    }
+    fn set_current_line(&self, line_number: u64) {
+        self.0.set_current_line(line_number)
+    }
+    fn allow_declarative_shadow_roots(&self, intended_parent: &Handle) -> bool {
+        self.0.allow_declarative_shadow_roots(intended_parent)
+    }
+    fn attach_declarative_shadow(&self, location: &Handle, template: &Handle, attrs: &[Attribute]) -> bool {
+        self.0.attach_declarative_shadow(location, template, attrs)
+    }
+    fn maybe_clone_an_option_into_selectedcontent(&self, _option: &Handle) {}
+}
 
 /// Elements whose text children are serialized without escaping.
 const RAW_TEXT: &[&str] = &[
@@ -119,7 +224,9 @@ impl Document {
             },
             ..Default::default()
         };
-        let dom = html5ever::parse_document(RcDom::default(), opts).one(html);
+        let dom = html5ever::parse_document(Sink(RcDom::default()), opts)
+            .one(html)
+            .0;
         let mut doc = Document::empty(true);
         let mut stack: Vec<(Handle, NodeId)> = dom
             .document
@@ -656,6 +763,40 @@ mod tests {
         assert_eq!(doc.text_content(trs[0]), "ac");
         assert_eq!(doc.parent(moved[0]), None);
         assert_eq!(doc.previous_element_sibling(last), Some(doc.children(trs[0])[0]));
+    }
+
+    /// A select of thousands of options parses in linear time (issue
+    /// #12: RcDom walked the whole select on each `</option>`), every
+    /// option kept, and a `selectedcontent` gets no clone, as AngleSharp
+    /// has none.
+    #[test]
+    fn a_select_of_thousands_of_options_parses_in_linear_time() {
+        let mut html = String::from("<body><form><select name=category>");
+        for i in 0..8000 {
+            html.push_str(&format!("<option value={i}>Category {i}</option><div>{i}</div>"));
+        }
+        html.push_str("</select></form></body>");
+        let (tx, rx) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let started = std::time::Instant::now();
+            let doc = Document::parse_html(&html);
+            let options = crate::prowlarr::cardigann::css::select_all(&doc, doc.root(), "option")
+                .unwrap()
+                .len();
+            let _ = tx.send((options, started.elapsed()));
+        });
+        let (options, took) = rx
+            .recv_timeout(std::time::Duration::from_secs(10))
+            .expect("parsed in seconds, not minutes");
+        assert_eq!(options, 8000);
+        assert!(took < std::time::Duration::from_secs(5), "{took:?}");
+
+        let doc = Document::parse_html(
+            "<select><button><selectedcontent></selectedcontent></button>\
+             <option selected>Movies</option></select>",
+        );
+        let content = first(&doc, "selectedcontent");
+        assert!(doc.children(content).is_empty());
     }
 
     #[test]

@@ -1,8 +1,9 @@
 //! A Cardigann indexer whose page keeps the parser busy far past the
 //! indexer's timeout (issue #12: Il Corsaro Blu spun a core for good and
 //! its test never answered): its test and its search end within the
-//! timeout with the original's timeout error. The definition and the pages
-//! are hand-made (`tests/fixtures/prowlarr/cardigann-timeout`).
+//! timeout with the original's timeout error. And the page that did it, a
+//! select of thousands of options, is parsed in time. The definitions and
+//! the pages are hand-made (`tests/fixtures/prowlarr/cardigann-timeout`).
 
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -43,6 +44,26 @@ fn torrents() -> String {
     page
 }
 
+/// A search page whose form has a category select of thousands of
+/// options, then the rows.
+fn select_torrents() -> String {
+    let mut page = String::from(
+        "<!DOCTYPE html><html><body><a href=\"logout.php\">Logout</a>\
+         <form name=\"torrent_search\" action=\"index.php\" method=\"get\"><select name=\"category\">",
+    );
+    for i in 0..ROWS {
+        page.push_str(&format!("<option value=\"{i}\">Category {i}</option>"));
+    }
+    page.push_str("</select></form><table class=\"lista\">");
+    for i in 0..3 {
+        page.push_str(&format!(
+            "<tr><td>Release {i}</td><td><a href=\"download.php?id={i}\">dl</a></td></tr>"
+        ));
+    }
+    page.push_str("</table></body></html>");
+    page
+}
+
 /// The site: its login page until the form is posted, then the session's
 /// pages.
 async fn site(request: Request) -> Response {
@@ -53,6 +74,7 @@ async fn site(request: Request) -> Response {
         .and_then(|v| v.to_str().ok())
         .is_some_and(|c| c.contains("session=fixture"));
     let query = request.uri().query().unwrap_or("").to_string();
+    let select = request.uri().path().starts_with("/select.test/");
     if request.method() == Method::POST {
         return (
             StatusCode::FOUND,
@@ -64,6 +86,7 @@ async fn site(request: Request) -> Response {
             .into_response();
     }
     match (logged_in, query.contains("page=torrents")) {
+        (true, true) if select => html(select_torrents()),
         (true, true) => html(torrents()),
         (true, false) => html(file("index.html")),
         (false, _) => html(file("login.html")),
@@ -71,6 +94,10 @@ async fn site(request: Request) -> Response {
 }
 
 async fn setup() -> (Arc<Service>, NabIndexer) {
+    setup_with("unarr-timeout").await
+}
+
+async fn setup_with(definition: &str) -> (Arc<Service>, NabIndexer) {
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
     tokio::spawn(async move { axum::serve(listener, Router::new().fallback(site)).await.unwrap() });
@@ -87,7 +114,7 @@ async fn setup() -> (Arc<Service>, NabIndexer) {
         implementation: "Cardigann".into(),
         config_contract: "CardigannSettings".into(),
         settings: json!({
-            "definitionFile": "unarr-timeout",
+            "definitionFile": definition,
             "extraFieldData": {"username": "fixture", "password": "fixture"},
             "baseSettings": {"queryTimeout": 2},
         }),
@@ -134,4 +161,25 @@ async fn a_search_ends_within_the_indexers_timeout() {
         .expect("the search ends within the indexer's timeout")
         .unwrap();
     assert!(fetched.releases.is_empty());
+}
+
+/// The page of issue #12's spin: a select of thousands of options. Parsed
+/// in time, its rows are found.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_page_with_a_select_of_thousands_of_options_is_searched_in_time() {
+    let (service, indexer) = setup_with("unarr-select").await;
+    let failures = tokio::time::timeout(LIMIT, service.test(&indexer))
+        .await
+        .expect("the test ends within the indexer's timeout");
+    assert_eq!(failures, Vec::<String>::new());
+    let criteria = Criteria {
+        search_type: "search".into(),
+        search_term: Some("Release".into()),
+        ..Criteria::default()
+    };
+    let fetched = tokio::time::timeout(LIMIT, service.fetch(&indexer, &criteria, Utc::now()))
+        .await
+        .expect("the search ends within the indexer's timeout")
+        .unwrap();
+    assert_eq!(fetched.releases.len(), 3, "{:?}", fetched.queries);
 }
