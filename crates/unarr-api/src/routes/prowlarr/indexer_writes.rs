@@ -1,7 +1,7 @@
 //! Writing Prowlarr's indexers (`IndexerController`, on
 //! `ProviderControllerBase`): add, update, delete, test, test all and bulk,
 //! for Newznab and Torznab. The other implementations are refused until
-//! their milestones (5c, 5d) can test them.
+//! their milestone (5d) can test them.
 
 use axum::extract::{Path, Request, State};
 use axum::http::StatusCode;
@@ -480,6 +480,55 @@ pub async fn test(State(state): State<AppState>, request: Request) -> ApiResult<
     let failures = test_provider(&state, &model).await?;
     verify(failures, true)?;
     Ok(Json(json!({})))
+}
+
+/// `POST /indexer/action/{name}` (`ProviderControllerBase.RequestAction`):
+/// a definition's links (`getUrls`), the captcha of a form login
+/// (`checkCaptcha`); nothing for the other actions.
+pub async fn action(
+    State(state): State<AppState>,
+    axum::extract::Path(name): axum::extract::Path<String>,
+    request: Request,
+) -> ApiResult<Json<Value>> {
+    let (_, body) = body_of(request).await?;
+    let id = body["id"].as_i64().unwrap_or(0);
+    let existing = if id > 0 { find(&state, id).await? } else { None };
+    let model = to_model(&body, id, existing.as_ref(), state.now());
+    if model.implementation != "Cardigann" {
+        return Ok(Json(json!({})));
+    }
+    // The router lowers the path; the original's names are `getUrls` and
+    // `checkCaptcha`.
+    match name.to_ascii_lowercase().as_str() {
+        "geturls" => {
+            let options: Vec<Value> = body["indexerUrls"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(Value::as_str)
+                .map(|u| json!({"value": u, "name": u}))
+                .collect();
+            Ok(Json(json!({ "options": options })))
+        }
+        "checkcaptcha" => {
+            let Some(indexer) = NabIndexer::from_provider(&model) else {
+                return Ok(Json(json!({})));
+            };
+            match state.prowlarr().cardigann_captcha(&indexer).await {
+                Ok(Some(c)) => {
+                    use base64::Engine as _;
+                    Ok(Json(json!({ "captchaRequest": {
+                        "type": "image",
+                        "contentType": c.content_type,
+                        "imageData": base64::engine::general_purpose::STANDARD.encode(&c.image),
+                    }})))
+                }
+                Ok(None) => Ok(Json(json!({}))),
+                Err(e) => Err(ApiError::Internal(anyhow::anyhow!(e))),
+            }
+        }
+        _ => Ok(Json(json!({}))),
+    }
 }
 
 /// `POST /indexer/testall`: each enabled indexer whose settings are valid,

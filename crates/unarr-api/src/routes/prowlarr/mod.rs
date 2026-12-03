@@ -77,6 +77,7 @@ pub fn api_router() -> Router<AppState> {
         .route("/indexer/categories", get(indexers::categories))
         .route("/indexer/test", post(indexer_writes::test))
         .route("/indexer/testall", post(indexer_writes::test_all))
+        .route("/indexer/action/{name}", post(indexer_writes::action))
         .route(
             "/indexer/bulk",
             axum::routing::put(indexer_writes::bulk_update).delete(indexer_writes::bulk_delete),

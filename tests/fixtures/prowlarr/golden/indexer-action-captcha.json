@@ -1,0 +1,10 @@
+{
+  "body": {},
+  "recordedAt": "2026-12-02T23:15:21Z",
+  "request": {
+    "body": "bodies/indexer-test-ilcorsaroblu.json",
+    "method": "POST",
+    "path": "/api/v1/indexer/action/checkCaptcha"
+  },
+  "status": 200
+}

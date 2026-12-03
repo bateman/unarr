@@ -254,7 +254,8 @@ impl Definitions {
         CardigannDefinition::parse(file, &text)
     }
 
-    fn text(&self, file: &str) -> Result<String, DefinitionError> {
+    /// A definition file's text.
+    pub fn text(&self, file: &str) -> Result<String, DefinitionError> {
         let name = format!("{file}.yml");
         let not_found = || DefinitionError::NotFound(file.to_string());
         if file.contains('/') || file.contains('\\') || file.contains("..") {
@@ -338,7 +339,7 @@ fn find_file(dir: &Path, name: &str) -> Option<PathBuf> {
 // YAML, as a tree of scalars kept as written.
 
 #[derive(Debug, Clone)]
-enum Node {
+pub(crate) enum Node {
     /// A scalar's text, and whether it reads as null (`~`, `null`, empty).
     Scalar(String, bool),
     Seq(Vec<Node>),
@@ -346,7 +347,7 @@ enum Node {
 }
 
 impl Node {
-    fn is_null(&self) -> bool {
+    pub(crate) fn is_null(&self) -> bool {
         matches!(self, Node::Scalar(_, true))
     }
 }
@@ -381,15 +382,10 @@ impl Builder {
                         *pending = Some(String::new());
                     }
                 },
-                Some(key) => {
-                    // A dictionary's indexer: a repeated key keeps its
-                    // first place and takes the last value.
-                    if let Some(slot) = entries.iter_mut().find(|(k, _)| *k == key) {
-                        slot.1 = node;
-                    } else {
-                        entries.push((key, node));
-                    }
-                }
+                // Every entry is kept, a repeated key included: `fields`
+                // keeps them all (`KeyValuePairList`), the other mappings
+                // read them through `mapping`.
+                Some(key) => entries.push((key, node)),
             },
             Some((Node::Scalar(..), _, _)) => {}
         }
@@ -428,7 +424,7 @@ impl MarkedEventReceiver for Builder {
     }
 }
 
-fn load_yaml(text: &str) -> Result<Node, String> {
+pub(crate) fn load_yaml(text: &str) -> Result<Node, String> {
     let mut builder = Builder::default();
     let mut parser = Parser::new_from_str(text);
     parser.load(&mut builder, false).map_err(|e| e.to_string())?;
@@ -441,17 +437,29 @@ fn load_yaml(text: &str) -> Result<Node, String> {
 // ---------------------------------------------------------------------------
 // From the tree to the model, as YamlDotNet would fill the C# classes.
 
-type R<T> = Result<T, String>;
+pub(crate) type R<T> = Result<T, String>;
 
-fn mapping<'a>(node: &'a Node, what: &str) -> R<Option<&'a [(String, Node)]>> {
+/// A mapping as a dictionary or a class reads it: a repeated key keeps
+/// its first place and takes the last value (the dictionary's indexer, or
+/// a property set twice).
+pub(crate) fn mapping<'a>(node: &'a Node, what: &str) -> R<Option<Vec<(&'a String, &'a Node)>>> {
     match node {
-        Node::Map(entries) => Ok(Some(entries)),
+        Node::Map(entries) => {
+            let mut out: Vec<(&String, &Node)> = Vec::with_capacity(entries.len());
+            for (k, v) in entries {
+                match out.iter_mut().find(|(key, _)| *key == k) {
+                    Some(slot) => slot.1 = v,
+                    None => out.push((k, v)),
+                }
+            }
+            Ok(Some(out))
+        }
         n if n.is_null() => Ok(None),
         _ => Err(format!("{what}: expected a mapping")),
     }
 }
 
-fn string(node: &Node, what: &str) -> R<Option<String>> {
+pub(crate) fn string(node: &Node, what: &str) -> R<Option<String>> {
     match node {
         Node::Scalar(_, true) => Ok(None),
         Node::Scalar(text, false) => Ok(Some(text.clone())),
@@ -459,7 +467,7 @@ fn string(node: &Node, what: &str) -> R<Option<String>> {
     }
 }
 
-fn boolean(node: &Node, what: &str) -> R<bool> {
+pub(crate) fn boolean(node: &Node, what: &str) -> R<bool> {
     match node {
         Node::Scalar(_, true) => Ok(false),
         Node::Scalar(text, false) => match text.trim().to_ascii_lowercase().as_str() {
@@ -471,7 +479,7 @@ fn boolean(node: &Node, what: &str) -> R<bool> {
     }
 }
 
-fn strings(node: &Node, what: &str) -> R<Option<Vec<Option<String>>>> {
+pub(crate) fn strings(node: &Node, what: &str) -> R<Option<Vec<Option<String>>>> {
     match node {
         Node::Seq(items) => items
             .iter()
@@ -483,13 +491,13 @@ fn strings(node: &Node, what: &str) -> R<Option<Vec<Option<String>>>> {
     }
 }
 
-fn string_map(node: &Node, what: &str) -> R<Option<Pairs>> {
+pub(crate) fn string_map(node: &Node, what: &str) -> R<Option<Pairs>> {
     let Some(entries) = mapping(node, what)? else {
         return Ok(None);
     };
     entries
         .iter()
-        .map(|(k, v)| Ok((k.clone(), string(v, what)?)))
+        .map(|(k, v)| Ok(((*k).clone(), string(v, what)?)))
         .collect::<R<Vec<_>>>()
         .map(Some)
 }
@@ -499,7 +507,7 @@ fn from_node(root: &Node) -> R<CardigannDefinition> {
     let Some(entries) = mapping(root, "definition")? else {
         return Err("empty definition".into());
     };
-    for (key, value) in entries {
+    for (key, value) in &entries {
         match key.as_str() {
             "id" => def.id = string(value, key)?,
             "name" => def.name = string(value, key)?,
@@ -518,7 +526,7 @@ fn from_node(root: &Node) -> R<CardigannDefinition> {
             _ => {}
         }
     }
-    if def.legacylinks.is_none() && !entries.iter().any(|(k, _)| k == "legacylinks") {
+    if def.legacylinks.is_none() && !entries.iter().any(|(k, _)| *k == "legacylinks") {
         def.legacylinks = Some(Vec::new());
     }
     Ok(def)
@@ -564,7 +572,7 @@ fn login(node: &Node) -> R<Option<Login>> {
             "captcha" => {
                 if let Some(captcha) = mapping(value, key)? {
                     // CaptchaBlock.Image throws when YamlDotNet sets it.
-                    if captcha.iter().any(|(k, _)| k == "image") {
+                    if captcha.iter().any(|(k, _)| *k == "image") {
                         return Err("login/captcha/image is deprecated".into());
                     }
                     login.captcha = true;
@@ -616,7 +624,7 @@ fn caps(node: &Node) -> R<Option<Caps>> {
                     Some(modes) => Some(
                         modes
                             .iter()
-                            .map(|(k, v)| Ok((k.clone(), strings(v, k)?)))
+                            .map(|(k, v)| Ok(((*k).clone(), strings(v, k)?)))
                             .collect::<R<Vec<_>>>()?,
                     ),
                 }

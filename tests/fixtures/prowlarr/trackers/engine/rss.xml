@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>Unarr Engine XML</title>
+<junk/>
+<item>
+<title>Nightmare Alley &amp;amp; Friends 2021 1080p</title>
+<comments>https://engine.test/xml/details.php?id=11</comments>
+<link>https%3A%2F%2Fengine.test%2Fxml%2Fdownload.php%3Fid%3D11</link>
+<category>movies</category>
+<size>2.13 GB</size>
+<pubDate>Mon, 30 Nov 2026 18:00:00 +0000</pubDate>
+<seeders>412</seeders>
+<peers>37</peers>
+<description>SW50ZXJuYWwgcmVsZWFzZSwgcmVtdXggb2YgdGhlIFVIRA</description>
+<imdb>tt7740496</imdb>
+</item>
+<item>
+<title>The Pitt S01E02 1080p</title>
+<comments>https://engine.test/xml/details.php?id=12</comments>
+<link>https%3A%2F%2Fengine.test%2Fxml%2Fdownload.php%3Fid%3D12</link>
+<category>tv</category>
+<size>1.5 GB</size>
+<pubDate>2026-11-29 08:30:00</pubDate>
+<seeders>980</seeders>
+<peers>120</peers>
+<description>d2Vi</description>
+</item>
+</channel>
+</rss>

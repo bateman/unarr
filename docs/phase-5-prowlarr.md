@@ -897,3 +897,66 @@ FlareSolverr (5c), the native indexers (5d), the indexer proxies by tag,
 the applications' sync and the other writes (5e); `indexer/action`
 (the definitions' `getUrls`); a scaled Prowlarr fixture, and Prowlarr in
 `scripts/compare-originals.py`.
+
+## Status of 5c, December 2026
+
+Recorded and replayed on the same fixture as 5a and 5b, the trackers of
+the list and the FlareSolverr proxy answered by the mock as the original's
+proxy (decision 4): pages hand-made from each definition's selectors at
+the pinned copy, no tracker contacted, no real account (Il Corsaro Blu's
+login takes the anonymiser's placeholders).
+
+| Exit criterion | Status |
+|----------------|--------|
+| Every Cardigann and native indexer of the list searches, reads its RSS, logs in when it has to and downloads against the mock trackers, with the results, the served XML and the history equal to the oracle | Yes: 42 goldens of 5c in `golden/` (`tests/contract_prowlarr.rs`), the seven definitions and Knaben: caps, RSS and a search each, Sonarr's, Radarr's and Lidarr's requests, Prowlarr's own search, five downloads (a details page to a magnet, a torrent through Prowlarr, a magnet), the test of three, `getUrls` and `checkCaptcha`, then the history, the statistics and the statuses. Il Corsaro Blu logs in by its form behind FlareSolverr; the four tagged `flaresolverr` go through the mock solver. Relative dates ("2 hours ago") are compared without their clock, the history as a multiset. |
+| Every definition of the pinned copy loads | Yes: `tests/cardigann_sweep.rs` loads the 583 and checks their keys, filters, setting types, logins, 8,566 selectors, JSON paths and patterns, and renders their RSS search; three fail as the original fails until their settings are saved (DESIGN.md section 25). |
+| The features beyond the list replay against the original on hand-made pages | Yes: 20 goldens of the engine suite (`engine/`), five hand-made definitions in `Definitions/Custom`: XML, the `get`, `post`, `cookie` and `form` logins, a 2FA field, the captcha shown to the UI, and every filter no definition of the list uses, each recorded from the original first. |
+| The definitions update runs as decision 7 says | Yes: on start and every day (`IndexerDefinitionUpdate`), `package.zip` from the Servarr server laid over `<data>/Definitions`, the built-in copy under it; `tests/prowlarr_definitions.rs` against a local server. Not run against the real server from the cloud session. |
+| The earlier goldens are untouched | Yes: no golden of 5a, 5b, Sonarr or Radarr re-recorded; `make ui && make check` green. |
+
+What 5c delivered against its six points:
+
+1. **The source of the definitions**: the built-in copy, the folder over
+   it, its `Custom` folder, the daily update from the Servarr server;
+   `IndexerNoDefinitionCheck` and `OutdatedDefinitionCheck`.
+2. **The engine** (`unarr_core::prowlarr::cardigann`): the definitions
+   read as the original reads them, the Go templates, every filter, HTML,
+   XML and JSON answers, rows and fields, every login method and the
+   relogin, the cookies kept in the status, the captcha, the download
+   (selectors, info hash, magnet, a request before), the original's
+   error messages. AngleSharp's selectors, Newtonsoft's paths and dates,
+   and `DateTimeUtil` are ported with it; the original's
+   `ApplyGoTemplateTextFixture`, `DateTimeUtilFixture`,
+   `ParseUtilFixture` and `CookieUtilFixture` are its unit tests.
+3. **Knaben**, ported from `Knaben.cs`.
+4. **FlareSolverr**, by tag, as the original applies it (DESIGN.md
+   section 25).
+5. **Vectors and the sweep**: the 42 and 20 goldens above, the sweep.
+6. **Issue #31**: settled with the original at the pin under the trace
+   log. The cause is LimeTorrents' keyword-less page, whose releases
+   carry the site's `Other` and `TV shows` categories, which Prowlarr's
+   search rightly filters out of Radarr's `cat=2000` RSS ("4 releases
+   from LimeTorrents (Cardigann) which didn't contain search categories
+   [2000] were filtered"); not Prowlarr's code, so decision 8 asks for no
+   difference, and none is made (DESIGN.md section 25).
+
+Size: some 16,300 lines of Rust, of which the ported libraries (selectors
+and DOM, JSON paths, dates) about 9,000 with their tests; 62 goldens and
+the sweep. Within the estimate (7 to 10 thousand lines, and 2 to 3
+thousand more for the whole engine) once the libraries the original
+takes from .NET are counted, which the estimate did not.
+
+Measured (`docs/originals-comparison.md`): the real library with the
+script, and Prowlarr at work by hand: idle 28 MiB against the original's
+417, the Cardigann and Knaben searches as fast or faster, the calls that
+wait for the rate limit within 0.1 s. In the script's run Radarr's `/movie`
+came out slower than the original's (16.3 ms against 13.0, the
+original's warm-up not settled); 5c changes no Radarr route.
+
+Not done, left to the milestones that own them: the other native
+indexers (5d); HTTP and SOCKS proxies, the indexer proxies' writes and
+their status check, the remaining writes (adding a Cardigann indexer from
+the UI), the applications' sync (5e). Not done here: captures of the
+public trackers from the NAS (decision 4, C): the pages are hand-made;
+the catalogue read from the server's list on each call (the folder the
+package fills is read instead).

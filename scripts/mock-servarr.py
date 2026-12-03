@@ -220,6 +220,32 @@ INDEXER_HOSTS = {
     "therarbg.com": "torznab",
     "torznab.invalid": "torznab",
 }
+# The trackers of the Prowlarr fixture (milestone 5c): their pages, the
+# FlareSolverr solver and the Cloudflare challenge are described by
+# `prowlarr/trackers/routes.json` under the fixtures, which unarr-mock reads
+# too, so that both mocks answer alike. Loaded by `main`.
+TRACKERS: dict = {"routes": [], "protected": [], "solver": {}}
+
+
+def tracker_hosts() -> set[str]:
+    return {r["host"] for r in TRACKERS["routes"]}
+
+
+def glob_match(pattern: str, path: str) -> bool:
+    """`*` matches any run of characters, `/` included."""
+    return re.fullmatch(".*".join(re.escape(p) for p in pattern.split("*")), path) is not None
+
+
+def request_cookies(headers) -> dict[str, str]:
+    jar: dict[str, str] = {}
+    for value in headers.get_all("Cookie") or []:
+        for part in value.split(";"):
+            name, _, val = part.strip().partition("=")
+            if name:
+                jar[name] = val
+    return jar
+
+
 # The hosts that serve images: answered with a stand-in, never fetched.
 ARTWORK_HOSTS = ("artworks.thetvdb.com", "image.tmdb.org")
 # The Servarr services, whose `v1/time` is answered with the clock and
@@ -559,7 +585,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     def do_CONNECT(self):
         host, _, _port = self.path.rpartition(":")
-        if (host not in METADATA_HOSTS and host not in INDEXER_HOSTS) or Handler.tls is None:
+        if (host not in METADATA_HOSTS and host not in INDEXER_HOSTS and host not in tracker_hosts()) or Handler.tls is None:
             self.close_connection = True
             return self.reply(403, b"", "text/plain", f"connect {host} refused")
         self.send_response(200, "Connection established")
@@ -624,7 +650,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             absolute = urllib.parse.urlsplit(self.path)
             # A plain proxy request for any other host is refused at once,
             # as its CONNECT would be: nothing leaves the machine.
-            if absolute.hostname not in METADATA_HOSTS and absolute.hostname not in INDEXER_HOSTS:
+            if absolute.hostname not in METADATA_HOSTS and absolute.hostname not in INDEXER_HOSTS and absolute.hostname not in tracker_hosts():
                 self.close_connection = True
                 return self.reply(403, b"", "text/plain", f"proxy {absolute.hostname} refused")
             self.path = f"/{absolute.hostname}{absolute.path or '/'}" + (f"?{absolute.query}" if absolute.query else "")
@@ -634,6 +660,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         host, _, rest = path[1:].partition("/")
         if host in METADATA_HOSTS:
             return self.metadata(host, "/" + rest, parsed.query)
+        if host in tracker_hosts():
+            return self.tracker(host, "/" + rest, parsed.query, body)
         if host in INDEXER_HOSTS:
             kind = INDEXER_HOSTS[host]
             if q.get("t") == "movie":
@@ -1194,6 +1222,62 @@ class Handler(http.server.BaseHTTPRequestHandler):
             stored.with_suffix(".status").write_text(f"{status}\n")
         log(f"recorded {url} -> {status}, {len(body)} bytes")
 
+    def tracker(self, host: str, path: str, query: str, body: bytes) -> None:
+        """A tracker's answer, by `prowlarr/trackers/routes.json`."""
+        base = self.fixtures / "prowlarr" / "trackers"
+        q = dict(urllib.parse.parse_qsl(query, keep_blank_values=True))
+        cookies = request_cookies(self.headers)
+        solver = TRACKERS["solver"]
+        if host in TRACKERS["protected"]:
+            name, _, value = solver["cookie"].partition("=")
+            if cookies.get(name) != value or self.headers.get("User-Agent") != solver["userAgent"]:
+                challenge = (base / "challenge.html").read_bytes()
+                # `send_response` would add a second `Server` header, and
+                # the original looks for `cloudflare` as its only value.
+                self.send_response_only(403)
+                self.send_header("Date", self.date_time_string())
+                self.send_header("Server", "cloudflare")
+                self.send_header("Content-Type", "text/html; charset=UTF-8")
+                self.send_header("Content-Length", str(len(challenge)))
+                self.end_headers()
+                self.wfile.write(challenge)
+                return self.record(403, f"tracker {host}: challenge")
+        form = {}
+        if self.command == "POST" and "x-www-form-urlencoded" in (self.headers.get("Content-Type") or ""):
+            form = dict(urllib.parse.parse_qsl(body.decode("utf-8", "replace"), keep_blank_values=True))
+        for route in TRACKERS["routes"]:
+            if route["host"] != host or route.get("method", "GET") != self.command.replace("HEAD", "GET"):
+                continue
+            if not glob_match(route["path"], path):
+                continue
+            if any(q.get(k) != v for k, v in route.get("query", {}).items()):
+                continue
+            if any(form.get(k) != v for k, v in route.get("form", {}).items()):
+                continue
+            if any(cookies.get(k) != v for k, v in route.get("cookies", {}).items()):
+                continue
+            status = route.get("status", 200)
+            if route.get("torrent"):
+                data = synth_torrent(path.rsplit("/", 1)[-1].split(".")[0].upper())
+                content_type = "application/x-bittorrent"
+            elif "file" in route:
+                data = (base / route["file"]).read_bytes()
+                content_type = route.get("contentType", "text/html; charset=utf-8")
+            else:
+                data, content_type = b"", route.get("contentType", "text/html; charset=utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            if "location" in route:
+                self.send_header("Location", route["location"])
+            for cookie in route.get("setCookies", []):
+                self.send_header("Set-Cookie", cookie)
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(data)
+            return self.record(status, f"tracker {host}: {route.get('file', 'torrent' if route.get('torrent') else status)}")
+        self.reply(404, b"no route\n", "text/plain", f"tracker {host}: no route")
+
     def indexer(self, kind: str, q: dict[str, str], any_key: bool = False) -> None:
         if (q.get("apikey") == "badkey") if any_key else (q.get("apikey") != API_KEY):
             return self.reply(200, ERROR_100.encode(), "application/xml", "error-100")
@@ -1255,6 +1339,9 @@ def main() -> None:
     STATE.reset()
     host, _, port = args.listen.rpartition(":")
     Handler.fixtures = args.fixtures
+    routes = args.fixtures / "prowlarr" / "trackers" / "routes.json"
+    if routes.is_file():
+        TRACKERS.update(json.loads(routes.read_text(encoding="utf-8")))
     Handler.logfile = args.log
     if args.log:
         args.log.parent.mkdir(parents=True, exist_ok=True)

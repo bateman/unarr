@@ -766,6 +766,39 @@ impl NetRegex {
         })
     }
 
+    /// A pattern compiled as it is written, for the .NET constructs the
+    /// renaming cannot carry (a balancing group `(?<-o>)`, a condition
+    /// on a group `(?(o)...)`): no duplicate names and no repeated
+    /// captures, groups still numbered the .NET way.
+    pub fn verbatim(pattern: &str) -> Result<NetRegex, String> {
+        let full = convert_unicode_escapes(pattern);
+        let re = compile(&full)?;
+        let mut names: HashMap<String, Vec<usize>> = HashMap::new();
+        let mut unnamed = Vec::new();
+        let mut order = Vec::new();
+        for (i, name) in re.capture_names().enumerate().skip(1) {
+            match name {
+                Some(n) => {
+                    if !names.contains_key(n) {
+                        order.push(n.to_string());
+                    }
+                    names.entry(n.to_string()).or_default().push(i);
+                }
+                None => unnamed.push(i),
+            }
+        }
+        let mut numbered = vec![0];
+        numbered.extend(unnamed);
+        numbered.extend(order.iter().map(|n| names[n][0]));
+        Ok(NetRegex {
+            full,
+            names,
+            numbered,
+            slot: Slot::kept(re),
+            twin: None,
+        })
+    }
+
     /// The pattern as the engine takes it, its groups by .NET name and
     /// its numbered groups.
     #[allow(clippy::type_complexity)]
@@ -968,6 +1001,17 @@ impl<'t> NetCaptures<'_, 't> {
                     .collect()
             })
             .unwrap_or_default()
+    }
+
+    /// How many groups the pattern numbers (`Groups.Count`), the whole
+    /// match included.
+    pub fn group_count(&self) -> usize {
+        self.re.numbered.len()
+    }
+
+    /// Whether the pattern has a group of that name, taking part or not.
+    pub fn has_group(&self, name: &str) -> bool {
+        self.re.names.contains_key(name)
     }
 
     /// `Groups[n].Value` by .NET number.

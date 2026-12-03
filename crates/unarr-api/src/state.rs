@@ -211,11 +211,13 @@ impl AppState {
     /// clients.
     pub fn prowlarr(&self) -> &Arc<unarr_core::prowlarr::service::Service> {
         self.0.prowlarr_service.get_or_init(|| {
-            Arc::new(unarr_core::prowlarr::service::Service::new(
+            let service = Arc::new(unarr_core::prowlarr::service::Service::new(
                 self.0.db.clone(),
                 self.0.http.client.clone(),
                 self.0.http.no_redirect.clone(),
-            ))
+            ));
+            service.set_definitions(self.prowlarr_definitions().definitions());
+            service
         })
     }
 
@@ -338,6 +340,14 @@ impl AppState {
         runtime.set_backup(self.backup_context());
         runtime.set_media_cover_dir(self.runtime().media_cover_dir.clone());
         runtime.set_host_hooks(self.host_hooks());
+        if self.personality() == Personality::Prowlarr {
+            let service = self.prowlarr().clone();
+            runtime.set_definition_hooks(unarr_core::commands::DefinitionHooks {
+                dir: self.runtime().app_data.join("Definitions"),
+                http: self.http().client.clone(),
+                updated: Arc::new(move || service.clear_definitions()),
+            });
+        }
         runtime.start();
         let mut events = runtime.subscribe();
         let state = self.clone();

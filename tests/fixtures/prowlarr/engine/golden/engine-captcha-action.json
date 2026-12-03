@@ -1,0 +1,16 @@
+{
+  "body": {
+    "captchaRequest": {
+      "contentType": "image/png",
+      "imageData": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+      "type": "image"
+    }
+  },
+  "recordedAt": "2026-12-02T23:51:44Z",
+  "request": {
+    "body": "bodies/engine-captcha.json",
+    "method": "POST",
+    "path": "/api/v1/indexer/action/checkCaptcha"
+  },
+  "status": 200
+}

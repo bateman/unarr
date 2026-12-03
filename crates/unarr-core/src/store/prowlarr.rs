@@ -499,6 +499,25 @@ pub fn set_indexer_cookies(
     Ok(())
 }
 
+/// The cookies an indexer keeps (`GetIndexerCookies`) and when they
+/// expire.
+pub fn indexer_cookies(
+    conn: &Connection,
+    indexer_id: i64,
+) -> anyhow::Result<(Option<String>, Option<DateTime<Utc>>)> {
+    let row: Option<(Option<String>, Option<String>)> = conn
+        .query_row(
+            "SELECT cookies, cookies_expiration_date FROM provider_status WHERE kind = ?1 AND provider_id = ?2",
+            params![ProviderKind::Indexer.as_str(), indexer_id],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )
+        .optional()?;
+    Ok(match row {
+        None => (None, None),
+        Some((cookies, until)) => (cookies, until.as_deref().and_then(time::parse_utc)),
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

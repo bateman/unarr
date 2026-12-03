@@ -85,12 +85,54 @@ pub fn proxy_link(
     if !base.is_empty() && !base.starts_with('/') {
         base.insert(0, '/');
     }
-    let encrypted = protect(key, link)?;
+    let encrypted = protect(key, &uri_display(link))?;
     let encoded = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(encrypted.as_bytes());
     Some(format!(
         "{server}{base}/{indexer_id}/download?apikey={api_key}&link={encoded}&file={}",
         url_encode(file)
     ))
+}
+
+/// `Uri.ToString()`, which the original protects: the escaped characters
+/// shown as they are (a space, a letter, UTF-8), those that mean something
+/// in a URL (`:/?#[]@!$&'()*+,;=%`) and the controls kept escaped, and so
+/// are bytes that are not UTF-8 (`%E9` alone).
+pub fn uri_display(link: &str) -> String {
+    let bytes = link.as_bytes();
+    let escaped = |i: usize| -> Option<u8> {
+        (bytes.get(i) == Some(&b'%'))
+            .then(|| bytes.get(i + 1..i + 3))
+            .flatten()
+            .and_then(|h| std::str::from_utf8(h).ok())
+            .and_then(|h| u8::from_str_radix(h, 16).ok())
+            .filter(|v| !(b":/?#[]@!$&'()*+,;=%".contains(v) || *v < 0x20 || *v == 0x7f))
+    };
+    let mut out = String::with_capacity(link.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        // A run of escapes that may be shown, decoded together.
+        let start = i;
+        let mut run = Vec::new();
+        while let Some(v) = escaped(i) {
+            run.push(v);
+            i += 3;
+        }
+        if run.is_empty() {
+            let ch = link[i..].chars().next().expect("a char");
+            out.push(ch);
+            i += ch.len_utf8();
+            continue;
+        }
+        let mut at = start;
+        for chunk in run.utf8_chunks() {
+            out.push_str(chunk.valid());
+            at += chunk.valid().len() * 3;
+            let invalid = chunk.invalid().len();
+            out.push_str(&link[at..at + invalid * 3]);
+            at += invalid * 3;
+        }
+    }
+    out
 }
 
 /// `DownloadMappingService.ConvertToNormalLink`: the indexer's URL back,
@@ -156,5 +198,19 @@ mod tests {
             url_encode("The Pitt S01E01 [1080p]"),
             "The+Pitt+S01E01+%5B1080p%5D"
         );
+    }
+
+    #[test]
+    fn shows_a_link_as_uri_tostring() {
+        // Unreserved escapes shown, UTF-8 decoded, reserved ones kept.
+        assert_eq!(
+            uri_display("magnet:?dn=The%20Pitt%2ES01%E2%9C%93&tr=udp%3A%2F%2Fx%3A1%2Fa%26b%23c%25"),
+            "magnet:?dn=The Pitt.S01✓&tr=udp%3A%2F%2Fx%3A1%2Fa%26b%23c%25"
+        );
+        // Controls stay escaped, a lone `%` or a bad pair is text.
+        assert_eq!(uri_display("a%0Ab%7Fc%zz%4"), "a%0Ab%7Fc%zz%4");
+        // A byte that is not UTF-8 stays escaped; the rest of the run is shown.
+        assert_eq!(uri_display("caf%E9%20au%20lait%C3%A9"), "caf%E9 au laité");
+        assert_eq!(uri_display("x%41%E9%42"), "xA%E9B");
     }
 }

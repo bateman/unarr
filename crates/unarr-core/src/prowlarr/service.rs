@@ -19,12 +19,18 @@ use serde_json::Value;
 use super::caps::Capabilities;
 use super::release::{self, FeedError, Protocol, Release};
 use super::search::{request_url, Criteria, NabSettings};
+
+mod cardigann;
+mod knaben;
+mod net;
+use super::cardigann::http as cardigann_http;
 use crate::db::Db;
 use crate::indexers::status::{self as status_rules, Policy};
 use crate::model::{Provider, ProviderKind};
 use crate::store;
 use crate::store::prowlarr::{HistoryEventType, HistoryRow};
 use crate::sync::Recover;
+pub use net::ProxyContext;
 
 /// Capabilities are kept a week, keyed by the settings.
 const CAPS_TTL: StdDuration = StdDuration::from_secs(7 * 24 * 3600);
@@ -59,14 +65,38 @@ pub struct NabIndexer {
     pub limits_unit: i64,
     pub query_timeout: Option<i64>,
     pub prefer_magnet: bool,
+    /// What runs the indexer.
+    pub engine: IndexerEngine,
+}
+
+/// The implementation behind an indexer.
+#[derive(Debug, Clone, PartialEq)]
+pub enum IndexerEngine {
+    /// Newznab or Torznab.
+    Nab,
+    /// A Cardigann definition, by its file, with the indexer's settings.
+    Cardigann {
+        definition: String,
+        settings: super::cardigann::engine::Settings,
+    },
+    /// The native Knaben indexer.
+    Knaben,
 }
 
 impl NabIndexer {
     /// A stored Newznab or Torznab indexer; `None` for the others.
     pub fn from_provider(p: &Provider) -> Option<NabIndexer> {
-        let protocol = match p.implementation.as_str() {
-            "Newznab" => Protocol::Usenet,
-            "Torznab" => Protocol::Torrent,
+        let (protocol, engine) = match p.implementation.as_str() {
+            "Newznab" => (Protocol::Usenet, IndexerEngine::Nab),
+            "Torznab" => (Protocol::Torrent, IndexerEngine::Nab),
+            "Cardigann" => (
+                Protocol::Torrent,
+                IndexerEngine::Cardigann {
+                    definition: p.settings["definitionFile"].as_str().unwrap_or("").to_string(),
+                    settings: super::cardigann::engine::Settings::from_value(&p.settings),
+                },
+            ),
+            "Knaben" => (Protocol::Torrent, IndexerEngine::Knaben),
             _ => return None,
         };
         let a = &p.attributes;
@@ -90,6 +120,7 @@ impl NabIndexer {
             prefer_magnet: p.settings["torrentBaseSettings"]["preferMagnetUrl"]
                 .as_bool()
                 .unwrap_or(false),
+            engine,
         })
     }
 
@@ -152,6 +183,10 @@ pub enum AnswerError {
     UnexpectedStatus,
     Html,
     Feed(FeedError),
+    /// `IndexerException` of the engine, with its message.
+    Indexer(String),
+    /// `CloudFlareProtectionException`.
+    Cloudflare,
 }
 
 impl FetchError {
@@ -175,6 +210,14 @@ impl FetchError {
                     "Indexer responded with html content. Site is likely blocked or unavailable.".into()
                 }
                 AnswerError::Feed(f) => f.message(),
+                AnswerError::Indexer(m) => m.clone(),
+                AnswerError::Cloudflare => format!(
+                    "Unable to access {}, blocked by CloudFlare Protection.",
+                    reqwest::Url::parse(&a.url)
+                        .ok()
+                        .and_then(|u| u.host_str().map(str::to_string))
+                        .unwrap_or_default()
+                ),
             },
         }
     }
@@ -239,6 +282,13 @@ pub struct Service {
     last_request: Mutex<HashMap<String, Instant>>,
     /// The client each protocol's last grab went to, for the turn.
     last_client: Mutex<HashMap<String, i64>>,
+    /// FlareSolverr's user agent, per host it solved (its `UserAgent`
+    /// cache).
+    solver_agents: Mutex<HashMap<String, String>>,
+    /// Where the definitions are read from, and those parsed for the
+    /// engine (`GetCachedDefinition`), until the next update.
+    definitions: RwLock<Option<Arc<super::definitions::Definitions>>>,
+    parsed: Mutex<HashMap<String, Arc<super::cardigann::model::Definition>>>,
 }
 
 impl Service {
@@ -253,6 +303,9 @@ impl Service {
             rate_limit: RwLock::new(StdDuration::from_secs(2)),
             last_request: Mutex::new(HashMap::new()),
             last_client: Mutex::new(HashMap::new()),
+            solver_agents: Mutex::new(HashMap::new()),
+            definitions: RwLock::new(None),
+            parsed: Mutex::new(HashMap::new()),
         }
     }
 
@@ -288,7 +341,19 @@ impl Service {
     }
 
     async fn wait_turn(&self, url: &str) {
+        self.wait_turn_at_least(url, StdDuration::ZERO).await;
+    }
+
+    /// The turn of a host, waiting at least `minimum` since its last
+    /// request (a definition's `requestDelay`); none when the tests take
+    /// no rate limit.
+    async fn wait_turn_at_least(&self, url: &str, minimum: StdDuration) {
         let interval = *self.rate_limit.read().recover();
+        let interval = if interval.is_zero() {
+            interval
+        } else {
+            interval.max(minimum)
+        };
         if interval.is_zero() {
             return;
         }
@@ -357,6 +422,15 @@ impl Service {
     /// `NewznabCapabilitiesProvider.GetCapabilities`: the site's `t=caps`,
     /// kept a week. An `<error>` gives the defaults, as there.
     pub async fn capabilities(&self, indexer: &NabIndexer) -> Result<Arc<Capabilities>, FetchError> {
+        match &indexer.engine {
+            IndexerEngine::Nab => {}
+            IndexerEngine::Cardigann { .. } => {
+                return self
+                    .cardigann_capabilities(indexer)
+                    .map_err(FetchError::Unreadable)
+            }
+            IndexerEngine::Knaben => return Ok(Arc::new(knaben::capabilities())),
+        }
         let key = indexer.settings_json.to_string();
         if let Some((caps, at)) = self.caps.lock().recover().get(&key) {
             if at.elapsed() < CAPS_TTL {
@@ -396,6 +470,11 @@ impl Service {
         criteria: &Criteria,
         now: DateTime<Utc>,
     ) -> Result<Fetched, FetchError> {
+        match &indexer.engine {
+            IndexerEngine::Nab => {}
+            IndexerEngine::Cardigann { .. } => return self.fetch_cardigann(indexer, criteria, now).await,
+            IndexerEngine::Knaben => return self.fetch_knaben(indexer, criteria, now).await,
+        }
         // The original fetches them inside `FetchReleases`' `try`: their
         // failure is the indexer's.
         let caps = match self.capabilities(indexer).await {
@@ -1056,7 +1135,17 @@ impl Service {
             self.record_grab(indexer.id, &grab, true, now).await;
             return Ok(Downloaded::Redirect(link.to_string()));
         }
-        match self.download_file(indexer, link).await {
+        let fetched = match &indexer.engine {
+            IndexerEngine::Nab => self.download_file(indexer, link).await,
+            IndexerEngine::Cardigann { .. } => self.download_cardigann(indexer, link, now).await,
+            IndexerEngine::Knaben => {
+                let mut request = cardigann_http::Request::new(cardigann_http::Method::Get, link);
+                request.allow_auto_redirect = false;
+                self.download_request(indexer, &mut request, StdDuration::from_secs(2), now)
+                    .await
+            }
+        };
+        match fetched {
             Ok((data, elapsed)) => {
                 self.record_success(indexer.id).await;
                 grab.elapsed_ms = elapsed;
@@ -1086,6 +1175,9 @@ impl Service {
     /// `HttpIndexerBase.TestConnection` and `Newznab.TestCapabilities`:
     /// the failures, worded as the original words them.
     pub async fn test(&self, indexer: &NabIndexer) -> Vec<String> {
+        if indexer.engine != IndexerEngine::Nab {
+            return self.test_http(indexer).await;
+        }
         self.clear_capabilities();
         let caps = match self.capabilities(indexer).await {
             Ok(c) => c,
@@ -1147,7 +1239,7 @@ pub fn protocol_of(p: &Provider) -> Option<Protocol> {
 
 /// `HttpIndexerBase.IsValidRelease`: a title always; a size and a category
 /// too unless the search is interactive.
-fn valid(r: &Release, interactive: bool, indexer: &str) -> bool {
+pub(crate) fn valid(r: &Release, interactive: bool, indexer: &str) -> bool {
     if r.title.as_deref().is_none_or(|t| t.trim().is_empty()) {
         tracing::error!("Invalid Release from indexer: {indexer}. No title provided.");
         return false;
@@ -1172,7 +1264,7 @@ fn valid(r: &Release, interactive: bool, indexer: &str) -> bool {
 /// The back-off a failure asks: the indexer's `Retry-After` (an hour when
 /// it names none) on a 429, an hour on a request limit, the escalation's
 /// otherwise.
-fn back_off(e: &FetchError) -> Duration {
+pub(crate) fn back_off(e: &FetchError) -> Duration {
     match e {
         FetchError::Answered(a, AnswerError::TooManyRequests) => a
             .retry_after
@@ -1198,13 +1290,15 @@ fn transport_error(e: &reqwest::Error, url: &str) -> FetchError {
 }
 
 /// `TestConnection`'s failure for an error.
-fn test_failure(e: &FetchError) -> String {
+pub(crate) fn test_failure(e: &FetchError) -> String {
     match e {
         FetchError::Answered(_, AnswerError::Feed(FeedError::Auth(m))) => {
             format!("Indexer returned result for RSS URL, Credentials appears to be invalid. Response: {m}")
         }
         FetchError::Answered(_, AnswerError::Feed(FeedError::Unsupported(m))) => format!("Indexer feed is not supported: {m}"),
         FetchError::Answered(_, AnswerError::Feed(other)) => format!("Unable to connect to indexer. {}", other.message()),
+        FetchError::Answered(_, AnswerError::Indexer(m)) => format!("Unable to connect to indexer. {m}"),
+        FetchError::Answered(_, AnswerError::Cloudflare) => e.message(),
         FetchError::Answered(_, AnswerError::Server) => format!(
             "Unable to connect to indexer, indexer's server is unavailable. Try again later. {}",
             e.message()

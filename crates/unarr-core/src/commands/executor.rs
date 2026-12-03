@@ -105,6 +105,17 @@ pub struct HostHooks {
     pub host_facts: Arc<dyn Fn() -> health::HostFacts + Send + Sync>,
 }
 
+/// Prowlarr's definitions, as the runtime updates them.
+#[derive(Clone)]
+pub struct DefinitionHooks {
+    /// `<app data>/Definitions`.
+    pub dir: std::path::PathBuf,
+    /// Prowlarr's own client (its user agent, proxy and certificates).
+    pub http: reqwest::Client,
+    /// Called after an update: the parsed definitions are forgotten.
+    pub updated: std::sync::Arc<dyn Fn() + Send + Sync>,
+}
+
 pub struct Runtime {
     /// The application whose commands and tasks these are.
     personality: crate::Personality,
@@ -156,6 +167,7 @@ pub struct Runtime {
     backup: std::sync::RwLock<Option<crate::backup::BackupContext>>,
     /// What only the host of the runtime can do, when it said how.
     host: std::sync::RwLock<Option<HostHooks>>,
+    definitions: std::sync::RwLock<Option<DefinitionHooks>>,
     /// `EpisodeRefreshedService._searchCache`: recently aired episodes a
     /// refresh added, searched for once the series is scanned.
     refreshed_search: Mutex<std::collections::HashMap<i64, Vec<i64>>>,
@@ -317,6 +329,7 @@ impl Runtime {
             media_cover_dir: std::sync::RwLock::new(None),
             backup: std::sync::RwLock::new(None),
             host: std::sync::RwLock::new(None),
+            definitions: std::sync::RwLock::new(None),
             refreshed_search: Mutex::new(std::collections::HashMap::new()),
         });
         *runtime.me.lock().recover() = Arc::downgrade(&runtime);
@@ -359,6 +372,33 @@ impl Runtime {
     /// Where the series covers live (`<app data>/MediaCover`).
     pub fn set_media_cover_dir(&self, dir: std::path::PathBuf) {
         *self.media_cover_dir.write().recover() = Some(dir);
+    }
+
+    /// Where Prowlarr's definitions are kept and how their update reaches
+    /// the indexer layer.
+    pub fn set_definition_hooks(&self, hooks: DefinitionHooks) {
+        *self.definitions.write().recover() = Some(hooks);
+    }
+
+    /// `IndexerDefinitionUpdateService.UpdateLocalDefinitions`: the
+    /// Servarr server's `package.zip` laid over the `Definitions` folder,
+    /// the parsed definitions forgotten. A failure is logged and changes
+    /// nothing.
+    pub async fn update_definitions(&self) {
+        let Some(hooks) = self.definitions.read().recover().clone() else {
+            return;
+        };
+        let url = self
+            .augment()
+            .upstreams()
+            .url(crate::prowlarr::source::PACKAGE_URL);
+        match crate::prowlarr::source::update(&hooks.http, &url, &hooks.dir).await {
+            Ok(n) => {
+                (hooks.updated)();
+                tracing::debug!("Updated indexer definitions ({n} files)");
+            }
+            Err(e) => tracing::error!("Definition update failed: {e:#}"),
+        }
     }
 
     /// How the commands that act on the host (its log, its API key) do it.
@@ -478,6 +518,7 @@ impl Runtime {
                 _ => "https://services.sonarr.tv/v1/ping",
             }),
             http: self.http(),
+            definitions_dir: self.definitions.read().recover().as_ref().map(|h| h.dir.clone()),
             host: self
                 .host
                 .read()
@@ -1052,6 +1093,10 @@ impl Runtime {
                     .await?;
                 Ok(())
             }
+            CommandBody::IndexerDefinitionUpdate => {
+                self.update_definitions().await;
+                Ok(())
+            }
             _ => self.run_shared(model, id, trigger).await,
         }
     }
@@ -1061,7 +1106,7 @@ impl Runtime {
     async fn run_shared(&self, model: &CommandModel, id: i64, trigger: Trigger) -> anyhow::Result<()> {
         match &model.body {
             // Prowlarr's alone, run by `run_prowlarr`.
-            CommandBody::CleanUpHistory => Ok(()),
+            CommandBody::CleanUpHistory | CommandBody::IndexerDefinitionUpdate => Ok(()),
             CommandBody::RssSync => self.rss_sync(id).await,
             // Run as the refresh by `run`: never seen here.
             CommandBody::RefreshMonitoredDownloads | CommandBody::CheckForFinishedDownload => {

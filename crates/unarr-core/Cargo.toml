@@ -43,10 +43,13 @@ image = { version = "0.25", default-features = false, features = ["jpeg", "png"]
 # advisories; the event parser also gives each scalar as written, which is
 # how YamlDotNet hands one to a text property.
 yaml-rust2 = { version = "0.13.2", default-features = false }
+html5ever = "0.40"
+markup5ever_rcdom = "0.40.1"
 # The same definitions compiled into the binary (already used by unarr-api).
 rust-embed = { version = "8", features = ["include-exclude"] }
 # Prowlarr's protected download links (`ProtectionService`): AES-CBC with
 # PKCS#7, which ring does not offer.
+encoding_rs = "0.8"
 aes = "0.8"
 cbc = { version = "0.1", features = ["alloc"] }
 

@@ -18,7 +18,7 @@ use tokio::sync::Notify;
 use crate::db::Db;
 use crate::store;
 
-pub use executor::{Event, HostHooks, Runtime};
+pub use executor::{DefinitionHooks, Event, HostHooks, Runtime};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CommandStatus {
@@ -283,6 +283,9 @@ pub enum CommandBody {
     /// Prowlarr's `CleanUpHistoryCommand`: history older than the
     /// configured days removed.
     CleanUpHistory,
+    /// Prowlarr's `IndexerDefinitionUpdateCommand`: the definitions
+    /// fetched from the Servarr server.
+    IndexerDefinitionUpdate,
     ApplicationUpdateCheck {
         install_major_update: bool,
     },
@@ -449,6 +452,10 @@ const NAMES: &[(&str, &str)] = &[
     ("CheckHealth", "NzbDrone.Core.HealthCheck.CheckHealthCommand"),
     ("Housekeeping", "NzbDrone.Core.Housekeeping.HousekeepingCommand"),
     ("CleanUpHistory", "NzbDrone.Core.History.CleanUpHistoryCommand"),
+    (
+        "IndexerDefinitionUpdate",
+        "NzbDrone.Core.IndexerVersions.IndexerDefinitionUpdateCommand",
+    ),
     (
         "ApplicationUpdateCheck",
         "NzbDrone.Core.Update.Commands.ApplicationUpdateCheckCommand",
@@ -756,6 +763,7 @@ impl CommandBody {
                     | CommandBody::CheckHealth
                     | CommandBody::Housekeeping
                     | CommandBody::CleanUpHistory
+                    | CommandBody::IndexerDefinitionUpdate
                     | CommandBody::Backup { .. }
                     | CommandBody::ClearLog
                     | CommandBody::DeleteLogFiles
@@ -763,7 +771,13 @@ impl CommandBody {
                     | CommandBody::ResetApiKey
                     | CommandBody::ApplicationUpdateCheck { .. }
             ),
-            _ => !movies && !matches!(self, CommandBody::CleanUpHistory),
+            _ => {
+                !movies
+                    && !matches!(
+                        self,
+                        CommandBody::CleanUpHistory | CommandBody::IndexerDefinitionUpdate
+                    )
+            }
         }
     }
 
@@ -885,6 +899,7 @@ impl CommandBody {
             "CheckHealth" => CommandBody::CheckHealth,
             "Housekeeping" => CommandBody::Housekeeping,
             "CleanUpHistory" => CommandBody::CleanUpHistory,
+            "IndexerDefinitionUpdate" => CommandBody::IndexerDefinitionUpdate,
             "ApplicationUpdateCheck" => CommandBody::ApplicationUpdateCheck {
                 install_major_update: body["installMajorUpdate"].as_bool().unwrap_or(false),
             },
@@ -993,6 +1008,7 @@ impl CommandBody {
             CommandBody::CheckHealth => "CheckHealth",
             CommandBody::Housekeeping => "Housekeeping",
             CommandBody::CleanUpHistory => "CleanUpHistory",
+            CommandBody::IndexerDefinitionUpdate => "IndexerDefinitionUpdate",
             CommandBody::ApplicationUpdateCheck { .. } => "ApplicationUpdateCheck",
             CommandBody::UpdateSceneMapping => "UpdateSceneMapping",
             CommandBody::CleanUpRecycleBin => "CleanUpRecycleBin",
@@ -1056,6 +1072,7 @@ impl CommandBody {
                 | CommandBody::CheckHealth
                 | CommandBody::Housekeeping
                 | CommandBody::CleanUpHistory
+                | CommandBody::IndexerDefinitionUpdate
                 | CommandBody::UpdateSceneMapping
                 | CommandBody::CleanUpRecycleBin
                 | CommandBody::ResetQualityDefinitions { .. }

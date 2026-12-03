@@ -1,0 +1,81 @@
+{
+  "body": {
+    "options": [
+      {
+        "name": "https://thepiratebay.org/",
+        "value": "https://thepiratebay.org/"
+      },
+      {
+        "name": "https://thepiratebay.ninjaproxy1.com/",
+        "value": "https://thepiratebay.ninjaproxy1.com/"
+      },
+      {
+        "name": "https://tpb.proxyninja.org/",
+        "value": "https://tpb.proxyninja.org/"
+      },
+      {
+        "name": "https://thepiratebay.torrentbay.st/",
+        "value": "https://thepiratebay.torrentbay.st/"
+      },
+      {
+        "name": "https://mirrorbay.top/",
+        "value": "https://mirrorbay.top/"
+      },
+      {
+        "name": "https://thepiratebay0.org/",
+        "value": "https://thepiratebay0.org/"
+      },
+      {
+        "name": "https://thepiratebay10.xyz/",
+        "value": "https://thepiratebay10.xyz/"
+      },
+      {
+        "name": "https://pirateproxylive.org/",
+        "value": "https://pirateproxylive.org/"
+      },
+      {
+        "name": "https://thehiddenbay.com/",
+        "value": "https://thehiddenbay.com/"
+      },
+      {
+        "name": "https://thepiratebay.zone/",
+        "value": "https://thepiratebay.zone/"
+      },
+      {
+        "name": "https://tpb.party/",
+        "value": "https://tpb.party/"
+      },
+      {
+        "name": "https://piratebayproxy.live/",
+        "value": "https://piratebayproxy.live/"
+      },
+      {
+        "name": "https://piratebay.live/",
+        "value": "https://piratebay.live/"
+      },
+      {
+        "name": "https://piratebay.party/",
+        "value": "https://piratebay.party/"
+      },
+      {
+        "name": "https://thepiratebay.party/",
+        "value": "https://thepiratebay.party/"
+      },
+      {
+        "name": "https://thepiratebay.cloud/",
+        "value": "https://thepiratebay.cloud/"
+      },
+      {
+        "name": "https://tpb.re/",
+        "value": "https://tpb.re/"
+      }
+    ]
+  },
+  "recordedAt": "2026-12-02T23:15:17Z",
+  "request": {
+    "body": "bodies/indexer-test-thepiratebay.json",
+    "method": "POST",
+    "path": "/api/v1/indexer/action/getUrls"
+  },
+  "status": 200
+}

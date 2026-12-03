@@ -355,6 +355,29 @@ impl CapabilitiesCategories {
             .collect()
     }
 
+    /// `MapTrackerCatDescToNewznab`: the Newznab categories of a site's
+    /// category description, case ignored.
+    pub fn map_tracker_desc_to_newznab(&self, desc: &str) -> Vec<IndexerCategory> {
+        if desc.trim().is_empty() {
+            return Vec::new();
+        }
+        self.mappings
+            .iter()
+            .filter(|(_, d, _)| {
+                d.as_deref()
+                    .is_some_and(|d| !d.trim().is_empty() && d.to_lowercase() == desc.to_lowercase())
+            })
+            .map(|(_, _, id)| {
+                by_id(*id).unwrap_or(IndexerCategory {
+                    id: *id,
+                    name: None,
+                    description: None,
+                    sub_categories: Vec::new(),
+                })
+            })
+            .collect()
+    }
+
     /// `SupportedCategories`: those asked for that the tree holds.
     pub fn supported(&self, query: &[i32]) -> Vec<i32> {
         self.tree

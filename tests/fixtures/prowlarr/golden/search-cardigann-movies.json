@@ -1,0 +1,213 @@
+{
+  "body": [
+    {
+      "age": 366,
+      "ageHours": 8789.254408208944,
+      "ageMinutes": 527355.2644925467,
+      "categories": [
+        {
+          "id": 2040,
+          "name": "Movies/HD",
+          "subCategories": []
+        },
+        {
+          "id": 100207,
+          "subCategories": []
+        }
+      ],
+      "fileName": "Nightmare Alley 2021 1080p BluRay x264.torrent",
+      "files": 3,
+      "guid": "magnet:?xt=urn:btih:3B1F8A6E2C9D4F7A1B5E8C0D2F4A6B8C9E1D3F5A&dn=Nightmare%20Alley%202021%201080p%20BluRay%20x264&tr=http%3a%2f%2ftracker.opentrackr.org%3a1337%2fannounce&tr=udp%3a%2f%2ftracker.auctor.tv%3a6969%2fannounce&tr=udp%3a%2f%2fopentracker.i2p.rocks%3a6969%2fannounce&tr=https%3a%2f%2fopentracker.i2p.rocks%3a443%2fannounce&tr=udp%3a%2f%2fopen.demonii.com%3a1337%2fannounce&tr=udp%3a%2f%2ftracker.openbittorrent.com%3a6969%2fannounce&tr=http%3a%2f%2ftracker.openbittorrent.com%3a80%2fannounce&tr=udp%3a%2f%2fopen.stealth.si%3a80%2fannounce&tr=udp%3a%2f%2ftracker.torrent.eu.org%3a451%2fannounce&tr=udp%3a%2f%2ftracker.moeking.me%3a6969%2fannounce&tr=udp%3a%2f%2fexplodie.org%3a6969%2fannounce&tr=udp%3a%2f%2fexodus.desync.com%3a6969%2fannounce&tr=udp%3a%2f%2fuploads.gamecoast.net%3a6969%2fannounce&tr=udp%3a%2f%2ftracker1.bt.moack.co.kr%3a80%2fannounce&tr=udp%3a%2f%2ftracker.tiny-vps.com%3a6969%2fannounce&tr=udp%3a%2f%2ftracker.theoks.net%3a6969%2fannounce&tr=udp%3a%2f%2ftracker.skyts.net%3a6969%2fannounce&tr=udp%3a%2f%2ftracker-udp.gbitt.info%3a80%2fannounce&tr=udp%3a%2f%2fopen.tracker.ink%3a6969%2fannounce&tr=udp%3a%2f%2fmovies.zsw.ca%3a6969%2fannounce",
+      "imdbId": 7740496,
+      "indexer": "The Pirate Bay",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 11,
+      "infoHash": "3B1F8A6E2C9D4F7A1B5E8C0D2F4A6B8C9E1D3F5A",
+      "infoUrl": "https://thepiratebay.party/description.php?id=80112233",
+      "leechers": 37,
+      "magnetUrl": "http://127.0.0.1:9696/11/download?apikey=0123456789abcdef0123456789abcdef&link=RGFENjFPMWs2S3VQV3VkSjJjZXlmYkxjdWNPT2JQdU5WZ1YzSkpIYVpKaFpORzhBc09JbHdtckpHYk9WWU91akJyVmRrY1Y3WGdHYU1VTGZsdzJUR25QZ2p3b2NCTVpOSEg2bEtiUnVkdXVYN1YvcjN2SzVCbzg1ekwyeEZTWjNIWTZuaEFMZUd6QlhJMWZDdTdxcFd5eTRZVnBPeVRWK3FKSnJHU1NQM2RSQTgwd3JzK1F2LzJIV3lKdjNwTUw3TTFJS1NMUXZrbVoyQ1NoVnBFaGRSVEwyY0Zib2YvbkJPczd0bjVCQ2NaRWdZS1VoRUxEaWw5Vnd1NXNzYWQ5WThxUWJhUzh3U2lVa1ZLNWQ5WEMxdkZEVHp2MU5RMEg4WHA2TzBZVEgzNm0yYVkzN095RXV2Y0k0WEdLUml6V2pteG1TOW5QN0hjZk9QY1NhZ0paNnowUGx2dDQ4dUpodEVJQkx4bnhJUUR5dkhiVG5WcHJxSzFyck1qakFwTWtnWTBhdm9mbkZ0bG9SVGpmSkZGNTltSVh4WjVNWUxsV1hid3Z6S0dsOUlvZVpjSmVDVFE5VGtuL3E2dkM1eFFnYWpRM2s4WVdyQmNjbFhpNFZRYlpsUkU5MkhKaEpnN2J6b0RlVk5rRmNUQ0c0dm1YUWFIMTJFUXhEMHN1alZoSUZqSjcwdXM5YjY0QVdEN2kvWUo2amd0ZTl6Nm9BUjRaV2RXNUhnOGRZOEcxb0xOc21wZ0wzZjEyVkdoZGI1dWZRTWREVzZ4ZTBQRWRjd3J2bGZ4WE5pcDgzb1lqUGFrZmlRd3NCd3ByWG02bGlUWDBSZk9lMkFsbDJvYTNqL3pmYWZwQjlkQ1grL1dWWGdqR1lzaGY0RDVueDZvekRhOExGTXF4REZnZk9BY0hNUjI0L1lhMmVXQStRU3Qyd1owRWJkdDduV3lBS1hYVUhvcHJDZ21qamF1ajRibnlzc1VDclVnTHVFdDhKc2pUd2RJVnVtZ3FDTlFpejhYVGQ1MGViNVY0NGxGSWtnTXdGRS9sNVZtYnArZXh1YkFKTmNnSnN6L0djMGVPYmxBc1ZDdEd1K0R3NDNOK0tOYWcvdHhJa1A2bGRsUy9kMVVlTTZwbTgrL2ljR2YyRzZqMDRhb3ZvTDlaTVMzV25ydStwdjB3c3RjSmF4SHJ1dmRVaEE0ZEtDc1BRRkduRnp4MFpURUZIcXIrZjRrd1B1a2pNSVpzRzgyM2NKVXdrLzV3NU9aU1BWWXlEMGkzVFp5VU55MmxNOGtFQk1lWmluZlFxOTJETWg3WUxnck9BNk0rVmpDa1MxbWhaN3VCZ3kvN3pWZ0pmdVlGOGplYmNlZ2lmZmplQXVaYk4vZ1ltMHpMdU9jN1BOUWtBbjBCL0kyZHZTWlF1UE53a2IxdGF6WTg0eENMSWRoNDcyNWwwSWpGTGtwTzVHY0VZUjNPLyt6VU1kVWI0ZFA1NzJ3K1dFS0NXdmYzeTJ6UFpqcHpueWUwT3hvakwxTTgva05TUVNZMEl2UEFMc09USVJMVStETC8yUERJY0RaeDRFa0RiTittSDM2Q2FNcUVLL0NlNlRxNFNmS2k5eVMxdzE5bHV4SHhwVU1JQW1mWk5KR1NvaE9KcmczZVpZejhDUmpzQjZScGpvUFQrbjc1Q2UxOUFQRm5BeTN3Mjd1RnV6L1V2elVZMzc5YTNndFYzdXFVVlcwL1V0MzBhRUhvdFhZa092OWFGbDc0N2F4eUhYZmlaaVpNTk5CUUpsdXRidFE0dDBmSlI4YmwzR21IZmVUbVFqNUc2MGwxMVFYcGw1eExvbElJdTd5aXVmdWVwMnVLYW1LR25QL2tNMnNCSmgyYkh6QUZSYnZWSzF4cjczOW8zT3Ruc3dUN3BQSEViUGFKdXJjZnJDUFU4VXNCTlozYVRuZlIxR3pDNlNBVlVqSEFMSGNIVlpSZGFDRDJZeWFuVkkydXhTTVJnUG1hVWZmblA3Y3R3K2gvNFRKL3g2VU1yM2hWMUIzL0lpNGlmVlZjbHhEYWxuZVZnNm8zQnNlZ0ZaZ2Riam0zWGlrNS9SL1N3ZU1OM1JwOE9IRHNHRkJYY2pVRT0&file=Nightmare+Alley+2021+1080p+BluRay+x264",
+      "protocol": "torrent",
+      "publishDate": "2025-12-01T18:00:00Z",
+      "seeders": 412,
+      "size": 2287217868,
+      "sortTitle": "nightmare alley 2021 1080p bluray x264",
+      "title": "Nightmare Alley 2021 1080p BluRay x264",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 1492,
+      "ageHours": 35831.25440826736,
+      "ageMinutes": 2149875.264496045,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100201,
+          "subCategories": []
+        }
+      ],
+      "fileName": "Nightmare Alley 1947 720p BluRay.torrent",
+      "files": 2,
+      "guid": "magnet:?xt=urn:btih:4E6A8C0E2A4C6E8A0C2E4A6C8E0A2C4E6A8C0E2A&dn=Nightmare%20Alley%201947%20720p%20BluRay&tr=http%3a%2f%2ftracker.opentrackr.org%3a1337%2fannounce&tr=udp%3a%2f%2ftracker.auctor.tv%3a6969%2fannounce&tr=udp%3a%2f%2fopentracker.i2p.rocks%3a6969%2fannounce&tr=https%3a%2f%2fopentracker.i2p.rocks%3a443%2fannounce&tr=udp%3a%2f%2fopen.demonii.com%3a1337%2fannounce&tr=udp%3a%2f%2ftracker.openbittorrent.com%3a6969%2fannounce&tr=http%3a%2f%2ftracker.openbittorrent.com%3a80%2fannounce&tr=udp%3a%2f%2fopen.stealth.si%3a80%2fannounce&tr=udp%3a%2f%2ftracker.torrent.eu.org%3a451%2fannounce&tr=udp%3a%2f%2ftracker.moeking.me%3a6969%2fannounce&tr=udp%3a%2f%2fexplodie.org%3a6969%2fannounce&tr=udp%3a%2f%2fexodus.desync.com%3a6969%2fannounce&tr=udp%3a%2f%2fuploads.gamecoast.net%3a6969%2fannounce&tr=udp%3a%2f%2ftracker1.bt.moack.co.kr%3a80%2fannounce&tr=udp%3a%2f%2ftracker.tiny-vps.com%3a6969%2fannounce&tr=udp%3a%2f%2ftracker.theoks.net%3a6969%2fannounce&tr=udp%3a%2f%2ftracker.skyts.net%3a6969%2fannounce&tr=udp%3a%2f%2ftracker-udp.gbitt.info%3a80%2fannounce&tr=udp%3a%2f%2fopen.tracker.ink%3a6969%2fannounce&tr=udp%3a%2f%2fmovies.zsw.ca%3a6969%2fannounce",
+      "imdbId": 39645,
+      "indexer": "The Pirate Bay",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 11,
+      "infoHash": "4E6A8C0E2A4C6E8A0C2E4A6C8E0A2C4E6A8C0E2A",
+      "infoUrl": "https://thepiratebay.party/description.php?id=70000001",
+      "leechers": 1,
+      "magnetUrl": "http://127.0.0.1:9696/11/download?apikey=0123456789abcdef0123456789abcdef&link=cWhFOC95SU9qUTNsdng0ekNnWkpXRDM4eFJEekp4L2xYWUJ6ZmlXYjNiWmhEcWoreWNld3A4R25BcExZbkpoS1F1c2N0djBZelpublRwa2dveVRGWlorTzVtZnFJc1NSUm1SLzVnRXE4Wk5vODR4bkF4dVlRN0NIN0FwWnl1eG8zNnpETDh3SWE2Y1MzTXZTelRLM3AwbHB4Nk9PTzRLaEdRdnZFZGZyVU84SC9udzN0UmRsL2FmN0VtK3V2QVlYdmVYUTB3TGFnZDQreGMrTHFJRkVERGlkK08yU2VreXh1cGNqMWNINEVLMGwwVW4va29nU0cveFFQRFIxK2poYmNlbGhMZzBKRGlDU1c1SmlLNno3c0U2VG9FclZnUUlaQ24xMm5jUHhzWGFROGRRRm92eElXeWRqT2t1aEI5TCtoMml1RUFjTmttRG9zUFhnM0I0dENMZDN4RG5kbHdJWUhyazRnWFM1ejR4ZzZmK09lUnphenc1bUVOSHJWaGgvcUsxMmRidFZTNE8xQVdZaENQNTBNdHpPblltU2lDVlRlUG0vQjZ1WE1ZbzB5WERTNlArODFEbG1nMTJSYnJxUWpEOFk4TmJsUVVHSTA4ZXB2eDRvbUhZeDA4ZTJXUkYyeEdoaTdORHh2dWNSWmRGaWxMTCswaWVHbzU5VzRqRkRZSk1NSkpsNTNCdXB3dHJDUkV5WTh4TWNpSW1PeUN4ZndvdTdNZ2ROamx5aE1OMDRzNnJJQjlmUitDUjA5dFhGNmoyeUF0aFRCdzlDK3FRV1RvUVk1MVBRQy9aVXI2T0ZOU1pnWmx6MXp5L2xjWENxdFlUcmFrTGx3NnZwdFdaYVIybFoyM3VXL1NyQlh1NUpreWEreXk1SER4cWxFSVRoR1RScjhPZHBFM0NUVWJlSlRxSUdwcHYvUEtLczZERUx3MElZMm54YlZMYkxLVU9oQVBvYTgvVi9nWHpVRng2WDdYb3d0WXdCSFdzb2xRc3lIVWNtcERkTTNCL09LNjNMNDlBRlVZL0NoVUE0YjlMTzJxRjhIcTFOQWJxeFdvYm9PKzRlTXYxU0tncHdnKzdyNjdjY1QvS0RPSzFRRHlHY0lVRDIyRHlqai9aMG5pSlB0VW5FdFQ0RmNxSXJFaHpZdEh1bHpMRzZML2c2V3p2Sk5zYzJDbmw2R0s0YWlpNGZFRzhFUEx5ZFlKUjBKbzNwcDFCS2VhNHN0czJNZ2txVnRQWE9rd3lET0hVZElQdjNiVktSNmx2RjY0cXZZQWRrd3JBUllzVmZNd1BrRktDUllBU0NtUUhzQVN2TktITkdWeXVXMExjTnhab1hPWWl0djBkd1hhbnhxVmJWMzlvUXVVdmRVQmxqZTRmTjVGaUs3RGtQQS9qTVhiOFo3ckpsd2p2amd1QlNERk5idElqKzI5aytrSmlsZ08zbzJ0V0Q3cW1UczJ5N3VKa1o3QWhjcEVrNWttMUlFWjVLeFhoWmpxSHZNelpVWFczNldEWEZIbndlNzlORTBOd0RSdy9LbktoVENEZzU0Nk5taG41QXdNOHo3VHlXcmVmbUcyWXk5OXFjTWhFWGZlYW5sQko1ZFhrSS9iNVN3a2RqNjF4VDBCVmUwVlRGcGdyRUNDYzUrbWQ0TmVVUnVqcmpQWFJrZ29oSW5TVUxCbUJReklyays5ZGl0Q0g5dm5lNzBkN0dmYXFJUXdVdnZvTU5WZkg1SnFZeVJHMDF6WlNSODBYMStPWUdCZi9pVFo5MlNHRFZHRjlwazBtK2RraE5YMU00ZU56d0hoNnkvZHpyTDQ5UVFqNmJVN0J4MG53YlNmOXBnSlM3WU1yZlJVNCt6U2pXSXBVWGUzYjhOeit1LzhNT1ZKeVpGSG1halB4UWRqWnVzRDZBSzNERlJPSkEzNXhFY3VQQklrc1dFWXNTTVBieDI1NU5HWk8rMlZ1cytoVkdDUVQwa0tqM08yUlZpNGxiWVlOQ2dLZXllNVc5Y1AvTTJFWHB6UzBISnIxZndpR3Y2MDRUSnlMWEdZVG13eTQ4YlV5TTlBOGp5dmpUcDI5MXRUd0d5M0ZkTHZ6aFd5WDEzTzNZQ3c0bUhsWT0&file=Nightmare+Alley+1947+720p+BluRay",
+      "protocol": "torrent",
+      "publishDate": "2022-11-01T00:00:00Z",
+      "seeders": 12,
+      "size": 891289600,
+      "sortTitle": "nightmare alley 1947 720p bluray",
+      "title": "Nightmare Alley 1947 720p BluRay",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 1,
+      "ageHours": 29.25440828525,
+      "ageMinutes": 1755.2644971166667,
+      "categories": [
+        {
+          "id": 2040,
+          "name": "Movies/HD",
+          "subCategories": []
+        },
+        {
+          "id": 3101000,
+          "subCategories": []
+        }
+      ],
+      "fileName": "Nightmare Alley 2021 1080p BluRay x264.torrent",
+      "guid": "https://thepiratebay.org/description.php?id=80112233",
+      "imdbId": 0,
+      "indexer": "Knaben",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 13,
+      "infoHash": "3b1f8a6e2c9d4f7a1b5e8c0d2f4a6b8c9e1d3f5a",
+      "infoUrl": "https://thepiratebay.org/description.php?id=80112233",
+      "leechers": 37,
+      "magnetUrl": "http://127.0.0.1:9696/13/download?apikey=0123456789abcdef0123456789abcdef&link=a3ZLY3VDNGdBSGhRNjdPdEMxMXlOb0l3dGViMmdtR1hqZ1c1VU9mTFAwWFhpSlFpOEZYT2RXR0FZYmZWQit0Q2FEZDVGL0lLU3UwbEZha0UweVJ3WVppbHZKWE1jc3hsWnhLQ3ZRNm9Sbk85Z0g4eHM3bUpScjRqMGlZRGhmRHEwejVEOE9IK242MGFYNk5MTlp2Q0pvcEpuYlkwMGtlemEwNmdQM2hyRlNZPQ&file=Nightmare+Alley+2021+1080p+BluRay+x264",
+      "protocol": "torrent",
+      "publishDate": "2026-12-01T18:00:00Z",
+      "seeders": 412,
+      "size": 2287217868,
+      "sortTitle": "nightmare alley 2021 1080p bluray x264",
+      "title": "Nightmare Alley 2021 1080p BluRay x264",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 1,
+      "ageHours": 47.25440829036111,
+      "ageMinutes": 2835.264497421667,
+      "categories": [
+        {
+          "id": 2040,
+          "name": "Movies/HD",
+          "subCategories": []
+        },
+        {
+          "id": 100013,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/20/download?apikey=0123456789abcdef0123456789abcdef&link=ZDVmYXNLSDUwejRsY1V0NFlEOFpEdGMvaGRZR0JkakxmTGpRRWV4MURxNzVxcHJ1Si92NERrK0VkcGtTMzN5RU05K09mZ3FldmVpWldXOCtleXNFSFRJOEtyTzR6dTBuODhKUFlxVzRwdUVPeDQ4UXAwdXY2emJHQmREUEtBbG4&file=La+fiera+delle+illusioni+Nightmare+Alley+2021+1080p+H264+ITA+ENG+AC3+5.1+DDN",
+      "fileName": "La fiera delle illusioni Nightmare Alley 2021 1080p H264 ITA ENG AC3 5.1 DDN.torrent",
+      "grabs": 345,
+      "guid": "https://itorrents.net/torrent/3B1F8A6E2C9D4F7A1B5E8C0D2F4A6B8C9E1D3F5A.torrent",
+      "imdbId": 0,
+      "indexer": "Il Corsaro Blu",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 20,
+      "infoHash": "3b1f8a6e2c9d4f7a1b5e8c0d2f4a6b8c9e1d3f5a",
+      "infoUrl": "https://ilcorsaroblu.org/index.php?page=torrent-details&id=3b1f8a6e2c9d4f7a1b5e8c0d2f4a6b8c9e1d3f5a",
+      "leechers": 8,
+      "magnetUrl": "http://127.0.0.1:9696/20/download?apikey=0123456789abcdef0123456789abcdef&link=eWtTcGhMMm1Jc2x4MWlDMWVadzQ4ZXRiNmpMK1dxL2NpWGZGRmlUTEZyT2pCQzhIRkUxbGZiOXMvbHZLTlo5eVNJZnBuWUJCLzRzTFJIRXVmalJXWDhPVGoweGJPUG9sbVhzMGNPZ3VOWkEwa2M0Mk1Wd3pIZjl1TTZFZHE3TUU&file=La+fiera+delle+illusioni+Nightmare+Alley+2021+1080p+H264+ITA+ENG+AC3+5.1+DDN",
+      "protocol": "torrent",
+      "publishDate": "2026-12-01T00:00:00Z",
+      "seeders": 120,
+      "size": 2287070085,
+      "sortTitle": "la fiera delle illusioni nightmare alley 2021 1080p h264 ita eng ac3 5 1 ddn",
+      "title": "La fiera delle illusioni Nightmare Alley 2021 1080p H264 ITA ENG AC3 5.1 DDN",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-02T23:15:15Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=Nightmare%20Alley&type=movie&indexerIds=11&indexerIds=13&indexerIds=20&categories=2000&limit=100&offset=0"
+  },
+  "status": 200
+}

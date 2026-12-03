@@ -95,6 +95,23 @@ impl Proxy {
         }
     }
 
+    /// The proxy as FlareSolverr's request names it
+    /// (`FlareSolverr.GetProxyUri` and its `FlareSolverrProxy`): the URL
+    /// without credentials, then the name and the password when set.
+    pub fn solver_fields(&self) -> (String, Option<String>, Option<String>) {
+        let scheme = match self.kind {
+            ProxyType::Http => "http",
+            ProxyType::Socks4 => "socks4",
+            ProxyType::Socks5 => "socks5",
+        };
+        let set = |v: &str| (!v.trim().is_empty()).then(|| v.to_string());
+        (
+            format!("{scheme}://{}:{}", self.host, self.port),
+            set(&self.username),
+            set(&self.password),
+        )
+    }
+
     /// `ManagedWebProxyFactory.GetProxyUri`, with the credentials when both
     /// are set. SOCKS5 leaves the name to the proxy to resolve, SOCKS4
     /// resolves it here, as the originals' runtime does.
