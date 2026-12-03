@@ -1,5 +1,36 @@
 {
- "_comment": "The mock trackers of the anidex family of native indexers (../README.md): none yet.",
- "routes": [],
+ "_comment": "The mock trackers of the anidex family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "anidex.info",
+   "path": "/",
+   "query": {
+    "q": "error"
+   },
+   "status": 404,
+   "file": "natives/anidex/404.html"
+  },
+  {
+   "host": "anidex.info",
+   "path": "/",
+   "query": {
+    "q": "Frieren"
+   },
+   "file": "natives/anidex/search.html"
+  },
+  {
+   "host": "anidex.info",
+   "path": "/",
+   "query": {
+    "page": "search"
+   },
+   "file": "natives/anidex/latest.html"
+  },
+  {
+   "host": "anidex.info",
+   "path": "/dl/*",
+   "torrent": true
+  }
+ ],
  "protected": []
 }
