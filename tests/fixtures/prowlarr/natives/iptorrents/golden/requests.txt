@@ -1,0 +1,17 @@
+# The iptorrents family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=iptorrents; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-iptorrents-caps GET /721/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-iptorrents-rss GET /721/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-iptorrents-search GET /721/api?t=search&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+native-iptorrents-tv GET /721/api?t=tvsearch&cat=5000%2C5040&q=The%20Pitt&season=1&apikey=0123456789abcdef0123456789abcdef
+native-iptorrents-movie GET /721/api?t=movie&imdbid=tt7740496&cat=2000&apikey=0123456789abcdef0123456789abcdef
+native-iptorrents-music GET /721/api?t=music&q=Daft%20Punk&apikey=0123456789abcdef0123456789abcdef
+native-iptorrents-page2 GET /721/api?t=search&q=Some%20Book&offset=100&limit=100&apikey=0123456789abcdef0123456789abcdef
+native-iptorrents-nomatch GET /721/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-iptorrents-download GET /721/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMWpYQlFMTEdTYm93WExmb016ZFJFWjNVbWZUOGxIajJtLzcrTEhtQ2lUcHVLS2Y4Q3IxTGVZWnhCRmdiMVZ1OVBiSTd5UWxhdDJXd0llaFZTY2NKcjhPbDBRVzV4WUJuenk2cnRPcjZiQ2lacjFYSjQ1a0JoY0ljZVgxM2lxSGdKTFpSTlFzUWpYVTM5Y3A2elRLY2RjPQ&file=The%20Pitt
+native-iptorrents-expired GET /722/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-iptorrents-indexerstatus GET /api/v1/indexerstatus
+native-iptorrents-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending
