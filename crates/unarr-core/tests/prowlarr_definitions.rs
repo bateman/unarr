@@ -49,6 +49,11 @@ async fn the_update_fills_the_folder_and_the_checks_follow_it() {
         store::providers::insert_provider(c, &cardigann(1, "LimeTorrents", "limetorrents"))?;
         store::providers::insert_provider(c, &cardigann(2, "Unarr Test", "unarrtest"))?;
         store::providers::insert_provider(c, &cardigann(3, "HDBits (yml)", "hdbits"))?;
+        // A native indexer the original marks obsolete.
+        let mut rarbg = cardigann(4, "Rarbg", "");
+        rarbg.implementation = "Rarbg".into();
+        rarbg.config_contract = "RarbgSettings".into();
+        store::providers::insert_provider(c, &rarbg)?;
         Ok(())
     })
     .await
@@ -104,7 +109,7 @@ async fn the_update_fills_the_folder_and_the_checks_follow_it() {
         .expect("the blocklisted definition reported");
     assert_eq!(
         outdated.message,
-        "Indexers are obsolete or have been updated: HDBits (yml). Please remove and (or) re-add to Prowlarr"
+        "Indexers are obsolete or have been updated: HDBits (yml), Rarbg. Please remove and (or) re-add to Prowlarr"
     );
 
     // The daily task, as the scheduler runs it.

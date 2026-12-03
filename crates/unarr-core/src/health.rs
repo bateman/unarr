@@ -460,6 +460,8 @@ fn runs_for(personality: crate::Personality, source: &str) -> bool {
                 | "DownloadClientStatusCheck"
                 | "NotificationStatusCheck"
         ),
+        // The definitions are Prowlarr's alone.
+        _ if matches!(source, "IndexerNoDefinitionCheck" | "OutdatedDefinitionCheck") => false,
         // Import lists are Radarr's with a later milestone.
         crate::Personality::Radarr => source != "ImportListRootFolderCheck",
         // Collections, movies TMDB dropped and the movie folder format
@@ -745,15 +747,41 @@ async fn indexer_no_definition(ctx: &Context<'_>) -> anyhow::Result<HealthCheck>
     ))
 }
 
-/// `OutdatedDefinitionCheck`: Cardigann indexers whose definition moved to
-/// C# (the update service's blocklist).
+/// The native indexers the original marks `[Obsolete]` at the pin
+/// (`IndexerBase.IsObsolete`): an imported one is reported, never run.
+pub const OBSOLETE_INDEXERS: &[&str] = &[
+    "Animedia",
+    "BinSearch",
+    "CGPeers",
+    "FunFile",
+    "HDSpace",
+    "PornoLab",
+    "Rarbg",
+    "SceneTime",
+    "Shizaproject",
+    "Xthor",
+    "ZonaQ",
+];
+
+/// `OutdatedDefinitionCheck`: indexers whose implementation is obsolete,
+/// and Cardigann indexers whose definition moved to C# (the update
+/// service's blocklist).
 async fn outdated_definition(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
     const SOURCE: &str = "OutdatedDefinitionCheck";
-    let old: Vec<String> = cardigann_indexers(ctx)
-        .await?
+    let mut all = ctx
+        .db
+        .call(|conn| store::providers::list_providers(conn, ProviderKind::Indexer))
+        .await?;
+    all.sort_by_key(|p| p.id);
+    let old: Vec<String> = all
         .into_iter()
-        .filter(|(_, f)| crate::prowlarr::source::BLOCKLIST.contains(&f.as_str()))
-        .map(|(n, _)| n)
+        .filter(|p| {
+            OBSOLETE_INDEXERS.contains(&p.implementation.as_str())
+                || (p.implementation == "Cardigann"
+                    && crate::prowlarr::source::BLOCKLIST
+                        .contains(&p.settings["definitionFile"].as_str().unwrap_or("")))
+        })
+        .map(|p| p.name)
         .collect();
     if old.is_empty() {
         return Ok(HealthCheck::ok(SOURCE));
@@ -1758,6 +1786,15 @@ fn allowed_hosts_verdict(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_definitions_checks_are_prowlarrs_alone() {
+        for source in ["IndexerNoDefinitionCheck", "OutdatedDefinitionCheck"] {
+            assert!(runs_for(crate::Personality::Prowlarr, source));
+            assert!(!runs_for(crate::Personality::Sonarr, source));
+            assert!(!runs_for(crate::Personality::Radarr, source));
+        }
+    }
 
     /// Import Using Script on is a warning, off is nothing to say.
     #[test]
