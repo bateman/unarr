@@ -1,5 +1,73 @@
 {
- "_comment": "The mock trackers of the libble family of native indexers (../README.md): none yet.",
- "routes": [],
+ "_comment": "The mock trackers of the libble family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "libble.me",
+   "method": "POST",
+   "path": "/login.php",
+   "form": {
+    "username": "fixture",
+    "password": "fixture",
+    "code": "123456",
+    "keeplogged": "1",
+    "login": "Login"
+   },
+   "status": 302,
+   "location": "/index.php",
+   "setCookies": [
+    "session=mock-libble; path=/"
+   ]
+  },
+  {
+   "host": "libble.me",
+   "method": "POST",
+   "path": "/login.php",
+   "file": "natives/libble/login-failed.html"
+  },
+  {
+   "host": "libble.me",
+   "path": "/index.php",
+   "cookies": {
+    "session": "mock-libble"
+   },
+   "file": "natives/libble/index.html"
+  },
+  {
+   "host": "libble.me",
+   "path": "/torrents.php",
+   "query": {
+    "artistname": "Massive Attack",
+    "groupname": "Mezzanine"
+   },
+   "cookies": {
+    "session": "mock-libble"
+   },
+   "file": "natives/libble/music.html"
+  },
+  {
+   "host": "libble.me",
+   "path": "/torrents.php",
+   "query": {
+    "action": "download"
+   },
+   "cookies": {
+    "session": "mock-libble"
+   },
+   "torrent": true
+  },
+  {
+   "host": "libble.me",
+   "path": "/torrents.php",
+   "cookies": {
+    "session": "mock-libble"
+   },
+   "file": "natives/libble/browse.html"
+  },
+  {
+   "host": "libble.me",
+   "path": "/torrents.php",
+   "file": "natives/libble/login.html"
+  }
+ ],
  "protected": []
 }

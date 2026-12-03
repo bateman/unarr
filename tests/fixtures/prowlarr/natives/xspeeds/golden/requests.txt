@@ -1,0 +1,14 @@
+# The xspeeds family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=xspeeds; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-xspeeds-caps GET /781/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-xspeeds-rss GET /781/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-xspeeds-tv GET /781/api?t=tvsearch&cat=5070&q=Sousou%20no%20Frieren&season=2&ep=1&apikey=0123456789abcdef0123456789abcdef
+native-xspeeds-movie GET /781/api?t=movie&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+native-xspeeds-download GET /781/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EeGQ4Wmw1cjhZb3BFb0V2OGVFVENxZ252SzdkYnlQb0hHM2t4NFk2RTIwNGU3UHY4bjlyZ0ZsRzlDc3h4VlRUc1gxa0UyYjJiK3I1em82V3I3d1dxOXM9&file=Nightmare%20Alley
+native-xspeeds-freeleech GET /783/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-xspeeds-wrong-password GET /782/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-xspeeds-indexerstatus GET /api/v1/indexerstatus
+native-xspeeds-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

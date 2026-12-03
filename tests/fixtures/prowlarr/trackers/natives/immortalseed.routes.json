@@ -1,5 +1,88 @@
 {
- "_comment": "The mock trackers of the immortalseed family of native indexers (../README.md): none yet.",
- "routes": [],
+ "_comment": "The mock trackers of the immortalseed family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "immortalseed.me",
+   "method": "POST",
+   "path": "/takelogin.php",
+   "form": {
+    "username": "fixture",
+    "password": "fixture"
+   },
+   "status": 302,
+   "location": "/index.php",
+   "setCookies": [
+    "PHPSESSID=mock-immortalseed; path=/"
+   ]
+  },
+  {
+   "host": "immortalseed.me",
+   "method": "POST",
+   "path": "/takelogin.php",
+   "file": "natives/immortalseed/login-failed.html"
+  },
+  {
+   "host": "immortalseed.me",
+   "path": "/index.php",
+   "cookies": {
+    "PHPSESSID": "mock-immortalseed"
+   },
+   "file": "natives/immortalseed/index.html"
+  },
+  {
+   "host": "immortalseed.me",
+   "path": "/browse.php",
+   "query": {
+    "keywords": "The Pitt S01E02"
+   },
+   "cookies": {
+    "PHPSESSID": "mock-immortalseed"
+   },
+   "file": "natives/immortalseed/tv.html"
+  },
+  {
+   "host": "immortalseed.me",
+   "path": "/browse.php",
+   "query": {
+    "keywords": "Nightmare Alley"
+   },
+   "cookies": {
+    "PHPSESSID": "mock-immortalseed"
+   },
+   "file": "natives/immortalseed/movie.html"
+  },
+  {
+   "host": "immortalseed.me",
+   "path": "/browse.php",
+   "query": {
+    "keywords": "nomatch"
+   },
+   "cookies": {
+    "PHPSESSID": "mock-immortalseed"
+   },
+   "file": "natives/immortalseed/empty.html"
+  },
+  {
+   "host": "immortalseed.me",
+   "path": "/browse.php",
+   "cookies": {
+    "PHPSESSID": "mock-immortalseed"
+   },
+   "file": "natives/immortalseed/browse.html"
+  },
+  {
+   "host": "immortalseed.me",
+   "path": "/browse.php",
+   "file": "natives/immortalseed/login.html"
+  },
+  {
+   "host": "immortalseed.me",
+   "path": "/download.php",
+   "cookies": {
+    "PHPSESSID": "mock-immortalseed"
+   },
+   "torrent": true
+  }
+ ],
  "protected": []
 }

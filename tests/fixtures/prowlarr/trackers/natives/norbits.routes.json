@@ -1,5 +1,106 @@
 {
- "_comment": "The mock trackers of the norbits family of native indexers (../README.md): none yet.",
- "routes": [],
+ "_comment": "The mock trackers of the norbits family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "norbits.net",
+   "path": "/",
+   "cookies": {
+    "uid": "4242",
+    "pass": "mock-norbits"
+   },
+   "file": "natives/norbits/index.html"
+  },
+  {
+   "host": "norbits.net",
+   "path": "/",
+   "file": "natives/norbits/landing.html",
+   "setCookies": [
+    "PHPSESSID=mock-landing; path=/"
+   ]
+  },
+  {
+   "host": "norbits.net",
+   "path": "/login.php",
+   "cookies": {
+    "PHPSESSID": "mock-landing"
+   },
+   "file": "natives/norbits/login.html"
+  },
+  {
+   "host": "norbits.net",
+   "method": "POST",
+   "path": "/takelogin.php",
+   "form": {
+    "username": "fixture",
+    "password": "fixture",
+    "code": "123456",
+    "logout": "no",
+    "returnto": "/"
+   },
+   "cookies": {
+    "PHPSESSID": "mock-landing"
+   },
+   "status": 302,
+   "location": "/",
+   "setCookies": [
+    "uid=4242; path=/",
+    "pass=mock-norbits; path=/"
+   ]
+  },
+  {
+   "host": "norbits.net",
+   "method": "POST",
+   "path": "/takelogin.php",
+   "status": 403,
+   "file": "natives/norbits/login-failed.html"
+  },
+  {
+   "host": "norbits.net",
+   "path": "/browse.php",
+   "query": {
+    "search": "The Pitt S01E02"
+   },
+   "cookies": {
+    "uid": "4242",
+    "pass": "mock-norbits"
+   },
+   "file": "natives/norbits/tv.html"
+  },
+  {
+   "host": "norbits.net",
+   "path": "/browse.php",
+   "query": {
+    "imdbsearch": "tt7740496"
+   },
+   "cookies": {
+    "uid": "4242",
+    "pass": "mock-norbits"
+   },
+   "file": "natives/norbits/movie.html"
+  },
+  {
+   "host": "norbits.net",
+   "path": "/browse.php",
+   "cookies": {
+    "uid": "4242",
+    "pass": "mock-norbits"
+   },
+   "file": "natives/norbits/browse.html"
+  },
+  {
+   "host": "norbits.net",
+   "path": "/browse.php",
+   "file": "natives/norbits/login-page.html"
+  },
+  {
+   "host": "norbits.net",
+   "path": "/download.php",
+   "cookies": {
+    "uid": "4242",
+    "pass": "mock-norbits"
+   },
+   "torrent": true
+  }
+ ],
  "protected": []
 }

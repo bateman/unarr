@@ -1,0 +1,224 @@
+{
+  "body": [
+    {
+      "age": 2,
+      "ageHours": 60.90720136158333,
+      "ageMinutes": 3654.4320821533333,
+      "categories": [
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 156273,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/801/download?apikey=0123456789abcdef0123456789abcdef&link=alZVeGRJU3JSMmlpWkZDdCtsUXl5Y1dwUHN5V1J1K1FRTlowbHg1em9rdVJjTWx6b0l1UFoyR05SR0xZR3gxbjB6L1FTREdVQnZuV3BQL0JKdnYzam5xUS9KR0UxNDFuOFBYTEFEZ1JNbEE9&file=The.Pitt.S01E02.1080p.WEB.H264-NorTV",
+      "fileName": "The.Pitt.S01E02.1080p.WEB.H264-NorTV.torrent",
+      "files": 3,
+      "grabs": 12,
+      "guid": "https://norbits.net/details.php?id=301&hit=1",
+      "imdbId": 31938062,
+      "indexer": "NorBits",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 801,
+      "infoUrl": "https://norbits.net/details.php?id=301&hit=1",
+      "leechers": 2,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T18:00:00Z",
+      "seeders": 25,
+      "size": 2147483648,
+      "sortTitle": "pitt s01e02 1080p web h264 nortv",
+      "title": "The.Pitt.S01E02.1080p.WEB.H264-NorTV",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 93.64887004002777,
+      "ageMinutes": 5618.932202406667,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 102084,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/801/download?apikey=0123456789abcdef0123456789abcdef&link=U2RKbWRYQjl5YXgrZlF6Q25TWEMrd2lXamp2Rm5udXhSMEY3akh2Q3JGczZHNmVwSkxxb3ZLN0tISFU5NDhiZTIydUlBcy94ZmdVUXlOb3Y1eTdtamIzdkZxamRwdEFkM1JLZ0Q0TWhzaEE9&file=Nightmare.Alley.2021.1080p.NORDiC.BluRay.x264-GRP",
+      "fileName": "Nightmare.Alley.2021.1080p.NORDiC.BluRay.x264-GRP.torrent",
+      "files": 1,
+      "grabs": 4,
+      "guid": "https://norbits.net/details.php?id=302&hit=1",
+      "imdbId": 7740496,
+      "indexer": "NorBits",
+      "indexerFlags": [
+        "halfleech"
+      ],
+      "indexerId": 801,
+      "infoUrl": "https://norbits.net/details.php?id=302&hit=1",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T09:15:30Z",
+      "seeders": 12,
+      "size": 13421772800,
+      "sortTitle": "nightmare alley 2021 1080p nordic bluray x264 grp",
+      "title": "Nightmare.Alley.2021.1080p.NORDiC.BluRay.x264-GRP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 4,
+      "ageHours": 119.90720338497222,
+      "ageMinutes": 7194.4322031,
+      "categories": [
+        {
+          "id": 3050,
+          "name": "Audio/Other",
+          "subCategories": []
+        },
+        {
+          "id": 133925,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/801/download?apikey=0123456789abcdef0123456789abcdef&link=ZU9GTnVzdnNQa1JQNEJiOW9iQjVBeWlWZ0xnL3R2WVN5OTdvL1BpZUl0TENGdkhsMUNlSUpEU0hrbE9XVVNrN2w2QzhUZ2tFNEpUSUs5b0dwL1ZDQTY1OG5xVTJSM0pGN3VrOGtHS2I2Nk09&file=Some.Podcast.E101.NORWEGiAN-GRP",
+      "fileName": "Some.Podcast.E101.NORWEGiAN-GRP.torrent",
+      "files": 1,
+      "grabs": 1,
+      "guid": "https://norbits.net/details.php?id=303&hit=1",
+      "imdbId": 0,
+      "indexer": "NorBits",
+      "indexerFlags": [],
+      "indexerId": 801,
+      "infoUrl": "https://norbits.net/details.php?id=303&hit=1",
+      "leechers": 1,
+      "protocol": "torrent",
+      "publishDate": "2026-11-28T07:00:00Z",
+      "seeders": 3,
+      "size": 125829120,
+      "sortTitle": "some podcast e101 norwegian grp",
+      "title": "Some.Podcast.E101.NORWEGiAN-GRP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-03T06:54:25Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=Alley&type=search&indexerIds=801&limit=100&offset=0"
+  },
+  "status": 200
+}

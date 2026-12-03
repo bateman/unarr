@@ -1,9 +1,13 @@
-//! Placeholder of a native class not ported yet (milestone 5d).
+//! XSpeeds (`XSpeeds.cs`): the same scraper as ImmortalSeed's, which
+//! `immortalseed` holds for both.
 
 use serde_json::Value;
 
 use super::Site;
 
-pub fn site(_implementation: &str, _settings: &Value) -> Option<Box<dyn Site>> {
-    None
+pub fn site(implementation: &str, settings: &Value) -> Option<Box<dyn Site>> {
+    if implementation != "XSpeeds" {
+        return None;
+    }
+    super::immortalseed::site(implementation, settings)
 }
