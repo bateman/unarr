@@ -834,9 +834,15 @@ mod tests {
         ] {
             let (address, seen) = stand_in_proxy(kind).await;
             add_hop_proxy(&service, id, implementation, &address, user, vec![10 + id]).await;
-            // By name: SOCKS5 hands the name to the proxy to resolve.
-            let named = base.replace("127.0.0.1", "localhost");
-            let mut request = Request::new(Method::Get, format!("{named}/echo"));
+            // By name for SOCKS5, which hands the name to the proxy to
+            // resolve; by address for SOCKS4, which resolves here and
+            // carries no IPv6 (`localhost` may be `::1` first).
+            let target = if kind == "socks5" {
+                base.replace("127.0.0.1", "localhost")
+            } else {
+                base.clone()
+            };
+            let mut request = Request::new(Method::Get, format!("{target}/echo"));
             request.cookies.push(("c".into(), Some("1".into())));
             let answer = service
                 .execute_proxied(request, &ctx(vec![10 + id]))
