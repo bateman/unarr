@@ -1,0 +1,46 @@
+[
+  {
+    "after": "native-nebulance-caps",
+    "messages": [
+      {
+        "body": {
+          "version": "3.1.0.5799"
+        },
+        "name": "version"
+      }
+    ]
+  },
+  {
+    "after": "native-nebulance-tv",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  },
+  {
+    "after": "native-nebulance-download",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  },
+  {
+    "after": "native-nebulance-error",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "indexerstatus"
+      }
+    ]
+  }
+]

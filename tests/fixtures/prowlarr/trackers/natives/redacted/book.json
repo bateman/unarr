@@ -1,0 +1,30 @@
+{
+ "status": "success",
+ "response": {
+  "currentPage": 1,
+  "pages": 1,
+  "results": [
+   {
+    "groupId": 16800,
+    "groupName": "Dune &amp; Sons",
+    "torrentId": 3900001,
+    "size": 5242880,
+    "fileCount": 2,
+    "snatches": 3,
+    "seeders": 22,
+    "leechers": 1,
+    "category": "E-Books",
+    "groupTime": "1796050000",
+    "isFreeleech": false,
+    "isNeutralLeech": false,
+    "isFreeload": false,
+    "isPersonalFreeleech": false,
+    "canUseToken": true,
+    "tags": [
+     "books"
+    ],
+    "cover": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,369 @@
+{
+  "body": [
+    {
+      "age": 2,
+      "ageHours": 65.99291578116667,
+      "ageMinutes": 3959.57494739,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100001,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/421/download?apikey=0123456789abcdef0123456789abcdef&link=ZXJtZVE5ZVdIMG9weTF5M1VSRjdkR2FESXVZNkh6UjRaa0sxVi9YSTB0MXRxRC9CeG9pODZMbDlOUnJobU50WDdDbWpZNlFtM3NiTCtzTW1iUFowZ2V6TnNESGNETWdSQkd3ZDFHN1M0dlNaemk3N3lmYjJQbjVNSGwrK1FxNmU&file=Nightmare.Alley.2021.1080p.BluRay.DTS.x264-GRP",
+      "fileName": "Nightmare.Alley.2021.1080p.BluRay.DTS.x264-GRP.torrent",
+      "grabs": 40,
+      "guid": "PassThePopcorn-452135",
+      "imdbId": 7740496,
+      "indexer": "PassThePopcorn",
+      "indexerFlags": [
+        "golden",
+        "approved"
+      ],
+      "indexerId": 421,
+      "infoUrl": "https://passthepopcorn.me/torrents.php?id=148131&torrentid=452135",
+      "leechers": 2,
+      "posterUrl": "https://ptpimg.me/cover.jpg",
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T12:13:42Z",
+      "seeders": 26,
+      "size": 12884901888,
+      "sortTitle": "nightmare alley 2021 1080p bluray dts x264 grp",
+      "title": "Nightmare.Alley.2021.1080p.BluRay.DTS.x264-GRP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 64.99291826291666,
+      "ageMinutes": 3899.5750957816667,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100001,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/421/download?apikey=0123456789abcdef0123456789abcdef&link=MUlKTGJSSkZ1c0QxVHVrVTZUaEpYVDZ6NG43TUxnWEZzU0VwbjZEVld4dVBucUpzT0RsUnMxZDJUU2lCbGpPbFl6bGpDMFlvTzQwMTdMSERKMUlueTlEbWh6OFQwRHZBWVFzSXR6dWVaQ2JLa0xEMi9MN0p0ZjJtUlZFbllaOEQ&file=Nightmare.Alley.2021.2160p.UHD.BluRay.x265-GRP",
+      "fileName": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-GRP.torrent",
+      "grabs": 40,
+      "guid": "PassThePopcorn-452136",
+      "imdbId": 7740496,
+      "indexer": "PassThePopcorn",
+      "indexerFlags": [
+        "approved",
+        "freeleech"
+      ],
+      "indexerId": 421,
+      "infoUrl": "https://passthepopcorn.me/torrents.php?id=148131&torrentid=452136",
+      "leechers": 0,
+      "posterUrl": "https://ptpimg.me/cover.jpg",
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T13:13:42Z",
+      "seeders": 10,
+      "size": 53687091200,
+      "sortTitle": "nightmare alley 2021 2160p uhd bluray x265 grp",
+      "title": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-GRP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 93.22125161430556,
+      "ageMinutes": 5593.27509686,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100002,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/421/download?apikey=0123456789abcdef0123456789abcdef&link=bVpSYkdjV3g3UHFUU1lkVGFMTzlQeXBubkJOZTJ3NUY4cVJrN2FSY2VtRjU3a2lXcFNGUDVlWmNOWjEySXdkbXVOVjdzQmdwbWEyVTBQVWRGSzdvYy84L1FDLzltS3RLcG42KzdZSkk5N2tQRnJNTDB2U2lyS1RxY25sbDNsUEU&file=A.Short.2019.720p.WEB-DL-GRP",
+      "fileName": "A.Short.2019.720p.WEB-DL-GRP.torrent",
+      "grabs": 40,
+      "guid": "PassThePopcorn-452300",
+      "imdbId": 0,
+      "indexer": "PassThePopcorn",
+      "indexerFlags": [
+        "halfleech",
+        "scene"
+      ],
+      "indexerId": 421,
+      "infoUrl": "https://passthepopcorn.me/torrents.php?id=148200&torrentid=452300",
+      "leechers": 1,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T09:00:00Z",
+      "seeders": 4,
+      "size": 734003200,
+      "sortTitle": "short 2019 720p web dl grp",
+      "title": "A.Short.2019.720p.WEB-DL-GRP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 94.22125162055555,
+      "ageMinutes": 5653.275097235,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100002,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/421/download?apikey=0123456789abcdef0123456789abcdef&link=SkttOEZpU1V3eFpCMEtWSmVnZFdPVFJuS25JS0s3b0NhdnQ0UmFPMmRIeHFRUnk5dzcvbjVzODcyWDU1VnVXRTlaS2hiNm9ramZyRlc1VHdMbVhzaHFGQjJKc09HQlVWbmlLb3dBOWk2Y0xRTS9EeVhWc2ZUWlVIOGRmSlZYeUc&file=A.Short.2019.DVDRip.x264-GRP",
+      "fileName": "A.Short.2019.DVDRip.x264-GRP.torrent",
+      "grabs": 40,
+      "guid": "PassThePopcorn-452301",
+      "imdbId": 0,
+      "indexer": "PassThePopcorn",
+      "indexerFlags": [
+        "approved",
+        "freeleech",
+        "neutralleech"
+      ],
+      "indexerId": 421,
+      "infoUrl": "https://passthepopcorn.me/torrents.php?id=148200&torrentid=452301",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T08:00:00Z",
+      "seeders": 2,
+      "size": 734003200,
+      "sortTitle": "short 2019 dvdrip x264 grp",
+      "title": "A.Short.2019.DVDRip.x264-GRP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-03T06:13:16Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=Nightmare&type=movie&indexerIds=421&limit=100&offset=0"
+  },
+  "status": 200
+}

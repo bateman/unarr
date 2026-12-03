@@ -208,7 +208,7 @@ impl Service {
                 AnswerError::Cloudflare,
             ));
         }
-        if response.has_http_error() {
+        if response.has_http_error() && !site.suppressed_statuses().contains(&response.status) {
             if response.status == 429 {
                 return Err(FetchError::Answered(
                     Box::new(answer_of(&response)),

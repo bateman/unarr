@@ -235,6 +235,12 @@ pub trait Site: Send + Sync {
         releases
     }
 
+    /// `SuppressHttpErrorStatusCodes` of the class's requests: error
+    /// statuses left to its parser rather than thrown before it.
+    fn suppressed_statuses(&self) -> &[u16] {
+        &[]
+    }
+
     /// `ModifyRequest` after a relogin: the request's cookies are the
     /// login's.
     fn modify_request(&self, request: &mut Request, cookies: Option<&[(String, String)]>) {

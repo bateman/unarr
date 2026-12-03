@@ -1,0 +1,32 @@
+{
+ "rows": [
+  {
+   "id": 901,
+   "name": "Nightmare.Alley.2021.German.DL.1080p.BluRay.x264-GRP",
+   "category": 9,
+   "added": 1796061600,
+   "size": 12884901888,
+   "numfiles": 4,
+   "seeders": 30,
+   "leechers": 2,
+   "snatched": 17,
+   "imdbId": 7740496,
+   "tvdbId": null,
+   "tmdbId": 597208,
+   "poster": "/posters/901.jpg",
+   "title": "Nightmare Alley",
+   "title_origin": "Nightmare Alley",
+   "year": 2021,
+   "pid": 4711,
+   "release_type": "P2P",
+   "genres": [
+    "Drama",
+    "Thriller"
+   ],
+   "tags": [
+    "German",
+    "DL"
+   ]
+  }
+ ]
+}

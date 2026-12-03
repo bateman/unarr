@@ -368,12 +368,18 @@ impl CapabilitiesCategories {
                     .is_some_and(|d| !d.trim().is_empty() && d.to_lowercase() == desc.to_lowercase())
             })
             .map(|(_, _, id)| {
-                by_id(*id).unwrap_or(IndexerCategory {
-                    id: *id,
-                    name: None,
-                    description: None,
-                    sub_categories: Vec::new(),
-                })
+                // The standard category itself, a parent with its children,
+                // as `MapTrackerCatToNewznab` gives it.
+                standard_tree()
+                    .into_iter()
+                    .find(|c| c.id == *id)
+                    .or_else(|| by_id(*id))
+                    .unwrap_or(IndexerCategory {
+                        id: *id,
+                        name: None,
+                        description: None,
+                        sub_categories: Vec::new(),
+                    })
             })
             .collect()
     }

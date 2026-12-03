@@ -1,0 +1,27 @@
+{
+ "total_results": 1,
+ "items": [
+  {
+   "rls_name": "The.Pitt.S01E02.1080p.WEB-DL.DDP5.1.H.264-GRP",
+   "cat": "Episode",
+   "size": 2147483648,
+   "seed": 40,
+   "leech": 3,
+   "snatch": 21,
+   "download": "https://nebulance.io/torrents.php?action=download&id=7001&authkey=a&torrent_pass=fixture",
+   "file_list": [
+    "The.Pitt.S01E02.1080p.WEB-DL.DDP5.1.H.264-GRP.mkv",
+    "The.Pitt.S01E02.1080p.WEB-DL.DDP5.1.H.264-GRP.nfo"
+   ],
+   "group_name": "The Pitt",
+   "group_id": 7001,
+   "imdb_id": "tt31938062",
+   "tvmaze_id": 79043,
+   "rls_utc": "2026-11-30 18:00:00",
+   "tags": [
+    "drama",
+    "scene"
+   ]
+  }
+ ]
+}

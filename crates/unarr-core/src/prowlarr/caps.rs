@@ -51,6 +51,8 @@ pub struct Capabilities {
     pub music: Vec<String>,
     pub book: Vec<String>,
     pub categories: CapabilitiesCategories,
+    /// `Flags`: the indexer flags a class declares (served as `<tags>`).
+    pub flags: Vec<super::release::Flag>,
 }
 
 impl Default for Capabilities {
@@ -65,6 +67,7 @@ impl Default for Capabilities {
             music: Vec::new(),
             book: Vec::new(),
             categories: CapabilitiesCategories::new(),
+            flags: Vec::new(),
         }
     }
 }
@@ -421,7 +424,13 @@ impl Capabilities {
                         }))
                 })),
             )
-            .child(Element::new("tags"))
+            .child(
+                Element::new("tags").children(
+                    self.flags
+                        .iter()
+                        .map(|f| Element::new("tag").attr("name", f.0).attr("description", f.1)),
+                ),
+            )
             .document()
     }
 
