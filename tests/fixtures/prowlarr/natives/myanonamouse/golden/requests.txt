@@ -1,0 +1,15 @@
+# The myanonamouse family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=myanonamouse; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-myanonamouse-caps GET /511/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-myanonamouse-rss GET /511/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-myanonamouse-book GET /511/api?t=book&q=Project%20Hail%20Mary&cat=7000%2C3030&apikey=0123456789abcdef0123456789abcdef
+native-myanonamouse-nomatch GET /511/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-myanonamouse-movie GET /511/api?t=movie&q=Project%20Hail%20Mary&apikey=0123456789abcdef0123456789abcdef
+native-myanonamouse-download GET /511/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EeWZ6NHI4YmNGZWhrendXWXl3TEg2L09rNExYeFVyemNFRHBrdFEzTVZGdEZNaW9VLzZXMDhIbDRMR1NVcGMzZnU4TSs5YWF4U1Q0NFQ5VkovNGtJSG89&file=Project%20Hail%20Mary
+native-myanonamouse-expired GET /512/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-search-myanonamouse GET /api/v1/search?query=Hail&type=search&indexerIds=511&limit=100&offset=0
+sleep 2
+native-myanonamouse-indexerstatus GET /api/v1/indexerstatus
+native-myanonamouse-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

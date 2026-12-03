@@ -1,0 +1,100 @@
+{
+  "body": [
+    {
+      "age": 2,
+      "ageHours": 66.21730537316667,
+      "ageMinutes": 3973.038322863333,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100001,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/521/download?apikey=0123456789abcdef0123456789abcdef&link=UkpjUVRuTXhJMm96RVpSMlJaR3l2SnpRbGlFclpWeGpKTmU4ZjhyeWNWS3VEUGRzd2JySW9qVUtTSmJLQlEwTDdkb1pJWlFveUhQQ29OeGdMR3lIa3dMS011SEE5UmhnWEZFUUx1MjdHSTMzb050QUdHckNyZURXNTRJdE9xcEY&file=Nightmare+Alley+2021+1080p+BluRay+DTS-HD+MA+5.1+x264-FraMeSToR",
+      "fileName": "Nightmare Alley 2021 1080p BluRay DTS-HD MA 5.1 x264-FraMeSToR.torrent",
+      "grabs": 7,
+      "guid": "https://beyond-hd.me/details/301",
+      "imdbId": 7740496,
+      "indexer": "BeyondHD",
+      "indexerFlags": [
+        "internal",
+        "halfleech"
+      ],
+      "indexerId": 521,
+      "infoHash": "000000000000000000000000000000000000012D",
+      "infoUrl": "https://beyond-hd.me/details/301",
+      "leechers": 1,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T12:00:00Z",
+      "seeders": 40,
+      "size": 18253611008,
+      "sortTitle": "nightmare alley 2021 1080p bluray dts hd ma 5 1 x264 framestor",
+      "title": "Nightmare Alley 2021 1080p BluRay DTS-HD MA 5.1 x264-FraMeSToR",
+      "tmdbId": 597208,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-03T06:13:02Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=Alley&type=search&indexerIds=521&limit=100&offset=0"
+  },
+  "status": 200
+}

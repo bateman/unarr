@@ -1,0 +1,17 @@
+# The mteamtp family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=mteamtp; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-mteamtp-caps GET /531/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-mteamtp-rss GET /531/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-mteamtp-adult GET /531/api?t=search&cat=6000&apikey=0123456789abcdef0123456789abcdef
+native-mteamtp-movie GET /531/api?t=movie&imdbid=tt7740496&apikey=0123456789abcdef0123456789abcdef
+native-mteamtp-tv GET /531/api?t=tvsearch&q=The%20Pitt&season=1&ep=2&cat=5000&apikey=0123456789abcdef0123456789abcdef
+native-mteamtp-nomatch GET /531/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-search-mteamtp GET /api/v1/search?query=Planet&type=search&indexerIds=531&limit=100&offset=0
+native-mteamtp-download GET /531/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENTRnTG9LQTdmUGY4dGlNcEIvZXk3L1puY2c1SzRCNDdYWjlidjQ4WGVoN2xWSTFjNjF4YjBTeWpHKzQ2LzRLci9zOE9SdlExSjhmbzhJL3UwSGRkbEE9&file=Nightmare%20Alley
+native-mteamtp-download-missing GET /531/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENTRnTG9LQTdmUGY4dGlNcEIvZXk3L1puY2c1SzRCNDdYWjlidjQ4WGVoN2xWSTFjNjF4YjBTeWpHKzQ2LzRLcjB1TC95TXl2VlBHSExyeGNjSGJ1TU09&file=Missing
+native-mteamtp-wrongkey GET /532/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-mteamtp-indexerstatus GET /api/v1/indexerstatus
+native-mteamtp-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

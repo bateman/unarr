@@ -1,0 +1,27 @@
+{
+ "perpage": 100,
+ "start": 0,
+ "data": [
+  {
+   "id": 1001,
+   "title": "Project Hail Mary",
+   "author_info": "{\"5536\": \"Andy Weir\"}",
+   "description": "The description of Project Hail Mary.",
+   "lang_code": "ENG",
+   "filetype": "m4b",
+   "vip": 0,
+   "free": 0,
+   "personal_freeleech": 0,
+   "fl_vip": 0,
+   "category": 13,
+   "added": "2026-11-30 10:00:00",
+   "times_completed": 12,
+   "seeders": 120,
+   "leechers": 2,
+   "numfiles": 2,
+   "size": "512.3 MiB"
+  }
+ ],
+ "total": 1,
+ "found": 1
+}

@@ -1,0 +1,52 @@
+{
+ "code": "0",
+ "message": "SUCCESS",
+ "data": {
+  "pageNumber": "1",
+  "pageSize": "100",
+  "total": "1",
+  "totalPages": "1",
+  "data": [
+   {
+    "id": "820002",
+    "createdDate": "2026-11-30 21:30:00",
+    "lastModifiedDate": "2026-11-30 21:30:00",
+    "name": "The.Pitt.S01E02.2160p.WEB-DL.DDP5.1.H.265-MWeb",
+    "smallDescr": "匹兹堡医护前线 第一季",
+    "imdb": "",
+    "imdbRating": null,
+    "douban": "",
+    "category": "402",
+    "source": "1",
+    "medium": "1",
+    "standard": "1",
+    "videoCodec": "1",
+    "audioCodec": "1",
+    "team": "1",
+    "numfiles": "3",
+    "size": "4294967296",
+    "status": {
+     "id": "820002",
+     "createdDate": "2026-11-30 21:30:00",
+     "lastModifiedDate": "2026-11-30 21:30:00",
+     "pickType": "normal",
+     "toppingLevel": "0",
+     "toppingEndTime": null,
+     "discount": "_2X_FREE",
+     "discountEndTime": null,
+     "timesCompleted": "21",
+     "comments": "0",
+     "lastAction": "2026-11-30 21:30:00",
+     "views": "100",
+     "hits": "10",
+     "support": 0,
+     "oppose": 0,
+     "status": "NORMAL",
+     "seeders": "120",
+     "leechers": "9",
+     "banned": false
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "code": "0",
+ "message": "SUCCESS",
+ "data": {
+  "pageNumber": "1",
+  "pageSize": "100",
+  "total": "1",
+  "totalPages": "1",
+  "data": [
+   {
+    "id": "820001",
+    "createdDate": "2026-11-30 20:00:00",
+    "lastModifiedDate": "2026-11-30 20:00:00",
+    "name": "Nightmare  Alley 2021 1080p BluRay x264-WiKi ",
+    "smallDescr": "玉面情魔",
+    "imdb": "tt7740496",
+    "imdbRating": null,
+    "douban": "",
+    "category": "419",
+    "source": "1",
+    "medium": "1",
+    "standard": "1",
+    "videoCodec": "1",
+    "audioCodec": "1",
+    "team": "1",
+    "numfiles": "3",
+    "size": "15032385536",
+    "status": {
+     "id": "820001",
+     "createdDate": "2026-11-30 20:00:00",
+     "lastModifiedDate": "2026-11-30 20:00:00",
+     "pickType": "normal",
+     "toppingLevel": "0",
+     "toppingEndTime": null,
+     "discount": "PERCENT_50",
+     "discountEndTime": null,
+     "timesCompleted": "21",
+     "comments": "0",
+     "lastAction": "2026-11-30 20:00:00",
+     "views": "100",
+     "hits": "10",
+     "support": 0,
+     "oppose": 0,
+     "status": "NORMAL",
+     "seeders": "66",
+     "leechers": "2",
+     "banned": false
+    }
+   }
+  ]
+ }
+}
