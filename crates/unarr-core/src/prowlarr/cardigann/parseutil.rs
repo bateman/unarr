@@ -1,7 +1,6 @@
 //! Prowlarr's number and string helpers, as the Cardigann engine calls
-//! them: `ParseUtil` (sizes, counts, ids, query strings), `StringUtil`
-//! (`MakeValidFileName`, the `validfilename` filter) and `CookieUtil`
-//! (cookie headers to and from name/value pairs).
+//! them: `ParseUtil` (sizes, counts, query strings) and `StringUtil`
+//! (`MakeValidFileName`, the `validfilename` filter).
 //!
 //! Numbers are read as .NET reads them with `NumberStyles.Any` and the
 //! invariant culture, after `NormalizeNumber` has cleaned them; an error
@@ -10,40 +9,8 @@
 use fancy_regex::Regex;
 use std::sync::LazyLock;
 
-static IMDB_ID: LazyLock<Regex> = LazyLock::new(|| {
-    // `^(?:tt)?(\d{1,8})$`, with .NET's `$` (end, or before a final newline).
-    Regex::new(r"^(?:tt)?(\d{1,8})(?=\n?\z)").expect("valid pattern")
-});
-static MULTI_SPACES: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s+").expect("valid pattern"));
 // Everything `char.IsDigit` (Unicode decimal digits), '.' and ',' do not keep.
 static NOT_NUMBER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[^\p{Nd}.,]").expect("valid pattern"));
-static COOKIE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r#"([^\(\)<>@,;:\\"/\[\]\?=\{\}\s]+)=([^,;\\"\s]+)"#).expect("valid pattern")
-});
-
-const COOKIE_FILTER_PROPS: [&str; 12] = [
-    "COMMENT",
-    "COMMENTURL",
-    "DISCORD",
-    "DOMAIN",
-    "EXPIRES",
-    "MAX-AGE",
-    "PATH",
-    "PORT",
-    "SECURE",
-    "VERSION",
-    "HTTPONLY",
-    "SAMESITE",
-];
-const COOKIE_INVALID_KEY_CHARS: [char; 20] = [
-    '(', ')', '<', '>', '@', ',', ';', ':', '\\', '"', '/', '[', ']', '?', '=', '{', '}', ' ', '\t', '\n',
-];
-const COOKIE_INVALID_VALUE_CHARS: [char; 7] = ['"', ',', ';', '\\', ' ', '\t', '\n'];
-
-/// `ParseUtil.NormalizeMultiSpaces`: trimmed, runs of white space as one space.
-pub fn normalize_multi_spaces(s: &str) -> String {
-    MULTI_SPACES.replace_all(s.trim(), " ").into_owned()
-}
 
 /// `ParseUtil.NormalizeNumber`: digits, dots and commas only, then the
 /// separators rewritten (dots to commas for an integer without both
@@ -150,26 +117,6 @@ pub fn coerce_long(s: &str) -> Result<i64, String> {
     parse_net_integer(&normalize_number(s, true), i64::MAX, "Int64")
 }
 
-/// `ParseUtil.TryCoerceDouble`.
-pub fn try_coerce_double(s: &str) -> Option<f64> {
-    coerce_double(s).ok()
-}
-
-/// `ParseUtil.TryCoerceFloat`.
-pub fn try_coerce_float(s: &str) -> Option<f32> {
-    coerce_float(s).ok()
-}
-
-/// `ParseUtil.TryCoerceInt`.
-pub fn try_coerce_int(s: &str) -> Option<i32> {
-    coerce_int(s).ok()
-}
-
-/// `ParseUtil.TryCoerceLong`.
-pub fn try_coerce_long(s: &str) -> Option<i64> {
-    coerce_long(s).ok()
-}
-
 /// `ParseUtil.GetLongFromString`: the first run of ASCII digits, 0 when
 /// there is none, `None` for a blank string.
 pub fn get_long_from_string(s: &str) -> Result<Option<i64>, String> {
@@ -182,22 +129,6 @@ pub fn get_long_from_string(s: &str) -> Result<Option<i64>, String> {
         .take_while(|c| c.is_ascii_digit())
         .collect();
     coerce_long(&digits).map(Some)
-}
-
-/// `ParseUtil.GetImdbId`: "tt0183790", "0183790" or "183790" give 183790.
-/// Digits of other scripts, where the original throws, give `None`.
-pub fn get_imdb_id(value: &str) -> Option<i32> {
-    let caps = IMDB_ID.captures(value).ok()??;
-    // .NET's `\d` takes any Unicode digit; `int.Parse` would then throw.
-    caps.get(1)?.as_str().parse().ok()
-}
-
-/// `ParseUtil.GetFullImdbId`: "tt" and at least seven digits, `None` for 0.
-pub fn get_full_imdb_id(value: &str) -> Option<String> {
-    match get_imdb_id(value) {
-        None | Some(0) => None,
-        Some(id) => Some(format!("tt{id:07}")),
-    }
 }
 
 /// `ParseUtil.GetArgumentFromQueryString`: the first value of `argument`
@@ -347,50 +278,6 @@ pub fn make_valid_file_name(text: &str, replacement: Option<char>, fancy: bool) 
     }
 }
 
-/// `CookieUtil.CookieHeaderToDictionary`: the `name=value` pairs of a
-/// cookie header, attributes (`path`, `expires`...) left out, a later
-/// value replacing an earlier one in place. In insertion order, as a
-/// .NET `Dictionary` enumerates.
-pub fn cookie_header_to_dictionary(cookie_header: Option<&str>) -> Vec<(String, String)> {
-    let mut cookies: Vec<(String, String)> = Vec::new();
-    let Some(header) = cookie_header else {
-        return cookies;
-    };
-    for caps in COOKIE.captures_iter(header).flatten() {
-        let (Some(name), Some(value)) = (caps.get(1), caps.get(2)) else {
-            continue;
-        };
-        let upper: String = name
-            .as_str()
-            .chars()
-            .map(|c| c.to_uppercase().next().unwrap_or(c))
-            .collect();
-        if COOKIE_FILTER_PROPS.contains(&upper.as_str()) {
-            continue;
-        }
-        match cookies.iter_mut().find(|(n, _)| n == name.as_str()) {
-            Some(existing) => existing.1 = value.as_str().to_string(),
-            None => cookies.push((name.as_str().to_string(), value.as_str().to_string())),
-        }
-    }
-    cookies
-}
-
-/// `CookieUtil.CookieDictionaryToHeader`: `name=value` pairs joined with
-/// `"; "`; a name or a value with a forbidden character is an error.
-pub fn cookie_dictionary_to_header(cookies: &[(String, String)]) -> Result<String, String> {
-    for (key, value) in cookies {
-        if key.contains(&COOKIE_INVALID_KEY_CHARS[..]) || value.contains(&COOKIE_INVALID_VALUE_CHARS[..]) {
-            return Err(format!("The cookie '{key}={value}' is malformed."));
-        }
-    }
-    Ok(cookies
-        .iter()
-        .map(|(k, v)| format!("{k}={v}"))
-        .collect::<Vec<_>>()
-        .join("; "))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -422,11 +309,6 @@ mod tests {
         assert_eq!(get_bytes("GB"), Ok(0));
     }
 
-    // ParseUtilFixture.should_normalize_multiple_spaces
-    #[test]
-    fn normalizes_multiple_spaces() {
-        assert_eq!(normalize_multi_spaces(" some  string "), "some string");
-    }
 
     // ParseUtilFixture.should_parse_int_from_string
     #[test]
@@ -464,7 +346,6 @@ mod tests {
             "Value was either too large or too small for an Int64."
         );
         assert_eq!(coerce_int(""), Ok(0));
-        assert_eq!(try_coerce_int("x"), Some(0));
         assert_eq!(
             coerce_float(".").unwrap_err(),
             "The input string '.' was not in a correct format."
@@ -500,26 +381,6 @@ mod tests {
         assert_eq!(get_long_from_string("none"), Ok(Some(0)));
     }
 
-    // ParseUtilFixture.should_parse_full_imdb_id_from_string
-    #[test]
-    fn parses_full_imdb_ids() {
-        for (input, expected) in [
-            ("tt0183790", Some("tt0183790")),
-            ("0183790", Some("tt0183790")),
-            ("183790", Some("tt0183790")),
-            ("tt10001870", Some("tt10001870")),
-            ("10001870", Some("tt10001870")),
-            ("tt", None),
-            ("tt0", None),
-            ("abc", None),
-            ("abc0", None),
-            ("0", None),
-            ("", None),
-        ] {
-            assert_eq!(get_full_imdb_id(input).as_deref(), expected, "{input}");
-        }
-        assert_eq!(get_imdb_id("tt0183790\n"), Some(183790));
-    }
 
     #[test]
     fn reads_query_string_arguments() {
@@ -550,70 +411,5 @@ mod tests {
     }
 
     // CookieUtilFixture
-    #[test]
-    fn cookie_header_to_dictionary_good() {
-        let header = "__cfduid=d6237f041586694295; __cf_bm=TlOng/xyqckk-TMen38z+0RFYA7YA=";
-        assert_eq!(
-            cookie_header_to_dictionary(Some(header)),
-            vec![
-                ("__cfduid".to_string(), "d6237f041586694295".to_string()),
-                (
-                    "__cf_bm".to_string(),
-                    "TlOng/xyqckk-TMen38z+0RFYA7YA=".to_string()
-                ),
-            ]
-        );
-    }
 
-    #[test]
-    fn cookie_header_to_dictionary_duplicate_keys() {
-        let header = "__cfduid=d6237f041586694295; __cf_bm=TlOng/xyqckk-TMen38z+0RFYA7YA= __cf_bm=test";
-        assert_eq!(
-            cookie_header_to_dictionary(Some(header)),
-            vec![
-                ("__cfduid".to_string(), "d6237f041586694295".to_string()),
-                ("__cf_bm".to_string(), "test".to_string()),
-            ]
-        );
-    }
-
-    #[test]
-    fn cookie_header_to_dictionary_malformed() {
-        let header = "__cfduidd6237f041586694295; __cf_;bm TlOng; good_cookie=value";
-        assert_eq!(
-            cookie_header_to_dictionary(Some(header)),
-            vec![("good_cookie".to_string(), "value".to_string())]
-        );
-        assert!(cookie_header_to_dictionary(None).is_empty());
-        assert_eq!(
-            cookie_header_to_dictionary(Some("a=1; Path=/; expires=Mon; HttpOnly")),
-            vec![("a".to_string(), "1".to_string())]
-        );
-    }
-
-    #[test]
-    fn cookie_dictionary_to_header_cases() {
-        let good = vec![
-            ("__cfduid".to_string(), "d6237f041586694295".to_string()),
-            (
-                "__cf_bm".to_string(),
-                "TlOng/xyqckk-TMen38z+0RFYA7YA=".to_string(),
-            ),
-        ];
-        assert_eq!(
-            cookie_dictionary_to_header(&good).as_deref(),
-            Ok("__cfduid=d6237f041586694295; __cf_bm=TlOng/xyqckk-TMen38z+0RFYA7YA=")
-        );
-        let bad_key = vec![("__cf_=bm".to_string(), "34234234".to_string())];
-        assert_eq!(
-            cookie_dictionary_to_header(&bad_key).unwrap_err(),
-            "The cookie '__cf_=bm=34234234' is malformed."
-        );
-        let bad_value = vec![("__cf_bm".to_string(), "34234 234".to_string())];
-        assert_eq!(
-            cookie_dictionary_to_header(&bad_value).unwrap_err(),
-            "The cookie '__cf_bm=34234 234' is malformed."
-        );
-        assert_eq!(cookie_dictionary_to_header(&[]).as_deref(), Ok(""));
-    }
 }

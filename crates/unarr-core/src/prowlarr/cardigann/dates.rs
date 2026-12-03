@@ -121,6 +121,7 @@ pub struct NetDateTime {
 impl NetDateTime {
     /// A value from its wall clock, `None` outside years 1 to 9999.
     /// Nanoseconds are cut to ticks.
+    #[cfg(test)]
     pub fn from_naive(value: NaiveDateTime, kind: DateTimeKind, local_offset: FixedOffset) -> Option<Self> {
         NetDateTime::from_ticks(naive_to_ticks(value)?, kind, local_offset)
     }
@@ -211,7 +212,9 @@ impl NetDateTime {
         ((self.ticks / TICKS_PER_DAY + 1) % 7) as u32
     }
 
-    /// `DateTime.ToString(format, CultureInfo.InvariantCulture)`.
+    /// `DateTime.ToString(format, CultureInfo.InvariantCulture)`: the tests
+    /// check the parser against .NET's own texts with it.
+    #[cfg(test)]
     pub fn format(&self, format: &str) -> Result<String, DateError> {
         format_custom(self, format)
     }
@@ -220,7 +223,16 @@ impl NetDateTime {
     /// "Wed, 02 Dec 2026 20:53:41 +1". As in .NET (Core), `z` is the
     /// local offset in whole hours, and +0 for a `Utc` value.
     pub fn rfc1123z(&self) -> String {
-        self.format(RFC1123Z_PATTERN).unwrap_or_default()
+        let offset = match self.kind {
+            DateTimeKind::Utc => 0,
+            _ => i64::from(self.local_offset.local_minus_utc()),
+        };
+        format!(
+            "{} {}{}",
+            ticks_to_naive(self.ticks).format("%a, %d %b %Y %H:%M:%S"),
+            if offset >= 0 { '+' } else { '-' },
+            offset.abs() / 3600
+        )
     }
 }
 
@@ -354,28 +366,6 @@ pub fn unix_timestamp_to_date_time(
     let utc = NetDateTime::from_ticks(ticks, DateTimeKind::Utc, *now.offset())
         .ok_or_else(|| DateError::new(OUT_OF_RANGE_EXCEPTION, DATE_ARITHMETIC))?;
     Ok(utc.to_local_time())
-}
-
-/// `DateTimeUtil.UnixTimestampToDateTime(double)`: kind `Unspecified`.
-pub fn unix_timestamp_to_date_time_f64(
-    unix_time: f64,
-    now: DateTime<FixedOffset>,
-) -> Result<NetDateTime, DateError> {
-    let ticks = (unix_time * TICKS_PER_SECOND as f64) as i64;
-    UNIX_EPOCH_TICKS
-        .checked_add(ticks)
-        .and_then(|t| NetDateTime::from_ticks(t, DateTimeKind::Unspecified, *now.offset()))
-        .ok_or_else(|| {
-            DateError::new(
-                OUT_OF_RANGE_EXCEPTION,
-                "Ticks must be between DateTime.MinValue.Ticks and DateTime.MaxValue.Ticks. (Parameter 'ticks')",
-            )
-        })
-}
-
-/// `DateTimeUtil.DateTimeToUnixTimestamp`: whole seconds since 1970 (UTC).
-pub fn date_time_to_unix_timestamp(dt: &NetDateTime) -> f64 {
-    ((dt.to_universal_time().ticks - UNIX_EPOCH_TICKS) / TICKS_PER_SECOND) as f64
 }
 
 /// `TimeSpan.FromXxx(double)`: the value times the unit, truncated to ticks.
@@ -1874,10 +1864,12 @@ fn parse_by_format(s: &mut DtString, f: &mut DtString, p: &mut Parsed) -> Result
 // ---------------------------------------------------------------------------
 
 /// Zero-padded digits, as `FormatDigits` writes them.
+#[cfg(test)]
 fn push_digits(out: &mut String, value: i64, len: usize) {
     out.push_str(&format!("{value:0len$}"));
 }
 
+#[cfg(test)]
 fn format_custom(dt: &NetDateTime, format: &str) -> Result<String, DateError> {
     let mut chars: Vec<char> = format.chars().collect();
     if chars.is_empty() {
@@ -1892,11 +1884,13 @@ fn format_custom(dt: &NetDateTime, format: &str) -> Result<String, DateError> {
     format_pattern(dt, &chars)
 }
 
+#[cfg(test)]
 fn invalid_format() -> DateError {
     DateError::format("Input string was not in a correct format.")
 }
 
 /// `FormatCustomized`: a custom pattern, element by element.
+#[cfg(test)]
 fn format_pattern(dt: &NetDateTime, chars: &[char]) -> Result<String, DateError> {
     let ticks = dt.ticks;
     let naive = dt.naive();
@@ -2012,6 +2006,7 @@ fn format_pattern(dt: &NetDateTime, chars: &[char]) -> Result<String, DateError>
 }
 
 /// `z`: signed whole hours; `zz`: two digits; `zzz`: hours and minutes.
+#[cfg(test)]
 fn push_offset(out: &mut String, offset_seconds: i64, len: usize) {
     out.push(if offset_seconds >= 0 { '+' } else { '-' });
     let abs = offset_seconds.abs();
@@ -2030,6 +2025,24 @@ fn push_offset(out: &mut String, offset_seconds: i64, len: usize) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn rfc1123z_is_the_formatters_text() {
+        let offsets = [3600, -5 * 3600 - 1800, 0, 13 * 3600];
+        let days = [(1, 1, 1), (999, 2, 28), (2026, 12, 2), (9999, 12, 31)];
+        for (y, m, d) in days {
+            let naive = chrono::NaiveDate::from_ymd_opt(y, m, d)
+                .unwrap()
+                .and_hms_opt(7, 5, 9)
+                .unwrap();
+            for offset in offsets {
+                for kind in [DateTimeKind::Utc, DateTimeKind::Local, DateTimeKind::Unspecified] {
+                    let dt = NetDateTime::from_naive(naive, kind, FixedOffset::east_opt(offset).unwrap()).unwrap();
+                    assert_eq!(dt.rfc1123z(), dt.format(RFC1123Z_PATTERN).unwrap(), "{naive} {kind:?} {offset}");
+                }
+            }
+        }
+    }
 
     /// The clock the tests run at: 2026-12-02 20:53:41 in UTC+1.
     fn now() -> DateTime<FixedOffset> {

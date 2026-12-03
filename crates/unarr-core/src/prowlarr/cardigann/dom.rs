@@ -296,14 +296,6 @@ impl Document {
         matches!(self.nodes[id].kind, NodeKind::Comment(_))
     }
 
-    /// The data of a text or comment node.
-    pub fn node_text(&self, id: NodeId) -> Option<&str> {
-        match &self.nodes[id].kind {
-            NodeKind::Text(t) | NodeKind::Comment(t) => Some(t),
-            _ => None,
-        }
-    }
-
     fn element(&self, id: NodeId) -> Option<&ElementData> {
         match &self.nodes[id].kind {
             NodeKind::Element(e) => Some(e),
@@ -507,13 +499,6 @@ impl Document {
         out
     }
 
-    /// HTML serialization of the node's children.
-    pub fn inner_html(&self, id: NodeId) -> String {
-        let mut out = String::new();
-        self.serialize(id, false, &mut out);
-        out
-    }
-
     /// The markup used in error messages (AngleSharp `ToHtmlPretty`); this
     /// port does not re-indent it.
     pub fn to_html_pretty(&self, id: NodeId) -> String {
@@ -646,7 +631,6 @@ mod tests {
             doc.outer_html(p),
             "<p id=\"a&amp;b\">x &lt; y<br>&nbsp;<script>if (a<b) {}</script></p>"
         );
-        assert_eq!(doc.inner_html(first(&doc, "script")), "if (a<b) {}");
     }
 
     #[test]

@@ -872,16 +872,6 @@ pub fn value_object(token: &Json) -> Result<Option<&Json>, String> {
     }
 }
 
-/// `Value<JArray>()`: the array itself, `None` for a null value, an error otherwise.
-pub fn value_array(token: &Json) -> Result<Option<&Json>, String> {
-    match token {
-        Json::Array(_) => Ok(Some(token)),
-        Json::Null => Ok(None),
-        Json::Object(_) => Err(cast_error(token)),
-        _ => Err(invalid_cast(token, "Newtonsoft.Json.Linq.JArray")),
-    }
-}
-
 /// `token.Values<JObject>()`: each child cast to an object (`None` for a
 /// null element). Newtonsoft throws lazily, when the enumeration reaches a
 /// bad child; here the whole call fails. An object's children are its
@@ -943,6 +933,7 @@ pub fn to_string_indented(token: &Json) -> String {
 }
 
 /// `JToken.ToString(Formatting.None)`: compact JSON, values included.
+#[cfg(test)]
 pub fn to_string_compact(token: &Json) -> String {
     let mut out = String::new();
     write_json(&mut out, token, false, 0);
@@ -2537,9 +2528,6 @@ mod tests {
         assert!(value_object(&p("{}")).unwrap().is_some());
         assert!(value_object(&p("null")).unwrap().is_none());
         assert!(value_object(&p("[]")).is_err());
-        assert!(value_array(&p("[]")).unwrap().is_some());
-        assert!(value_array(&p("{}")).is_err());
-        assert!(value_array(&p("\"x\"")).is_err());
     }
 
     // --- JSONPath parsing (ported from Newtonsoft's JPathParseTests) -------
@@ -2892,9 +2880,7 @@ mod tests {
                 {"torrentId":2,"size":2.5E9,"time":"2023-01-02T03:04:05+00:00","seeders":"6"}
             ],"tags":["a","b"]}],"total":"1"}}"#,
         );
-        let rows = value_array(sel(&json, "response.results").unwrap())
-            .unwrap()
-            .unwrap();
+        let rows = sel(&json, "response.results").unwrap();
         let row = &rows.as_array().unwrap()[0];
         let torrents = sel(row, "torrents").unwrap();
         let objects = values_objects(torrents).unwrap();

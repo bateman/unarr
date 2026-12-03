@@ -1788,11 +1788,13 @@ pub fn select_first(doc: &Document, scope: NodeId, selector: &str) -> Result<Opt
 }
 
 /// [`query_selector_all`] with a selector string.
+#[cfg(test)]
 pub fn select_all(doc: &Document, scope: NodeId, selector: &str) -> Result<Vec<NodeId>, String> {
     Ok(query_selector_all(doc, scope, &Selector::parse(selector)?))
 }
 
 /// [`matches`] with a selector string.
+#[cfg(test)]
 pub fn matches_str(doc: &Document, id: NodeId, selector: &str) -> Result<bool, String> {
     Ok(matches(doc, id, &Selector::parse(selector)?))
 }
@@ -1801,6 +1803,9 @@ pub fn matches_str(doc: &Document, id: NodeId, selector: &str) -> Result<bool, S
 // Matching
 // ---------------------------------------------------------------------------
 
+/// Answers by (selector, position, element, scope).
+type Memo = std::cell::RefCell<std::collections::HashMap<(usize, usize, NodeId, Option<NodeId>), bool>>;
+
 struct Cx<'a> {
     doc: &'a Document,
     doc_el: Option<NodeId>,
@@ -1808,11 +1813,11 @@ struct Cx<'a> {
     /// element, by (selector, position, element, scope): each is computed
     /// once per query, so a chain of descendant combinators over deep
     /// nesting stays linear in the elements rather than cubic.
-    memo: std::cell::RefCell<std::collections::HashMap<(usize, usize, NodeId, Option<NodeId>), bool>>,
+    memo: Memo,
     /// Whether an element or one of its ancestors passes that part, by the
     /// same key: a descendant combinator asks it of the parent, and the
     /// answer is shared by every element below.
-    up: std::cell::RefCell<std::collections::HashMap<(usize, usize, NodeId, Option<NodeId>), bool>>,
+    up: Memo,
 }
 
 /// `String.Equals` with `OrdinalIgnoreCase`, close enough: simple case folding.
