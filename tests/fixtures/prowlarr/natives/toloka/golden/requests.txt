@@ -1,0 +1,16 @@
+# The toloka family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=toloka; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-toloka-caps GET /711/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-toloka-rss GET /711/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-toloka-search GET /711/api?t=search&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+native-toloka-tv GET /711/api?t=tvsearch&cat=5000&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-toloka-book GET /711/api?t=book&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-toloka-download GET /711/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMUY3eUdFMUxPV3BlamdNR1dCaW1ZZ2ZhWEN1ZDE3U3ZoeVF5cVJZRTlqSEJmdGJ0MXVVRkUyVmFaMzNNZndjb2c9PQ&file=The%20Pitt
+native-toloka-cyrillic-rss GET /712/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-toloka-wrong-rss GET /713/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-search-toloka GET /api/v1/search?query=Nightmare&type=search&indexerIds=711&indexerIds=712&limit=100&offset=0
+sleep 2
+native-toloka-indexerstatus GET /api/v1/indexerstatus
+native-toloka-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending
