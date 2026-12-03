@@ -1,0 +1,26 @@
+{
+ "data": {
+  "content": [
+   {
+    "id": "1a2b3c4d-0001-4000-8000-000000000001",
+    "name": "[01/42] - \"The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab.part01.rar\" yEnc (1/200)",
+    "poster": "poster@example.invalid",
+    "posted": 1796061600,
+    "size": 2147483648,
+    "fileCount": 42,
+    "complete": true,
+    "groups": [
+     "alt.binaries.test"
+    ]
+   }
+  ],
+  "page": {
+   "size": 100,
+   "number": 0,
+   "totalElements": 1,
+   "totalPages": 1
+  }
+ },
+ "error": false,
+ "errorMessage": null
+}

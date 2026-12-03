@@ -1,0 +1,15 @@
+# The potato family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=potato; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-potato-caps GET /631/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-potato-rss GET /631/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-potato-movie GET /631/api?t=movie&imdbid=tt7740496&apikey=0123456789abcdef0123456789abcdef
+native-potato-tv GET /631/api?t=tvsearch&q=The%20Pitt&apikey=0123456789abcdef0123456789abcdef
+native-potato-download GET /631/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ENFFaemNVY0ZUNHpiL0ZnZ0lmU0k3QXA3TDNMVUhkbVowZmVwWWdPdlh3VUVlV25VSVFEbjdCUGRmV1lVY2pFajJQZTZIRG9zdW5acXhkM3l3dm9Hb3M9&file=Nightmare%20Alley
+native-potato-magnet GET /631/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EODFLMWQ3VmVLSWQvWWY2UmVHTEhFQlNsRmd5RDVENFFZWmI1aU1YT2FNNVpZelExZGxvK1BIK3ZjZ2FZdU9NT3I3Sjh1WldKUlkrNlBoMFlZTWdmZjhyY1RYc0pUenFqdTJ4WkpYYkU5aTc&file=Nightmare%20Alley
+native-search-potato GET /api/v1/search?query=Nightmare&type=search&indexerIds=631&limit=100&offset=0
+native-potato-error GET /631/api?t=search&q=broken&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-potato-indexerstatus GET /api/v1/indexerstatus
+native-potato-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

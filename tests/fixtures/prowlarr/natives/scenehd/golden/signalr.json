@@ -1,0 +1,46 @@
+[
+  {
+    "after": "native-scenehd-caps",
+    "messages": [
+      {
+        "body": {
+          "version": "3.1.0.5799"
+        },
+        "name": "version"
+      }
+    ]
+  },
+  {
+    "after": "native-scenehd-tv",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  },
+  {
+    "after": "native-scenehd-download",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  },
+  {
+    "after": "native-scenehd-wrong-passkey",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "indexerstatus"
+      }
+    ]
+  }
+]

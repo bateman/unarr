@@ -135,6 +135,8 @@ pub enum ParseError {
     Auth(String),
     /// `RequestLimitReachedException`.
     RequestLimit(String),
+    /// `UnsupportedFeedException`.
+    Unsupported(String),
     /// `TooManyRequestsException`.
     TooManyRequests,
     /// Any other exception: nothing kept.
@@ -147,6 +149,7 @@ impl ParseError {
             ParseError::Indexer(m)
             | ParseError::Auth(m)
             | ParseError::RequestLimit(m)
+            | ParseError::Unsupported(m)
             | ParseError::Other(m) => m.clone(),
             ParseError::TooManyRequests => "Too many requests".into(),
         }
@@ -261,6 +264,12 @@ pub trait Site: Send + Sync {
     /// Whether `Test` forgets the stored cookies first (`UpdateCookies(null, null)`).
     fn clears_cookies_on_test(&self) -> bool {
         false
+    }
+
+    /// The search type the history keeps when the class's generator changes
+    /// the criteria's (Headphones' `SearchType = "search"`); `None` keeps it.
+    fn search_type(&self, _criteria: &Criteria, _caps: &Capabilities) -> Option<String> {
+        None
     }
 
     /// `CleanupReleases` past the base's.

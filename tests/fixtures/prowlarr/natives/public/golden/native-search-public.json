@@ -1,0 +1,218 @@
+{
+  "body": [
+    {
+      "age": 2,
+      "ageHours": 60.16036619283334,
+      "ageMinutes": 3609.621972186667,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/601/download?apikey=0123456789abcdef0123456789abcdef&link=bzJCSzNMd0pEOHE3MFd0NU9sK1c3YUd3NFpvdC9GeittaG1scDdRZXRPbFhKZjh1VEM4bTVrL2hkbmQ4VHAyNGJzdTVFdUVpZ1ZIQVBpU0drWGJiOTJRRnpWbWwyZVlsaXhJS3U2V0hsZDB3SVpyUTUzOTVxYkozYW5DOC9qeVY&file=The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab.part01",
+      "fileName": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab.part01.nzb",
+      "files": 42,
+      "guid": "https://nzbindex.com/collection/1a2b3c4d-0001-4000-8000-000000000001",
+      "imdbId": 0,
+      "indexer": "NZBIndex",
+      "indexerFlags": [],
+      "indexerId": 601,
+      "infoUrl": "https://nzbindex.com/collection/1a2b3c4d-0001-4000-8000-000000000001",
+      "protocol": "usenet",
+      "publishDate": "2026-11-30T18:00:00Z",
+      "size": 2147483648,
+      "sortTitle": "pitt s01e02 1080p web h264 successfulcrab part01",
+      "title": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab.part01",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 66.16036901041667,
+      "ageMinutes": 3969.622140635,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/601/download?apikey=0123456789abcdef0123456789abcdef&link=MXYwQ3Jtd2dqNWhYY2d3dWkxenJnRmI4dk5hVkoxVkZTQnBwZDJzaW9HamFPdXhtckZaWnYxVTVyRTBHeUUzdFdwb1FqNml0U0M3MGxET0ZRdnRtU3pucDVIeGFTeGROUHFaemV4WkZPRnExZHlyQjBWMFcxdXZncTQ2TXA3Mkg&file=Nightmare.Alley.2021.1080p.BluRay.x264-GRP",
+      "fileName": "Nightmare.Alley.2021.1080p.BluRay.x264-GRP.nzb",
+      "files": 9,
+      "guid": "https://nzbindex.com/collection/1a2b3c4d-0002-4000-8000-000000000002",
+      "imdbId": 0,
+      "indexer": "NZBIndex",
+      "indexerFlags": [],
+      "indexerId": 601,
+      "infoUrl": "https://nzbindex.com/collection/1a2b3c4d-0002-4000-8000-000000000002",
+      "protocol": "usenet",
+      "publishDate": "2026-11-30T12:00:00Z",
+      "size": 9663676416,
+      "sortTitle": "nightmare alley 2021 1080p bluray x264 grp",
+      "title": "Nightmare.Alley.2021.1080p.BluRay.x264-GRP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 4,
+      "ageHours": 114.16036905016666,
+      "ageMinutes": 6849.622143011667,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/601/download?apikey=0123456789abcdef0123456789abcdef&link=Vk9mSTlaRUtHdG1XQmZaa083SlYxbTZvVGlKOXJtVzFRN0JpOHFEVllqZkVsM1JOSVU4N24yTmhoT0JWR1dUOGVpWjlLZTVQc0JpUUVaa0Q1bmdoYlFtRUI4bmxUUm0wRkUzQjdRWjFvQUdEbzBzdW1QNUJyZEJIZjFFNVd5TTI&file=Daft.Punk-Random.Access.Memories-2013-FLAC",
+      "fileName": "Daft.Punk-Random.Access.Memories-2013-FLAC.nzb",
+      "files": 1,
+      "guid": "https://nzbindex.com/collection/1a2b3c4d-0004-4000-8000-000000000004",
+      "imdbId": 0,
+      "indexer": "NZBIndex",
+      "indexerFlags": [],
+      "indexerId": 601,
+      "infoUrl": "https://nzbindex.com/collection/1a2b3c4d-0004-4000-8000-000000000004",
+      "protocol": "usenet",
+      "publishDate": "2026-11-28T12:00:00Z",
+      "size": 524288000,
+      "sortTitle": "daft punk random access memories 2013 flac",
+      "title": "Daft.Punk-Random.Access.Memories-2013-FLAC",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 7,
+      "ageHours": 188.1603690636111,
+      "ageMinutes": 11289.622143818333,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "fileName": "Ubuntu 24.10 Server.torrent",
+      "grabs": 0,
+      "guid": "magnet:?xt=urn:btih:89abcdef0123456789abcdef0123456789abcdef",
+      "imdbId": 0,
+      "indexer": "TorrentsCSV",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 602,
+      "infoHash": "89abcdef0123456789abcdef0123456789abcdef",
+      "infoUrl": "https://torrents-csv.com/search?q=Ubuntu 24.10 Server",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-25T10:00:00Z",
+      "seeders": 300,
+      "size": 2147483648,
+      "sortTitle": "ubuntu 24 10 server",
+      "title": "Ubuntu 24.10 Server",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 12,
+      "ageHours": 308.1603690655555,
+      "ageMinutes": 18489.622143933335,
+      "categories": [
+        {
+          "id": 8000,
+          "name": "Other",
+          "subCategories": [
+            {
+              "id": 8010,
+              "name": "Other/Misc",
+              "subCategories": []
+            },
+            {
+              "id": 8020,
+              "name": "Other/Hashed",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "fileName": "Ubuntu 24.04 LTS Desktop amd64.torrent",
+      "grabs": 9000,
+      "guid": "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567",
+      "imdbId": 0,
+      "indexer": "TorrentsCSV",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 602,
+      "infoHash": "0123456789abcdef0123456789abcdef01234567",
+      "infoUrl": "https://torrents-csv.com/search?q=Ubuntu 24.04 LTS Desktop amd64",
+      "leechers": 30,
+      "protocol": "torrent",
+      "publishDate": "2026-11-20T10:00:00Z",
+      "seeders": 1200,
+      "size": 6114770944,
+      "sortTitle": "ubuntu 24 04 lts desktop amd64",
+      "title": "Ubuntu 24.04 LTS Desktop amd64",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-03T06:09:37Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=Ubuntu&type=search&indexerIds=601&indexerIds=602&limit=100&offset=0"
+  },
+  "status": 200
+}

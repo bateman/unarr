@@ -448,9 +448,22 @@ async fn replay(suite: &Suite) -> (Vec<String>, usize) {
             .unwrap_or(18989),
         _ => 18989,
     };
-    let mock = unarr_mock::Mock::start(unarr_mock::fixtures_dir(), port)
-        .await
-        .expect("the mock's port free for the mock indexers (stop a stale scripts/mock-servarr.py)");
+    // The previous suite's mock is aborted, not yet dropped: its port comes
+    // free once the runtime has run the abort, a few turns later.
+    let mut attempt = 0;
+    let mock = loop {
+        match unarr_mock::Mock::start(unarr_mock::fixtures_dir(), port).await {
+            Ok(m) => break m,
+            Err(e) if attempt < 50 => {
+                attempt += 1;
+                tracing::debug!("mock port busy ({e}), retrying");
+                tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+            }
+            Err(e) => panic!(
+                "the mock's port free for the mock indexers (stop a stale scripts/mock-servarr.py): {e}"
+            ),
+        }
+    };
     state.prowlarr().set_upstream(Some(mock.url()));
     state.prowlarr().set_rate_limit(std::time::Duration::ZERO);
     let app = unarr_api::router(state.clone());
