@@ -789,7 +789,7 @@
           "queryResults": "0",
           "queryType": "search",
           "source": "Prowlarr",
-          "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=b0b381fa236f017243f9410ca3f990d4&q=The+Pitt"
+          "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=fb936f49bdfe436178175b9080ce2be2&q=The+Pitt"
         },
         "date": "2026-12-02T23:14:09Z",
         "eventType": "indexerQuery",
@@ -807,7 +807,7 @@
           "queryResults": "0",
           "queryType": "search",
           "source": "Prowlarr",
-          "url": "https://treasure-maps.com/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=07c1864fec87e1f45a19d09c24f6098f&q=The+Pitt"
+          "url": "https://treasure-maps.com/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=5a1d3b331bc2c5376978b529f3e9d915&q=The+Pitt"
         },
         "date": "2026-12-02T23:14:07Z",
         "eventType": "indexerQuery",
@@ -825,7 +825,7 @@
           "queryResults": "0",
           "queryType": "search",
           "source": "Prowlarr",
-          "url": "https://drunkenslug.com/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=a7ab2f02cdfcb9107fb33f86e6887503&q=The+Pitt"
+          "url": "https://drunkenslug.com/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=6a66a10d2390c9f3be1c56312a1563bc&q=The+Pitt"
         },
         "date": "2026-12-02T23:14:07Z",
         "eventType": "indexerQuery",
@@ -843,7 +843,7 @@
           "queryResults": "0",
           "queryType": "search",
           "source": "Prowlarr",
-          "url": "https://www.nzbnoob.com/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=74da08b05b0c7ffb0acb18b64f78dcdf&q=The+Pitt"
+          "url": "https://www.nzbnoob.com/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=176b74ffe851c1538f98f259d1aab0d4&q=The+Pitt"
         },
         "date": "2026-12-02T23:14:07Z",
         "eventType": "indexerQuery",
@@ -861,7 +861,7 @@
           "queryResults": "0",
           "queryType": "search",
           "source": "Prowlarr",
-          "url": "https://www.usenet-crawler.com/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=06ed0e4b027381d95c87ade6794248f2&q=The+Pitt"
+          "url": "https://www.usenet-crawler.com/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=fa2395cd0447c47e2cac4aca5db7204f&q=The+Pitt"
         },
         "date": "2026-12-02T23:14:07Z",
         "eventType": "indexerQuery",
@@ -879,7 +879,7 @@
           "queryResults": "0",
           "queryType": "search",
           "source": "Prowlarr",
-          "url": "https://www.miatrix.com/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=c03a095f0f2f66627688be1ffdc9939a&q=The+Pitt"
+          "url": "https://www.miatrix.com/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=fcba36bb0668236782bb03e6966f9bf7&q=The+Pitt"
         },
         "date": "2026-12-02T23:14:07Z",
         "eventType": "indexerQuery",
@@ -897,7 +897,7 @@
           "queryResults": "0",
           "queryType": "search",
           "source": "Prowlarr",
-          "url": "https://api.althub.co.za/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=291db4cf935ff5bdd935f194226ef410&q=The+Pitt"
+          "url": "https://api.althub.co.za/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=1b92f63f128ae818cffa653c77873357&q=The+Pitt"
         },
         "date": "2026-12-02T23:14:07Z",
         "eventType": "indexerQuery",
@@ -915,7 +915,7 @@
           "queryResults": "0",
           "queryType": "search",
           "source": "Prowlarr",
-          "url": "https://api.nzbplanet.net/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=a968b420efbfa8050898d4d583fa921f&q=The+Pitt"
+          "url": "https://api.nzbplanet.net/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=591da274d9cef0723a8ad310e1c4f962&q=The+Pitt"
         },
         "date": "2026-12-02T23:14:07Z",
         "eventType": "indexerQuery",
@@ -933,7 +933,7 @@
           "queryResults": "0",
           "queryType": "search",
           "source": "Prowlarr",
-          "url": "https://nzbfinder.ws/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=bd52a9ae0fff981afff87014e3b63eea&q=The+Pitt"
+          "url": "https://nzbfinder.ws/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=80dc800c27d6882a23376ffff25d38a5&q=The+Pitt"
         },
         "date": "2026-12-02T23:14:07Z",
         "eventType": "indexerQuery",
@@ -952,7 +952,7 @@
           "queryResults": "0",
           "queryType": "movie",
           "source": "Prowlarr",
-          "url": "https://api.nzbgeek.info/api?t=movie&extended=1&cat=2040,2000&apikey=b0b381fa236f017243f9410ca3f990d4&imdbid=14849194"
+          "url": "https://api.nzbgeek.info/api?t=movie&extended=1&cat=2040,2000&apikey=fb936f49bdfe436178175b9080ce2be2&imdbid=14849194"
         },
         "date": "2026-12-02T23:14:07Z",
         "eventType": "indexerQuery",
@@ -973,7 +973,7 @@
           "season": "1",
           "source": "Prowlarr",
           "tvdbId": "448176",
-          "url": "https://api.nzbgeek.info/api?t=tvsearch&extended=1&apikey=b0b381fa236f017243f9410ca3f990d4&tvdbid=448176&season=1&ep=1"
+          "url": "https://api.nzbgeek.info/api?t=tvsearch&extended=1&apikey=fb936f49bdfe436178175b9080ce2be2&tvdbid=448176&season=1&ep=1"
         },
         "date": "2026-12-02T23:14:05Z",
         "eventType": "indexerQuery",
@@ -1034,7 +1034,7 @@
           "queryResults": "0",
           "queryType": "search",
           "source": "Prowlarr",
-          "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=b0b381fa236f017243f9410ca3f990d4&q=The+Pitt&limit=100&offset=0"
+          "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=fb936f49bdfe436178175b9080ce2be2&q=The+Pitt&limit=100&offset=0"
         },
         "date": "2026-12-02T23:14:03Z",
         "eventType": "indexerQuery",
@@ -1126,7 +1126,7 @@
           "season": "1",
           "source": "Other",
           "tvdbId": "448176",
-          "url": "https://api.nzbgeek.info/api?t=tvsearch&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=b0b381fa236f017243f9410ca3f990d4&tvdbid=448176&season=1&ep=1&maxage=36500&minsize=2000000000"
+          "url": "https://api.nzbgeek.info/api?t=tvsearch&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=fb936f49bdfe436178175b9080ce2be2&tvdbid=448176&season=1&ep=1&maxage=36500&minsize=2000000000"
         },
         "date": "2026-12-02T23:14:00Z",
         "eventType": "indexerQuery",
@@ -1144,7 +1144,7 @@
           "queryResults": "0",
           "queryType": "search",
           "source": "Other",
-          "url": "https://api.nzbgeek.info/api?t=search&extended=1&apikey=b0b381fa236f017243f9410ca3f990d4&q=%7Btvdbid%3A448176%7D%7Bseason%3A1%7D%7Bepisode%3A1%7D"
+          "url": "https://api.nzbgeek.info/api?t=search&extended=1&apikey=fb936f49bdfe436178175b9080ce2be2&q=%7Btvdbid%3A448176%7D%7Bseason%3A1%7D%7Bepisode%3A1%7D"
         },
         "date": "2026-12-02T23:13:58Z",
         "eventType": "indexerQuery",
@@ -1164,7 +1164,7 @@
           "queryResults": "0",
           "queryType": "search",
           "source": "Other",
-          "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=2040,2000&apikey=b0b381fa236f017243f9410ca3f990d4&q=Nightmare+Alley+2021&limit=100&offset=0"
+          "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=2040,2000&apikey=fb936f49bdfe436178175b9080ce2be2&q=Nightmare+Alley+2021&limit=100&offset=0"
         },
         "date": "2026-12-02T23:13:56Z",
         "eventType": "indexerQuery",
@@ -1186,7 +1186,7 @@
           "queryType": "movie",
           "source": "Other",
           "tmdbId": "840430",
-          "url": "https://api.nzbgeek.info/api?t=movie&extended=1&cat=2040,2000&apikey=b0b381fa236f017243f9410ca3f990d4&tmdbid=840430&imdbid=14849194&limit=100&offset=0"
+          "url": "https://api.nzbgeek.info/api?t=movie&extended=1&cat=2040,2000&apikey=fb936f49bdfe436178175b9080ce2be2&tmdbid=840430&imdbid=14849194&limit=100&offset=0"
         },
         "date": "2026-12-02T23:13:54Z",
         "eventType": "indexerQuery",
@@ -1206,7 +1206,7 @@
           "queryResults": "9",
           "queryType": "search",
           "source": "Other",
-          "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=2040,2000&apikey=b0b381fa236f017243f9410ca3f990d4&limit=100&offset=0"
+          "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=2040,2000&apikey=fb936f49bdfe436178175b9080ce2be2&limit=100&offset=0"
         },
         "date": "2026-12-02T23:13:52Z",
         "eventType": "indexerRss",
@@ -1229,7 +1229,7 @@
           "season": "1",
           "source": "Other",
           "tvdbId": "448176",
-          "url": "https://www.miatrix.com/api?t=tvsearch&extended=1&apikey=c03a095f0f2f66627688be1ffdc9939a&tvdbid=448176&season=1&ep=2&limit=100&offset=0"
+          "url": "https://www.miatrix.com/api?t=tvsearch&extended=1&apikey=fcba36bb0668236782bb03e6966f9bf7&tvdbid=448176&season=1&ep=2&limit=100&offset=0"
         },
         "date": "2026-12-02T23:13:52Z",
         "eventType": "indexerQuery",
@@ -1315,7 +1315,7 @@
           "queryResults": "0",
           "queryType": "search",
           "source": "Other",
-          "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=5030,5040&apikey=b0b381fa236f017243f9410ca3f990d4&q=The+Pitt&limit=100&offset=0"
+          "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=5030,5040&apikey=fb936f49bdfe436178175b9080ce2be2&q=The+Pitt&limit=100&offset=0"
         },
         "date": "2026-12-02T23:13:48Z",
         "eventType": "indexerQuery",
@@ -1337,7 +1337,7 @@
           "queryType": "tvsearch",
           "season": "1",
           "source": "Other",
-          "url": "https://api.althub.co.za/api?t=tvsearch&extended=1&cat=5030,5040&apikey=291db4cf935ff5bdd935f194226ef410&season=1&ep=1&q=The+Pitt&limit=100&offset=0"
+          "url": "https://api.althub.co.za/api?t=tvsearch&extended=1&cat=5030,5040&apikey=1b92f63f128ae818cffa653c77873357&season=1&ep=1&q=The+Pitt&limit=100&offset=0"
         },
         "date": "2026-12-02T23:13:46Z",
         "eventType": "indexerQuery",
@@ -1359,7 +1359,7 @@
           "season": "1",
           "source": "Other",
           "tvdbId": "448176",
-          "url": "https://api.nzbplanet.net/api?t=tvsearch&extended=1&cat=5030,5040&apikey=a968b420efbfa8050898d4d583fa921f&tvdbid=448176&season=1&limit=100&offset=0"
+          "url": "https://api.nzbplanet.net/api?t=tvsearch&extended=1&cat=5030,5040&apikey=591da274d9cef0723a8ad310e1c4f962&tvdbid=448176&season=1&limit=100&offset=0"
         },
         "date": "2026-12-02T23:13:46Z",
         "eventType": "indexerQuery",
@@ -1382,7 +1382,7 @@
           "season": "1",
           "source": "Other",
           "tvdbId": "448176",
-          "url": "https://api.nzbgeek.info/api?t=tvsearch&extended=1&cat=5030,5040&apikey=b0b381fa236f017243f9410ca3f990d4&tvdbid=448176&season=1&ep=1&limit=100&offset=0"
+          "url": "https://api.nzbgeek.info/api?t=tvsearch&extended=1&cat=5030,5040&apikey=fb936f49bdfe436178175b9080ce2be2&tvdbid=448176&season=1&ep=1&limit=100&offset=0"
         },
         "date": "2026-12-02T23:13:46Z",
         "eventType": "indexerQuery",
@@ -1402,7 +1402,7 @@
           "queryResults": "0",
           "queryType": "search",
           "source": "Other",
-          "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=5030,5040&apikey=b0b381fa236f017243f9410ca3f990d4&limit=100&offset=100"
+          "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=5030,5040&apikey=fb936f49bdfe436178175b9080ce2be2&limit=100&offset=100"
         },
         "date": "2026-12-02T23:13:44Z",
         "eventType": "indexerRss",
@@ -1422,7 +1422,7 @@
           "queryResults": "9",
           "queryType": "search",
           "source": "Other",
-          "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=5030,5040&apikey=b0b381fa236f017243f9410ca3f990d4&limit=100&offset=0"
+          "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=5030,5040&apikey=fb936f49bdfe436178175b9080ce2be2&limit=100&offset=0"
         },
         "date": "2026-12-02T23:13:42Z",
         "eventType": "indexerRss",

@@ -216,7 +216,7 @@ class StandInsAreKeyed(unittest.TestCase):
         con = sqlite3.connect(":memory:")
         con.executescript(SCHEMA)
         anon = anonymize.ProwlarrAnonymizer(con, set())
-        real = "b0b381fa236f017243f9410ca3f990d4"
+        real = "fedcba98765432100123456789abcdef"
         fake = anon.fake_key(real)
         plain = hashlib.sha256(("unarr-fixture:" + real).encode()).hexdigest()[: len(real)]
         self.assertNotEqual(fake, plain)
