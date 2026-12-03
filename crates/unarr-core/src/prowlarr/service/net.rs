@@ -235,30 +235,44 @@ impl Service {
         Ok(response)
     }
 
-    /// The FlareSolverr proxy whose tags meet the indexer's
+    /// The proxies whose tags meet the indexer's
     /// (`IndexerHttpClient.GetProxies`): an indexer with no tags has none;
-    /// an indexer not saved yet (a test of a new one) takes any.
-    async fn solver_for(&self, ctx: &ProxyContext) -> Option<Solver> {
+    /// an indexer not saved yet (a test of a new one) takes any
+    /// FlareSolverr. FlareSolverr is the one this milestone applies; an
+    /// HTTP or SOCKS proxy (5e) refuses the request rather than letting it
+    /// leave from the machine's own address.
+    async fn solver_for(&self, ctx: &ProxyContext) -> Result<Option<Solver>, FetchError> {
         if ctx.indexer_id > 0 && ctx.tags.is_empty() {
-            return None;
+            return Ok(None);
         }
         let proxies = self
             .db
             .call(|c| store::providers::list_providers(c, ProviderKind::IndexerProxy))
             .await
-            .ok()?;
+            .map_err(|e| FetchError::Transport(e.to_string()))?;
+        let tagged = |p: &&crate::model::Provider| p.tags.iter().any(|t| ctx.tags.contains(t));
+        if let Some(other) = proxies
+            .iter()
+            .filter(tagged)
+            .find(|p| p.implementation != "FlareSolverr")
+        {
+            return Err(FetchError::Transport(format!(
+                "Indexer proxy '{}' ({}) is not supported yet: the request was not sent",
+                other.name, other.implementation
+            )));
+        }
         let solvers: Vec<_> = proxies
             .iter()
             .filter(|p| p.implementation == "FlareSolverr")
             .collect();
         let chosen = solvers
             .iter()
-            .find(|p| p.tags.iter().any(|t| ctx.tags.contains(t)))
-            .or_else(|| (ctx.indexer_id == 0).then(|| solvers.first()).flatten())?;
-        Some(Solver {
+            .find(|p| tagged(p))
+            .or_else(|| (ctx.indexer_id == 0).then(|| solvers.first()).flatten());
+        Ok(chosen.map(|chosen| Solver {
             host: chosen.settings["host"].as_str().unwrap_or("").to_string(),
             request_timeout: chosen.settings["requestTimeout"].as_i64().unwrap_or(60),
-        })
+        }))
     }
 
     /// `IndexerHttpClient.ExecuteProxiedAsync`.
@@ -267,7 +281,7 @@ impl Service {
         mut request: Request,
         ctx: &ProxyContext,
     ) -> Result<Response, FetchError> {
-        let Some(solver) = self.solver_for(ctx).await else {
+        let Some(solver) = self.solver_for(ctx).await? else {
             return self.execute(request, ctx.rate_limit).await;
         };
         // PreRequest: tried as it is, its errors kept; the solved user
@@ -284,12 +298,13 @@ impl Service {
             return Ok(response);
         }
         // PostResponse: solved, then sent again with the solution.
+        // Kept under the host the answer came from, after any redirect.
         let mut again = response.request.clone();
         let solution = self.solve(&solver, &again).await?;
         self.solver_agents
             .lock()
             .recover()
-            .insert(host, solution.1.clone());
+            .insert(again.host(), solution.1.clone());
         again.set_header("User-Agent", Some(&solution.1));
         for (name, value) in solution.0 {
             again.cookies.retain(|(n, _)| *n != name);
@@ -306,8 +321,26 @@ impl Service {
     ) -> Result<(Vec<(String, String)>, String), FetchError> {
         let failed = |m: String| FetchError::Unreadable(m);
         let max_timeout = solver.request_timeout * 1000;
+        // The general proxy, whose address the clearance is bound to; its
+        // fields left out when unset, as the original's serializer does.
+        let outbound = self
+            .db
+            .call(|c| crate::outbound::Outbound::load(c))
+            .await
+            .unwrap_or_default();
+        let mut proxy = serde_json::Map::new();
+        if let Some((url, username, password)) = outbound.proxy.as_ref().map(|p| p.solver_fields()) {
+            proxy.insert("url".into(), Value::String(url));
+            if let Some(u) = username {
+                proxy.insert("username".into(), Value::String(u));
+            }
+            if let Some(p) = password {
+                proxy.insert("password".into(), Value::String(p));
+            }
+        }
+        let proxy = Value::Object(proxy);
         let body = match request.method {
-            Method::Get => json!({"cmd": "request.get", "url": request.url, "maxTimeout": max_timeout}),
+            Method::Get => json!({"cmd": "request.get", "url": request.url, "proxy": proxy, "maxTimeout": max_timeout}),
             Method::Post => {
                 let content_type = request.body.as_ref().map(|(c, _)| c.clone()).unwrap_or_default();
                 let lower = content_type.to_lowercase();
@@ -315,6 +348,7 @@ impl Service {
                     json!({
                         "cmd": "request.post",
                         "url": request.url,
+                        "proxy": proxy,
                         "postData": request.content().unwrap_or_default(),
                         "headers": {"contentType": content_type},
                         "maxTimeout": max_timeout,
@@ -362,5 +396,241 @@ impl Service {
             return Err(failed("Empty cookies returned by FlareSolverr.".into()));
         }
         Ok((cookies, solution["userAgent"].as_str().unwrap_or("").to_string()))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    //! The proxies against a local stand-in: a page Cloudflare guards, a
+    //! hop to another host, and a solver whose answer the test picks.
+
+    use std::sync::{Arc, Mutex};
+
+    use axum::extract::State;
+    use axum::http::{header, HeaderMap, StatusCode};
+    use axum::response::{IntoResponse, Response as AxumResponse};
+    use axum::routing::{get, post};
+    use axum::Router;
+    use serde_json::{json, Value};
+
+    use super::*;
+    use crate::model::Provider;
+    use crate::{Db, Personality};
+
+    const CHALLENGE: &str = "<html><head><title>Just a moment...</title></head></html>";
+
+    #[derive(Default)]
+    struct Stand {
+        /// The solver's answer: 200 with cookies, 200 without, or this status.
+        solver_status: Mutex<u16>,
+        solver_empty: Mutex<bool>,
+        solver_bodies: Mutex<Vec<Value>>,
+        guarded_hits: Mutex<usize>,
+        port: Mutex<u16>,
+    }
+
+    async fn guarded(State(s): State<Arc<Stand>>, headers: HeaderMap) -> AxumResponse {
+        *s.guarded_hits.lock().unwrap() += 1;
+        let cookie = headers.get(header::COOKIE).and_then(|v| v.to_str().ok()).unwrap_or("");
+        let ua = headers.get(header::USER_AGENT).and_then(|v| v.to_str().ok()).unwrap_or("");
+        if cookie.contains("cf_clearance=solved") && ua == "Solved/1.0" {
+            return "the page".into_response();
+        }
+        (
+            StatusCode::SERVICE_UNAVAILABLE,
+            [(header::SERVER, "cloudflare"), (header::CONTENT_TYPE, "text/html")],
+            CHALLENGE,
+        )
+            .into_response()
+    }
+
+    async fn hop(State(s): State<Arc<Stand>>) -> AxumResponse {
+        let port = *s.port.lock().unwrap();
+        (
+            StatusCode::FOUND,
+            [(header::LOCATION, format!("http://localhost:{port}/guarded"))],
+        )
+            .into_response()
+    }
+
+    async fn solver(State(s): State<Arc<Stand>>, body: String) -> AxumResponse {
+        s.solver_bodies
+            .lock()
+            .unwrap()
+            .push(serde_json::from_str(&body).unwrap_or(Value::Null));
+        let status = *s.solver_status.lock().unwrap();
+        if status != 200 {
+            return StatusCode::from_u16(status).unwrap().into_response();
+        }
+        let cookies = if *s.solver_empty.lock().unwrap() {
+            json!([])
+        } else {
+            json!([{"name": "cf_clearance", "value": "solved"}])
+        };
+        axum::Json(json!({
+            "status": "ok",
+            "solution": {"cookies": cookies, "userAgent": "Solved/1.0"},
+        }))
+        .into_response()
+    }
+
+    async fn setup() -> (Service, Arc<Stand>, String) {
+        let stand = Arc::new(Stand::default());
+        *stand.solver_status.lock().unwrap() = 200;
+        let app = Router::new()
+            .route("/guarded", get(guarded).post(guarded))
+            .route("/hop", get(hop))
+            .route("/v1", post(solver))
+            .with_state(stand.clone());
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        *stand.port.lock().unwrap() = address.port();
+        tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+        let db = Db::open_in_memory_for(Personality::Prowlarr).unwrap();
+        let http = crate::http::Clients::new(Personality::Prowlarr);
+        let service = Service::new(db, http.client, http.no_redirect);
+        service.set_rate_limit(StdDuration::ZERO);
+        (service, stand, format!("http://{address}"))
+    }
+
+    async fn add_proxy(service: &Service, id: i64, implementation: &str, base: &str, tags: Vec<i64>) {
+        let p = Provider {
+            kind: ProviderKind::IndexerProxy,
+            id,
+            name: format!("{implementation} {id}"),
+            implementation: implementation.into(),
+            config_contract: format!("{implementation}Settings"),
+            settings: json!({"host": base, "requestTimeout": 5}),
+            tags,
+            attributes: json!({}),
+        };
+        service
+            .db
+            .call(move |c| store::providers::insert_provider(c, &p))
+            .await
+            .unwrap();
+    }
+
+    fn ctx(tags: Vec<i64>) -> ProxyContext {
+        ProxyContext {
+            indexer_id: 7,
+            tags,
+            rate_limit: StdDuration::ZERO,
+        }
+    }
+
+    #[tokio::test]
+    async fn an_http_or_socks_proxy_refuses_the_request_instead_of_sending_it_direct() {
+        let (service, stand, base) = setup().await;
+        add_proxy(&service, 1, "Socks5", "127.0.0.1", vec![3]).await;
+        add_proxy(&service, 2, "FlareSolverr", &base, vec![3]).await;
+        let request = Request::new(Method::Get, format!("{base}/guarded"));
+        let err = service.execute_proxied(request, &ctx(vec![3])).await.unwrap_err();
+        let FetchError::Transport(message) = err else {
+            panic!("a transport error, not {err:?}");
+        };
+        assert!(message.contains("'Socks5 1' (Socks5) is not supported yet"), "{message}");
+        assert_eq!(*stand.guarded_hits.lock().unwrap(), 0, "nothing left the machine");
+        // A proxy of other tags is not the indexer's.
+        let request = Request::new(Method::Get, format!("{base}/guarded"));
+        let err = service.execute_proxied(request, &ctx(vec![4])).await.unwrap_err();
+        assert!(matches!(err, FetchError::Answered(_, AnswerError::Server)), "{err:?}");
+        assert_eq!(*stand.guarded_hits.lock().unwrap(), 1);
+    }
+
+    #[tokio::test]
+    async fn a_guarded_get_is_solved_with_the_general_proxy_and_sent_again() {
+        let (service, stand, base) = setup().await;
+        add_proxy(&service, 1, "FlareSolverr", &base, vec![3]).await;
+        let request = Request::new(Method::Get, format!("{base}/guarded"));
+        let answer = service.execute_proxied(request, &ctx(vec![3])).await.unwrap();
+        assert_eq!(answer.content(), "the page");
+        // No general proxy: the object without its fields.
+        let sent = stand.solver_bodies.lock().unwrap()[0].clone();
+        assert_eq!(sent["cmd"], "request.get");
+        assert_eq!(sent["url"], format!("{base}/guarded"));
+        assert_eq!(sent["maxTimeout"], 5000);
+        assert_eq!(sent["proxy"], json!({}));
+
+        service
+            .db
+            .call(|c| {
+                for (k, v) in [
+                    ("proxyenabled", "True"),
+                    ("proxytype", "Socks5"),
+                    ("proxyhostname", "proxy.example"),
+                    ("proxyport", "1080"),
+                    ("proxyusername", "user"),
+                    ("proxypassword", ""),
+                ] {
+                    store::config::set_config(c, k, v)?;
+                }
+                Ok(())
+            })
+            .await
+            .unwrap();
+        // A fresh request (the user agent is cached by now, the cookie not).
+        let request = Request::new(Method::Get, format!("{base}/guarded"));
+        service.execute_proxied(request, &ctx(vec![3])).await.unwrap();
+        let sent = stand.solver_bodies.lock().unwrap()[1].clone();
+        assert_eq!(
+            sent["proxy"],
+            json!({"url": "socks5://proxy.example:1080", "username": "user"})
+        );
+    }
+
+    #[tokio::test]
+    async fn a_guarded_form_post_is_solved_as_a_post() {
+        let (service, stand, base) = setup().await;
+        add_proxy(&service, 1, "FlareSolverr", &base, vec![3]).await;
+        let mut request = Request::new(Method::Post, format!("{base}/guarded"));
+        request.set_form(&[("user".into(), "a b".into()), ("pass".into(), "x&y".into())]);
+        let answer = service.execute_proxied(request, &ctx(vec![3])).await.unwrap();
+        assert_eq!(answer.status, 200);
+        let sent = stand.solver_bodies.lock().unwrap()[0].clone();
+        assert_eq!(sent["cmd"], "request.post");
+        assert_eq!(sent["postData"], "user=a+b&pass=x%26y");
+        assert_eq!(sent["headers"]["contentType"], "application/x-www-form-urlencoded");
+    }
+
+    #[tokio::test]
+    async fn a_solver_without_cookies_or_with_another_status_fails_as_the_originals() {
+        let (service, stand, base) = setup().await;
+        add_proxy(&service, 1, "FlareSolverr", &base, vec![3]).await;
+        *stand.solver_empty.lock().unwrap() = true;
+        let request = Request::new(Method::Get, format!("{base}/guarded"));
+        let err = service.execute_proxied(request, &ctx(vec![3])).await.unwrap_err();
+        assert!(
+            matches!(&err, FetchError::Unreadable(m) if m == "Empty cookies returned by FlareSolverr."),
+            "{err:?}"
+        );
+        *stand.solver_status.lock().unwrap() = 502;
+        let request = Request::new(Method::Get, format!("{base}/guarded"));
+        let err = service.execute_proxied(request, &ctx(vec![3])).await.unwrap_err();
+        assert!(
+            matches!(&err, FetchError::Unreadable(m) if m == "HTTP StatusCode not 200 or 500. Status is :BadGateway"),
+            "{err:?}"
+        );
+    }
+
+    #[tokio::test]
+    async fn the_solved_user_agent_is_kept_under_the_host_after_the_redirect() {
+        let (service, _stand, base) = setup().await;
+        add_proxy(&service, 1, "FlareSolverr", &base, vec![3]).await;
+        let mut request = Request::new(Method::Get, format!("{base}/hop"));
+        request.allow_auto_redirect = true;
+        let answer = service.execute_proxied(request, &ctx(vec![3])).await.unwrap();
+        assert_eq!(answer.content(), "the page");
+        let agents = service.solver_agents.lock().unwrap().clone();
+        assert_eq!(agents.get("localhost").map(String::as_str), Some("Solved/1.0"));
+        assert!(!agents.contains_key("127.0.0.1"), "{agents:?}");
+        // The next request to that host carries it.
+        let port = base.rsplit(':').next().unwrap();
+        let mut request = Request::new(Method::Get, format!("http://localhost:{port}/guarded"));
+        request.set_cookie("cf_clearance", Some("solved".into()));
+        let answer = service.execute(request.clone(), StdDuration::ZERO).await;
+        assert!(answer.is_err(), "no user agent without the proxy");
+        let answer = service.execute_proxied(request, &ctx(vec![3])).await.unwrap();
+        assert_eq!(answer.content(), "the page");
     }
 }
