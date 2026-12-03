@@ -283,6 +283,9 @@ pub enum CommandBody {
     /// Prowlarr's `CleanUpHistoryCommand`: history older than the
     /// configured days removed.
     CleanUpHistory,
+    /// Prowlarr's `ClearHistoryCommand`: the History page's Clear, every
+    /// row removed.
+    ClearHistory,
     /// Prowlarr's `IndexerDefinitionUpdateCommand`: the definitions
     /// fetched from the Servarr server.
     IndexerDefinitionUpdate,
@@ -458,6 +461,7 @@ const NAMES: &[(&str, &str)] = &[
     ("CheckHealth", "NzbDrone.Core.HealthCheck.CheckHealthCommand"),
     ("Housekeeping", "NzbDrone.Core.Housekeeping.HousekeepingCommand"),
     ("CleanUpHistory", "NzbDrone.Core.History.CleanUpHistoryCommand"),
+    ("ClearHistory", "NzbDrone.Core.History.ClearHistoryCommand"),
     (
         "IndexerDefinitionUpdate",
         "NzbDrone.Core.IndexerVersions.IndexerDefinitionUpdateCommand",
@@ -773,6 +777,7 @@ impl CommandBody {
                     | CommandBody::CheckHealth
                     | CommandBody::Housekeeping
                     | CommandBody::CleanUpHistory
+                    | CommandBody::ClearHistory
                     | CommandBody::IndexerDefinitionUpdate
                     | CommandBody::ApplicationIndexerSync { .. }
                     | CommandBody::Backup { .. }
@@ -787,6 +792,7 @@ impl CommandBody {
                     && !matches!(
                         self,
                         CommandBody::CleanUpHistory
+                            | CommandBody::ClearHistory
                             | CommandBody::IndexerDefinitionUpdate
                             | CommandBody::ApplicationIndexerSync { .. }
                     )
@@ -912,6 +918,7 @@ impl CommandBody {
             "CheckHealth" => CommandBody::CheckHealth,
             "Housekeeping" => CommandBody::Housekeeping,
             "CleanUpHistory" => CommandBody::CleanUpHistory,
+            "ClearHistory" => CommandBody::ClearHistory,
             "IndexerDefinitionUpdate" => CommandBody::IndexerDefinitionUpdate,
             "ApplicationIndexerSync" => CommandBody::ApplicationIndexerSync {
                 force_sync: body["forceSync"].as_bool().unwrap_or(false),
@@ -1024,6 +1031,7 @@ impl CommandBody {
             CommandBody::CheckHealth => "CheckHealth",
             CommandBody::Housekeeping => "Housekeeping",
             CommandBody::CleanUpHistory => "CleanUpHistory",
+            CommandBody::ClearHistory => "ClearHistory",
             CommandBody::IndexerDefinitionUpdate => "IndexerDefinitionUpdate",
             CommandBody::ApplicationIndexerSync { .. } => "ApplicationIndexerSync",
             CommandBody::ApplicationUpdateCheck { .. } => "ApplicationUpdateCheck",

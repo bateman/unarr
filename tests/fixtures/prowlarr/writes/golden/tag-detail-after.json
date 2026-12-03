@@ -1,0 +1,131 @@
+{
+  "body": [
+    {
+      "applicationIds": [],
+      "id": 4,
+      "indexerIds": [
+        32
+      ],
+      "indexerProxyIds": [],
+      "label": "books",
+      "notificationIds": []
+    },
+    {
+      "applicationIds": [],
+      "id": 1,
+      "indexerIds": [
+        9,
+        18,
+        20,
+        21
+      ],
+      "indexerProxyIds": [
+        1
+      ],
+      "label": "flaresolverr",
+      "notificationIds": []
+    },
+    {
+      "applicationIds": [
+        1
+      ],
+      "id": 5,
+      "indexerIds": [
+        1,
+        2,
+        3,
+        9,
+        11,
+        13,
+        17,
+        18,
+        20,
+        23,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33
+      ],
+      "indexerProxyIds": [],
+      "label": "movies",
+      "notificationIds": []
+    },
+    {
+      "applicationIds": [
+        3
+      ],
+      "id": 3,
+      "indexerIds": [
+        1,
+        2,
+        3,
+        9,
+        11,
+        13,
+        18,
+        20,
+        23,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33
+      ],
+      "indexerProxyIds": [],
+      "label": "music",
+      "notificationIds": []
+    },
+    {
+      "applicationIds": [],
+      "id": 7,
+      "indexerIds": [],
+      "indexerProxyIds": [],
+      "label": "routed",
+      "notificationIds": []
+    },
+    {
+      "applicationIds": [
+        2
+      ],
+      "id": 6,
+      "indexerIds": [
+        1,
+        2,
+        3,
+        9,
+        11,
+        13,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33
+      ],
+      "indexerProxyIds": [],
+      "label": "tv",
+      "notificationIds": []
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:47Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tag/detail"
+  },
+  "status": 200
+}

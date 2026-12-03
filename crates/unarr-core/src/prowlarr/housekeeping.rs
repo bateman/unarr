@@ -62,6 +62,14 @@ pub fn clean_up_history(conn: &Connection, now: DateTime<Utc>) -> anyhow::Result
     crate::store::prowlarr::delete_history_before(conn, now - Duration::days(days))
 }
 
+/// `HistoryService.Execute(ClearHistoryCommand)`: every row removed, then
+/// the database compacted (`Purge(vacuum: true)`).
+pub fn clear_history(conn: &mut Connection) -> anyhow::Result<()> {
+    conn.execute("DELETE FROM history", [])?;
+    conn.execute_batch("VACUUM")?;
+    Ok(())
+}
+
 /// `CleanupOrphanedHistoryItems`: the history of indexers that went.
 fn orphaned_history(conn: &Connection, _: DateTime<Utc>) -> anyhow::Result<usize> {
     Ok(conn.execute(

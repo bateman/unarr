@@ -479,6 +479,18 @@ pub fn remove_missing_implementations(
 ) -> anyhow::Result<usize> {
     let mut removed = 0;
     for kind in unarr_core::model::ProviderKind::ALL {
+        // Prowlarr's indexers: its classes, not a recorded schema (the
+        // definitions are data, and every one runs as `Cardigann`).
+        if personality == unarr_core::Personality::Prowlarr && *kind == ProviderKind::Indexer {
+            for stored in unarr_core::store::providers::list_providers(conn, *kind)? {
+                if !unarr_core::prowlarr::indexers::is_known_implementation(&stored.implementation) {
+                    tracing::warn!("Removing {}", stored.name);
+                    unarr_core::store::providers::delete_provider(conn, *kind, stored.id)?;
+                    removed += 1;
+                }
+            }
+            continue;
+        }
         let known = schemas::all(personality, SchemaKind::Provider(*kind));
         // A kind the application does not have (Prowlarr's applications
         // in Sonarr) has no catalogue to judge by.
@@ -511,9 +523,14 @@ mod tests {
     /// whatever the case of its name.
     #[test]
     fn a_provider_whose_implementation_is_gone_is_removed_for_every_kind() {
-        for personality in [unarr_core::Personality::Sonarr, unarr_core::Personality::Radarr] {
+        for personality in [
+            unarr_core::Personality::Sonarr,
+            unarr_core::Personality::Radarr,
+            unarr_core::Personality::Prowlarr,
+        ] {
             let db = unarr_core::Db::open_in_memory_for(personality).unwrap();
-            // The kinds the application has.
+            // The kinds the application has (Prowlarr's indexers have no
+            // recorded schema: their test is below).
             let kinds: Vec<ProviderKind> = ProviderKind::ALL
                 .iter()
                 .copied()
@@ -557,6 +574,46 @@ mod tests {
             })
             .unwrap();
         }
+    }
+
+    /// Prowlarr's indexers by its classes: a definition, an obsolete class
+    /// and a native one stay, an implementation no class has goes.
+    #[test]
+    fn a_prowlarr_indexer_whose_class_is_gone_is_removed() {
+        let db = unarr_core::Db::open_in_memory_for(unarr_core::Personality::Prowlarr).unwrap();
+        db.call_blocking(|conn| {
+            for (id, implementation) in [
+                (1, "Cardigann"),
+                (2, "Xthor"),
+                (3, "knaben"),
+                (4, "GoneSinceThisRelease"),
+            ] {
+                store::providers::insert_provider(
+                    conn,
+                    &Provider {
+                        kind: ProviderKind::Indexer,
+                        id,
+                        name: format!("indexer {id}"),
+                        implementation: implementation.into(),
+                        config_contract: String::new(),
+                        settings: json!({}),
+                        tags: vec![],
+                        attributes: json!({}),
+                    },
+                )?;
+            }
+            assert_eq!(
+                remove_missing_implementations(conn, unarr_core::Personality::Prowlarr)?,
+                1
+            );
+            let left: Vec<i64> = store::providers::list_providers(conn, ProviderKind::Indexer)?
+                .iter()
+                .map(|p| p.id)
+                .collect();
+            assert_eq!(left, [1, 2, 3]);
+            Ok(())
+        })
+        .unwrap();
     }
 
     #[test]

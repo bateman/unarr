@@ -1,0 +1,105 @@
+{
+  "body": [
+    {
+      "attemptedValue": 0,
+      "errorCode": "InclusiveBetweenValidator",
+      "errorMessage": "'Port' must be between 1 and 65535. You entered 0.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "From": 1,
+        "PropertyName": "Port",
+        "PropertyValue": 0,
+        "To": 65535,
+        "Value": 0
+      },
+      "propertyName": "Port",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": 0,
+      "errorCode": "PredicateValidator",
+      "errorMessage": "The specified condition was not met for 'Port'.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "PropertyName": "Port",
+        "PropertyValue": 0
+      },
+      "propertyName": "Port",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": "*",
+      "errorCode": "PredicateValidator",
+      "errorMessage": "Must be a comma separated list of host names or IP addresses only, without a protocol or port",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "PropertyName": "Allowed Hosts",
+        "PropertyValue": "*"
+      },
+      "propertyName": "AllowedHosts",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": "Indexers",
+      "errorCode": "RegularExpressionValidator",
+      "errorMessage": "Must contain Prowlarr",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "PropertyName": "Instance Name",
+        "PropertyValue": "Indexers",
+        "RegularExpression": "prowlarr"
+      },
+      "propertyName": "InstanceName",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": 11,
+      "errorCode": "InclusiveBetweenValidator",
+      "errorMessage": "'Log Size Limit' must be between 1 and 10. You entered 11.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "From": 1,
+        "PropertyName": "Log Size Limit",
+        "PropertyValue": 11,
+        "To": 10,
+        "Value": 11
+      },
+      "propertyName": "LogSizeLimit",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": "",
+      "errorCode": "NotEmptyValidator",
+      "errorMessage": "Branch name is required, 'master' is the default",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "PropertyName": "Branch",
+        "PropertyValue": ""
+      },
+      "propertyName": "Branch",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": 9,
+      "errorCode": "InclusiveBetweenValidator",
+      "errorMessage": "'Backup Interval' must be between 1 and 7. You entered 9.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "From": 1,
+        "PropertyName": "Backup Interval",
+        "PropertyValue": 9,
+        "To": 7,
+        "Value": 9
+      },
+      "propertyName": "BackupInterval",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:47Z",
+  "request": {
+    "body": "bodies/config-host-invalid.json",
+    "method": "PUT",
+    "path": "/api/v1/config/host"
+  },
+  "status": 400
+}

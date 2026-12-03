@@ -1,0 +1,23 @@
+{
+  "body": {
+    "filters": [
+      {
+        "key": "protocol",
+        "type": "equal",
+        "value": [
+          "usenet"
+        ]
+      }
+    ],
+    "id": 3,
+    "label": "Usenet",
+    "type": "indexers"
+  },
+  "recordedAt": "2026-12-03T11:13:47Z",
+  "request": {
+    "body": "bodies/customfilter-create.json",
+    "method": "POST",
+    "path": "/api/v1/customfilter"
+  },
+  "status": 201
+}

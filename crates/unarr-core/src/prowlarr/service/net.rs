@@ -392,6 +392,18 @@ impl Service {
                 }
                 failures
             }
+            // `HttpException`'s message names the request as it was made.
+            Err(FetchError::Answered(answer, _)) => vec![proxies::unable_to_connect(&format!(
+                "HTTP request failed: [{}:{}] [{}] at [{}]",
+                answer.status,
+                crate::prowlarr::applications::status_name(answer.status),
+                if kind == ProxyKind::FlareSolverr {
+                    "POST"
+                } else {
+                    "GET"
+                },
+                crate::http::redact(&answer.url)
+            ))],
             Err(e) => vec![proxies::unable_to_connect(&e.message())],
         }
     }

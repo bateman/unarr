@@ -31,5 +31,7 @@
  "name": "Solver",
  "onHealthIssue": false,
  "supportsOnHealthIssue": false,
- "tags": []
+ "tags": [
+  1
+ ]
 }

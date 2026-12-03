@@ -1,0 +1,50 @@
+{
+ "/api/v1/DownloadClient/bulk/ CORS: PUT ": [
+  "Prowlarr.Api.V1.DownloadClient.DownloadClientController.UpdateProvider (Prowlarr.Api.V1)",
+  "Prowlarr.Api.V1.DownloadClient.DownloadClientController.UpdateProvider (Prowlarr.Api.V1)"
+ ],
+ "/api/v1/DownloadClient/bulk/ CORS: PUT application/json": [
+  "Prowlarr.Api.V1.DownloadClient.DownloadClientController.UpdateProvider (Prowlarr.Api.V1)",
+  "Prowlarr.Api.V1.DownloadClient.DownloadClientController.UpdateProvider (Prowlarr.Api.V1)"
+ ],
+ "/api/v1/DownloadClient/bulk/ HTTP: PUT ": [
+  "Prowlarr.Api.V1.DownloadClient.DownloadClientController.UpdateProvider (Prowlarr.Api.V1)",
+  "Prowlarr.Api.V1.DownloadClient.DownloadClientController.UpdateProvider (Prowlarr.Api.V1)"
+ ],
+ "/api/v1/DownloadClient/bulk/ HTTP: PUT application/json": [
+  "Prowlarr.Api.V1.DownloadClient.DownloadClientController.UpdateProvider (Prowlarr.Api.V1)",
+  "Prowlarr.Api.V1.DownloadClient.DownloadClientController.UpdateProvider (Prowlarr.Api.V1)"
+ ],
+ "/api/v1/applications/bulk/ CORS: PUT ": [
+  "Prowlarr.Api.V1.Applications.ApplicationController.UpdateProvider (Prowlarr.Api.V1)",
+  "Prowlarr.Api.V1.Applications.ApplicationController.UpdateProvider (Prowlarr.Api.V1)"
+ ],
+ "/api/v1/applications/bulk/ CORS: PUT application/json": [
+  "Prowlarr.Api.V1.Applications.ApplicationController.UpdateProvider (Prowlarr.Api.V1)",
+  "Prowlarr.Api.V1.Applications.ApplicationController.UpdateProvider (Prowlarr.Api.V1)"
+ ],
+ "/api/v1/applications/bulk/ HTTP: PUT ": [
+  "Prowlarr.Api.V1.Applications.ApplicationController.UpdateProvider (Prowlarr.Api.V1)",
+  "Prowlarr.Api.V1.Applications.ApplicationController.UpdateProvider (Prowlarr.Api.V1)"
+ ],
+ "/api/v1/applications/bulk/ HTTP: PUT application/json": [
+  "Prowlarr.Api.V1.Applications.ApplicationController.UpdateProvider (Prowlarr.Api.V1)",
+  "Prowlarr.Api.V1.Applications.ApplicationController.UpdateProvider (Prowlarr.Api.V1)"
+ ],
+ "/api/v1/indexer/bulk/ CORS: PUT ": [
+  "Prowlarr.Api.V1.Indexers.IndexerController.UpdateProvider (Prowlarr.Api.V1)",
+  "Prowlarr.Api.V1.Indexers.IndexerController.UpdateProvider (Prowlarr.Api.V1)"
+ ],
+ "/api/v1/indexer/bulk/ CORS: PUT application/json": [
+  "Prowlarr.Api.V1.Indexers.IndexerController.UpdateProvider (Prowlarr.Api.V1)",
+  "Prowlarr.Api.V1.Indexers.IndexerController.UpdateProvider (Prowlarr.Api.V1)"
+ ],
+ "/api/v1/indexer/bulk/ HTTP: PUT ": [
+  "Prowlarr.Api.V1.Indexers.IndexerController.UpdateProvider (Prowlarr.Api.V1)",
+  "Prowlarr.Api.V1.Indexers.IndexerController.UpdateProvider (Prowlarr.Api.V1)"
+ ],
+ "/api/v1/indexer/bulk/ HTTP: PUT application/json": [
+  "Prowlarr.Api.V1.Indexers.IndexerController.UpdateProvider (Prowlarr.Api.V1)",
+  "Prowlarr.Api.V1.Indexers.IndexerController.UpdateProvider (Prowlarr.Api.V1)"
+ ]
+}

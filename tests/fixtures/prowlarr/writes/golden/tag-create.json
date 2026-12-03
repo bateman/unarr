@@ -1,0 +1,13 @@
+{
+  "body": {
+    "id": 7,
+    "label": "proxied"
+  },
+  "recordedAt": "2026-12-03T11:13:47Z",
+  "request": {
+    "body": "bodies/tag-create.json",
+    "method": "POST",
+    "path": "/api/v1/tag"
+  },
+  "status": 201
+}

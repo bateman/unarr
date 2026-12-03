@@ -124,6 +124,14 @@ fn text<'a>(settings: &'a Value, field: &str) -> &'a str {
     settings[field].as_str().unwrap_or("")
 }
 
+/// A rule `AsWarning()`: it keeps the attempted value and says it is a
+/// warning in its state.
+fn warning(property: &str, message: &str, value: Value) -> ValidationFailure {
+    let mut f = ValidationFailure::setting(property, message, value);
+    f.is_warning = true;
+    f
+}
+
 fn not_empty(property: &str, value: &Value) -> ValidationFailure {
     ValidationFailure::setting_not_empty(property, value.clone())
 }
@@ -195,26 +203,21 @@ fn common(settings: &Value, out: &mut Vec<ValidationFailure>) {
     ] {
         let value = &base[key];
         if value.as_i64().is_some_and(|v| v <= 0) {
-            let mut f = ValidationFailure::greater_than(property, value.clone(), 0);
-            f.error_message = "Should be greater than zero".into();
-            out.push(f);
+            out.push(ValidationFailure::setting(
+                property,
+                "Should be greater than zero",
+                value.clone(),
+            ));
         }
     }
     let timeout = &base["queryTimeout"];
     if let Some(t) = timeout.as_i64() {
         if !(MIN_QUERY_TIMEOUT..=MAX_QUERY_TIMEOUT).contains(&t) {
-            let mut f = ValidationFailure::rule(
+            out.push(ValidationFailure::setting(
                 "BaseSettings.QueryTimeout",
-                "InclusiveBetweenValidator",
                 &format!("Should be between {MIN_QUERY_TIMEOUT} and {MAX_QUERY_TIMEOUT} seconds"),
                 timeout.clone(),
-            );
-            f.placeholders = vec![
-                ("from".into(), json!(MIN_QUERY_TIMEOUT)),
-                ("to".into(), json!(MAX_QUERY_TIMEOUT)),
-                ("value".into(), json!(t)),
-            ];
-            out.push(f);
+            ));
         }
     }
 }
@@ -230,10 +233,7 @@ fn torrent(settings: &Value, out: &mut Vec<ValidationFailure>) {
     ] {
         let value = &t[key];
         if value.as_f64().is_some_and(|v| v <= 0.0) {
-            let mut f = ValidationFailure::greater_than(property, value.clone(), 0);
-            f.error_message = "Should be greater than zero".into();
-            f.is_warning = true;
-            out.push(f);
+            out.push(warning(property, "Should be greater than zero", value.clone()));
         }
     }
 }
@@ -308,18 +308,17 @@ fn nab(settings: &Value, torznab: bool, now: chrono::DateTime<Utc>, out: &mut Ve
     }
     let vip = text(settings, "vipExpiration");
     if !torznab && !vip.trim().is_empty() {
-        match parse_date(vip) {
-            None => out.push(ValidationFailure::setting(
+        let date = parse_date(vip);
+        if date.is_none() {
+            out.push(ValidationFailure::setting(
                 "VipExpiration",
                 "Correctly formatted date is required",
                 json!(vip),
-            )),
-            Some(d) if d <= now.date_naive() => {
-                let mut f = ValidationFailure::setting("VipExpiration", "Must be a future date", json!(vip));
-                f.is_warning = true;
-                out.push(f);
-            }
-            Some(_) => {}
+            ));
+        }
+        // `IsFutureDate` fails on a date it cannot read as well.
+        if date.is_none_or(|d| d <= now.date_naive()) {
+            out.push(warning("VipExpiration", "Must be a future date", json!(vip)));
         }
     }
 }

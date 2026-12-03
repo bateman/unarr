@@ -46,6 +46,9 @@ notification-create-webhook POST /api/v1/notification bodies/notification-create
 notification-create-invalid POST /api/v1/notification bodies/notification-create-invalid.json
 notification-update PUT /api/v1/notification/{id:notification-create-webhook} bodies/notification-update.json
 notification-testall POST /api/v1/notification/testall
+# A grab an application makes through Prowlarr, which the webhook hears of.
+download-newznab GET /1/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMG9jZXg5eTRRaC9qOXRVNjNwaTcwL0JwYWc1bDlRV3pFUGRYbnZUc0ZhdUlodUwxQkhjRzM3LzRiSjZuNTF0NzkyUDhjR0kyUGdXRTlrOHQvRnVYdHZwZERSelN0ZGxaOW9EYVNIeWNyQkk&file=The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX
+sleep 2
 mock notifications-sent GET /mock/notifications
 notification-delete DELETE /api/v1/notification/{id:notification-create-webhook}
 notification-after GET /api/v1/notification
@@ -60,6 +63,7 @@ indexerproxy-test-socks5 POST /api/v1/indexerproxy/test bodies/indexerproxy-test
 indexerproxy-create-flaresolverr-invalid POST /api/v1/indexerproxy bodies/indexerproxy-create-flaresolverr-invalid.json
 indexerproxy-update PUT /api/v1/indexerproxy/{id:indexerproxy-create-http} bodies/indexerproxy-update.json
 indexerproxy-bulk PUT /api/v1/indexerproxy/bulk bodies/indexerproxy-bulk.json
+notification-bulk-delete DELETE /api/v1/notification/bulk bodies/indexerproxy-bulk.json
 indexerproxy-testall POST /api/v1/indexerproxy/testall
 indexerproxy-after GET /api/v1/indexerproxy
 indexerproxy-delete DELETE /api/v1/indexerproxy/{id:indexerproxy-create-socks5}
@@ -77,4 +81,5 @@ indexer-cardigann-after GET /api/v1/indexer/{id:indexer-create-cardigann}
 
 # The routes and the health once written.
 system-routes GET /api/v1/system/routes
+system-routes-duplicate GET /api/v1/system/routes/duplicate
 health-after-writes GET /api/v1/health

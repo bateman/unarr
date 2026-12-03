@@ -1,0 +1,91 @@
+{
+  "body": [
+    {
+      "body": {
+        "content": "Test message from Prowlarr posted at 12/03/2026 11:13:48",
+        "username": "Prowlarr"
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "method": "POST",
+      "path": "/discord/webhook",
+      "query": {},
+      "service": "discord"
+    },
+    {
+      "body": {
+        "applicationUrl": "",
+        "eventType": "Test",
+        "instanceName": "Prowlarr (NAS)"
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "method": "POST",
+      "path": "/webhook/prowlarr",
+      "query": {},
+      "service": "webhook"
+    },
+    {
+      "body": {
+        "applicationUrl": "",
+        "eventType": "Test",
+        "instanceName": "Prowlarr (NAS)"
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "method": "POST",
+      "path": "/webhook/prowlarr",
+      "query": {},
+      "service": "webhook"
+    },
+    {
+      "body": {
+        "applicationUrl": "",
+        "eventType": "Test",
+        "instanceName": "Prowlarr (NAS)"
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "method": "POST",
+      "path": "/webhook/prowlarr",
+      "query": {},
+      "service": "webhook"
+    },
+    {
+      "body": {
+        "applicationUrl": "",
+        "eventType": "Grab",
+        "host": "localhost",
+        "instanceName": "Prowlarr (NAS)",
+        "release": {
+          "categories": [],
+          "genres": [],
+          "indexer": "NZBgeek",
+          "indexerFlags": [],
+          "publishDate": "0001-01-01T00:00:00Z",
+          "releaseTitle": "The.Pitt.S01E01.1080p.AMZN.WEB-DL.DDP5.1.H.264-FLUX"
+        },
+        "source": "Other",
+        "trigger": "api"
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "method": "POST",
+      "path": "/webhook/prowlarr",
+      "query": {},
+      "service": "webhook"
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:50Z",
+  "request": {
+    "method": "GET",
+    "path": "/mock/notifications",
+    "target": "mock"
+  },
+  "status": 200
+}

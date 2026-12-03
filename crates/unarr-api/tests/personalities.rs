@@ -243,14 +243,14 @@ async fn prowlarr_serves_its_own_routes_beside_the_others() {
     assert!(strings.starts_with("{\"Strings\":") && strings.contains("AddApplication"));
     let (_, schema) = get(&prowlarr, "/api/v1/applications/schema").await;
     assert!(schema.contains("\"implementation\":\"Sonarr\"") && schema.contains("prowlarrUrl"));
-    // The writes of milestone 5e are methods the routes lack; the indexer
-    // writes are 5b's.
+    // The writes of milestone 5e are served: a request without a body is
+    // refused by the action, not by the router.
     for (method, uri) in [
         ("POST", "/api/v1/applications"),
         ("PUT", "/api/v1/appprofile/1"),
         ("POST", "/api/v1/tag"),
     ] {
-        assert_eq!(
+        assert_ne!(
             send(&prowlarr, method, uri).await,
             StatusCode::METHOD_NOT_ALLOWED,
             "{method} {uri}"

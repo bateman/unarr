@@ -1,0 +1,10 @@
+{
+  "body": null,
+  "recordedAt": "2026-12-03T11:13:50Z",
+  "request": {
+    "body": "bodies/indexerproxy-bulk.json",
+    "method": "DELETE",
+    "path": "/api/v1/notification/bulk"
+  },
+  "status": 404
+}

@@ -1,0 +1,35 @@
+{
+  "body": [
+    {
+      "attemptedValue": 0,
+      "errorMessage": "Should be greater than zero",
+      "isWarning": false,
+      "propertyName": "BaseSettings.QueryLimit",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": "not a date",
+      "errorMessage": "Correctly formatted date is required",
+      "isWarning": false,
+      "propertyName": "VipExpiration",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": "not a date",
+      "customState": {
+        "isWarning": true
+      },
+      "errorMessage": "Must be a future date",
+      "isWarning": true,
+      "propertyName": "VipExpiration",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:50Z",
+  "request": {
+    "body": "bodies/indexer-create-newznab-invalid.json",
+    "method": "POST",
+    "path": "/api/v1/indexer"
+  },
+  "status": 400
+}

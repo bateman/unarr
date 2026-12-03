@@ -6,6 +6,12 @@ Audit 3 of ``docs/audit/`` by machine: read the original's API controllers
 and print the rows that differ.
 
     scripts/route-audit.py --app radarr --source .cache/src/Radarr/src
+    scripts/route-audit.py --app prowlarr --source .cache/src/Prowlarr/src
+
+Prowlarr's controllers are under ``Prowlarr.Api.V1`` and say
+``[V1ApiController]``; its provider routes are written once in Unarr, by
+the ``provider_routes!`` macro of ``routes/prowlarr/mod.rs``, which this
+script expands.
 
 What it reads on each side:
 
@@ -70,7 +76,7 @@ def join(prefix: str, rest: str) -> str:
 
 def controller_prefix(text: str, path: Path) -> str | None:
     """The route prefix of a controller, or None when it declares none."""
-    match = re.search(r"\[V3ApiController(?:\(\"([^\"]*)\"\))?\]", text)
+    match = re.search(r"\[V[13]ApiController(?:\(\"([^\"]*)\"\))?\]", text)
     if not match:
         return None
     if match.group(1):
@@ -115,7 +121,7 @@ def routes_of(text: str, prefix: str) -> list[tuple[str, str]]:
 
 def original_routes(source: Path, app: str) -> dict[tuple[str, str], str]:
     """Every (method, path) the original declares, with where it is from."""
-    api = source / f"{app.capitalize()}.Api.V3"
+    api = source / f"{app.capitalize()}.Api.{'V1' if app == 'prowlarr' else 'V3'}"
     http = source / f"{app.capitalize()}.Http"
     if not api.is_dir():
         sys.exit(f"{api} is not there: give --source the `src` directory of a checkout")
@@ -158,7 +164,7 @@ ROUTE_LINE = re.compile(r"\.route\(\s*\"([^\"]+)\"\s*,", re.S)
 def unarr_routes(app: str) -> dict[tuple[str, str], str]:
     """Every (method, path) Unarr's router declares for this personality."""
     api = REPO / "crates" / "unarr-api" / "src" / "routes"
-    files = [api / "radarr" / "mod.rs"] if app == "radarr" else [api / "mod.rs"]
+    files = {"radarr": [api / "radarr" / "mod.rs"], "prowlarr": [api / "prowlarr" / "mod.rs"]}.get(app, [api / "mod.rs"])
     out: dict[tuple[str, str], str] = {}
     for file in files:
         text = file.read_text()
@@ -176,12 +182,22 @@ def unarr_routes(app: str) -> dict[tuple[str, str], str]:
                 methods.update({"GET", "POST", "PUT", "DELETE"})
             for method in methods:
                 out.setdefault((method, collapse(path.removeprefix("/api/v3"))), str(file.relative_to(REPO)))
+        # Prowlarr's `provider_routes!("/base", ...)`: the reads and the
+        # writes of `ProviderControllerBase`.
+        for match in re.finditer(r'provider_routes!\(\s*"([^"]+)"', text):
+            base = match.group(1)
+            for method, rest in [
+                ("GET", ""), ("POST", ""), ("GET", "/schema"), ("POST", "/test"), ("POST", "/testall"),
+                ("POST", "/action/{name}"), ("PUT", "/bulk"), ("DELETE", "/bulk"),
+                ("GET", "/{id}"), ("PUT", "/{id}"), ("DELETE", "/{id}"),
+            ]:
+                out.setdefault((method, collapse(base + rest)), str(file.relative_to(REPO)))
     return out
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--app", choices=["radarr", "sonarr"], default="radarr")
+    ap.add_argument("--app", choices=["radarr", "sonarr", "prowlarr"], default="radarr")
     ap.add_argument("--source", default=".cache/src/Radarr/src", help="the original's `src` directory")
     ap.add_argument("--all", action="store_true", help="list the routes both sides have too")
     args = ap.parse_args()

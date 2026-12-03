@@ -105,6 +105,13 @@ fn mode(name: &str) -> Mode {
             "lastStartTime",
         ]),
         "served-unreachable" => Mode::Exact(&["description"]),
+        // 5e's writes: the indexers' clock, a test message's local time
+        // and an error worded by each runtime.
+        "indexer-create-cardigann" | "indexer-create-warning-forced" | "indexer-cardigann-after" => {
+            Mode::Exact(&["added"])
+        }
+        "notifications-sent" => Mode::Exact(&["content"]),
+        "indexerproxy-test-socks5" => Mode::Exact(&["errorMessage"]),
         // When the indexer was added.
         "indexer-add"
         | "indexer-update"
@@ -246,6 +253,8 @@ enum Suite {
     Main,
     Engine,
     Natives(String),
+    /// The remaining writes of 5e (`writes/`).
+    Writes,
 }
 
 impl Suite {
@@ -254,6 +263,7 @@ impl Suite {
             Suite::Main => "main".into(),
             Suite::Engine => "engine".into(),
             Suite::Natives(group) => format!("natives-{group}"),
+            Suite::Writes => "writes".into(),
         }
     }
 
@@ -262,6 +272,7 @@ impl Suite {
             Suite::Main => fixture_dir().join("golden"),
             Suite::Engine => fixture_dir().join("engine/golden"),
             Suite::Natives(group) => fixture_dir().join("natives").join(group).join("golden"),
+            Suite::Writes => fixture_dir().join("writes/golden"),
         }
     }
 
@@ -275,7 +286,7 @@ impl Suite {
             })
             .unwrap_or_default();
         groups.sort();
-        let mut out = vec![Suite::Main, Suite::Engine];
+        let mut out = vec![Suite::Main, Suite::Engine, Suite::Writes];
         out.extend(groups.into_iter().map(Suite::Natives));
         out
     }
@@ -299,6 +310,13 @@ fn build_state(root: &Path, suite: &Suite) -> AppState {
         rusqlite::Connection::open(&copy)
             .and_then(|c| c.execute_batch(&setup))
             .expect("the family's setup.sql applied");
+    }
+    // The writes suite: the applications disabled.
+    if *suite == Suite::Writes {
+        let setup = std::fs::read_to_string(dir.join("writes/setup.sql")).expect("writes/setup.sql");
+        rusqlite::Connection::open(&copy)
+            .and_then(|c| c.execute_batch(&setup))
+            .expect("writes/setup.sql applied");
     }
     // The engine suite: its indexers, its definitions in Custom.
     if *suite == Suite::Engine {
@@ -416,6 +434,71 @@ async fn prowlarr_golden_responses_match() {
     );
 }
 
+/// The hub's messages about what a write changed, as `name action id`:
+/// the commands, the health checks, the tasks and the version follow the
+/// clocks and the background work of each program, and are left out.
+const HUB_NAMES: &[&str] = &[
+    "tag",
+    "indexer",
+    "indexerproxy",
+    "applications",
+    "appprofile",
+    "downloadclient",
+    "notification",
+    "customfilter",
+];
+
+fn hub_line(message: &Value) -> Option<String> {
+    let name = message["name"].as_str()?;
+    if !HUB_NAMES.contains(&name) {
+        return None;
+    }
+    let body = &message["body"];
+    let mut line = format!("{name} {}", body["action"].as_str().unwrap_or("?"));
+    if let Some(id) = body["resource"]["id"].as_i64() {
+        line.push_str(&format!(" id={id}"));
+    }
+    Some(line)
+}
+
+/// What the original's hub said after the request that follows `name` in
+/// the list.
+fn original_hub_next(
+    hub: &std::collections::HashMap<String, Vec<String>>,
+    goldens: &[Golden],
+    name: &str,
+) -> Vec<String> {
+    let at = goldens.iter().position(|g| g.name == name);
+    at.and_then(|i| {
+        goldens[i + 1..]
+            .iter()
+            .find(|g| g.method != "sleep" && !g.to_mock)
+    })
+    .and_then(|g| hub.get(&g.name).cloned())
+    .unwrap_or_default()
+}
+
+/// What the original's hub said after each request (`signalr.json`).
+fn recorded_hub(dir: &Path) -> std::collections::HashMap<String, Vec<String>> {
+    let mut out = std::collections::HashMap::new();
+    let Ok(text) = std::fs::read_to_string(dir.join("signalr.json")) else {
+        return out;
+    };
+    let steps: Vec<Value> = serde_json::from_str(&text).expect("signalr.json");
+    for step in steps {
+        let lines: Vec<String> = step["messages"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(hub_line)
+            .collect();
+        out.entry(step["after"].as_str().unwrap_or("").to_string())
+            .or_insert_with(Vec::new)
+            .extend(lines);
+    }
+    out
+}
+
 async fn replay(suite: &Suite) -> (Vec<String>, usize) {
     let root = std::env::temp_dir().join(format!(
         "unarr-prowlarr-contract-{}-{}",
@@ -474,6 +557,9 @@ async fn replay(suite: &Suite) -> (Vec<String>, usize) {
     state.prowlarr().set_rate_limit(std::time::Duration::ZERO);
     let app = unarr_api::router(state.clone());
     let session = login_cookie(&app).await;
+    let mut hub = state.hub().subscribe();
+    let original_hub = recorded_hub(&suite.goldens());
+    let mut unmatched_hub: Vec<String> = Vec::new();
     let mut failures = Vec::new();
     let mut checked = 0;
     let mut ids = std::collections::HashMap::new();
@@ -496,6 +582,32 @@ async fn replay(suite: &Suite) -> (Vec<String>, usize) {
             .expect("commands finish within a minute");
             continue;
         }
+        if g.to_mock {
+            // A control call or a read of what the mock's notification
+            // targets received.
+            let body = g.request_body.as_deref().unwrap_or("").as_bytes();
+            let path = substitute_ids(&g.path, &ids);
+            let (status, bytes) = mock.call(&g.method, &path, body);
+            if g.name == "-" {
+                continue;
+            }
+            checked += 1;
+            let got: Value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
+            if status.as_u16() != g.status {
+                failures.push(format!("{}: status {} expected, {status} got", g.name, g.status));
+                continue;
+            }
+            let problems = compare(mode(&g.name), &g.body, &got);
+            if !problems.is_empty() {
+                failures.push(format!(
+                    "{} (mock {}):\n    {}",
+                    g.name,
+                    g.path,
+                    problems.join("\n    ")
+                ));
+            }
+            continue;
+        }
         if PENDING.contains(&g.name.as_str()) && std::env::var_os("UNARR_CONTRACT_ALL").is_none() {
             continue;
         }
@@ -512,7 +624,41 @@ async fn replay(suite: &Suite) -> (Vec<String>, usize) {
                 body.replace(&format!("\"{{id:{name}}}\""), &id.to_string())
             })
         });
+        // What the hub said before this request belongs to the ones before.
+        while let Ok(Ok(_)) = tokio::time::timeout(std::time::Duration::from_millis(1), hub.recv()).await {}
         let (status, body) = send(&app, &sent, &session).await;
+        let mut said = Vec::new();
+        while let Ok(Ok(message)) =
+            tokio::time::timeout(std::time::Duration::from_millis(50), hub.recv()).await
+        {
+            said.extend(hub_line(&message));
+        }
+        let mut want = original_hub.get(&g.name).cloned().unwrap_or_default();
+        // The original's hub may deliver a message one request late (its
+        // relay runs on a thread of its own): what Unarr said one step
+        // before and the original did not, may be found here.
+        let late: Vec<String> = std::mem::take(&mut unmatched_hub);
+        want.retain(|line| {
+            if late.contains(line) && !said.contains(line) {
+                return false;
+            }
+            true
+        });
+        want.sort();
+        said.sort();
+        let mut next_unmatched = said.clone();
+        next_unmatched.retain(|l| !want.contains(l));
+        let mut said_now = said.clone();
+        said_now
+            .retain(|l| want.contains(l) || !original_hub_next(&original_hub, &goldens, &g.name).contains(l));
+        let said = said_now;
+        unmatched_hub = next_unmatched;
+        if want != said && (only.is_empty() || only.iter().any(|p| g.name.starts_with(p.as_str()))) {
+            failures.push(format!(
+                "{}: the hub said\n    the original: {want:?}\n    Unarr:        {said:?}",
+                g.name
+            ));
+        }
         let answered = body
             .get("id")
             .or_else(|| body.get(0).and_then(|first| first.get("id")));

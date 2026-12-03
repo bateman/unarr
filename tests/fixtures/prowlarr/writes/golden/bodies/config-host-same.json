@@ -1,4 +1,6 @@
 {
  "$from": "config-host",
- "$set": {}
+ "$set": {
+  "allowedHosts": "prowlarr,localhost"
+ }
 }

@@ -199,6 +199,74 @@ fn to_model(
     }
 }
 
+/// `IndexerResourceMapper.ToModel` for a Cardigann indexer: the fields the
+/// definition declares go to `extraFieldData`, each as its type reads it
+/// (`MapValue`); one the definition does not know is refused.
+async fn with_definition_fields(state: &AppState, body: &Value, mut p: Provider) -> ApiResult<Provider> {
+    if p.implementation != "Cardigann" {
+        return Ok(p);
+    }
+    let file = p.settings["definitionFile"].as_str().unwrap_or("").to_string();
+    if file.trim().is_empty() {
+        return Ok(p);
+    }
+    let definitions = state.prowlarr_definitions().definitions();
+    let definition = tokio::task::spawn_blocking(move || definitions.load(&file))
+        .await
+        .map_err(anyhow::Error::from)?
+        .ok();
+    let settings = definition.and_then(|d| d.settings).unwrap_or_default();
+    let standard = |name: &str| {
+        name == "definitionFile"
+            || name == "baseUrl"
+            || name.starts_with("baseSettings.")
+            || name.starts_with("torrentBaseSettings.")
+    };
+    let mut extra = p.settings["extraFieldData"]
+        .as_object()
+        .cloned()
+        .unwrap_or_default();
+    for field in body["fields"].as_array().into_iter().flatten() {
+        let Some(name) = field["name"].as_str() else {
+            continue;
+        };
+        if standard(name) {
+            continue;
+        }
+        let value = field.get("value").cloned().unwrap_or(Value::Null);
+        let text = match &value {
+            Value::String(s) => s.clone(),
+            Value::Null => String::new(),
+            Value::Bool(b) => if *b { "True" } else { "False" }.to_string(),
+            other => other.to_string(),
+        };
+        if name == "cardigannCaptcha" {
+            extra.insert("CAPTCHA".into(), json!(text));
+            continue;
+        }
+        let Some(setting) = settings.iter().find(|s| s.name.as_deref() == Some(name)) else {
+            return Err(ApiError::ServerException {
+                message: format!("Unknown Cardigann setting. (Parameter '{name}')"),
+                exception: "System.ArgumentOutOfRangeException".into(),
+            });
+        };
+        let mapped = match setting.kind.as_deref() {
+            Some("select") => json!(text.trim().parse::<i64>().unwrap_or(0)),
+            Some("checkbox") => json!(text.trim().eq_ignore_ascii_case("true")),
+            _ => json!(text),
+        };
+        extra.insert(name.to_string(), mapped);
+    }
+    if let Some(o) = p.settings.as_object_mut() {
+        for name in extra.keys() {
+            o.remove(name);
+        }
+        o.remove("cardigannCaptcha");
+        o.insert("extraFieldData".into(), Value::Object(extra));
+    }
+    Ok(p)
+}
+
 fn nab_of(p: &Provider) -> ApiResult<NabIndexer> {
     NabIndexer::from_provider(p).ok_or_else(|| {
         ApiError::Validation(vec![ValidationFailure::error(
@@ -281,6 +349,7 @@ pub async fn create(State(state): State<AppState>, request: Request) -> ApiResul
     let force = params.bool("forceSave", false);
     validate_resource(&state, &body, 0, true).await?;
     let model = to_model(&body, 0, None, state.now());
+    let model = with_definition_fields(&state, &body, model).await?;
     let enable = model.attributes["enable"].as_bool().unwrap_or(false);
     if enable {
         validate_definition(&model, !force)?;
@@ -298,7 +367,7 @@ pub async fn create(State(state): State<AppState>, request: Request) -> ApiResul
         .await?;
     state.prowlarr().clear_capabilities();
     let resource = resource(&state, id).await?;
-    broadcast(&state, "updated", resource.clone());
+    broadcast(&state, "created", resource.clone());
     // `ProviderAddedEvent<IIndexer>`: the applications get it.
     let now = state.now();
     state
@@ -319,6 +388,7 @@ pub async fn update(
     validate_resource(&state, &body, id, false).await?;
     let existing = find(&state, id).await?.ok_or_else(|| not_found(KIND, id))?;
     let model = to_model(&body, id, Some(&existing), state.now());
+    let model = with_definition_fields(&state, &body, model).await?;
     let enable = model.attributes["enable"].as_bool().unwrap_or(false);
     if enable {
         validate_definition(&model, !force)?;
@@ -360,7 +430,11 @@ async fn delete_ids(state: &AppState, ids: Vec<i64>, event: bool) -> ApiResult<(
         })
         .await?;
     for id in ids {
-        broadcast(state, "deleted", json!({ "id": id }));
+        // `ProviderDeletedEvent` is what the controller relays; the bulk
+        // event it does not.
+        if event {
+            broadcast(state, "deleted", json!({ "id": id }));
+        }
         if event {
             let now = state.now();
             state
@@ -489,6 +563,7 @@ pub async fn test(State(state): State<AppState>, request: Request) -> ApiResult<
     let id = body["id"].as_i64().unwrap_or(0);
     let existing = if id > 0 { find(&state, id).await? } else { None };
     let model = to_model(&body, id, existing.as_ref(), state.now());
+    let model = with_definition_fields(&state, &body, model).await?;
     validate_definition(&model, !force)?;
     let failures = test_provider(&state, &model).await?;
     verify(failures, true)?;

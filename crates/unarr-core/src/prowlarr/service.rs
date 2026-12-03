@@ -304,7 +304,17 @@ pub struct Service {
     /// `.invalid` hosts the tests' mock answers all the same, as the
     /// recording's mock did (it was the original's proxy for them).
     routed_invalid: RwLock<Vec<String>>,
+    /// Told of each grab (`IndexerDownloadEvent`): the notifications.
+    grab_listener: RwLock<Option<GrabListener>>,
 }
+
+/// What hears of a grab, before the grab is answered: the original's
+/// handler of `IndexerDownloadEvent` runs in the request.
+pub type GrabListener = Arc<
+    dyn Fn(super::notifications::GrabEvent) -> std::pin::Pin<Box<dyn std::future::Future<Output = ()> + Send>>
+        + Send
+        + Sync,
+>;
 
 impl Service {
     pub fn new(db: Db, http: reqwest::Client, no_redirect: reqwest::Client) -> Service {
@@ -324,7 +334,13 @@ impl Service {
             outbound: RwLock::new(None),
             proxied: Mutex::new(HashMap::new()),
             routed_invalid: RwLock::new(Vec::new()),
+            grab_listener: RwLock::new(None),
         }
+    }
+
+    /// What hears of each grab.
+    pub fn set_grab_listener(&self, listener: GrabListener) {
+        *self.grab_listener.write().recover() = Some(listener);
     }
 
     /// An `.invalid` host the tests' mock answers (see `set_upstream`).
@@ -884,6 +900,40 @@ impl Service {
             successful,
         })
         .await;
+        let listener = self.grab_listener.read().recover().clone();
+        if let Some(listener) = listener {
+            let indexer = self
+                .db
+                .call(move |c| store::providers::get_provider(c, ProviderKind::Indexer, indexer_id))
+                .await
+                .ok()
+                .flatten();
+            let release = grab.release;
+            listener(super::notifications::GrabEvent {
+                indexer_id,
+                indexer_tags: indexer.as_ref().map(|p| p.tags.clone()).unwrap_or_default(),
+                successful,
+                source: grab.source.to_string(),
+                host: grab.host.to_string(),
+                redirect: grab.redirect,
+                trigger: super::notifications::GrabTrigger::of_source(grab.source),
+                download_client: grab.download_client.map(str::to_string),
+                download_client_type: grab.download_client_type.map(str::to_string),
+                download_id: grab.download_id.map(str::to_string),
+                title: grab.title.to_string(),
+                indexer: indexer.map(|p| p.name).unwrap_or_default(),
+                size: release.and_then(|r| r.size),
+                categories: release
+                    .map(|r| r.categories.iter().filter_map(|c| c.name.clone()).collect())
+                    .unwrap_or_default(),
+                genres: release.map(|r| r.genres.clone()).unwrap_or_default(),
+                flags: release
+                    .map(|r| r.flags.iter().map(|f| f.0.to_string()).collect())
+                    .unwrap_or_default(),
+                publish_date: release.and_then(|r| r.publish_date),
+            })
+            .await;
+        }
     }
 
     // --- the search across indexers
@@ -1222,6 +1272,9 @@ impl Service {
             info_url: None,
             download_client: None,
             published: None,
+            release: None,
+            download_client_type: None,
+            download_id: None,
         };
         if indexer.protocol == Protocol::Usenet || indexer.redirect {
             grab.redirect = true;
@@ -1318,6 +1371,11 @@ pub struct Grab<'a> {
     pub info_url: Option<&'a str>,
     pub download_client: Option<&'a str>,
     pub published: Option<DateTime<Utc>>,
+    /// A grab from Prowlarr's search: its release, the client's kind and
+    /// the id it gave, for the notifications.
+    pub release: Option<&'a Release>,
+    pub download_client_type: Option<&'a str>,
+    pub download_id: Option<&'a str>,
 }
 
 /// The protocol of a stored indexer, for those this milestone knows.
@@ -1561,6 +1619,12 @@ impl Service {
             info_url: release.info_url.as_deref(),
             download_client: Some(&client.name),
             published: release.publish_date,
+            release: Some(release),
+            download_client_type: Some(client.kind.display_name()),
+            download_id: match &outcome {
+                Ok(id) if !id.is_empty() => Some(id.as_str()),
+                _ => None,
+            },
         };
         match &outcome {
             Ok(_) => {

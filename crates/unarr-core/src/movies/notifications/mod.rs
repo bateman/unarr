@@ -492,7 +492,7 @@ impl MovieNotifier {
         };
         let (application_url, tags) = self.base.context_parts().await;
         let ctx = Context {
-            identity: self.base.identity(),
+            identity: &self.base.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -591,7 +591,7 @@ impl MovieNotifier {
     async fn on_download(&self, message: &DownloadMessage<'_>, now: DateTime<Utc>) -> bool {
         let (application_url, tags) = self.base.context_parts().await;
         let ctx = Context {
-            identity: self.base.identity(),
+            identity: &self.base.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -625,7 +625,7 @@ impl MovieNotifier {
     async fn on_movie_file_delete(&self, message: &MovieFileDeleteMessage<'_>, now: DateTime<Utc>) {
         let (application_url, tags) = self.base.context_parts().await;
         let ctx = Context {
-            identity: self.base.identity(),
+            identity: &self.base.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -670,7 +670,7 @@ impl MovieNotifier {
         }
         let (application_url, tags) = self.base.context_parts().await;
         let ctx = Context {
-            identity: self.base.identity(),
+            identity: &self.base.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -712,7 +712,7 @@ impl MovieNotifier {
         }
         let (application_url, tags) = self.base.context_parts().await;
         let ctx = Context {
-            identity: self.base.identity(),
+            identity: &self.base.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -751,7 +751,7 @@ impl MovieNotifier {
     async fn on_rename(&self, movie: &Movie, renamed: &[MovieFileRenamed], now: DateTime<Utc>) {
         let (application_url, tags) = self.base.context_parts().await;
         let ctx = Context {
-            identity: self.base.identity(),
+            identity: &self.base.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -796,7 +796,7 @@ impl MovieNotifier {
         }
         let (application_url, tags) = self.base.context_parts().await;
         let ctx = Context {
-            identity: self.base.identity(),
+            identity: &self.base.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -852,14 +852,14 @@ impl MovieNotifier {
             }
             let result = match def.kind() {
                 Some(Kind::Discord) => {
-                    discord::on_health_issue(self.base.http(), &def, check, self.base.identity(), now).await
+                    discord::on_health_issue(self.base.http(), &def, check, &self.base.identity(), now).await
                 }
                 Some(Kind::Webhook) => {
                     webhook::on_health_issue(
                         self.base.http(),
                         &def,
                         check,
-                        self.base.identity(),
+                        &self.base.identity(),
                         &application_url,
                     )
                     .await
@@ -878,11 +878,11 @@ impl MovieNotifier {
             }
             let result = match def.kind() {
                 Some(Kind::Discord) => {
-                    discord::on_health_restored(self.base.http(), &def, previous, self.base.identity(), now)
+                    discord::on_health_restored(self.base.http(), &def, previous, &self.base.identity(), now)
                         .await
                 }
                 Some(Kind::Webhook) => {
-                    webhook::on_health_restored(self.base.http(), &def, previous, self.base.identity()).await
+                    webhook::on_health_restored(self.base.http(), &def, previous, &self.base.identity()).await
                 }
                 _ => Ok(()),
             };
@@ -896,7 +896,7 @@ impl MovieNotifier {
     pub async fn on_application_update(&self, update: &ApplicationUpdateMessage, now: DateTime<Utc>) {
         let (application_url, tags) = self.base.context_parts().await;
         let ctx = Context {
-            identity: self.base.identity(),
+            identity: &self.base.identity(),
             application_url: &application_url,
             tags: &tags,
             now,
@@ -907,7 +907,7 @@ impl MovieNotifier {
             }
             let result = match def.kind() {
                 Some(Kind::Discord) => {
-                    discord::on_application_update(self.base.http(), &def, update, self.base.identity(), now)
+                    discord::on_application_update(self.base.http(), &def, update, &self.base.identity(), now)
                         .await
                 }
                 Some(Kind::Webhook) => {
@@ -982,7 +982,7 @@ impl MovieNotifier {
             Some(Kind::Webhook) => {
                 let (application_url, tags) = self.base.context_parts().await;
                 let ctx = Context {
-                    identity: self.base.identity(),
+                    identity: &self.base.identity(),
                     application_url: &application_url,
                     tags: &tags,
                     now,

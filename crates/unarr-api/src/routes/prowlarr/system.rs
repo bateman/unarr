@@ -298,3 +298,23 @@ pub async fn app_profile_delete(
     broadcast_app_profile(&state, "deleted", json!({ "id": id }));
     Ok(Json(json!({})))
 }
+
+/// `GET /system/routes`: the original's endpoint graph (`DfaGraphWriter`),
+/// recorded from it; Unarr answers the same routes.
+pub async fn routes() -> Response {
+    (
+        [(header::CONTENT_TYPE, "text/plain; charset=utf-8")],
+        include_str!("../../../schemas/prowlarr/system-routes.txt"),
+    )
+        .into_response()
+}
+
+/// `GET /system/routes/duplicate`: the endpoints the original declares
+/// twice (`DuplicateEndpointDetector`), recorded with the graph.
+pub async fn duplicate_routes() -> Response {
+    (
+        [(header::CONTENT_TYPE, "application/json; charset=utf-8")],
+        include_str!("../../../schemas/prowlarr/system-routes-duplicate.json"),
+    )
+        .into_response()
+}

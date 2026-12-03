@@ -46,7 +46,7 @@
  "implementationName": "Http",
  "includeHealthWarnings": false,
  "infoLink": "https://wiki.servarr.com/prowlarr/supported#http",
- "name": "Squid",
+ "name": "Squid test",
  "onHealthIssue": false,
  "supportsOnHealthIssue": false,
  "tags": []

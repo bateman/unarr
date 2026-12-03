@@ -296,7 +296,7 @@ async fn plex_tv_get(
     extra: &[(&str, String)],
 ) -> Result<String, ActionError> {
     let client_id = client_identifier(notifier).await;
-    let mut query = plex_tv_identity(&client_id, notifier.identity());
+    let mut query = plex_tv_identity(&client_id, &notifier.identity());
     query.extend(extra.iter().map(|(k, v)| (*k, v.clone())));
     let url = format!(
         "{}?{}",
@@ -505,7 +505,7 @@ pub async fn action(
     match name {
         "startOAuth" => {
             let client_id = client_identifier(notifier).await;
-            Ok(pin_url(&client_id, notifier.identity()))
+            Ok(pin_url(&client_id, &notifier.identity()))
         }
         "continueOAuth" => {
             let callback_url = query.required("callbackUrl")?;
@@ -515,7 +515,7 @@ pub async fn action(
             let client_id = client_identifier(notifier).await;
             Ok(sign_in_url(
                 &client_id,
-                notifier.identity(),
+                &notifier.identity(),
                 &callback_url,
                 pin_id,
                 &code,

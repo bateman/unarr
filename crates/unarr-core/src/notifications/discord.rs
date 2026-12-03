@@ -16,6 +16,15 @@ use crate::model::Series;
 use crate::validation::ValidationFailure;
 
 const ICON_URL: &str = "https://raw.githubusercontent.com/Sonarr/Sonarr/develop/Logo/256.png";
+/// Prowlarr's embeds carry its own logo.
+const PROWLARR_ICON_URL: &str = "https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png";
+
+/// Whether the notifications are Prowlarr's, whose embeds name the
+/// instance rather than the machine and whose test words its failure
+/// otherwise.
+pub(crate) fn prowlarr(identity: &Identity) -> bool {
+    identity.app_name == "Prowlarr"
+}
 
 /// `DiscordColors`.
 pub(crate) const COLOR_DANGER: i64 = 15749200;
@@ -126,13 +135,20 @@ struct Embed {
 
 impl Embed {
     fn new(settings: &Settings, identity: &Identity, now: DateTime<Utc>) -> Embed {
-        let author = if settings.author.trim().is_empty() {
-            identity.machine_name.clone()
-        } else {
+        let author = if !settings.author.trim().is_empty() {
             settings.author.clone()
+        } else if prowlarr(identity) {
+            identity.instance_name.clone()
+        } else {
+            identity.machine_name.clone()
+        };
+        let icon = if prowlarr(identity) {
+            PROWLARR_ICON_URL
+        } else {
+            ICON_URL
         };
         let mut map = Map::new();
-        map.insert("author".into(), json!({"name": author, "icon_url": ICON_URL}));
+        map.insert("author".into(), json!({"name": author, "icon_url": icon}));
         map.insert("timestamp".into(), json!(timestamp(now)));
         Embed {
             map,
@@ -764,14 +780,25 @@ pub async fn test(
 ) -> TestOutcome {
     let settings = Settings::from_value(&def.settings);
     let local = now.with_timezone(&chrono::Local);
+    let name = if prowlarr(identity) {
+        "Prowlarr"
+    } else {
+        identity.instance_name.split(' ').next().unwrap_or("Sonarr")
+    };
     let message = format!(
-        "Test message from {} posted at {}",
-        identity.instance_name.split(' ').next().unwrap_or("Sonarr"),
+        "Test message from {name} posted at {}",
         local.format("%m/%d/%Y %H:%M:%S")
     );
     let payload = payload(&settings, Some(&message), None);
     match send(http, &settings, &payload).await {
         Ok(()) => TestOutcome::Failures(Vec::new()),
+        // Prowlarr's `DiscordException` comes back as it is.
+        Err(SendError::Status(..)) if prowlarr(identity) => {
+            TestOutcome::Failures(vec![ValidationFailure::error(
+                "Unable to post",
+                "Unable to post payload",
+            )])
+        }
         Err(SendError::Status(_, m)) => TestOutcome::Failures(vec![ValidationFailure::error(
             "",
             &format!("Unable to send test message: {m}"),

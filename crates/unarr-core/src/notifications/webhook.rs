@@ -529,6 +529,7 @@ pub async fn on_health(
     check: &HealthCheck,
     identity: &Identity,
     restored: bool,
+    application_url: &str,
 ) -> Result<(), String> {
     let settings = Settings::from_value(&def.settings);
     let mut o = Object::new();
@@ -537,6 +538,10 @@ pub async fn on_health(
         json!(if restored { "HealthRestored" } else { "Health" }),
     );
     o.set("instanceName", json!(identity.instance_name));
+    // Prowlarr's health payload names the application's URL.
+    if crate::notifications::discord::prowlarr(identity) && !restored {
+        o.set("applicationUrl", json!(application_url));
+    }
     o.set("level", json!(check.kind.as_str()));
     o.set("message", json!(check.message));
     o.set("type", json!(check.source));
@@ -545,10 +550,17 @@ pub async fn on_health(
 }
 
 /// `BuildApplicationUpdatePayload`: Sonarr's carries no application URL.
-pub(crate) fn application_update_payload(update: &ApplicationUpdateMessage, identity: &Identity) -> Value {
+pub(crate) fn application_update_payload(
+    update: &ApplicationUpdateMessage,
+    identity: &Identity,
+    application_url: &str,
+) -> Value {
     let mut o = Object::new();
     o.set("eventType", json!("ApplicationUpdate"));
     o.set("instanceName", json!(identity.instance_name));
+    if crate::notifications::discord::prowlarr(identity) {
+        o.set("applicationUrl", json!(application_url));
+    }
     o.set("message", json!(update.message));
     o.set("previousVersion", json!(update.previous_version));
     o.set("newVersion", json!(update.new_version));
@@ -560,17 +572,33 @@ pub async fn on_application_update(
     def: &NotificationDefinition,
     update: &ApplicationUpdateMessage,
     identity: &Identity,
+    application_url: &str,
 ) -> Result<(), String> {
     let settings = Settings::from_value(&def.settings);
-    send(http, &settings, &application_update_payload(update, identity))
-        .await
-        .map_err(send_error_message)
+    send(
+        http,
+        &settings,
+        &application_update_payload(update, identity, application_url),
+    )
+    .await
+    .map_err(send_error_message)
 }
 
 /// `Webhook.Test`: the fixed test payload; a failed call names the URL.
 pub async fn test(http: &reqwest::Client, def: &NotificationDefinition, ctx: &Context<'_>) -> TestOutcome {
     let settings = Settings::from_value(&def.settings);
     let mut o = base("Test", ctx);
+    // Prowlarr's test is the bare payload.
+    if crate::notifications::discord::prowlarr(ctx.identity) {
+        return match send(http, &settings, &o.done()).await {
+            Ok(()) => TestOutcome::Failures(Vec::new()),
+            Err(SendError::Status(_, m)) => TestOutcome::Failures(vec![ValidationFailure::error(
+                "Url",
+                &format!("Unable to post to webhook: {m}"),
+            )]),
+            Err(SendError::Transport(m)) => TestOutcome::Error(m),
+        };
+    }
     o.set(
         "series",
         json!({

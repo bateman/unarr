@@ -1,0 +1,13 @@
+{
+  "body": {
+    "id": 7,
+    "label": "routed"
+  },
+  "recordedAt": "2026-12-03T11:13:47Z",
+  "request": {
+    "body": "bodies/tag-update.json",
+    "method": "PUT",
+    "path": "/api/v1/tag/7"
+  },
+  "status": 202
+}

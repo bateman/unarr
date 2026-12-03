@@ -363,6 +363,14 @@ impl AppState {
                 updated: Arc::new(move || service.clear_definitions()),
             });
             runtime.set_applications(self.applications().clone());
+            // `IndexerDownloadEvent`: the notifications hear of each grab.
+            let notifier = runtime.notifier().clone();
+            let state = self.clone();
+            self.prowlarr().set_grab_listener(Arc::new(move |grab| {
+                let notifier = notifier.clone();
+                let now = state.now();
+                Box::pin(async move { notifier.on_prowlarr_grab(&grab, now).await })
+            }));
         }
         runtime.start();
         let mut events = runtime.subscribe();
@@ -774,6 +782,10 @@ impl AppState {
 
     /// Install new host settings (a saved `config/host`).
     pub fn set_settings(&self, settings: Settings) {
+        // The notifications read the instance name as it is now.
+        if let Some(runtime) = self.0.commands.get() {
+            runtime.notifier().set_instance_name(&settings.instance_name);
+        }
         let key = settings.host.api_key.clone();
         let changed = self.settings().host.api_key != key;
         *self.0.settings.write().recover() = Arc::new(settings);

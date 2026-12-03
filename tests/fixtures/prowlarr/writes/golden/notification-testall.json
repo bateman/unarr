@@ -1,0 +1,15 @@
+{
+  "body": [
+    {
+      "id": 2,
+      "isValid": true,
+      "validationFailures": []
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:48Z",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/notification/testall"
+  },
+  "status": 200
+}

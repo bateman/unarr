@@ -1101,6 +1101,10 @@ impl Runtime {
                     .await?;
                 Ok(())
             }
+            CommandBody::ClearHistory => {
+                self.db.call(crate::prowlarr::housekeeping::clear_history).await?;
+                Ok(())
+            }
             CommandBody::IndexerDefinitionUpdate => {
                 self.update_definitions().await;
                 Ok(())
@@ -1122,6 +1126,7 @@ impl Runtime {
         match &model.body {
             // Prowlarr's alone, run by `run_prowlarr`.
             CommandBody::CleanUpHistory
+            | CommandBody::ClearHistory
             | CommandBody::IndexerDefinitionUpdate
             | CommandBody::ApplicationIndexerSync { .. } => Ok(()),
             CommandBody::RssSync => self.rss_sync(id).await,

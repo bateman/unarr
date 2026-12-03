@@ -1,0 +1,16 @@
+{
+  "body": [
+    {
+      "errorMessage": "Invalid UI Language value",
+      "propertyName": "UILanguage",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:47Z",
+  "request": {
+    "body": "bodies/config-ui-invalid.json",
+    "method": "PUT",
+    "path": "/api/v1/config/ui"
+  },
+  "status": 400
+}

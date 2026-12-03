@@ -1,0 +1,102 @@
+{
+  "body": [
+    {
+      "configContract": "FlareSolverrSettings",
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Host",
+          "name": "host",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "http://flaresolverr.invalid:8191/"
+        },
+        {
+          "advanced": true,
+          "helpText": "FlareSolverr maxTimeout Request Parameter",
+          "isFloat": false,
+          "label": "Request Timeout",
+          "name": "requestTimeout",
+          "order": 1,
+          "privacy": "normal",
+          "type": "textbox",
+          "unit": "seconds",
+          "value": 90
+        }
+      ],
+      "id": 1,
+      "implementation": "FlareSolverr",
+      "implementationName": "FlareSolverr",
+      "includeHealthWarnings": false,
+      "infoLink": "https://wiki.servarr.com/prowlarr/supported#flaresolverr",
+      "name": "Byparr",
+      "onHealthIssue": false,
+      "supportsOnHealthIssue": false,
+      "tags": [
+        1
+      ]
+    },
+    {
+      "configContract": "HttpSettings",
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Host",
+          "name": "host",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "127.0.0.1"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Port",
+          "name": "port",
+          "order": 1,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": 18989
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Username",
+          "name": "username",
+          "order": 2,
+          "privacy": "userName",
+          "type": "textbox",
+          "value": ""
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Password",
+          "name": "password",
+          "order": 3,
+          "privacy": "password",
+          "type": "password",
+          "value": ""
+        }
+      ],
+      "id": 2,
+      "implementation": "Http",
+      "implementationName": "Http",
+      "includeHealthWarnings": false,
+      "infoLink": "https://wiki.servarr.com/prowlarr/supported#http",
+      "name": "Squid two",
+      "onHealthIssue": false,
+      "supportsOnHealthIssue": false,
+      "tags": []
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:50Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/indexerproxy"
+  },
+  "status": 200
+}

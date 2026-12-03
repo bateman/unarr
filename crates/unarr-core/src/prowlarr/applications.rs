@@ -351,7 +351,7 @@ impl AppError {
 }
 
 /// .NET's `HttpStatusCode` names, for the exception messages.
-fn status_name(status: u16) -> &'static str {
+pub(crate) fn status_name(status: u16) -> &'static str {
     match status {
         301 => "MovedPermanently",
         302 => "Redirect",
@@ -379,6 +379,9 @@ struct Answer {
     body: String,
 }
 
+/// An application's indexer schema and when it was read.
+type CachedSchema = (Arc<Vec<Value>>, Instant);
+
 /// The applications' sync.
 pub struct Applications {
     db: Db,
@@ -388,7 +391,7 @@ pub struct Applications {
     api_key: RwLock<String>,
     /// Where the tests' mock answers for the applications' hosts.
     upstream: RwLock<Option<String>>,
-    schemas: Mutex<HashMap<(AppKind, String), (Arc<Vec<Value>>, Instant)>>,
+    schemas: Mutex<HashMap<(AppKind, String), CachedSchema>>,
     /// One sync at a time: the original's handlers run on a pool, where
     /// two at once could both add an indexer; here they wait their turn.
     turn: tokio::sync::Mutex<()>,
@@ -617,9 +620,9 @@ impl Applications {
                 );
                 self.json(app, method, &route, "?forceSave=true", Some(indexer))
                     .await
-                    .inspect_err(|e| log_indexer_error(e))
+                    .inspect_err(log_indexer_error)
             }
-            other => other.inspect_err(|e| log_indexer_error(e)),
+            other => other.inspect_err(log_indexer_error),
         }
     }
 

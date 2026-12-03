@@ -394,11 +394,11 @@ pub async fn update(state: AppState, kind: Kind, route_id: i64, request: Request
 
 /// `DELETE /{kind}/{id}`: `{}`.
 pub async fn delete(state: AppState, kind: Kind, id: i64) -> ApiResult<Json<Value>> {
-    delete_ids(&state, kind, vec![id]).await?;
+    delete_ids(&state, kind, vec![id], true).await?;
     Ok(Json(json!({})))
 }
 
-async fn delete_ids(state: &AppState, kind: Kind, ids: Vec<i64>) -> ApiResult<()> {
+async fn delete_ids(state: &AppState, kind: Kind, ids: Vec<i64>, event: bool) -> ApiResult<()> {
     let k = kind.provider_kind();
     let deleted = ids.clone();
     state
@@ -411,8 +411,13 @@ async fn delete_ids(state: &AppState, kind: Kind, ids: Vec<i64>) -> ApiResult<()
         })
         .await?;
     after_delete(state, kind, &ids).await?;
-    for id in ids {
-        broadcast(state, kind, "deleted", json!({ "id": id }));
+    // `ProviderDeletedEvent` is relayed; the bulk event is not.
+    if event {
+        for id in ids {
+            broadcast(state, kind, "deleted", json!({ "id": id }));
+        }
+    } else {
+        state.providers_changed();
     }
     Ok(())
 }
@@ -424,7 +429,7 @@ pub async fn bulk_delete(state: AppState, kind: Kind, request: Request) -> ApiRe
         .as_array()
         .map(|a| a.iter().filter_map(Value::as_i64).collect())
         .unwrap_or_default();
-    delete_ids(&state, kind, ids).await?;
+    delete_ids(&state, kind, ids, false).await?;
     Ok(Json(json!({})))
 }
 
@@ -498,12 +503,12 @@ pub async fn bulk_update(state: AppState, kind: Kind, request: Request) -> ApiRe
             Ok(())
         })
         .await?;
-    let mut out = Vec::new();
-    for p in &updated {
-        let resource = provider_resource(state.personality(), p);
-        broadcast(&state, kind, "updated", resource.clone());
-        out.push(resource);
-    }
+    // `ProviderBulkUpdatedEvent`, which the controller does not relay.
+    let out: Vec<Value> = updated
+        .iter()
+        .map(|p| provider_resource(state.personality(), p))
+        .collect();
+    state.providers_changed();
     if kind == Kind::IndexerProxy {
         state.prowlarr().proxies_changed();
     }
@@ -559,6 +564,11 @@ pub async fn action(_state: AppState, _kind: Kind, request: Request) -> ApiResul
     Ok(Json(json!({})))
 }
 
+/// A route the original's controller marks `[NonAction]`: 404, no body.
+pub async fn no_action() -> StatusCode {
+    StatusCode::NOT_FOUND
+}
+
 macro_rules! kind_routes {
     ($module:ident, $kind:expr) => {
         pub mod $module {
@@ -597,6 +607,16 @@ macro_rules! kind_routes {
             }
             pub async fn action(State(state): State<AppState>, request: Request) -> ApiResult<Json<Value>> {
                 super::action(state, $kind, request).await
+            }
+            /// `PUT` and `DELETE /bulk`; the notifications' and indexer
+            /// proxies' controllers mark them `[NonAction]`: nothing
+            /// answers there.
+            pub fn bulk_routes() -> axum::routing::MethodRouter<AppState> {
+                if matches!($kind, Kind::Notification | Kind::IndexerProxy) {
+                    axum::routing::put(super::no_action).delete(super::no_action)
+                } else {
+                    axum::routing::put(bulk_update).delete(bulk_delete)
+                }
             }
         }
     };

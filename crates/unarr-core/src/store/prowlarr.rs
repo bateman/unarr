@@ -648,4 +648,28 @@ mod tests {
         })
         .unwrap();
     }
+
+    /// The History page's Clear: `ClearHistory`, Prowlarr's alone.
+    #[test]
+    fn clear_history_removes_every_row() {
+        use crate::commands::CommandBody;
+        let body = serde_json::json!({});
+        assert_eq!(
+            CommandBody::parse_for(Personality::Prowlarr, "ClearHistory", &body),
+            Some(CommandBody::ClearHistory)
+        );
+        assert_eq!(
+            CommandBody::parse_for(Personality::Sonarr, "ClearHistory", &body),
+            None
+        );
+        let db = Db::open_in_memory_for(Personality::Prowlarr).unwrap();
+        db.call_blocking(|conn| {
+            insert_history(conn, &row(1, 7, "2026-11-01 10:00:00Z", 2, true))?;
+            insert_history(conn, &row(2, 8, "2026-11-02 10:00:00Z", 1, false))?;
+            crate::prowlarr::housekeeping::clear_history(conn)?;
+            assert_eq!(history_page(conn, &HistoryFilter::default(), true, 0, 10)?.1, 0);
+            Ok(())
+        })
+        .unwrap();
+    }
 }

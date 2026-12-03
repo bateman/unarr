@@ -1,0 +1,24 @@
+{
+  "body": [
+    {
+      "attemptedValue": "Not Lower",
+      "errorCode": "RegularExpressionValidator",
+      "errorMessage": "Allowed characters a-z, 0-9 and -",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "PropertyName": "Label",
+        "PropertyValue": "Not Lower",
+        "RegularExpression": "^[a-z0-9-]+$"
+      },
+      "propertyName": "Label",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-03T11:13:47Z",
+  "request": {
+    "body": "bodies/tag-create-invalid.json",
+    "method": "POST",
+    "path": "/api/v1/tag"
+  },
+  "status": 400
+}

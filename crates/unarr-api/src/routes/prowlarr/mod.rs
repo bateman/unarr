@@ -7,6 +7,7 @@
 //! indexer writes; 5e the other writes and the applications' sync.
 
 pub mod activity;
+pub mod config_writes;
 pub mod indexer_writes;
 pub mod indexers;
 pub mod newznab;
@@ -15,7 +16,7 @@ pub mod search;
 pub mod system;
 
 use axum::middleware::map_response;
-use axum::routing::{delete, get, post, put};
+use axum::routing::{delete, get, post};
 use axum::Router;
 
 use crate::http::through_mvc;
@@ -40,10 +41,7 @@ macro_rules! provider_routes {
                 concat!($base, "/action/{name}"),
                 post(provider_writes::$writes::action),
             )
-            .route(
-                concat!($base, "/bulk"),
-                put(provider_writes::$writes::bulk_update).delete(provider_writes::$writes::bulk_delete),
-            )
+            .route(concat!($base, "/bulk"), provider_writes::$writes::bulk_routes())
             .route(
                 concat!($base, "/{id}"),
                 get(indexers::$get)
@@ -53,8 +51,42 @@ macro_rules! provider_routes {
     };
 }
 
+/// Prowlarr's serializer writes the placeholders of a validation failure
+/// as FluentValidation names them (`PropertyName`): the handlers the
+/// personalities share answer in Sonarr's spelling, made Prowlarr's here.
+async fn pascal_validation(response: axum::response::Response) -> axum::response::Response {
+    if response.status() != axum::http::StatusCode::BAD_REQUEST {
+        return response;
+    }
+    let (mut parts, body) = response.into_parts();
+    let Ok(bytes) = axum::body::to_bytes(body, 1024 * 1024).await else {
+        return axum::response::Response::from_parts(parts, axum::body::Body::empty());
+    };
+    let body = match serde_json::from_slice::<serde_json::Value>(&bytes) {
+        Ok(serde_json::Value::Array(failures))
+            if failures
+                .iter()
+                .any(|f| f.get("formattedMessagePlaceholderValues").is_some()) =>
+        {
+            let failures: Vec<serde_json::Value> = failures
+                .into_iter()
+                .map(crate::error::pascal_placeholders)
+                .collect();
+            let text = serde_json::to_vec(&failures).unwrap_or_default();
+            parts.headers.remove(axum::http::header::CONTENT_LENGTH);
+            axum::body::Body::from(text)
+        }
+        _ => axum::body::Body::from(bytes),
+    };
+    axum::response::Response::from_parts(parts, body)
+}
+
 /// Routes under `/api/v1`.
 pub fn api_router() -> Router<AppState> {
+    api_routes().layer(map_response(pascal_validation))
+}
+
+fn api_routes() -> Router<AppState> {
     Router::new()
         .fallback(crate::routes::unknown_api_route)
         .route("/system/status", get(system::status))
@@ -62,6 +94,13 @@ pub fn api_router() -> Router<AppState> {
         .route("/system/restart", post(shared_system::restart))
         .route("/health", get(shared_system::health))
         .route("/system/task", get(shared_system::tasks))
+        .route("/system/routes", get(system::routes))
+        .route("/filesystem", get(crate::routes::series_writes::filesystem))
+        .route(
+            "/filesystem/type",
+            get(crate::routes::series_writes::filesystem_type),
+        )
+        .route("/system/routes/duplicate", get(system::duplicate_routes))
         .route("/system/task/{id}", get(system::task))
         .route("/system/backup", get(backup::list))
         .route("/system/backup/{id}", delete(backup::delete))
@@ -87,21 +126,54 @@ pub fn api_router() -> Router<AppState> {
         .route("/localization/options", get(system::localization_options))
         .route(
             "/config/host",
-            get(system::config_host).layer(map_response(through_mvc)),
+            get(system::config_host)
+                .put(crate::routes::settings_writes::host)
+                .layer(map_response(through_mvc)),
         )
-        .route("/config/host/{id}", get(system::config_host))
-        .route("/config/ui", get(system::config_ui))
-        .route("/config/ui/{id}", get(system::config_ui))
-        .route("/config/development", get(system::config_development))
-        .route("/config/development/{id}", get(system::config_development))
-        .route("/config/downloadclient", get(system::config_download_client))
-        .route("/config/downloadclient/{id}", get(system::config_download_client))
-        .route("/tag", get(shared_catalog::tags))
+        .route(
+            "/config/host/{id}",
+            get(system::config_host).put(crate::routes::settings_writes::host),
+        )
+        .route("/config/ui", get(system::config_ui).put(config_writes::ui))
+        .route("/config/ui/{id}", get(system::config_ui).put(config_writes::ui))
+        .route(
+            "/config/development",
+            get(system::config_development).put(config_writes::development),
+        )
+        .route(
+            "/config/development/{id}",
+            get(system::config_development).put(config_writes::development),
+        )
+        .route(
+            "/config/downloadclient",
+            get(system::config_download_client).put(config_writes::download_client),
+        )
+        .route(
+            "/config/downloadclient/{id}",
+            get(system::config_download_client).put(config_writes::download_client),
+        )
+        .route(
+            "/tag",
+            get(shared_catalog::tags).post(crate::routes::settings_writes::tag_create),
+        )
         .route("/tag/detail", get(system::tag_details))
         .route("/tag/detail/{id}", get(system::tag_detail))
-        .route("/tag/{id}", get(shared_catalog::tag))
-        .route("/customfilter", get(shared_providers::custom_filters))
-        .route("/customfilter/{id}", get(shared_providers::custom_filter))
+        .route(
+            "/tag/{id}",
+            get(shared_catalog::tag)
+                .put(crate::routes::settings_writes::tag_update)
+                .delete(crate::routes::settings_writes::tag_delete),
+        )
+        .route(
+            "/customfilter",
+            get(shared_providers::custom_filters).post(crate::routes::settings_writes::custom_filter_create),
+        )
+        .route(
+            "/customfilter/{id}",
+            get(shared_providers::custom_filter)
+                .put(crate::routes::settings_writes::custom_filter_update)
+                .delete(crate::routes::settings_writes::custom_filter_delete),
+        )
         .route("/indexer", get(indexers::list).post(indexer_writes::create))
         .route("/indexer/schema", get(indexers::schema))
         .route("/indexer/categories", get(indexers::categories))

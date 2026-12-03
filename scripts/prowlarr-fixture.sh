@@ -402,6 +402,13 @@ record_schemas() {
         log "recorded $r/schema"
     done
     cp "$CACHE/Prowlarr/Localization/Core/en.json" "$out/localization-en.json"
+    # `system/routes`: the original's endpoint graph, which Unarr serves
+    # as the record of the routes it answers alike.
+    curl -fsS -H "X-Api-Key: $API_KEY" "http://127.0.0.1:$PROWLARR_PORT/api/v1/system/routes" >"$out/system-routes.txt"
+    curl -fsS -H "X-Api-Key: $API_KEY" "http://127.0.0.1:$PROWLARR_PORT/api/v1/system/routes/duplicate" \
+        | python3 -I -c "import json,sys; json.dump(json.load(sys.stdin), sys.stdout, indent=1, sort_keys=True, ensure_ascii=False); print()" \
+        >"$out/system-routes-duplicate.json"
+    log "recorded system/routes"
 }
 
 # The official frontend (GPL-3.0, like Unarr) is embedded in unarrd by
@@ -417,9 +424,18 @@ cmd_ui() {
     log "UI $PROWLARR_VERSION copied to $dest ($(du -sh "$dest" | cut -f1))"
 }
 
+# GOLDEN_APPS=1 starts the real Sonarr and Radarr beside it, as `golden`
+# does (with GOLDEN_SETUP=tests/fixtures/prowlarr/sync/setup.sh, Prowlarr
+# syncs into them): the three originals at work, for the measurements of
+# docs/originals-comparison.md.
 cmd_shell() {
     start_mock
     [ "${SHELL_VIA_MOCK:-0}" = 1 ] && MOCK_IS_PROXY=1
+    if [ "${GOLDEN_APPS:-0}" = 1 ]; then
+        MOCK_IS_PROXY=1
+        start_app sonarr "$SONARR_CACHE/Sonarr/Sonarr" "$SONARR_APP_PORT"
+        start_app radarr "$RADARR_CACHE/Radarr/Radarr" "$RADARR_APP_PORT"
+    fi
     start_on_fixture_copy blank-ok
     log "Prowlarr running at http://127.0.0.1:$PROWLARR_PORT with API key $API_KEY; Ctrl-C to stop"
     wait "$PROWLARR_PID"

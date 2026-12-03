@@ -46,7 +46,7 @@
  "implementationName": "Socks5",
  "includeHealthWarnings": false,
  "infoLink": "https://wiki.servarr.com/prowlarr/supported#socks5",
- "name": "Socks",
+ "name": "Socks test",
  "onHealthIssue": false,
  "supportsOnHealthIssue": false,
  "tags": []
