@@ -1255,7 +1255,7 @@ impl Engine {
                     }
                     self.row_filters(
                         rows_block.selector.filters.as_deref(),
-                        &jsonpath::to_string_indented(row),
+                        || jsonpath::to_string_indented(row),
                     );
                     releases.push(release);
                 }
@@ -1380,7 +1380,7 @@ impl Engine {
                 }
             }
         }
-        self.row_filters(rows_block.selector.filters.as_deref(), &doc.to_html_pretty(row));
+        self.row_filters(rows_block.selector.filters.as_deref(), || doc.to_html_pretty(row));
         if release.publish_date.is_none() {
             if let Some(headers) = &rows_block.dateheaders {
                 let mut prev = doc.previous_element_sibling(row);
@@ -1423,11 +1423,13 @@ impl Engine {
         Ok(Some(release))
     }
 
-    fn row_filters(&self, filters: Option<&[Filter]>, row: &str) {
+    /// The rows' filters; the row's text, which only `strdump` prints, is
+    /// made only for it.
+    fn row_filters(&self, filters: Option<&[Filter]>, row: impl Fn() -> String) {
         for f in filters.into_iter().flatten() {
             match f.name.as_deref().unwrap_or("") {
                 "andmatch" => {}
-                "strdump" => tracing::debug!("CardigannIndexer ({}): row strdump: {row}", self.def_id()),
+                "strdump" => tracing::debug!("CardigannIndexer ({}): row strdump: {}", self.def_id(), row()),
                 other => tracing::error!(
                     "CardigannIndexer ({}): Unsupported rows filter: {other}",
                     self.def_id()
