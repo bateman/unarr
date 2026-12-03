@@ -37,6 +37,10 @@ pub struct Request {
     /// The definition's encoding, used for the form and the answer.
     pub encoding: &'static encoding_rs::Encoding,
     pub timeout: Option<Duration>,
+    /// The site the cookies belong to: sent only to its host and its
+    /// subdomains, a redirect elsewhere included (a deliberate difference,
+    /// DESIGN.md section 25). `None` sends them anywhere, as the original.
+    pub cookie_scope: Option<String>,
 }
 
 impl Request {
@@ -52,6 +56,7 @@ impl Request {
             suppress_http_error: false,
             encoding: encoding_rs::UTF_8,
             timeout: None,
+            cookie_scope: None,
         }
     }
 
@@ -85,8 +90,16 @@ impl Request {
         }
     }
 
-    /// The `Cookie` header the request's container gives.
+    /// The `Cookie` header the request's container gives, none to a host
+    /// outside the cookies' site.
     pub fn cookie_header(&self) -> Option<String> {
+        if let Some(site) = &self.cookie_scope {
+            let host = self.host().to_ascii_lowercase();
+            let site = site.to_ascii_lowercase();
+            if host != site && !host.ends_with(&format!(".{site}")) {
+                return None;
+            }
+        }
         let parts: Vec<String> = self
             .cookies
             .iter()

@@ -453,6 +453,23 @@ mod tests {
             .into_response()
     }
 
+    async fn echo(headers: HeaderMap) -> String {
+        headers
+            .get(header::COOKIE)
+            .and_then(|v| v.to_str().ok())
+            .unwrap_or("")
+            .to_string()
+    }
+
+    async fn hop_echo(State(s): State<Arc<Stand>>) -> AxumResponse {
+        let port = *s.port.lock().unwrap();
+        (
+            StatusCode::FOUND,
+            [(header::LOCATION, format!("http://localhost:{port}/echo"))],
+        )
+            .into_response()
+    }
+
     async fn solver(State(s): State<Arc<Stand>>, body: String) -> AxumResponse {
         s.solver_bodies
             .lock()
@@ -480,6 +497,8 @@ mod tests {
         let app = Router::new()
             .route("/guarded", get(guarded).post(guarded))
             .route("/hop", get(hop))
+            .route("/echo", get(echo))
+            .route("/hop-echo", get(hop_echo))
             .route("/v1", post(solver))
             .with_state(stand.clone());
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -632,5 +651,33 @@ mod tests {
         assert!(answer.is_err(), "no user agent without the proxy");
         let answer = service.execute_proxied(request, &ctx(vec![3])).await.unwrap();
         assert_eq!(answer.content(), "the page");
+    }
+
+    #[tokio::test]
+    async fn the_sites_cookies_go_to_its_host_and_subdomains_only() {
+        let (service, _stand, base) = setup().await;
+        let port = base.rsplit(':').next().unwrap().to_string();
+        let mut request = Request::new(Method::Get, format!("{base}/echo"));
+        request.set_cookie("session", Some("secret".into()));
+        request.cookie_scope = Some("127.0.0.1".into());
+        let answer = service.execute(request.clone(), StdDuration::ZERO).await.unwrap();
+        assert_eq!(answer.content(), "session=secret");
+        // A grab on another host carries no cookie...
+        request.url = format!("http://localhost:{port}/echo");
+        let answer = service.execute(request.clone(), StdDuration::ZERO).await.unwrap();
+        assert_eq!(answer.content(), "");
+        // ...nor does a redirect there.
+        request.url = format!("{base}/hop-echo");
+        request.allow_auto_redirect = true;
+        let answer = service.execute(request, StdDuration::ZERO).await.unwrap();
+        assert_eq!(answer.request.host(), "localhost");
+        assert_eq!(answer.content(), "");
+        // A subdomain of the site is the site.
+        let mut sub = Request::new(Method::Get, "https://dl.tracker.example/x");
+        sub.set_cookie("session", Some("secret".into()));
+        sub.cookie_scope = Some("tracker.example".into());
+        assert_eq!(sub.cookie_header().as_deref(), Some("session=secret"));
+        sub.url = "https://eviltracker.example/x".into();
+        assert_eq!(sub.cookie_header(), None);
     }
 }

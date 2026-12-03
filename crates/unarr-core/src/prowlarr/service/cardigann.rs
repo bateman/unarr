@@ -280,6 +280,7 @@ impl Service {
         };
         if let Some(cookies) = cookies {
             request.set_cookies(&cookies);
+            request.cookie_scope = Some(site_host(engine));
         }
         request.suppress_http_error = true;
         if let Some(t) = indexer.query_timeout.filter(|t| *t > 0) {
@@ -782,6 +783,7 @@ impl Service {
             let mut r = Request::new(method, url);
             r.encoding = engine.encoding;
             r.set_cookies(&cookies);
+            r.cookie_scope = Some(site_host(engine));
             for (k, v) in &headers {
                 r.set_header(k, Some(v));
             }
@@ -942,6 +944,7 @@ impl Service {
             r.set_form(&pairs);
         }
         r.set_cookies(cookies);
+        r.cookie_scope = Some(site_host(engine));
         let headers = engine
             .custom_headers(
                 engine
@@ -1101,4 +1104,12 @@ impl Service {
             Err(e) => vec![super::test_failure(&e)],
         }
     }
+}
+
+/// The host of the definition's site, the scope of the cookies it keeps.
+fn site_host(engine: &Engine) -> String {
+    reqwest::Url::parse(&engine.site_link())
+        .ok()
+        .and_then(|u| u.host_str().map(str::to_string))
+        .unwrap_or_default()
 }

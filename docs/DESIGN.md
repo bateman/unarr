@@ -3276,13 +3276,21 @@ could not settle it. What changed, and what was decided on the way:
   challenge pages) goes to the solver, whose cookies and user agent the
   request is sent again with; the user agent is kept per host, the
   cookies go to the indexer's status with the rest. The proxy is chosen
-  by the indexer's tags, any one for an indexer not saved yet. HTTP and
-  SOCKS proxies are 5e's.
+  by the indexer's tags, any one for an indexer not saved yet; the
+  solver is told the general proxy (Settings > General), whose address
+  the clearance is bound to. HTTP and SOCKS indexer proxies are 5e's:
+  until then a request of an indexer tagged with one fails, with the
+  proxy named, rather than leaving from the machine's own address.
 - **Cookies as the original keeps them**: each request carries its own,
   the indexer's status keeps those of the last request for 30 days, a
   login's replace them, a redirect to `login.php` forgets them, and a
   definition's `cookie` setting is sent with each search
-  (`Cardigann.GetCookies`).
+  (`Cardigann.GetCookies`). One deliberate difference, as the key
+  redaction of 5b (section 24): the indexer's cookies go only to the
+  host of its site and that host's subdomains, a redirect elsewhere
+  included. The original sends them wherever the request goes, so Il
+  Corsaro Blu's session cookie reached `itorrents.net` with each grab;
+  Unarr's grab there carries none.
 - **Links are protected as `Uri.ToString()` prints them**: an escaped
   space or letter is shown, the escaped characters that mean something
   in a URL stay escaped. A magnet whose name has `%20` is protected with
