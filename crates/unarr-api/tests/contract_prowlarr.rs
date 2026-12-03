@@ -638,12 +638,7 @@ async fn replay(suite: &Suite) -> (Vec<String>, usize) {
         // relay runs on a thread of its own): what Unarr said one step
         // before and the original did not, may be found here.
         let late: Vec<String> = std::mem::take(&mut unmatched_hub);
-        want.retain(|line| {
-            if late.contains(line) && !said.contains(line) {
-                return false;
-            }
-            true
-        });
+        want.retain(|line| !late.contains(line) || said.contains(line));
         want.sort();
         said.sort();
         let mut next_unmatched = said.clone();
