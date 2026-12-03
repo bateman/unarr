@@ -960,3 +960,55 @@ the UI), the applications' sync (5e). Not done here: captures of the
 public trackers from the NAS (decision 4, C): the pages are hand-made;
 the catalogue read from the server's list on each call (the folder the
 package fills is read instead).
+
+## Status of 5d, December 2026
+
+Recorded and replayed on the same fixture as 5a to 5c, one natives suite
+per family (`tests/fixtures/prowlarr/natives`): each class's indexers
+added to a copy, its trackers answered by the mock as the original's
+proxy (decision 4), every page hand-made from the class's own parser.
+No tracker was contacted, no account used; the credentials are
+`fixture` placeholders the mock accepts. Not cut: the families and the
+JSON APIs came to some 10,700 lines, under 5c's 16,000, so the HTML
+scrapers are in this milestone too.
+
+| Exit criterion | Status |
+|----------------|--------|
+| Every native indexer searches (each search type its capabilities declare), reads its RSS, logs in where it has to and downloads against the mock, with the results, the served XML and the history equal to the original's on the same mock | Yes: 453 goldens in 40 suites, each class's caps, RSS, search types, login (and a refused one where the class has a login), download, its suite's indexer status and history; the served XML compared as text, the history as a multiset. |
+| The original's indexer unit tests pass as data | Yes, for every native class the original tests: AnimeBytes, AvistaZ, ExoticaZ, PrivateHD, BroadcasTheNet, FileList, GazelleGames, HDBits, IPTorrents, NZBIndex, Orpheus, PassThePopcorn, Redacted, Secret Cinema and the RSS parser, with their answers under `natives/unit`. |
+| The schema of every native indexer equals the original's | Yes, since 5a (`indexer-schema`, recorded); 5d changes no field. |
+| `make ui && make check` green | Yes. |
+
+What 5d delivered against its four points:
+
+1. **Each class ported as the original has it**: 53 classes, in
+   `unarr_core::prowlarr::natives`, run by `service::native`
+   (DESIGN.md section 26). Families: Gazelle (AlphaRatio,
+   BrokenStones, DesiGaane, DICMusic, GreatPosterWall, Secret Cinema),
+   AvistaZ (AvistaZ, AnimeZ, CinemaZ, ExoticaZ, PrivateHD), SpeedApp
+   (SpeedApp, RetroFlix). JSON APIs and feeds: Redacted, Orpheus,
+   GazelleGames, PassThePopcorn, BroadcasTheNet, HDBits, FileList,
+   AnimeBytes, MyAnonamouse, BeyondHD, M-Team, Nebulance,
+   TorrentSyndikat, TorrentDay, SceneHD, NZBIndex, TorrentsCSV,
+   SubsPlease, TorrentPotato, Headphones, Torrent RSS. HTML scrapers:
+   RuTracker, Toloka, IPTorrents, Anidub, Anidex, BakaBT, Shazbat,
+   SpeedCD, XSpeeds, Libble, NorBits, ImmortalSeed, UniOtaku,
+   HD-Torrents, PreToMe, RevolutionTT, Torrent Bytes, BitHDTV, PiXELHD.
+2. **Verification without credentials**: the natives suites above;
+   the original's tests as data.
+3. **The anonymiser**: every native class's string settings reviewed
+   (all secrets or a user agent sent with a cookie): none allowed, the
+   refusal kept; `NATIVE_STRING_SETTINGS_REVIEWED` is checked against
+   the recorded schema.
+4. **The cut**: not needed (above).
+
+Size: some 19,300 lines of Rust (the 5d estimate: 18 to 24 thousand),
+453 goldens (estimate: about 250 exchanges).
+
+Not done: the settings validators of the classes but Shazbat's (5e
+writes the indexers); no `POST indexer/test` golden for a native class
+(the test runs, as the original's `TestConnection`); AnimeBytes'
+three-minute query cache; the eleven obsolete classes and `Unit3dBase`,
+which the original cannot add or no class extends; captures of the
+public sites (hand-made instead). The deliberate differences are in
+DESIGN.md section 26.

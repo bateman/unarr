@@ -1,4 +1,4 @@
-# Mock trackers (milestone 5c)
+# Mock trackers (milestones 5c and 5d)
 
 The sites Prowlarr's Cardigann definitions and Knaben reach, as the mocks
 play them: `routes.json` is read by both `scripts/mock-servarr.py` (the
@@ -14,10 +14,12 @@ definition at the pin (`upstream/prowlarr-definitions.pin`).
 | `itorrents.net` | the torrent files some of them link to (synthesised, as the mocks' other torrents) |
 | `flaresolverr.invalid` | the FlareSolverr proxy of the fixture (`Byparr`), answering `solution.json` |
 | `engine.test` | the pages of the hand-made definitions of `../engine` |
+| the native classes' sites (5d) | in `natives/`, one `<family>.routes.json` each, which `include` adds to this table; see `../natives/README.md` |
 
 Matching, first route wins: `host`, `method` (`GET` by default), `path` (`*`
-matches any run of characters), and the subsets `query`, `form` (a
-url-encoded body) and `cookies` must hold. An answer is a `file` (with its
+matches any run of characters), the subsets `query`, `form` (a
+url-encoded body), `cookies` and `headers` must hold, and `bodyContains`
+must be in the body. An answer is a `file` (with its
 `contentType`), a synthesised `torrent`, or a `status` with a `location`;
 `setCookies` adds `Set-Cookie` headers. A host of `protected` answers
 Cloudflare's challenge (403, `Server: cloudflare`, `challenge.html`) unless

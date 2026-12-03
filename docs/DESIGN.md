@@ -3319,3 +3319,55 @@ could not settle it. What changed, and what was decided on the way:
   Torznab indexers, in the same search, served protocol, limits and
   history (section 24); the other native indexers stay out until 5d,
   their served endpoints naming that milestone.
+
+## 26. Decisions taken in phase 5d
+
+- **A native class is a site, and the base is shared.** Each class of
+  `Indexers/Definitions` is ported in `prowlarr::natives` as a `Site`:
+  its settings, capabilities, request generator (tiers of pages, as
+  `IndexerPageableRequestChain`), parser, login, cookies and download
+  request, read from its own C# at the pin. What `HttpIndexerBase`
+  shares runs once in `service::native`: the pages and the page size,
+  the relogin on `CheckIfLoginNeeded`, the cookies kept 30 days,
+  `ExecuteAuth` with its auth row in the history, the errors as the
+  original's exceptions, `CleanupReleases`, the download and its
+  redirects, `TestConnection`. A site is pure: a login is a sequence of
+  requests the service sends one by one, each step seeing the answers
+  before it; the hooks a few classes need (a link asked before a
+  download, pages a parser fetches, settings a login saves, a search type
+  the history keeps) are trait methods with defaults.
+- **AngleSharp, Newtonsoft and `HttpUri` as the scrapers use them.** The
+  HTML classes read their pages through the DOM and selectors ported for
+  the Cardigann engine (`natives::html`); the JSON classes read their
+  models as Newtonsoft fills them (case-insensitive names, numbers as
+  text, dates with `DateTimeZoneHandling.Utc`); links are built as
+  `HttpUri.CombinePath` and `AddQueryParam` build them. The
+  culture-aware sort knows Cyrillic, as RuTracker's and Toloka's
+  categories showed.
+- **Every class the original can add, nothing else.** 53 classes beside
+  Newznab, Torznab, Cardigann and Knaben: the Gazelle, AvistaZ and
+  SpeedApp families, the JSON APIs, the RSS and Usenet classes and the
+  HTML scrapers. Not ported: the eleven classes the original marks
+  obsolete (it cannot add them, and an imported one is not run), and
+  `Unit3dBase`, which no class extends at the pin.
+- **One natives suite per family** (`tests/fixtures/prowlarr/natives`):
+  its indexers in a `setup.sql`, its pages under
+  `trackers/natives`, hand-made from the class's own parser, with the
+  original's unit-test answers checked where they exist; the original
+  recorded against the mock as its proxy (decision 4), Unarr replaying
+  each suite on a copy of its own. The mocks read the families' routes
+  through `include` and match headers and bodies. The original writes
+  its own address into the links it serves, so a suite recorded on
+  another port has it rewritten to 9696, the replay's.
+- **Deliberate differences and what is not ported.** The class
+  validators of settings are Shazbat's alone (a search leaves out an
+  indexer whose settings fail it, as `ProviderFactory.Active()`); the
+  others count as valid. AnimeBytes' three-minute cache of query
+  results is not kept (the history's `cached` stays `0`). Gazelle's
+  retry without a freeleech token is not ported: the original reaches it
+  only past a check that already refused the file. A login that clears
+  the cookies before it starts (RevolutionTT, PreToMe, BakaBT, Anidub)
+  clears them when it succeeds, so a refused login leaves the old ones;
+  a refused AvistaZ or SpeedApp login writes a failed auth row the
+  original does not write. The tag patterns of RuTracker, written with
+  .NET balancing groups, are matched by hand.

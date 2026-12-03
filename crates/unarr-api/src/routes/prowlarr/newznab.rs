@@ -332,10 +332,7 @@ pub async fn served(
         return Ok(error_xml(
             StatusCode::INTERNAL_SERVER_ERROR,
             900,
-            &format!(
-                "{} indexers are not run by Unarr's Prowlarr",
-                row.implementation
-            ),
+            &format!("{} indexers are not run by Unarr's Prowlarr", row.implementation),
         ));
     };
     let service = state.prowlarr().clone();
@@ -454,10 +451,7 @@ pub async fn download(
         return Ok(error_xml(
             StatusCode::INTERNAL_SERVER_ERROR,
             900,
-            &format!(
-                "{} indexers are not run by Unarr's Prowlarr",
-                row.implementation
-            ),
+            &format!("{} indexers are not run by Unarr's Prowlarr", row.implementation),
         ));
     };
     let service = state.prowlarr().clone();
