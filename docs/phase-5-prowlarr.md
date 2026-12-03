@@ -946,6 +946,13 @@ the sweep. Within the estimate (7 to 10 thousand lines, and 2 to 3
 thousand more for the whole engine) once the libraries the original
 takes from .NET are counted, which the estimate did not.
 
+Measured (`docs/originals-comparison.md`): the real library with the
+script, and Prowlarr at work by hand: idle 28 MiB against the original's
+417, the Cardigann and Knaben searches as fast or faster, the calls that
+wait for the rate limit equal. In the script's run Radarr's `/movie`
+came out slower than the original's (16.3 ms against 13.0, the
+original's warm-up not settled); 5c changes no Radarr route.
+
 Not done, left to the milestones that own them: the other native
 indexers (5d); HTTP and SOCKS proxies, the indexer proxies' writes and
 their status check, the remaining writes (adding a Cardigann indexer from
