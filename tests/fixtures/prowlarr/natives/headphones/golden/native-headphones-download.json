@@ -1,0 +1,11 @@
+{
+  "body": {
+    "location": "https://indexer.codeshy.com/getnzb/hp0001.nzb&i=1&r=fixture"
+  },
+  "recordedAt": "2026-12-03T06:11:01Z",
+  "request": {
+    "method": "GET",
+    "path": "/641/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMkhvdzMzNnhMbEU3YzF1VFhCT1BwYmF5Z3VoWHZoMGtBcGxOM1NZQ3NuQzdidURoTDZKbDN3RXRPdk4xNE1xalpRMGJzZk1mZUVsTFd3VVJ6Umo3V0k9&file=Daft%20Punk"
+  },
+  "status": 301
+}

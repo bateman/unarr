@@ -1,5 +1,58 @@
 {
- "_comment": "The mock trackers of the torrentrss family of native indexers (../README.md): none yet.",
- "routes": [],
+ "_comment": "The mock trackers of the torrentrss family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "eztv.unarr.test",
+   "path": "/ezrss.xml",
+   "file": "natives/torrentrss/ezrss.xml",
+   "contentType": "application/rss+xml; charset=utf-8"
+  },
+  {
+   "host": "eztv.unarr.test",
+   "path": "/torrents/*",
+   "torrent": true
+  },
+  {
+   "host": "rss.unarr.test",
+   "path": "/feed.rss",
+   "file": "natives/torrentrss/generic.xml",
+   "contentType": "application/xml"
+  },
+  {
+   "host": "rss.unarr.test",
+   "path": "/described.rss",
+   "file": "natives/torrentrss/described.xml",
+   "contentType": "text/xml"
+  },
+  {
+   "host": "rss.unarr.test",
+   "path": "/download/*",
+   "torrent": true
+  },
+  {
+   "host": "private.unarr.test",
+   "path": "/rss",
+   "cookies": {
+    "session": "fixture-session"
+   },
+   "file": "natives/torrentrss/nosize.xml",
+   "contentType": "application/rss+xml"
+  },
+  {
+   "host": "private.unarr.test",
+   "path": "/rss",
+   "status": 200,
+   "file": "natives/torrentrss/login.html",
+   "contentType": "text/html; charset=utf-8"
+  },
+  {
+   "host": "private.unarr.test",
+   "path": "/rss/download/*",
+   "cookies": {
+    "session": "fixture-session"
+   },
+   "torrent": true
+  }
+ ],
  "protected": []
 }

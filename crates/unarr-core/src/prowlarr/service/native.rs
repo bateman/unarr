@@ -29,6 +29,9 @@ fn parse_error(answer: Answer, e: ParseError) -> FetchError {
         ParseError::RequestLimit(_) => {
             FetchError::Answered(Box::new(answer), AnswerError::Feed(FeedError::RequestLimit))
         }
+        ParseError::Unsupported(m) => {
+            FetchError::Answered(Box::new(answer), AnswerError::Feed(FeedError::Unsupported(m)))
+        }
         ParseError::TooManyRequests => FetchError::Answered(Box::new(answer), AnswerError::TooManyRequests),
         ParseError::Other(m) => FetchError::Unreadable(m),
     }
@@ -57,7 +60,11 @@ fn bare_error(e: ParseError) -> FetchError {
 fn keeps_answer(e: &FetchError) -> bool {
     match e {
         FetchError::Answered(a, kind) => {
-            a.status != 0 && !matches!(kind, AnswerError::Feed(FeedError::Auth(_)))
+            a.status != 0
+                && !matches!(
+                    kind,
+                    AnswerError::Feed(FeedError::Auth(_) | FeedError::Unsupported(_))
+                )
         }
         _ => false,
     }
@@ -108,6 +115,9 @@ impl Service {
                 indexer.name
             );
             return Ok(out);
+        }
+        if let Some(t) = site.search_type(criteria, &caps) {
+            out.search_type = Some(t);
         }
         let chain = site.requests(criteria, &caps);
         let mut releases: Vec<Release> = Vec::new();
@@ -345,6 +355,9 @@ impl Service {
         };
         if !site.spec().supports_rss {
             criteria.search_term = Some("test".into());
+        }
+        if site.test_forgets_cookies() {
+            self.store_cookies(indexer.id, None, None).await;
         }
         let caps = site.capabilities();
         let chain = site.requests(&criteria, &caps);

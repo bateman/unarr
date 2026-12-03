@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:newznab="http://www.newznab.com/DTD/2010/feeds/attributes/">
+ <channel>
+  <atom:link href="https://indexer.codeshy.com/api" rel="self" type="application/rss+xml" />
+  <title>Headphones VIP</title>
+  <newznab:response offset="0" total="3" />
+  <item>
+   <title>Daft Punk - Random Access Memories (2013) [FLAC]</title>
+   <guid isPermaLink="true">https://indexer.codeshy.com/details/hp0001</guid>
+   <link>https://indexer.codeshy.com/getnzb/hp0001.nzb&amp;i=1&amp;r=fixture</link>
+   <comments>https://indexer.codeshy.com/details/hp0001#comments</comments>
+   <pubDate>Mon, 30 Nov 2026 18:00:00 +0000</pubDate>
+   <category>Audio &gt; Lossless</category>
+   <description>Daft Punk - Random Access Memories (2013) [FLAC]</description>
+   <enclosure url="https://indexer.codeshy.com/getnzb/hp0001.nzb&amp;i=1&amp;r=fixture" length="524288000" type="application/x-nzb" />
+   <newznab:attr name="category" value="3000" /><newznab:attr name="category" value="3040" />
+   <newznab:attr name="size" value="524288000" />
+   <newznab:attr name="usenetdate" value="Sun, 29 Nov 2026 20:15:00 +0000" />
+   <newznab:attr name="grabs" value="12" />
+   <newznab:attr name="files" value="20" />
+  </item>
+  <item>
+   <title>Radiohead - OK Computer (1997) [MP3 320]</title>
+   <guid isPermaLink="true">https://indexer.codeshy.com/details/hp0002</guid>
+   <link>https://indexer.codeshy.com/getnzb/hp0002.nzb&amp;i=1&amp;r=fixture</link>
+   <comments>https://indexer.codeshy.com/details/hp0002#comments</comments>
+   <pubDate>Mon, 30 Nov 2026 18:00:00 +0000</pubDate>
+   <category>Audio &gt; Lossless</category>
+   <description>Radiohead - OK Computer (1997) [MP3 320]</description>
+   <enclosure url="https://indexer.codeshy.com/getnzb/hp0002.nzb&amp;i=1&amp;r=fixture" length="157286400" type="application/x-nzb" />
+   <newznab:attr name="category" value="3000" /><newznab:attr name="category" value="3010" />
+   <newznab:attr name="size" value="157286400" />
+   <newznab:attr name="usenetdate" value="Sat, 28 Nov 2026 10:00:00 +0100" />
+   <newznab:attr name="grabs" value="3" />
+   <newznab:attr name="files" value="14" />
+  </item>
+  <item>
+   <title>Some Audiobook (2026) [M4B]</title>
+   <guid isPermaLink="true">https://indexer.codeshy.com/details/hp0003</guid>
+   <link>https://indexer.codeshy.com/getnzb/hp0003.nzb&amp;i=1&amp;r=fixture</link>
+   <comments>https://indexer.codeshy.com/details/hp0003#comments</comments>
+   <pubDate>Mon, 30 Nov 2026 18:00:00 +0000</pubDate>
+   <category>Audio &gt; Lossless</category>
+   <description>Some Audiobook (2026) [M4B]</description>
+   <enclosure url="https://indexer.codeshy.com/getnzb/hp0003.nzb&amp;i=1&amp;r=fixture" length="734003200" type="application/x-nzb" />
+   <newznab:attr name="category" value="3030" />
+   <newznab:attr name="size" value="734003200" />
+   <newznab:attr name="usenetdate" value="Fri, 27 Nov 2026 10:00:00 +0000" />
+   <newznab:attr name="grabs" value="1" />
+   <newznab:attr name="files" value="1" />
+  </item>
+ </channel>
+</rss>

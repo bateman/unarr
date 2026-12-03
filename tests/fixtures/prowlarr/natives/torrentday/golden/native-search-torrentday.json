@@ -1,0 +1,220 @@
+{
+  "body": [
+    {
+      "age": 2,
+      "ageHours": 60.16769707463889,
+      "ageMinutes": 3610.061825665,
+      "categories": [
+        {
+          "id": 5040,
+          "name": "TV/HD",
+          "subCategories": []
+        },
+        {
+          "id": 100007,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/611/download?apikey=0123456789abcdef0123456789abcdef&link=azRBdk8wLzJsUXVHQ1AzQVoxazNmRE1hNWovVXlHbEdwcFpaY2VqTXQvTUtKSWFYZjMvL3A5TklmaEg1RVdHTEFsTGp1Q3gxcUVJcVpJWmVaeGVYYVlkek1lMEVuRzhLRDFZNE5jOHRWT0k9&file=The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+      "fileName": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab.torrent",
+      "files": 3,
+      "grabs": 10,
+      "guid": "https://tday.love/details.php?id=900001",
+      "imdbId": 31938062,
+      "indexer": "TorrentDay",
+      "indexerFlags": [],
+      "indexerId": 611,
+      "infoUrl": "https://tday.love/details.php?id=900001",
+      "leechers": 4,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T18:00:00Z",
+      "seeders": 120,
+      "size": 2147483648,
+      "sortTitle": "pitt s01e02 1080p web h264 successfulcrab",
+      "title": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 66.16769915655556,
+      "ageMinutes": 3970.061949398333,
+      "categories": [
+        {
+          "id": 2045,
+          "name": "Movies/UHD",
+          "subCategories": []
+        },
+        {
+          "id": 100096,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/611/download?apikey=0123456789abcdef0123456789abcdef&link=aS9idEZXeGU5TVFtbXo5T0NFQ2pnTndydUhlOVMzRHloRDNXOGU0aC96OTZ5OXdTcU96dXFzMDBydlpJR2Z3L0I0S0lFQzQzcUViSXErTStCVW1UVzZIOE9hMnZwalRUYnRza2dHTE1hNTg9&file=Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS",
+      "fileName": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS.torrent",
+      "files": 3,
+      "grabs": 10,
+      "guid": "https://tday.love/details.php?id=900002",
+      "imdbId": 7740496,
+      "indexer": "TorrentDay",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 611,
+      "infoUrl": "https://tday.love/details.php?id=900002",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T12:00:00Z",
+      "seeders": 33,
+      "size": 26843545600,
+      "sortTitle": "nightmare alley 2021 2160p uhd bluray x265 b0mbardiers",
+      "title": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 90.16769916783333,
+      "ageMinutes": 5410.061950071667,
+      "categories": [
+        {
+          "id": 3000,
+          "name": "Audio",
+          "subCategories": [
+            {
+              "id": 3010,
+              "name": "Audio/MP3",
+              "subCategories": []
+            },
+            {
+              "id": 3020,
+              "name": "Audio/Video",
+              "subCategories": []
+            },
+            {
+              "id": 3030,
+              "name": "Audio/Audiobook",
+              "subCategories": []
+            },
+            {
+              "id": 3040,
+              "name": "Audio/Lossless",
+              "subCategories": []
+            },
+            {
+              "id": 3050,
+              "name": "Audio/Other",
+              "subCategories": []
+            },
+            {
+              "id": 3060,
+              "name": "Audio/Foreign",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100027,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/611/download?apikey=0123456789abcdef0123456789abcdef&link=aUdVanRkdnk1a2Z5Y3M3UGxxU0RQSDhjdFJlZm9HREtCV09PTjROcC8wbndjQXNtMDlFelNLRDVNNGZXbTJNd213Nm1QMDd4d3VrSzN4K1ZGRWVlQ1lQZ2N6S0hoOWpyalJWTHVCOEV0cUk9&file=Daft.Punk-Random.Access.Memories-2013-FLAC",
+      "fileName": "Daft.Punk-Random.Access.Memories-2013-FLAC.torrent",
+      "files": 3,
+      "grabs": 10,
+      "guid": "https://tday.love/details.php?id=900003",
+      "imdbId": 0,
+      "indexer": "TorrentDay",
+      "indexerFlags": [
+        "halfleech"
+      ],
+      "indexerId": 611,
+      "infoUrl": "https://tday.love/details.php?id=900003",
+      "leechers": 1,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T12:00:00Z",
+      "seeders": 8,
+      "size": 524288000,
+      "sortTitle": "daft punk random access memories 2013 flac",
+      "title": "Daft.Punk-Random.Access.Memories-2013-FLAC",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 4,
+      "ageHours": 114.16769917480555,
+      "ageMinutes": 6850.06195049,
+      "categories": [
+        {
+          "id": 7000,
+          "name": "Books",
+          "subCategories": [
+            {
+              "id": 7010,
+              "name": "Books/Mags",
+              "subCategories": []
+            },
+            {
+              "id": 7020,
+              "name": "Books/EBook",
+              "subCategories": []
+            },
+            {
+              "id": 7030,
+              "name": "Books/Comics",
+              "subCategories": []
+            },
+            {
+              "id": 7040,
+              "name": "Books/Technical",
+              "subCategories": []
+            },
+            {
+              "id": 7050,
+              "name": "Books/Other",
+              "subCategories": []
+            },
+            {
+              "id": 7060,
+              "name": "Books/Foreign",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 100020,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/611/download?apikey=0123456789abcdef0123456789abcdef&link=RlM1b2RrLzFYZzVrVUNGU1Yxd01NQjJYR1FRWVlrQmxESWQ0NWF6OGV2czN2YlUvSUhlUlBkNi9vVHBoc255UE9kMXM3R2JnbVgwbGlwd2EwNklOL0xYQzZ2dy9Da2VGenZrVlZxM2t1d0U9&file=Some.Book.2026.EPUB",
+      "fileName": "Some.Book.2026.EPUB.torrent",
+      "files": 3,
+      "grabs": 10,
+      "guid": "https://tday.love/details.php?id=900004",
+      "imdbId": 0,
+      "indexer": "TorrentDay",
+      "indexerFlags": [],
+      "indexerId": 611,
+      "infoUrl": "https://tday.love/details.php?id=900004",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-28T12:00:00Z",
+      "seeders": 2,
+      "size": 10485760,
+      "sortTitle": "some book 2026 epub",
+      "title": "Some.Book.2026.EPUB",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-03T06:10:03Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=Nightmare&type=search&indexerIds=611&limit=100&offset=0"
+  },
+  "status": 200
+}

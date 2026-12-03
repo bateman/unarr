@@ -1,0 +1,14 @@
+# The scenehd family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=scenehd; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-scenehd-caps GET /621/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-scenehd-rss GET /621/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-scenehd-tv GET /621/api?t=tvsearch&cat=5040&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-scenehd-movie GET /621/api?t=movie&q=Nightmare%20Alley&imdbid=tt7740496&cat=2000%2C2045&apikey=0123456789abcdef0123456789abcdef
+native-scenehd-music GET /621/api?t=music&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-scenehd-download GET /621/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ELy9vRTVSOUtMbEEvdXNibjVlYS8zY3FlUS82R3V3a0grNUxpSER5NHllK3RGU2Z4NURJdWMzc096NGt6VzE1UXhzeHZyeUdFdk04RWptcGlUdW1OTjljRTMvYnpUVkp3aDV2YXFBOHFVSFVnV0F0MTZmMlo1anNkTzV6Z3orMXl3PT0&file=The%20Pitt
+native-scenehd-wrong-passkey GET /622/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-scenehd-indexerstatus GET /api/v1/indexerstatus
+native-scenehd-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

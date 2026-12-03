@@ -1,0 +1,17 @@
+# The torrentday family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=torrentday; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-torrentday-caps GET /611/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-torrentday-rss GET /611/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-torrentday-tv GET /611/api?t=tvsearch&cat=5000%2C5040&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-torrentday-tv-imdb GET /611/api?t=tvsearch&imdbid=tt31938062&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-torrentday-movie GET /611/api?t=movie&imdbid=tt7740496&cat=2000&apikey=0123456789abcdef0123456789abcdef
+native-torrentday-music GET /611/api?t=music&q=Daft%20Punk&apikey=0123456789abcdef0123456789abcdef
+native-torrentday-book GET /611/api?t=book&q=Some%20Book&apikey=0123456789abcdef0123456789abcdef
+native-torrentday-download GET /611/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9ELzZiYmZsKzIxNE1haTViRTZ0RDEyL1dnSUFNcmtzeTdxd0F2aXYrT0lvNkNNb2NRbWljQW9KOUlSUmNJYSs4dXgwcVhvUHpDMUhFWlNTeTBJa3VacEE9&file=The%20Pitt
+native-search-torrentday GET /api/v1/search?query=Nightmare&type=search&indexerIds=611&limit=100&offset=0
+native-torrentday-expired GET /612/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-torrentday-indexerstatus GET /api/v1/indexerstatus
+native-torrentday-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

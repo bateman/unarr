@@ -1,0 +1,15 @@
+# The headphones family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=headphones; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-headphones-caps GET /641/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-headphones-rss GET /641/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-headphones-music GET /641/api?t=music&q=Daft%20Punk&cat=3000&apikey=0123456789abcdef0123456789abcdef
+native-headphones-search GET /641/api?t=search&q=Daft%20Punk&limit=50&offset=0&apikey=0123456789abcdef0123456789abcdef
+native-headphones-tv GET /641/api?t=tvsearch&q=The%20Pitt&apikey=0123456789abcdef0123456789abcdef
+native-headphones-download GET /641/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EMkhvdzMzNnhMbEU3YzF1VFhCT1BwYmF5Z3VoWHZoMGtBcGxOM1NZQ3NuQzdidURoTDZKbDN3RXRPdk4xNE1xalpRMGJzZk1mZUVsTFd3VVJ6Umo3V0k9&file=Daft%20Punk
+native-search-headphones GET /api/v1/search?query=Radiohead&type=search&indexerIds=641&limit=100&offset=0
+native-headphones-wrong GET /642/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-headphones-indexerstatus GET /api/v1/indexerstatus
+native-headphones-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

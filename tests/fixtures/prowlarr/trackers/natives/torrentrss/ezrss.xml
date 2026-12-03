@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:torrent="http://xmlns.ezrss.it/0.1/">
+ <channel>
+  <title>Feed</title>
+  <link>https://rss.unarr.test/</link>
+  <item>
+   <title>The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab</title>
+   <category>TV</category>
+   <link>https://eztv.unarr.test/ep/1/</link>
+   <guid>https://eztv.unarr.test/ep/1/</guid>
+   <pubDate>Mon, 30 Nov 2026 11:00:00 +0000</pubDate>
+   <torrent:contentLength>2147483648</torrent:contentLength>
+   <torrent:infoHash>0123456789ABCDEF0123456789ABCDEF00000001</torrent:infoHash>
+   <torrent:magnetURI><![CDATA[magnet:?xt=urn:btih:0123456789ABCDEF0123456789ABCDEF00000001&dn=The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab]]></torrent:magnetURI>
+   <torrent:seeds>120</torrent:seeds>
+   <torrent:peers>130</torrent:peers>
+   <torrent:verified>0</torrent:verified>
+   <torrent:fileName>The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab.torrent</torrent:fileName>
+   <enclosure url="https://eztv.unarr.test/torrents/1.torrent" length="2147483648" type="application/x-bittorrent" />
+  </item>
+  <item>
+   <title>The.Pitt.S01E01.720p.WEB.H264-SuccessfulCrab</title>
+   <category>TV</category>
+   <link>https://eztv.unarr.test/ep/2/</link>
+   <guid>https://eztv.unarr.test/ep/2/</guid>
+   <pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate>
+   <torrent:contentLength>1073741824</torrent:contentLength>
+   <torrent:infoHash>0123456789ABCDEF0123456789ABCDEF00000002</torrent:infoHash>
+   <torrent:magnetURI><![CDATA[magnet:?xt=urn:btih:0123456789ABCDEF0123456789ABCDEF00000002&dn=The.Pitt.S01E01.720p.WEB.H264-SuccessfulCrab]]></torrent:magnetURI>
+   <torrent:seeds>80</torrent:seeds>
+   <torrent:peers>90</torrent:peers>
+   <torrent:verified>0</torrent:verified>
+   <torrent:fileName>The.Pitt.S01E01.720p.WEB.H264-SuccessfulCrab.torrent</torrent:fileName>
+   <enclosure url="https://eztv.unarr.test/torrents/2.torrent" length="1073741824" type="application/x-bittorrent" />
+  </item>
+ </channel>
+</rss>

@@ -1,0 +1,41 @@
+[
+ {
+  "id": 51001,
+  "name": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+  "category": "5",
+  "added": "2026-11-30 18:00:00",
+  "size": 2147483648,
+  "seeders": 40,
+  "leechers": 2,
+  "is_freeleech": 0,
+  "imdbid": "tt31938062",
+  "numfiles": 2,
+  "times_completed": 7
+ },
+ {
+  "id": 51002,
+  "name": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS",
+  "category": 2,
+  "added": "2026-11-30 12:00:00",
+  "size": 26843545600,
+  "seeders": 12,
+  "leechers": 0,
+  "is_freeleech": 1,
+  "imdbid": "tt7740496",
+  "numfiles": 2,
+  "times_completed": 7
+ },
+ {
+  "id": 51003,
+  "name": "Some.Concert.2026.1080p.MBluRay.x264-GRP",
+  "category": "13",
+  "added": "2026-11-29 12:00:00",
+  "size": 8589934592,
+  "seeders": 3,
+  "leechers": 1,
+  "is_freeleech": 0,
+  "imdbid": "",
+  "numfiles": 2,
+  "times_completed": 7
+ }
+]
