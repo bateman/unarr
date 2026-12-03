@@ -1,5 +1,118 @@
 {
- "_comment": "The mock trackers of the torrentbytes family of native indexers (../README.md): none yet.",
- "routes": [],
+ "_comment": "The mock trackers of the torrentbytes family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "www.torrentbytes.net",
+   "method": "POST",
+   "path": "/takelogin.php",
+   "form": {
+    "username": "fixture",
+    "password": "fixture",
+    "returnto": "/",
+    "login": "Log in!"
+   },
+   "status": 302,
+   "location": "/my.php",
+   "setCookies": [
+    "uid=4242; path=/",
+    "pass=fixture-tb; path=/"
+   ]
+  },
+  {
+   "host": "www.torrentbytes.net",
+   "method": "POST",
+   "path": "/takelogin.php",
+   "file": "natives/torrentbytes/failed.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "www.torrentbytes.net",
+   "path": "/my.php",
+   "cookies": {
+    "uid": "4242",
+    "pass": "fixture-tb"
+   },
+   "file": "natives/torrentbytes/my.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "www.torrentbytes.net",
+   "path": "/browse.php",
+   "query": {
+    "search": "The Pitt S01E02"
+   },
+   "cookies": {
+    "uid": "4242",
+    "pass": "fixture-tb"
+   },
+   "file": "natives/torrentbytes/tv.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "www.torrentbytes.net",
+   "path": "/browse.php",
+   "query": {
+    "search": "tt7740496",
+    "sc": "2"
+   },
+   "cookies": {
+    "uid": "4242",
+    "pass": "fixture-tb"
+   },
+   "file": "natives/torrentbytes/imdb.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "www.torrentbytes.net",
+   "path": "/browse.php",
+   "query": {
+    "search": "Daft Punk"
+   },
+   "cookies": {
+    "uid": "4242",
+    "pass": "fixture-tb"
+   },
+   "file": "natives/torrentbytes/music.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "www.torrentbytes.net",
+   "path": "/browse.php",
+   "query": {
+    "search": "nomatch"
+   },
+   "cookies": {
+    "uid": "4242",
+    "pass": "fixture-tb"
+   },
+   "file": "natives/torrentbytes/empty.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "www.torrentbytes.net",
+   "path": "/browse.php",
+   "cookies": {
+    "uid": "4242",
+    "pass": "fixture-tb"
+   },
+   "file": "natives/torrentbytes/browse.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "www.torrentbytes.net",
+   "path": "/browse.php",
+   "file": "natives/torrentbytes/login.html",
+   "contentType": "text/html; charset=iso-8859-1"
+  },
+  {
+   "host": "www.torrentbytes.net",
+   "path": "/download.php",
+   "cookies": {
+    "uid": "4242",
+    "pass": "fixture-tb"
+   },
+   "torrent": true
+  }
+ ],
  "protected": []
 }

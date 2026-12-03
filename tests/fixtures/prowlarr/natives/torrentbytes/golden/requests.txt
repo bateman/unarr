@@ -1,0 +1,16 @@
+# The torrentbytes family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=torrentbytes; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-torrentbytes-caps GET /861/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-torrentbytes-rss GET /861/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-torrentbytes-tv GET /861/api?t=tvsearch&cat=5000&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-torrentbytes-movie GET /861/api?t=movie&imdbid=tt7740496&cat=2000&apikey=0123456789abcdef0123456789abcdef
+native-torrentbytes-music GET /861/api?t=music&q=Daft%20Punk&apikey=0123456789abcdef0123456789abcdef
+native-torrentbytes-nomatch GET /861/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-torrentbytes-download GET /861/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EeVdVTU1uNS83dmpNTWtrVHpnMGl0dEh3ZThnZEwvUk92dWpBM0NhNUFCWElJSTczMnpZQlQ2bDNkOWdERWNWT29Rc2ZFVFk1TUkyRDZBQnlzK3dSL2xWSzFEMUZzMHh2TnVZeHRQVFAwbWxJVC9heUU0M1JXV0JRTnFQRXdwM002UG1wTzRVNVFVQVVCQXpITSs4VDQ4PQ&file=The%20Pitt
+native-search-torrentbytes GET /api/v1/search?query=&type=search&indexerIds=861&limit=100&offset=0
+native-torrentbytes-wrong GET /862/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-torrentbytes-indexerstatus GET /api/v1/indexerstatus
+native-torrentbytes-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

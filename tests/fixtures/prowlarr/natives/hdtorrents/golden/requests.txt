@@ -1,0 +1,14 @@
+# The hdtorrents family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=hdtorrents; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-hdtorrents-caps GET /831/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-hdtorrents-rss GET /831/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-hdtorrents-tv GET /831/api?t=tvsearch&cat=5000&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-hdtorrents-movie GET /831/api?t=movie&imdbid=tt7740496&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+native-hdtorrents-download GET /831/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EOTVnS01OWGNDTTN5Z0dBT2h0c2orbjUwMjk4Sm9PbjlFdzhOckxDSmpWNVB1bTZodzViZEdEZ256N3d3blBPTWIxb25VaVZKOWxZcGljY1pWSDFKMm9GRGYydDNDY1R3eU5QaDE3OXJBekMwZ3JCZXVlM3BnNmMwRFg0NzJSR2dRPT0&file=The%20Pitt
+native-search-hdtorrents GET /api/v1/search?query=&type=search&indexerIds=831&limit=100&offset=0
+native-hdtorrents-wrong GET /832/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-hdtorrents-indexerstatus GET /api/v1/indexerstatus
+native-hdtorrents-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

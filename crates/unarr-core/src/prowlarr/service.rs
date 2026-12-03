@@ -343,6 +343,14 @@ impl Service {
             .strip_prefix("https://")
             .or_else(|| url.strip_prefix("http://"))
             .unwrap_or(url);
+        // The mock knows a host by its name alone: a port written in the
+        // link (BitHDTV's `UriBuilder` writes `:443`) is left out.
+        let rest = match rest.split_once('/') {
+            Some((authority, tail)) if authority.contains(':') => {
+                format!("{}/{tail}", authority.split(':').next().unwrap_or(authority))
+            }
+            _ => rest.to_string(),
+        };
         format!("{base}/{rest}")
     }
 
