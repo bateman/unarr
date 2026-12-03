@@ -170,6 +170,10 @@ pub enum Login {
     /// The login is over: these cookies kept for 30 days (`None` keeps
     /// what is stored).
     Done(Option<Vec<(String, String)>>),
+    /// Keep these settings in the indexer's stored ones
+    /// (`_indexerRepository.UpdateSettings`: a token the login got), then
+    /// go on with the next step.
+    Save(serde_json::Map<String, Value>),
 }
 
 /// What a login step sees.

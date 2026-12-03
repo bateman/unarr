@@ -43,6 +43,10 @@ pub const INTERNAL: Flag = Flag("internal", "Uploader is an internal release gro
 pub const FREELEECH: Flag = Flag("freeleech", "Download doesn't count toward ratio");
 pub const NEUTRALLEECH: Flag = Flag("neutralleech", "Download and upload doesn't count toward ratio");
 pub const HALFLEECH: Flag = Flag("halfleech", "Release counts 50% to ratio");
+pub const EXCLUSIVE: Flag = Flag(
+    "exclusive",
+    "An exclusive release that must not be uploaded anywhere else",
+);
 pub const SCENE: Flag = Flag("scene", "Uploader follows scene rules");
 pub const DOUBLEUPLOAD: Flag = Flag("doubleupload", "Release counts as double upload");
 

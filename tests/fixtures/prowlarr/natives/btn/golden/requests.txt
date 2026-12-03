@@ -1,0 +1,16 @@
+# The btn family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=btn; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-btn-caps GET /341/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-btn-rss GET /341/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-btn-tv GET /341/api?t=tvsearch&tvdbid=448176&season=1&ep=2&cat=5000%2C5040&apikey=0123456789abcdef0123456789abcdef
+native-btn-season GET /341/api?t=tvsearch&tvdbid=448176&season=1&apikey=0123456789abcdef0123456789abcdef
+native-btn-search GET /341/api?t=search&q=The%20Pitt&apikey=0123456789abcdef0123456789abcdef
+native-btn-nomatch GET /341/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-btn-movie GET /341/api?t=movie&q=The%20Pitt&apikey=0123456789abcdef0123456789abcdef
+native-btn-download GET /341/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EK08yVjkwajhwRW84NHplL2NzaDFrak9QMGEwVlBpSDhldElKbm1IWFppSUErT0NwbmtjcGc2ckZEZ05USU53dGdjWmh3MWhCTmc3MUcya1ZraEZ2WHB0ZlgvSm1hc2QzME5JazU2L0xqaWRpbzAraDFQT21ZZ0ZwYTB6Wi8rb3hUVi9mU2E4d0J4V2hycWhTU1FLNVkwPQ&file=The%20Pitt
+native-btn-wrong-key GET /342/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-btn-indexerstatus GET /api/v1/indexerstatus
+native-btn-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

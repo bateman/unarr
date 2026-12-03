@@ -1,0 +1,46 @@
+[
+  {
+    "after": "native-btn-caps",
+    "messages": [
+      {
+        "body": {
+          "version": "3.1.0.5799"
+        },
+        "name": "version"
+      }
+    ]
+  },
+  {
+    "after": "native-btn-tv",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  },
+  {
+    "after": "native-btn-season",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  },
+  {
+    "after": "native-btn-wrong-key",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "indexerstatus"
+      }
+    ]
+  }
+]

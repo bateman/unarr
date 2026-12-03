@@ -261,6 +261,50 @@ pub fn group(re: &fancy_regex::Regex, text: &str, n: usize) -> Option<String> {
         .and_then(|c| c.get(n).map(|m| m.as_str().to_string()))
 }
 
+/// `IndexerBase.FilterReleasesByQuery`: for a search by term, the
+/// releases whose title or description holds a term of it (two, when it
+/// has several), the short and common words left out.
+pub fn filter_by_query(
+    releases: Vec<crate::prowlarr::release::Release>,
+    c: &Criteria,
+) -> Vec<crate::prowlarr::release::Release> {
+    if c.is_rss() || c.is_id_search() {
+        return releases;
+    }
+    const COMMON: [&str; 4] = ["and", "the", "an", "of"];
+    static SPLIT: Re = Re::new(|| regex(r"[^\w]+"));
+    let term = c.search_term.clone().unwrap_or_default();
+    let terms: Vec<String> = SPLIT
+        .split(&term)
+        .filter_map(Result::ok)
+        .filter(|t| {
+            !t.trim().is_empty() && t.chars().count() > 1 && !COMMON.iter().any(|w| w.eq_ignore_ascii_case(t))
+        })
+        .map(str::to_lowercase)
+        .collect();
+    releases
+        .into_iter()
+        .filter(|r| {
+            let hits = terms
+                .iter()
+                .filter(|t| {
+                    r.title
+                        .as_deref()
+                        .is_some_and(|x| x.to_lowercase().contains(t.as_str()))
+                        || r.description
+                            .as_deref()
+                            .is_some_and(|x| x.to_lowercase().contains(t.as_str()))
+                })
+                .count();
+            if terms.len() > 1 {
+                hits > 1
+            } else {
+                hits > 0
+            }
+        })
+        .collect()
+}
+
 // --- search terms
 
 /// `SearchCriteriaBase.SanitizedSearchTerm`: dashes made one `-`, quotes

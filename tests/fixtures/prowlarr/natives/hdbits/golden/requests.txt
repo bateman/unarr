@@ -1,0 +1,14 @@
+# The hdbits family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=hdbits; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-hdbits-caps GET /331/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-hdbits-rss GET /331/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-hdbits-movie GET /331/api?t=movie&imdbid=tt7740496&cat=2000&apikey=0123456789abcdef0123456789abcdef
+native-hdbits-tv GET /331/api?t=tvsearch&tvdbid=448176&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-hdbits-search GET /331/api?t=search&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+native-hdbits-download GET /331/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EL0hCRXhFL3paNzQ4ZUx6RG84c2twOEd4TVJpbGV5QXljWlArWXJ0bmorSnIxakhBRlVtcnlNSW9VL0pDNEEvQU91QkU1bUs0RUMxMHk3Z2NvV0Q4NXRUUTVqbUd1Wk52SkJmaFNncXVSeEs&file=Nightmare%20Alley
+native-hdbits-wrong-key GET /332/api?t=search&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-hdbits-indexerstatus GET /api/v1/indexerstatus
+native-hdbits-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

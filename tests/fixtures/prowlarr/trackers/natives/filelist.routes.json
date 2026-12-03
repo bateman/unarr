@@ -1,5 +1,90 @@
 {
- "_comment": "The mock trackers of the filelist family of native indexers (../README.md): none yet.",
- "routes": [],
+ "_comment": "The mock trackers of the filelist family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "filelist.io",
+   "path": "/api.php",
+   "query": {
+    "action": "search-torrents",
+    "type": "imdb",
+    "query": "tt7740496"
+   },
+   "headers": {
+    "Authorization": "Basic Zml4dHVyZTpmaXh0dXJlLXBhc3NrZXk="
+   },
+   "file": "natives/filelist/imdb.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "filelist.io",
+   "path": "/api.php",
+   "query": {
+    "action": "search-torrents",
+    "type": "name",
+    "query": "The Pitt",
+    "season": "1",
+    "episode": "2"
+   },
+   "headers": {
+    "Authorization": "Basic Zml4dHVyZTpmaXh0dXJlLXBhc3NrZXk="
+   },
+   "file": "natives/filelist/tv.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "filelist.io",
+   "path": "/api.php",
+   "query": {
+    "action": "search-torrents",
+    "type": "name",
+    "query": "Late Show 2026.11.30"
+   },
+   "headers": {
+    "Authorization": "Basic Zml4dHVyZTpmaXh0dXJlLXBhc3NrZXk="
+   },
+   "file": "natives/filelist/daily.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "filelist.io",
+   "path": "/api.php",
+   "query": {
+    "action": "search-torrents",
+    "type": "name",
+    "query": "Nightmare Alley"
+   },
+   "headers": {
+    "Authorization": "Basic Zml4dHVyZTpmaXh0dXJlLXBhc3NrZXk="
+   },
+   "file": "natives/filelist/name.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "filelist.io",
+   "path": "/api.php",
+   "query": {
+    "action": "latest-torrents"
+   },
+   "headers": {
+    "Authorization": "Basic Zml4dHVyZTpmaXh0dXJlLXBhc3NrZXk="
+   },
+   "file": "natives/filelist/latest.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "filelist.io",
+   "path": "/api.php",
+   "file": "natives/filelist/error.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "filelist.io",
+   "path": "/download.php",
+   "query": {
+    "passkey": "fixture-passkey"
+   },
+   "torrent": true
+  }
+ ],
  "protected": []
 }

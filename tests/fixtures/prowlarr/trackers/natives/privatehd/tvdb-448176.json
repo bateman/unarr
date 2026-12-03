@@ -1,0 +1,44 @@
+{
+ "current_page": 1,
+ "data": [
+  {
+   "id": 9002,
+   "url": "https://privatehd.to/torrent/9002-the-pitt-s01e02-1080p-max-web-dl-ddp5-1-h-264-grp",
+   "download": "https://privatehd.to/rss/download/fixture-key/9002.torrent",
+   "type": "TV-Show",
+   "info_hash": "000000000000000000000000000000000000232a",
+   "file_name": "The Pitt S01E02 1080p MAX WEB-DL DDP5.1 H.264-GRP",
+   "file_size": 2900000000,
+   "file_count": 3,
+   "seed": 50,
+   "leech": 3,
+   "completed": 7,
+   "upload_multiply": 1,
+   "download_multiply": 1,
+   "video_quality": "1080p",
+   "created_at": "2026-11-29 00:24:49",
+   "created_at_iso": "2026-11-29T00:24:49-04:00",
+   "movie_tv": {
+    "imdb": "tt31938062",
+    "tmdb": "250307",
+    "tvdb": "448176"
+   },
+   "audio": [
+    {
+     "id": 1,
+     "language": "Korean"
+    }
+   ],
+   "subtitle": [
+    {
+     "id": 2,
+     "language": "English"
+    },
+    {
+     "id": 3,
+     "language": "Italian"
+    }
+   ]
+  }
+ ]
+}

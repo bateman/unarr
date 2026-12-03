@@ -1,0 +1,48 @@
+[
+ {
+  "id": 700002,
+  "name": "Nightmare.Alley.2021.1080p.BluRay.x264-GUACAMOLE",
+  "imdb": "tt7740496",
+  "freeleech": 1,
+  "doubleup": 0,
+  "upload_date": "2026-11-29 20:20:19",
+  "download_link": "https://filelist.io/download.php?id=700002&passkey=fixture-passkey",
+  "size": 8300512414,
+  "internal": 1,
+  "moderated": 1,
+  "category": "Movies HD",
+  "seeders": 12,
+  "leechers": 2,
+  "times_completed": 21,
+  "comments": 0,
+  "files": 2,
+  "small_description": "Crime, Drama, Thriller",
+  "tv": {
+   "season": null,
+   "episode": null
+  }
+ },
+ {
+  "id": 700004,
+  "name": "Some.Romanian.Movie.2024.1080p.WEB-DL-GRP",
+  "imdb": "",
+  "freeleech": 0,
+  "doubleup": 0,
+  "upload_date": "2026-11-28 20:20:19",
+  "download_link": "https://filelist.io/download.php?id=700004&passkey=fixture-passkey",
+  "size": 4294967296,
+  "internal": 0,
+  "moderated": 1,
+  "category": "RO Dubbed",
+  "seeders": 6,
+  "leechers": 0,
+  "times_completed": 21,
+  "comments": 0,
+  "files": 2,
+  "small_description": "Comedy",
+  "tv": {
+   "season": null,
+   "episode": null
+  }
+ }
+]

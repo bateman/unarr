@@ -1,0 +1,83 @@
+{
+ "current_page": 1,
+ "data": [
+  {
+   "id": 7001,
+   "url": "https://cinemaz.to/torrent/7001-babylon-berlin-s04e01-1080p-web-dl-dd5-1-h-264-grp",
+   "download": "https://cinemaz.to/rss/download/fixture-key/7001.torrent",
+   "type": "TV-Show",
+   "info_hash": "0000000000000000000000000000000000001b59",
+   "file_name": "Babylon Berlin S04E01 1080p WEB-DL DD5.1 H.264-GRP",
+   "file_size": 3500000000,
+   "file_count": 3,
+   "seed": 18,
+   "leech": 2,
+   "completed": 7,
+   "upload_multiply": 1,
+   "download_multiply": 1,
+   "video_quality": "1080p",
+   "created_at": "2026-11-30 09:00:00",
+   "created_at_iso": "2026-11-30T09:00:00+01:00",
+   "movie_tv": {
+    "imdb": "tt4378376",
+    "tmdb": "",
+    "tvdb": "301316"
+   },
+   "audio": [
+    {
+     "id": 1,
+     "language": "Korean"
+    }
+   ],
+   "subtitle": [
+    {
+     "id": 2,
+     "language": "English"
+    },
+    {
+     "id": 3,
+     "language": "Italian"
+    }
+   ]
+  },
+  {
+   "id": 7002,
+   "url": "https://cinemaz.to/torrent/7002-anatomy-of-a-fall-2023-720p-bluray-x264-grp",
+   "download": "https://cinemaz.to/rss/download/fixture-key/7002.torrent",
+   "type": "Movie",
+   "info_hash": "0000000000000000000000000000000000001b5a",
+   "file_name": "Anatomy of a Fall 2023 720p BluRay x264-GRP",
+   "file_size": 5500000000,
+   "file_count": 3,
+   "seed": 22,
+   "leech": 0,
+   "completed": 7,
+   "upload_multiply": 1,
+   "download_multiply": 1,
+   "video_quality": "720p",
+   "created_at": "2026-11-29 09:00:00",
+   "created_at_iso": "2026-11-29T09:00:00+01:00",
+   "movie_tv": {
+    "imdb": "tt17009710",
+    "tmdb": "",
+    "tvdb": ""
+   },
+   "audio": [
+    {
+     "id": 1,
+     "language": "Korean"
+    }
+   ],
+   "subtitle": [
+    {
+     "id": 2,
+     "language": "English"
+    },
+    {
+     "id": 3,
+     "language": "Italian"
+    }
+   ]
+  }
+ ]
+}

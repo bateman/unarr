@@ -1,0 +1,62 @@
+{
+ "id": "fixture1",
+ "result": {
+  "torrents": {
+   "900002": {
+    "GroupName": "S01E02",
+    "GroupID": "50001",
+    "TorrentID": "900002",
+    "SeriesID": "77777",
+    "Series": "The Pitt",
+    "SeriesBanner": "",
+    "SeriesPoster": "",
+    "YoutubeTrailer": "",
+    "Category": "Episode",
+    "Snatched": "15",
+    "Seeders": "60",
+    "Leechers": "4",
+    "Source": "WEB-DL",
+    "Container": "MKV",
+    "Codec": "H.264",
+    "Resolution": "1080p",
+    "Origin": "Scene",
+    "ReleaseName": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+    "Size": "2147483648",
+    "Time": "1796068800",
+    "TvdbID": "448176",
+    "TvrageID": "0",
+    "ImdbID": "31938062",
+    "InfoHash": "00000000000000000000000000000000000DBBA2",
+    "DownloadURL": "https://broadcasthe.net/torrents.php?action=download&id=900002&authkey=fixture&torrent_pass=fixture-pass"
+   },
+   "100002": {
+    "GroupName": "S01E02",
+    "GroupID": "50001",
+    "TorrentID": "100002",
+    "SeriesID": "77777",
+    "Series": "The Pitt",
+    "SeriesBanner": "",
+    "SeriesPoster": "",
+    "YoutubeTrailer": "",
+    "Category": "Episode",
+    "Snatched": "15",
+    "Seeders": "20",
+    "Leechers": "1",
+    "Source": "WEB-DL",
+    "Container": "MKV",
+    "Codec": "H.264",
+    "Resolution": "720p",
+    "Origin": "P2P",
+    "ReleaseName": "The.Pitt.S01E02.720p.WEB.H264-GRP",
+    "Size": "1073741824",
+    "Time": "1796072400",
+    "TvdbID": "448176",
+    "TvrageID": "0",
+    "ImdbID": "31938062",
+    "InfoHash": "00000000000000000000000000000000000186A2",
+    "DownloadURL": "https://broadcasthe.net/torrents.php?action=download&id=100002&authkey=fixture&torrent_pass=fixture-pass"
+   }
+  },
+  "results": "2"
+ }
+}
