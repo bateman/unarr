@@ -1,5 +1,79 @@
 {
- "_comment": "The mock trackers of the hdtorrents family of native indexers (../README.md): none yet.",
- "routes": [],
+ "_comment": "The mock trackers of the hdtorrents family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "hdts.ru",
+   "method": "POST",
+   "path": "/login.php",
+   "form": {
+    "uid": "fixture",
+    "pwd": "fixture"
+   },
+   "file": "natives/hdtorrents/login-ok.html",
+   "contentType": "text/html; charset=utf-8",
+   "setCookies": [
+    "uid=99; path=/",
+    "pass=fixture-hdt; path=/"
+   ]
+  },
+  {
+   "host": "hdts.ru",
+   "method": "POST",
+   "path": "/login.php",
+   "file": "natives/hdtorrents/login-failed.html",
+   "contentType": "text/html; charset=utf-8"
+  },
+  {
+   "host": "hdts.ru",
+   "path": "/torrents.php",
+   "query": {
+    "search": "tt7740496 Nightmare Alley"
+   },
+   "cookies": {
+    "uid": "99",
+    "pass": "fixture-hdt"
+   },
+   "file": "natives/hdtorrents/movie.html",
+   "contentType": "text/html; charset=utf-8"
+  },
+  {
+   "host": "hdts.ru",
+   "path": "/torrents.php",
+   "query": {
+    "search": "The Pitt S01E02"
+   },
+   "cookies": {
+    "uid": "99",
+    "pass": "fixture-hdt"
+   },
+   "file": "natives/hdtorrents/tv.html",
+   "contentType": "text/html; charset=utf-8"
+  },
+  {
+   "host": "hdts.ru",
+   "path": "/torrents.php",
+   "cookies": {
+    "uid": "99",
+    "pass": "fixture-hdt"
+   },
+   "file": "natives/hdtorrents/browse.html",
+   "contentType": "text/html; charset=utf-8"
+  },
+  {
+   "host": "hdts.ru",
+   "path": "/torrents.php",
+   "file": "natives/hdtorrents/unauthorized.html",
+   "contentType": "text/html; charset=utf-8"
+  },
+  {
+   "host": "hdts.ru",
+   "path": "/download.php",
+   "cookies": {
+    "uid": "99",
+    "pass": "fixture-hdt"
+   },
+   "torrent": true
+  }
+ ],
  "protected": []
 }

@@ -162,6 +162,8 @@ fn readable(name: &str, body: &Value) -> Value {
 /// The goldens of the trackers whose pages give relative dates.
 const RELATIVE_DATES: &[&str] = &[
     "-lime",
+    "-pretome",
+    "-pixelhd",
     "-torrentdownload",
     "-kickass",
     "-eztv",

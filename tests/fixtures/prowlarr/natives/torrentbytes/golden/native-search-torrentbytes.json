@@ -1,0 +1,145 @@
+{
+  "body": [
+    {
+      "age": 2,
+      "ageHours": 60.772461572611114,
+      "ageMinutes": 3646.3476948433336,
+      "categories": [
+        {
+          "id": 5040,
+          "name": "TV/HD",
+          "subCategories": []
+        },
+        {
+          "id": 100038,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/861/download?apikey=0123456789abcdef0123456789abcdef&link=ZmNvTHNvSDlqSlBRNlRqSXUvMUp5OXB1WFJGLzZOMVZQMUVRNnBOVFhiaHZiTGtoaFArcE5MaS9zK05VR1kwOWlWaWVjaThvNTMxczdxRVhpS052TWkwYUNGbnhIR3BrcXgwRHNmZ0h4ZWFIRDV5dDJac2t1bkpQT0FkajN0LzIrekVrQk85NWFKWnpua29DblFiU3lrdEZ0RHBuOHZYWWl0YkR5VWlHdE5vPQ&file=The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+      "fileName": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab.torrent",
+      "files": 3,
+      "grabs": 12,
+      "guid": "https://www.torrentbytes.net/details.php?id=1001&hit=1",
+      "imdbId": 0,
+      "indexer": "Torrent Bytes",
+      "indexerFlags": [],
+      "indexerId": 861,
+      "infoUrl": "https://www.torrentbytes.net/details.php?id=1001&hit=1",
+      "leechers": 2,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T18:00:00Z",
+      "seeders": 25,
+      "size": 2147483648,
+      "sortTitle": "pitt s01e02 1080p web h264 successfulcrab",
+      "title": "The.Pitt.S01E02.1080p.WEB.H264-SuccessfulCrab",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 2,
+      "ageHours": 66.77246361194445,
+      "ageMinutes": 4006.3478167216667,
+      "categories": [
+        {
+          "id": 2045,
+          "name": "Movies/UHD",
+          "subCategories": []
+        },
+        {
+          "id": 100049,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/861/download?apikey=0123456789abcdef0123456789abcdef&link=ZE5zT3ZoRlp6aUVZOUVYUnJqUktvY3EyUnBCMlJ1c0tVZ2FPcG9Tc3ZvbnNVK0NZM1crUjY3M0NkQm9PSUQvdWkvZnQ2L081Z05BMXJIbTg3UmxMcHhrNlVUSThCQ3pSRjF2WTNUbEdlUWszZmRzMzZWL2xraGF6c2JWdVdnTVBzWVlJZEk3RmxCMjdYUXVWZHhjZUhheHcvbDR5Sm9EZVJxVnFjRTJPZ1RsUDd4OUNUYks1ZDdwQVIzR0ZSMmNV&file=Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS",
+      "fileName": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS.torrent",
+      "files": 1,
+      "guid": "https://www.torrentbytes.net/details.php?id=1002&hit=1",
+      "imdbId": 0,
+      "indexer": "Torrent Bytes",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 861,
+      "infoUrl": "https://www.torrentbytes.net/details.php?id=1002&hit=1",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T12:00:00Z",
+      "seeders": 9,
+      "size": 26843545600,
+      "sortTitle": "nightmare alley 2021 2160p uhd bluray x265 b0mbardiers",
+      "title": "Nightmare.Alley.2021.2160p.UHD.BluRay.x265-B0MBARDiERS",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 94.27246362480555,
+      "ageMinutes": 5656.347817488333,
+      "categories": [
+        {
+          "id": 3040,
+          "name": "Audio/Lossless",
+          "subCategories": []
+        },
+        {
+          "id": 100048,
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/861/download?apikey=0123456789abcdef0123456789abcdef&link=VnUyVHgrUWJ2dTR0dkFjWHBTbTZjV3BmUTRWYzhmYjhqNGsxMko2dmh3N2UrU2EyOFNQZUlGUHZVQm82Rkl3QTIvQ241WldjdTVsOUwxbUJrMUlZNi9XTG42KzEyYkQvMlRQMzRnSU9GVEFrOUdlNmRhYXhlMFlHZUJxMFUwekhQdlRwbk0vTEpJSDhVRUNqSDUvRXB4c2RYSjUrckJoY3pSZ3IvSkZwQnc0PQ&file=Daft.Punk-Random.Access.Memories-2013-FLAC",
+      "fileName": "Daft.Punk-Random.Access.Memories-2013-FLAC.torrent",
+      "files": 14,
+      "grabs": 4,
+      "guid": "https://www.torrentbytes.net/details.php?id=1003&hit=1",
+      "imdbId": 0,
+      "indexer": "Torrent Bytes",
+      "indexerFlags": [],
+      "indexerId": 861,
+      "infoUrl": "https://www.torrentbytes.net/details.php?id=1003&hit=1",
+      "leechers": 1,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T08:30:00Z",
+      "seeders": 3,
+      "size": 536870912,
+      "sortTitle": "daft punk random access memories 2013 flac",
+      "title": "Daft.Punk-Random.Access.Memories-2013-FLAC",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 4,
+      "ageHours": 118.27246363166667,
+      "ageMinutes": 7096.3478179016665,
+      "categories": [],
+      "downloadUrl": "http://127.0.0.1:9696/861/download?apikey=0123456789abcdef0123456789abcdef&link=cDRvQm1uSXB4Y1BqSElsSjlENSs3VVpDQjROVWNUMUlOSzVCN1FydkRzY3NjUnUvV1Y1VERKcE45NkJ0S3pjRlFKanBZdTdIdUdoMzRnVTJEd2JtZ0RrNXFkOEgyWlNJYVNFTVhhU1pOVnkzVGN2QVZ3RGF6V2VKZXg3OWJjOUxMREZwd2t4Nm9LQVBFZzJkOWZ3V0hBPT0&file=Uncategorised.Release-GRP",
+      "fileName": "Uncategorised.Release-GRP.torrent",
+      "files": 1,
+      "grabs": 0,
+      "guid": "https://www.torrentbytes.net/details.php?id=1004&hit=1",
+      "imdbId": 0,
+      "indexer": "Torrent Bytes",
+      "indexerFlags": [],
+      "indexerId": 861,
+      "infoUrl": "https://www.torrentbytes.net/details.php?id=1004&hit=1",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-28T08:30:00Z",
+      "seeders": 1,
+      "size": 1048576,
+      "sortTitle": "uncategorised release grp",
+      "title": "Uncategorised.Release-GRP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ],
+  "recordedAt": "2026-12-03T06:46:20Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=&type=search&indexerIds=861&limit=100&offset=0"
+  },
+  "status": 200
+}
