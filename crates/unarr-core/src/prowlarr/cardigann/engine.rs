@@ -1856,16 +1856,7 @@ fn cast(from: &str, to: &str) -> EngineError {
 
 /// `WebUtility.HtmlDecode`.
 pub fn html_decode(text: &str) -> String {
-    if !text.contains('&') {
-        return text.to_string();
-    }
-    // Entities through the HTML parser: a text node of a fragment.
-    let doc = Document::parse_html(&format!(
-        "<html><body><p>{}</p></body></html>",
-        text.replace('<', "&lt;")
-    ));
-    let body = doc.document_element().unwrap_or(doc.root());
-    doc.text_content(body)
+    crate::indexers::rss::html_decode(text)
 }
 
 /// `WebUtility.HtmlEncode`.
@@ -1913,6 +1904,9 @@ mod tests {
     #[test]
     fn html_entities() {
         assert_eq!(html_decode("a &amp; b &#39;c&#39; &lt;d&gt;"), "a & b 'c' <d>");
+        // As `WebUtility.HtmlDecode`: an entity without its `;` stays, the
+        // HTML 4 names are known.
+        assert_eq!(html_decode("Tom &amp Jerry &eacute;&Omega;&euro;&bogus;"), "Tom &amp Jerry éΩ€&bogus;");
         assert_eq!(html_encode("a & <b> é"), "a &amp; &lt;b&gt; &#233;");
     }
 }
