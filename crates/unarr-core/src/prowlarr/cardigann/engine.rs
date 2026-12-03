@@ -404,9 +404,7 @@ impl Engine {
                     let current = text(&data)?;
                     let got = re
                         .captures(&current)
-                        .ok()
-                        .flatten()
-                        .and_then(|c| c.get(1).map(|m| m.as_str().to_string()))
+                        .and_then(|c| c.numbered(1).map(str::to_string))
                         .unwrap_or_default();
                     data = Some(got);
                 }

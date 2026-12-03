@@ -7,9 +7,12 @@
 //! is an error.
 
 use std::collections::HashMap;
-use std::sync::LazyLock;
+use std::sync::{Arc, LazyLock, Mutex, OnceLock};
 
 use fancy_regex::{Captures, Regex};
+
+use crate::parser::netregex::{NetCaptures, NetRegex};
+use crate::sync::Recover;
 
 /// A template variable's value, as the original's dictionary holds it.
 #[derive(Debug, Clone, PartialEq)]
@@ -98,21 +101,16 @@ fn named<'t>(c: &Captures<'t, str>, name: &str) -> &'t str {
 }
 
 /// .NET's `Regex.Replace` with a replacement pattern (`$1`, `${name}`,
-/// `$$`).
-pub fn regex_replace(re: &Regex, input: &str, replacement: &str) -> String {
-    let mut out = String::new();
-    let mut last = 0;
-    for caps in re.captures_iter(input).filter_map(Result::ok) {
-        let whole = caps.get(0).expect("group 0");
-        out.push_str(&input[last..whole.start()]);
-        expand(&caps, replacement, &mut out);
-        last = whole.end();
-    }
-    out.push_str(&input[last..]);
-    out
+/// `$$`, `$&`), groups numbered the .NET way (unnamed ones first).
+pub fn regex_replace(re: &NetRegex, input: &str, replacement: &str) -> String {
+    re.replace_all_with(input, |caps| {
+        let mut out = String::new();
+        expand(caps, replacement, &mut out);
+        out
+    })
 }
 
-fn expand(caps: &Captures<'_, str>, replacement: &str, out: &mut String) {
+fn expand(caps: &NetCaptures<'_, '_>, replacement: &str, out: &mut String) {
     let bytes = replacement.as_bytes();
     let mut i = 0;
     while i < bytes.len() {
@@ -132,8 +130,8 @@ fn expand(caps: &Captures<'_, str>, replacement: &str, out: &mut String) {
                 let mut end = j;
                 while end > i + 1 {
                     let n: usize = replacement[i + 1..end].parse().unwrap_or(usize::MAX);
-                    if n < caps.len() {
-                        out.push_str(caps.get(n).map_or("", |m| m.as_str()));
+                    if n < caps.group_count() {
+                        out.push_str(caps.numbered(n).unwrap_or(""));
                         i = end;
                         break;
                     }
@@ -149,9 +147,9 @@ fn expand(caps: &Captures<'_, str>, replacement: &str, out: &mut String) {
                 if let Some(close) = replacement[i + 2..].find('}') {
                     let name = &replacement[i + 2..i + 2 + close];
                     let found = match name.parse::<usize>() {
-                        Ok(n) if n < caps.len() => Some(caps.get(n).map_or("", |m| m.as_str())),
+                        Ok(n) if n < caps.group_count() => Some(caps.numbered(n).unwrap_or("")),
                         Ok(_) => None,
-                        Err(_) => caps.name(name).map(|m| m.as_str()),
+                        Err(_) => caps.has_group(name).then(|| caps.value(name).unwrap_or("")),
                     };
                     if let Some(v) = found {
                         out.push_str(v);
@@ -161,7 +159,7 @@ fn expand(caps: &Captures<'_, str>, replacement: &str, out: &mut String) {
                 }
             }
             if next == b'&' {
-                out.push_str(caps.get(0).map_or("", |m| m.as_str()));
+                out.push_str(caps.whole());
                 i += 2;
                 continue;
             }
@@ -277,8 +275,26 @@ pub fn translate_dotnet(pattern: &str) -> String {
 }
 
 /// .NET regexes the definitions write, compiled with fancy-regex.
-pub fn dotnet_regex(pattern: &str) -> Result<Regex, String> {
-    Regex::new(&translate_dotnet(pattern)).map_err(|e| format!("Invalid pattern '{pattern}': {e}"))
+pub fn dotnet_regex(pattern: &str) -> Result<Arc<NetRegex>, String> {
+    // The definitions' patterns are a few thousand texts, each matched
+    // against every row: compiled once (the original's `Regex` cache).
+    static CACHE: OnceLock<Mutex<HashMap<String, Arc<NetRegex>>>> = OnceLock::new();
+    let cache = CACHE.get_or_init(Default::default);
+    if let Some(re) = cache.lock().recover().get(pattern) {
+        return Ok(re.clone());
+    }
+    let translated = translate_dotnet(pattern);
+    let re = Arc::new(
+        NetRegex::new(&translated, false)
+            .or_else(|_| NetRegex::verbatim(&translated))
+            .map_err(|e| format!("Invalid pattern '{pattern}': {e}"))?,
+    );
+    let mut held = cache.lock().recover();
+    if held.len() >= 4096 {
+        held.clear();
+    }
+    held.insert(pattern.to_string(), re.clone());
+    Ok(re)
 }
 
 /// `ApplyGoTemplateText(template, variables, modifier)`.
@@ -536,8 +552,8 @@ mod tests {
     fn dotnet_classes() {
         let re = dotnet_regex(r##"[\[!"#$%&'()*+,\-.\/:;<=>?@[\]^_`{|}~]"##).unwrap();
         assert_eq!(regex_replace(&re, "a[b]c-d", " "), "a b c d");
-        assert!(dotnet_regex("[a&&b]").unwrap().is_match("&").unwrap());
-        assert!(dotnet_regex("[]a]").unwrap().is_match("]").unwrap());
+        assert!(dotnet_regex("[a&&b]").unwrap().is_match("&"));
+        assert!(dotnet_regex("[]a]").unwrap().is_match("]"));
         let re = dotnet_regex(r"T[\s-_]?(\d)").unwrap();
         assert_eq!(regex_replace(&re, "T-1 T_2 T 3", "$1"), "1 2 3");
     }
@@ -546,10 +562,20 @@ mod tests {
     fn dotnet_blocks() {
         let re = dotnet_regex(r"([\p{IsCJKUnifiedIdeographs}\W]+)").unwrap();
         assert_eq!(regex_replace(&re, "a 中文 b", "."), "a.b");
-        assert!(dotnet_regex(r"\p{IsCyrillic}+")
-            .unwrap()
-            .is_match("Привет")
-            .unwrap());
+        assert!(dotnet_regex(r"\p{IsCyrillic}+").unwrap().is_match("Привет"));
+    }
+
+    #[test]
+    fn groups_are_numbered_the_dotnet_way() {
+        // Unnamed groups first: `$1` is `(\d+)`, not the named year.
+        let re = dotnet_regex(r"(?<y>\d{4})-(\d+)").unwrap();
+        assert_eq!(regex_replace(&re, "2026-12", "$1/${y}"), "12/2026");
+        assert_eq!(regex_replace(&re, "2026-12", "$2|${z}|$&"), "2026|${z}|2026-12");
+        // A balancing group, which only the pattern as written carries.
+        let balanced = dotnet_regex(r"\(((?>[^()]+|(?<o>)\(|(?<-o>)\))*(?(o)(?!)))\)$").unwrap();
+        assert_eq!(regex_replace(&balanced, "x (a (b) c)", "[$1]"), "x [a (b) c]");
+        // The same pattern is compiled once.
+        assert!(Arc::ptr_eq(&re, &dotnet_regex(r"(?<y>\d{4})-(\d+)").unwrap()));
     }
 
     #[test]
