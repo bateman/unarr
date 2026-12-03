@@ -266,11 +266,6 @@ pub trait Site: Send + Sync {
         Ok(Login::Done(None))
     }
 
-    /// Whether the class has a `DoLogin` of its own.
-    fn has_login(&self) -> bool {
-        false
-    }
-
     /// `GetCookies`: the stored cookies, or the settings' own.
     fn cookies(&self, stored: Option<Vec<(String, String)>>) -> Option<Vec<(String, String)>> {
         stored
@@ -326,6 +321,12 @@ pub trait Site: Send + Sync {
     /// the criteria's (Headphones' `SearchType = "search"`); `None` keeps it.
     fn search_type(&self, _criteria: &Criteria, _caps: &Capabilities) -> Option<String> {
         None
+    }
+
+    /// Whether a download refused with 401 logs in and downloads once more
+    /// (AnimeZ's `Download`).
+    fn relogin_on_unauthorized_download(&self) -> bool {
+        false
     }
 
     /// `CleanupReleases` past the base's.

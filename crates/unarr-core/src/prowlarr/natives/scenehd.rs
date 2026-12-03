@@ -128,12 +128,7 @@ impl Site for SceneHd {
             let id = util::int(item, "id");
             let details = format!("{}details.php?id={id}", self.base_url);
             let added = util::text(item, "added").unwrap_or_default();
-            let published =
-                chrono::NaiveDateTime::parse_from_str(&added, "%Y-%m-%d %H:%M:%S").map_err(|_| {
-                    ParseError::Other(format!(
-                        "String '{added}' was not recognized as a valid DateTime."
-                    ))
-                })?;
+            let published = util::parse_exact(&added, "yyyy-MM-dd HH:mm:ss")?;
             let seeders = util::int(item, "seeders");
             let mut rel = Release::new(Protocol::Torrent);
             rel.title = util::text(item, "name");
@@ -146,7 +141,7 @@ impl Site for SceneHd {
             rel.categories = caps
                 .categories
                 .map_tracker_to_newznab(&util::text(item, "category").unwrap_or_default());
-            rel.publish_date = Some(published.and_utc());
+            rel.publish_date = Some(published);
             rel.size = Some(util::int(item, "size"));
             rel.grabs = Some(util::int(item, "times_completed") as i32);
             rel.files = Some(util::int(item, "numfiles") as i32);

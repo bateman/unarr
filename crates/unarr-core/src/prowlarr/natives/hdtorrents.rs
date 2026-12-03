@@ -3,8 +3,8 @@
 
 use serde_json::Value;
 
+use super::html;
 use super::html::Page;
-use super::torrentbytes::{absolute, bytes, child, must, parse_exact};
 use super::util::{self, Nvc, ACCEPT_HTML};
 use super::{map_all, params, Chain, Login, LoginState, ParseError, Side, Site, Spec};
 use crate::prowlarr::caps::Capabilities;
@@ -148,7 +148,7 @@ impl Site for HdTorrents {
         let page = Page::parse(&r.content());
         let rank = match page.q(page.root(), "table.navus tr") {
             Some(info) => Some(
-                page.text(child(&page, info, 1)?)
+                page.text(html::child(&page, info, 1)?)
                     .replace("Rank:", "")
                     .trim()
                     .to_string(),
@@ -166,10 +166,10 @@ impl Site for HdTorrents {
             .skip(1)
         {
             let cells = page.children(row);
-            let cell = |i: usize| child(&page, row, i);
-            let main = must(&page, cell(2)?, "a")?;
+            let cell = |i: usize| html::child(&page, row, i);
+            let main = html::must(&page, cell(2)?, "a")?;
             let title = page.text(main);
-            let details = absolute(&format!(
+            let details = util::absolute(&format!(
                 "{}{}",
                 self.base_url,
                 page.attr(main, "href").unwrap_or_default()
@@ -184,13 +184,13 @@ impl Site for HdTorrents {
                     ParseError::Other("Object reference not set to an instance of an object.".into())
                 })
             };
-            let link = absolute(&format!(
+            let link = util::absolute(&format!(
                 "{}{}",
                 self.base_url,
                 page.attr(first(cell(4)?)?, "href").unwrap_or_default()
             ))?;
             let description = page.q_text(cell(2)?, "span").map(|t| t.trim().to_string());
-            let size = bytes(&page.text(cell(7)?))?;
+            let size = util::get_bytes(&page.text(cell(7)?))?;
             let date_holder = first(cell(6)?)?;
             let date: Vec<&str> = page
                 .doc
@@ -199,7 +199,7 @@ impl Site for HdTorrents {
                 .map(|a| a.name.as_str())
                 .take(4)
                 .collect();
-            let published = parse_exact(&date.join(" "), "dd MMM yyyy HH:mm:ss")?;
+            let published = util::parse_exact(&date.join(" "), "dd MMM yyyy HH:mm:ss")?;
             let category_link = page
                 .attr(first(first(row)?)?, "href")
                 .ok_or_else(|| ParseError::Other("Value cannot be null. (Parameter 'url')".into()))?;
@@ -270,10 +270,6 @@ impl Site for HdTorrents {
         r.content().contains("Error:You're not authorized")
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         let login_url = format!("{}login.php", self.base_url);
         match state.answers {
@@ -283,7 +279,6 @@ impl Site for HdTorrents {
                     ("uid".into(), self.username.clone()),
                     ("pwd".into(), self.password.clone()),
                 ]);
-                r.set_header("Content-Type", Some("application/x-www-form-urlencoded"));
                 r.set_header("Referer", Some(&login_url));
                 Ok(Login::Send {
                     request: r,

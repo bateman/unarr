@@ -142,21 +142,7 @@ impl Nebulance {
         if !query.trim().is_empty() {
             p.set("release", &query);
         }
-        let show_date = match (c.season, c.episode.as_deref().filter(|e| !e.trim().is_empty())) {
-            (Some(season), Some(ep)) => {
-                chrono::NaiveDate::parse_from_str(&format!("{season} {ep}"), "%Y %m/%d")
-                    .ok()
-                    .filter(|_| {
-                        // `yyyy MM/dd`: exactly four, two and two digits.
-                        let b = ep.as_bytes();
-                        season.to_string().len() == 4
-                            && b.len() == 5
-                            && b[2] == b'/'
-                            && b.iter().enumerate().all(|(i, ch)| i == 2 || ch.is_ascii_digit())
-                    })
-            }
-            _ => None,
-        };
+        let show_date = util::daily_date(c);
         if let Some(date) = show_date {
             if !query.trim().is_empty() {
                 p.set("name", &query);

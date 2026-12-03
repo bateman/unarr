@@ -1,7 +1,6 @@
 //! Anidex (`Definitions/Anidex.cs`): a public anime tracker scraped from
 //! its search page.
 
-use chrono::{NaiveDateTime, TimeZone, Utc};
 use serde_json::Value;
 
 use super::html::Page;
@@ -158,13 +157,7 @@ impl Site for Anidex {
                 .q(row, "td:nth-child(8)")
                 .and_then(|n| page.attr(n, "title"))
                 .ok_or_else(null)?;
-            let published =
-                NaiveDateTime::parse_from_str(added.trim(), "%Y-%m-%d %H:%M:%S UTC").map_err(|_| {
-                    other(format!(
-                        "String '{}' was not recognized as a valid DateTime.",
-                        added.trim()
-                    ))
-                })?;
+            let published = util::parse_exact(added.trim(), "yyyy-MM-dd HH:mm:ss UTC")?;
             let mut release = Release::new(Protocol::Torrent);
             release.guid = Some(info.clone());
             release.info_url = Some(info);
@@ -173,7 +166,7 @@ impl Site for Anidex {
             release.categories = caps.categories.map_tracker_to_newznab(&cat);
             release.size = Some(parseutil::get_bytes(text("td:nth-child(7)").trim()).map_err(other)?);
             release.grabs = Some(parseutil::coerce_int(&text("td:nth-child(11)")).map_err(other)?);
-            release.publish_date = Some(Utc.from_utc_datetime(&published));
+            release.publish_date = Some(published);
             release.torrent = Some(Torrent {
                 magnet_url: attr("a[href^=\"magnet:?\"]", "href"),
                 seeders: Some(seeders),

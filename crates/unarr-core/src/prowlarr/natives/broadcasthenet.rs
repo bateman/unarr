@@ -184,7 +184,7 @@ impl Site for BroadcastheNet {
                     q.category = Some("Episode".into());
                     q.name = Some(format!("S{s:02}E%"));
                     chain.add(self.request(&q, results, offset));
-                } else if let Some(date) = super::filelist::daily_date(c) {
+                } else if let Some(date) = super::util::daily_date(c) {
                     q.name = Some(format!("{}%", date.format("%Y.%m.%d")));
                     q.category = Some("Episode".into());
                     chain.add(self.request(&q, results, offset));

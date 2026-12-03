@@ -3,15 +3,14 @@
 //! the HTML scrapers of this file's neighbours share (dates and numbers
 //! as `ParseUtil` and `DateTime.ParseExact` read them).
 
-use chrono::{DateTime, TimeZone, Utc};
 use serde_json::Value;
 
-use super::html::{NodeId, Page};
+use super::html;
+use super::html::Page;
 use super::util::{self, Nvc, ACCEPT_HTML};
 use super::{map_all, params, Chain, Login, LoginState, ParseError, Side, Site, Spec};
 use crate::prowlarr::caps::Capabilities;
-use crate::prowlarr::cardigann::http::{encoding_for, Method, Request, Response};
-use crate::prowlarr::cardigann::{dates, dates_now, parseutil};
+use crate::prowlarr::cardigann::http::{encoding_for, Response};
 use crate::prowlarr::release::{Protocol, Release, Torrent};
 use crate::prowlarr::search::{Criteria, Kind};
 
@@ -19,70 +18,6 @@ static SPEC: std::sync::LazyLock<Spec> = std::sync::LazyLock::new(|| Spec {
     encoding: encoding_for("iso-8859-1"),
     ..Spec::torrent("TorrentBytes", &["https://www.torrentbytes.net/"])
 });
-
-// --- what the scrapers share
-
-/// `DateTime.ParseExact(text, format, InvariantCulture)`: the wall clock,
-/// kind unspecified, read as UTC; the exception's message otherwise.
-pub(super) fn parse_exact(text: &str, format: &str) -> Result<DateTime<Utc>, ParseError> {
-    dates::parse_exact(text, format, dates_now())
-        .map(|d| Utc.from_utc_datetime(&d.naive()))
-        .map_err(|e| ParseError::Other(e.to_string()))
-}
-
-/// A wall clock of kind `Local` (`SpecifyKind(.., Local)`), in UTC.
-pub(super) fn local_wall(t: DateTime<Utc>) -> DateTime<Utc> {
-    let offset = *dates_now().offset();
-    offset
-        .from_local_datetime(&t.naive_utc())
-        .single()
-        .map(|d| d.with_timezone(&Utc))
-        .unwrap_or(t)
-}
-
-/// `DateTimeUtil.FromTimeAgo(text)`, in UTC.
-pub(super) fn time_ago(text: &str) -> Result<DateTime<Utc>, ParseError> {
-    let d = dates::from_time_ago(text, dates_now()).map_err(|e| ParseError::Other(e.to_string()))?;
-    Ok(Utc.from_utc_datetime(&d.to_universal_time().naive()))
-}
-
-/// `ParseUtil.CoerceInt`.
-pub(super) fn int(text: &str) -> Result<i32, ParseError> {
-    parseutil::coerce_int(text).map_err(ParseError::Other)
-}
-
-/// `ParseUtil.GetBytes`.
-pub(super) fn bytes(text: &str) -> Result<i64, ParseError> {
-    parseutil::get_bytes(text).map_err(ParseError::Other)
-}
-
-/// A selector that has to match (`QuerySelector(..).X` throws otherwise).
-pub(super) fn must(page: &Page, scope: NodeId, selector: &str) -> Result<NodeId, ParseError> {
-    page.q(scope, selector)
-        .ok_or_else(|| ParseError::Other("Object reference not set to an instance of an object.".into()))
-}
-
-/// `Children[i]`.
-pub(super) fn child(page: &Page, id: NodeId, i: usize) -> Result<NodeId, ParseError> {
-    page.children(id).get(i).copied().ok_or_else(|| {
-        ParseError::Other("Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')".into())
-    })
-}
-
-/// `new Uri(text).AbsoluteUri`.
-pub(super) fn absolute(text: &str) -> Result<String, ParseError> {
-    reqwest::Url::parse(text)
-        .map(|u| u.to_string())
-        .map_err(|_| ParseError::Other("Invalid URI: The format of the URI could not be determined.".into()))
-}
-
-/// `InnerHtml` of an element, as its outer HTML without the tags around it.
-pub(super) fn inner_html(page: &Page, id: NodeId) -> String {
-    let outer = page.outer_html(id);
-    let start = outer.find('>').map_or(0, |i| i + 1);
-    let end = outer.rfind("</").filter(|e| *e >= start).unwrap_or(outer.len());
-    outer[start..end].to_string()
-}
 
 // --- the class
 
@@ -216,7 +151,7 @@ impl Site for TorrentBytes {
             page.root(),
             "table > tbody:has(tr > td.colhead) > tr:not(:has(td.colhead))",
         ) {
-            let link = must(&page, row, "td:nth-of-type(2) a:nth-of-type(2)")?;
+            let link = html::must(&page, row, "td:nth-of-type(2) a:nth-of-type(2)")?;
             let guid = format!("{}{}", self.base_url, page.attr(link, "href").unwrap_or_default());
             let mut title = page.attr(link, "title").unwrap_or_default();
             if title.trim().is_empty() {
@@ -242,24 +177,30 @@ impl Site for TorrentBytes {
                 let id: String = href.chars().skip(15).collect();
                 release.categories = caps.categories.map_tracker_to_newznab(&id);
             }
-            let q_link = must(&page, row, "td:nth-of-type(2) a")?;
+            let q_link = html::must(&page, row, "td:nth-of-type(2) a")?;
             release.download_url = Some(format!(
                 "{}{}",
                 self.base_url,
                 page.attr(q_link, "href").unwrap_or_default()
             ));
             let added = page
-                .text(must(&page, row, "td:nth-of-type(5)")?)
+                .text(html::must(&page, row, "td:nth-of-type(5)")?)
                 .trim()
                 .to_string();
-            release.publish_date = Some(parse_exact(&added, "yyyy-MM-ddHH:mm:ss")?);
-            release.size = Some(bytes(page.text(must(&page, row, "td:nth-of-type(7)")?).trim())?);
-            let seeders = int(page.text(must(&page, row, "td:nth-of-type(9)")?).trim())?;
-            let leechers = int(page.text(must(&page, row, "td:nth-of-type(10)")?).trim())?;
-            release.files = Some(int(&page.text(must(&page, row, "td:nth-child(3)")?))?);
-            let grabs = page.text(must(&page, row, "td:nth-child(8)")?);
+            release.publish_date = Some(util::parse_exact(&added, "yyyy-MM-ddHH:mm:ss")?);
+            release.size = Some(util::get_bytes(
+                page.text(html::must(&page, row, "td:nth-of-type(7)")?).trim(),
+            )?);
+            let seeders = util::coerce_int(page.text(html::must(&page, row, "td:nth-of-type(9)")?).trim())?;
+            let leechers = util::coerce_int(page.text(html::must(&page, row, "td:nth-of-type(10)")?).trim())?;
+            release.files = Some(util::coerce_int(&page.text(html::must(
+                &page,
+                row,
+                "td:nth-child(3)",
+            )?))?);
+            let grabs = page.text(html::must(&page, row, "td:nth-child(8)")?);
             if grabs != "----" {
-                release.grabs = Some(int(&grabs)?);
+                release.grabs = Some(util::coerce_int(&grabs)?);
             }
             let free = page
                 .q(row, "font[color=\"green\"]:contains(\"F\"):contains(\"L\")")
@@ -280,23 +221,19 @@ impl Site for TorrentBytes {
         !r.content().contains("my.php")
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         match state.answers {
             [] => {
-                let mut r = Request::new(Method::Post, self.login_url());
-                r.allow_auto_redirect = true;
-                r.encoding = SPEC.encoding;
-                r.set_form(&[
-                    ("username".into(), self.username.clone()),
-                    ("password".into(), self.password.clone()),
-                    ("returnto".into(), "/".into()),
-                    ("login".into(), "Log in!".into()),
-                ]);
-                r.set_header("Content-Type", Some("application/x-www-form-urlencoded"));
+                let mut r = util::form_post_in(
+                    SPEC.encoding,
+                    &self.login_url(),
+                    &[
+                        ("username", &self.username),
+                        ("password", &self.password),
+                        ("returnto", "/"),
+                        ("login", "Log in!"),
+                    ],
+                );
                 r.set_header("Referer", Some(&self.login_url()));
                 Ok(Login::Send {
                     request: r,

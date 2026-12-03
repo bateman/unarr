@@ -280,10 +280,6 @@ impl Site for SpeedApp {
         self.api_key().trim().is_empty() || r.status == 401
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         match state.answers {
             [] => {

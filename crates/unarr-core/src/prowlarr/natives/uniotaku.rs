@@ -7,7 +7,6 @@ use chrono::{Duration, Utc};
 use serde_json::Value;
 
 use super::html::Page;
-use super::immortalseed::{form_post, get_bytes, user_pass};
 use super::util::{self, Nvc, ACCEPT_HTML};
 use super::{map_all, params, Chain, Login, LoginState, ParseError, Side, Site, Spec};
 use crate::prowlarr::caps::Capabilities;
@@ -31,7 +30,7 @@ pub fn site(implementation: &str, settings: &Value) -> Option<Box<dyn Site>> {
     if implementation != "Uniotaku" {
         return None;
     }
-    let (username, password) = user_pass(settings);
+    let (username, password) = util::user_pass(settings);
     Some(Box::new(Uniotaku {
         base_url: super::base_url_of(&UNIOTAKU, settings),
         username,
@@ -162,7 +161,7 @@ impl Site for Uniotaku {
             rel.download_url = Some(info);
             rel.title = title;
             rel.categories = caps.categories.map_tracker_desc_to_newznab(&category);
-            rel.size = Some(get_bytes(text_cell(cell(6)))?);
+            rel.size = Some(util::bytes_of(text_cell(cell(6)))?);
             rel.grabs = int_cell(cell(5))?;
             rel.publish_date = Some(published);
             rel.torrent = Some(Torrent {
@@ -183,14 +182,10 @@ impl Site for Uniotaku {
         !has("uid") || !has("pass")
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         match state.answers {
             [] => {
-                let mut r = form_post(
+                let mut r = util::form_post(
                     &format!("{}account-login.php", self.base_url),
                     &[
                         ("username", &self.username),
@@ -199,7 +194,6 @@ impl Site for Uniotaku {
                     ],
                 );
                 r.allow_auto_redirect = false;
-                r.set_header("Content-Type", Some("application/x-www-form-urlencoded"));
                 r.set_header("Referer", Some(&self.base_url));
                 Ok(Login::Send {
                     request: r,

@@ -191,7 +191,6 @@ impl Anidub {
             "application/x-www-form-urlencoded".into(),
             form.query_string().into_bytes(),
         ));
-        r.set_header("Content-Type", Some("application/x-www-form-urlencoded"));
         Chain::single(r)
     }
 }
@@ -286,10 +285,6 @@ impl Site for Anidub {
         !r.content().contains("index.php?action=logout")
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     /// `DoLogin`: the front page for its cookies, then the form.
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         match state.answers {
@@ -310,7 +305,6 @@ impl Site for Anidub {
                     ("login_password".into(), self.password.clone()),
                     ("login".into(), "submit".into()),
                 ]);
-                r.set_header("Content-Type", Some("application/x-www-form-urlencoded"));
                 Ok(Login::Send {
                     request: r,
                     auth: true,

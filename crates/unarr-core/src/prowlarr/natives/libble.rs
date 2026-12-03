@@ -7,7 +7,6 @@ use std::time::Duration;
 use serde_json::Value;
 
 use super::html::Page;
-use super::immortalseed::{coerce_int, form_post, get_bytes, parse_exact, user_pass};
 use super::util::{self, Nvc, ACCEPT_HTML};
 use super::{map_all, params, std_cat, Chain, Login, LoginState, ParseError, Side, Site, Spec};
 use crate::prowlarr::caps::Capabilities;
@@ -34,7 +33,7 @@ pub fn site(implementation: &str, settings: &Value) -> Option<Box<dyn Site>> {
     if implementation != "Libble" {
         return None;
     }
-    let (username, password) = user_pass(settings);
+    let (username, password) = util::user_pass(settings);
     Some(Box::new(Libble {
         base_url: super::base_url_of(&LIBBLE, settings),
         username,
@@ -216,7 +215,7 @@ impl Site for Libble {
                     .map(|n| page.text(*n).trim_matches(|c| c == ' ' || c == '/').to_string())
                     .unwrap_or_default();
                 let cell = |n: u32| page.q_text(row, &format!("td:nth-child({n})"));
-                let seeders = coerce_int(cell(6))?;
+                let seeders = util::int_of(cell(6))?;
                 let mut rel = Release::new(Protocol::Torrent);
                 rel.guid = Some(info.clone());
                 rel.info_url = Some(info);
@@ -230,9 +229,9 @@ impl Site for Libble {
                 rel.album = Some(album.clone());
                 rel.categories = categories.clone();
                 rel.description = description.clone();
-                rel.size = Some(get_bytes(cell(4).map(|t| t.trim().to_string()))?);
-                rel.files = Some(coerce_int(cell(2))?);
-                rel.grabs = Some(coerce_int(cell(5))?);
+                rel.size = Some(util::bytes_of(cell(4).map(|t| t.trim().to_string()))?);
+                rel.files = Some(util::int_of(cell(2))?);
+                rel.grabs = Some(util::int_of(cell(5))?);
                 rel.genres = genres.clone();
                 rel.poster_url = poster.clone();
                 let mut down = 1.0;
@@ -258,7 +257,7 @@ impl Site for Libble {
                 }
                 rel.torrent = Some(Torrent {
                     seeders: Some(seeders),
-                    peers: Some(seeders + coerce_int(cell(7))?),
+                    peers: Some(seeders + util::int_of(cell(7))?),
                     download_volume_factor: Some(down),
                     upload_volume_factor: Some(up),
                     minimum_ratio: Some(1.0),
@@ -268,7 +267,7 @@ impl Site for Libble {
                 let exact = page
                     .q_attr(row, "td:nth-child(3) > span[title]", "title")
                     .ok_or(())
-                    .and_then(|t| parse_exact(t.trim(), "%b %d %Y, %H:%M").map_err(|_| ()));
+                    .and_then(|t| util::parse_exact(t.trim(), "MMM dd yyyy, HH:mm").map_err(|_| ()));
                 rel.publish_date = match exact {
                     Ok(d) => Some(d),
                     Err(()) => {
@@ -292,15 +291,11 @@ impl Site for Libble {
         !r.content().contains("logout.php")
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         let url = format!("{}login.php", self.base_url);
         match state.answers {
             [] => {
-                let mut r = form_post(
+                let mut r = util::form_post(
                     &url,
                     &[
                         ("username", &self.username),
@@ -310,7 +305,6 @@ impl Site for Libble {
                         ("login", "Login"),
                     ],
                 );
-                r.set_header("Content-Type", Some("application/x-www-form-urlencoded"));
                 r.set_header("Referer", Some(&url));
                 Ok(Login::Send {
                     request: r,

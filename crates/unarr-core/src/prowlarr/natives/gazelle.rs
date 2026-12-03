@@ -685,10 +685,6 @@ impl Site for Gazelle {
                 .any(|s| content.contains(s))
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         match state.answers {
             [] => {
@@ -698,7 +694,6 @@ impl Site for Gazelle {
                     ("password".into(), self.password.clone()),
                     ("keeplogged".into(), "1".into()),
                 ]);
-                r.set_header("Content-Type", Some("application/x-www-form-urlencoded"));
                 r.set_header("Referer", Some(&self.login_url()));
                 r.set_header("Accept", Some(ACCEPT_JSON));
                 Ok(Login::Send {

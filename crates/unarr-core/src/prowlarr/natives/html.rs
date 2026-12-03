@@ -3,6 +3,7 @@
 //! `QuerySelectorAll`, `TextContent`, `GetAttribute`, on the DOM and
 //! selectors ported for the Cardigann engine (`cardigann::dom`, `css`).
 
+use super::ParseError;
 use crate::prowlarr::cardigann::css;
 pub use crate::prowlarr::cardigann::dom::{Document, NodeId};
 
@@ -69,29 +70,34 @@ impl Page {
         self.doc.next_element_sibling(id)
     }
 
-    pub fn previous(&self, id: NodeId) -> Option<NodeId> {
-        self.doc.previous_element_sibling(id)
-    }
-
-    /// `ClassList.Contains(name)`.
-    pub fn has_class(&self, id: NodeId, name: &str) -> bool {
-        self.attr(id, "class")
-            .is_some_and(|c| c.split_ascii_whitespace().any(|x| x == name))
-    }
-
-    /// `Matches(selector)`.
-    pub fn matches(&self, id: NodeId, selector: &str) -> bool {
-        css::Selector::parse(selector).is_ok_and(|sel| css::matches(&self.doc, id, &sel))
-    }
-
     /// `OuterHtml`.
     pub fn outer_html(&self, id: NodeId) -> String {
         self.doc.outer_html(id)
     }
+}
 
-    pub fn local_name(&self, id: NodeId) -> String {
-        self.doc.local_name(id).to_string()
-    }
+/// A selector that has to match (`QuerySelector(..).X` throws otherwise).
+pub fn must(page: &Page, scope: NodeId, selector: &str) -> Result<NodeId, ParseError> {
+    page.q(scope, selector)
+        .ok_or_else(|| ParseError::Other("Object reference not set to an instance of an object.".into()))
+}
+
+/// `Children[i]`.
+pub fn child(page: &Page, id: NodeId, i: usize) -> Result<NodeId, ParseError> {
+    page.children(id).get(i).copied().ok_or_else(|| {
+        ParseError::Other(
+            "Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')"
+                .into(),
+        )
+    })
+}
+
+/// `InnerHtml` of an element, as its outer HTML without the tags around it.
+pub fn inner_html(page: &Page, id: NodeId) -> String {
+    let outer = page.outer_html(id);
+    let start = outer.find('>').map_or(0, |i| i + 1);
+    let end = outer.rfind("</").filter(|e| *e >= start).unwrap_or(outer.len());
+    outer[start..end].to_string()
 }
 
 #[cfg(test)]
@@ -110,7 +116,6 @@ mod tests {
             Some("/d?id=1")
         );
         assert_eq!(p.q_text(rows[0], "td:nth-of-type(2)").as_deref(), Some("2 GB"));
-        assert!(p.has_class(rows[0], "x"));
         assert_eq!(p.children(rows[0]).len(), 2);
     }
 }

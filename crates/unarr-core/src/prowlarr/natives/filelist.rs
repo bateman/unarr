@@ -43,23 +43,6 @@ pub fn site(implementation: &str, settings: &Value) -> Option<Box<dyn Site>> {
     }))
 }
 
-/// `DateTime.TryParseExact($"{Season} {Episode}", "yyyy MM/dd")`: the
-/// date of a daily episode.
-pub fn daily_date(c: &Criteria) -> Option<chrono::NaiveDate> {
-    let season = c.season?;
-    let episode = c.episode.as_deref()?;
-    let year = season.to_string();
-    let (m, d) = episode.split_once('/')?;
-    if year.len() != 4
-        || m.len() != 2
-        || d.len() != 2
-        || !(m.bytes().chain(d.bytes()).all(|b| b.is_ascii_digit()))
-    {
-        return None;
-    }
-    chrono::NaiveDate::from_ymd_opt(season, m.parse().ok()?, d.parse().ok()?)
-}
-
 impl FileList {
     /// `GetPagedRequests`.
     fn request(&self, c: &Criteria, caps: &Capabilities, mut p: Nvc) -> Chain {
@@ -168,7 +151,7 @@ impl Site for FileList {
                 if util::is_set(&c.imdb_id) || util::is_set(&c.search_term) {
                     p.set("action", "search-torrents");
                     let mut query = util::sanitized(c.search_term.as_deref()).trim().to_string();
-                    if let Some(date) = daily_date(c) {
+                    if let Some(date) = util::daily_date(c) {
                         if util::is_set(&c.imdb_id) {
                             return Chain::default();
                         }

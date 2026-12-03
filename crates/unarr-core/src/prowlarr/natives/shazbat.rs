@@ -282,10 +282,6 @@ impl Site for Shazbat {
             || (content.contains("fullredirect") && content.contains("login"))
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     /// `ShazbatSettingsValidator`: a user name and a password, and a show
     /// pages limit from 1 to 5 when one is set.
     fn settings_valid(&self) -> bool {
@@ -306,7 +302,6 @@ impl Site for Shazbat {
                     ("username".into(), self.username.clone()),
                     ("password".into(), self.password.clone()),
                 ]);
-                r.set_header("Content-Type", Some("application/x-www-form-urlencoded"));
                 r.set_header("Referer", Some(&self.login_url()));
                 Ok(Login::Send {
                     request: r,

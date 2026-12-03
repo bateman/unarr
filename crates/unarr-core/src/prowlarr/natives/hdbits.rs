@@ -295,7 +295,7 @@ impl Site for HdBits {
                 }
                 if tvdb != 0 {
                     q.tvdb = Some(tvdb);
-                    match super::filelist::daily_date(c) {
+                    match super::util::daily_date(c) {
                         Some(d) => q.search = Some(d.format("%Y-%m-%d").to_string()),
                         None => {
                             q.season = c.season;

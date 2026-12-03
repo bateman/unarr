@@ -30,6 +30,14 @@ struct Rule {
     only: Option<Personality>,
 }
 
+/// A rule of Prowlarr's alone.
+fn prowlarr(needs: &'static [&'static str], pattern: &str) -> Rule {
+    Rule {
+        only: Some(Personality::Prowlarr),
+        ..rule(needs, pattern)
+    }
+}
+
 fn rule(needs: &'static [&'static str], pattern: &str) -> Rule {
     Rule {
         needs,
@@ -156,6 +164,39 @@ static RULES: LazyLock<Vec<Rule>> = LazyLock::new(|| {
                 r"(?i)api/v[0-9]/notification/radarr/(?<secret>[\w-]+)",
             )
         },
+        // Prowlarr's own (`CleanseLogMessage` at its pin): the URL rule
+        // with its wider list of names, the keys some native indexers put
+        // in a path, and the keys of their answers. Prowlarr's lines, and
+        // the process's own, which in one process with Prowlarr carry its
+        // indexers' requests.
+        prowlarr(
+            &["=", "\\u0026"],
+            r#"(?im)(?<=[?&: ;]|\\u0026)(apikey|api_key|(?:(?:access|api)[-_]?)?token|pass(?:key|wd)?|auth|authkey|rsskey|user|u?id|api|[a-z_]*apikey|account|pid|pwd)=(?<secret>[^&="]+?)(?=[ "&=]|\\u0026|$)"#,
+        ),
+        prowlarr(
+            &["beyond-hd"],
+            r"(?i)beyond-hd\.[a-z]+/api/torrents/(?<secret>[^&=][a-z0-9]+)",
+        ),
+        prowlarr(
+            &["beyond-hd"],
+            r"(?i)beyond-hd\.[a-z]+/torrent/download/[\w\d-]+[.]\d+[.](?<secret>[a-z0-9]+)",
+        ),
+        prowlarr(
+            &["sharewood"],
+            r"(?i)(?:sharewood)\.[a-z]{2,3}/api/(?<secret>[a-z0-9]{16,})/",
+        ),
+        prowlarr(
+            &["/rss/download/"],
+            r"(?i)(?:avistaz|exoticaz|cinemaz|privatehd)\.[a-z]{2,3}/rss/download/(?<secret>[^&=]+?)/(?<secret2>[^&=]+?)\.torrent",
+        ),
+        prowlarr(
+            &["animebytes"],
+            r#"(?i)(?:animebytes)\.[a-z]{2,3}/torrent/[0-9]+/download/(?<secret>[^&=]+?)["]"#,
+        ),
+        prowlarr(
+            &["info_hash", "token", "key"],
+            r#"(?i)"(info_hash|token|((pass|rss)[- _]?key))":"(?<secret>[^&=]+?)""#,
+        ),
         // Discord
         rule(
             &["/api/webhooks/"],
@@ -270,7 +311,15 @@ pub fn cleanse_for(personality: Option<Personality>, message: &str) -> Cow<'_, s
     let lower = message.to_ascii_lowercase();
     let mut text = Cow::Borrowed(message);
     for rule in RULES.iter() {
-        if rule.only.is_some() && rule.only != personality {
+        let applies = match rule.only {
+            None => true,
+            // The process's own lines carry the indexers' requests too.
+            Some(Personality::Prowlarr) => {
+                personality.is_none() || personality == Some(Personality::Prowlarr)
+            }
+            Some(only) => personality == Some(only),
+        };
+        if !applies {
             continue;
         }
         if !rule.needs.iter().any(|needed| lower.contains(needed)) {
@@ -316,6 +365,50 @@ mod tests {
     use super::*;
 
     /// `CleanseLogMessageFixture.should_clean_message`, case for case.
+    #[test]
+    fn prowlarrs_indexer_keys_are_removed() {
+        let p = Some(Personality::Prowlarr);
+        for (text, kept) in [
+            (
+                "GET https://beyond-hd.me/api/torrents/0123456789abcdef0123456789abcdef",
+                "beyond-hd.me/api/torrents/",
+            ),
+            (
+                "https://beyond-hd.me/torrent/download/the-show.123.abcdef0123456789",
+                "download/the-show.123.",
+            ),
+            ("https://showrss.info/feed?rsskey=abcdef0123&x=1", "rsskey="),
+            (
+                "https://avistaz.to/rss/download/0123abcd/4567efab.torrent",
+                "avistaz.to/rss/download/",
+            ),
+            ("https://site.test/rss.php?pid=0123456789abcdef", "pid="),
+            (r#"{"passkey":"0123456789abcdef"}"#, r#""passkey":""#),
+        ] {
+            let out = cleanse_for(p, text);
+            assert!(out.contains(kept), "{out}");
+            for secret in [
+                "0123456789abcdef",
+                "abcdef0123",
+                "0123abcd",
+                "4567efab",
+                "abcdef0123456789",
+            ] {
+                if text.contains(secret) {
+                    assert!(!out.contains(secret), "{text} -> {out}");
+                }
+            }
+            // The process's own lines, in one process with Prowlarr.
+            assert_eq!(cleanse_for(None, text), out);
+        }
+        // Sonarr's and Radarr's lines are cleansed as their originals do.
+        let sonarr = cleanse_for(
+            Some(Personality::Sonarr),
+            "https://beyond-hd.me/api/torrents/0123456789abcdef",
+        );
+        assert!(sonarr.contains("0123456789abcdef"));
+    }
+
     #[test]
     fn secrets_are_removed() {
         let cases = [

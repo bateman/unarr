@@ -420,10 +420,6 @@ impl Site for Avistaz {
         matches!(r.status, 401 | 412)
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         match state.answers {
             [] => {
@@ -485,6 +481,10 @@ impl Site for Avistaz {
         if let Some(c) = cookies {
             request.set_cookies(c);
         }
+    }
+
+    fn relogin_on_unauthorized_download(&self) -> bool {
+        self.variant == Variant::AnimeZ
     }
 
     fn download_request(

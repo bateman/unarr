@@ -6,7 +6,6 @@ use chrono::{DateTime, Utc};
 use serde_json::Value;
 
 use super::html::Page;
-use super::immortalseed::{coerce_int, form_post, get_bytes, parse_exact, user_pass};
 use super::util::{self, ACCEPT_HTML};
 use super::{map_all, params, Chain, Login, LoginState, ParseError, Side, Site, Spec};
 use crate::prowlarr::caps::Capabilities;
@@ -38,7 +37,7 @@ pub fn site(implementation: &str, settings: &Value) -> Option<Box<dyn Site>> {
     if implementation != "SpeedCD" {
         return None;
     }
-    let (username, password) = user_pass(settings);
+    let (username, password) = util::user_pass(settings);
     Some(Box::new(SpeedCd {
         base_url: super::base_url_of(&SPEEDCD, settings),
         username,
@@ -157,8 +156,8 @@ impl Site for SpeedCd {
                 self.base_url,
                 tail("td:nth-child(2) > div > a[href^=\"/t/\"]")
             );
-            let seeders = coerce_int(page.q_text(row, "td:nth-child(8)"))?;
-            let leechers = coerce_int(page.q_text(row, "td:nth-child(9)"))?;
+            let seeders = util::int_of(page.q_text(row, "td:nth-child(8)"))?;
+            let leechers = util::int_of(page.q_text(row, "td:nth-child(9)"))?;
             let added = page
                 .q_attr(row, "td:nth-child(2) span[class^=\"elapsedDate\"]", "title")
                 .map(|t| t.replace(" at", ""))
@@ -170,7 +169,7 @@ impl Site for SpeedCd {
             let free = page
                 .q(row, "td:nth-child(2) span:contains(\"[Freeleech]\")")
                 .is_some();
-            let published: DateTime<Utc> = parse_exact(&added, "%A, %B %-d, %Y %-I:%M%p")?;
+            let published: DateTime<Utc> = util::parse_exact(&added, "dddd, MMMM d, yyyy h:mmtt")?;
             let mut rel = Release::new(Protocol::Torrent);
             rel.guid = Some(info.clone());
             rel.info_url = Some(info);
@@ -178,8 +177,8 @@ impl Site for SpeedCd {
             rel.title = Some(title);
             rel.categories = caps.categories.map_tracker_to_newznab(&cat);
             rel.publish_date = Some(published);
-            rel.size = Some(get_bytes(page.q_text(row, "td:nth-child(6)"))?);
-            rel.grabs = Some(coerce_int(page.q_text(row, "td:nth-child(7)"))?);
+            rel.size = Some(util::bytes_of(page.q_text(row, "td:nth-child(6)"))?);
+            rel.grabs = Some(util::int_of(page.q_text(row, "td:nth-child(7)"))?);
             rel.torrent = Some(Torrent {
                 seeders: Some(seeders),
                 peers: Some(seeders + leechers),
@@ -198,15 +197,11 @@ impl Site for SpeedCd {
         !r.content().contains("/browse.php")
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         static TOKEN: util::Re = util::Re::new(|| util::regex(r#"name=\\"a\\" value=\\"([^"]+)\\""#));
         match state.answers {
             [] => Ok(Login::Send {
-                request: form_post(
+                request: util::form_post(
                     &format!("{}/checkpoint/API", self.root()),
                     &[("username", &self.username)],
                 ),
@@ -215,7 +210,7 @@ impl Site for SpeedCd {
             [login_page] => {
                 let token = util::group(&TOKEN, &login_page.content(), 1)
                     .ok_or_else(|| ParseError::Auth("Error parsing the login form".into()))?;
-                let mut r = form_post(
+                let mut r = util::form_post(
                     &format!("{}/checkpoint/", self.root()),
                     &[("pwd", &self.password), ("a", &token)],
                 );

@@ -3359,13 +3359,26 @@ could not settle it. What changed, and what was decided on the way:
   through `include` and match headers and bodies. The original writes
   its own address into the links it serves, so a suite recorded on
   another port has it rewritten to 9696, the replay's.
+- **A native site's cookies stay on its host**, and its subdomains, a
+  redirect elsewhere included, as section 25 decided for the Cardigann
+  indexers: the original sends them wherever a request goes. A form's
+  `Content-Type` is sent once, as .NET's content headers send it.
+- **Prowlarr's log cleansing at its pin**: its URL rule with its longer
+  list of names (`rsskey`, `pid`, `pass`, `api_key`...), the keys
+  BeyondHD, Sharewood, the AvistaZ family and AnimeBytes put in a path,
+  and the keys of the native indexers' JSON answers. They apply to
+  Prowlarr's lines and to the process's own, which in one process with
+  Prowlarr carry its indexers' requests; Sonarr's and Radarr's lines
+  keep their originals' rules.
 - **Deliberate differences and what is not ported.** The class
   validators of settings are Shazbat's alone (a search leaves out an
   indexer whose settings fail it, as `ProviderFactory.Active()`); the
   others count as valid. AnimeBytes' three-minute cache of query
-  results is not kept (the history's `cached` stays `0`). Gazelle's
-  retry without a freeleech token is not ported: the original reaches it
-  only past a check that already refused the file. A login that clears
+  results is not kept (the history's `cached` stays `0`). Gazelle's,
+  Redacted's and Orpheus's retry without a freeleech token is not
+  ported: the original reaches it only past `TorrentIndexerBase`'s own
+  `Download`, which has already refused an HTML page or a file that is not
+  a torrent, so the retry never runs there either. A login that clears
   the cookies before it starts (RevolutionTT, PreToMe, BakaBT, Anidub)
   clears them when it succeeds, so a refused login leaves the old ones;
   a refused AvistaZ or SpeedApp login writes a failed auth row the

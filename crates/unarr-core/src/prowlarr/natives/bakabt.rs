@@ -2,7 +2,7 @@
 //! its `browse.php`, logged in by its form (with the page's `loginKey`);
 //! a download goes through the release's page, which names the file.
 
-use chrono::{NaiveDate, TimeZone, Utc};
+use chrono::{TimeZone, Utc};
 use serde_json::Value;
 
 use super::html::Page;
@@ -202,14 +202,7 @@ impl Site for BakaBt {
                 } else if date.eq_ignore_ascii_case("today") {
                     now
                 } else {
-                    NaiveDate::parse_from_str(&date, "%d %b %y")
-                        .map_err(|_| {
-                            ParseError::Other(format!(
-                                "String '{date}' was not recognized as a valid DateTime."
-                            ))
-                        })?
-                        .and_hms_opt(0, 0, 0)
-                        .ok_or_else(null)?
+                    util::parse_exact(&date, "dd MMM yy")?.naive_utc()
                 };
                 let mut release = Release::new(Protocol::Torrent);
                 release.title = Some(full);
@@ -244,10 +237,6 @@ impl Site for BakaBt {
         r.content().contains("loginForm")
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     /// `DoLogin`: the login page for its `loginKey` and cookies, then the
     /// form.
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
@@ -269,11 +258,9 @@ impl Site for BakaBt {
                 form.push(("username".into(), self.username.clone()));
                 form.push(("password".into(), self.password.clone()));
                 form.push(("returnto".into(), "/index.php".into()));
-                let mut r = Request::new(Method::Post, self.login_url());
-                r.allow_auto_redirect = true;
+                let pairs: Vec<(&str, &str)> = form.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
+                let mut r = util::form_post(&self.login_url(), &pairs);
                 r.set_cookies(&page.cookies);
-                r.set_form(&form);
-                r.set_header("Content-Type", Some("application/x-www-form-urlencoded"));
                 Ok(Login::Send {
                     request: r,
                     auth: true,

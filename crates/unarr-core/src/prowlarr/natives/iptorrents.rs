@@ -106,8 +106,9 @@ impl IpTorrents {
 
 /// `CleanTitle`.
 fn clean_title(title: &str) -> String {
-    static INVALID: util::Re =
-        util::Re::new(|| util::regex(r"[\x{0000}-\x{0008}\x{000A}-\x{001F}\x{0100}-\x{FFFF}]"));
+    static INVALID: util::Re = util::Re::new(|| {
+        util::regex(r"[\x{0000}-\x{0008}\x{000A}-\x{001F}\x{0100}-\x{FFFF}\x{10000}-\x{10FFFF}]")
+    });
     static REQUEST: util::Re = util::Re::new(|| util::regex(r"(?i)[\(\[\{]REQ(UEST(ED)?)?[\)\]\}]"));
     static LANGUAGE: util::Re =
         util::Re::new(|| util::regex(r"(?i)^\[[a-z0-9 ._-]+\][-._ ](?<title>.*-[a-z0-9]+)$"));
@@ -424,5 +425,7 @@ mod tests {
     fn titles_are_cleaned_as_the_original_cleans_them() {
         assert_eq!(clean_title("[REQ] Some.Show.S01E01-GRP "), "Some.Show.S01E01-GRP");
         assert_eq!(clean_title("[eng] Some.Show-GRP"), "Some.Show-GRP");
+        // .NET matches UTF-16 code units: an emoji's surrogates go too.
+        assert_eq!(clean_title("Some.Show.\u{1F600}-GRP"), "Some.Show.-GRP");
     }
 }

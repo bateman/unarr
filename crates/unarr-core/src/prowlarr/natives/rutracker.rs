@@ -239,10 +239,6 @@ impl Site for RuTracker {
         r.redirect_url().contains("login.php") || !r.content().contains("id=\"logged-in-username\"")
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         match state.answers {
             [] => {
@@ -255,7 +251,6 @@ impl Site for RuTracker {
                     ("login".into(), "Login".into()),
                     ("redirect".into(), "index.php".into()),
                 ]);
-                r.set_header("Content-Type", Some("application/x-www-form-urlencoded"));
                 r.set_header("Referer", Some(&self.login_url()));
                 Ok(Login::Send {
                     request: r,

@@ -10,7 +10,7 @@ use super::rutracker::{balanced, replace, strip_cyrillic};
 use super::util::{self, ACCEPT_HTML};
 use super::{map_all, params, Chain, Login, LoginState, ParseError, Side, Site, Spec};
 use crate::prowlarr::caps::Capabilities;
-use crate::prowlarr::cardigann::http::{self, Method, Request, Response};
+use crate::prowlarr::cardigann::http::{self, Request, Response};
 use crate::prowlarr::cardigann::parseutil;
 use crate::prowlarr::categories::IndexerCategory;
 use crate::prowlarr::release::{Protocol, Release, Torrent};
@@ -210,24 +210,20 @@ impl Site for Toloka {
         !r.content().contains("logout=true")
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         match state.answers {
             [] => {
-                let mut r = Request::new(Method::Post, self.login_url());
-                r.allow_auto_redirect = true;
-                r.set_form(&[
-                    ("username".into(), self.username.clone()),
-                    ("password".into(), self.password.clone()),
-                    ("autologin".into(), "on".into()),
-                    ("ssl".into(), "on".into()),
-                    ("redirect".into(), String::new()),
-                    ("login".into(), "Вхід".into()),
-                ]);
-                r.set_header("Content-Type", Some("application/x-www-form-urlencoded"));
+                let mut r = util::form_post(
+                    &self.login_url(),
+                    &[
+                        ("username", &self.username),
+                        ("password", &self.password),
+                        ("autologin", "on"),
+                        ("ssl", "on"),
+                        ("redirect", ""),
+                        ("login", "Вхід"),
+                    ],
+                );
                 r.set_header("Referer", Some(&self.login_url()));
                 Ok(Login::Send {
                     request: r,

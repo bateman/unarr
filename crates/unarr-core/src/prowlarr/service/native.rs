@@ -55,6 +55,18 @@ fn bare_error(e: ParseError) -> FetchError {
     }
 }
 
+/// The site's cookies go only to the host of its link and that host's
+/// subdomains, a redirect elsewhere included (DESIGN.md section 25, as
+/// for the Cardigann indexers).
+pub(crate) fn scoped(site: &dyn Site, mut request: Request) -> Request {
+    if request.cookie_scope.is_none() {
+        request.cookie_scope = reqwest::Url::parse(site.base_url())
+            .ok()
+            .and_then(|u| u.host_str().map(str::to_string));
+    }
+    request
+}
+
 /// Whether an error leaves its answer in the history
 /// (`result.Queries.Add(new IndexerQueryResult { Response = ex.Response })`).
 fn keeps_answer(e: &FetchError) -> bool {
@@ -191,7 +203,7 @@ impl Service {
     ) -> Result<(Answer, Vec<Release>), FetchError> {
         let ctx = Self::native_context(indexer, site);
         let original_url = request.url.clone();
-        let mut request = request.clone();
+        let mut request = scoped(site, request.clone());
         let cookies = site.cookies(self.stored_cookies(indexer.id, now).await);
         if let Some(c) = &cookies {
             for (k, v) in c {
@@ -243,7 +255,8 @@ impl Service {
             .await;
         let answer = answer_of(&response);
         let looked_up = match site.lookup(&response) {
-            Some(mut lookup) => {
+            Some(lookup) => {
+                let mut lookup = scoped(site, lookup);
                 lookup.suppress_http_error = true;
                 Some(self.execute_proxied(lookup, &ctx).await?)
             }
@@ -254,7 +267,7 @@ impl Service {
         let parsed = match site.follow_ups(&response) {
             Ok(requests) => {
                 for request in requests {
-                    followed.push(self.execute_proxied(request, &ctx).await?);
+                    followed.push(self.execute_proxied(scoped(site, request), &ctx).await?);
                 }
                 site.parse_followed(&response, caps, &mut side, looked_up.as_ref(), &followed)
             }
@@ -287,7 +300,8 @@ impl Service {
                 .login(&LoginState { answers: &answers })
                 .map_err(bare_error)?;
             match step {
-                Login::Send { mut request, auth } => {
+                Login::Send { request, auth } => {
+                    let mut request = scoped(site, request);
                     let response = if auth {
                         request.encoding = site.spec().encoding;
                         if request.timeout.is_none() {
@@ -378,7 +392,7 @@ impl Service {
         if let Some(lookup) = site.download_lookup(&link, cookies.as_deref()) {
             let ctx = Self::native_context(indexer, site.as_ref());
             let answer = self
-                .execute_proxied(lookup, &ctx)
+                .execute_proxied(scoped(site.as_ref(), lookup), &ctx)
                 .await
                 .map_err(|_| DownloadError::Failed("Download failed".into()))?;
             link = site
@@ -386,11 +400,31 @@ impl Service {
                 .map_err(|e| DownloadError::Failed(e.message()))?;
         }
         let link = link.as_str();
-        let mut request = site
-            .download_request(link, cookies.as_deref())
-            .map_err(|e| DownloadError::Failed(e.message()))?;
+        let request = scoped(
+            site.as_ref(),
+            site.download_request(link, cookies.as_deref())
+                .map_err(|e| DownloadError::Failed(e.message()))?,
+        );
         let rate = site.spec().rate_limit;
-        self.download_request(indexer, &mut request, rate, now).await
+        match self
+            .download_attempt(indexer, &mut request.clone(), rate, now)
+            .await
+        {
+            Ok(done) => Ok(done),
+            Err((_, Some(401))) if site.relogin_on_unauthorized_download() => {
+                self.native_login(site.as_ref(), indexer, now)
+                    .await
+                    .map_err(|_| DownloadError::Failed("Download failed".into()))?;
+                let cookies = site.cookies(self.stored_cookies(indexer.id, now).await);
+                let mut again = scoped(
+                    site.as_ref(),
+                    site.download_request(link, cookies.as_deref())
+                        .map_err(|e| DownloadError::Failed(e.message()))?,
+                );
+                self.download_request(indexer, &mut again, rate, now).await
+            }
+            Err((e, _)) => Err(e),
+        }
     }
 
     /// `TestConnection`: the first request of a search with no term (a
@@ -424,5 +458,35 @@ impl Service {
             Err(FetchError::Answered(_, AnswerError::Feed(FeedError::RequestLimit))) => Vec::new(),
             Err(e) => vec![super::test_failure(&e)],
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_native_sites_cookies_stay_on_its_host_and_subdomains() {
+        let settings = serde_json::json!({"username": "u", "password": "p"});
+        let site = natives::site("TorrentBytes", &settings).expect("the class");
+        let base = site.base_url().to_string();
+        let mut own = scoped(
+            site.as_ref(),
+            Request::new(crate::prowlarr::cardigann::http::Method::Get, base.clone()),
+        );
+        own.set_cookie("uid", Some("1".into()));
+        assert_eq!(own.cookie_header().as_deref(), Some("uid=1"));
+        // A redirect to another host keeps the scope: no cookie goes there.
+        let mut away = own.clone();
+        away.url = "https://cdn.other.example/file.torrent".into();
+        assert_eq!(away.cookie_header(), None);
+        let host = reqwest::Url::parse(&base)
+            .unwrap()
+            .host_str()
+            .unwrap()
+            .to_string();
+        let mut sub = own.clone();
+        sub.url = format!("https://dl.{host}/file.torrent");
+        assert_eq!(sub.cookie_header().as_deref(), Some("uid=1"));
     }
 }

@@ -6,7 +6,6 @@ use serde_json::Value;
 
 use super::gazelle::status_name;
 use super::html::Page;
-use super::torrentbytes::{bytes, int, parse_exact, time_ago};
 use super::util::{self, Nvc, ACCEPT_HTML};
 use super::{map_all, params, std_cat, Chain, ParseError, Side, Site, Spec};
 use crate::prowlarr::caps::Capabilities;
@@ -117,8 +116,8 @@ impl Site for PixelHd {
                     .map(|t| t.trim().to_string())
                     .unwrap_or_default();
                 let text = |sel: &str| page.q_text(row, sel).unwrap_or_default();
-                let seeders = int(&text("td:nth-child(7)"))?;
-                let leechers = int(text("td:nth-child(8)").trim())?;
+                let seeders = util::coerce_int(&text("td:nth-child(7)"))?;
+                let leechers = util::coerce_int(text("td:nth-child(8)").trim())?;
                 let mut release = Release::new(Protocol::Torrent);
                 release.guid = Some(info.clone());
                 release.info_url = Some(info);
@@ -129,16 +128,16 @@ impl Site for PixelHd {
                         .to_string(),
                 );
                 release.categories = vec![std_cat("Movies"), std_cat("MoviesHD")];
-                release.size = Some(bytes(text("td:nth-child(4)").trim())?);
-                release.grabs = Some(int(&text("td:nth-child(6)"))?);
+                release.size = Some(util::get_bytes(text("td:nth-child(4)").trim())?);
+                release.grabs = Some(util::coerce_int(&text("td:nth-child(6)"))?);
                 release.imdb_id = imdb as i64;
                 let stamp = page
                     .q_attr(row, "td:nth-child(3) span[class=\"time\"]", "title")
                     .map(|t| t.trim().to_string())
                     .unwrap_or_default();
-                release.publish_date = Some(match parse_exact(&stamp, "MMM dd yyyy, HH:mm") {
+                release.publish_date = Some(match util::parse_exact(&stamp, "MMM dd yyyy, HH:mm") {
                     Ok(d) => d,
-                    Err(_) => time_ago(text("td:nth-child(3)").trim())?,
+                    Err(_) => util::time_ago(text("td:nth-child(3)").trim())?,
                 });
                 release.torrent = Some(Torrent {
                     seeders: Some(seeders),

@@ -1,7 +1,6 @@
 //! BeyondHD (`Definitions/BeyondHD.cs`): a JSON API, one `POST` to
 //! `api/torrents/<api key>` per page, the RSS key in the body.
 
-use chrono::NaiveDate;
 use serde_json::{json, Value};
 
 use super::gazelle::{by_date_desc, status_name};
@@ -165,14 +164,8 @@ impl Site for BeyondHd {
             Kind::Movie => self.request(c, caps, &sanitized, c.full_imdb_id(), c.tmdb_id.unwrap_or(0)),
             Kind::Tv => {
                 let mut term = util::sanitized_tv(c);
-                if let (Some(season), Some(ep)) = (c.season.filter(|s| *s > 0), c.episode.as_deref()) {
-                    if !ep.trim().is_empty() {
-                        if let Ok(d) = NaiveDate::parse_from_str(&format!("{season} {ep}"), "%Y %m/%d") {
-                            if format!("{season} {ep}") == d.format("%Y %m/%d").to_string() {
-                                term = format!("{sanitized} {}", d.format("%Y-%m-%d"));
-                            }
-                        }
-                    }
+                if let Some(d) = util::daily_date(c) {
+                    term = format!("{sanitized} {}", d.format("%Y-%m-%d"));
                 }
                 self.request(c, caps, &term, c.full_imdb_id(), 0)
             }

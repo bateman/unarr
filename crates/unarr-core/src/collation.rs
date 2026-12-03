@@ -82,6 +82,11 @@ fn base_letter(c: char) -> char {
     if matches!(c, 'й' | 'Й' | 'ў' | 'Ў' | 'ѓ' | 'Ѓ' | 'ќ' | 'Ќ') {
         return c;
     }
+    // A Hangul syllable decomposes into its jamo, which are not a letter
+    // and its marks: it weighs as itself.
+    if ('\u{AC00}'..='\u{D7A3}').contains(&c) {
+        return c;
+    }
     let mut first = None;
     decompose_canonical(c, |d| {
         first.get_or_insert(d);
@@ -183,5 +188,12 @@ mod tests {
             sorted(&["Newznab 2", "Newznab 1", "Torznab 7"]),
             ["Newznab 1", "Newznab 2", "Torznab 7"]
         );
+    }
+
+    #[test]
+    fn hangul_syllables_weigh_as_themselves() {
+        assert_eq!(compare("가", "각"), Ordering::Less);
+        assert_eq!(compare("가나", "각가"), Ordering::Less);
+        assert_eq!(compare("각가", "가나"), Ordering::Greater);
     }
 }

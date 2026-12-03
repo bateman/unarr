@@ -8,6 +8,7 @@ use chrono::{DateTime, FixedOffset, NaiveDate, NaiveDateTime, TimeZone, Utc};
 use serde_json::Value;
 
 use crate::prowlarr::cardigann::http::{self, Method, Request};
+use crate::prowlarr::natives::ParseError;
 use crate::prowlarr::search::Criteria;
 
 pub use crate::indexers::request::escape_data_string;
@@ -151,24 +152,6 @@ pub fn add_query_params(url: &str, pairs: &[(String, String)]) -> String {
         query.push_str(&escape_data_string(v));
     }
     build(&p, p.path, &query)
-}
-
-/// `UriExtensions.RemoveQueryParam`: the link without that parameter.
-pub fn remove_query_param(url: &str, key: &str) -> String {
-    let Ok(mut parsed) = reqwest::Url::parse(url) else {
-        return url.to_string();
-    };
-    let kept: Vec<(String, String)> = parsed
-        .query_pairs()
-        .filter(|(k, _)| k != key)
-        .map(|(k, v)| (k.into_owned(), v.into_owned()))
-        .collect();
-    if kept.is_empty() {
-        parsed.set_query(None);
-    } else {
-        parsed.query_pairs_mut().clear().extend_pairs(kept);
-    }
-    parsed.to_string()
 }
 
 // --- NameValueCollection
@@ -378,6 +361,23 @@ pub fn sanitized_tv(c: &Criteria) -> String {
         .to_string()
 }
 
+/// `DateTime.TryParseExact($"{Season} {Episode}", "yyyy MM/dd")`: the
+/// date of a daily episode.
+pub fn daily_date(c: &Criteria) -> Option<chrono::NaiveDate> {
+    let season = c.season?;
+    let episode = c.episode.as_deref()?;
+    let year = season.to_string();
+    let (m, d) = episode.split_once('/')?;
+    if year.len() != 4
+        || m.len() != 2
+        || d.len() != 2
+        || !(m.bytes().chain(d.bytes()).all(|b| b.is_ascii_digit()))
+    {
+        return None;
+    }
+    chrono::NaiveDate::from_ymd_opt(season, m.parse().ok()?, d.parse().ok()?)
+}
+
 /// `TvSearchCriteria.EpisodeSearchString`.
 pub fn episode_string(c: &Criteria) -> String {
     crate::prowlarr::cardigann::engine::episode_search_string(c)
@@ -541,28 +541,33 @@ pub fn parse_date_text(s: &str) -> Option<(NaiveDateTime, Option<FixedOffset>)> 
     if let Ok(dt) = DateTime::parse_from_rfc3339(s) {
         return Some((dt.naive_local(), Some(*dt.offset())));
     }
+    // One `Z`, or one offset after a space-separated time
+    // (`2023-01-01 10:00:00 +02:00`), then the wall clock: no more than
+    // one suffix is taken off, whatever the text repeats.
     if let Some(head) = s.strip_suffix('Z').or_else(|| s.strip_suffix('z')) {
-        if let Some((naive, _)) = parse_date_text(head) {
+        if let Some(naive) = wall_clock(head) {
             return Some((naive, Some(FixedOffset::east_opt(0)?)));
         }
     }
-    // An offset after a space-separated time: `2023-01-01 10:00:00 +02:00`.
-    let tail_offset = |text: &str| -> Option<(String, FixedOffset)> {
-        let b = text.as_bytes();
-        if b.len() > 6 && matches!(b[b.len() - 6], b'+' | b'-') && b[b.len() - 3] == b':' {
-            let sign = if b[b.len() - 6] == b'-' { -1 } else { 1 };
-            let h: i32 = text[b.len() - 5..b.len() - 3].parse().ok()?;
-            let m: i32 = text[b.len() - 2..].parse().ok()?;
-            let off = FixedOffset::east_opt(sign * (h * 3600 + m * 60))?;
-            return Some((text[..b.len() - 6].trim().to_string(), off));
-        }
-        None
-    };
-    if let Some((head, off)) = tail_offset(s) {
-        if let Some((naive, None)) = parse_date_text(&head) {
-            return Some((naive, Some(off)));
+    let b = s.as_bytes();
+    if b.len() > 6 && matches!(b[b.len() - 6], b'+' | b'-') && b[b.len() - 3] == b':' {
+        let sign = if b[b.len() - 6] == b'-' { -1 } else { 1 };
+        let h: Option<i32> = s.get(b.len() - 5..b.len() - 3).and_then(|t| t.parse().ok());
+        let m: Option<i32> = s.get(b.len() - 2..).and_then(|t| t.parse().ok());
+        if let (Some(h), Some(m), Some(head)) = (h, m, s.get(..b.len() - 6)) {
+            if let (Some(off), Some(naive)) = (
+                FixedOffset::east_opt(sign * (h * 3600 + m * 60)),
+                wall_clock(head.trim()),
+            ) {
+                return Some((naive, Some(off)));
+            }
         }
     }
+    wall_clock(s).map(|n| (n, None))
+}
+
+/// The date and time of a text written without a zone.
+fn wall_clock(s: &str) -> Option<NaiveDateTime> {
     for f in [
         "%Y-%m-%dT%H:%M:%S%.f",
         "%Y-%m-%d %H:%M:%S%.f",
@@ -572,12 +577,12 @@ pub fn parse_date_text(s: &str) -> Option<(NaiveDateTime, Option<FixedOffset>)> 
         "%m/%d/%Y %I:%M:%S %p",
     ] {
         if let Ok(n) = NaiveDateTime::parse_from_str(s, f) {
-            return Some((n, None));
+            return Some(n);
         }
     }
     for f in ["%Y-%m-%d", "%m/%d/%Y"] {
         if let Ok(d) = NaiveDate::parse_from_str(s, f) {
-            return Some((d.and_hms_opt(0, 0, 0)?, None));
+            return d.and_hms_opt(0, 0, 0);
         }
     }
     None
@@ -640,6 +645,93 @@ pub fn parse_long(s: Option<&str>) -> Result<i64, crate::prowlarr::natives::Pars
     })
 }
 
+// --- what the scrapers share
+
+/// `DateTime.ParseExact(text, format, InvariantCulture)` with .NET's
+/// format: the wall clock, read as UTC (the machine's zone where the
+/// original runs, a fixed offset); the exception's message otherwise.
+pub fn parse_exact(text: &str, format: &str) -> Result<DateTime<Utc>, ParseError> {
+    use crate::prowlarr::cardigann::{dates, dates_now};
+    dates::parse_exact(text, format, dates_now())
+        .map(|d| Utc.from_utc_datetime(&d.naive()))
+        .map_err(|e| ParseError::Other(e.to_string()))
+}
+
+/// A wall clock of kind `Local` (`SpecifyKind(.., Local)`), in UTC.
+pub fn local_wall(t: DateTime<Utc>) -> DateTime<Utc> {
+    let offset = *crate::prowlarr::cardigann::dates_now().offset();
+    offset
+        .from_local_datetime(&t.naive_utc())
+        .single()
+        .map(|d| d.with_timezone(&Utc))
+        .unwrap_or(t)
+}
+
+/// `DateTimeUtil.FromTimeAgo(text)`, in UTC.
+pub fn time_ago(text: &str) -> Result<DateTime<Utc>, ParseError> {
+    use crate::prowlarr::cardigann::{dates, dates_now};
+    let d = dates::from_time_ago(text, dates_now()).map_err(|e| ParseError::Other(e.to_string()))?;
+    Ok(Utc.from_utc_datetime(&d.to_universal_time().naive()))
+}
+
+/// `ParseUtil.CoerceInt`.
+pub fn coerce_int(text: &str) -> Result<i32, ParseError> {
+    crate::prowlarr::cardigann::parseutil::coerce_int(text).map_err(ParseError::Other)
+}
+
+/// `ParseUtil.GetBytes`.
+pub fn get_bytes(text: &str) -> Result<i64, ParseError> {
+    crate::prowlarr::cardigann::parseutil::get_bytes(text).map_err(ParseError::Other)
+}
+
+/// A text the original reads with no null check: missing, its exception.
+pub fn present(text: Option<String>) -> Result<String, ParseError> {
+    text.ok_or_else(|| ParseError::Other("Value cannot be null. (Parameter 's')".into()))
+}
+
+/// [`coerce_int`] of a text the original reads with no null check.
+pub fn int_of(text: Option<String>) -> Result<i32, ParseError> {
+    coerce_int(&present(text)?)
+}
+
+/// [`get_bytes`] of a text the original reads with no null check.
+pub fn bytes_of(text: Option<String>) -> Result<i64, ParseError> {
+    get_bytes(&present(text)?)
+}
+
+/// `new Uri(text).AbsoluteUri`.
+pub fn absolute(text: &str) -> Result<String, ParseError> {
+    reqwest::Url::parse(text)
+        .map(|u| u.to_string())
+        .map_err(|_| ParseError::Other("Invalid URI: The format of the URI could not be determined.".into()))
+}
+
+/// The user name and password of `UserPassTorrentBaseSettings`.
+pub fn user_pass(settings: &Value) -> (String, String) {
+    let s = |k: &str| settings[k].as_str().unwrap_or("").to_string();
+    (s("username"), s("password"))
+}
+
+/// A login form `POST` that follows redirects; the form sets its own
+/// `Content-Type`.
+pub fn form_post(url: &str, form: &[(&str, &str)]) -> Request {
+    form_post_in(encoding_rs::UTF_8, url, form)
+}
+
+/// [`form_post`] with the form encoded in the site's encoding.
+pub fn form_post_in(encoding: &'static encoding_rs::Encoding, url: &str, form: &[(&str, &str)]) -> Request {
+    let mut r = Request::new(Method::Post, url);
+    r.allow_auto_redirect = true;
+    r.encoding = encoding;
+    r.set_form(
+        &form
+            .iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect::<Vec<_>>(),
+    );
+    r
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -694,6 +786,24 @@ mod tests {
         assert_eq!(
             at_offset(utc_of_text("2026-11-30 18:00:00").unwrap(), 8).map(|d| d.to_rfc3339()),
             Some("2026-11-30T10:00:00+00:00".into())
+        );
+    }
+
+    #[test]
+    fn hostile_dates_are_refused_without_recursion() {
+        let zs = format!("2026-11-30 18:00:00{}", "Z".repeat(200_000));
+        assert_eq!(utc_of_text(&zs), None);
+        assert_eq!(utc_of_text("2026-11-30 18:00:00 +02:00 +02:00"), None);
+        assert_eq!(utc_of_text("2026-11-30 18:00:00ZZ"), None);
+        assert_eq!(utc_of_text("99999999-11-30T18:00:00Z"), None);
+        assert_eq!(utc_of_text("2026-11-30 18:00:00 +9é:00"), None);
+        assert_eq!(
+            utc_of_text("2026-11-30 18:00:00 -02:30").map(|d| d.to_rfc3339()),
+            Some("2026-11-30T20:30:00+00:00".into())
+        );
+        assert_eq!(
+            utc_of_text("2026-11-30T18:00:00Z").map(|d| d.to_rfc3339()),
+            Some("2026-11-30T18:00:00+00:00".into())
         );
     }
 

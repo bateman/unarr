@@ -4,8 +4,8 @@
 
 use serde_json::Value;
 
+use super::html;
 use super::html::Page;
-use super::torrentbytes::{bytes, inner_html, int, must, time_ago};
 use super::util::{self, ACCEPT_HTML};
 use super::{map_all, params, Chain, Login, LoginState, ParseError, Side, Site, Spec};
 use crate::prowlarr::caps::Capabilities;
@@ -197,7 +197,7 @@ impl Site for PreToMe {
         let page = Page::parse(&r.content());
         let mut out = Vec::new();
         for row in page.qa(page.root(), "table > tbody > tr.browse") {
-            let details = must(&page, row, "a[href^=\"details.php?id=\"]")?;
+            let details = html::must(&page, row, "a[href^=\"details.php?id=\"]")?;
             let title = page.attr(details, "title");
             let info = format!(
                 "{}{}",
@@ -212,16 +212,16 @@ impl Site for PreToMe {
             );
             let added = util::replace_all(
                 &BR,
-                &inner_html(&page, must(&page, row, "td:nth-of-type(6)")?),
+                &html::inner_html(&page, html::must(&page, row, "td:nth-of-type(6)")?),
                 " ",
             )
             .trim()
             .to_string();
             let cell = |n: usize| -> Result<String, ParseError> {
-                Ok(page.text(must(&page, row, &format!("td:nth-of-type({n})"))?))
+                Ok(page.text(html::must(&page, row, &format!("td:nth-of-type({n})"))?))
             };
-            let seeders = int(&cell(10)?)?;
-            let leechers = int(&cell(11)?)?;
+            let seeders = util::coerce_int(&cell(10)?)?;
+            let leechers = util::coerce_int(&cell(11)?)?;
             let cat = page
                 .q_attr(row, "td:nth-of-type(1) a[href^=\"browse.php\"]", "href")
                 .map(|h| h.rsplit('?').next().unwrap_or("").to_string())
@@ -232,10 +232,10 @@ impl Site for PreToMe {
             release.download_url = Some(download);
             release.title = title;
             release.categories = caps.categories.map_tracker_to_newznab(&cat);
-            release.publish_date = Some(time_ago(&added)?);
-            release.size = Some(bytes(&cell(8)?)?);
-            release.files = Some(int(&cell(4)?)?);
-            release.grabs = Some(int(&cell(9)?)?);
+            release.publish_date = Some(util::time_ago(&added)?);
+            release.size = Some(util::get_bytes(&cell(8)?)?);
+            release.files = Some(util::coerce_int(&cell(4)?)?);
+            release.grabs = Some(util::coerce_int(&cell(9)?)?);
             release.torrent = Some(Torrent {
                 seeders: Some(seeders),
                 peers: Some(leechers + seeders),
@@ -254,10 +254,6 @@ impl Site for PreToMe {
         r.has_redirect() || !r.content().contains("logout.php")
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         match state.answers {
             [] => {
@@ -269,18 +265,18 @@ impl Site for PreToMe {
                 })
             }
             [page] => {
-                let mut r = Request::new(Method::Post, format!("{}takelogin.php", self.base_url));
-                r.allow_auto_redirect = true;
-                r.encoding = SPEC.encoding;
+                let mut r = util::form_post_in(
+                    SPEC.encoding,
+                    &format!("{}takelogin.php", self.base_url),
+                    &[
+                        ("username", &self.username),
+                        ("password", &self.password),
+                        ("login_pin", &self.pin),
+                        ("returnto", "%2F"),
+                        ("login", "Login"),
+                    ],
+                );
                 r.set_cookies(&page.cookies);
-                r.set_form(&[
-                    ("username".into(), self.username.clone()),
-                    ("password".into(), self.password.clone()),
-                    ("login_pin".into(), self.pin.clone()),
-                    ("returnto".into(), "%2F".into()),
-                    ("login".into(), "Login".into()),
-                ]);
-                r.set_header("Content-Type", Some("application/x-www-form-urlencoded"));
                 Ok(Login::Send {
                     request: r,
                     auth: true,

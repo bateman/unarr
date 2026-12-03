@@ -999,6 +999,20 @@ impl Service {
         rate: StdDuration,
         now: DateTime<Utc>,
     ) -> Result<(Vec<u8>, i64), DownloadError> {
+        self.download_attempt(indexer, request, rate, now)
+            .await
+            .map_err(|(e, _)| e)
+    }
+
+    /// [`Self::download_request`], with the status of an answer that
+    /// failed it (AnimeZ logs in again on a 401).
+    pub(crate) async fn download_attempt(
+        &self,
+        indexer: &NabIndexer,
+        request: &mut Request,
+        rate: StdDuration,
+        now: DateTime<Utc>,
+    ) -> Result<(Vec<u8>, i64), (DownloadError, Option<u16>)> {
         let _ = now;
         if request.url.starts_with("magnet:") {
             return Ok((request.url.clone().into_bytes(), 0));
@@ -1010,11 +1024,11 @@ impl Service {
         let mut response = self
             .execute_proxied(request.clone(), &ctx)
             .await
-            .map_err(download_error)?;
+            .map_err(with_status)?;
         while matches!(response.status, 301 | 302 | 303 | 307 | 308) {
             let next = response.redirect_url();
             if next.trim().is_empty() {
-                return Err(DownloadError::Failed("Download failed".into()));
+                return Err((DownloadError::Failed("Download failed".into()), None));
             }
             if next.starts_with("magnet:") {
                 return Ok((next.into_bytes(), 0));
@@ -1022,15 +1036,15 @@ impl Service {
             request.url = next.clone();
             chain.push(next);
             if chain.len() > 5 {
-                return Err(DownloadError::Failed("Download failed".into()));
+                return Err((DownloadError::Failed("Download failed".into()), None));
             }
             response = self
                 .execute_proxied(request.clone(), &ctx)
                 .await
-                .map_err(download_error)?;
+                .map_err(with_status)?;
         }
         if response.has_http_error() {
-            return Err(download_error(FetchError::Answered(
+            return Err(with_status(FetchError::Answered(
                 Box::new(answer_of(&response)),
                 AnswerError::UnexpectedStatus,
             )));
@@ -1039,15 +1053,26 @@ impl Service {
             .content_type()
             .is_some_and(|c| c.to_ascii_lowercase().contains("text/html"))
         {
-            return Err(DownloadError::Failed("Download failed".into()));
+            return Err((DownloadError::Failed("Download failed".into()), None));
         }
         if crate::torrent::info_hash(&response.data).is_none() {
-            return Err(DownloadError::Failed(
-                "Invalid torrent file contents. Reason: the file is not a torrent".into(),
+            return Err((
+                DownloadError::Failed(
+                    "Invalid torrent file contents. Reason: the file is not a torrent".into(),
+                ),
+                None,
             ));
         }
         Ok((response.data.clone(), response.elapsed_ms))
     }
+}
+
+fn with_status(e: FetchError) -> (DownloadError, Option<u16>) {
+    let status = match &e {
+        FetchError::Answered(a, _) => Some(a.status),
+        _ => None,
+    };
+    (download_error(e), status)
 }
 
 fn download_error(e: FetchError) -> DownloadError {

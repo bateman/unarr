@@ -6,7 +6,6 @@
 use serde_json::Value;
 
 use super::html::Page;
-use super::immortalseed::{coerce_int, form_post, get_bytes, parse_exact, user_pass};
 use super::util::{self, Nvc, ACCEPT_HTML};
 use super::{map_all, params, Chain, Login, LoginState, ParseError, Side, Site, Spec};
 use crate::prowlarr::caps::Capabilities;
@@ -29,7 +28,7 @@ pub fn site(implementation: &str, settings: &Value) -> Option<Box<dyn Site>> {
     if implementation != "NorBits" {
         return None;
     }
-    let (username, password) = user_pass(settings);
+    let (username, password) = util::user_pass(settings);
     Some(Box::new(NorBits {
         base_url: super::base_url_of(&NORBITS, settings),
         username,
@@ -143,8 +142,8 @@ impl Site for NorBits {
                         .map(str::to_string)
                 });
             let cell = |n: u32| page.q_text(row, &format!("td:nth-of-type({n})"));
-            let seeders = coerce_int(cell(9))?;
-            let leechers = coerce_int(cell(10))?;
+            let seeders = util::int_of(cell(9))?;
+            let leechers = util::int_of(cell(10))?;
             let grabs = page.q(row, "td:nth-of-type(8)").and_then(|td| {
                 page.doc
                     .children(td)
@@ -162,13 +161,13 @@ impl Site for NorBits {
             rel.categories = category
                 .map(|c| caps.categories.map_tracker_to_newznab(&c))
                 .unwrap_or_default();
-            rel.size = Some(get_bytes(cell(7))?);
-            rel.files = Some(coerce_int(
+            rel.size = Some(util::bytes_of(cell(7))?);
+            rel.files = Some(util::int_of(
                 page.q_text(row, "td:nth-of-type(3) > a")
                     .map(|t| t.trim().to_string()),
             )?);
-            rel.grabs = Some(coerce_int(grabs)?);
-            rel.publish_date = Some(parse_exact(&date, "%Y-%m-%d%H:%M:%S")?);
+            rel.grabs = Some(util::int_of(grabs)?);
+            rel.publish_date = Some(util::parse_exact(&date, "yyyy-MM-ddHH:mm:ss")?);
             if let Some(genres) = page.q_text(row, "span.genres").filter(|g| !g.is_empty()) {
                 let genres = genres
                     .trim()
@@ -214,10 +213,6 @@ impl Site for NorBits {
         !r.content().contains("logout.php")
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         let login_url = format!("{}/login.php", self.root());
         let get = |url: &str| {
@@ -239,7 +234,7 @@ impl Site for NorBits {
                 })
             }
             [index, _] => {
-                let mut r = form_post(
+                let mut r = util::form_post(
                     &format!("{}/takelogin.php", self.root()),
                     &[
                         ("username", &self.username),

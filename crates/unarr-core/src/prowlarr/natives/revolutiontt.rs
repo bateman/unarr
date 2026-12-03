@@ -4,8 +4,8 @@
 
 use serde_json::Value;
 
+use super::html;
 use super::html::Page;
-use super::torrentbytes::{bytes, inner_html, int, must, parse_exact};
 use super::util::{self, Nvc, ACCEPT_HTML};
 use super::{map_all, params, Chain, Login, LoginState, ParseError, Side, Site, Spec};
 use crate::prowlarr::caps::Capabilities;
@@ -141,13 +141,13 @@ impl Site for RevolutionTT {
             .into_iter()
             .skip(1)
         {
-            let details_link = must(&page, row, ".br_right > a")?;
+            let details_link = html::must(&page, row, ".br_right > a")?;
             let details = format!(
                 "{}{}",
                 self.base_url,
                 page.attr(details_link, "href").unwrap_or_default()
             );
-            let mut title = page.text(must(&page, details_link, "b")?);
+            let mut title = page.text(html::must(&page, details_link, "b")?);
             if let Some(rest) = title.strip_prefix("[REQ] ") {
                 title = rest.to_string();
             }
@@ -160,20 +160,22 @@ impl Site for RevolutionTT {
                 page.attr(q_link, "href").unwrap_or_default()
             );
             let date = page
-                .text(must(&page, row, "td:nth-child(6) nobr")?)
+                .text(html::must(&page, row, "td:nth-child(6) nobr")?)
                 .trim()
                 .to_string();
-            let published = parse_exact(&date, "yyyy-MM-ddHH:mm:ss")?;
-            let size_html = inner_html(&page, must(&page, row, "td:nth-child(7)")?);
-            let size = bytes(size_html.split('<').next().unwrap_or("").trim())?;
-            let files = parseutil::get_long_from_string(&page.text(must(&page, row, "td:nth-child(7) > a")?))
-                .map_err(ParseError::Other)?;
-            let grabs = parseutil::get_long_from_string(&page.text(must(&page, row, "td:nth-child(8)")?))
-                .map_err(ParseError::Other)?;
-            let seeders = int(&page.text(must(&page, row, "td:nth-child(9)")?))?;
-            let leechers = int(&page.text(must(&page, row, "td:nth-child(10)")?))?;
+            let published = util::parse_exact(&date, "yyyy-MM-ddHH:mm:ss")?;
+            let size_html = html::inner_html(&page, html::must(&page, row, "td:nth-child(7)")?);
+            let size = util::get_bytes(size_html.split('<').next().unwrap_or("").trim())?;
+            let files =
+                parseutil::get_long_from_string(&page.text(html::must(&page, row, "td:nth-child(7) > a")?))
+                    .map_err(ParseError::Other)?;
+            let grabs =
+                parseutil::get_long_from_string(&page.text(html::must(&page, row, "td:nth-child(8)")?))
+                    .map_err(ParseError::Other)?;
+            let seeders = util::coerce_int(&page.text(html::must(&page, row, "td:nth-child(9)")?))?;
+            let leechers = util::coerce_int(&page.text(html::must(&page, row, "td:nth-child(10)")?))?;
             let category = page
-                .attr(must(&page, row, ".br_type > a")?, "href")
+                .attr(html::must(&page, row, ".br_type > a")?, "href")
                 .unwrap_or_default()
                 .replace("browse.php?cat=", "");
             let imdb = page
@@ -209,10 +211,6 @@ impl Site for RevolutionTT {
         r.has_redirect() || !r.content().contains("/logout.php")
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         match state.answers {
             [] => {
@@ -224,14 +222,11 @@ impl Site for RevolutionTT {
                 })
             }
             [page] => {
-                let mut r = Request::new(Method::Post, format!("{}takelogin.php", self.base_url));
-                r.allow_auto_redirect = true;
+                let mut r = util::form_post(
+                    &format!("{}takelogin.php", self.base_url),
+                    &[("username", &self.username), ("password", &self.password)],
+                );
                 r.set_cookies(&page.cookies);
-                r.set_form(&[
-                    ("username".into(), self.username.clone()),
-                    ("password".into(), self.password.clone()),
-                ]);
-                r.set_header("Content-Type", Some("application/x-www-form-urlencoded"));
                 Ok(Login::Send {
                     request: r,
                     auth: true,

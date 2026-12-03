@@ -10,7 +10,6 @@
 
 use std::time::Duration;
 
-use chrono::{DateTime, NaiveDateTime, TimeZone, Utc};
 use serde_json::Value;
 
 use super::html::Page;
@@ -21,48 +20,6 @@ use crate::prowlarr::cardigann::http::{Method, Request, Response};
 use crate::prowlarr::cardigann::parseutil;
 use crate::prowlarr::release::{Protocol, Release, Torrent};
 use crate::prowlarr::search::{Criteria, Kind};
-
-// --- shared by the scrapers of this wave
-
-/// `ParseUtil.CoerceInt(text)`: a missing text fails the page, as the
-/// original's exception.
-pub(crate) fn coerce_int(text: Option<String>) -> Result<i32, ParseError> {
-    let text = text.ok_or_else(|| ParseError::Other("Value cannot be null. (Parameter 's')".into()))?;
-    parseutil::coerce_int(&text).map_err(ParseError::Other)
-}
-
-/// `ParseUtil.GetBytes(text)`.
-pub(crate) fn get_bytes(text: Option<String>) -> Result<i64, ParseError> {
-    let text = text.ok_or_else(|| ParseError::Other("Value cannot be null. (Parameter 's')".into()))?;
-    parseutil::get_bytes(&text).map_err(ParseError::Other)
-}
-
-/// `DateTime.ParseExact` of a wall clock, read as UTC (the machine's zone,
-/// a fixed offset of zero where the original runs).
-pub(crate) fn parse_exact(text: &str, chrono_format: &str) -> Result<DateTime<Utc>, ParseError> {
-    NaiveDateTime::parse_from_str(text.trim(), chrono_format)
-        .map(|n| Utc.from_utc_datetime(&n))
-        .map_err(|_| ParseError::Other(format!("String '{text}' was not recognized as a valid DateTime.")))
-}
-
-/// The user name and password of `UserPassTorrentBaseSettings`.
-pub(crate) fn user_pass(settings: &Value) -> (String, String) {
-    let s = |k: &str| settings[k].as_str().unwrap_or("").to_string();
-    (s("username"), s("password"))
-}
-
-/// A login form `POST` that follows redirects.
-pub(crate) fn form_post(url: &str, form: &[(&str, &str)]) -> Request {
-    let mut r = Request::new(Method::Post, url);
-    r.allow_auto_redirect = true;
-    r.set_form(
-        &form
-            .iter()
-            .map(|(k, v)| (k.to_string(), v.to_string()))
-            .collect::<Vec<_>>(),
-    );
-    r
-}
 
 // --- the two sites
 
@@ -93,7 +50,7 @@ pub fn site(implementation: &str, settings: &Value) -> Option<Box<dyn Site>> {
         "XSpeeds" => (Variant::XSpeeds, &XSPEEDS),
         _ => return None,
     };
-    let (username, password) = user_pass(settings);
+    let (username, password) = util::user_pass(settings);
     Some(Box::new(TsSite {
         variant,
         spec,
@@ -223,9 +180,9 @@ impl Site for TsSite {
                 .map(|t| t.replace('|', ",").replace(' ', "").trim().to_string());
             let info = details.and_then(|n| page.attr(n, "href"));
             let download = page.q_attr(row, "a[href*=\"download.php\"]", "href");
-            let seeders = coerce_int(page.q_text(row, "td:nth-of-type(7)"))?;
+            let seeders = util::int_of(page.q_text(row, "td:nth-of-type(7)"))?;
             let peers = seeders
-                + coerce_int(
+                + util::int_of(
                     page.q_text(row, "td:nth-of-type(8)")
                         .map(|t| t.trim().to_string()),
                 )?;
@@ -241,11 +198,11 @@ impl Site for TsSite {
             rel.title = title;
             rel.description = description;
             rel.categories = caps.categories.map_tracker_to_newznab(&cat);
-            rel.size = Some(get_bytes(
+            rel.size = Some(util::bytes_of(
                 page.q_text(row, "td:nth-of-type(5)")
                     .map(|t| t.trim().to_string()),
             )?);
-            rel.grabs = Some(coerce_int(page.q_text(row, "td:nth-child(6)"))?);
+            rel.grabs = Some(util::int_of(page.q_text(row, "td:nth-child(6)"))?);
             let (ratio, seed_time) = match self.variant {
                 Variant::ImmortalSeed => (1.0, Some(86400)),
                 Variant::XSpeeds => (0.8, None),
@@ -269,11 +226,11 @@ impl Site for TsSite {
                     ParseError::Other("Object reference not set to an instance of an object.".into())
                 })?;
             let (re, format) = match self.variant {
-                Variant::ImmortalSeed => (&IS_DATE, "%Y-%m-%d %I:%M %p"),
-                Variant::XSpeeds => (&XS_DATE, "%d-%m-%Y %H:%M"),
+                Variant::ImmortalSeed => (&IS_DATE, "yyyy-MM-dd hh:mm tt"),
+                Variant::XSpeeds => (&XS_DATE, "dd-MM-yyyy HH:mm"),
             };
             if let Some(found) = util::group(re, added.trim(), 0) {
-                rel.publish_date = Some(parse_exact(&found, format)?);
+                rel.publish_date = Some(util::parse_exact(&found, format)?);
             }
             out.push(rel);
         }
@@ -284,22 +241,17 @@ impl Site for TsSite {
         !Self::logged_in(r)
     }
 
-    fn has_login(&self) -> bool {
-        true
-    }
-
     fn login(&self, state: &LoginState<'_>) -> Result<Login, ParseError> {
         let take = format!("{}takelogin.php", self.base_url);
         let landing = format!("{}login.php", self.base_url);
         let post = |cookies: Option<&Response>| {
-            let mut r = form_post(
+            let mut r = util::form_post(
                 &take,
                 &[("username", &self.username), ("password", &self.password)],
             );
             if let Some(page) = cookies {
                 r.set_cookies(&page.cookies);
             }
-            r.set_header("Content-Type", Some("application/x-www-form-urlencoded"));
             if self.variant == Variant::XSpeeds {
                 r.set_header("Referer", Some(&landing));
             }

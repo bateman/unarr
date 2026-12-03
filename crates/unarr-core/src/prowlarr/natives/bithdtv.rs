@@ -3,8 +3,8 @@
 
 use serde_json::Value;
 
+use super::html;
 use super::html::Page;
-use super::torrentbytes::{absolute, bytes, child, int, local_wall, parse_exact};
 use super::util::{self, Nvc, ACCEPT_HTML};
 use super::{map_all, params, Chain, ParseError, Side, Site, Spec};
 use crate::prowlarr::caps::Capabilities;
@@ -163,23 +163,23 @@ impl Site for BitHdtv {
             return Ok(out);
         };
         for row in page.children(table).into_iter().skip(1) {
-            let cell = |i: usize| child(&page, row, i);
+            let cell = |i: usize| html::child(&page, row, i);
             let q_link = page.q(cell(2)?, "a").ok_or_else(|| {
                 ParseError::Other("Object reference not set to an instance of an object.".into())
             })?;
             let title = page.attr(q_link, "title");
-            let details = absolute(&page.attr(q_link, "href").unwrap_or_default())?;
+            let details = util::absolute(&page.attr(q_link, "href").unwrap_or_default())?;
             if out.iter().any(|r| r.guid.as_deref() == Some(details.as_str())) {
                 continue;
             }
-            let files = int(&page.text(cell(3)?))?;
-            let grabs = int(&page.text(cell(7)?))?;
+            let files = util::coerce_int(&page.text(cell(3)?))?;
+            let grabs = util::coerce_int(&page.text(cell(7)?))?;
             let download = page
                 .q_attr(row, "a[href^=\"download.php\"]", "href")
                 .ok_or_else(|| {
                     ParseError::Other("Object reference not set to an instance of an object.".into())
                 })?;
-            let download = absolute(&format!("{}{download}", self.base_url))?;
+            let download = util::absolute(&format!("{}{download}", self.base_url))?;
             let cat_href = page
                 .children(cell(1)?)
                 .first()
@@ -194,10 +194,10 @@ impl Site for BitHdtv {
                 .map(|(_, v)| v.into_owned())
                 .unwrap_or_default();
             let date = page.text(cell(5)?).trim().to_string();
-            let published = local_wall(parse_exact(&date, "yyyy-MM-ddHH:mm:ss")?);
-            let size = bytes(&page.text(cell(6)?))?;
-            let seeders = int(page.text(cell(8)?).trim())?;
-            let leechers = int(page.text(cell(9)?).trim())?;
+            let published = util::local_wall(util::parse_exact(&date, "yyyy-MM-ddHH:mm:ss")?);
+            let size = util::get_bytes(&page.text(cell(6)?))?;
+            let seeders = util::coerce_int(page.text(cell(8)?).trim())?;
+            let leechers = util::coerce_int(page.text(cell(9)?).trim())?;
             let (down, up) = match page.attr(row, "bgcolor").as_deref() {
                 Some("#DDDDDD") => (1.0, 2.0),
                 Some("#FFFF99") => (0.0, 1.0),
