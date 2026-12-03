@@ -1,5 +1,52 @@
 {
- "_comment": "The mock trackers of the gazellegames family of native indexers (../README.md): none yet.",
- "routes": [],
+ "_comment": "The mock trackers of the gazellegames family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "gazellegames.net",
+   "path": "/torrents.php",
+   "query": {
+    "action": "download"
+   },
+   "torrent": true
+  },
+  {
+   "host": "gazellegames.net",
+   "path": "/api.php",
+   "query": {
+    "request": "search",
+    "searchstr": "Flight Simulator"
+   },
+   "headers": {
+    "X-API-Key": "fixture-ggn-key"
+   },
+   "file": "natives/gazellegames/search.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "gazellegames.net",
+   "path": "/api.php",
+   "query": {
+    "request": "search",
+    "searchstr": "nomatch"
+   },
+   "headers": {
+    "X-API-Key": "fixture-ggn-key"
+   },
+   "file": "natives/gazellegames/empty.json",
+   "contentType": "application/json"
+  },
+  {
+   "host": "gazellegames.net",
+   "path": "/api.php",
+   "query": {
+    "request": "search"
+   },
+   "headers": {
+    "X-API-Key": "fixture-ggn-key"
+   },
+   "file": "natives/gazellegames/browse.json",
+   "contentType": "application/json"
+  }
+ ],
  "protected": []
 }

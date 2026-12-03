@@ -1,0 +1,16 @@
+# The nebulance family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=nebulance; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-nebulance-caps GET /431/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-nebulance-rss GET /431/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-nebulance-tv GET /431/api?t=tvsearch&q=The%20Pitt&season=1&ep=2&apikey=0123456789abcdef0123456789abcdef
+native-nebulance-tvmaze GET /431/api?t=tvsearch&tvmazeid=79043&season=1&apikey=0123456789abcdef0123456789abcdef
+native-nebulance-daily GET /431/api?t=tvsearch&q=Daily%20Show&season=2026&ep=11%2F30&apikey=0123456789abcdef0123456789abcdef
+native-nebulance-season-alone GET /431/api?t=tvsearch&season=1&apikey=0123456789abcdef0123456789abcdef
+native-nebulance-movie GET /431/api?t=movie&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+native-nebulance-download GET /431/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9Eemx0Q2ZJVFhVWFNneXJVdUw3Uno1SEo3VmpuVi93QWUyaDU5NkFxWnJ1QU1HaUh6MDJZOTZFN3VXcWgzM3NCYXYxeFBPTUJMU0FHT09QQkM5SVRSUzEzYW1OT1l6cXIyWVVsb1E4anAwWURjeVlRTlZjc3liNjZ1RkRYQ1hXNStnPT0&file=The%20Pitt
+native-nebulance-error GET /431/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+sleep 2
+native-nebulance-indexerstatus GET /api/v1/indexerstatus
+native-nebulance-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

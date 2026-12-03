@@ -1,5 +1,112 @@
 {
- "_comment": "The mock trackers of the redacted family of native indexers (../README.md): none yet.",
- "routes": [],
+ "_comment": "The mock trackers of the redacted family of native indexers (../README.md).",
+ "routes": [
+  {
+   "host": "redacted.sh",
+   "path": "/ajax.php",
+   "query": {
+    "action": "download"
+   },
+   "headers": {
+    "Authorization": "fixture-red-key"
+   },
+   "torrent": true
+  },
+  {
+   "host": "redacted.sh",
+   "path": "/ajax.php",
+   "query": {
+    "action": "browse",
+    "artistname": "Pink Floyd"
+   },
+   "headers": {
+    "Authorization": "fixture-red-key"
+   },
+   "file": "natives/redacted/artist.json",
+   "contentType": "application/json; charset=utf-8"
+  },
+  {
+   "host": "redacted.sh",
+   "path": "/ajax.php",
+   "query": {
+    "action": "browse",
+    "searchstr": "Dune"
+   },
+   "headers": {
+    "Authorization": "fixture-red-key"
+   },
+   "file": "natives/redacted/book.json",
+   "contentType": "application/json; charset=utf-8"
+  },
+  {
+   "host": "redacted.sh",
+   "path": "/ajax.php",
+   "query": {
+    "action": "browse",
+    "searchstr": "nomatch"
+   },
+   "headers": {
+    "Authorization": "fixture-red-key"
+   },
+   "file": "natives/redacted/empty.json",
+   "contentType": "application/json; charset=utf-8"
+  },
+  {
+   "host": "redacted.sh",
+   "path": "/ajax.php",
+   "query": {
+    "action": "browse"
+   },
+   "headers": {
+    "Authorization": "fixture-red-key"
+   },
+   "file": "natives/redacted/browse.json",
+   "contentType": "application/json; charset=utf-8"
+  },
+  {
+   "host": "redacted.sh",
+   "path": "/ajax.php",
+   "status": 401,
+   "file": "natives/redacted/bad-key.json",
+   "contentType": "application/json; charset=utf-8"
+  },
+  {
+   "host": "orpheus.network",
+   "path": "/ajax.php",
+   "query": {
+    "action": "download"
+   },
+   "headers": {
+    "Authorization": "token fixture-ops-key"
+   },
+   "torrent": true
+  },
+  {
+   "host": "orpheus.network",
+   "path": "/ajax.php",
+   "query": {
+    "action": "browse",
+    "artistname": "The Beatles",
+    "groupname": "Abbey Road"
+   },
+   "headers": {
+    "Authorization": "token fixture-ops-key"
+   },
+   "file": "natives/orpheus/album.json",
+   "contentType": "application/json; charset=utf-8"
+  },
+  {
+   "host": "orpheus.network",
+   "path": "/ajax.php",
+   "query": {
+    "action": "browse"
+   },
+   "headers": {
+    "Authorization": "token fixture-ops-key"
+   },
+   "file": "natives/orpheus/browse.json",
+   "contentType": "application/json; charset=utf-8"
+  }
+ ],
  "protected": []
 }

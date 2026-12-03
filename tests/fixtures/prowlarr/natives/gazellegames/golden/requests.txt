@@ -1,0 +1,14 @@
+# The gazellegames family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=gazellegames; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-gazellegames-caps GET /411/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-gazellegames-rss GET /411/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-gazellegames-search GET /411/api?t=search&q=Flight%20Simulator&apikey=0123456789abcdef0123456789abcdef
+native-gazellegames-category GET /411/api?t=search&cat=4050%2C1000&minsize=1048576&apikey=0123456789abcdef0123456789abcdef
+native-gazellegames-nomatch GET /411/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-gazellegames-download GET /411/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EOUZWbGI5T0hIUmFQOUpyZGRURVhrc3NLVmE5R3RKK00wS0hWdS96MWsyOXZyRW9SaHVpejE2ZW5xaEkrTzRJZzdkMkdVVVFwdzdLZTNOaHJoSU5kRFMxaFQvSURUMU0wNkZyUVZKOUZLQnpPa3hWTXFMMkx6RHJhV0hBaHhaejFXSXZGbEc2OURYTUtYQzdCWVNyNkk4PQ&file=Flight
+native-search-gazellegames GET /api/v1/search?query=Zelda&type=search&indexerIds=411&limit=100&offset=0
+sleep 2
+native-gazellegames-indexerstatus GET /api/v1/indexerstatus
+native-gazellegames-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

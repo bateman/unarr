@@ -1,0 +1,15 @@
+# The ptp family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=ptp; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-ptp-caps GET /421/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-ptp-rss GET /421/api?t=search&cat=2000&apikey=0123456789abcdef0123456789abcdef
+native-ptp-movie GET /421/api?t=movie&imdbid=tt7740496&cat=2000&apikey=0123456789abcdef0123456789abcdef
+native-ptp-search GET /421/api?t=search&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+native-ptp-page2 GET /421/api?t=search&offset=50&limit=50&apikey=0123456789abcdef0123456789abcdef
+native-ptp-nomatch GET /421/api?t=movie&q=nomatch&apikey=0123456789abcdef0123456789abcdef
+native-ptp-download GET /421/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EOU04dFdnNlY1M1BjNHpodmhWMXBScWJHVTZWZmxKc2krZWpPVzVBY21hUkNINTVscHJHS3ZLd2JYZXBXbEdUNFdoNW1QaTlScm1rZXZFYXpQZEVGbit6Um1hb1hCc1ZjSjhQN2FnRjduTTY&file=Nightmare%20Alley
+native-search-ptp GET /api/v1/search?query=Nightmare&type=movie&indexerIds=421&limit=100&offset=0
+sleep 2
+native-ptp-indexerstatus GET /api/v1/indexerstatus
+native-ptp-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

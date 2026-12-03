@@ -1,0 +1,74 @@
+{
+ "rows": [
+  {
+   "id": 901,
+   "name": "Nightmare.Alley.2021.German.DL.1080p.BluRay.x264-GRP",
+   "category": 9,
+   "added": 1796061600,
+   "size": 12884901888,
+   "numfiles": 4,
+   "seeders": 30,
+   "leechers": 2,
+   "snatched": 17,
+   "imdbId": 7740496,
+   "tvdbId": null,
+   "tmdbId": 597208,
+   "poster": "/posters/901.jpg",
+   "title": "Nightmare Alley",
+   "title_origin": "Nightmare Alley",
+   "year": 2021,
+   "pid": 4711,
+   "release_type": "P2P",
+   "genres": [
+    "Drama",
+    "Thriller"
+   ],
+   "tags": [
+    "German",
+    "DL"
+   ]
+  },
+  {
+   "id": 902,
+   "name": "The.Pitt.S01E02.German.DL.1080p.WEB.h264-GRP",
+   "category": 53,
+   "added": 1796058000,
+   "size": 2147483648,
+   "numfiles": 4,
+   "seeders": 12,
+   "leechers": 0,
+   "snatched": 17,
+   "imdbId": null,
+   "tvdbId": 448176,
+   "tmdbId": null,
+   "poster": null,
+   "title": "The Pitt",
+   "title_origin": null,
+   "year": 2025,
+   "pid": null,
+   "release_type": "Scene",
+   "genres": [],
+   "tags": []
+  },
+  {
+   "id": 903,
+   "name": "Some.App.v1.0-GRP",
+   "category": 2,
+   "added": 1796050000,
+   "size": 104857600,
+   "numfiles": 4,
+   "seeders": 3,
+   "leechers": 1,
+   "snatched": 17,
+   "imdbId": null,
+   "tvdbId": null,
+   "tmdbId": null,
+   "poster": null,
+   "title": null,
+   "title_origin": null,
+   "year": null,
+   "pid": null,
+   "release_type": null
+  }
+ ]
+}
