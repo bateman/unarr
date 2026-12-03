@@ -1,0 +1,44 @@
+{
+ "current_page": 1,
+ "data": [
+  {
+   "id": 9001,
+   "url": "https://privatehd.to/torrent/9001-godzilla-2014-2160p-uhd-bluray-remux-hdr-hevc-atmos-triton",
+   "download": "https://privatehd.to/rss/download/fixture-key/9001.torrent",
+   "type": "Movie",
+   "info_hash": "0000000000000000000000000000000000002329",
+   "file_name": "Godzilla 2014 2160p UHD BluRay REMUX HDR HEVC Atmos-TRiToN",
+   "file_size": 69914591044,
+   "file_count": 3,
+   "seed": 27,
+   "leech": 5,
+   "completed": 7,
+   "upload_multiply": 1,
+   "download_multiply": 1,
+   "video_quality": "2160p",
+   "created_at": "2026-11-30 00:24:49",
+   "created_at_iso": "2026-11-30T00:24:49-04:00",
+   "movie_tv": {
+    "imdb": "tt0831387",
+    "tmdb": "124905",
+    "tvdb": ""
+   },
+   "audio": [
+    {
+     "id": 1,
+     "language": "Korean"
+    }
+   ],
+   "subtitle": [
+    {
+     "id": 2,
+     "language": "English"
+    },
+    {
+     "id": 3,
+     "language": "Italian"
+    }
+   ]
+  }
+ ]
+}

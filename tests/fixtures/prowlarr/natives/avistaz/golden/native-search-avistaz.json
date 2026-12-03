@@ -1,0 +1,210 @@
+{
+  "body": [
+    {
+      "age": 2,
+      "ageHours": 67.1984345081111,
+      "ageMinutes": 4031.9060710233334,
+      "categories": [
+        {
+          "id": 5040,
+          "name": "TV/HD",
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/301/download?apikey=0123456789abcdef0123456789abcdef&link=SXg4L0Zza1JQbERTcU5od2lBa2FIOHU1WDUwM1hPNnJCY2hQNGNWUDVmcmxsdkNlbnc2d2RNTllwZU1qYlZxV0hyL0ZXZXByY0lKMlVoSUVXS2dRZzlRMlhPdHkwL1UzNXJBT0thc2JrNTQ9&file=Running+Man+E323+720p+WEB-DL+AAC+H.264-GRP",
+      "fileName": "Running Man E323 720p WEB-DL AAC H.264-GRP.torrent",
+      "files": 3,
+      "grabs": 7,
+      "guid": "https://avistaz.to/torrent/5001-running-man-e323-720p-web-dl-aac-h-264-grp",
+      "imdbId": 0,
+      "indexer": "AvistaZ",
+      "indexerFlags": [],
+      "indexerId": 301,
+      "infoHash": "0000000000000000000000000000000000001389",
+      "infoUrl": "https://avistaz.to/torrent/5001-running-man-e323-720p-web-dl-aac-h-264-grp",
+      "leechers": 2,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T11:00:00Z",
+      "seeders": 40,
+      "size": 1395864371,
+      "sortTitle": "running man e323 720p web dl aac h 264 grp",
+      "title": "Running Man E323 720p WEB-DL AAC H.264-GRP",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 113561
+    },
+    {
+      "age": 3,
+      "ageHours": 92.19843858919444,
+      "ageMinutes": 5531.906315358333,
+      "categories": [
+        {
+          "id": 2045,
+          "name": "Movies/UHD",
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/301/download?apikey=0123456789abcdef0123456789abcdef&link=cHRpeUg0U3VxbHhWbGdhMzBlaEpna0tQOGxXaXZuSW95aDhvUEJ6UkhRc0hxOVF3WEZOSmVZM20xR0VIMzIvUGFXdTd6QkVkUUE4c0FMai90QWN6RHZhOEc2S3hvL004NjcyZkc5dnJidjA9&file=Parasite+2019+2160p+UHD+BluRay+REMUX+HDR+HEVC+Atmos-GRP",
+      "fileName": "Parasite 2019 2160p UHD BluRay REMUX HDR HEVC Atmos-GRP.torrent",
+      "files": 3,
+      "grabs": 7,
+      "guid": "https://avistaz.to/torrent/5002-parasite-2019-2160p-uhd-bluray-remux-hdr-hevc-atmos-grp",
+      "imdbId": 6751668,
+      "indexer": "AvistaZ",
+      "indexerFlags": [
+        "halfleech"
+      ],
+      "indexerId": 301,
+      "infoHash": "000000000000000000000000000000000000138a",
+      "infoUrl": "https://avistaz.to/torrent/5002-parasite-2019-2160p-uhd-bluray-remux-hdr-hevc-atmos-grp",
+      "leechers": 5,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T10:00:00Z",
+      "seeders": 25,
+      "size": 69914591044,
+      "sortTitle": "parasite 2019 2160p uhd bluray remux hdr hevc atmos grp",
+      "title": "Parasite 2019 2160p UHD BluRay REMUX HDR HEVC Atmos-GRP",
+      "tmdbId": 496243,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 4,
+      "ageHours": 116.19843860363889,
+      "ageMinutes": 6971.906316218333,
+      "categories": [
+        {
+          "id": 3000,
+          "name": "Audio",
+          "subCategories": [
+            {
+              "id": 3010,
+              "name": "Audio/MP3",
+              "subCategories": []
+            },
+            {
+              "id": 3020,
+              "name": "Audio/Video",
+              "subCategories": []
+            },
+            {
+              "id": 3030,
+              "name": "Audio/Audiobook",
+              "subCategories": []
+            },
+            {
+              "id": 3040,
+              "name": "Audio/Lossless",
+              "subCategories": []
+            },
+            {
+              "id": 3050,
+              "name": "Audio/Other",
+              "subCategories": []
+            },
+            {
+              "id": 3060,
+              "name": "Audio/Foreign",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/301/download?apikey=0123456789abcdef0123456789abcdef&link=S1ZxMFFIVjNmYWVZVEZyb3EwMmg5ZGxGcGtUeVhZbFpUL3o5d2Q3ejMvcEJzNzV5WXRaclhpbmNuM0JtWnJHNzBZOHRkRDQzK3BjRnZiMEd3aEtqSkhNbmJMREFmYy9rZVFsNWhZejdoUUk9&file=IU+-+Love+Poem+2019+FLAC",
+      "fileName": "IU - Love Poem 2019 FLAC.torrent",
+      "files": 3,
+      "grabs": 7,
+      "guid": "https://avistaz.to/torrent/5003-iu---love-poem-2019-flac",
+      "imdbId": 0,
+      "indexer": "AvistaZ",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 301,
+      "infoHash": "000000000000000000000000000000000000138b",
+      "infoUrl": "https://avistaz.to/torrent/5003-iu---love-poem-2019-flac",
+      "leechers": 0,
+      "protocol": "torrent",
+      "publishDate": "2026-11-28T10:00:00Z",
+      "seeders": 9,
+      "size": 314572800,
+      "sortTitle": "iu love poem 2019 flac",
+      "title": "IU - Love Poem 2019 FLAC",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3,
+      "ageHours": 73.78482749675,
+      "ageMinutes": 4427.089649806667,
+      "categories": [
+        {
+          "id": 2045,
+          "name": "Movies/UHD",
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/305/download?apikey=0123456789abcdef0123456789abcdef&link=TWFhNVk2bEF1MkEzSmFPbzFwUmhJbU95ZDlMQlRuS045aTNyTFNQN05MWG9udk5Ub0VzdGVWbC92NVRBbStyUk1sQ3lVYWlsQjNmM0xKUS9URERuUlBsN21sbVk0SU5kMG4xTVJkNk9FaE09&file=Godzilla+2014+2160p+UHD+BluRay+REMUX+HDR+HEVC+Atmos-TRiToN",
+      "fileName": "Godzilla 2014 2160p UHD BluRay REMUX HDR HEVC Atmos-TRiToN.torrent",
+      "files": 3,
+      "grabs": 7,
+      "guid": "https://privatehd.to/torrent/9001-godzilla-2014-2160p-uhd-bluray-remux-hdr-hevc-atmos-triton",
+      "imdbId": 831387,
+      "indexer": "PrivateHD",
+      "indexerFlags": [],
+      "indexerId": 305,
+      "infoHash": "0000000000000000000000000000000000002329",
+      "infoUrl": "https://privatehd.to/torrent/9001-godzilla-2014-2160p-uhd-bluray-remux-hdr-hevc-atmos-triton",
+      "leechers": 5,
+      "protocol": "torrent",
+      "publishDate": "2026-11-30T04:24:49Z",
+      "seeders": 27,
+      "size": 69914591044,
+      "sortTitle": "godzilla 2014 2160p uhd bluray remux hdr hevc atmos triton",
+      "title": "Godzilla 2014 2160p UHD BluRay REMUX HDR HEVC Atmos-TRiToN",
+      "tmdbId": 124905,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 4,
+      "ageHours": 97.78482750311112,
+      "ageMinutes": 5867.0896501883335,
+      "categories": [
+        {
+          "id": 5040,
+          "name": "TV/HD",
+          "subCategories": []
+        }
+      ],
+      "downloadUrl": "http://127.0.0.1:9696/305/download?apikey=0123456789abcdef0123456789abcdef&link=K2R0aWdKUVVRcjZ5Nm5ON3ZmZVpodzE3R1A3azZUK2FyQlo5T3MxY1lnN0xwYzljOFNVWkFBMEY1M1VKcFBLcG1qTGVGWm9mdk1qWFIxVXdNcXc5Y0FaWTAyL0VTdVVlYld4TXB2ZFJabEk9&file=The+Pitt+S01E02+1080p+MAX+WEB-DL+DDP5.1+H.264-GRP",
+      "fileName": "The Pitt S01E02 1080p MAX WEB-DL DDP5.1 H.264-GRP.torrent",
+      "files": 3,
+      "grabs": 7,
+      "guid": "https://privatehd.to/torrent/9002-the-pitt-s01e02-1080p-max-web-dl-ddp5-1-h-264-grp",
+      "imdbId": 31938062,
+      "indexer": "PrivateHD",
+      "indexerFlags": [],
+      "indexerId": 305,
+      "infoHash": "000000000000000000000000000000000000232a",
+      "infoUrl": "https://privatehd.to/torrent/9002-the-pitt-s01e02-1080p-max-web-dl-ddp5-1-h-264-grp",
+      "leechers": 3,
+      "protocol": "torrent",
+      "publishDate": "2026-11-29T04:24:49Z",
+      "seeders": 50,
+      "size": 2900000000,
+      "sortTitle": "pitt s01e02 1080p max web dl ddp5 1 h 264 grp",
+      "title": "The Pitt S01E02 1080p MAX WEB-DL DDP5.1 H.264-GRP",
+      "tmdbId": 250307,
+      "tvMazeId": 0,
+      "tvdbId": 448176
+    }
+  ],
+  "recordedAt": "2026-12-03T06:11:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?query=Godzilla&type=search&indexerIds=301&indexerIds=305&limit=100&offset=0"
+  },
+  "status": 200
+}

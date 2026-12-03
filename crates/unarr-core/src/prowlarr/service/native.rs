@@ -298,6 +298,11 @@ impl Service {
                     };
                     answers.push(response);
                 }
+                Login::Save(values) => {
+                    if indexer.id > 0 {
+                        self.save_settings(indexer.id, values).await;
+                    }
+                }
                 Login::Done(cookies) => {
                     if let Some(c) = &cookies {
                         self.store_cookies(indexer.id, Some(c), Some(now + Duration::days(COOKIE_DAYS)))
@@ -310,6 +315,27 @@ impl Service {
                     return Ok(kept);
                 }
             }
+        }
+    }
+
+    /// `IndexerRepository.UpdateSettings`: values laid over the stored
+    /// settings of an indexer.
+    async fn save_settings(&self, id: i64, values: serde_json::Map<String, serde_json::Value>) {
+        let saved = self
+            .db
+            .call(move |c| {
+                let kind = crate::model::ProviderKind::Indexer;
+                let Some(mut p) = crate::store::providers::get_provider(c, kind, id)? else {
+                    return Ok(false);
+                };
+                if let Some(obj) = p.settings.as_object_mut() {
+                    obj.extend(values);
+                }
+                crate::store::providers::update_provider(c, &p)
+            })
+            .await;
+        if let Err(e) = saved {
+            tracing::warn!("the settings of indexer {id} not saved: {e:#}");
         }
     }
 

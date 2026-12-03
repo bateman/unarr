@@ -1,0 +1,30 @@
+[
+  {
+    "after": "native-avistaz-caps",
+    "messages": [
+      {
+        "body": {
+          "version": "3.1.0.5799"
+        },
+        "name": "version"
+      }
+    ]
+  },
+  {
+    "after": "native-avistaz-rss",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+{
+ "status": 0,
+ "data": [
+  {
+   "id": 400001,
+   "hash": "0000000000000000000000000000000000061A81",
+   "leechers": 1,
+   "seeders": 46,
+   "name": "The Pitt S01E02 1080p WEB-DL DD5.1 H.264-NTb",
+   "descr": "",
+   "times_completed": 30,
+   "size": 2147483648,
+   "utadded": 0,
+   "added": "2026-11-30T20:30:46+0000",
+   "comments": 2,
+   "numfiles": 4,
+   "filename": "The.Pitt.S01E02.1080p.WEB-DL.DD5.1.H.264-NTb.torrent",
+   "freeleech": "no",
+   "type_category": 2,
+   "type_codec": 1,
+   "type_medium": 6,
+   "type_origin": 0,
+   "type_exclusive": 0,
+   "torrent_status": "",
+   "bookmarked": 0,
+   "wishlisted": 0,
+   "tags": [],
+   "tvdb": {
+    "id": 448176,
+    "season": 1,
+    "episode": 2
+   }
+  }
+ ]
+}

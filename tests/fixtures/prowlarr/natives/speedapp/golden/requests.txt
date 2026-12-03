@@ -1,0 +1,17 @@
+# The speedapp family of milestone 5d's native indexers, against the
+# pages of trackers/natives, hand-made from each class's parser.
+# Recorded with make golden-prowlarr-natives GROUP=speedapp; the
+# downloads' links protected with a fixed IV (scripts/prowlarr-link.py).
+native-speedapp-caps GET /311/api?t=caps&apikey=0123456789abcdef0123456789abcdef
+native-speedapp-rss GET /311/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-speedapp-tv GET /311/api?t=tvsearch&imdbid=tt31938062&season=1&ep=2&cat=5000&apikey=0123456789abcdef0123456789abcdef
+native-speedapp-movie GET /311/api?t=movie&q=Nightmare%20Alley&apikey=0123456789abcdef0123456789abcdef
+native-speedapp-music GET /311/api?t=music&q=Alpha%20Zulu&apikey=0123456789abcdef0123456789abcdef
+native-speedapp-download GET /311/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EeXUrNkxIeWJuRWw0OVIvTFFvWWtOK1A5NUY1S2RBTjRFcGx3ZzNld0lwcE43OXZHSWNPZ0hjdUROY2RhQVFvNFE9PQ&file=The%20Pitt
+native-retroflix-rss GET /312/api?t=search&apikey=0123456789abcdef0123456789abcdef
+native-retroflix-movie GET /312/api?t=movie&imdbid=tt0034583&apikey=0123456789abcdef0123456789abcdef
+native-retroflix-download GET /312/download?apikey=0123456789abcdef0123456789abcdef&link=QUFFQ0F3UUZCZ2NJQ1FvTERBME9EemM3MDUyQUxxSWZBZUwxa0hNNDZFZDVkMU5pQWhrZTJ5ODllOEZ3YWwyOWJPQXQzMklkRnpNdS9qS1FsaWhNc0JNTElOZ1VZRFVvVWk0YzgrRjhpZm89&file=Casablanca
+native-search-speedapp GET /api/v1/search?query=Nightmare&type=search&indexerIds=311&indexerIds=312&limit=100&offset=0
+sleep 2
+native-speedapp-indexerstatus GET /api/v1/indexerstatus
+native-speedapp-history GET /api/v1/history?page=1&pageSize=200&sortKey=date&sortDirection=descending

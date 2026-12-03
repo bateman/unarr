@@ -1,0 +1,122 @@
+{
+ "current_page": 1,
+ "data": [
+  {
+   "id": 5001,
+   "url": "https://avistaz.to/torrent/5001-running-man-e323-720p-web-dl-aac-h-264-grp",
+   "download": "https://avistaz.to/rss/download/fixture-key/5001.torrent",
+   "type": "TV-Show",
+   "info_hash": "0000000000000000000000000000000000001389",
+   "file_name": "Running Man E323 720p WEB-DL AAC H.264-GRP",
+   "file_size": 1395864371,
+   "file_count": 3,
+   "seed": 40,
+   "leech": 2,
+   "completed": 7,
+   "upload_multiply": 1,
+   "download_multiply": 1,
+   "video_quality": "720p",
+   "created_at": "2026-11-30 20:00:00",
+   "created_at_iso": "2026-11-30T20:00:00+09:00",
+   "movie_tv": {
+    "imdb": "",
+    "tmdb": "",
+    "tvdb": "113561"
+   },
+   "audio": [
+    {
+     "id": 1,
+     "language": "Korean"
+    }
+   ],
+   "subtitle": [
+    {
+     "id": 2,
+     "language": "English"
+    },
+    {
+     "id": 3,
+     "language": "Italian"
+    }
+   ]
+  },
+  {
+   "id": 5002,
+   "url": "https://avistaz.to/torrent/5002-parasite-2019-2160p-uhd-bluray-remux-hdr-hevc-atmos-grp",
+   "download": "https://avistaz.to/rss/download/fixture-key/5002.torrent",
+   "type": "Movie",
+   "info_hash": "000000000000000000000000000000000000138a",
+   "file_name": "Parasite 2019 2160p UHD BluRay REMUX HDR HEVC Atmos-GRP",
+   "file_size": 69914591044,
+   "file_count": 3,
+   "seed": 25,
+   "leech": 5,
+   "completed": 7,
+   "upload_multiply": 1,
+   "download_multiply": 0.5,
+   "video_quality": "2160p",
+   "created_at": "2026-11-29 10:00:00",
+   "created_at_iso": "2026-11-29T10:00:00+00:00",
+   "movie_tv": {
+    "imdb": "tt6751668",
+    "tmdb": "496243",
+    "tvdb": ""
+   },
+   "audio": [
+    {
+     "id": 1,
+     "language": "Korean"
+    }
+   ],
+   "subtitle": [
+    {
+     "id": 2,
+     "language": "English"
+    },
+    {
+     "id": 3,
+     "language": "Italian"
+    }
+   ]
+  },
+  {
+   "id": 5003,
+   "url": "https://avistaz.to/torrent/5003-iu---love-poem-2019-flac",
+   "download": "https://avistaz.to/rss/download/fixture-key/5003.torrent",
+   "type": "Music",
+   "info_hash": "000000000000000000000000000000000000138b",
+   "file_name": "IU - Love Poem 2019 FLAC",
+   "file_size": 314572800,
+   "file_count": 3,
+   "seed": 9,
+   "leech": 0,
+   "completed": 7,
+   "upload_multiply": 1,
+   "download_multiply": 0,
+   "video_quality": "",
+   "created_at": "2026-11-28 10:00:00",
+   "created_at_iso": "2026-11-28T10:00:00+00:00",
+   "movie_tv": {
+    "imdb": "",
+    "tmdb": "",
+    "tvdb": ""
+   },
+   "audio": [
+    {
+     "id": 1,
+     "language": "Korean"
+    }
+   ],
+   "subtitle": [
+    {
+     "id": 2,
+     "language": "English"
+    },
+    {
+     "id": 3,
+     "language": "Italian"
+    }
+   ]
+  }
+ ]
+}
