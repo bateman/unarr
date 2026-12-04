@@ -36,9 +36,8 @@ release ([#9](https://github.com/bateman/unarr/issues/9)).
 
 See [docs/DESIGN.md](docs/DESIGN.md) for the reasoning and every decision,
 the work orders of each phase under `docs/`,
-[docs/audit/README.md](docs/audit/README.md) for the audits,
-[docs/homelab-compose.md](docs/homelab-compose.md) for running it in place of
-the originals, and [docs/originals-comparison.md](docs/originals-comparison.md)
+[docs/audit/README.md](docs/audit/README.md) for the audits, and
+[docs/originals-comparison.md](docs/originals-comparison.md)
 for what it saves against them in RAM, CPU and latency.
 
 ## Goals
