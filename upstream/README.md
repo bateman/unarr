@@ -587,13 +587,63 @@ the tests answer from the mocks. The report is
 13 or later is warned of. The workflow `upstream` runs it every Monday
 (`definitions-prowlarr`, read-only token, no secret) and, when a run
 fails, opens the issue "Prowlarr definitions: an upstream change fails the
-tests" unless it is open (`definitions-issue-prowlarr`).
+tests" unless it is open (`definitions-issue-prowlarr`), and moves nothing.
 
-Moving the pin is a change of its own, by hand, on a `prowlarr/` branch:
-the new `commit` and `date` in the pin, `make ui` (it fetches the copy),
-`make check`; a golden that changes with it is recorded again with
-`make golden-prowlarr*`, the original reading the same copy. The triage
-never moves it.
+### The pin moves by itself
+
+When no run fails, the pin moves to the triage's target
+(`scripts/definitions-bump.py`, tested in
+`scripts/tests/test_definitions_bump.py`), as a person moved it by hand:
+
+```sh
+make upstream-prowlarr-definitions RUN=1   # first: the triage, which must pass
+make bump-prowlarr-definitions             # STEPS=fetch,record,apply,test,summary; LISTS=
+```
+
+| Step | What it does |
+|---|---|
+| `fetch` | the pinned original's tarball (`make ui` fetched it; checked against `upstream/prowlarr.pin`) and the definitions at the target and at the pin, into `.cache/bump/prowlarr-definitions`: the record step has no network |
+| `record` | the pinned original, the goldens' own binary, records the request lists of `make bump-prowlarr` twice, reading the copy at the target, then the pinned copy (the baseline): `golden`, `engine`, `writes`. Not the native indexers' (`natives-*`), which read no definition, nor `sync`, which needs the real Sonarr and Radarr beside it |
+| `apply` | the recordings compared with HEAD's, read as untrusted; the copy at the target fetched where the tests read it; then the new `commit` and `date` in the pin, and only the recordings and schemas the new copy changed: changed beyond the instants with it and not with the pinned copy |
+| `test` | `cargo test --workspace` and the scripts' tests, as `make bump-<app>`'s |
+| `summary` | `summary.md`: the definitions, what was written, the tests, and what is left to check by hand |
+
+A recording of the same original changes from one run to the next
+(elapsed times, ids, the tokens of the download links: 43 of the 229 files
+of `golden` on 4 December 2026), hence the baseline. A file that changes
+with both copies is not written, nor `golden/log.json` (the original's
+own log lines, which one line logged earlier or later changes), and the
+summary names them: a change the new copy made there is hidden in the
+noise, and if a contract test fails on it, it is recorded again by hand
+(`make golden-prowlarr*`). So is the list `sync` when a definition of an
+indexer it syncs changed (`make golden-prowlarr-sync`, then `cargo test
+-p unarr-api --test prowlarr_sync`). Tried on 4 December 2026, from
+`e33e63ba` to `b8358803` (13 definitions changed, one removed): the record
+step took 7 minutes, the move wrote `golden/indexer-schema.json` alone,
+and `contract_prowlarr`, which fails on the new copy with the old golden,
+passed with it.
+
+In the workflow it is the release chain's jobs, the same steps (YAML
+anchors), with `APP=prowlarr-definitions` and the Make targets of that
+name:
+
+| Job | Permissions | What it does |
+|-----|-------------|--------------|
+| `definitions-prowlarr` | `contents: read`, `pull-requests: read` | the triage; then `make upstream-plan-prowlarr-definitions` (below) and, for a bump, `make bump-prowlarr-definitions STEPS=fetch`, handed on with the tree |
+| `record-prowlarr-definitions` | none | `record-<app>`'s steps: `STEPS=record` as a user of its own, with no network |
+| `test-prowlarr-definitions` | none | `test-<app>`'s steps: `STEPS=apply` (it fetches the new copy), then `STEPS=test` as a user of its own, with no network |
+| `publish-prowlarr-definitions` | `contents: write`, `pull-requests: read` | `publish-<app>`'s steps: `STEPS=apply,summary`, then `make upstream-pr-prowlarr-definitions`: the commit `Move Prowlarr's definitions to <commit>` (the pin, the goldens, the schemas, nothing else), the branch `prowlarr/definitions-<commit>`, and, with `UPSTREAM_TOKEN`, the draft PR with the summary as its first comment. No label, no loop: there is nothing to port |
+
+What the plan decides, in this order: `failed` (a run failed: the issue,
+and the pin stays), `none` (no definition changed), `untested` (the
+triage ran without `RUN=1`), `open` (a pull request from a
+`prowlarr/definitions-*` branch is open: one at a time; the newer commit
+comes with the next run after it is merged or closed), `branch` (a
+`prowlarr/definitions-*` branch exists with no pull request, as the
+publish job leaves it without `UPSTREAM_TOKEN`: nothing pushed until its
+PR is opened and merged or the branch deleted), `bump`.
+`pr` asks `open` and `branch` again just before it pushes, and pushes
+without force.
 
 Choices, and the alternatives left aside:
 
@@ -605,8 +655,19 @@ Choices, and the alternatives left aside:
   Left aside: every definition at the target for the replay too, where a
   definition added upstream changes the indexer schema golden and hides
   what broke.
-- **An issue, not a PR.** What breaks is fixed in the engine or in the
-  mock's pages, by a person; the pin moves after.
+- **An issue, not a PR, when a run fails.** What breaks is fixed in the
+  engine or in the mock's pages, by a person; the pin moves after, by
+  itself, at the next run that passes.
+- **A draft PR when the runs pass**, opened as the release chain opens
+  its own. Left aside: pushing the pin to `main` by itself (a change of
+  the goldens is reviewed), and updating the open PR to each newer commit
+  (it would move under its reviewer; the next run after it is merged
+  catches up in one step).
+- **The pinned original records the goldens again, with a baseline.**
+  Left aside: recording once and writing every file that differs from
+  HEAD (the run-to-run noise would be committed every week), and writing
+  no golden (a definition added or removed upstream changes
+  `indexer/schema`, whose golden the contract tests compare).
 
 ## What the maintainer sets
 
