@@ -67,6 +67,13 @@ ones left in the work directory, ``<UNARR_CACHE or .cache>/bump/<app>``
     leaves the cursor where it was (issue #9, section 6), and
     ``test_the_shipped_cursors_are_at_the_pins`` fails: the port is not done.
 
+Prowlarr (phase 5, decision 6) goes the same way, but: its request lists
+sit below its suites (``tests/fixtures/prowlarr/<suite>/golden/``, named
+``engine``, ``natives-<group>``, ``sync``, ``writes``) and are recorded with
+the variables their Make targets give; the fetch step also fetches the
+pinned definitions (``upstream/prowlarr-definitions.pin``) into the work
+directory, since the record step has no network; there are no test vectors.
+
 The importer's ``MAX_KNOWN_MIGRATION`` is not raised here: the test that
 compares it with the pin (``the_pinned_release_is_within_the_known_migrations``)
 is the reminder that the mapping must be checked against the new
@@ -121,15 +128,31 @@ class App:
     # Variable names the fixture script reads.
     version_env: str
     sha_env: str
-    vectors: str
+    # The ported test vectors, or None: Prowlarr's upstream tests give none.
+    vectors: str | None
     importer: str
     schemas: str
     # The fixture script's library directory variable, for the summary.
     media_env: str
+    # Whether the request lists sit below suites (Prowlarr's
+    # tests/fixtures/prowlarr/<suite>/golden/), not beside the main one.
+    nested_lists: bool = False
 
     @property
     def fixture_script(self) -> Path:
         return SCRIPTS / f"{self.key}-fixture.sh"
+
+    @property
+    def suffix(self) -> str:
+        """The suffix of its Make targets: `golden`, `golden-radarr`,
+        `golden-prowlarr`; `recyclarr`, `recyclarr-radarr`."""
+        return "" if self.key == "sonarr" else f"-{self.key}"
+
+    @property
+    def always_hub(self) -> bool:
+        """Radarr's and Prowlarr's fixture scripts always listen to the hub,
+        Sonarr's when a list asks."""
+        return self.key != "sonarr"
 
     @property
     def fixtures(self) -> Path:
@@ -143,6 +166,10 @@ APPS = {
     "radarr": App("radarr", "Radarr", "Radarr.{branch}.{version}.linux-core-x64.tar.gz", "radarr.db",
                   "RADARR_VERSION", "RADARR_SHA256", "tests/vectors/radarr", "crates/unarr-import/src/radarr.rs",
                   "crates/unarr-api/schemas/radarr", "MOVIES_DIR"),
+    # No library: Prowlarr's fixture has indexers, not media.
+    "prowlarr": App("prowlarr", "Prowlarr", "Prowlarr.{branch}.{version}.linux-core-x64.tar.gz", "prowlarr.db",
+                    "PROWLARR_VERSION", "PROWLARR_SHA256", None, "crates/unarr-import/src/prowlarr.rs",
+                    "crates/unarr-api/schemas/prowlarr", "", nested_lists=True),
 }
 
 # The directories of the vectors, by the upstream test directory they come from.
@@ -155,6 +182,9 @@ ASSET_HOSTS = {"release-assets.githubusercontent.com", "objects.githubuserconten
 
 # What a request list's header may set (see tests/fixtures/<app>/golden-*/requests.txt).
 HEADER_VARIABLES = {"GOLDEN_SETUP", "GOLDEN_REQUESTS", "GOLDEN_OUT", "GOLDEN_SIGNALR"}
+# What Prowlarr's suites pass beside them, as their Make targets do
+# (golden-prowlarr-natives, golden-prowlarr-sync).
+SUITE_VARIABLES = {"NATIVES_GROUP", "GOLDEN_APPS"}
 # Files a header says were copied by hand after the recording, and how
 # the record step makes them.
 HAND_COPIED = ("db-after.json", "config-after.xml")
@@ -290,16 +320,18 @@ class GoldenList:
     dir: Path
     env: dict[str, str] = field(default_factory=dict)
     names: list[str] = field(default_factory=list)
+    # The name of a list below a suite (natives-gazelle for
+    # tests/fixtures/prowlarr/natives/gazelle/golden); its directory's name otherwise.
+    name: str = ""
 
     @property
     def key(self) -> str:
-        return self.dir.name
+        return self.name or self.dir.name
 
     def outputs(self, app: App) -> list[str]:
         """The files a recording of this list writes, as named by the list."""
         out = [f"{n}.json" for n in self.names]
-        # Radarr's fixture script always listens to the hub, Sonarr's when asked.
-        if app.key == "radarr" or self.env.get("GOLDEN_SIGNALR") == "1":
+        if app.always_hub or self.env.get("GOLDEN_SIGNALR") == "1":
             out.append("signalr.json")
         out += [f for f in HAND_COPIED if (self.dir / f).exists()]
         return out
@@ -358,9 +390,36 @@ def parse_header(text: str, list_dir: str) -> dict[str, str]:
     return env
 
 
+def suite_env(app: App, d: Path) -> tuple[str, dict[str, str]]:
+    """The name and the variables of a list below a suite, as its Make
+    target records it: the nearest `setup.sh` above it as GOLDEN_SETUP,
+    the group of a natives suite, the applications of the sync suite."""
+    parts = d.relative_to(app.fixtures).parts
+    env: dict[str, str] = {}
+    for up in range(len(parts) - 1, 0, -1):
+        setup = app.fixtures.joinpath(*parts[:up], "setup.sh")
+        if setup.is_file():
+            env["GOLDEN_SETUP"] = setup.relative_to(REPO).as_posix()
+            break
+    if parts[0] == "natives" and len(parts) == 3:
+        env["NATIVES_GROUP"] = parts[1]
+    if parts[0] == "sync":
+        env["GOLDEN_APPS"] = "1"
+    name = "-".join(parts[:-1]) if parts[-1] == "golden" else "-".join(parts)
+    if not NAME.match(name):
+        die(f"odd list directory {d.relative_to(REPO)}")
+    return name, env
+
+
 def golden_lists(app: App, only: list[str] | None = None) -> list[GoldenList]:
     """Every request list of the personality, the main one first."""
     out = []
+    if app.nested_lists:
+        for path in sorted(app.fixtures.glob("*/**/golden/requests.txt")):
+            name, env = suite_env(app, path.parent)
+            if only and name not in only:
+                continue
+            out.append(GoldenList(path.parent, env, parse_requests(path.read_text()), name))
     dirs = sorted(d for d in app.fixtures.glob("golden*") if (d / "requests.txt").is_file())
     for d in sorted(dirs, key=lambda d: (d.name != "golden", d.name)):
         if only and d.name not in only:
@@ -369,6 +428,7 @@ def golden_lists(app: App, only: list[str] | None = None) -> list[GoldenList]:
         text = (d / "requests.txt").read_text()
         env = parse_header(text, rel) if d.name != "golden" else {}
         out.append(GoldenList(d, env, parse_requests(text)))
+    out.sort(key=lambda g: (g.key != "golden", g.key))
     if only:
         missing = set(only) - {g.key for g in out}
         if missing:
@@ -823,6 +883,9 @@ def step_fetch(ctx: Context) -> None:
         print(f"  download {url}")
         print(f"  into {ctx.path('original', name)}; checksum, entries checked; the GitHub API's digest "
               + ("compared" if releases_json else "not available (RELEASES=tags)"))
+        if app.key == "prowlarr":
+            print(f"  the definitions of upstream/prowlarr-definitions.pin fetched into {ctx.path('original', 'Indexers')}"
+                  " (the record step has no network)")
         print(f"  writes {ctx.path('bump.json')}, triage.json, triage.md")
         return
     old = ctx.path("bump.json")
@@ -862,6 +925,15 @@ def step_fetch(ctx: Context) -> None:
                                                    else "not read: RELEASES=tags"),
         "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
+    if app.key == "prowlarr":
+        # The record step has no network: the pinned definitions, which the
+        # original reads from its Definitions folder while it records, come
+        # into the work directory's cache now (git checks them by the commit).
+        code = run(["bash", str(app.fixture_script), "fetch-definitions"], ctx.path("logs", "definitions.log"),
+                   dict(os.environ, UNARR_CACHE=str(ctx.path("original"))))
+        if code != 0:
+            die(f"the pinned definitions were not fetched (exit {code}), see {ctx.path('logs', 'definitions.log')}")
+        bump["definitions"] = read_pin(UPSTREAM / "prowlarr-definitions.pin").get("commit")
     write_json(ctx.path("bump.json"), bump)
     report["commits"] = [
         {"sha": c.sha, "date": c.date, "subject": c.subject, "class": c.cls, "also": c.also,
@@ -878,7 +950,7 @@ def step_fetch(ctx: Context) -> None:
 def fixture_env(ctx: Context, version: str, sha: str, cache: Path) -> dict:
     env = dict(os.environ)
     env.update({"UNARR_CACHE": str(cache), ctx.app.version_env: version, ctx.app.sha_env: sha})
-    for var in HEADER_VARIABLES | {"SCHEMAS_OUT", "RECORD_METADATA"}:
+    for var in HEADER_VARIABLES | SUITE_VARIABLES | {"SCHEMAS_OUT", "RECORD_METADATA"}:
         env.pop(var, None)
     return env
 
@@ -930,8 +1002,9 @@ def record_with(ctx: Context, version: str, sha: str, cache: Path, out_root: Pat
         env = dict(base_env, GOLDEN_REQUESTS=str(g.dir / "requests.txt"), GOLDEN_OUT=str(out))
         if "GOLDEN_SETUP" in g.env:
             env["GOLDEN_SETUP"] = str(REPO / g.env["GOLDEN_SETUP"])
-        if "GOLDEN_SIGNALR" in g.env:
-            env["GOLDEN_SIGNALR"] = g.env["GOLDEN_SIGNALR"]
+        for var in ("GOLDEN_SIGNALR", *sorted(SUITE_VARIABLES)):
+            if var in g.env:
+                env[var] = g.env[var]
         if g.key == "golden":
             env["SCHEMAS_OUT"] = str(out_root / "schemas")
         log(f"recording {g.key} ({len(g.names)} answers) with {app.name} {version}")
@@ -992,7 +1065,7 @@ def step_record(ctx: Context) -> None:
               f"{app.fixture_script.relative_to(REPO)} golden with UNARR_CACHE={ctx.path('original')}")
         print("  0. no request: the fixture migrated, its level read from VersionInfo")
         for i, g in enumerate(lists, 1):
-            extra = " ".join(f"{k}={v}" for k, v in sorted(g.env.items()) if k in ("GOLDEN_SETUP", "GOLDEN_SIGNALR"))
+            extra = " ".join(f"{k}={v}" for k, v in sorted(g.env.items()) if k in ("GOLDEN_SETUP", "GOLDEN_SIGNALR", *SUITE_VARIABLES))
             more = ", the provider schemas and the localisation file" if g.key == "golden" else ""
             print(f"  {i}. {g.key}: {len(g.names)} answers{more}" + (f" ({extra})" if extra else ""))
         print(f"  into {ctx.path('recorded')}; nothing in the repository"
@@ -1137,13 +1210,19 @@ def step_apply(ctx: Context) -> None:
     pin_path, lock_path = UPSTREAM / f"{app.key}.pin", UPSTREAM / f"{app.key}.lock"
     if ctx.dry_run:
         print("apply: checks first, writes after")
-        print(f"  compares the recordings with HEAD's tests/fixtures/{app.key}/golden*/ and {app.schemas}/")
-        print("  fetches the triage's clone and makes the vectors of the tag apart (scripts/port-vectors.py)")
+        lists = "**/golden/" if app.nested_lists else "golden*/"
+        print(f"  compares the recordings with HEAD's tests/fixtures/{app.key}/{lists} and {app.schemas}/")
+        if app.vectors:
+            print("  fetches the triage's clone and makes the vectors of the tag apart (scripts/port-vectors.py)")
+        else:
+            print("  fetches the triage's clone, to check the tag's commit; no test vectors for "
+                  f"{app.name} (its upstream tests give none)")
         print(f"  removes {fixture_cache(app) / app.name}; {app.fixture_script.relative_to(REPO)} ui downloads the "
               "tarball again, checks it against the fetched SHA-256 and copies the web UI")
         print(f"  then writes the recordings, {pin_path.relative_to(REPO)} (version, build_time, migration, sha256) "
-              f"and {app.vectors}/{{{','.join(VECTOR_AREAS.values())}}} (files gone upstream removed); "
-              f"{lock_path.relative_to(REPO)} stays where it is (STEPS=cursor when the port is done)")
+              + (f"and {app.vectors}/{{{','.join(VECTOR_AREAS.values())}}} (files gone upstream removed); "
+                 if app.vectors else "with no vectors; ")
+              + f"{lock_path.relative_to(REPO)} stays where it is (STEPS=cursor when the port is done)")
         print(f"  reads MAX_KNOWN_MIGRATION in {app.importer}; raises nothing")
         return
     bump = ctx.bump()
@@ -1174,7 +1253,8 @@ def step_apply(ctx: Context) -> None:
     tag_commit = triage.run_git(repo_dir, "rev-parse", "--verify", "--quiet", f"{bump['to']['tag']}^{{commit}}")
     if tag_commit.returncode != 0 or tag_commit.stdout.decode().strip() != bump["to"]["commit"]:
         die(f"{bump['to']['tag']} is not at {bump['to']['commit'][:12]} in {repo_dir}")
-    vectors = vector_changes(ctx, source_of_tag(ctx, bump["to"]["tag"]))
+    vectors = (vector_changes(ctx, source_of_tag(ctx, bump["to"]["tag"])) if app.vectors
+               else {"files": {}, "write": [], "delete": []})
     binary = fixture_cache(app) / app.name
     if binary.exists():
         shutil.rmtree(binary)
@@ -1460,6 +1540,8 @@ def render_summary(work: Path) -> tuple[str, dict]:
 
         vec = applied["vectors"]
         lines += ["## Test vectors", ""]
+        if not app.vectors:
+            lines.append(f"None for {app.name}: its upstream tests give no vectors to port.")
         lines.append(f"`scripts/port-vectors.py` on the whole of `{bump['to']['tag']}`: {vec['written']} files "
                      f"written, {len(vec['files'])} changed"
                      + (f", {len(vec['deleted'])} gone upstream and removed" if vec["deleted"] else "") + ".")
@@ -1579,18 +1661,7 @@ def render_summary(work: Path) -> tuple[str, dict]:
     note = servarr_changes_note(app, bump["to"]["version"])
     if note:
         lines.append(note)
-    lines.append(f"- Recyclarr: `tests/fixtures/recyclarr/{app.key}-exchange.json` was recorded between the real "
-                 "Recyclarr and the pinned original; record it again with the new one "
-                 "(`tests/fixtures/recyclarr/README.md`, Recording) and run "
-                 f"`make recyclarr{'' if app.key == 'sonarr' else '-radarr'}`.")
-    lines.append(f"- Bazarr and Prowlarr: `scripts/bazarr-replay.py` and `scripts/prowlarr-replay.py` are written "
-                 f"from those projects' source, which branches on the version `system/status` reports: check that "
-                 f"their newest releases support {app.name} {bump['to']['version']} (`upstream/PORTING.md`, "
-                 f"section 8, check 8: a note in the PR for a patch or minor, the clients' check for a major), "
-                 f"and run `make bazarr{'' if app.key == 'sonarr' else '-radarr'}` and "
-                 f"`make prowlarr-sync{'' if app.key == 'sonarr' else '-radarr'}` against unarrd.")
-    lines.append(f"- Prose that names the old release: `tests/vectors/README.md`, `tests/fixtures/{app.key}/README.md`, "
-                 "`tests/fixtures/recyclarr/README.md`; `docs/originals-comparison.md` as `CLAUDE.md` says for a new pin.")
+    lines += client_notes(app, bump["to"]["version"])
     lines.append(f"- `make ui-smoke SMOKE_APP={app.key}` on the new UI, and `scripts/route-audit.py` against the new "
                  "upstream source.")
     lines.append("")
@@ -1616,7 +1687,40 @@ def render_summary(work: Path) -> tuple[str, dict]:
 SERVARR_CHANGES = {
     "sonarr": REPO / "tests/fixtures/metadata/services.sonarr.tv/v1/update/main/changes.json",
     "radarr": REPO / "tests/fixtures/metadata/radarr.servarr.com/v1/update/master/changes.json",
+    "prowlarr": REPO / "tests/fixtures/metadata/prowlarr.servarr.com/v1/update/master/changes.json",
 }
+
+
+def client_notes(app: App, version: str) -> list[str]:
+    """What is tied to the pin beyond the recordings: the clients and the
+    prose that names the release."""
+    if app.key == "prowlarr":
+        return [
+            "- Clients: Prowlarr's are Sonarr, Radarr and Lidarr, which it syncs. The list `sync` is recorded "
+            "with the pinned Sonarr and Radarr running beside it (`GOLDEN_APPS=1`, their tarballs in their own "
+            "caches); if it was not recorded here, run `make golden-prowlarr-sync` and "
+            "`cargo test -p unarr-api --test prowlarr_sync`. Check `LidarrV1Proxy` and the other proxies of the "
+            f"new source against `tests/fixtures/prowlarr/sync/` for {app.name} {version} (`upstream/PORTING.md`, "
+            "section 8, check 8).",
+            "- Definitions: `upstream/prowlarr-definitions.pin` is a cursor of its own (`make "
+            "upstream-prowlarr-definitions`); if the release changes the schema version the original asks the "
+            "server for, the pin's `schema` and `scripts/prowlarr-fixture.sh` follow.",
+            f"- Prose that names the old release: `tests/fixtures/{app.key}/README.md`, `docs/phase-5-prowlarr.md`; "
+            "`docs/originals-comparison.md` (`make compare-prowlarr`) as `CLAUDE.md` says for a new pin.",
+        ]
+    return [
+        f"- Recyclarr: `tests/fixtures/recyclarr/{app.key}-exchange.json` was recorded between the real "
+        "Recyclarr and the pinned original; record it again with the new one "
+        "(`tests/fixtures/recyclarr/README.md`, Recording) and run "
+        f"`make recyclarr{app.suffix}`.",
+        "- Bazarr and Prowlarr: `scripts/bazarr-replay.py` and `scripts/prowlarr-replay.py` are written "
+        "from those projects' source, which branches on the version `system/status` reports: check that "
+        f"their newest releases support {app.name} {version} (`upstream/PORTING.md`, "
+        "section 8, check 8: a note in the PR for a patch or minor, the clients' check for a major), "
+        f"and run `make bazarr{app.suffix}` and `make prowlarr-sync{app.suffix}` against unarrd.",
+        f"- Prose that names the old release: `tests/vectors/README.md`, `tests/fixtures/{app.key}/README.md`, "
+        "`tests/fixtures/recyclarr/README.md`; `docs/originals-comparison.md` as `CLAUDE.md` says for a new pin.",
+    ]
 
 
 def servarr_changes_note(app: App, version: str) -> str | None:
@@ -1631,7 +1735,7 @@ def servarr_changes_note(app: App, version: str) -> str | None:
     if version in listed:
         return None
     rel = path.relative_to(REPO).as_posix()
-    target = "golden-radarr" if app.key == "radarr" else "golden"
+    target = f"golden{app.suffix}"
     return (f"- Servarr services: `{rel}` does not list {app.name} {version}, so the recorded `update.json` "
             "has no installed release and its contract test fails. With the host reachable, remove that file, "
             f"run `RECORD_METADATA=1 GOLDEN_OUT=.cache/refresh/{app.key} make {target}` and copy "

@@ -69,9 +69,20 @@ REPO = SCRIPTS.parent
 WORK = REPO
 KEY = "0123456789abcdef0123456789abcdef"
 
-APPS = ("sonarr", "radarr")
+APPS = ("sonarr", "radarr", "prowlarr")
 # The branch of a port (upstream/PORTING.md, section 1).
-PORT_BRANCH = re.compile(r"^(?P<app>sonarr|radarr)/upstream-(?P<version>\d+\.\d+\.\d+\.\d+)$")
+PORT_BRANCH = re.compile(r"^(?P<app>sonarr|radarr|prowlarr)/upstream-(?P<version>\d+\.\d+\.\d+\.\d+)$")
+# The version of each personality's API, and where unarrd serves it.
+API = {"sonarr": "v3", "radarr": "v3", "prowlarr": "v1"}
+UNARR_PORTS = {"sonarr": 8989, "radarr": 7878, "prowlarr": 9696}
+# The checks that are Sonarr's and Radarr's alone, and why, for Prowlarr: a
+# port of Prowlarr asks for them by the same block, and they are left out.
+NOT_FOR_PROWLARR = {
+    "recordings": "the Recyclarr exchange and the download clients' captures are Sonarr's and Radarr's",
+    "compare": "make compare-originals measures Sonarr and Radarr; Prowlarr's is make compare-prowlarr, by hand",
+    "replays": "Bazarr, Prowlarr and Recyclarr are clients of Sonarr and Radarr; Prowlarr's own clients are "
+               "the sync goldens (make check)",
+}
 SHA = re.compile(r"^[0-9a-f]{40}$")
 VERSION = re.compile(r"^\d+\.\d+\.\d+\.\d+$")
 
@@ -115,7 +126,7 @@ LIBRARIES = ("real", "scaled")
 COMPARE_CHOICES = {"none": (), "real": ("real",), "scaled": ("scaled",), "both": ("real", "scaled")}
 # A request of the API asked of the old pin for a golden that differs by
 # timing (PORTING.md, section 2): a path and a query, nothing else.
-OLD_PIN_REQUEST = re.compile(r"^/api/v3/[A-Za-z0-9/_-]*(\?[A-Za-z0-9_=&.,%-]*)?$")
+OLD_PIN_REQUEST = re.compile(r"^/api/v[13]/[A-Za-z0-9/_-]*(\?[A-Za-z0-9_=&.,%-]*)?$")
 MAX_WAIT = 1800
 
 STATUSES = {"ok", "differences", "failed", "skipped"}
@@ -184,8 +195,10 @@ def boolean(text: str | bool) -> bool:
 
 
 def parse_checks(recordings: str, http_audit, compare: str, replays, old_pin_request: str,
-                 old_pin_wait) -> dict:
-    """The inputs of the workflow, checked: what `run` does."""
+                 old_pin_wait, app: str | None = None) -> dict:
+    """The inputs of the workflow, checked: what `run` does. With `app`
+    Prowlarr, the checks that are Sonarr's and Radarr's alone are left out,
+    and said so (`left_out`); the old pin's request is of its own API."""
     names = [n.strip() for n in (recordings or "").split(",") if n.strip() and n.strip() != "none"]
     for n in names:
         if n not in RECORDINGS:
@@ -196,7 +209,9 @@ def parse_checks(recordings: str, http_audit, compare: str, replays, old_pin_req
         die(f"compare is one of {', '.join(COMPARE_CHOICES)}, not {compare!r}")
     request = (old_pin_request or "").strip()
     if request and not OLD_PIN_REQUEST.match(request):
-        die(f"old-pin request {request!r} is not a path of the API (/api/v3/...)")
+        die(f"old-pin request {request!r} is not a path of the API (/api/v3/... or /api/v1/...)")
+    if request and app in API and not request.startswith(f"/api/{API[app]}/"):
+        die(f"old-pin request {request!r} is not a path of {app}'s API (/api/{API[app]}/...)")
     try:
         wait = int(old_pin_wait or 0)
     except ValueError:
@@ -206,7 +221,16 @@ def parse_checks(recordings: str, http_audit, compare: str, replays, old_pin_req
     checks = {"recordings": names, "old_pin": {"request": request, "wait": wait} if request else None,
               "http_audit": boolean(http_audit), "compare": list(COMPARE_CHOICES[compare]),
               "replays": boolean(replays)}
-    if not (names or checks["old_pin"] or checks["http_audit"] or checks["compare"] or checks["replays"]):
+    if app == "prowlarr":
+        left_out = {}
+        for key, why in NOT_FOR_PROWLARR.items():
+            if checks[key]:
+                left_out[key] = why
+                checks[key] = [] if key in ("recordings", "compare") else False
+        if left_out:
+            checks["left_out"] = left_out
+    if not (checks["recordings"] or checks["old_pin"] or checks["http_audit"] or checks["compare"]
+            or checks["replays"]):
         die("no check asked for")
     return checks
 
@@ -224,7 +248,9 @@ def cmd_plan(args) -> int:
     if args.pr is not None and int(args.pr) != pr["number"]:
         die(f"asked for PR #{args.pr}, read #{pr['number']}")
     checks = parse_checks(args.recordings, args.http_audit, args.compare, args.replays,
-                          args.old_pin_request, args.old_pin_wait)
+                          args.old_pin_request, args.old_pin_wait, pr["app"])
+    for key, why in checks.get("left_out", {}).items():
+        log(f"{key} left out for {pr['app']}: {why}")
     out = {"app": pr["app"], "branch": pr["branch"], "head": pr["head"], "checks": json.dumps(checks),
            "artifact": artifact_name(pr["number"], pr["head"])}
     for k, v in out.items():
@@ -317,7 +343,8 @@ def run_logged(cmd: list[str], logfile: Path, env: dict | None = None, cwd: Path
 
 def original_port(app: str, audit: bool = False) -> int:
     """The original on its own port, or beside unarrd for the audit."""
-    return {"sonarr": 8990 if audit else 8989, "radarr": 7880 if audit else 7878}[app]
+    return {"sonarr": 8990 if audit else 8989, "radarr": 7880 if audit else 7878,
+            "prowlarr": 9697 if audit else 9696}[app]
 
 
 def start_original(app: str, port: int, logfile: Path, repo: Path | None = None,
@@ -331,26 +358,27 @@ def start_original(app: str, port: int, logfile: Path, repo: Path | None = None,
         env["UNARR_CACHE"] = str(cache)
     p = Process(["bash", str(repo / "scripts" / f"{app}-fixture.sh"), "shell"], logfile, env, repo)
     try:
-        wait_up(f"http://127.0.0.1:{port}/api/v3/system/status", 300)
+        wait_up(f"http://127.0.0.1:{port}/api/{API[app]}/system/status", 300)
     except ChecksError:
         p.stop()
         raise
     return p
 
 
-def start_unarrd(unarrd: Path, data: Path, logfile: Path) -> Process:
-    """unarrd built from the branch, both personalities, on fresh copies of
-    the fixtures, as `make run-both` starts it (Sonarr 8989, Radarr 7878)."""
+def start_unarrd(unarrd: Path, data: Path, logfile: Path, apps: tuple[str, ...] = ("sonarr", "radarr")) -> Process:
+    """unarrd built from the branch, with `apps` (Sonarr and Radarr unless
+    said), on fresh copies of the fixtures, as `make run-both` starts it
+    (Sonarr 8989, Radarr 7878, Prowlarr 9696)."""
     shutil.rmtree(data, ignore_errors=True)
-    for app in APPS:
+    for app in apps:
         (data / app).mkdir(parents=True)
         for name in ("config.xml", f"{app}.db"):
             shutil.copyfile(WORK / "tests" / "fixtures" / app / name, data / app / name)
-    p = Process([str(unarrd), "--data", str(data), "--personalities", "sonarr,radarr", "--bind", "127.0.0.1"],
+    p = Process([str(unarrd), "--data", str(data), "--personalities", ",".join(apps), "--bind", "127.0.0.1"],
                 logfile, dict(os.environ, RUST_LOG=os.environ.get("RUST_LOG", "info")))
     try:
-        for port in (8989, 7878):
-            wait_up(f"http://127.0.0.1:{port}/api/v3/system/status", 300)
+        for app in apps:
+            wait_up(f"http://127.0.0.1:{UNARR_PORTS[app]}/api/{API[app]}/system/status", 300)
     except ChecksError:
         p.stop()
         raise
@@ -531,7 +559,10 @@ def old_pin(app: str, request: str, wait: int, out: Path, logs: Path) -> dict:
 def prepare_old_pin(app: str, logs: Path) -> int:
     """`prepare`, with the network: a worktree of main, and the tarball of
     its pin, downloaded and checked by its fixture script (`ui`, which runs
-    nothing of it), so that `run` starts the old pin with no network."""
+    nothing of it), so that `run` starts the old pin with no network. For
+    Prowlarr also its pinned definitions (`definitions`, which every tree of
+    main has): `shell` reads them from the cache and would otherwise fetch
+    them, with no network to do it."""
     tree = old_pin_tree()
     subprocess.run(["git", "worktree", "remove", "--force", str(tree)], cwd=WORK, capture_output=True)
     shutil.rmtree(tree, ignore_errors=True)
@@ -539,9 +570,11 @@ def prepare_old_pin(app: str, logs: Path) -> int:
     if code == 0:
         code = run_logged(["git", "worktree", "add", "-q", "--detach", str(tree), "FETCH_HEAD"],
                           logs / "prepare-old-pin.log")
-    if code == 0:
-        code = run_logged(["bash", str(tree / "scripts" / f"{app}-fixture.sh"), "ui"], logs / "prepare-old-pin.log",
-                          env=dict(os.environ, UNARR_CACHE=str(old_pin_cache(app))), cwd=tree)
+    steps = ["ui", "definitions"] if app == "prowlarr" else ["ui"]
+    for step in steps:
+        if code == 0:
+            code = run_logged(["bash", str(tree / "scripts" / f"{app}-fixture.sh"), step], logs / "prepare-old-pin.log",
+                              env=dict(os.environ, UNARR_CACHE=str(old_pin_cache(app))), cwd=tree)
     return code
 
 
@@ -571,8 +604,10 @@ def cmd_prepare(args) -> int:
 
 def http_audit(app: str, unarrd: Path, out: Path, logs: Path) -> dict:
     port = original_port(app, audit=True)
+    # Prowlarr's personality starts with the two it syncs into, as `make run-both`.
+    apps = APPS if app == "prowlarr" else ("sonarr", "radarr")
     with start_original(app, port, logs / f"original-{app}-audit.log"), \
-            start_unarrd(unarrd, cache_root() / "upstream-checks" / "unarr-audit", logs / "unarrd-audit.log"):
+            start_unarrd(unarrd, cache_root() / "upstream-checks" / "unarr-audit", logs / "unarrd-audit.log", apps):
         code = run_logged(["make", "-s", "http-audit", f"ORIGINAL_URL=http://127.0.0.1:{port}", f"AUDIT_APP={app}"],
                           out / "http-audit.txt", timeout=1800)
     return audit_result(code, (out / "http-audit.txt").read_text(errors="replace"))

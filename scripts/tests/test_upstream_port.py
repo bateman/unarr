@@ -304,6 +304,22 @@ class TheBlock(unittest.TestCase):
         self.assertEqual((got["checks"]["recordings"], got["checks"]["old_pin_request"],
                           got["checks"]["old_pin_wait"]), ("none", "/api/v3/log?page=1", "60"))
 
+    def test_a_port_of_prowlarr_is_checked_as_its_plan_will_be(self):
+        # What upstream-checks.py's plan leaves out for Prowlarr is left out
+        # here too, and a block with nothing else stops at `next`, not later.
+        got = port.parse_next(CHECKS_BLOCK, "prowlarr")
+        self.assertEqual((got["checks"]["recordings"], got["checks"]["compare"], got["checks"]["replays"],
+                          got["checks"]["http_audit"]), ("none", "none", "false", "true"))
+        only_replays = block("next: checks", f"head: {HEAD}", "recordings: none", "http_audit: false",
+                             "compare: none", "replays: true")
+        self.assertEqual(port.parse_next(only_replays)["checks"]["replays"], "true")
+        with self.assertRaises(SystemExit):
+            port.parse_next(only_replays, "prowlarr")
+        v3 = block("next: checks", f"head: {HEAD}", "recordings: none", "http_audit: false", "compare: none",
+                   "replays: false", "old_pin_request: /api/v3/log", "old_pin_wait: 0")
+        with self.assertRaises(SystemExit):
+            port.parse_next(v3, "prowlarr")
+
     def test_the_example_of_porting_is_a_block_this_reads(self):
         import re
         text = (REPO / "upstream" / "PORTING.md").read_text()

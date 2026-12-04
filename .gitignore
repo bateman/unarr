@@ -17,3 +17,5 @@ __pycache__/
 !/crates/unarr-api/ui/prowlarr/.gitkeep
 /crates/unarr-core/definitions/prowlarr/*
 !/crates/unarr-core/definitions/prowlarr/.gitkeep
+# The pinned copy, aside while scripts/definitions-triage.py runs the tests on another.
+/crates/unarr-core/definitions/.prowlarr.pinned

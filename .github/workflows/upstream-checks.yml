@@ -5,7 +5,10 @@ name: upstream-checks
 # the old pin asked for a golden that differs by timing, the HTTP audit,
 # the comparison with the originals, the replays. Started on request, on a
 # port's PR (<app>/upstream-<version>), or called by upstream-loop.yml when
-# the port asks for them (the block `upstream-next` of its PR's body).
+# the port asks for them (the block `upstream-next` of its PR's body). On a
+# port of Prowlarr only the HTTP audit and the old pin apply: the recordings,
+# the comparison and the replays are Sonarr's and Radarr's, and the plan
+# leaves them out, saying so (scripts/upstream-checks.py, NOT_FOR_PROWLARR).
 #
 # The originals are binaries nobody vetted: they run only in `run`, which
 # has no permission, no secret and no saved cache, and hands its results on
@@ -127,6 +130,12 @@ jobs:
         with:
           path: work/.cache/radarr/*.tar.gz
           key: radarr-release-${{ hashFiles('work/scripts/radarr-fixture.sh', 'work/upstream/radarr.pin') }}
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            work/.cache/prowlarr/*.tar.gz
+            work/.cache/prowlarr/Indexers
+          key: prowlarr-release-${{ hashFiles('work/scripts/prowlarr-fixture.sh', 'work/upstream/prowlarr.pin', 'work/upstream/prowlarr-definitions.pin') }}
       # The network namespace of compare-originals.py, which Ubuntu's
       # AppArmor refuses to an unprivileged user by default; the disk.
       - name: The machine

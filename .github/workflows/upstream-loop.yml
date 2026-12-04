@@ -3,7 +3,9 @@ name: upstream-loop
 # The port's agent and the checks with the original, joined on one port's
 # draft PR (issue #9; upstream/README.md, "The loop: the agent and the
 # checks"). Called by the weekly workflow on the draft PR it opened, and
-# started on request with a PR's number to go on where a run stopped.
+# started on request with a PR's number to go on where a run stopped. One
+# loop serves every personality, Prowlarr's included: the personality is
+# the PR's branch's (<app>/upstream-<version>), read by main's scripts.
 #
 #   ready     a port's draft, ANTHROPIC_API_KEY set, main protected from
 #             the workflows' token: otherwise it says what is missing and

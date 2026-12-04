@@ -35,7 +35,7 @@ bump = load("pin_bump", "pin-bump.py")
 recorder = load("record_golden", "record-golden.py")
 vectors = load("port_vectors", "port-vectors.py")
 
-RADARR, SONARR = bump.APPS["radarr"], bump.APPS["sonarr"]
+RADARR, SONARR, PROWLARR = bump.APPS["radarr"], bump.APPS["sonarr"], bump.APPS["prowlarr"]
 
 
 class Temp(unittest.TestCase):
@@ -501,7 +501,7 @@ class Steps(Temp):
         self.assertIn("not radarr", str(caught.exception))
 
     def test_the_importer_range_is_read_not_raised(self):
-        for app in (SONARR, RADARR):
+        for app in (SONARR, RADARR, PROWLARR):
             before = (REPO / app.importer).read_text()
             known = bump.importer_range(app, 1)
             self.assertFalse(known["raise"])
@@ -516,6 +516,59 @@ class Steps(Temp):
             self.assertEqual(bump.cache_dir(), Path("/c"))
         with mock.patch.dict(os.environ, {}, clear=True):
             self.assertEqual(bump.fixture_cache(RADARR), REPO / ".cache" / "radarr")
+
+
+class Prowlarr(Temp):
+    def test_its_lists_below_the_suites_with_their_variables(self):
+        lists = {g.key: g for g in bump.golden_lists(PROWLARR)}
+        self.assertEqual(next(iter(lists)), "golden")
+        self.assertEqual(lists["golden"].env, {})
+        self.assertEqual(lists["engine"].env, {"GOLDEN_SETUP": "tests/fixtures/prowlarr/engine/setup.sh"})
+        self.assertEqual(lists["natives-gazelle"].env, {"GOLDEN_SETUP": "tests/fixtures/prowlarr/natives/setup.sh",
+                                                        "NATIVES_GROUP": "gazelle"})
+        self.assertEqual(lists["sync"].env, {"GOLDEN_SETUP": "tests/fixtures/prowlarr/sync/setup.sh",
+                                             "GOLDEN_APPS": "1"})
+        self.assertEqual(lists["writes"].dir, REPO / "tests/fixtures/prowlarr/writes/golden")
+        # Every list the repository has, each with a name a work directory can hold.
+        found = {p.parent for p in (REPO / "tests/fixtures/prowlarr").rglob("requests.txt") if p.parent.name == "golden"}
+        self.assertEqual({g.dir for g in lists.values()}, found)
+        for g in lists.values():
+            self.assertRegex(g.key, bump.NAME.pattern)
+            self.assertIn("signalr.json", g.outputs(PROWLARR))
+            if "GOLDEN_SETUP" in g.env:
+                self.assertTrue((REPO / g.env["GOLDEN_SETUP"]).is_file(), g.key)
+        self.assertEqual([g.key for g in bump.golden_lists(PROWLARR, ["sync"])], ["sync"])
+
+    def test_sonarr_and_radarr_lists_are_as_before(self):
+        self.assertEqual(bump.golden_lists(RADARR)[0].key, "golden")
+        self.assertIn("golden-list", [g.key for g in bump.golden_lists(RADARR)])
+        self.assertFalse(SONARR.nested_lists or RADARR.nested_lists)
+
+    def test_a_dry_run_of_prowlarr(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            bump.main(["--app", "prowlarr", "--steps", "record,apply,test,summary,cursor", "--dry-run",
+                       "--work", str(self.tmp / "work")])
+        text = out.getvalue()
+        self.assertFalse((self.tmp / "work").exists())
+        for expected in ("record: runs Prowlarr", "natives-gazelle", "NATIVES_GROUP=gazelle", "GOLDEN_APPS=1",
+                         "scripts/prowlarr-fixture.sh ui downloads", "upstream/prowlarr.pin (version",
+                         "no test vectors for Prowlarr", "upstream/prowlarr.lock stays where it is",
+                         "crates/unarr-import/src/prowlarr.rs", "cursor: already at"):
+            self.assertIn(expected, text)
+        self.assertNotIn("port-vectors", text)
+
+    def test_its_release_asset_and_make_targets(self):
+        lock = mock.Mock(repo="https://github.com/Prowlarr/Prowlarr.git", branch="master")
+        url, name = bump.asset_url(PROWLARR, lock, "3.2.0.5850")
+        self.assertEqual(name, "Prowlarr.master.3.2.0.5850.linux-core-x64.tar.gz")
+        self.assertEqual(url, "https://github.com/Prowlarr/Prowlarr/releases/download/v3.2.0.5850/" + name)
+        self.assertEqual([a.suffix for a in (SONARR, RADARR, PROWLARR)], ["", "-radarr", "-prowlarr"])
+        notes = "\n".join(bump.client_notes(PROWLARR, "3.2.0.5850"))
+        self.assertIn("make golden-prowlarr-sync", notes)
+        self.assertNotIn("recyclarr", notes)
+        self.assertIn("make recyclarr-radarr", "\n".join(bump.client_notes(RADARR, "7.1.0.1")))
+        self.assertIn("golden-prowlarr", bump.servarr_changes_note(PROWLARR, "99.0.0.1"))
 
 
 class RecordLogs(Temp):

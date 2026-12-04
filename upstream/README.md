@@ -1,7 +1,8 @@
 # Following the originals upstream
 
-How Unarr follows the Sonarr and Radarr releases (issue #9). Per
-personality:
+How Unarr follows the Sonarr, Radarr and Prowlarr releases (issue #9;
+Prowlarr from phase 5, decision 6), and Prowlarr's indexer definitions
+([Prowlarr's definitions](#prowlarrs-definitions)). Per personality:
 
 | File | What | Written by |
 |------|------|------------|
@@ -9,7 +10,18 @@ personality:
 | `<app>.lock` | the cursor: the last upstream commit handled, and its release | `make bump-<app> STEPS=cursor`, the last step of a port |
 | `<app>-wontport.md` | upstream changes Unarr does not take, so the triage does not assess them again | by hand |
 | `<app>-log.csv` | one row per upstream commit a port handled: its class, the decision, the Unarr commits, the tests, the issue of what is deferred (of the whole commit, or of a part), what a human changed in review (`scripts/tests/test_port_log.py`) | the port, at the end of each run: the decisions made final in it |
-| `PORTING.md` | how a port is done, for both personalities: where it starts, the order, the decisions, the PR | by hand |
+| `PORTING.md` | how a port is done, for every personality: where it starts, the order, the decisions, the PR | by hand |
+
+Which branch, and which releases count, per personality. The releases are
+the version tags on the stable branch, stable as GitHub publishes them: the
+triage reads each release's pre-release flag from the API and stops when it
+cannot.
+
+| Personality | Stable branch | Pre-releases on it |
+|---|---|---|
+| Sonarr | `main` | none so far; v5 is tagged on another branch |
+| Radarr | `master` | 7.0.0.10815 to 7.0.3.10912, published as pre-releases |
+| Prowlarr | `master` | every `develop` build is tagged on `master` too and published as a pre-release (3.0.0.5737 to 3.0.2.5777, 2.6.6.5717); the stable build of a version comes after them, sometimes on the same commit (3.0.2.5780 on 3.0.2.5777's). Checked on 2026-12-04: the release notes tell users to set the branch to `master` for the stable ones, `develop` for the others |
 
 Two commands, run in this order:
 
@@ -23,7 +35,7 @@ Two commands, run in this order:
 Then the port: [`PORTING.md`](PORTING.md) is where it starts, and says how
 it goes from there to the PR.
 
-The workflow `upstream` runs both every Monday and on request, opens
+The workflow `upstream` runs each every Monday and on request, opens
 the draft PR the port starts from, and then runs the port's agent on it
 and the checks with the original when the port asks for them: see
 [The workflow: up to the draft PR](#the-workflow-up-to-the-draft-pr) and
@@ -538,6 +550,63 @@ starts on it as on any other: issue #9 makes that start the one by hand.
 - **A fourth file** for the loop, called by `upstream.yml` and started by
   hand alike. Left aside: the rounds written twice in `upstream.yml`, once
   per personality, with no way to go on by hand.
+
+## Prowlarr's definitions
+
+Prowlarr's Cardigann definitions (`github.com/Prowlarr/Indexers`) change
+about fifteen times as often as its releases. Phase 5, decision 6C: users
+get them at run time as the original does (the Servarr server, the disk as
+fallback: decision 7), and the repository keeps a pinned copy,
+`upstream/prowlarr-definitions.pin` (the commit, its date, the schema
+version), which `make ui` puts where the tests and the image read it. The
+pin is also the definitions' cursor, and a weekly triage tells, before the
+users meet it, which upstream change breaks Unarr's engine:
+
+```sh
+make upstream-prowlarr-definitions                  # the changes since the pin, the list's first
+make upstream-prowlarr-definitions RUN=1            # and the tests on them, against the mocks
+make upstream-prowlarr-definitions TARGET=<commit>  # up to another commit than master's tip
+```
+
+`scripts/definitions-triage.py` lists the commits that touch
+`definitions/v11` and `definitions/v12` since the pin and the definitions
+they change, marking those on the list: the Cardigann indexers of the
+fixture (the maintainer's), which the goldens of milestone 5c replay
+against the mock trackers. With `RUN=1`, two runs, each on a copy of the
+definitions put where the tests read them and the pinned copy put back
+after:
+
+| Run | Definitions | Tests | A failure says |
+|---|---|---|---|
+| `list` | the pinned copy, the list's changed definitions at the target over it | `tests/contract_prowlarr.rs` | a definition of the list changed in a way the engine, or the mock's hand-made pages, no longer follows |
+| `all` | every definition at the target | `tests/cardigann_sweep.rs` | a definition the engine cannot read |
+
+A run with nothing of its own changed is skipped. No tracker is contacted:
+the tests answer from the mocks. The report is
+`.cache/upstream-definitions/report.md` (and `.json`); a folder for schema
+13 or later is warned of. The workflow `upstream` runs it every Monday
+(`definitions-prowlarr`, read-only token, no secret) and, when a run
+fails, opens the issue "Prowlarr definitions: an upstream change fails the
+tests" unless it is open (`definitions-issue-prowlarr`).
+
+Moving the pin is a change of its own, by hand, on a `prowlarr/` branch:
+the new `commit` and `date` in the pin, `make ui` (it fetches the copy),
+`make check`; a golden that changes with it is recorded again with
+`make golden-prowlarr*`, the original reading the same copy. The triage
+never moves it.
+
+Choices, and the alternatives left aside:
+
+- **The tests the repository already has, on the new definitions.** Left
+  aside: recording the original again on each change (it runs an
+  unvetted binary every week, and a change to a definition's selectors
+  needs new mock pages, which only a person makes).
+- **The list's definitions alone over the pinned copy, for the replay.**
+  Left aside: every definition at the target for the replay too, where a
+  definition added upstream changes the indexer schema golden and hides
+  what broke.
+- **An issue, not a PR.** What breaks is fixed in the engine or in the
+  mock's pages, by a person; the pin moves after.
 
 ## What the maintainer sets
 

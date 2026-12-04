@@ -4,10 +4,10 @@ NAME  ?= unarr
 IMAGE ?= ghcr.io/bateman/unarr
 TAG   ?= dev
 
-.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr prowlarr ui ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr route-percentiles test-scripts upstream-sonarr upstream-radarr bump-sonarr bump-radarr ui-smoke \
-	upstream-plan-sonarr upstream-plan-radarr upstream-announce-sonarr upstream-announce-radarr \
-	upstream-assemble-sonarr upstream-assemble-radarr upstream-pr-sonarr upstream-pr-radarr \
-	upstream-apply-sonarr upstream-apply-radarr metadata-check metadata-check-issue
+.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr prowlarr ui ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
+	upstream-plan-sonarr upstream-plan-radarr upstream-plan-prowlarr upstream-announce-sonarr upstream-announce-radarr upstream-announce-prowlarr \
+	upstream-assemble-sonarr upstream-assemble-radarr upstream-assemble-prowlarr upstream-pr-sonarr upstream-pr-radarr upstream-pr-prowlarr \
+	upstream-apply-sonarr upstream-apply-radarr upstream-apply-prowlarr upstream-prowlarr-definitions upstream-prowlarr-definitions-issue metadata-check metadata-check-issue
 UNARR_URL ?= http://127.0.0.1:8989
 RADARR_URL ?= http://127.0.0.1:7878
 PROWLARR_URL ?= http://127.0.0.1:9696
@@ -163,6 +163,9 @@ upstream-sonarr: ## Fetch upstream Sonarr, triage its commits since upstream/son
 upstream-radarr: ## Fetch upstream Radarr, triage its commits since upstream/radarr.lock up to the target release (TARGET=X.Y.Z.BUILD, FORMAT=json, RELEASES=api|tags|file)
 	@python3 -I scripts/upstream-triage.py --app radarr --fetch --releases $(or $(RELEASES),api) $(if $(TARGET),--target $(TARGET)) $(if $(FORMAT),--format $(FORMAT))
 
+upstream-prowlarr: ## Fetch upstream Prowlarr, triage its commits since upstream/prowlarr.lock up to the target release (TARGET=X.Y.Z.BUILD, FORMAT=json, RELEASES=api|tags|file)
+	@python3 -I scripts/upstream-triage.py --app prowlarr --fetch --releases $(or $(RELEASES),api) $(if $(TARGET),--target $(TARGET)) $(if $(FORMAT),--format $(FORMAT))
+
 # bump-<app>: the arguments of scripts/pin-bump.py, from the variables the help names.
 BUMP_ARGS = --releases $(or $(RELEASES),api) $(if $(TARGET),--target $(TARGET)) $(if $(STEPS),--steps $(STEPS)) \
 	$(if $(DRY_RUN),--dry-run) $(if $(BASELINE),--baseline) $(if $(LISTS),--lists $(LISTS))
@@ -173,10 +176,20 @@ bump-sonarr: ## Bump upstream/sonarr.pin to the triage's target and record again
 bump-radarr: ## Bump upstream/radarr.pin to the triage's target and record again from it; summary in .cache/bump/radarr (TARGET=, RELEASES=api|tags|file, STEPS=fetch,record,apply,test,summary or cursor at the end of the port, DRY_RUN=1, BASELINE=1, LISTS=)
 	@python3 -I scripts/pin-bump.py --app radarr $(BUMP_ARGS)
 
+bump-prowlarr: ## Bump upstream/prowlarr.pin to the triage's target and record again from it; summary in .cache/bump/prowlarr (TARGET=, RELEASES=api|tags|file, STEPS=fetch,record,apply,test,summary or cursor at the end of the port, DRY_RUN=1, BASELINE=1, LISTS=)
+	@python3 -I scripts/pin-bump.py --app prowlarr $(BUMP_ARGS)
+
+# The definitions' own cursor (phase 5, decision 6C): upstream/prowlarr-definitions.pin.
+upstream-prowlarr-definitions: ## Fetch Prowlarr/Indexers, list the definition changes since upstream/prowlarr-definitions.pin; RUN=1 runs the list's definitions at the newest commit against the mocks (TARGET=<commit>, FORMAT=json; report in .cache/upstream-definitions)
+	@python3 -I scripts/definitions-triage.py triage --fetch $(if $(TARGET),--target $(TARGET)) $(if $(RUN),--run) $(if $(FORMAT),--format $(FORMAT))
+
+upstream-prowlarr-definitions-issue: ## Open the issue of the definitions' triage when a change breaks a test, unless one is open (the workflow, GITHUB_TOKEN)
+	@python3 -I scripts/definitions-triage.py issue --report $(or $(UNARR_CACHE),.cache)/upstream-definitions/report.json
+
 # The workflow `upstream` (.github/workflows/upstream.yml; upstream/README.md, "The workflow: up to the
 # draft PR"). UPSTREAM_SCHEDULED: the personalities its weekly run follows; a manual start runs any.
 # The target and the event come from the environment (TARGET, EVENT) and reach the script quoted.
-UPSTREAM_SCHEDULED ?= radarr sonarr
+UPSTREAM_SCHEDULED ?= radarr sonarr prowlarr
 UPSTREAM_OUT = $(or $(UNARR_CACHE),.cache)/upstream-workflow
 UPSTREAM_WORK = $(or $(UNARR_CACHE),.cache)/bump
 UPSTREAM_WORKFLOW = python3 -I scripts/upstream-workflow.py
@@ -194,6 +207,12 @@ upstream-announce-sonarr: ## Open the issue "Sonarr <version> is out" of the pla
 
 upstream-announce-radarr: ## Open the issue "Radarr <version> is out" of the plan's new major, unless it is open (the workflow, GITHUB_TOKEN)
 	@$(UPSTREAM_WORKFLOW) announce --app radarr --plan $(UPSTREAM_OUT)/radarr/plan.json
+
+upstream-plan-prowlarr: ## What the workflow does for Prowlarr: the target, the jump, nothing when no release is new or a port is open (EVENT=schedule|workflow_dispatch, TARGET=, RELEASES=); plan.json in .cache/upstream-workflow/prowlarr
+	@$(UPSTREAM_WORKFLOW) $(UPSTREAM_PLAN) --app prowlarr --out $(UPSTREAM_OUT)/prowlarr
+
+upstream-announce-prowlarr: ## Open the issue "Prowlarr <version> is out" of the plan's new major, unless it is open (the workflow, GITHUB_TOKEN)
+	@$(UPSTREAM_WORKFLOW) announce --app prowlarr --plan $(UPSTREAM_OUT)/prowlarr/plan.json
 
 upstream-assemble-sonarr: ## The bump's work directory from the workflow's artifacts: the fetched files over the recorded ones, and the checked test results when there are
 	@$(UPSTREAM_WORKFLOW) assemble --trusted $(UPSTREAM_OUT)/sonarr/fetched --untrusted $(UPSTREAM_OUT)/sonarr/recorded --work $(UPSTREAM_WORK)/sonarr \
@@ -216,6 +235,17 @@ upstream-pr-sonarr: ## Commit the applied bump of Sonarr, push sonarr/upstream-<
 
 upstream-pr-radarr: ## Commit the applied bump of Radarr, push radarr/upstream-<target>, open the draft PR (the workflow, UPSTREAM_TOKEN or GITHUB_TOKEN)
 	@$(UPSTREAM_WORKFLOW) pr --app radarr --plan $(UPSTREAM_OUT)/radarr/plan.json --work $(UPSTREAM_WORK)/radarr --base "$${BASE:-main}"
+
+upstream-assemble-prowlarr: ## The bump's work directory from the workflow's artifacts: the fetched files over the recorded ones, and the checked test results when there are
+	@$(UPSTREAM_WORKFLOW) assemble --trusted $(UPSTREAM_OUT)/prowlarr/fetched --untrusted $(UPSTREAM_OUT)/prowlarr/recorded --work $(UPSTREAM_WORK)/prowlarr \
+		$(if $(wildcard $(UPSTREAM_OUT)/prowlarr/tested),--tested $(UPSTREAM_OUT)/prowlarr/tested)
+
+upstream-apply-prowlarr: ## The bump of Prowlarr applied in the workflow's job that writes; the extracted new original removed at once, never run there
+	@$(MAKE) --no-print-directory bump-prowlarr STEPS=apply
+	rm -rf $(or $(UNARR_CACHE),.cache/prowlarr)/Prowlarr
+
+upstream-pr-prowlarr: ## Commit the applied bump of Prowlarr, push prowlarr/upstream-<target>, open the draft PR (the workflow, UPSTREAM_TOKEN or GITHUB_TOKEN)
+	@$(UPSTREAM_WORKFLOW) pr --app prowlarr --plan $(UPSTREAM_OUT)/prowlarr/plan.json --work $(UPSTREAM_WORK)/prowlarr --base "$${BASE:-main}"
 
 bazarr: ## Replay Bazarr's requests against a running unarrd (UNARR_URL, UNARR_API_KEY)
 	@python3 -I scripts/bazarr-replay.py --base-url $(UNARR_URL) --api-key $(UNARR_API_KEY)
