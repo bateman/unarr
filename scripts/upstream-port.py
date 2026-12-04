@@ -226,10 +226,12 @@ NEXT_LINE = re.compile(r"^(?P<key>[a-z_]+):(?: (?P<value>\S.*))?$")
 SHA = re.compile(r"^[0-9a-f]{40}$")
 
 
-def parse_next(body: str) -> dict | None:
+def parse_next(body: str, app: str | None = None) -> dict | None:
     """The block `upstream-next` of the PR's body (PORTING.md, section 7,
     "What comes next"), checked: None when there is none. A block out of
-    shape stops: the loop never guesses what the agent meant."""
+    shape stops: the loop never guesses what the agent meant. With `app`,
+    its checks are checked for that personality, as upstream-checks.py's
+    plan checks them (Prowlarr's leave out what is Sonarr's and Radarr's)."""
     lines = [line.rstrip("\r") for line in (body or "").split("\n")]
     starts = [i for i, line in enumerate(lines) if line.strip() == NEXT_FENCE]
     if not starts:
@@ -269,7 +271,7 @@ def parse_next(body: str) -> dict | None:
             die(f"next: checks names every check: {', '.join(sorted(missing))} missing")
         c = load_checks().parse_checks(values["recordings"], values["http_audit"], values["compare"],
                                        values["replays"], values.get("old_pin_request", ""),
-                                       values.get("old_pin_wait", "0"))
+                                       values.get("old_pin_wait", "0"), app)
         compare = next(k for k, v in load_checks().COMPARE_CHOICES.items() if list(v) == c["compare"])
         old = c["old_pin"] or {"request": "", "wait": 0}
         return {"next": "checks", "head": values["head"], "checks": {
@@ -328,7 +330,7 @@ def next_decision(pr: dict, body: str, round_: int, port_result: str, checked: l
     if not pr["draft"]:
         out["message"] = f"PR #{n} is ready for review: the port is done, the loop stops"
         return out
-    block = parse_next(body)
+    block = parse_next(body, pr["app"])
     if block is None:
         out.update(failed=True, message=(f"run {round_} of the agent left no block upstream-next in the body of "
                                          f"PR #{n} (upstream/PORTING.md, section 7): the loop stops; {restart}"))

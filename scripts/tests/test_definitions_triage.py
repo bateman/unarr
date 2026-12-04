@@ -184,6 +184,24 @@ class Runs(Upstream):
             dt.with_definitions(broken, lambda: None)
         self.assertEqual(sorted(p.name for p in self.dest.iterdir()), ["COMMIT", "eztv.yml"])
 
+    def test_a_copy_left_aside_by_a_killed_run_is_the_pinned_one(self):
+        # A run killed during the tests: the pinned copy aside, upstream's in place.
+        self.dest.rename(dt.pinned_aside())
+        self.dest.mkdir()
+        (self.dest / "eztv.yml").write_text("target\n")
+        seen = []
+        dt.with_definitions(lambda dest: (dest.mkdir(), (dest / "x.yml").write_text("x")),
+                            lambda: seen.append(dt.pinned_aside().is_dir()))
+        self.assertEqual(seen, [True])
+        self.assertFalse(dt.pinned_aside().exists())
+        self.assertEqual((self.dest / "eztv.yml").read_text(), "pinned\n")
+        self.assertEqual(sorted(p.name for p in self.dest.iterdir()), ["COMMIT", "eztv.yml"])
+
+    def test_the_copy_aside_is_ignored_by_git(self):
+        out = subprocess.run(["git", "-C", str(REPO), "check-ignore", "-q",
+                              "crates/unarr-core/definitions/.prowlarr.pinned/eztv.yml"])
+        self.assertEqual(out.returncode, 0)
+
 
 class Issue(Upstream):
     def test_no_issue_without_a_failed_run(self):

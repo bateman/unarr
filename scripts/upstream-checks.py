@@ -559,7 +559,10 @@ def old_pin(app: str, request: str, wait: int, out: Path, logs: Path) -> dict:
 def prepare_old_pin(app: str, logs: Path) -> int:
     """`prepare`, with the network: a worktree of main, and the tarball of
     its pin, downloaded and checked by its fixture script (`ui`, which runs
-    nothing of it), so that `run` starts the old pin with no network."""
+    nothing of it), so that `run` starts the old pin with no network. For
+    Prowlarr also its pinned definitions (`definitions`, which every tree of
+    main has): `shell` reads them from the cache and would otherwise fetch
+    them, with no network to do it."""
     tree = old_pin_tree()
     subprocess.run(["git", "worktree", "remove", "--force", str(tree)], cwd=WORK, capture_output=True)
     shutil.rmtree(tree, ignore_errors=True)
@@ -567,9 +570,11 @@ def prepare_old_pin(app: str, logs: Path) -> int:
     if code == 0:
         code = run_logged(["git", "worktree", "add", "-q", "--detach", str(tree), "FETCH_HEAD"],
                           logs / "prepare-old-pin.log")
-    if code == 0:
-        code = run_logged(["bash", str(tree / "scripts" / f"{app}-fixture.sh"), "ui"], logs / "prepare-old-pin.log",
-                          env=dict(os.environ, UNARR_CACHE=str(old_pin_cache(app))), cwd=tree)
+    steps = ["ui", "definitions"] if app == "prowlarr" else ["ui"]
+    for step in steps:
+        if code == 0:
+            code = run_logged(["bash", str(tree / "scripts" / f"{app}-fixture.sh"), step], logs / "prepare-old-pin.log",
+                              env=dict(os.environ, UNARR_CACHE=str(old_pin_cache(app))), cwd=tree)
     return code
 
 

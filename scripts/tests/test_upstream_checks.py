@@ -83,6 +83,23 @@ class Prowlarr(unittest.TestCase):
         self.assertNotIn("left_out", got)
         self.assertEqual((got["recordings"], got["compare"], got["replays"]), (["recyclarr"], ["real"], True))
 
+    def test_the_old_pin_of_prowlarr_has_its_definitions_before_the_network_goes(self):
+        from unittest import mock
+        for app, steps in (("prowlarr", ["ui", "definitions"]), ("radarr", ["ui"])):
+            calls = []
+
+            def run_logged(cmd, logfile, env=None, cwd=None, timeout=None):
+                calls.append(cmd)
+                return 0
+
+            with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"UNARR_CACHE": tmp}), \
+                    mock.patch.object(checks, "run_logged", run_logged), \
+                    mock.patch.object(checks.subprocess, "run"):
+                self.assertEqual(checks.prepare_old_pin(app, Path(tmp) / "logs"), 0)
+            fixture = [c for c in calls if c[0] == "bash"]
+            self.assertEqual([c[-1] for c in fixture], steps, app)
+            self.assertTrue(all(c[1].endswith(f"scripts/{app}-fixture.sh") for c in fixture))
+
     def test_the_ports(self):
         self.assertEqual((checks.original_port("prowlarr"), checks.original_port("prowlarr", audit=True)),
                          (9696, 9697))

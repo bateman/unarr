@@ -238,9 +238,15 @@ def run_tests(name: str, logs: Path) -> dict:
 
 
 def with_definitions(prepare, fn):
-    """`fn()` with DEST as `prepare(folder)` makes it; DEST put back after."""
-    keep = DEST.parent / f".{DEST.name}.pinned"
-    shutil.rmtree(keep, ignore_errors=True)
+    """`fn()` with DEST as `prepare(folder)` makes it; DEST put back after.
+    A copy left aside by a run killed before its `finally` (SIGTERM, SIGHUP)
+    is the pinned one: it is put back first, and what DEST then held, the
+    upstream copy that run laid, goes."""
+    keep = pinned_aside()
+    if keep.exists():
+        log(f"{keep} was left by a run that did not finish: the pinned copy is put back first")
+        shutil.rmtree(DEST, ignore_errors=True)
+        keep.rename(DEST)
     had = DEST.exists()
     if had:
         DEST.rename(keep)
@@ -251,6 +257,12 @@ def with_definitions(prepare, fn):
         shutil.rmtree(DEST, ignore_errors=True)
         if had:
             keep.rename(DEST)
+
+
+def pinned_aside() -> Path:
+    """Where the pinned copy waits while a run's copy is in DEST (ignored
+    by git, as DEST is)."""
+    return DEST.parent / f".{DEST.name}.pinned"
 
 
 # --- the report ---------------------------------------------------------------
