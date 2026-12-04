@@ -56,6 +56,39 @@ class ThePR(unittest.TestCase):
                 checks.check_port_pr(case, "bateman/unarr")
 
 
+class Prowlarr(unittest.TestCase):
+    def test_a_port_of_prowlarr_is_a_port(self):
+        got = checks.check_port_pr(pr(headRefName="prowlarr/upstream-3.2.0.5850"), "bateman/unarr")
+        self.assertEqual((got["app"], got["version"]), ("prowlarr", "3.2.0.5850"))
+
+    def test_the_checks_of_sonarr_and_radarr_alone_are_left_out_and_said(self):
+        got = checks.parse_checks("recyclarr", "true", "real", "true", "/api/v1/indexer", "5", "prowlarr")
+        self.assertEqual((got["recordings"], got["compare"], got["replays"], got["http_audit"]),
+                         ([], [], False, True))
+        self.assertEqual(got["old_pin"], {"request": "/api/v1/indexer", "wait": 5})
+        self.assertEqual(sorted(got["left_out"]), ["compare", "recordings", "replays"])
+        # Nothing of the defaults applies but the audit: without it, no check is left.
+        with self.assertRaises(checks.ChecksError):
+            checks.parse_checks("recyclarr", "false", "real", "true", "", "0", "prowlarr")
+
+    def test_the_old_pin_s_request_is_of_the_personality_s_api(self):
+        with self.assertRaises(checks.ChecksError):
+            checks.parse_checks("", "false", "none", "false", "/api/v3/indexer", "0", "prowlarr")
+        with self.assertRaises(checks.ChecksError):
+            checks.parse_checks("", "false", "none", "false", "/api/v1/log", "0", "radarr")
+        self.assertIsNotNone(checks.parse_checks("", "false", "none", "false", "/api/v3/log", "0", "radarr")["old_pin"])
+
+    def test_sonarr_and_radarr_keep_every_check(self):
+        got = checks.parse_checks("recyclarr", "true", "real", "true", "", "0", "sonarr")
+        self.assertNotIn("left_out", got)
+        self.assertEqual((got["recordings"], got["compare"], got["replays"]), (["recyclarr"], ["real"], True))
+
+    def test_the_ports(self):
+        self.assertEqual((checks.original_port("prowlarr"), checks.original_port("prowlarr", audit=True)),
+                         (9696, 9697))
+        self.assertEqual(checks.UNARR_PORTS["prowlarr"], 9696)
+
+
 class TheInputs(unittest.TestCase):
     def test_every_check(self):
         got = checks.parse_checks("recyclarr", "true", "both", "true", "/api/v3/log?page=1&pageSize=50", "30")
@@ -107,7 +140,8 @@ class TheInputs(unittest.TestCase):
 
 class TheRecordings(unittest.TestCase):
     def test_their_paths_exist_for_what_is_automated(self):
-        for app in checks.APPS:
+        # Prowlarr has no Recyclarr exchange: its port leaves the recordings out.
+        for app in ("sonarr", "radarr"):
             path = REPO / checks.recording_path(checks.RECORDINGS["recyclarr"], app)
             self.assertTrue(path.is_file(), path)
         self.assertTrue((REPO / checks.recording_path(checks.RECORDINGS["transmission"], "radarr")).is_file())

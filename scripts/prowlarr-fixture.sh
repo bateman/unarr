@@ -5,6 +5,7 @@
 #   scripts/prowlarr-fixture.sh shell        # start Prowlarr on a copy of the fixture, keep it up
 #   scripts/prowlarr-fixture.sh ui           # copy the official web UI into crates/unarr-api/ui/prowlarr
 #   scripts/prowlarr-fixture.sh definitions  # the pinned definitions into crates/unarr-core/definitions/prowlarr
+#   scripts/prowlarr-fixture.sh fetch-definitions  # only fetched into the cache, for `golden` with no network
 #
 # The twin of scripts/radarr-fixture.sh, kept apart from it on purpose: each
 # script records the goldens of one application, and a change to one cannot
@@ -461,5 +462,6 @@ case "${1:-}" in
     shell) cmd_shell ;;
     ui) cmd_ui ;;
     definitions) cmd_definitions ;;
-    *) die "usage: $0 {golden|shell|ui|definitions}" ;;
+    fetch-definitions) fetch_definitions ;;
+    *) die "usage: $0 {golden|shell|ui|definitions|fetch-definitions}" ;;
 esac

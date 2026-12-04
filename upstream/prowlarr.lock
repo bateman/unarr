@@ -1,0 +1,12 @@
+# The last upstream Prowlarr commit Unarr has handled (issue #9; phase 5,
+# decision 6). scripts/upstream-triage.py reads it; the PR that ports up to a
+# release moves it forward, so it advances only when that PR merges.
+# `release` is the release `commit` belongs to. It is the cursor, not a copy
+# of the pin (upstream/prowlarr.pin): on a port branch still under way the pin
+# moves first, and make check fails until the cursor reaches it, so a port is
+# not finished (nor green) before it does. The definitions have a cursor of
+# their own, upstream/prowlarr-definitions.pin.
+repo = https://github.com/Prowlarr/Prowlarr.git
+branch = master
+release = 3.1.0.5799
+commit = b0b5774bf3bd594d0fb2dcd151495b5d034920ef

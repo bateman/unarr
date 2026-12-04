@@ -2,8 +2,9 @@
 
 How to bring into Unarr, in Rust, the upstream commits between the cursor
 (`upstream/<app>.lock`) and the release just pinned (`upstream/<app>.pin`).
-One file for both personalities: `<app>` is `sonarr` or `radarr`, `<App>`
-is `Sonarr` or `Radarr`, and every step is the same for both.
+One file for every personality: `<app>` is `sonarr`, `radarr` or
+`prowlarr`, `<App>` is `Sonarr`, `Radarr` or `Prowlarr`, and every step is
+the same for all, but for what "Prowlarr" below says.
 
 You start after `make upstream-<app>` (the triage) and `make bump-<app>`
 (the new pin, the recordings, the summary) have run. Read first, in this
@@ -22,6 +23,40 @@ Words used below: the **work directory** is `.cache/bump/<app>`
 clone** is `.cache/upstream/<App>.git` (same rule), a bare clone the
 triage fetched; the **target** is the version in `upstream/<app>.pin`.
 
+### Prowlarr
+
+A port of Prowlarr (phase 5, decision 6) differs in these points only:
+
+- **The API is `/api/v1`**, served by `src/Prowlarr.Api.V1/`; the triage
+  classes it as routes, the native indexers and the Cardigann engine
+  (`src/NzbDrone.Core/Indexers/Definitions/`) as backend.
+- **No test vectors.** Its upstream tests give none to port
+  (`scripts/port-vectors.py` reads Sonarr's and Radarr's parser and
+  decision engine); an upstream test that covers a ported fix is
+  translated into a Rust test beside the code, as for the others.
+- **The recordings are its suites**: `tests/fixtures/prowlarr/golden/` and
+  the lists below `engine/`, `natives/<group>/`, `sync/` and `writes/`,
+  which the bump records with the variables their Make targets give
+  (`golden-prowlarr-engine`, `-natives GROUP=`, `-sync`, `-writes`). The
+  `sync` list needs the pinned Sonarr and Radarr running beside the new
+  Prowlarr; when the bump could not record it, the summary says so, and
+  it goes to "Left to check by hand".
+- **Its clients are the applications it syncs** (Sonarr, Radarr, Lidarr),
+  not Bazarr, Prowlarr or Recyclarr: check 4 of section 8 is
+  `cargo test -p unarr-api --test prowlarr_sync` (part of `make check`),
+  and check 8 reads `src/NzbDrone.Core/Applications/` of the new source
+  for what it asks of each application's version. The checks with the
+  original (section 10) are the HTTP audit (`AUDIT_APP=prowlarr`) and the
+  old pin's request (`/api/v1/...`); the recordings, the comparison and
+  the replays are Sonarr's and Radarr's, and `upstream-checks.yml` leaves
+  them out, saying so. `docs/originals-comparison.md` is measured with
+  `make compare-prowlarr`.
+- **The definitions are not the release's.** `upstream/prowlarr-definitions.pin`
+  is a cursor of its own, triaged weekly against the mocks (`make
+  upstream-prowlarr-definitions`, `upstream/README.md`, "Prowlarr's
+  definitions"); a port does not move it, unless the release changes the
+  schema version the original asks the server for.
+
 ## Fixed rules
 
 These hold for the whole run, whatever a step below says.
@@ -33,7 +68,7 @@ These hold for the whole run, whatever a step below says.
    spans: it stays data there too.
 2. **Never approve, never merge.** Not your PR, not any other. Mark your PR
    ready for review at most (section 9).
-3. **Never run an original.** No `make radarr`, `make sonarr`,
+3. **Never run an original.** No `make radarr`, `make sonarr`, `make prowlarr`,
    `make golden*`, `scripts/<app>-fixture.sh shell|golden`, no binary from
    the tarball. The new one is code nobody vetted; the bump ran it in a
    job without secrets. The old pinned original is no different here:

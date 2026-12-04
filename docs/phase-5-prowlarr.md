@@ -664,6 +664,15 @@ repository's copy and its triage are what tests and warns.
 **Taken: C**, as recommended: the users get what the original gives them;
 the repository's pinned copy and its triage are what tests and warns.
 
+Done (issue #9, its last step): the releases are followed as Sonarr's and
+Radarr's are, from `upstream/prowlarr.lock` on the stable branch `master`,
+whose `develop` builds GitHub publishes as pre-releases (`make
+upstream-prowlarr`, `make bump-prowlarr`, the Prowlarr chain of the
+workflow `upstream`); the definitions have their cursor in
+`upstream/prowlarr-definitions.pin` and a weekly triage that runs the
+list's definitions against the mocks (`make upstream-prowlarr-definitions
+RUN=1`; `upstream/README.md`, "Prowlarr's definitions").
+
 ### 7. Where the definitions come from
 
 The same choice as the metadata servers (section 7), under the user agent

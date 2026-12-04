@@ -6,7 +6,7 @@ at a time; what decides is here, with its tests in
 ``scripts/tests/test_upstream_workflow.py``, so that it is tried without
 GitHub::
 
-    scripts/upstream-workflow.py plan --app radarr --event schedule --out DIR
+    scripts/upstream-workflow.py plan --app radarr --event schedule --out DIR   # or sonarr, prowlarr
     scripts/upstream-workflow.py announce --app radarr --plan DIR/plan.json
     scripts/upstream-workflow.py assemble --trusted DIR --untrusted DIR --work DIR
     scripts/upstream-workflow.py pr --app radarr --plan DIR/plan.json --work DIR
@@ -540,10 +540,13 @@ def allowed_path(app_key: str, path: str) -> bool:
         return True
     if re.match(rf"^{re.escape(fixtures)}/golden[^/]*/[^/]+$", path):
         return True
+    # Prowlarr's lists below its suites (tests/fixtures/prowlarr/natives/gazelle/golden).
+    if app.nested_lists and re.match(rf"^{re.escape(fixtures)}/([a-z0-9-]+/)+golden/[^/]+$", path):
+        return True
     if re.match(rf"^{re.escape(app.schemas)}/[^/]+\.json$", path):
         return True
-    return any(re.match(rf"^{re.escape(app.vectors)}/{re.escape(area)}/[^/]+\.json$", path)
-               for area in bump.VECTOR_AREAS.values())
+    return bool(app.vectors) and any(re.match(rf"^{re.escape(app.vectors)}/{re.escape(area)}/[^/]+\.json$", path)
+                                     for area in bump.VECTOR_AREAS.values())
 
 
 def pin_value(text: str, key: str) -> str | None:

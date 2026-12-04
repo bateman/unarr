@@ -418,6 +418,22 @@ class PullRequest(unittest.TestCase):
         self.assertEqual(fake.calls, [])
 
 
+class AllowedPaths(unittest.TestCase):
+    def test_what_a_bump_of_prowlarr_writes(self):
+        for path in ("upstream/prowlarr.pin", "tests/fixtures/prowlarr/golden/system-status.json",
+                     "tests/fixtures/prowlarr/natives/gazelle/golden/native-gazelle-caps.json",
+                     "tests/fixtures/prowlarr/sync/golden/signalr.json",
+                     "crates/unarr-api/schemas/prowlarr/notification-schema.json"):
+            self.assertTrue(wf.allowed_path("prowlarr", path), path)
+        for path in ("upstream/prowlarr.lock", "upstream/prowlarr-definitions.pin",
+                     "tests/fixtures/prowlarr/natives/setup.sh", "tests/fixtures/prowlarr/prowlarr.db",
+                     "tests/fixtures/radarr/golden/system-status.json", "tests/vectors/parser/x.json"):
+            self.assertFalse(wf.allowed_path("prowlarr", path), path)
+        # Sonarr's and Radarr's stay as they were: no list below a suite.
+        self.assertFalse(wf.allowed_path("radarr", "tests/fixtures/radarr/suite/golden/x.json"))
+        self.assertTrue(wf.allowed_path("radarr", "tests/vectors/radarr/parser/x.json"))
+
+
 class Workflow(unittest.TestCase):
     """The workflow file keeps the rules of issue #9 it was written to."""
 
@@ -476,18 +492,25 @@ class Workflow(unittest.TestCase):
                 self.assertNotIn("test,", job)
                 self.assertNotIn("STEPS=test", job)
 
-    def test_the_weekly_run_follows_both_personalities(self):
+    def test_the_weekly_run_follows_every_personality(self):
         import re
         makefile = (REPO / "Makefile").read_text()
         line = re.search(r"(?m)^UPSTREAM_SCHEDULED \?= (.*)$", makefile)
         self.assertIsNotNone(line)
-        self.assertEqual(sorted(line.group(1).split()), ["radarr", "sonarr"])
+        self.assertEqual(sorted(line.group(1).split()), ["prowlarr", "radarr", "sonarr"])
+
+    def test_every_personality_has_its_chain_of_jobs(self):
+        import re
+        for app in ("sonarr", "radarr", "prowlarr"):
+            for job in ("plan", "announce", "record", "test", "publish", "loop"):
+                self.assertRegex(self.TEXT, rf"(?m)^  {job}-{app}:$", f"{job}-{app}")
+        self.assertIn("options: [radarr, sonarr, prowlarr]", self.TEXT)
 
     def test_the_makefile_has_the_targets_the_workflow_calls(self):
         import re
         makefile = (REPO / "Makefile").read_text()
         for target in set(re.findall(r"make ([a-z][a-z-]*)-\"\$APP\"", self.TEXT)):
-            for app in ("sonarr", "radarr"):
+            for app in ("sonarr", "radarr", "prowlarr"):
                 self.assertRegex(makefile, rf"(?m)^{target}-{app}:", target)
 
 

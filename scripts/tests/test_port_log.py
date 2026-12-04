@@ -81,7 +81,7 @@ def problems(text: str) -> list[str]:
 
 class TheLogs(unittest.TestCase):
     def test_the_shipped_logs_are_well_formed(self):
-        for app in ("sonarr", "radarr"):
+        for app in ("sonarr", "radarr", "prowlarr"):
             with self.subTest(app=app):
                 self.assertEqual(problems((REPO / "upstream" / f"{app}-log.csv").read_text(encoding="utf-8")), [])
 

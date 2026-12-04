@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Triage the upstream commits of a personality since the last one handled.
 
-The deterministic first step of following Sonarr and Radarr (issue #9): read
+The deterministic first step of following Sonarr, Radarr and Prowlarr (issue
+#9; Prowlarr from phase 5, decision 6): read
 the cursor in ``upstream/<app>.lock``, find the stable release to go to, list
 the upstream commits between the cursor and that release, and classify each
 one by the paths it touches, so a port starts from a table and not from a
@@ -22,7 +23,10 @@ The target release (``choose_target``):
   it was a pre-release (Radarr published 7.0.0 to 7.0.3.10912 as
   pre-releases on ``master``: 6.4.4 goes to the build of 7.0.3 that came
   after them, the first stable one); the releases after it come with the
-  next runs;
+  next runs. Prowlarr does the same: its ``develop`` builds are tagged on
+  ``master`` too and published as pre-releases (3.0.0.5737 to 3.0.2.5777),
+  the stable build of a version comes after them (3.0.2.5780, on the same
+  commit as 3.0.2.5777);
 - none newer than the pin: nothing to do.
 
 Git cannot tell a stable release from a pre-release, and the stable branch
@@ -42,8 +46,9 @@ The classes (``CLASSES``, by priority: a commit takes the highest class of
 its paths and lists the others after it):
 
 - ``schema``: a migration of ``*.Core/Datastore/Migration/``;
-- ``routes``: ``*.Api.*/`` and ``*.Http/``;
-- ``backend``: the rest of ``*.Core/``, and the server code beside it
+- ``routes``: ``*.Api.*/`` (Prowlarr's ``Prowlarr.Api.V1/`` too) and ``*.Http/``;
+- ``backend``: the rest of ``*.Core/`` (Prowlarr's native indexers and the
+  Cardigann engine, ``Indexers/Definitions/``, included), and the server code beside it
   (``NzbDrone.Common``, ``.Host``, ``.SignalR``, ``.Mono``);
 - ``ui``: ``frontend/``;
 - ``test``: the upstream test projects, ``*.Test/`` and ``*.Test.*/``;
@@ -78,7 +83,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 UPSTREAM = REPO / "upstream"
 
-APPS = {"sonarr": "Sonarr", "radarr": "Radarr"}
+APPS = {"sonarr": "Sonarr", "radarr": "Radarr", "prowlarr": "Prowlarr"}
 
 # By priority, highest first.
 CLASSES = ("wontport", "schema", "routes", "backend", "ui", "test", "unknown", "none")
@@ -433,11 +438,14 @@ def releases_on_branch(repo_dir: Path, ref: str) -> dict[Version, str]:
     return out
 
 
-def commits_between(repo_dir: Path, base: str, tip: str) -> list[Commit]:
+def commits_between(repo_dir: Path, base: str, tip: str, paths: tuple[str, ...] = ()) -> list[Commit]:
     """The non-merge commits in base..tip, oldest first, with the paths each
-    one touches (renames as a deletion and an addition: no blob is fetched)."""
+    one touches (renames as a deletion and an addition: no blob is fetched).
+    With `paths`, only the commits that touch them, and only those paths
+    (the definitions' triage, scripts/definitions-triage.py)."""
     rng = f"{base}..{tip}"
-    meta = git(repo_dir, "log", "-z", "--reverse", "--no-merges", "--format=%H%x00%aI%x00%s", rng).split("\0")
+    spec = ("--", *paths) if paths else ()
+    meta = git(repo_dir, "log", "-z", "--reverse", "--no-merges", "--format=%H%x00%aI%x00%s", rng, *spec).split("\0")
     commits: dict[str, Commit] = {}
     order = []
     for i in range(0, len(meta) - 2, 3):
@@ -447,7 +455,7 @@ def commits_between(repo_dir: Path, base: str, tip: str) -> list[Commit]:
         commits[sha] = Commit(sha, meta[i + 1], meta[i + 2], [])
         order.append(sha)
     tokens = git(repo_dir, "log", "-z", "--reverse", "--no-merges", "--no-renames", "--name-status",
-                 "--format=%H", rng).split("\0")
+                 "--format=%H", rng, *spec).split("\0")
     current = None
     i = 0
     while i < len(tokens):

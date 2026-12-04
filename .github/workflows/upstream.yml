@@ -1,5 +1,6 @@
-# Follow the Sonarr and Radarr releases, up to the draft PR (issue #9;
-# upstream/README.md, "The workflow: up to the draft PR").
+# Follow the Sonarr, Radarr and Prowlarr releases, up to the draft PR (issue
+# #9; upstream/README.md, "The workflow: up to the draft PR"), and Prowlarr's
+# indexer definitions (phase 5, decision 6C; "Prowlarr's definitions").
 #
 # Every Monday, and on request, per personality, one chain of jobs:
 #
@@ -19,9 +20,15 @@
 #                   (upstream-loop.yml); it ends green, saying what is
 #                   missing, without ANTHROPIC_API_KEY or main's ruleset
 #
-# What decides is in scripts/upstream-workflow.py, through Make. The two
+# And for Prowlarr's definitions, which change without a release:
+#
+#   definitions-prowlarr        the changes since upstream/prowlarr-definitions.pin,
+#                               run against the mocks (read-only token)
+#   definitions-issue-prowlarr  a run failed: the issue, unless it is open
+#
+# What decides is in scripts/upstream-workflow.py, through Make. The three
 # chains are the same steps (YAML anchors): an error in one does not stop
-# the other. Upstream text is data: no expression of it reaches a `run:`.
+# the others. Upstream text is data: no expression of it reaches a `run:`.
 name: upstream
 
 on:
@@ -33,7 +40,7 @@ on:
       app:
         description: The personality
         type: choice
-        options: [radarr, sonarr]
+        options: [radarr, sonarr, prowlarr]
         required: true
       target:
         description: "The release to go to, X.Y.Z.BUILD (empty: the rule of issue #9)"
@@ -184,7 +191,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions: {}
-    env: { APP: radarr, OTHER: sonarr }
+    env: { APP: radarr, OTHERS: ui-sonarr ui-prowlarr prowlarr-definitions }
     steps: &test-steps
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -198,7 +205,8 @@ jobs:
         with: { toolchain: stable }
       # As the runner's user: the tree, the bump applied (it downloads and
       # checks the tarball, extracts it, runs nothing of it), the other
-      # personality's web UI. Then everything goes to the test user.
+      # personalities' web UIs and Prowlarr's pinned definitions, which the
+      # workspace's tests read. Then everything goes to the test user.
       - name: The tree with the bump applied, for a user of its own
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
@@ -214,7 +222,8 @@ jobs:
           cp -a "$RUNNER_TEMP/fetched/fetched" ".cache/upstream-workflow/$APP/fetched"
           cp -a "$RUNNER_TEMP/recorded" ".cache/upstream-workflow/$APP/recorded"
           make upstream-assemble-"$APP"
-          make ui-"$OTHER"
+          # shellcheck disable=SC2086 # OTHERS is a list of Make targets
+          make $OTHERS
           make bump-"$APP" STEPS=apply
           sudo cp -a "$HOME/.rustup" "$HOME/.cargo" /home/unarr-tester/
           sudo chown -R unarr-tester: /srv/unarr-test /home/unarr-tester
@@ -365,7 +374,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions: {}
-    env: { APP: sonarr, OTHER: radarr }
+    env: { APP: sonarr, OTHERS: ui-radarr ui-prowlarr prowlarr-definitions }
     steps: *test-steps
 
   publish-sonarr:
@@ -397,3 +406,134 @@ jobs:
       pr: ${{ fromJSON(needs.publish-sonarr.outputs.pr) }}
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+  plan-prowlarr:
+    name: plan (prowlarr)
+    if: github.event_name == 'schedule' || inputs.app == 'prowlarr'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions: { contents: read, pull-requests: read }
+    env: { APP: prowlarr }
+    outputs:
+      action: ${{ steps.plan.outputs.action }}
+      target: ${{ steps.plan.outputs.target }}
+      jump: ${{ steps.plan.outputs.jump }}
+      pr: ${{ steps.plan.outputs.pr }}
+    steps: *plan-steps
+
+  announce-prowlarr:
+    name: announce a major (prowlarr)
+    needs: plan-prowlarr
+    if: needs.plan-prowlarr.outputs.action == 'announce'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { issues: write }
+    concurrency: { group: upstream-announce-prowlarr, cancel-in-progress: false }
+    env: { APP: prowlarr }
+    steps: *announce-steps
+
+  record-prowlarr:
+    name: record (prowlarr)
+    needs: plan-prowlarr
+    if: needs.plan-prowlarr.outputs.action == 'bump'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions: {}
+    env: { APP: prowlarr }
+    steps: *record-steps
+
+  test-prowlarr:
+    name: test (prowlarr)
+    needs: [plan-prowlarr, record-prowlarr]
+    if: needs.record-prowlarr.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions: {}
+    env: { APP: prowlarr, OTHERS: ui-sonarr ui-radarr prowlarr-definitions }
+    steps: *test-steps
+
+  publish-prowlarr:
+    name: bump and draft PR (prowlarr)
+    needs: [plan-prowlarr, record-prowlarr, test-prowlarr]
+    if: needs.test-prowlarr.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: { contents: write, pull-requests: read }
+    concurrency: { group: upstream-publish-prowlarr, cancel-in-progress: false }
+    env: { APP: prowlarr }
+    outputs:
+      pr: ${{ steps.pr.outputs.pr }}
+      branch: ${{ steps.pr.outputs.branch }}
+      app: ${{ steps.pr.outputs.app }}
+      target: ${{ steps.pr.outputs.target }}
+      jump: ${{ steps.pr.outputs.jump }}
+      url: ${{ steps.pr.outputs.url }}
+      opened: ${{ steps.pr.outputs.opened }}
+    steps: *publish-steps
+
+  loop-prowlarr:
+    name: the port's agent and the checks (prowlarr)
+    needs: publish-prowlarr
+    if: needs.publish-prowlarr.outputs.opened == 'true'
+    permissions: { contents: write, pull-requests: write, issues: write }
+    uses: ./.github/workflows/upstream-loop.yml
+    with:
+      pr: ${{ fromJSON(needs.publish-prowlarr.outputs.pr) }}
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+  # Prowlarr's definitions (phase 5, decision 6C): users get them from the
+  # Servarr server at run time, as the original does; this job says, before
+  # them, which upstream change breaks Unarr's engine. The definitions are
+  # data the engine reads, run against the mocks only (no tracker is
+  # contacted); the job holds a read-only token and no secret.
+  definitions-prowlarr:
+    name: definitions (prowlarr)
+    if: github.event_name == 'schedule' || inputs.app == 'prowlarr'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions: { contents: read }
+    outputs:
+      failed: ${{ steps.triage.outputs.failed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with: { toolchain: stable }
+      # Restored from what CI saved on main; never saved from here.
+      - uses: Swatinem/rust-cache@f13886b937689c021905a6b90929199931d60db1 # v2.8.1
+        with: { save-if: false }
+      - name: The web UIs and the pinned definitions
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          UNARR_NO_ORIGINAL=1 make ui
+      - name: The changes since the pin, run against the mocks
+        id: triage
+        run: make upstream-prowlarr-definitions RUN=1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: definitions-prowlarr
+          path: .cache/upstream-definitions
+          if-no-files-found: warn
+          retention-days: 30
+
+  definitions-issue-prowlarr:
+    name: definitions issue (prowlarr)
+    needs: definitions-prowlarr
+    if: needs.definitions-prowlarr.outputs.failed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { issues: write }
+    concurrency: { group: upstream-definitions-issue, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: definitions-prowlarr
+          path: .cache/upstream-definitions
+      - name: The issue of the failed run, unless it is open
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: make upstream-prowlarr-definitions-issue

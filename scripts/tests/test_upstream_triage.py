@@ -59,6 +59,22 @@ class ClassifyPath(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(triage.classify_path(path)[0], cls)
 
+    def test_prowlarr_s_paths(self):
+        cases = {
+            "src/Prowlarr.Api.V1/Indexers/IndexerController.cs": "routes",
+            "src/Prowlarr.Http/Frontend/StaticResourceController.cs": "routes",
+            "src/NzbDrone.Core/Indexers/Definitions/Cardigann/CardigannParser.cs": "backend",
+            "src/NzbDrone.Core/Indexers/Definitions/MyAnonamouse.cs": "backend",
+            "src/NzbDrone.Core/Datastore/Migration/045_add_query_timeout.cs": "schema",
+            "src/NzbDrone.Core/Localization/Core/it.json": "none",
+            "src/NzbDrone.Core.Test/IndexerTests/CardigannTests/ApplyGoTemplateTextFixture.cs": "test",
+            "src/Prowlarr.Api.V1/Prowlarr.Api.V1.csproj": "none",
+            "frontend/src/Indexer/Add/AddIndexerModal.tsx": "ui",
+        }
+        for path, cls in cases.items():
+            with self.subTest(path=path):
+                self.assertEqual(triage.classify_path(path)[0], cls)
+
     def test_beyond_the_table(self):
         cases = {
             # A project file under the API is a package bump, not a route.
@@ -232,12 +248,12 @@ class Files(unittest.TestCase):
             self.assertEqual(triage.read_wontport(Path(tmp) / "missing.md").globs, [])
 
     def test_the_shipped_lists_have_no_entry_yet(self):
-        for app in ("sonarr", "radarr"):
+        for app in ("sonarr", "radarr", "prowlarr"):
             wp = triage.read_wontport(REPO / "upstream" / f"{app}-wontport.md")
             self.assertEqual((wp.shas, wp.globs), ([], []), app)
 
     def test_the_shipped_cursors_are_at_the_pins(self):
-        for app, branch in (("sonarr", "main"), ("radarr", "master")):
+        for app, branch in (("sonarr", "main"), ("radarr", "master"), ("prowlarr", "master")):
             lock = triage.read_lock(REPO / "upstream" / f"{app}.lock")
             self.assertEqual(lock.branch, branch)
             self.assertEqual(lock.release, triage.pinned_version(app), app)
