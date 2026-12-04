@@ -967,11 +967,13 @@ def migration_level(db: Path) -> int:
 
 
 def record_with(ctx: Context, version: str, sha: str, cache: Path, out_root: Path, logs: Path,
-                lists: list[GoldenList], migrate: bool) -> dict:
+                lists: list[GoldenList], migrate: bool, extra_env: dict | None = None) -> dict:
     """Records every list with the original at `version` (its tarball in
-    `cache`, or downloaded there by the fixture script)."""
+    `cache`, or downloaded there by the fixture script); `extra_env` goes
+    to the fixture script too (the definitions' bump: the commit of the
+    copy it records with)."""
     app = ctx.app
-    base_env = fixture_env(ctx, version, sha, cache)
+    base_env = dict(fixture_env(ctx, version, sha, cache), **(extra_env or {}))
     script = ["bash", str(app.fixture_script), "golden"]
     result: dict = {"version": version, "lists": []}
     data = cache / "golden-data"

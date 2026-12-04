@@ -45,8 +45,8 @@ known before the users meet it::
 Writes ``report.json`` and ``report.md`` in ``--out`` (default
 ``<UNARR_CACHE or .cache>/upstream-definitions``), prints the Markdown, and
 appends it to the job's summary when ``GITHUB_STEP_SUMMARY`` is set. It
-never moves the pin: that is a change of its own, by hand, after the triage
-(``upstream/README.md``, "Prowlarr's definitions").
+never moves the pin: ``scripts/definitions-bump.py`` does, after a triage
+that passed (``upstream/README.md``, "The pin moves by itself").
 
 ``issue`` opens the issue "Prowlarr definitions: an upstream change fails
 the tests" when a run failed, unless one with that title is open.
@@ -434,8 +434,9 @@ def cmd_issue(args) -> int:
         return 0
     body = render(rep) + ("\nThe definitions users get at run time come from the Servarr server, as the "
                           "original's (phase 5, decision 7): this change reaches them before a new pin. "
-                          "Fix the engine or the mock's pages, then move `upstream/prowlarr-definitions.pin` "
-                          "(`upstream/README.md`, \"Prowlarr's definitions\").\n")
+                          "Fix the engine or the mock's pages: the first weekly run that passes then moves "
+                          "`upstream/prowlarr-definitions.pin` (`upstream/README.md`, \"The pin moves by "
+                          "itself\").\n")
     issue = gh.call("POST", "/issues", {"title": ISSUE_TITLE, "body": body})
     print(f"opened issue #{issue.get('number') if isinstance(issue, dict) else '?'}")
     return 0

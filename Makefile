@@ -7,7 +7,9 @@ TAG   ?= dev
 .PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr prowlarr ui ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
 	upstream-plan-sonarr upstream-plan-radarr upstream-plan-prowlarr upstream-announce-sonarr upstream-announce-radarr upstream-announce-prowlarr \
 	upstream-assemble-sonarr upstream-assemble-radarr upstream-assemble-prowlarr upstream-pr-sonarr upstream-pr-radarr upstream-pr-prowlarr \
-	upstream-apply-sonarr upstream-apply-radarr upstream-apply-prowlarr upstream-prowlarr-definitions upstream-prowlarr-definitions-issue metadata-check metadata-check-issue
+	upstream-apply-sonarr upstream-apply-radarr upstream-apply-prowlarr upstream-prowlarr-definitions upstream-prowlarr-definitions-issue \
+	upstream-plan-prowlarr-definitions bump-prowlarr-definitions upstream-assemble-prowlarr-definitions \
+	upstream-apply-prowlarr-definitions upstream-pr-prowlarr-definitions metadata-check metadata-check-issue
 UNARR_URL ?= http://127.0.0.1:8989
 RADARR_URL ?= http://127.0.0.1:7878
 PROWLARR_URL ?= http://127.0.0.1:9696
@@ -246,6 +248,26 @@ upstream-apply-prowlarr: ## The bump of Prowlarr applied in the workflow's job t
 
 upstream-pr-prowlarr: ## Commit the applied bump of Prowlarr, push prowlarr/upstream-<target>, open the draft PR (the workflow, UPSTREAM_TOKEN or GITHUB_TOKEN)
 	@$(UPSTREAM_WORKFLOW) pr --app prowlarr --plan $(UPSTREAM_OUT)/prowlarr/plan.json --work $(UPSTREAM_WORK)/prowlarr --base "$${BASE:-main}"
+
+# The definitions' pin moves by itself after a triage that passed (scripts/definitions-bump.py):
+# the pinned original records again with the new copy, in the release chain's jobs (APP=prowlarr-definitions).
+DEFINITIONS_BUMP = python3 -I scripts/definitions-bump.py
+
+upstream-plan-prowlarr-definitions: ## What the workflow does with the definitions' pin after the triage: failed, untested, none, open, branch or bump (GITHUB_TOKEN); plan.json in .cache/upstream-workflow/prowlarr-definitions
+	@$(DEFINITIONS_BUMP) plan --report $(or $(UNARR_CACHE),.cache)/upstream-definitions/report.json --out $(UPSTREAM_OUT)/prowlarr-definitions
+
+bump-prowlarr-definitions: ## Move upstream/prowlarr-definitions.pin to the target of a triage that passed (make upstream-prowlarr-definitions RUN=1 first) and record again the goldens the new copy changes; summary in .cache/bump/prowlarr-definitions (STEPS=fetch,record,apply,test,summary, LISTS=)
+	@$(DEFINITIONS_BUMP) bump $(if $(STEPS),--steps $(STEPS)) $(if $(LISTS),--lists $(LISTS))
+
+upstream-assemble-prowlarr-definitions: ## The definitions bump's work directory from the workflow's artifacts: the fetched files over the recorded ones, and the checked test results when there are
+	@$(UPSTREAM_WORKFLOW) assemble --trusted $(UPSTREAM_OUT)/prowlarr-definitions/fetched --untrusted $(UPSTREAM_OUT)/prowlarr-definitions/recorded --work $(UPSTREAM_WORK)/prowlarr-definitions \
+		$(if $(wildcard $(UPSTREAM_OUT)/prowlarr-definitions/tested),--tested $(UPSTREAM_OUT)/prowlarr-definitions/tested)
+
+upstream-apply-prowlarr-definitions: ## The definitions bump applied in the workflow's job that writes (it runs no original)
+	@$(MAKE) --no-print-directory bump-prowlarr-definitions STEPS=apply
+
+upstream-pr-prowlarr-definitions: ## Commit the applied move of the definitions, push prowlarr/definitions-<commit>, open the draft PR (the workflow, UPSTREAM_TOKEN or GITHUB_TOKEN)
+	@$(DEFINITIONS_BUMP) pr --work $(UPSTREAM_WORK)/prowlarr-definitions --base "$${BASE:-main}"
 
 bazarr: ## Replay Bazarr's requests against a running unarrd (UNARR_URL, UNARR_API_KEY)
 	@python3 -I scripts/bazarr-replay.py --base-url $(UNARR_URL) --api-key $(UNARR_API_KEY)

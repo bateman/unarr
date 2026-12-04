@@ -39,7 +39,9 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 # The release is pinned in upstream/prowlarr.pin, the one place its version
-# is written (issue #9); PROWLARR_VERSION and PROWLARR_SHA256 still override it.
+# is written (issue #9); PROWLARR_VERSION and PROWLARR_SHA256 still override it,
+# and PROWLARR_DEFINITIONS_COMMIT the definitions' commit (the definitions'
+# bump, scripts/definitions-bump.py, records with the copy it moves to).
 PIN="$REPO/upstream/prowlarr.pin"
 DEFS_PIN="$REPO/upstream/prowlarr-definitions.pin"
 [ -r "$PIN" ] || { echo "[fixture] cannot read $PIN, where the release is pinned" >&2; exit 1; }
@@ -49,9 +51,9 @@ pinned() {
 }
 PROWLARR_VERSION="${PROWLARR_VERSION:-$(pinned version)}"
 PROWLARR_SHA256="${PROWLARR_SHA256:-$(pinned sha256)}"
-DEFS_COMMIT="$(pinned commit "$DEFS_PIN")"
+DEFS_COMMIT="${PROWLARR_DEFINITIONS_COMMIT:-$(pinned commit "$DEFS_PIN")}"
 [ -n "$PROWLARR_VERSION" ] && [ -n "$PROWLARR_SHA256" ] || { echo "[fixture] no version or sha256 in $PIN" >&2; exit 1; }
-[ -n "$DEFS_COMMIT" ] || { echo "[fixture] no commit in $DEFS_PIN" >&2; exit 1; }
+[[ "$DEFS_COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "[fixture] the definitions' commit is not a full SHA: '$DEFS_COMMIT'" >&2; exit 1; }
 PROWLARR_URL="https://github.com/Prowlarr/Prowlarr/releases/download/v${PROWLARR_VERSION}/Prowlarr.master.${PROWLARR_VERSION}.linux-core-x64.tar.gz"
 DEFS_REPO_URL="${PROWLARR_DEFINITIONS_REPO:-https://github.com/Prowlarr/Indexers.git}"
 PROWLARR_PORT="${PROWLARR_PORT:-9696}"

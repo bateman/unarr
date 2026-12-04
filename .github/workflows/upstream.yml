@@ -23,8 +23,18 @@
 # And for Prowlarr's definitions, which change without a release:
 #
 #   definitions-prowlarr        the changes since upstream/prowlarr-definitions.pin,
-#                               run against the mocks (read-only token)
+#                               run against the mocks; when they pass, the plan
+#                               to move the pin and, for a bump, the pinned
+#                               original and the two copies fetched (read-only
+#                               token)
 #   definitions-issue-prowlarr  a run failed: the issue, unless it is open
+#   record-, test-, publish-prowlarr-definitions
+#                               the release chain's jobs with APP=prowlarr-definitions
+#                               (scripts/definitions-bump.py): the pinned original
+#                               records with the new copy and the pinned one, the
+#                               tests run, the pin and the goldens the new copy
+#                               changes go on prowlarr/definitions-<commit>, a
+#                               draft PR; one open at a time. No loop: no port
 #
 # What decides is in scripts/upstream-workflow.py, through Make. The three
 # chains are the same steps (YAML anchors): an error in one does not stop
@@ -486,15 +496,18 @@ jobs:
   # Servarr server at run time, as the original does; this job says, before
   # them, which upstream change breaks Unarr's engine. The definitions are
   # data the engine reads, run against the mocks only (no tracker is
-  # contacted); the job holds a read-only token and no secret.
+  # contacted); the job holds a read-only token and no secret. When no run
+  # fails, the plan: the pin moves (bump) unless a move is already open.
   definitions-prowlarr:
     name: definitions (prowlarr)
     if: github.event_name == 'schedule' || inputs.app == 'prowlarr'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
-    permissions: { contents: read }
+    permissions: { contents: read, pull-requests: read }
+    env: { APP: prowlarr-definitions }
     outputs:
       failed: ${{ steps.triage.outputs.failed }}
+      action: ${{ steps.plan.outputs.action }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -510,6 +523,20 @@ jobs:
       - name: The changes since the pin, run against the mocks
         id: triage
         run: make upstream-prowlarr-definitions RUN=1
+      # The open pull requests and the prowlarr/definitions-* branches.
+      - name: Whether the pin moves
+        id: plan
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: make upstream-plan-"$APP"
+      # The pinned tarball `make ui` checked, and the two copies (git checks
+      # them by the commit): the record job has no network. Never run here.
+      - name: The pinned original and the copies, fetched
+        if: steps.plan.outputs.action == 'bump'
+        run: |
+          make bump-"$APP" STEPS=fetch
+          cp -a ".cache/bump/$APP" ".cache/upstream-workflow/$APP/fetched"
+          git archive --format=tar.gz -o ".cache/upstream-workflow/$APP/source.tar.gz" HEAD
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
@@ -517,6 +544,14 @@ jobs:
           path: .cache/upstream-definitions
           if-no-files-found: warn
           retention-days: 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.plan.outputs.action == 'bump'
+        with:
+          name: fetched-${{ env.APP }}
+          path: .cache/upstream-workflow/${{ env.APP }}
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
 
   definitions-issue-prowlarr:
     name: definitions issue (prowlarr)
@@ -537,3 +572,43 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: make upstream-prowlarr-definitions-issue
+
+  # The move of the definitions' pin: the release chain's record, test and
+  # publish jobs, the same steps, with the work directory of
+  # scripts/definitions-bump.py. The original that records is the pinned
+  # one, still run as in the release chain: no token, no network, a user of
+  # its own; it reads upstream data, and what it hands on is untrusted.
+  record-prowlarr-definitions:
+    name: record (prowlarr definitions)
+    needs: definitions-prowlarr
+    if: needs.definitions-prowlarr.outputs.action == 'bump'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions: {}
+    env: { APP: prowlarr-definitions }
+    steps: *record-steps
+
+  test-prowlarr-definitions:
+    name: test (prowlarr definitions)
+    needs: [definitions-prowlarr, record-prowlarr-definitions]
+    if: needs.record-prowlarr-definitions.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions: {}
+    env: { APP: prowlarr-definitions, OTHERS: ui-sonarr ui-radarr ui-prowlarr }
+    steps: *test-steps
+
+  publish-prowlarr-definitions:
+    name: move the pin and draft PR (prowlarr definitions)
+    needs: [definitions-prowlarr, record-prowlarr-definitions, test-prowlarr-definitions]
+    if: needs.test-prowlarr-definitions.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: { contents: write, pull-requests: read }
+    concurrency: { group: upstream-publish-prowlarr-definitions, cancel-in-progress: false }
+    env: { APP: prowlarr-definitions }
+    outputs:
+      pr: ${{ steps.pr.outputs.pr }}
+      branch: ${{ steps.pr.outputs.branch }}
+      opened: ${{ steps.pr.outputs.opened }}
+    steps: *publish-steps

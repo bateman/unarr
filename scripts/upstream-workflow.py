@@ -602,8 +602,9 @@ def render_pr(plan: dict, summary: dict, old_migration: str | None, run_url: str
     return title, "\n".join(lines) + "\n"
 
 
-def render_comment(plan: dict, summary_md: str) -> str:
-    head = f"The summary of `make bump-{plan['app']} TARGET={plan['target']}` (`summary.md` of its work directory).\n\n"
+def render_comment(plan: dict, summary_md: str, command: str | None = None) -> str:
+    command = command or f"make bump-{plan['app']} TARGET={plan['target']}"
+    head = f"The summary of `{command}` (`summary.md` of its work directory).\n\n"
     if len(head) + len(summary_md) > COMMENT_LIMIT:
         cut = summary_md[: COMMENT_LIMIT - len(head) - 200]
         cut = cut[: cut.rfind("\n")] if "\n" in cut else cut
@@ -671,67 +672,86 @@ def cmd_pr(args) -> int:
                                            "target": target, "jump": plan["jump"], "url": "", "opened": "false"})
         return 0
 
-    name, email = AUTHOR
-    who = {"GIT_AUTHOR_NAME": name, "GIT_AUTHOR_EMAIL": email, "GIT_COMMITTER_NAME": name,
-           "GIT_COMMITTER_EMAIL": email}
     app = APPS[app_key]
-    git("switch", "-c", branch)
-    git("add", "--all", "--", *paths)
     body = (f"{app} goes from {plan['from']} to {target} ({plan['jump']}): the pin, and what make bump-{app_key} "
             "recorded again from the new original (the recordings, the provider schemas and strings) and the "
             f"test vectors of the whole tag. The cursor stays at {plan['from']} until the port is done.")
-    git("commit", "--no-verify", "--no-gpg-sign", "-m", f"Pin {app} {target}", "-m", body, env=who)
+    push_branch(gh, args.remote, branch, paths, f"Pin {app} {target}", body)
+    title, pr_body = render_pr(plan, summary, old_migration, run_link(gh)[1])
+    comment = render_comment(plan, (work / "summary.md").read_text(encoding="utf-8"))
+    number, url, opened, msg = open_draft(gh, write_token, work=work, branch=branch, base=args.base, title=title,
+                                          body=pr_body, comment=comment, label=plan["jump"],
+                                          artifact=f"bump-{app_key}")
+    if not opened:
+        msg += ("; the port's agent and the checks do not start: once the PR is open, start upstream-loop by hand "
+                "with its number")
+    print(msg)
+    append_summary(f"**{app}**: {msg}" + (f": {url}" if opened else ""))
+    write_outputs(args.github_output, {"pr": number, "branch": branch, "app": app_key, "target": target,
+                                       "jump": plan["jump"], "url": url, "opened": str(opened).lower()})
+    return 0
+
+
+def push_branch(gh: GitHub, remote: str, branch: str, paths: list[str], title: str, body: str) -> None:
+    """`paths` committed on the new branch `branch`, authored as CLAUDE.md
+    says, and pushed without force: a branch someone pushed in the meantime
+    refuses this one. Also the definitions' bump (scripts/definitions-bump.py)."""
+    name, email = AUTHOR
+    who = {"GIT_AUTHOR_NAME": name, "GIT_AUTHOR_EMAIL": email, "GIT_COMMITTER_NAME": name,
+           "GIT_COMMITTER_EMAIL": email}
+    git("switch", "-c", branch)
+    git("add", "--all", "--", *paths)
+    git("commit", "--no-verify", "--no-gpg-sign", "-m", title, "-m", body, env=who)
     # The token reaches git through the environment of this one command,
     # never the repository's configuration (the checkout keeps none).
     token = gh.token or die("no token to push with (UPSTREAM_TOKEN or GITHUB_TOKEN)")
     basic = base64.b64encode(f"x-access-token:{token}".encode()).decode()
-    server = os.environ.get("GITHUB_SERVER_URL") or "https://github.com"
-    auth = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": f"http.{server}/.extraheader",
+    auth = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": f"http.{run_link(gh)[0]}/.extraheader",
             "GIT_CONFIG_VALUE_0": f"AUTHORIZATION: basic {basic}"}
-    # No force: a branch someone pushed in the meantime refuses this one.
-    git("push", args.remote, f"HEAD:refs/heads/{branch}", env=auth)
+    git("push", remote, f"HEAD:refs/heads/{branch}", env=auth)
     log(f"pushed {branch}")
 
-    run_url = ""
+
+def run_link(gh: GitHub) -> tuple[str, str]:
+    """The GitHub server, and the link to this run when there is one."""
+    server = os.environ.get("GITHUB_SERVER_URL") or "https://github.com"
     run_id = os.environ.get("GITHUB_RUN_ID", "")
     if re.fullmatch(r"https://[A-Za-z0-9.-]+", server) and run_id.isdigit():
-        run_url = f"{server}/{gh.repo}/actions/runs/{run_id}"
-    title, pr_body = render_pr(plan, summary, old_migration, run_url)
-    comment = render_comment(plan, (work / "summary.md").read_text(encoding="utf-8"))
+        return server, f"{server}/{gh.repo}/actions/runs/{run_id}"
+    return server, ""
+
+
+def open_draft(gh: GitHub, write_token: str | None, *, work: Path, branch: str, base: str, title: str, body: str,
+               comment: str, label: str | None, artifact: str) -> tuple[int | str, str, bool, str]:
+    """The draft PR from the pushed `branch`, labelled when `label` is
+    given, with `comment` as its first comment. Without UPSTREAM_TOKEN,
+    no PR: the title, the body and the comment are left in `work` (the
+    artifact `artifact`). Returns its number, its link (the compare link
+    without the token), whether it was opened, and what happened."""
     if write_token is None:
         # The job's own token opens no pull request: that would need
         # "Allow GitHub Actions to create and approve pull requests", which
         # also lets a job's token approve one, and the port's workflow keeps
         # it off. The branch is pushed; the PR is opened by hand from it.
         (work / "pr-title.txt").write_text(title + "\n", encoding="utf-8")
-        (work / "pr-body.md").write_text(pr_body, encoding="utf-8")
+        (work / "pr-body.md").write_text(body, encoding="utf-8")
         (work / "pr-comment.md").write_text(comment, encoding="utf-8")
-        compare = f"{server}/{gh.repo}/compare/{args.base}...{branch}?expand=1"
+        compare = f"{run_link(gh)[0]}/{gh.repo}/compare/{base}...{branch}?expand=1"
         msg = (f"pushed {branch}; no UPSTREAM_TOKEN, so no pull request: open it as a draft from {compare}, "
-               f"with the title, the body and the first comment in the artifact bump-{app_key} "
-               f"(pr-title.txt, pr-body.md, pr-comment.md) and the label {plan['jump']}; the port's agent and "
-               "the checks do not start: once the PR is open, start upstream-loop by hand with its number")
-        print(msg)
-        append_summary(f"**{app}**: {msg}")
-        write_outputs(args.github_output, {"pr": "", "branch": branch, "app": app_key, "target": target,
-                                           "jump": plan["jump"], "url": compare, "opened": "false"})
-        return 0
-    pr = gh.call("POST", "/pulls", {"title": title, "head": branch, "base": args.base, "body": pr_body,
+               f"with the title, the body and the first comment in the artifact {artifact} "
+               "(pr-title.txt, pr-body.md, pr-comment.md)" + (f" and the label {label}" if label else ""))
+        return "", compare, False, msg
+    pr = gh.call("POST", "/pulls", {"title": title, "head": branch, "base": base, "body": body,
                                      "draft": True, "maintainer_can_modify": True})
     number, url = pr.get("number"), pr.get("html_url", "")
     log(f"opened #{number} {url}")
-    label = plan["jump"]
-    if gh.call("GET", f"/labels/{label}", ok404=True) is None:
-        gh.call("POST", "/labels", {"name": label, "color": LABEL_COLOURS[label],
-                                     "description": f"An upstream port across a {label} release"})
-    gh.call("POST", f"/issues/{number}/labels", {"labels": [label]})
+    if label:
+        if gh.call("GET", f"/labels/{label}", ok404=True) is None:
+            gh.call("POST", "/labels", {"name": label, "color": LABEL_COLOURS[label],
+                                         "description": f"An upstream port across a {label} release"})
+        gh.call("POST", f"/issues/{number}/labels", {"labels": [label]})
     gh.call("POST", f"/issues/{number}/comments", {"body": comment})
-    msg = f"opened #{number} from {branch}, labelled {label}"
-    print(msg)
-    append_summary(f"**{app}**: {msg}: {url}")
-    write_outputs(args.github_output, {"pr": number, "branch": branch, "app": app_key, "target": target,
-                                       "jump": label, "url": url, "opened": "true"})
-    return 0
+    return number, url, True, f"opened #{number} from {branch}" + (f", labelled {label}" if label else "")
 
 
 def main(argv: list[str] | None = None) -> int:
