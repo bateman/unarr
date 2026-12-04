@@ -125,6 +125,10 @@ fetch_definitions() {
         git -C "$src" -c advice.detachedHead=false checkout -q --force "$DEFS_COMMIT"
     fi
     [ "$(git -C "$src" rev-parse HEAD)" = "$DEFS_COMMIT" ] || die "the definitions checkout is not at $DEFS_COMMIT"
+    # A ref, so that .git/refs is not empty: an artifact upload drops empty
+    # folders, and a .git without refs/ is not a repository any more (the
+    # bumps' record jobs get this checkout that way, with no network).
+    git -C "$src" update-ref refs/heads/pinned "$DEFS_COMMIT"
 }
 
 # The definitions as the server gives the original schema 12: v11, with

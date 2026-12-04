@@ -638,8 +638,10 @@ What the plan decides, in this order: `failed` (a run failed: the issue,
 and the pin stays), `none` (no definition changed), `untested` (the
 triage ran without `RUN=1`), `open` (a pull request from a
 `prowlarr/definitions-*` branch is open: one at a time; the newer commit
-comes with the next run after it is merged or closed), `branch` (the
-branch exists with no pull request: nothing pushed over it), `bump`.
+comes with the next run after it is merged or closed), `branch` (a
+`prowlarr/definitions-*` branch exists with no pull request, as the
+publish job leaves it without `UPSTREAM_TOKEN`: nothing pushed until its
+PR is opened and merged or the branch deleted), `bump`.
 `pr` asks `open` and `branch` again just before it pushes, and pushes
 without force.
 

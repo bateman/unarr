@@ -607,8 +607,4 @@ jobs:
     permissions: { contents: write, pull-requests: read }
     concurrency: { group: upstream-publish-prowlarr-definitions, cancel-in-progress: false }
     env: { APP: prowlarr-definitions }
-    outputs:
-      pr: ${{ steps.pr.outputs.pr }}
-      branch: ${{ steps.pr.outputs.branch }}
-      opened: ${{ steps.pr.outputs.opened }}
     steps: *publish-steps

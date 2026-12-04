@@ -96,6 +96,12 @@ class Decide(unittest.TestCase):
         plan = db.decide(report(), [], [f"prowlarr/definitions-{NEW[:12]}"], REPO_SLUG)
         self.assertEqual(plan["action"], "branch")
 
+    def test_a_branch_pushed_without_its_pull_request_for_an_older_commit_stops_the_next_ones(self):
+        plan = db.decide(report(), [], ["prowlarr/definitions-0123456789ab", "prowlarr/cardigann-engine"], REPO_SLUG)
+        self.assertEqual(plan["action"], "branch")
+        self.assertIn("prowlarr/definitions-0123456789ab", plan["message"])
+        self.assertEqual(db.decide(report(), [], ["prowlarr/cardigann-engine"], REPO_SLUG)["action"], "bump")
+
     def test_a_report_with_odd_values_is_refused(self):
         for bad in (report(target={"commit": "main", "date": "2026-12-04T01:42:07+01:00"}),
                     report(target={"commit": NEW, "date": "yesterday"}), {"pin": {}}, []):
@@ -171,6 +177,21 @@ class Written(unittest.TestCase):
         self.assertEqual([Path(d).name for _, d in out], ["indexer-schema.json"])
         self.assertEqual(noisy, ["tests/fixtures/prowlarr/golden/history.json",
                                  "tests/fixtures/prowlarr/golden/log.json"])
+
+
+    def test_a_list_or_schema_the_baseline_did_not_record_is_not_written(self):
+        work = Path("/w")
+        dest = REPO / "tests/fixtures/prowlarr/engine/golden/a.json"
+        schema = REPO / "crates/unarr-api/schemas/prowlarr/notification-schema.json"
+        changes = {"lists": {"engine": {"a.json": {"kind": "values"}}},
+                   "copy": [(str(work / "recorded/engine/a.json"), str(dest))]}
+        schemas = {"files": {"notification-schema.json": {"kind": "values"}},
+                   "copy": [(str(work / "recorded/schemas/notification-schema.json"), str(schema))]}
+        out, noisy = db.written(changes, schemas, {"lists": {}},
+                                {"files": {"notification-schema.json": {"kind": "not recorded"}}})
+        self.assertEqual(out, [])
+        self.assertEqual(noisy, ["crates/unarr-api/schemas/prowlarr/notification-schema.json",
+                                 "tests/fixtures/prowlarr/engine/golden/a.json"])
 
 
 class Paths(unittest.TestCase):
@@ -313,6 +334,41 @@ class PullRequest(unittest.TestCase):
         out, fake = self.run_pr([pull(90, "prowlarr/definitions-0123456789ab")], "a-token")
         self.assertEqual((out["opened"], out["pr"], out["branch"]), ("false", "90", ""))
         self.assertNotIn(("POST", "/pulls"), fake.calls)
+
+
+class OfflineCheckout(unittest.TestCase):
+    """The definitions' checkout survives an artifact upload, which drops
+    empty folders, and is read again with no network (the record job)."""
+
+    def test_the_checkout_is_a_repository_after_its_empty_folders_are_gone(self):
+        tmp = Path(tempfile.mkdtemp(prefix="definitions-bump-checkout-"))
+        self.addCleanup(shutil.rmtree, tmp)
+        upstream = tmp / "Indexers"
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t",
+                   GIT_COMMITTER_EMAIL="t@t", GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1")
+        for v in ("v11", "v12"):
+            (upstream / "definitions" / v).mkdir(parents=True)
+            (upstream / "definitions" / v / "eztv.yml").write_text(f"id: eztv\nv: {v}\n")
+        subprocess.run(["git", "init", "-q", str(upstream)], check=True, env=env)
+        subprocess.run(["git", "-C", str(upstream), "config", "uploadpack.allowAnySHA1InWant", "true"], check=True,
+                       env=env)
+        subprocess.run(["git", "-C", str(upstream), "add", "-A"], check=True, env=env)
+        subprocess.run(["git", "-C", str(upstream), "commit", "-qm", "a"], check=True, env=env)
+        sha = subprocess.run(["git", "-C", str(upstream), "rev-parse", "HEAD"], check=True, env=env,
+                             capture_output=True, text=True).stdout.strip()
+        cache = tmp / "cache"
+
+        def fetch(repo_url: str) -> int:
+            return subprocess.run(["bash", str(SCRIPTS / "prowlarr-fixture.sh"), "fetch-definitions"],
+                                  env=dict(env, UNARR_CACHE=str(cache), PROWLARR_DEFINITIONS_COMMIT=sha,
+                                           PROWLARR_DEFINITIONS_REPO=repo_url),
+                                  capture_output=True).returncode
+
+        self.assertEqual(fetch(f"file://{upstream}"), 0)
+        for d in sorted(cache.rglob("*"), reverse=True):  # what upload-artifact keeps
+            if d.is_dir() and not any(d.iterdir()):
+                d.rmdir()
+        self.assertEqual(fetch(f"file://{tmp / 'unreachable'}"), 0)
 
 
 class Workflow(unittest.TestCase):

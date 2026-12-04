@@ -24,8 +24,9 @@ copy. The workflow ``upstream`` then opens the draft PR from
     pin does not move), ``untested`` (the tests were not run), ``none``
     (no definition changed), ``open`` (a pull request from a
     ``prowlarr/definitions-*`` branch is open: one at a time, the newer
-    commit comes after it), ``branch`` (the branch exists with no pull
-    request: nothing pushed over it), or ``bump``.
+    commit comes after it), ``branch`` (such a branch exists with no pull
+    request, as the publish job leaves it without ``UPSTREAM_TOKEN``:
+    nothing pushed), or ``bump``.
 
 The steps of ``bump``, in order; each reads what the earlier ones left in
 the work directory, ``<UNARR_CACHE or .cache>/bump/prowlarr-definitions``,
@@ -106,8 +107,10 @@ UNTIED = "natives"
 # original's log lines (the contract tests compare their shape only), which
 # a line logged a moment earlier or later changes. Named, never written.
 RUNS_OWN = ("tests/fixtures/prowlarr/golden/log.json",)
-# What a recording becomes in the tree: written when it changed beyond the instants.
+# What a recording becomes in the tree: written when it changed beyond the
+# instants with the new copy, and stayed QUIET with the pinned one.
 WRITTEN = ("values", "shape", "status", "new")
+QUIET = ("same", "time")
 
 
 def _load(name: str, file: str):
@@ -182,10 +185,15 @@ def decide(report: dict, pulls: list, branches: list[str], repo: str) -> dict:
         plan["message"] = (f"a move of the definitions is open: #{found[0]['number']} ({found[0]['branch']}); "
                            "the newer commit comes after it, never in a second pull request")
         return plan
-    if branch in branches:
+    # Any definitions branch left without its pull request, not only this
+    # target's: without UPSTREAM_TOKEN the publish job pushes a branch and
+    # opens nothing, and next week's target would push another one.
+    left = sorted(b for b in branches if b.startswith(BRANCH_PREFIX))
+    if left:
+        same = branch if branch in left else left[0]
         plan["action"] = "branch"
-        plan["message"] = (f"the branch {branch} exists with no open pull request: nothing pushed over it; "
-                           "open its pull request or delete it")
+        plan["message"] = (f"the branch {same} exists with no open pull request: nothing pushed, the pin moves "
+                           "again once its pull request is opened and merged, or the branch deleted")
         return plan
     plan["action"] = "bump"
     plan["message"] = (f"the definitions {str(pin.get('commit'))[:12]} -> {str(target.get('commit'))[:12]}: "
@@ -360,8 +368,8 @@ def written(changes: dict, schemas: dict, base: dict, base_schemas: dict) -> tup
     """The recordings and schema files the new copy changed: changed beyond
     the instants with it, and not with the pinned copy (`base`, the
     baseline). The only ones copied into the tree; those that changed with
-    both are noise, or a change hidden in it, and are named (the tree's
-    paths)."""
+    both, or that the baseline did not record, are noise or a change hidden
+    in it, and are named (the tree's paths)."""
     out, noisy = [], []
 
     def kind(where: dict, key: str | None, name: str):
@@ -374,7 +382,9 @@ def written(changes: dict, schemas: dict, base: dict, base_schemas: dict) -> tup
         name = Path(src).name
         if kind(new, key, name) not in WRITTEN:
             continue
-        if kind(old, key, name) in WRITTEN or str(Path(dest).relative_to(REPO)) in RUNS_OWN:
+        # The baseline must have compared the file and found it unchanged:
+        # a list or schema the baseline did not record counts as noise.
+        if kind(old, key, name) not in QUIET or str(Path(dest).relative_to(REPO)) in RUNS_OWN:
             noisy.append(str(Path(dest).relative_to(REPO)))
         else:
             out.append((src, dest))
@@ -409,10 +419,6 @@ def step_apply(ctx) -> None:
                "seconds": round(time.monotonic() - started, 1)}
     bump.write_json(ctx.path("apply.json"), applied)
     log(f"pinned the definitions at {data['to']['commit'][:12]}; {len(copies)} recordings and schemas written")
-
-
-def step_test(ctx) -> None:
-    bump.step_test(ctx)
 
 
 def render_summary(ctx) -> tuple[str, dict]:
@@ -481,6 +487,10 @@ def render_summary(ctx) -> tuple[str, dict]:
     if failed:
         lines.append("- Lists whose recording failed, so left as they were: " + ", ".join(f"`{n}`" for n in failed)
                      + "; their logs are in the work directory.")
+    base_failed = [e["list"] for e in (record.get("baseline") or {}).get("lists", []) if not e["ok"]]
+    if base_failed:
+        lines.append("- Lists whose baseline recording failed, so nothing of them written: "
+                     + ", ".join(f"`{n}`" for n in base_failed) + "; their logs are in `baseline-logs/`.")
     lines.append("- The definitions users get at run time come from the Servarr server, not from this pin "
                  "(phase 5, decision 7): the pin moves what the tests and the image's fallback read.")
     lines.append("")
@@ -495,7 +505,7 @@ def step_summary(ctx) -> None:
     print(text)
 
 
-STEP_FUNCTIONS = {"fetch": step_fetch, "record": step_record, "apply": step_apply, "test": step_test,
+STEP_FUNCTIONS = {"fetch": step_fetch, "record": step_record, "apply": step_apply, "test": bump.step_test,
                   "summary": step_summary}
 
 
