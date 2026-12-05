@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo/unarr.svg" alt="Unarr logo" width="160">
+</p>
+
 # Unarr
 
 **One *arr, written in Rust.** A lightweight, single-binary reimplementation of
