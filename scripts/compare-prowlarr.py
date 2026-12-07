@@ -255,10 +255,10 @@ def originals(idle: int, out: Path) -> dict:
         proc.wait(timeout=120)
 
 
-def mock(cert: Path, key: Path, out: Path) -> subprocess.Popen:
+def mock(cert: Path, key: Path, out: Path, fixtures: Path = REPO / "tests/fixtures") -> subprocess.Popen:
     args = [
         sys.executable, "-I", str(REPO / "scripts/mock-servarr.py"), "--listen", f"127.0.0.1:{MOCK_PORT}",
-        "--fixtures", str(REPO / "tests/fixtures"), "--log", str(out / "mock.jsonl"),
+        "--fixtures", str(fixtures), "--log", str(out / "mock.jsonl"),
         "--tls-cert", str(cert), "--tls-key", str(key),
         "--forward", f"sonarr.test=127.0.0.1:{PORTS['sonarr']}", "--forward", f"radarr.test=127.0.0.1:{PORTS['radarr']}",
         "--forward", f"prowlarr.test=127.0.0.1:{PORTS['prowlarr']}", "--forward-quiet", "prowlarr.test",
