@@ -155,7 +155,7 @@ compare-originals: ## Measure RAM, CPU and latency of the original Sonarr and Ra
 compare-prowlarr: ## Measure the original Prowlarr, Sonarr and Radarr beside Unarr's three: idle, a sync, a search fanned out to every indexer (needs make ui and a release build of unarrd)
 	@python3 -I scripts/compare-prowlarr.py
 
-memory-peak: ## Peak RSS of an RSS sync of ~1,100 releases and of an interactive search of ~1,500 through Prowlarr, split Prowlarr / Sonarr or Radarr, and what the allocator keeps (mocks only; musl build with jemalloc, as the image; REPEAT=n; report in .cache/memory-peak)
+memory-peak: ## Peak RSS of an RSS sync of ~1,100 releases and of an interactive search of ~1,500 through Prowlarr, split Prowlarr / Sonarr or Radarr, and what the allocator keeps (mocks only; needs make ui; musl build with jemalloc, as the image; REPEAT=n; report in .cache/memory-peak)
 	cargo build --release --target x86_64-unknown-linux-musl --bin unarrd
 	@python3 -I scripts/memory-peak.py --repeat $(or $(REPEAT),3)
 

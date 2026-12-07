@@ -244,9 +244,18 @@ class Unarr:
         shutil.copytree(self.root / "data", self.root / "data.prepared")
 
     def restore(self):
-        """Every run from the same data: an RSS sync leaves pending releases."""
+        """Every run from the same data: an RSS sync leaves pending releases.
+        Every scheduled task is marked as run 10 minutes from now, so that
+        none falls due inside a run (the scheduler's first tick comes 30 s
+        after the start, the download monitor's interval is a minute)."""
         shutil.rmtree(self.root / "data", ignore_errors=True)
         shutil.copytree(self.root / "data.prepared", self.root / "data")
+        later = (datetime.now(timezone.utc) + timedelta(minutes=10)).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+        for db in (self.root / "data").glob("*/unarr-*.db"):
+            c = sqlite3.connect(db)
+            c.execute("UPDATE scheduled_tasks SET last_execution = ?", (later,))
+            c.commit()
+            c.close()
 
     def start(self, import_from: list[Path] | None = None, wrap: bool = False):
         cmd = [str(self.bin), "--data", str(self.root / "data")]
@@ -485,6 +494,12 @@ def main():
             unarr.stop()
         log(f"capture: RSS sync {first_rss}, {len(rss_requests)} requests to Prowlarr; "
             f"search {first_search}, {len(search_requests)} requests")
+        # Without the requests the replay sends nothing, and the whole rise
+        # would be put on Sonarr or Radarr.
+        if first_rss["status"] != "completed" or not first_rss["releases"] or not rss_requests:
+            raise SystemExit(f"the RSS sync found nothing to replay: {first_rss}, {len(rss_requests)} requests")
+        if not first_search["releases"] or not search_requests:
+            raise SystemExit(f"the search found nothing to replay: {first_search}, {len(search_requests)} requests")
         work = {
             "rss": run_rss,
             "rss-prowlarr": lambda: replay(rss_requests),
