@@ -133,7 +133,7 @@ def slug(text: str) -> str:
 
 
 def scaled_fixtures(dest: Path, per_feed: int, per_search: int, movie: tuple[int, str, str, int],
-                    episode: tuple[int, str, int, int] | None = None) -> None:
+                    episode: tuple[int, str, int, int]) -> None:
     """`tests/fixtures` linked into `dest`, with `indexers/hosts/<host>/`
     for every Newznab and Torznab host of the mock: `rss.xml` with
     `per_feed` TV releases of many series, the searches of `movie` (by id
@@ -173,16 +173,15 @@ def scaled_fixtures(dest: Path, per_feed: int, per_search: int, movie: tuple[int
         for name in (f"movie-tmdbid{tmdb}.xml", f"movie-imdbid{imdb}.xml", f"movie-imdbid{imdb.removeprefix('tt')}.xml",
                      f"search-{slug(title)}.xml", f"search-{slug(f'{title} {year}')}.xml"):
             (d / name).write_text(body)
-        if episode:
-            tvdb, show, season, number = episode
-            show_dotted = re.sub(r"[^A-Za-z0-9]+", ".", show).strip(".")
-            eps = []
-            for n in range(per_search):
-                name = f"{show_dotted}.S{season:02d}E{number:02d}.{rng.choice(QUALITIES)}-{rng.choice(GROUPS)}"
-                eps.append(item(kind, name, n, now - timedelta(hours=n), [5000, rng.choice([5030, 5040, 5045])], rng))
-            body = feed(kind, eps)
-            for name in (f"tvsearch-tvdbid{tvdb}-S{season}E{number}.xml", f"search-{slug(show)}-S{season}E{number}.xml"):
-                (d / name).write_text(body)
+        tvdb, show, season, number = episode
+        show_dotted = re.sub(r"[^A-Za-z0-9]+", ".", show).strip(".")
+        eps = []
+        for n in range(per_search):
+            name = f"{show_dotted}.S{season:02d}E{number:02d}.{rng.choice(QUALITIES)}-{rng.choice(GROUPS)}"
+            eps.append(item(kind, name, n, now - timedelta(hours=n), [5000, rng.choice([5030, 5040, 5045])], rng))
+        body = feed(kind, eps)
+        for name in (f"tvsearch-tvdbid{tvdb}-S{season}E{number}.xml", f"search-{slug(show)}-S{season}E{number}.xml"):
+            (d / name).write_text(body)
 
 
 def mock_module():

@@ -101,7 +101,7 @@ impl Shared {
     /// batch) gets a copy of its own, so no decision sees another's series.
     fn series(&mut self, series: Arc<Series>) -> Arc<Series> {
         match self.series.get(&series.id) {
-            Some(kept) if Arc::ptr_eq(kept, &series) || **kept == *series => Arc::clone(kept),
+            Some(kept) if **kept == *series => Arc::clone(kept),
             _ => {
                 self.series.insert(series.id, Arc::clone(&series));
                 series
@@ -118,7 +118,7 @@ impl Shared {
         }
         let ids: Vec<i64> = episodes.iter().map(|e| e.id).collect();
         match self.episodes.get(&ids) {
-            Some(kept) if Arc::ptr_eq(kept, &episodes) || **kept == *episodes => Arc::clone(kept),
+            Some(kept) if **kept == *episodes => Arc::clone(kept),
             _ => {
                 self.episodes.insert(ids, Arc::clone(&episodes));
                 episodes
