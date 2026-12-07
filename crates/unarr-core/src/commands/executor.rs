@@ -1831,7 +1831,7 @@ impl Runtime {
                     Some(t) => (
                         t.remote
                             .as_ref()
-                            .and_then(|r| r.movie.clone())
+                            .and_then(|r| r.movie.as_deref().cloned())
                             .map(|movie| completed::current_movie(&db, movie)),
                         Some(t.item.clone()),
                         t.remote.as_ref().map(|r| r.release.indexer_flags),

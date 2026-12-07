@@ -1250,11 +1250,13 @@ mod tests {
     /// format, which the profile scores `existing_score`; the new file is a
     /// Bluray-1080p with another format and the score 20.
     fn with_format_scores(h: &mut Harness, existing: i64, existing_score: i64) -> LocalMovie {
-        let format = |id: i64, name: &str, value: &str| CustomFormat {
+        let format = |id: i64, name: &str, value: &str| {
+            CustomFormat {
             id,
             name: name.into(),
             include_when_renaming: false,
-            specifications: json!([{"type": "ReleaseTitleSpecification", "body": {"value": value, "negate": false, "required": false}}]),
+            specifications: json!([{"type": "ReleaseTitleSpecification", "body": {"value": value, "negate": false, "required": false}}]).into(),
+        }
         };
         h.catalog.base.formats = vec![format(1, "Name1", "GRP")].into();
         h.catalog.base.profiles[0].format_items = vec![ProfileFormatItem {

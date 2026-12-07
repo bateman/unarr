@@ -2556,7 +2556,8 @@ fn custom_format_row(personality: unarr_core::Personality, body: &Value, id: i64
             personality,
             SchemaKind::CustomFormatSpecification,
             &body["specifications"],
-        ),
+        )
+        .into(),
     })
 }
 

@@ -97,7 +97,7 @@ fn map_by_title(
 ) -> Result<RemoteMovie, mapping::MultipleMovies> {
     let mut remote = RemoteMovie::new(ReleaseInfo::default());
     if let Some((movie, match_type)) = mapping::find_movie(lookup, &parsed, "", 0, None)? {
-        remote.movie = Some(movie);
+        remote.movie = Some(std::sync::Arc::new(movie));
         remote.match_type = match_type;
     }
     remote.languages = parsed.languages.clone();
@@ -108,7 +108,7 @@ fn map_by_title(
 /// `ParsingService.Map(parsedMovieInfo, movieId)`.
 fn map_by_id(conn: &Connection, parsed: ParsedMovieInfo, movie_id: i64) -> anyhow::Result<RemoteMovie> {
     let mut remote = RemoteMovie::new(ReleaseInfo::default());
-    remote.movie = store::get_movie(conn, movie_id)?;
+    remote.movie = store::get_movie(conn, movie_id)?.map(std::sync::Arc::new);
     remote.parsed = Some(parsed);
     Ok(remote)
 }

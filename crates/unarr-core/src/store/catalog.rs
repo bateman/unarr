@@ -131,7 +131,7 @@ pub fn list_quality_definitions(conn: &Connection) -> anyhow::Result<Vec<Quality
 pub fn insert_custom_format(conn: &Connection, c: &CustomFormat) -> anyhow::Result<()> {
     conn.execute(
         "INSERT INTO custom_formats (id, name, include_when_renaming, specifications) VALUES (?1, ?2, ?3, ?4)",
-        params![c.id, c.name, c.include_when_renaming, to_json(&c.specifications)?],
+        params![c.id, c.name, c.include_when_renaming, to_json(&*c.specifications)?],
     )?;
     Ok(())
 }
@@ -146,7 +146,7 @@ pub fn list_custom_formats(conn: &Connection) -> anyhow::Result<Vec<CustomFormat
             id: r.get(0)?,
             name: r.get(1)?,
             include_when_renaming: r.get(2)?,
-            specifications: from_json(r.get(3)?)?,
+            specifications: std::sync::Arc::new(from_json(r.get(3)?)?),
         });
     }
     Ok(out)
@@ -247,8 +247,20 @@ mod tests {
     fn round_trips_the_catalogue() {
         let db = Db::open_in_memory().unwrap();
         db.call_blocking(|conn| {
-            insert_tag(conn, &Tag { id: 1, label: "anime".into() })?;
-            insert_root_folder(conn, &RootFolder { id: 1, path: "/data/tv".into() })?;
+            insert_tag(
+                conn,
+                &Tag {
+                    id: 1,
+                    label: "anime".into(),
+                },
+            )?;
+            insert_root_folder(
+                conn,
+                &RootFolder {
+                    id: 1,
+                    path: "/data/tv".into(),
+                },
+            )?;
             let def = QualityDefinition {
                 id: 1,
                 quality_id: 0,
@@ -262,7 +274,9 @@ mod tests {
                 id: 1,
                 name: "x265".into(),
                 include_when_renaming: false,
-                specifications: serde_json::json!([{"type": "ReleaseTitleSpecification", "body": {"value": "x265"}}]),
+                specifications: std::sync::Arc::new(
+                    serde_json::json!([{"type": "ReleaseTitleSpecification", "body": {"value": "x265"}}]),
+                ),
             };
             insert_custom_format(conn, &cf)?;
             let profile = QualityProfile {
@@ -271,12 +285,24 @@ mod tests {
                 cutoff: 1002,
                 upgrade_allowed: true,
                 items: vec![
-                    ProfileItem { id: None, name: None, quality: Some(0), items: vec![], allowed: false },
+                    ProfileItem {
+                        id: None,
+                        name: None,
+                        quality: Some(0),
+                        items: vec![],
+                        allowed: false,
+                    },
                     ProfileItem {
                         id: Some(1000),
                         name: Some("WEB 480p".into()),
                         quality: None,
-                        items: vec![ProfileItem { id: None, name: None, quality: Some(12), items: vec![], allowed: true }],
+                        items: vec![ProfileItem {
+                            id: None,
+                            name: None,
+                            quality: Some(12),
+                            items: vec![],
+                            allowed: true,
+                        }],
                         allowed: true,
                     },
                 ],

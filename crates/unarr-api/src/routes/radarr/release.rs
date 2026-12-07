@@ -41,18 +41,21 @@ pub async fn list(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<Vec
         None => search.rss_decisions(now).await?,
     };
     let prioritized = search.prioritize(decisions, now).await?;
-    Ok(Json(map_decisions(&state, &prioritized, now)))
+    Ok(Json(map_decisions(&state, prioritized, now)))
 }
 
 /// `MapDecisions`: resources in order, cached for a later grab.
-pub fn map_decisions(state: &AppState, decisions: &[MovieDecision], now: DateTime<Utc>) -> Vec<Value> {
+/// Each release moves into the cache once its resource is built, so the
+/// cache holds the only copy (its movie shared with the other releases).
+pub fn map_decisions(state: &AppState, decisions: Vec<MovieDecision>, now: DateTime<Utc>) -> Vec<Value> {
     decisions
-        .iter()
+        .into_iter()
         .enumerate()
         .map(|(i, d)| {
+            let resource = release_resource(&d, i as i64, now);
             let key = format!("{}_{}", d.remote.release.indexer_id, d.remote.release.guid);
-            state.cache_movie_release(key, d.remote.clone());
-            release_resource(d, i as i64, now)
+            state.cache_movie_release(key, d.remote);
+            resource
         })
         .collect()
 }
@@ -209,7 +212,7 @@ pub async fn grab(State(state): State<AppState>, Json(body): Json<Value>) -> Api
         if !body["languages"].is_array() {
             return Err(missing("Languages"));
         }
-        remote.movie = Some(get_movie(movie_id).await?);
+        remote.movie = Some(std::sync::Arc::new(get_movie(movie_id).await?));
         let quality = &body["quality"];
         if let Some(parsed) = &mut remote.parsed {
             parsed.quality.quality = QualityModel {
@@ -226,7 +229,7 @@ pub async fn grab(State(state): State<AppState>, Json(body): Json<Value>) -> Api
     }
     if remote.movie.is_none() {
         match movie_id {
-            Some(id) => remote.movie = Some(get_movie(id).await?),
+            Some(id) => remote.movie = Some(std::sync::Arc::new(get_movie(id).await?)),
             None => {
                 return Err(ApiError::NotFoundMessage(
                     "Unable to find matching movie, will need to be manually provided".into(),
@@ -422,5 +425,5 @@ pub async fn push(State(state): State<AppState>, Json(body): Json<Value>) -> Api
     if decision.remote.parsed.is_none() {
         return Err(unparsed());
     }
-    Ok(Json(map_decisions(&state, &[decision], now)))
+    Ok(Json(map_decisions(&state, vec![decision], now)))
 }

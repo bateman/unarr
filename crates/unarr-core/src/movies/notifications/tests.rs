@@ -493,7 +493,7 @@ fn a_grab_is_told_to_the_webhook_as_the_original_builds_it() {
         id: 54,
         name: "DD".into(),
         include_when_renaming: false,
-        specifications: json!([]),
+        specifications: json!([]).into(),
     }];
     let message = GrabMessage {
         movie: &m,

@@ -1258,7 +1258,7 @@ mod tests {
             id: 1,
             name: "Group".into(),
             include_when_renaming: false,
-            specifications: json!([{"type": "ReleaseTitleSpecification", "body": {"value": "GRP", "negate": false, "required": false}}]),
+            specifications: json!([{"type": "ReleaseTitleSpecification", "body": {"value": "GRP", "negate": false, "required": false}}]).into(),
         }].into();
         h.catalog.profiles[0].format_items = vec![ProfileFormatItem {
             format: 1,

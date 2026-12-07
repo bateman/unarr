@@ -389,7 +389,7 @@ pub async fn parse(State(state): State<AppState>, uri: Uri) -> ApiResult<Respons
         // `RemoteMovieAggregationService.Augment`; without a movie the
         // parsed languages stand.
         remote.languages = aggregate_languages(&env.catalog, &remote, &movie);
-        remote.movie = Some(movie);
+        remote.movie = Some(std::sync::Arc::new(movie));
     }
     // `ParseCustomFormat(remoteMovie, 0)`: the conditions about a movie
     // read the release's year when it has no movie.
@@ -440,7 +440,7 @@ pub async fn parse(State(state): State<AppState>, uri: Uri) -> ApiResult<Respons
     m.insert("parsedMovieInfo".into(), parsed_info_json(&parsed));
     if let Some(movie) = &remote.movie {
         // The movie a title found: without its alternative titles.
-        let shown = Shown::load(&state, vec![movie.clone()], None).await?;
+        let shown = Shown::load(&state, vec![(**movie).clone()], None).await?;
         m.insert("movie".into(), shown.movie(movie, false));
     }
     m.insert("languages".into(), json!(languages_resource(&remote.languages)));

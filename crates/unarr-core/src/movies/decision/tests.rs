@@ -444,7 +444,7 @@ fn decisions_stay_grouped_by_movie_in_the_order_they_came() {
     let catalog = catalog();
     let other = |title: &'static str, quality_id: i64| {
         let mut d = decision(title, quality_id, |_| {});
-        d.remote.movie = Some(movie(2, "Lamb", 2021));
+        d.remote.movie = Some(std::sync::Arc::new(movie(2, "Lamb", 2021)));
         d
     };
     let mut unknown = decision("unknown", BLURAY1080P, |_| {});
@@ -462,6 +462,58 @@ fn decisions_stay_grouped_by_movie_in_the_order_they_came() {
         titles(&ranked),
         ["lamb-bluray", "lamb-hdtv", "holdovers", "unknown"]
     );
+}
+
+/// A search of many releases keeps one copy of the movie and of each
+/// format's specifications, however many releases point at them, and the
+/// ranking moves the decisions instead of copying them: a copy apiece is
+/// what made an interactive search of 1,500 releases peak at 150 MiB.
+#[test]
+fn the_decisions_of_a_search_share_their_movie_and_formats() {
+    use std::sync::Arc;
+    let mut catalog = catalog();
+    catalog.base.formats = vec![crate::model::CustomFormat {
+        id: 1,
+        name: "x264".into(),
+        include_when_renaming: false,
+        specifications: serde_json::json!([
+            {"type": "ReleaseTitleSpecification", "body": {"value": "x264", "negate": false, "required": true}}
+        ])
+        .into(),
+    }]
+    .into();
+    let lookup = library();
+    let criteria = MovieSearch {
+        movie: lookup.movies[0].clone(),
+        user_invoked: true,
+        interactive: true,
+    };
+    let releases: Vec<_> = ["720p.HDTV", "1080p.BluRay", "1080p.WEB-DL", "2160p.BluRay"]
+        .iter()
+        .map(|q| release(&format!("The.Holdovers.2023.{q}.x264-GRP"), now()))
+        .collect();
+    let decisions = decide(&catalog, &lookup, &releases, Some(&criteria), false);
+    let first = decisions[0].remote.movie.clone().expect("mapped");
+    let first_specs = Arc::clone(&decisions[0].remote.custom_formats[0].specifications);
+    for d in &decisions {
+        assert!(Arc::ptr_eq(d.remote.movie.as_ref().unwrap(), &first));
+        assert!(Arc::ptr_eq(
+            &d.remote.custom_formats[0].specifications,
+            &first_specs
+        ));
+    }
+    // The decisions and this test's handle, nothing else.
+    assert_eq!(Arc::strong_count(&first), decisions.len() + 1);
+
+    let buffers = |ds: &[MovieDecision]| {
+        let mut b: Vec<_> = ds.iter().map(|d| d.remote.release.title.as_ptr()).collect();
+        b.sort();
+        b
+    };
+    let before = buffers(&decisions);
+    let ranked = prioritize(&catalog, decisions);
+    assert_eq!(buffers(&ranked), before, "prioritize copied the decisions");
+    assert_eq!(Arc::strong_count(&first), ranked.len() + 1);
 }
 
 /// What stands in the way of a release the profile would otherwise take:

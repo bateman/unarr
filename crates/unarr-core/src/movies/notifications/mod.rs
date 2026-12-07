@@ -782,7 +782,7 @@ impl MovieNotifier {
         now: DateTime<Utc>,
     ) -> bool {
         let remote = tracked.remote.as_ref();
-        let movie = remote.and_then(|r| r.movie.as_ref());
+        let movie = remote.and_then(|r| r.movie.as_deref());
         // The message is the movie's or, failing that, the download's
         // title; nothing is sent when both are blank. With a movie but
         // nothing parsed from its release the original dereferences a null

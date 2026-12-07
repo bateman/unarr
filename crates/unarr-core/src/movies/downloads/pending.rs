@@ -104,7 +104,7 @@ fn include_remote_movies(
             parsed
         });
         remote.languages = aggregate_languages(catalog, &remote, &movie);
-        remote.movie = Some(movie);
+        remote.movie = Some(std::sync::Arc::new(movie));
         remote.custom_formats = remote_formats(catalog, &remote, row.release.size);
         out.push(PendingMovie { pending: row, remote });
     }
@@ -306,7 +306,7 @@ fn queue_item(
             .map(|c| c.name);
         }
     }
-    let movie = p.remote.movie.clone();
+    let movie = p.remote.movie.as_deref().cloned();
     Ok(MovieQueueItem {
         id: queue_id(p.pending.id, movie.as_ref().map(|m| m.id)),
         movie,

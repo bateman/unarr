@@ -142,6 +142,6 @@ pub fn remote(release: ReleaseInfo, movie: &Movie, quality: QualityModel) -> Rem
     let mut remote = RemoteMovie::new(release);
     remote.languages = info.languages.clone();
     remote.parsed = Some(info);
-    remote.movie = Some(movie.clone());
+    remote.movie = Some(std::sync::Arc::new(movie.clone()));
     remote
 }

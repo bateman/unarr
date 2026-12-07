@@ -119,7 +119,7 @@ impl MovieDownloads {
         if let Some(movie) = tracked
             .get_mut(download_id)
             .and_then(|t| t.remote.as_mut())
-            .and_then(|r| r.movie.as_mut())
+            .and_then(|r| r.movie.as_mut().map(std::sync::Arc::make_mut))
         {
             let (id, added) = (movie.id, movie.added);
             crate::movies::notifications::convert_to_local_urls(

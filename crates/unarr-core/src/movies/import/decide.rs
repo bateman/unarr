@@ -636,11 +636,13 @@ mod tests {
     #[test]
     fn the_release_title_stays_the_files_own_name() {
         let mut catalog = MovieCatalog::default();
-        let format = |id: i64, name: &str| CustomFormat {
+        let format = |id: i64, name: &str| {
+            CustomFormat {
             id,
             name: name.into(),
             include_when_renaming: false,
-            specifications: json!([{"type": "ReleaseTitleSpecification", "body": {"value": name, "negate": false, "required": false}}]),
+            specifications: json!([{"type": "ReleaseTitleSpecification", "body": {"value": name, "negate": false, "required": false}}]).into(),
+        }
         };
         catalog.base.formats = vec![format(1, "English"), format(2, "Spanish")].into();
         let mut local = LocalMovie {
@@ -674,7 +676,7 @@ mod tests {
                     id,
                     name: name.into(),
                     include_when_renaming: false,
-                    specifications: json!([{"type": "ReleaseTitleSpecification", "body": {"value": name, "negate": false, "required": false}}]),
+                    specifications: json!([{"type": "ReleaseTitleSpecification", "body": {"value": name, "negate": false, "required": false}}]).into(),
                 };
                 env.catalog.base.formats = vec![format(1, "English"), format(2, "Spanish")].into();
                 let mut local = LocalMovie {
@@ -710,7 +712,7 @@ mod tests {
             id: 1,
             name: "Group".into(),
             include_when_renaming: false,
-            specifications: json!([{"type": "ReleaseTitleSpecification", "body": {"value": "GRP", "negate": false, "required": false}}]),
+            specifications: json!([{"type": "ReleaseTitleSpecification", "body": {"value": "GRP", "negate": false, "required": false}}]).into(),
         }].into();
         let mut local = LocalMovie {
             path: "/C/Test/Unsorted/abc.mkv".into(),
