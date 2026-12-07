@@ -342,6 +342,11 @@ case.
    Expected at phase 2's size or above; the most divergent personality.
    The maintainer runs Lidarr, so the phase has what the others had: his
    installation, anonymised, as the fixture, and a run on his NAS to close.
+   Mapped on 7 December 2026 against Lidarr 3.1.6.5079: the metadata
+   server is `api.lidarr.audio` (or the user's `MetadataSource`), not
+   MusicBrainz; fingerprints are `fpcalc` and AcoustID; music needs no
+   ffprobe. Four milestones, 36 to 46 thousand lines, near Radarr's size.
+   See `docs/phase-6-lidarr.md`.
 
 Not phases, and not decided: doing inside Unarr what Recyclarr (the sync
 of guide profiles and custom formats) and Cleanuparr (cleaning the queue)
