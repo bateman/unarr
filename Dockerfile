@@ -29,7 +29,7 @@ COPY --from=build /out/unarrd /usr/local/bin/unarrd
 # at start, so the volume's mount point must belong to it. A host directory
 # mounted over it keeps the host's owner: run with --user to match.
 COPY --from=build --chown=65532:65532 /out/config /config
-EXPOSE 8989 7878 9696 8686
+EXPOSE 8989 7878 9696
 VOLUME ["/config"]
 # RUST_LOG is not set here: a set RUST_LOG overrides the Log Level of
 # Settings > General, which would then never apply in a container.

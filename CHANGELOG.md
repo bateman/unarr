@@ -26,8 +26,9 @@ All three run in one process (`--personalities sonarr,radarr,prowlarr`),
 each with its own database, settings, API key and log files.
 
 **Imports**, at a personality's first start (`--import-from`): `sonarr.db`
-up to migration 240, `radarr.db` up to 243 and `prowlarr.db` from 37 to
-44, with their `config.xml`. The
+at migrations 196 to 240, `radarr.db` at 208 to 243 and `prowlarr.db` at
+37 to 44, with their `config.xml`. An older level is refused; a newer one
+is imported with a warning, its unknown columns ignored. The
 original's folder is read, never written: going back is starting the
 original again, which does not know what Unarr did meanwhile.
 
