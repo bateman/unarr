@@ -394,14 +394,14 @@ pub fn pending_queue(conn: &Connection, now: DateTime<Utc>) -> anyhow::Result<Ve
             queued.push(item);
             continue;
         }
-        for episode in p.remote.episodes.iter().cloned() {
+        for episode in p.remote.episodes.iter() {
             queued.push(queue_item(
                 conn,
                 &catalog,
                 &p,
                 next,
                 interval,
-                Some(&episode),
+                Some(episode),
                 now,
             )?);
         }
