@@ -877,6 +877,52 @@ of 129.0, and keeps 33.6 MiB after 30 s instead of 76.5: what stays is the
 interactive-search release cache, half an hour, each release now without
 its own copy of the movie. The RSS sync, Sonarr's engine, is not changed.
 
+#### Sonarr's engine
+
+The same measure with a third pair of scenarios, Sonarr's interactive
+search of one episode (`GET /api/v3/release?episodeId=`, 3,337 releases)
+and its requests sent straight to Prowlarr. In this container on
+2026-12-07, `main` at `02d2f61` before, `7675415` after the decisions of
+a batch shared their series and their lists of episodes.
+
+Before:
+
+| Scenario | Releases | Time, s | RSS before | Peak RSS | Rise | RSS 1 s after | 5 s after | 30 s after | Kept after 30 s | Anonymous before | Anonymous kept |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| `rss` | 1106 | 8.72 | 46.0 | 94.2 | 48.2 | 91.0 | 86.9 | 85.1 | 39.1 | 21.4 | 34.0 |
+| `rss-prowlarr` | 1106 | 4.06 | 46.1 | 76.2 | 30.1 | 61.8 | 60.8 | 59.1 | 13.0 | 21.4 | 9.7 |
+| `search` | 1486 | 4.70 | 46.3 | 103.1 | 56.8 | 90.2 | 81.1 | 79.6 | 33.3 | 21.6 | 28.9 |
+| `search-prowlarr` | 1486 | 6.08 | 46.3 | 77.4 | 31.1 | 62.9 | 60.7 | 58.5 | 12.2 | 21.6 | 8.9 |
+| `episode-search` | 3337 | 19.66 | 45.8 | 472.7 | 426.9 | 246.7 | 243.3 | 243.3 | 197.5 | 21.7 | 193.9 |
+| `episode-search-prowlarr` | 3342 | 12.07 | 46.1 | 105.7 | 59.7 | 67.1 | 65.1 | 62.8 | 16.8 | 21.4 | 13.2 |
+- `rss`: Prowlarr (fetch, parse, serve the feeds) 30.1 MiB of the 48.2 MiB rise; Sonarr (fetch the feeds, parse, decide) 18.1 MiB on top.
+- `search`: Prowlarr (fetch, parse, serve the feeds) 31.3 MiB of the 56.7 MiB rise; Radarr (fetch the feeds, parse, decide) 25.3 MiB on top.
+- `episode-search`: Prowlarr (fetch, parse, serve the feeds) 59.8 MiB of the 428.5 MiB rise; Sonarr (fetch the feeds, parse, decide) 368.8 MiB on top.
+
+After:
+
+| Scenario | Releases | Time, s | RSS before | Peak RSS | Rise | RSS 1 s after | 5 s after | 30 s after | Kept after 30 s | Anonymous before | Anonymous kept |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| `rss` | 1106 | 8.61 | 46.4 | 90.9 | 44.5 | 86.8 | 85.7 | 84.3 | 37.9 | 21.6 | 33.2 |
+| `rss-prowlarr` | 1106 | 4.07 | 46.5 | 74.6 | 28.1 | 61.6 | 60.7 | 58.7 | 12.2 | 21.7 | 9.4 |
+| `search` | 1486 | 4.67 | 46.5 | 104.7 | 58.2 | 90.4 | 81.9 | 79.9 | 33.4 | 21.8 | 29.0 |
+| `search-prowlarr` | 1486 | 6.08 | 46.1 | 73.8 | 27.6 | 64.2 | 61.5 | 58.4 | 12.3 | 21.4 | 9.6 |
+| `episode-search` | 3337 | 18.03 | 46.1 | 157.1 | 111.0 | 99.3 | 94.9 | 94.9 | 48.7 | 21.3 | 45.3 |
+| `episode-search-prowlarr` | 3342 | 12.10 | 46.3 | 102.8 | 56.5 | 64.3 | 64.0 | 61.5 | 15.3 | 21.5 | 12.3 |
+- `rss`: Prowlarr (fetch, parse, serve the feeds) 28.0 MiB of the 44.6 MiB rise; Sonarr (fetch the feeds, parse, decide) 16.6 MiB on top.
+- `search`: Prowlarr (fetch, parse, serve the feeds) 27.6 MiB of the 58.2 MiB rise; Radarr (fetch the feeds, parse, decide) 30.6 MiB on top.
+- `episode-search`: Prowlarr (fetch, parse, serve the feeds) 56.5 MiB of the 111.0 MiB rise; Sonarr (fetch the feeds, parse, decide) 54.4 MiB on top.
+
+Sonarr's interactive search rises 111.0 MiB instead of 426.9, Sonarr's
+share 54.4 instead of 368.8, and keeps 45.3 MiB of anonymous memory after
+30 s instead of 193.9: each of the 3,337 releases held its own copy of the
+series, and the interactive-search release cache kept them for half an
+hour. The series alone (`b053193`) brought the rise to 117.0 and the
+anonymous memory kept to 49.6; the shared lists of episodes the rest. The
+RSS sync is within noise (48.2 and 44.5 MiB): a quarter of its releases
+are of a series in the library. The Radarr rows are the same binary's
+Radarr, unchanged.
+
 ### The image's allocator
 
 The image holds a static musl build. musl's own allocator takes one lock
