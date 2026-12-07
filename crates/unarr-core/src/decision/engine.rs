@@ -440,50 +440,28 @@ fn decision_for(ctx: &Context<'_>, remote: RemoteEpisode, search: Option<&Search
 /// `PrioritizeDecisions`: within each series, best first; decisions without
 /// a series keep their order at the end.
 pub fn prioritize(catalog: &Catalog, now: DateTime<Utc>, decisions: Vec<Decision>) -> Vec<Decision> {
-    // Each decision is tagged with its group: the series in order of first
-    // appearance, as `GroupBy` does, and those without one last, in their
-    // order. A stable sort by group alone gives each group its decisions in
-    // the order they came, and each group is then sorted on its own as
-    // before, best first (`OrderByDescending` is stable: ties keep their
-    // order). Sorted in place, so the decisions move instead of being
-    // copied. Each group gets its own sort, not one sort by group then
-    // score: `compare` is not a total order (a torrent and a usenet
-    // release tie on peers and on age), and one sort over the whole batch
-    // could order a group otherwise.
-    let mut groups: HashMap<i64, usize> = HashMap::new();
-    let mut tagged: Vec<(usize, Decision)> = decisions
-        .into_iter()
-        .map(|d| {
-            let group = match &d.remote.series {
-                Some(series) => {
-                    let next = groups.len();
-                    *groups.entry(series.id).or_insert(next)
-                }
-                None => usize::MAX,
-            };
-            (group, d)
-        })
-        .collect();
-    tagged.sort_by_key(|(group, _)| *group);
-    for run in tagged.chunk_by_mut(|(a, _), (b, _)| a == b) {
-        if run[0].0 != usize::MAX {
-            run.sort_by(|(_, a), (_, b)| compare(catalog, now, b, a));
-        }
-    }
-    tagged.into_iter().map(|(_, d)| d).collect()
+    crate::decision::prioritize::by_group(
+        decisions,
+        |d| d.remote.series.as_ref().map(|s| s.id),
+        |x, y| compare(catalog, now, x, y),
+    )
 }
 
 type Comparer = fn(&Catalog, DateTime<Utc>, &Decision, &Decision) -> Ordering;
 
-/// `DownloadDecisionComparer.Compare`: greater is better.
+/// `DownloadDecisionComparer.Compare`: greater is better. A total order on
+/// the decisions of one series, so sorting with it cannot panic, thanks to
+/// one step of Unarr's own (`compare_protocols_still_tied`, see
+/// [`crate::decision::prioritize::compare_protocols_still_tied`]).
 pub fn compare(catalog: &Catalog, now: DateTime<Utc>, x: &Decision, y: &Decision) -> Ordering {
-    let comparers: [Comparer; 9] = [
+    let comparers: [Comparer; 10] = [
         compare_quality,
         compare_custom_format_score,
         compare_protocol,
         compare_episode_count,
         compare_episode_number,
         compare_indexer_priority,
+        compare_protocols_still_tied,
         compare_peers_if_torrent,
         compare_age_if_usenet,
         compare_size,
@@ -570,6 +548,13 @@ fn log_bucket(n: Option<i64>) -> i64 {
         Some(n) if n > 0 => (n as f64).log10().round() as i64,
         _ => 0,
     }
+}
+
+fn compare_protocols_still_tied(_c: &Catalog, _now: DateTime<Utc>, x: &Decision, y: &Decision) -> Ordering {
+    crate::decision::prioritize::compare_protocols_still_tied(
+        x.remote.release.protocol,
+        y.remote.release.protocol,
+    )
 }
 
 fn compare_peers_if_torrent(_c: &Catalog, _now: DateTime<Utc>, x: &Decision, y: &Decision) -> Ordering {
@@ -863,11 +848,7 @@ mod tests {
 
     /// `prioritize()` orders as the code first ported did, series by
     /// series, on batches of torrents and usenet releases for several
-    /// series where no delay profile applies. There `compare` is not a
-    /// total order (a torrent and a usenet release tie on peers and on
-    /// age), so one sort over the whole batch by group and score would
-    /// order some groups otherwise. A batch that makes the sort panic must
-    /// panic alike (`compare` is the original's).
+    /// series where no delay profile applies.
     #[test]
     fn prioritize_sorts_each_series_on_its_own() {
         fn old(catalog: &Catalog, now: DateTime<Utc>, decisions: Vec<Decision>) -> Vec<Decision> {
@@ -944,5 +925,115 @@ mod tests {
         }
         assert!(same > 0);
         assert_eq!((diff, mismatched_panic), (0, 0), "{panics} panics alike");
+    }
+
+    fn delay_profile(preferred: Protocol) -> crate::model::DelayProfile {
+        crate::model::DelayProfile {
+            id: 1,
+            enable_usenet: true,
+            enable_torrent: true,
+            preferred_protocol: preferred,
+            usenet_delay: 0,
+            torrent_delay: 0,
+            order: i64::from(i32::MAX),
+            tags: Vec::new(),
+            bypass_if_highest_quality: false,
+            bypass_if_above_custom_format_score: false,
+            minimum_custom_format_score: 0,
+        }
+    }
+
+    /// The cycle that made the sort panic when no delay profile prefers a
+    /// protocol (here none at all): torrent A
+    /// (1,000 seeders, 1 GB) beat torrent B (10 seeders, 3 GB) on seeders,
+    /// B beat usenet C (2 GB) on size and C beat A on size. Now a torrent
+    /// and a usenet release still tied before the seeders are ordered
+    /// usenet first; the torrents keep their order.
+    #[test]
+    fn a_torrent_and_a_usenet_release_tied_rank_usenet_first() {
+        let catalog = catalog();
+        let show = Arc::new(series(1, "The Show", 1));
+        let make = |title: &str, torrent: Option<i64>, gigabytes: i64| {
+            let mut r = RemoteEpisode::new(release(title));
+            r.series = Some(show.clone());
+            r.episodes = vec![episode(1, 1, 1, 1)].into();
+            r.release.size = gigabytes * 1024 * 1024 * 1024;
+            if let Some(seeders) = torrent {
+                r.release.protocol = Protocol::Torrent;
+                r.release.seeders = Some(seeders);
+            }
+            Decision {
+                remote: r,
+                rejections: Vec::new(),
+            }
+        };
+        let ranked = prioritize(
+            &catalog,
+            now(),
+            vec![
+                make("A", Some(1000), 1),
+                make("B", Some(10), 3),
+                make("C", None, 2),
+            ],
+        );
+        assert_eq!(titles(&ranked), ["C", "A", "B"]);
+    }
+
+    /// `compare` is a total order on the decisions of one series, on random
+    /// batches of torrents and usenet releases, with no delay profile and
+    /// with one preferring either protocol or neither (`Unknown`), with
+    /// some releases of unknown protocol, for anime and other series: the
+    /// sort never panics.
+    #[test]
+    fn compare_is_a_total_order_within_a_series() {
+        use crate::decision::prioritize::{assert_total_order, Rng};
+        let mut rng = Rng(7);
+        for round in 0..400 {
+            let mut catalog = catalog();
+            catalog.delay_profiles = match round % 4 {
+                0 => Vec::new(),
+                1 => vec![delay_profile(Protocol::Usenet)],
+                2 => vec![delay_profile(Protocol::Torrent)],
+                _ => vec![delay_profile(Protocol::Unknown)],
+            };
+            let mut show = series(1, "The Show", 1);
+            if rng.below(2) == 0 {
+                show.series_type = SeriesType::Anime;
+            }
+            let show = Arc::new(show);
+            let n = 5 + rng.below(20) as usize;
+            let ds: Vec<Decision> = (0..n)
+                .map(|i| {
+                    let mut r = RemoteEpisode::new(release(&format!("r{i}")));
+                    r.series = Some(show.clone());
+                    let first = 1 + rng.below(3) as i64;
+                    let count = 1 + rng.below(2) as i64;
+                    r.episodes = (first..first + count).map(|e| episode(e, 1, 1, e)).collect();
+                    r.custom_format_score = rng.below(2) as i64 * 10;
+                    r.release.indexer_priority = 25 * (1 + rng.below(2) as i64);
+                    match rng.below(9) {
+                        0..=3 => {
+                            r.release.protocol = Protocol::Torrent;
+                            r.release.seeders = Some(10i64.pow(rng.below(4) as u32));
+                            r.release.peers = Some(10i64.pow(rng.below(3) as u32));
+                        }
+                        4 => r.release.protocol = Protocol::Unknown,
+                        _ => {}
+                    }
+                    r.release.publish_date = now() - Duration::minutes(rng.below(60 * 24 * 30) as i64);
+                    r.release.size = (1 + rng.below(5) as i64) * 1024 * 1024 * 1024;
+                    Decision {
+                        remote: r,
+                        rejections: Vec::new(),
+                    }
+                })
+                .collect();
+            assert_total_order(
+                &ds,
+                |x, y| compare(&catalog, now(), x, y),
+                |d| format!("{:?}", d.remote.release),
+            );
+            prioritize(&catalog, now(), ds);
+        }
     }
 }
