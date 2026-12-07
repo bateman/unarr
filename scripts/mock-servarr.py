@@ -221,7 +221,9 @@ METADATA_HOSTS = (
 # mock is the proxy, the indexers' addresses stay the original's). Each
 # answers as the fixture indexer of its kind, `movies/<kind>` for `t=movie`,
 # with its RSS for a `t=search` with no query, whatever the API key, except
-# `badkey`, which gets the error 100. Its
+# `badkey`, which gets the error 100. A file under
+# `indexers/hosts/<host>/` wins over its kind's (`scripts/memory-peak.py`
+# gives each host releases of its own there). Its
 # `CONNECT` is answered with TLS like a metadata host's; Mularr, on the LAN,
 # is plain HTTP through the proxy.
 INDEXER_HOSTS = {
@@ -709,7 +711,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if q.get("t") == "search" and not q.get("q"):
                 # Prowlarr's RSS and its test ask `t=search` with no query.
                 q = {**q, "t": "tvsearch"}
-            return self.indexer(kind, q, any_key=True)
+            return self.indexer(kind, q, any_key=True, host=host)
         # The indexers Radarr is pointed at live under /movies, with their
         # own caps and feeds, so Sonarr's answers never change with them.
         for kind in ("newznab", "torznab", "movies/newznab", "movies/torznab", "movies/empty"):
@@ -1431,10 +1433,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.record(status, f"tracker {host}: {route.get('file', 'torrent' if route.get('torrent') else status)}")
         self.reply(404, b"no route\n", "text/plain", f"tracker {host}: no route")
 
-    def indexer(self, kind: str, q: dict[str, str], any_key: bool = False) -> None:
+    def indexer(self, kind: str, q: dict[str, str], any_key: bool = False, host: str | None = None) -> None:
         if (q.get("apikey") == "badkey") if any_key else (q.get("apikey") != API_KEY):
             return self.reply(200, ERROR_100.encode(), "application/xml", "error-100")
         name = result_file(q)
+        own = self.fixtures / "indexers" / "hosts" / host / name if host else None
+        if own is not None and own.is_file():
+            return self.reply(200, own.read_bytes(), "application/rss+xml", f"hosts/{host}/{name}")
         path = self.fixtures / "indexers" / kind / name
         if path.is_file():
             return self.reply(200, path.read_bytes(), "application/rss+xml", f"{kind}/{name}")
