@@ -10,19 +10,27 @@
 Unarr is one small binary that replaces Sonarr, Radarr and Prowlarr: the
 same APIs, the official web UIs and the same API keys, with your existing
 databases imported at first start, so the tools around them keep working
-unchanged. Lidarr is planned, not there yet. The name reads as *un arr*
-("one arr" in Italian) and *un-arr*.
+unchanged. Each application it replaces runs inside it as a
+*personality*, with its own port, database, settings and API key. Lidarr
+is planned, not there yet. The name reads as *un arr* ("one arr" in
+Italian) and *un-arr*.
 
-It needs a fraction of the memory. At rest, Sonarr and Radarr took 522 MiB
-together and Unarr serving both 40 MiB (a library of 38 series and 193
-movies, 2026-12-07); Prowlarr, Sonarr and Radarr took 914 MiB and Unarr
-serving all three 50 MiB (Prowlarr's test fixture, 2026-12-03), each pair
-measured on the same machine: see
-[docs/originals-comparison.md](docs/originals-comparison.md).
+It needs a fraction of the memory. At rest, each pair measured on the same
+machine ([docs/originals-comparison.md](docs/originals-comparison.md)):
+
+| | Originals | Unarr | Measured on |
+|---|--:|--:|---|
+| Sonarr and Radarr | 522 MiB | 40 MiB | a library of 38 series and 193 movies, 2026-12-07 |
+| Sonarr, Radarr and Prowlarr | 914 MiB | 50 MiB | Prowlarr's test fixture, 2026-12-03 |
+
+In daily use, with the three personalities and their searches, imports and
+syncs, Unarr's memory had a daily median of 113 to 133 MiB over a week
+([#12](https://github.com/bateman/unarr/issues/12)).
 
 > **Preview.** No version is released yet. The first, 0.1.0, will be a
-> preview until the soak of [#10](https://github.com/bateman/unarr/issues/10)
-> is over. See [CHANGELOG.md](CHANGELOG.md) and [ROADMAP.md](ROADMAP.md).
+> preview until Unarr has run a few weeks in daily use
+> ([#10](https://github.com/bateman/unarr/issues/10)). See
+> [CHANGELOG.md](CHANGELOG.md) and [ROADMAP.md](ROADMAP.md).
 
 ## Getting started
 
@@ -31,7 +39,7 @@ The image is `ghcr.io/bateman/unarr`, for amd64 and arm64.
 | Tag | Follows |
 |---|---|
 | `main` | every push to `main`: use this one until the first release |
-| `latest` | the newest release (from 0.1.0 on) |
+| `latest` | the newest release, from 0.1.0 on. Do not use it before 0.1.0: until then it is an old build of `main` that no longer moves |
 | `0.1.0` | that release, never moved: the way back after a bad upgrade |
 | `0.1` | the newest patch of 0.1 |
 
@@ -42,6 +50,13 @@ runs as user 65532: when `/config` is a host folder, set `user:` to its
 owner.
 
 ### A fresh install
+
+Create the data folder first, so that it belongs to you and not to root
+(Docker would create it as root, and Unarr could not write there):
+
+```sh
+mkdir unarr
+```
 
 ```yaml
 services:
@@ -66,15 +81,18 @@ key, as the originals do.
 
 Unarr imports each original at its first start: the database
 (`sonarr.db`, `radarr.db`, `prowlarr.db`) and `config.xml`, with the port,
-URL base, API key, login and authentication settings, and copies the
-posters in `MediaCover`. It opens the original's files read-only and never
-writes to them.
+URL base, API key, login and authentication settings. It copies the
+posters in `MediaCover`, and Prowlarr's `Definitions/` and
+`Definitions/Custom/`, into its own folder. It opens the original's
+database read-only and changes none of its data.
 
 1. Stop the originals. Back up their config folders.
-2. Mount each config folder read-only, and your media and downloads at the
-   same paths the originals saw: the imported root folders and download
-   client paths are used as they are.
-3. Start Unarr, here with all three:
+2. Mount each config folder, and your media and downloads at the same
+   paths the originals saw: the imported root folders and download client
+   paths are used as they are. Do not mount the config folders read-only:
+   the originals keep their databases in SQLite's WAL mode, and SQLite
+   cannot open one read-only without creating a `-shm` file next to it.
+3. Create `./unarr` (as above) and start Unarr, here with all three:
 
    ```yaml
    services:
@@ -90,16 +108,17 @@ writes to them.
          - "9696:9696"
        volumes:
          - ./unarr:/config
-         - ./sonarr:/import/sonarr:ro
-         - ./radarr:/import/radarr:ro
-         - ./prowlarr:/import/prowlarr:ro
+         - ./sonarr:/import/sonarr
+         - ./radarr:/import/radarr
+         - ./prowlarr:/import/prowlarr
          - /data:/data
        networks:
          media:
            aliases: [sonarr, radarr, prowlarr]
        restart: unless-stopped
    networks:
-     media: {}
+     media:
+       external: true             # the network your other containers use
    ```
 
    Each personality takes the folder that holds its database. A folder
@@ -108,14 +127,16 @@ writes to them.
 
 What keeps working unchanged: every client holding an original's API key
 and address. Prowlarr, Bazarr and Recyclarr were run against Unarr's
-Sonarr and Radarr and needed no change. The network aliases above keep the host names
-(`sonarr`, `radarr`, `prowlarr`) other containers already use; the
-indexers Prowlarr synced into Sonarr and Radarr keep pointing at
-`http://prowlarr:9696/<id>/`.
+Sonarr and Radarr and needed no change. The aliases keep the host names
+(`sonarr`, `radarr`, `prowlarr`) your other containers already use, on the
+network they share: a network declared in this file without
+`external: true` would be a new one of its own. The indexers Prowlarr
+synced into Sonarr and Radarr keep working at the Prowlarr address they
+were given.
 
 **The way back**: stop Unarr and start the original on its own folder,
-which Unarr has not touched. The original does not know what Unarr did
-meanwhile (grabs, imports, new series or movies, changed settings).
+whose data Unarr has not changed. The original does not know what Unarr
+did meanwhile (grabs, imports, new series or movies, changed settings).
 
 [docs/configuration.md](docs/configuration.md) lists every option and
 variable, the originals' environment overrides, the log files and the
@@ -130,7 +151,7 @@ health check.
   rules (qualities, profiles, custom formats).
 - Download clients: SABnzbd, NZBGet, qBittorrent, Transmission.
 - Completed downloads imported and renamed, media info through `ffprobe`
-  (not in the image: mount one and set `UNARR_FFPROBE`).
+  (not in the image: mount a static build at `/usr/local/bin/ffprobe`).
 - Series and movies looked up, added and refreshed from the originals'
   metadata servers.
 - Notifications: Discord, webhook, Plex. Import lists: Simkl, and IMDb
@@ -139,8 +160,8 @@ health check.
   native indexers, FlareSolverr and HTTP or SOCKS proxies, the sync into
   Sonarr, Radarr and Lidarr, inside Unarr or outside it.
 - Backups and restore, an original's backup included.
-- One static binary, one process; a panic costs one request or one
-  command, not the process.
+- One static binary, one process; an internal error costs one request or
+  one command, not the process.
 
 What it does not do: other notifications, import lists, download clients or
 indexer kinds (they keep their settings and do nothing); metadata files
@@ -148,8 +169,8 @@ indexer kinds (they keep their settings and do nothing); metadata files
 front); OIDC sign-in; a UI language other than English; PostgreSQL; its own
 updater (change the image tag); Lidarr.
 [#49](https://github.com/bateman/unarr/issues/49) lists what is left out by
-decision, [docs/audit/7-triage.md](docs/audit/7-triage.md) every known
-difference.
+decision for Radarr, and [docs/audit/README.md](docs/audit/README.md) the
+audits against the originals and what each found.
 
 Clients read the original's version in `system/status` (`version`), and
 Unarr's own in `packageVersion`; [CHANGELOG.md](CHANGELOG.md) says which

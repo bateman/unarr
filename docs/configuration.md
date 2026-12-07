@@ -13,8 +13,8 @@ Each option has an environment variable; the option wins.
 | `--personalities` | `UNARR_PERSONALITIES` | `sonarr` | The personalities to run, comma separated: `sonarr`, `radarr`, `prowlarr`. `lidarr` is accepted but not usable (phase 6). |
 | `--data` | `UNARR_CONFIG` | `/config` | Unarr's own files, one folder per personality (`sonarr/`, `radarr/`, `prowlarr/`). |
 | `--import-from` | `UNARR_IMPORT_FROM` | | The originals' folders to import at first start, repeated or comma separated: each personality takes the one holding its database. Without it, each personality looks in `<data>/<personality>`, then in `<data>`. |
-| `--bind` | `UNARR_BIND` | `BindAddress` of `config.xml` | The address every personality listens on (`*` is every address). The port is always the one of `config.xml`. |
-| `--ffprobe` | `UNARR_FFPROBE` | `ffprobe` on the `PATH` | The `ffprobe` binary for media info. The image has none: mount one. |
+| `--bind` | `UNARR_BIND` | `BindAddress` of `config.xml` | The address every personality listens on. `*` means every IPv4 address (`0.0.0.0`). The port is always the one of `config.xml`. |
+| `--ffprobe` | `UNARR_FFPROBE` | `ffprobe` on the `PATH` | The `ffprobe` binary for media info. The image has none: mount a static build, at `/usr/local/bin/ffprobe` it is on the `PATH`. |
 
 `unarrd healthcheck` is the health check (below); `unarrd --help` prints
 the options.
@@ -26,16 +26,19 @@ API key, authentication, log levels), imported from the original or
 generated at a blank start. The original's own file is never rewritten:
 what is saved in Settings > General is laid over it.
 
-The originals' environment overrides apply too, with the application's
-name as prefix, in any case: `SONARR__SERVER__PORT`,
-`RADARR__AUTH__APIKEY`, `PROWLARR__LOG__LEVEL`. Read: `SERVER__PORT`,
-`URLBASE`, `BINDADDRESS`, `ALLOWEDHOSTS`, `TRUSTEDNETWORKS`, `ENABLESSL`,
-`SSLPORT`, `SSLCERTPATH`, `SSLCERTPASSWORD`, `SSLKEYPATH`; `AUTH__APIKEY`,
-`METHOD`, `REQUIRED`, `TRUSTCGNATIPADDRESSES` and the `OIDC*` settings;
-`APP__INSTANCENAME`, `THEME`, `LAUNCHBROWSER`; `LOG__LEVEL`,
-`CONSOLELEVEL`, `CONSOLEFORMAT`, `ANALYTICSENABLED`; `UPDATE__BRANCH`. They
-win over `config.xml` and the UI. A value that cannot be used is ignored
-with a warning.
+The originals' environment overrides apply too. Each name is the
+application's name, two underscores, then one of those below, in any case:
+`SONARR__SERVER__PORT`, `RADARR__AUTH__APIKEY`, `PROWLARR__LOG__LEVEL`.
+They win over `config.xml` and the UI. A name not listed here is ignored;
+a value that cannot be used is ignored with a warning.
+
+| Section | Names, after `<APP>__` |
+|---|---|
+| Server | `SERVER__PORT`, `SERVER__URLBASE`, `SERVER__BINDADDRESS`, `SERVER__ALLOWEDHOSTS`, `SERVER__TRUSTEDNETWORKS`, `SERVER__ENABLESSL`, `SERVER__SSLPORT`, `SERVER__SSLCERTPATH`, `SERVER__SSLCERTPASSWORD`, `SERVER__SSLKEYPATH` |
+| Authentication | `AUTH__APIKEY`, `AUTH__METHOD`, `AUTH__REQUIRED`, `AUTH__TRUSTCGNATIPADDRESSES`, `AUTH__OIDCAUTHORITY`, `AUTH__OIDCCLIENTID`, `AUTH__OIDCCLIENTSECRET`, `AUTH__OIDCUSERIDENTIFIER`, `AUTH__OIDCSCOPES` |
+| Application | `APP__INSTANCENAME`, `APP__THEME`, `APP__LAUNCHBROWSER` |
+| Logs | `LOG__LEVEL`, `LOG__CONSOLELEVEL`, `LOG__CONSOLEFORMAT`, `LOG__ANALYTICSENABLED` |
+| Updates | `UPDATE__BRANCH` |
 
 HTTPS is not served: with `EnableSsl` on, the start warns to put a reverse
 proxy in front. OIDC sign-in (Radarr) is refused.

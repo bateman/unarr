@@ -40,8 +40,9 @@ original again, which does not know what Unarr did meanwhile.
   both, Bazarr's reads and its SignalR feed. Their requests are also
   replayed in the tests.
 - Unarr's Prowlarr: the sync into the original Sonarr 4.0.20.3014 and
-  Radarr 7.0.3.10918 recorded and replayed, and into Unarr's own; not yet
-  run in place of the original on the maintainer's installation.
+  Radarr 7.0.3.10918 recorded and replayed, and into Unarr's own; run in
+  place of the original on the maintainer's installation since 4 December,
+  beside Sonarr and Radarr in one container (#12).
 - Download clients: NZBGet, qBittorrent and a qBittorrent-compatible client
   replayed from exchanges recorded on the maintainer's installation;
   SABnzbd 4.2.2 and Transmission 4.0.5 replayed from exchanges recorded

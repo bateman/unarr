@@ -21,8 +21,9 @@ section 9.
 
 From `main` at `86d12d4` (11 November 2026): 80k lines of Rust, 353 tests,
 827 golden requests, CI green, the Sonarr personality complete and audited,
-running on the maintainer's NAS in place of Sonarr
-(`docs/homelab-compose.md`).
+running on the maintainer's NAS in place of Sonarr (the homelab compose,
+in the maintainer's homelab repository since `5516b40` removed
+`docs/homelab-compose.md`).
 
 **Already parameterised by personality:** ports, API prefix, application
 name, database and log file names, data directory, backup names, the
@@ -299,7 +300,7 @@ Exit: the UI adds a movie and saves every settings page; the watchlist sync
 adds movies against the mock; Recyclarr's exchange replays; the audit's
 high and medium findings are closed; and, on the homelab, Unarr replaces
 Radarr next to Sonarr in one container for one movie from search to Plex
-(`docs/homelab-compose.md` gains the Radarr service block).
+(the homelab compose gains the Radarr service block).
 
 ## Out of scope
 
@@ -338,7 +339,7 @@ credentials; no Docker in the cloud session. Added by experience:
   settings that must take effect, routes the UI calls rarely) are checked by
   the audit method, not by goldens. Do it once per milestone for what the
   milestone added, rather than once at the end.
-- The homelab run is part of 4d's exit; `docs/homelab-compose.md` gains the
+- The homelab run is part of 4d's exit; the homelab compose gains the
   Radarr service block and what changes when one container serves both.
 
 ## Conventions
@@ -668,7 +669,7 @@ Discover add that names a movie TMDB does not know.
 | Recyclarr's exchange replays | Yes, both ways: the recording was taken between Recyclarr 8.8.1 and the real Radarr, and the real Recyclarr run against Unarr sends the same requests, gets the same answers and prints the same output (`make recyclarr-radarr`, `tests/fixtures/recyclarr/radarr-exchange.json`). `delete_old_custom_formats` leaves the format the maintainer made by hand alone. |
 | The audit's high and medium findings are closed | Yes: `docs/audit/8-radarr.md`. Nine findings, nine closed, each recorded from the original first; what is left is low and listed there. |
 | The measurements are taken with both personalities | Yes, on 950 series and 2,123 movies: 38 MB idle, 0.23 s to the first answer, `GET /movie` at 289 ms p99 (`docs/DESIGN.md` section 9). The `GET /series` target is still missed and still deferred. |
-| The homelab run | Not done. The maintainer runs it after this milestone is on `main` (`docs/homelab-compose.md`, the Radarr block and its checklist). |
+| The homelab run | Not done. The maintainer runs it after this milestone is on `main` (the homelab compose, the Radarr block and its checklist). |
 
 What 4d delivered against its seven points:
 

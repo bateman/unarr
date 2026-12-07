@@ -15,13 +15,13 @@ are in [docs/DESIGN.md](docs/DESIGN.md), section 8 for the phases.
 
 ## Where it stands, December 2026
 
-Sonarr and Radarr are complete, audited against the originals' source, and
-have run in place of them on the maintainer's home server since November
-2026, both in one process and one container
-([#10](https://github.com/bateman/unarr/issues/10)). Prowlarr is complete
-in the repository (phase 5, five milestones); its run in place of the
-original on the home server is still to do. No version is cut yet: the
-first will be a preview until the soak of #10 is over
+Sonarr, Radarr and Prowlarr are complete and audited against the
+originals' source. Sonarr and Radarr have run in place of the originals on
+the maintainer's home server since November 2026, Prowlarr since 4
+December, the three in one process and one container
+([#10](https://github.com/bateman/unarr/issues/10),
+[#12](https://github.com/bateman/unarr/issues/12)). No version is cut yet:
+the first will be a preview until the soak of #10 is over
 ([#11](https://github.com/bateman/unarr/issues/11)).
 
 | Phase | What | Status | Work order |
@@ -31,7 +31,7 @@ first will be a preview until the soak of #10 is over
 | 3a | Import, rename, notify | Done, November 2026; run on the home server | [phase-3a-import.md](docs/phase-3a-import.md) |
 | 3b | Metadata, series management, settings writes, Recyclarr | Done, November 2026; run on the home server | [phase-3b-library.md](docs/phase-3b-library.md) |
 | 4 | Radarr, milestones 4a to 4d | Done, November 2026; run on the home server | [phase-4-radarr.md](docs/phase-4-radarr.md) |
-| 5 | Prowlarr, milestones 5a to 5e ([#12](https://github.com/bateman/unarr/issues/12)) | Done, December 2026; the home-server run left | [phase-5-prowlarr.md](docs/phase-5-prowlarr.md) |
+| 5 | Prowlarr, milestones 5a to 5e ([#12](https://github.com/bateman/unarr/issues/12)) | Done, December 2026; run on the home server | [phase-5-prowlarr.md](docs/phase-5-prowlarr.md) |
 | 6 | Lidarr: MusicBrainz, per-track matching, fingerprints ([#13](https://github.com/bateman/unarr/issues/13)) | Not started: a map, then a work order | |
 
 ## Next

@@ -498,8 +498,8 @@ Depends on the list: no. This milestone is the catalogue.
    fanned out to every indexer), `docs/originals-comparison.md` with
    Prowlarr's table.
 8. **The homelab run**: Unarr replaces Prowlarr next to Sonarr and Radarr in
-   one container; `docs/homelab-compose.md` gains the `prowlarr` alias and
-   its checklist.
+   one container; the homelab compose (in the maintainer's homelab
+   repository) gains the `prowlarr` alias and its checklist.
 
 Exit: the UI adds an indexer and saves every settings page; a sync into the
 real Sonarr, Radarr and Lidarr equals the original's, and into Unarr's own;
@@ -1043,7 +1043,7 @@ the fixture's placeholders.
 | The UI adds an indexer and saves every settings page | Yes: 62 goldens of `writes/` (`tests/contract_prowlarr.rs`, suite Writes): a Cardigann indexer added from its definition, a Newznab and a native one refused by their class validators, a warning saved with `forceSave`; tags, custom filters, `config/host`, `ui`, `development`, `downloadclient`; download clients, notifications and indexer proxies (HTTP, SOCKS5, FlareSolverr) created, updated, tested, deleted; applications and app profiles the same way in the sync's goldens; the hub's messages compared with the original's. |
 | A sync into the real Sonarr, Radarr and Lidarr equals the original's, and into Unarr's own | Yes: 64 goldens of `sync/` (`tests/prowlarr_sync.rs`): every request Prowlarr sends to the three applications, in order, equal to the original's (`prowlarr_sync_matches_the_original`), and the same sync into Unarr's own Sonarr and Radarr in the same process, read back from them (`prowlarr_sync_into_unarr_matches_the_originals`). |
 | The audit's high and medium findings are closed | Yes: `docs/audit/10-prowlarr.md`, one medium (`ClearHistory`), closed; the low ones closed or said why. |
-| On the homelab Unarr replaces Prowlarr, and the applications search and grab through it unchanged | Not run: the maintainer's run. Everything up to it is ready: the `prowlarr` alias and the checklist in `docs/homelab-compose.md`. |
+| On the homelab Unarr replaces Prowlarr, and the applications search and grab through it unchanged | Not run: the maintainer's run. Everything up to it is ready: the `prowlarr` alias and the checklist in the homelab compose (in the maintainer's homelab repository since `5516b40`). |
 | `make ui && make check` green | Yes. |
 
 What 5e delivered against its eight points:
