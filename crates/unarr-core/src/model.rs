@@ -278,7 +278,9 @@ pub struct CustomFormat {
     pub name: String,
     pub include_when_renaming: bool,
     /// Specification list as the originals store it: `[{type, body}]`.
-    pub specifications: Value,
+    /// Shared, so that the formats a release matches are copied without
+    /// their specifications: a search keeps one list per release.
+    pub specifications: std::sync::Arc<Value>,
 }
 
 /// One entry of a quality profile: a single quality or a named group.

@@ -15,6 +15,8 @@ pub mod testing;
 #[cfg(test)]
 mod tests;
 
+use std::sync::Arc;
+
 use crate::decision::{RejectionKind, ReleaseSource, SeedConfiguration};
 use crate::indexers::rss::ReleaseInfo;
 use crate::model::CustomFormat;
@@ -159,7 +161,9 @@ pub struct RemoteMovie {
     pub custom_formats: Vec<CustomFormat>,
     pub custom_format_score: i64,
     pub match_type: MovieMatchType,
-    pub movie: Option<Movie>,
+    /// Shared: every decision about one movie, and every release the
+    /// interactive search keeps for a later grab, holds the same copy.
+    pub movie: Option<Arc<Movie>>,
     pub movie_requested: bool,
     pub download_allowed: bool,
     pub seed_configuration: Option<SeedConfiguration>,

@@ -67,7 +67,7 @@ impl SharedTables {
                     id: r.req("Id")?,
                     name: r.req("Name")?,
                     include_when_renaming: r.flag("IncludeCustomFormatWhenRenaming", false)?,
-                    specifications: r.json_opt("Specifications")?.unwrap_or(json!([])),
+                    specifications: r.json_opt("Specifications")?.unwrap_or(json!([])).into(),
                 })
             })?,
             delay_profiles: read_table(legacy, "DelayProfiles", |r| {

@@ -386,7 +386,7 @@ fn process_folder(
     let item = tracked.as_ref().map(|t| t.item.clone());
     if movie.is_none() {
         if let Some(t) = &tracked {
-            movie = t.remote.as_ref().and_then(|r| r.movie.clone());
+            movie = t.remote.as_ref().and_then(|r| r.movie.as_deref().cloned());
             source = MovieSource::Download { by_id: t.movie_by_id };
         }
     }
@@ -524,7 +524,7 @@ fn try_process_file(
     }
     if movie.is_none() {
         if let Some(t) = &tracked {
-            movie = t.remote.as_ref().and_then(|r| r.movie.clone());
+            movie = t.remote.as_ref().and_then(|r| r.movie.as_deref().cloned());
             if movie.is_some() {
                 source = MovieSource::Download { by_id: t.movie_by_id };
             }
@@ -1394,7 +1394,7 @@ mod tests {
             id,
             name: name.into(),
             include_when_renaming: false,
-            specifications: json!([spec]),
+            specifications: json!([spec]).into(),
         };
         catalog.base.formats = vec![
             format(

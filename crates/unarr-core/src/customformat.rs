@@ -442,7 +442,7 @@ mod tests {
             id: 1,
             name: name.into(),
             include_when_renaming: false,
-            specifications: specs,
+            specifications: specs.into(),
         }
     }
 

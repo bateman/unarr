@@ -5,6 +5,7 @@
 
 use std::cmp::Ordering;
 use std::collections::HashMap;
+use std::sync::Arc;
 
 use chrono::{DateTime, Utc};
 use rusqlite::Connection;
@@ -252,10 +253,33 @@ pub fn decide(
     pushed: bool,
 ) -> Vec<MovieDecision> {
     let source = release_source(pushed, search);
+    let mut movies = SharedMovies::default();
     releases
         .iter()
-        .filter_map(|release| decide_one(catalog, lookup, release, search, pushed, source))
+        .filter_map(|release| decide_one(catalog, lookup, release, search, pushed, source, &mut movies))
         .collect()
+}
+
+/// The movies a batch has mapped its releases to, one copy each: the
+/// decisions about one movie, and the releases an interactive search keeps
+/// for a later grab, all point at it instead of holding a copy apiece.
+#[derive(Default)]
+struct SharedMovies(HashMap<i64, Arc<Movie>>);
+
+impl SharedMovies {
+    /// The shared copy of a movie the mapping found. A movie that differs
+    /// from the copy kept under its id (the library changed during the
+    /// batch) gets a copy of its own, so no decision sees another's movie.
+    fn share(&mut self, movie: Movie) -> Arc<Movie> {
+        match self.0.get(&movie.id) {
+            Some(kept) if **kept == movie => Arc::clone(kept),
+            _ => {
+                let movie = Arc::new(movie);
+                self.0.insert(movie.id, Arc::clone(&movie));
+                movie
+            }
+        }
+    }
 }
 
 fn decide_one(
@@ -265,6 +289,7 @@ fn decide_one(
     search: Option<&MovieSearch>,
     pushed: bool,
     source: ReleaseSource,
+    movies: &mut SharedMovies,
 ) -> Option<MovieDecision> {
     let mut remote = RemoteMovie::new(release.clone());
     remote.release_source = source;
@@ -302,7 +327,7 @@ fn decide_one(
                     remote.movie_requested = false;
                 }
                 decision = Some(MovieDecision {
-                    remote: remote.clone(),
+                    remote,
                     rejections: vec![MovieRejection::permanent(
                         R::UnknownMovie,
                         if pushed {
@@ -314,12 +339,13 @@ fn decide_one(
                 });
             }
             Ok(Some((movie, match_type))) => {
+                let movie = movies.share(movie);
                 remote.match_type = match_type;
                 if let Some(search) = search {
                     remote.movie_requested = movie.id == search.movie.movie.id;
                 }
                 remote.languages = aggregate_languages(catalog, &remote, &movie);
-                remote.movie = Some(movie.clone());
+                remote.movie = Some(Arc::clone(&movie));
                 remote.custom_formats = remote_formats(catalog, &remote, release.size);
                 let profile = catalog.base.profile(movie.quality_profile_id);
                 remote.custom_format_score = profile
@@ -333,10 +359,7 @@ fn decide_one(
                         "Movie has no quality profile",
                     )],
                 };
-                decision = Some(MovieDecision {
-                    remote: remote.clone(),
-                    rejections,
-                });
+                decision = Some(MovieDecision { remote, rejections });
             }
         }
     }
@@ -409,26 +432,37 @@ fn run_specifications(
 /// `PrioritizeDecisionsForMovies`: within each movie, best first; decisions
 /// without a movie keep their order at the end.
 pub fn prioritize(catalog: &MovieCatalog, decisions: Vec<MovieDecision>) -> Vec<MovieDecision> {
-    let (with_movie, without): (Vec<MovieDecision>, Vec<MovieDecision>) =
-        decisions.into_iter().partition(|d| d.remote.movie.is_some());
-    let id = |d: &MovieDecision| d.remote.movie.as_ref().map(|m| m.id).unwrap_or(0);
-    // Group by movie id in order of first appearance, as `GroupBy` does.
-    let mut order: Vec<i64> = Vec::new();
-    for d in &with_movie {
-        if !order.contains(&id(d)) {
-            order.push(id(d));
+    // Each decision is tagged with its group: the movies in order of first
+    // appearance, as `GroupBy` does, and those without one last, in their
+    // order. A stable sort by group alone gives each group its decisions in
+    // the order they came, and each group is then sorted on its own as
+    // before, best first (`OrderByDescending` is stable: ties keep their
+    // order). Sorted in place, so the decisions move instead of being
+    // copied. Each group gets its own sort, not one sort by group then
+    // score: `compare` is not a total order (a torrent and a usenet
+    // release tie on peers and on age), and one sort over the whole batch
+    // could order a group otherwise.
+    let mut groups: HashMap<i64, usize> = HashMap::new();
+    let mut tagged: Vec<(usize, MovieDecision)> = decisions
+        .into_iter()
+        .map(|d| {
+            let group = match &d.remote.movie {
+                Some(movie) => {
+                    let next = groups.len();
+                    *groups.entry(movie.id).or_insert(next)
+                }
+                None => usize::MAX,
+            };
+            (group, d)
+        })
+        .collect();
+    tagged.sort_by_key(|(group, _)| *group);
+    for run in tagged.chunk_by_mut(|(a, _), (b, _)| a == b) {
+        if run[0].0 != usize::MAX {
+            run.sort_by(|(_, a), (_, b)| compare(catalog, b, a));
         }
     }
-    let mut out = Vec::new();
-    for movie_id in order {
-        let mut group: Vec<MovieDecision> =
-            with_movie.iter().filter(|d| id(d) == movie_id).cloned().collect();
-        // OrderByDescending is stable: ties keep their order.
-        group.sort_by(|a, b| compare(catalog, b, a));
-        out.extend(group);
-    }
-    out.extend(without);
-    out
+    tagged.into_iter().map(|(_, d)| d).collect()
 }
 
 type Comparer = fn(&MovieCatalog, &MovieDecision, &MovieDecision) -> Ordering;

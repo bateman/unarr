@@ -68,7 +68,7 @@ fn map_item(t: &TrackedMovieDownload, now: DateTime<Utc>) -> MovieQueueItem {
             "trackedDownload-{}-{}",
             t.download_client, t.item.download_id
         )),
-        movie: remote.and_then(|r| r.movie.clone()),
+        movie: remote.and_then(|r| r.movie.as_deref().cloned()),
         movie_by_id: t.movie_by_id,
         languages: remote
             .map(|r| r.languages.clone())

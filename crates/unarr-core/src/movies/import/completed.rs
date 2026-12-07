@@ -221,7 +221,7 @@ pub fn import(
     if !validate_path(t) {
         return events;
     }
-    let Some(movie) = t.remote.as_ref().and_then(|r| r.movie.clone()) else {
+    let Some(movie) = t.remote.as_ref().and_then(|r| r.movie.as_deref().cloned()) else {
         t.warn("Unable to parse download, automatic import is not possible.");
         set_import_blocked(db, t, &mut events);
         return events;

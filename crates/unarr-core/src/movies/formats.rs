@@ -175,7 +175,7 @@ mod tests {
             include_when_renaming: false,
             specifications: serde_json::json!([
                 {"type": "ReleaseTitleSpecification", "body": {"value": "remux", "negate": false, "required": true}}
-            ]),
+            ]).into(),
         };
         let mut file = MovieFile {
             id: 1,
