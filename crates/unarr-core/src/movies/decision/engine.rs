@@ -433,10 +433,15 @@ fn run_specifications(
 /// without a movie keep their order at the end.
 pub fn prioritize(catalog: &MovieCatalog, decisions: Vec<MovieDecision>) -> Vec<MovieDecision> {
     // Each decision is tagged with its group: the movies in order of first
-    // appearance, as `GroupBy` does, and those without one last. One stable
-    // sort, by group and then best first within it, gives what sorting each
-    // group on its own does (`OrderByDescending` is stable: ties keep their
-    // order), and moves the decisions instead of copying them.
+    // appearance, as `GroupBy` does, and those without one last, in their
+    // order. A stable sort by group alone gives each group its decisions in
+    // the order they came, and each group is then sorted on its own as
+    // before, best first (`OrderByDescending` is stable: ties keep their
+    // order). Sorted in place, so the decisions move instead of being
+    // copied. Each group gets its own sort, not one sort by group then
+    // score: `compare` is not a total order (a torrent and a usenet
+    // release tie on peers and on age), and one sort over the whole batch
+    // could order a group otherwise.
     let mut groups: HashMap<i64, usize> = HashMap::new();
     let mut tagged: Vec<(usize, MovieDecision)> = decisions
         .into_iter()
@@ -451,15 +456,12 @@ pub fn prioritize(catalog: &MovieCatalog, decisions: Vec<MovieDecision>) -> Vec<
             (group, d)
         })
         .collect();
-    tagged.sort_by(|(ga, a), (gb, b)| {
-        ga.cmp(gb).then_with(|| {
-            if *ga == usize::MAX {
-                Ordering::Equal
-            } else {
-                compare(catalog, b, a)
-            }
-        })
-    });
+    tagged.sort_by_key(|(group, _)| *group);
+    for run in tagged.chunk_by_mut(|(a, _), (b, _)| a == b) {
+        if run[0].0 != usize::MAX {
+            run.sort_by(|(_, a), (_, b)| compare(catalog, b, a));
+        }
+    }
     tagged.into_iter().map(|(_, d)| d).collect()
 }
 

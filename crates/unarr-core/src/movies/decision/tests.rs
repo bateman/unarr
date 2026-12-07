@@ -516,6 +516,76 @@ fn the_decisions_of_a_search_share_their_movie_and_formats() {
     assert_eq!(Arc::strong_count(&first), ranked.len() + 1);
 }
 
+/// A movie that changes between two releases of one batch (an RSS sync
+/// reads the library for each release) is not shared: the later release
+/// is judged against the movie as it is then.
+#[test]
+fn a_movie_that_changes_during_a_batch_is_not_shared() {
+    use std::cell::Cell;
+    use std::sync::Arc;
+
+    use super::library::MovieLookup;
+    use crate::movies::model::{Movie, MovieBlocklistEntry, MovieFile, MovieHistoryEntry};
+
+    /// The library, its movie's runtime one minute longer at each lookup.
+    struct Changing {
+        library: MemoryMovieLookup,
+        lookups: Cell<i64>,
+    }
+    impl MovieLookup for Changing {
+        fn find_by_titles(&self, titles: &[String]) -> Vec<LibraryMovie> {
+            self.lookups.set(self.lookups.get() + 1);
+            let mut found = self.library.find_by_titles(titles);
+            for m in &mut found {
+                m.movie.metadata.runtime += self.lookups.get();
+            }
+            found
+        }
+        fn find_by_imdb_id(&self, id: &str) -> Option<Movie> {
+            self.library.find_by_imdb_id(id)
+        }
+        fn find_by_tmdb_id(&self, id: i64) -> Option<Movie> {
+            self.library.find_by_tmdb_id(id)
+        }
+        fn movie_file(&self, id: i64) -> Option<MovieFile> {
+            self.library.movie_file(id)
+        }
+        fn history(&self, id: i64) -> Vec<MovieHistoryEntry> {
+            self.library.history(id)
+        }
+        fn blocklist(&self, id: i64) -> Vec<MovieBlocklistEntry> {
+            self.library.blocklist(id)
+        }
+        fn oldest_pending(&self, id: i64) -> Option<DateTime<Utc>> {
+            self.library.oldest_pending(id)
+        }
+        fn pending_movie_ids(&self) -> Vec<i64> {
+            self.library.pending_movie_ids()
+        }
+        fn free_space(&self, path: &str) -> Option<i64> {
+            self.library.free_space(path)
+        }
+    }
+
+    let lookup = Changing {
+        library: library(),
+        lookups: Cell::new(0),
+    };
+    let base = lookup.library.movies[0].movie.metadata.runtime;
+    let releases = [
+        release("The.Holdovers.2023.1080p.BluRay.x264-GRP", now()),
+        release("The.Holdovers.2023.720p.HDTV.x264-GRP", now()),
+    ];
+    let decisions = decide(&catalog(), &lookup, &releases, None, false);
+    let (first, second) = (
+        decisions[0].remote.movie.as_ref().unwrap(),
+        decisions[1].remote.movie.as_ref().unwrap(),
+    );
+    assert!(!Arc::ptr_eq(first, second));
+    assert_eq!(first.metadata.runtime, base + 1);
+    assert_eq!(second.metadata.runtime, base + 2);
+}
+
 /// What stands in the way of a release the profile would otherwise take:
 /// each rule's rejection, with the setting that brings it about.
 mod what_the_library_already_has {
@@ -901,4 +971,98 @@ mod what_the_library_already_has {
             d.rejections
         );
     }
+}
+
+/// `prioritize()` orders as the original's code ported first did, group by
+/// group, on batches of torrents and usenet releases for several movies
+/// where no delay profile applies. There `compare` is not a total order (a
+/// torrent and a usenet release tie on peers and on age), so one sort over
+/// the whole batch by group and score orders some groups otherwise. A batch
+/// that makes the sort panic must panic alike (`compare` is the original's;
+/// fixing it is another step).
+#[test]
+fn prioritize_sorts_each_movie_on_its_own() {
+    use std::sync::Arc;
+    fn old(catalog: &MovieCatalog, decisions: Vec<MovieDecision>) -> Vec<MovieDecision> {
+        let (with_movie, without): (Vec<MovieDecision>, Vec<MovieDecision>) =
+            decisions.into_iter().partition(|d| d.remote.movie.is_some());
+        let id = |d: &MovieDecision| d.remote.movie.as_ref().map(|m| m.id).unwrap_or(0);
+        let mut order: Vec<i64> = Vec::new();
+        for d in &with_movie {
+            if !order.contains(&id(d)) {
+                order.push(id(d));
+            }
+        }
+        let mut out = Vec::new();
+        for movie_id in order {
+            let mut group: Vec<MovieDecision> =
+                with_movie.iter().filter(|d| id(d) == movie_id).cloned().collect();
+            group.sort_by(|a, b| compare(catalog, b, a));
+            out.extend(group);
+        }
+        out.extend(without);
+        out
+    }
+    let mut catalog = catalog();
+    catalog.base.delay_profiles.clear();
+    let movies: Vec<Arc<_>> = (1..=3).map(|i| Arc::new(movie(i, "M", 2020))).collect();
+    let mut seed: u64 = 42;
+    let mut rnd = |n: u64| {
+        seed ^= seed << 13;
+        seed ^= seed >> 7;
+        seed ^= seed << 17;
+        seed % n
+    };
+    let (mut same, mut diff, mut panics_old, mut panics_new, mut mismatched_panic) = (0, 0, 0, 0, 0);
+    for _ in 0..300 {
+        let n = 20 + rnd(20) as usize;
+        let ds: Vec<MovieDecision> = (0..n)
+            .map(|i| {
+                let mut d = decision(&format!("r{i}"), BLURAY1080P, |_| {});
+                let r = &mut d.remote;
+                r.movie = if rnd(10) == 0 {
+                    None
+                } else {
+                    Some(movies[rnd(3) as usize].clone())
+                };
+                if rnd(2) == 0 {
+                    r.release.protocol = Protocol::Torrent;
+                    r.release.seeders = Some(10i64.pow(rnd(4) as u32));
+                    r.release.peers = Some(10i64.pow(rnd(3) as u32));
+                }
+                r.release.publish_date = now() - Duration::hours(rnd(24 * 30) as i64);
+                r.release.size = (1 + rnd(5) as i64) * 1024 * 1024 * 1024;
+                d
+            })
+            .collect();
+        let a = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| old(&catalog, ds.clone())));
+        let b = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| prioritize(&catalog, ds.clone())));
+        match (a, b) {
+            (Ok(a), Ok(b)) => {
+                if titles(&a) == titles(&b) {
+                    same += 1
+                } else {
+                    diff += 1
+                }
+            }
+            (Err(_), Err(_)) => {
+                panics_old += 1;
+                panics_new += 1
+            }
+            (Err(_), Ok(_)) => {
+                panics_old += 1;
+                mismatched_panic += 1
+            }
+            (Ok(_), Err(_)) => {
+                panics_new += 1;
+                mismatched_panic += 1
+            }
+        }
+    }
+    assert!(same > 0);
+    assert_eq!(
+        (diff, mismatched_panic),
+        (0, 0),
+        "{panics_old} and {panics_new} panics"
+    );
 }
