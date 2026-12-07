@@ -847,7 +847,8 @@ been 20 MB since 20 November 2026 (section 21.11).
 
 ## 10. Naming and distribution
 
-- Project: **Unarr**. The name collides with an unrelated C decompression
+- Project: **Unarr**. It reads as *un arr* ("one arr" in Italian) and
+  *un-arr*. The name collides with an unrelated C decompression
   library packaged as `unarr`/`libunarr` in most distributions, and with an
   unrelated commercial product at unarr.app. Accepted knowingly.
 - Binary: **`unarrd`**, to avoid clashing with the `unarr` executable shipped

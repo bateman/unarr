@@ -1,0 +1,63 @@
+# Roadmap
+
+Where Unarr stands and what comes next. The reasoning and every decision
+are in [docs/DESIGN.md](docs/DESIGN.md), section 8 for the phases.
+
+## Goals
+
+- **Drop-in**: same ports, same `/api/v3` and `/api/v1` surface, same API
+  keys, same SignalR feed the official UIs use.
+- **Import, don't migrate**: reads `sonarr.db`, `radarr.db`, `prowlarr.db`,
+  `lidarr.db` and `config.xml` as they are.
+- **Small**: one static binary, SQLite inside, tens of megabytes of RAM
+  for all the personalities.
+- **Familiar**: the look and feel of the original apps.
+
+## Where it stands, December 2026
+
+Sonarr and Radarr are complete, audited against the originals' source, and
+have run in place of them on the maintainer's home server since November
+2026, both in one process and one container
+([#10](https://github.com/bateman/unarr/issues/10)). Prowlarr is complete
+in the repository (phase 5, five milestones); its run in place of the
+original on the home server is still to do. No version is cut yet: the
+first will be a preview until the soak of #10 is over
+([#11](https://github.com/bateman/unarr/issues/11)).
+
+| Phase | What | Status | Work order |
+|---|---|---|---|
+| 1 | Sonarr, read-only: import, read endpoints, the UI, Bazarr | Done, November 2026 | [phase-1-sonarr.md](docs/phase-1-sonarr.md) |
+| 2 | Acquisition: parser, decisions, Newznab and Torznab, download clients, queue | Done, November 2026 | [phase-2-acquisition.md](docs/phase-2-acquisition.md) |
+| 3a | Import, rename, notify | Done, November 2026; run on the home server | [phase-3a-import.md](docs/phase-3a-import.md) |
+| 3b | Metadata, series management, settings writes, Recyclarr | Done, November 2026; run on the home server | [phase-3b-library.md](docs/phase-3b-library.md) |
+| 4 | Radarr, milestones 4a to 4d | Done, November 2026; run on the home server | [phase-4-radarr.md](docs/phase-4-radarr.md) |
+| 5 | Prowlarr, milestones 5a to 5e ([#12](https://github.com/bateman/unarr/issues/12)) | Done, December 2026; the home-server run left | [phase-5-prowlarr.md](docs/phase-5-prowlarr.md) |
+| 6 | Lidarr: MusicBrainz, per-track matching, fingerprints ([#13](https://github.com/bateman/unarr/issues/13)) | Not started: a map, then a work order | |
+
+## Next
+
+- **The daily driver** ([#10](https://github.com/bateman/unarr/issues/10)):
+  the soak on the home server, the targets missed and deferred, the open
+  audit rows.
+- **The first release** ([#11](https://github.com/bateman/unarr/issues/11)):
+  versions, upgrades and the way back, the release workflow, licences,
+  the repository made public, the documentation for a user.
+- **Following the originals** ([#9](https://github.com/bateman/unarr/issues/9)):
+  the versions Unarr answers as are pinned in `upstream/` and followed
+  release by release, one assessed pull request per personality.
+- **Lidarr**, phase 6 ([#13](https://github.com/bateman/unarr/issues/13)).
+- **Left out by decision** for Radarr, a map for later, not a plan:
+  [#49](https://github.com/bateman/unarr/issues/49).
+
+Not phases, and not decided: doing inside Unarr what Recyclarr and
+Cleanuparr do beside it today. To be weighed after the personalities.
+
+## Where to read more
+
+- [docs/DESIGN.md](docs/DESIGN.md): the reasoning and every decision.
+- [docs/audit/README.md](docs/audit/README.md): the audits against the
+  originals' source.
+- [docs/originals-comparison.md](docs/originals-comparison.md): RAM, CPU
+  and latency against the originals.
+- [docs/releasing.md](docs/releasing.md): how a version is cut.
+- [CHANGELOG.md](CHANGELOG.md): what each version promises.
