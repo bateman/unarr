@@ -10,7 +10,8 @@
 Unarr is one small binary that replaces Sonarr, Radarr and Prowlarr: the
 same APIs, the official web UIs and the same API keys, with your existing
 databases imported at first start, so the tools around them keep working
-unchanged. Lidarr is planned, not there yet.
+unchanged. Lidarr is planned, not there yet. The name reads as *un arr*
+("one arr" in Italian) and *un-arr*.
 
 It needs a fraction of the memory. At rest, Sonarr and Radarr took 522 MiB
 together and Unarr serving both 40 MiB (a library of 38 series and 193
