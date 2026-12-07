@@ -7,11 +7,12 @@ fixtures, confined to the mock, Prowlarr's sync into Sonarr and Radarr),
 with the mock (`scripts/mock-servarr.py`) answering from a scaled copy of
 the fixture tree: every Newznab and Torznab host of the Prowlarr fixture's
 indexers answers its own ``--per-feed`` synthesised releases to the RSS feed and
-``--per-search`` to the searches of one Radarr movie, the Cardigann sites
+``--per-search`` to the searches of one Radarr movie and of one Sonarr
+episode, the Cardigann sites
 and Knaben their fixture pages. No tracker or indexer is contacted, no real key is used.
 
-Four scenarios, each on a fresh process (settled ``--settle`` seconds), in
-the order A B C D .. D C B A for ``--repeat`` rounds:
+Six scenarios, each on a fresh process (settled ``--settle`` seconds), in
+the order A B C .. C B A for ``--repeat`` rounds:
 
 - ``rss``: Sonarr's `RssSync` command, to its end;
 - ``rss-prowlarr``: the requests that command sent to Prowlarr (captured
@@ -19,7 +20,10 @@ the order A B C D .. D C B A for ``--repeat`` rounds:
   its parsing and the feeds it serves, without Sonarr;
 - ``search``: Radarr's interactive search of the movie
   (`GET /api/v3/release?movieId=`);
-- ``search-prowlarr``: the requests that search sent to Prowlarr, likewise.
+- ``search-prowlarr``: the requests that search sent to Prowlarr, likewise;
+- ``episode-search``: Sonarr's interactive search of the episode
+  (`GET /api/v3/release?episodeId=`);
+- ``episode-search-prowlarr``: the requests that search sent to Prowlarr.
 
 Per run: RSS and anonymous memory before (`/proc/<pid>/smaps_rollup`); the
 peak RSS (`VmHWM` of `/proc/<pid>/status`, reset through `clear_refs`
@@ -63,7 +67,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / ".cache/memory-peak"
 MIB = 1 << 20
-SCENARIOS = ("rss", "rss-prowlarr", "search", "search-prowlarr")
+SCENARIOS = ("rss", "rss-prowlarr", "search", "search-prowlarr", "episode-search", "episode-search-prowlarr")
 
 spec = importlib.util.spec_from_file_location("compare_prowlarr", Path(__file__).with_name("compare-prowlarr.py"))
 cp = importlib.util.module_from_spec(spec)
@@ -128,12 +132,15 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
-def scaled_fixtures(dest: Path, per_feed: int, per_search: int, movie: tuple[int, str, str, int]) -> None:
+def scaled_fixtures(dest: Path, per_feed: int, per_search: int, movie: tuple[int, str, str, int],
+                    episode: tuple[int, str, int, int] | None = None) -> None:
     """`tests/fixtures` linked into `dest`, with `indexers/hosts/<host>/`
     for every Newznab and Torznab host of the mock: `rss.xml` with
     `per_feed` TV releases of many series, the searches of `movie` (by id
-    and by title) with `per_search` releases of its title, each host's
-    releases its own (Radarr drops a guid it has seen)."""
+    and by title) with `per_search` releases of its title, those of
+    `episode` (TVDB id, series title, season, number; by id and by title)
+    with `per_search` releases of it, each host's releases its own (Radarr
+    drops a guid it has seen)."""
     src = REPO / "tests/fixtures"
     shutil.rmtree(dest, ignore_errors=True)
     dest.mkdir(parents=True)
@@ -166,6 +173,16 @@ def scaled_fixtures(dest: Path, per_feed: int, per_search: int, movie: tuple[int
         for name in (f"movie-tmdbid{tmdb}.xml", f"movie-imdbid{imdb}.xml", f"movie-imdbid{imdb.removeprefix('tt')}.xml",
                      f"search-{slug(title)}.xml", f"search-{slug(f'{title} {year}')}.xml"):
             (d / name).write_text(body)
+        if episode:
+            tvdb, show, season, number = episode
+            show_dotted = re.sub(r"[^A-Za-z0-9]+", ".", show).strip(".")
+            eps = []
+            for n in range(per_search):
+                name = f"{show_dotted}.S{season:02d}E{number:02d}.{rng.choice(QUALITIES)}-{rng.choice(GROUPS)}"
+                eps.append(item(kind, name, n, now - timedelta(hours=n), [5000, rng.choice([5030, 5040, 5045])], rng))
+            body = feed(kind, eps)
+            for name in (f"tvsearch-tvdbid{tvdb}-S{season}E{number}.xml", f"search-{slug(show)}-S{season}E{number}.xml"):
+                (d / name).write_text(body)
 
 
 def mock_module():
@@ -340,6 +357,11 @@ def run_search(movie_id: int) -> dict:
     return {"releases": len(found), "rejected": sum(1 for r in found if r.get("rejected"))}
 
 
+def run_episode_search(episode_id: int) -> dict:
+    found = cp.call("sonarr", f"/release?episodeId={episode_id}")
+    return {"releases": len(found), "rejected": sum(1 for r in found if r.get("rejected"))}
+
+
 def replay(requests: list[str]) -> dict:
     """Prowlarr's feed requests, all at once, as Sonarr and Radarr send them."""
 
@@ -431,7 +453,8 @@ def report(res: dict) -> str:
     out = [f"Unarr `{res['build']}`, {res['binary']}; {res['per_feed']} releases per RSS feed and {res['per_search']} per search answer of the mock; "
            f"median of {res['repeat']} runs, fresh process each, MiB.\n", "\n".join(rows), ""]
     rise = {n: med(r, lambda x: x["peak_rss"] - x["before"]["rss"]) for n, r in res["runs"].items() if r}
-    for full, side, app in (("rss", "rss-prowlarr", "Sonarr"), ("search", "search-prowlarr", "Radarr")):
+    for full, side, app in (("rss", "rss-prowlarr", "Sonarr"), ("search", "search-prowlarr", "Radarr"),
+                            ("episode-search", "episode-search-prowlarr", "Sonarr")):
         if full in rise and side in rise:
             out.append(f"- `{full}`: Prowlarr (fetch, parse, serve the feeds) {rise[side]:.1f} MiB of the "
                        f"{rise[full]:.1f} MiB rise; {app} (fetch the feeds, parse, decide) {rise[full] - rise[side]:.1f} MiB on top.")
@@ -469,9 +492,17 @@ def main():
             "JOIN MovieMetadata mm ON mm.Id = m.MovieMetadataId WHERE m.Monitored = 1 AND mm.ImdbId != '' ORDER BY m.Id")
         if re.fullmatch(r"[A-Za-z0-9 ]+", r[1]))
     c.close()
+    c = sqlite3.connect(REPO / "tests/fixtures/sonarr/sonarr.db")
+    episode_id, show, tvdb, season, number = next(
+        r for r in c.execute(
+            "SELECT e.Id, s.Title, s.TvdbId, e.SeasonNumber, e.EpisodeNumber FROM Series s "
+            "JOIN Episodes e ON e.SeriesId = s.Id WHERE s.Monitored = 1 AND s.SeriesType = 0 AND e.SeasonNumber > 0 "
+            "ORDER BY s.Id, e.SeasonNumber, e.EpisodeNumber")
+        if re.fullmatch(r"[A-Za-z0-9 ]+", r[1]))
+    c.close()
     log(f"scaled fixtures: {a.per_feed} releases an RSS feed, {a.per_search} a search answer; "
-        f"the search: {title} (movie {movie_id})")
-    scaled_fixtures(out / "fixtures", a.per_feed, a.per_search, (tmdb, imdb, title, year))
+        f"the searches: {title} (movie {movie_id}), {show} S{season:02d}E{number:02d} (episode {episode_id})")
+    scaled_fixtures(out / "fixtures", a.per_feed, a.per_search, (tmdb, imdb, title, year), (tvdb, show, season, number))
 
     cert, key = out / "mock-tls.crt", out / "mock-tls.key"
     if not cert.is_file():
@@ -495,21 +526,29 @@ def main():
             mark = lines(mock_log)
             first_search = run_search(movie_id)
             search_requests = captured(mock_log, mark)
+            mark = lines(mock_log)
+            first_episode = run_episode_search(episode_id)
+            episode_requests = captured(mock_log, mark)
         finally:
             unarr.stop()
         log(f"capture: RSS sync {first_rss}, {len(rss_requests)} requests to Prowlarr; "
-            f"search {first_search}, {len(search_requests)} requests")
+            f"search {first_search}, {len(search_requests)} requests; "
+            f"episode search {first_episode}, {len(episode_requests)} requests")
         # Without the requests the replay sends nothing, and the whole rise
         # would be put on Sonarr or Radarr.
         if first_rss["status"] != "completed" or not first_rss["releases"] or not rss_requests:
             raise SystemExit(f"the RSS sync found nothing to replay: {first_rss}, {len(rss_requests)} requests")
         if not first_search["releases"] or not search_requests:
             raise SystemExit(f"the search found nothing to replay: {first_search}, {len(search_requests)} requests")
+        if not first_episode["releases"] or not episode_requests:
+            raise SystemExit(f"the episode search found nothing to replay: {first_episode}, {len(episode_requests)} requests")
         work = {
             "rss": run_rss,
             "rss-prowlarr": lambda: replay(rss_requests),
             "search": lambda: run_search(movie_id),
             "search-prowlarr": lambda: replay(search_requests),
+            "episode-search": lambda: run_episode_search(episode_id),
+            "episode-search-prowlarr": lambda: replay(episode_requests),
         }
         runs = {n: [] for n in only}
         for r in range(a.repeat):
@@ -528,8 +567,11 @@ def main():
     res = {
         "build": build, "binary": str(a.unarrd.resolve().relative_to(REPO) if a.unarrd.resolve().is_relative_to(REPO) else a.unarrd),
         "per_feed": a.per_feed, "per_search": a.per_search, "repeat": a.repeat, "after": a.after, "sync": sync,
-        "movie": {"id": movie_id, "title": title}, "capture": {"rss": first_rss, "search": first_search,
-                                                              "rss_requests": rss_requests, "search_requests": search_requests},
+        "movie": {"id": movie_id, "title": title},
+        "episode": {"id": episode_id, "series": show, "season": season, "number": number},
+        "capture": {"rss": first_rss, "search": first_search, "episode_search": first_episode,
+                    "rss_requests": rss_requests, "search_requests": search_requests,
+                    "episode_requests": episode_requests},
         "runs": runs,
     }
     (out / "results.json").write_text(json.dumps(res, indent=1))

@@ -128,7 +128,7 @@ fn acceptable_size(method: &str, cases: &[Value], out: &mut Outcome) -> bool {
             ..Default::default()
         });
         remote.parsed = Some(parsed_with(quality(1, 2)));
-        remote.series = Some(s.clone());
+        remote.series = Some(std::sync::Arc::new(s.clone()));
         let episode_runtime = if method == "single_episode" { runtime } else { 30 };
         remote.episodes = (1..=episodes_in_release)
             .map(|n| {
@@ -177,7 +177,7 @@ fn quality_allowed(method: &str, cases: &[Value], out: &mut Outcome) -> bool {
         let s = series(1, "Series", 1);
         let mut remote = RemoteEpisode::new(ReleaseInfo::default());
         remote.parsed = Some(parsed_with(quality(q, 2)));
-        remote.series = Some(s.clone());
+        remote.series = Some(std::sync::Arc::new(s.clone()));
         let ctx = Context {
             catalog: &catalog,
             lookup: &lookup,
@@ -218,7 +218,7 @@ fn raw_disk(method: &str, cases: &[Value], out: &mut Outcome) -> bool {
             ..Default::default()
         });
         remote.parsed = Some(ParsedEpisodeInfo::default());
-        remote.series = Some(s.clone());
+        remote.series = Some(std::sync::Arc::new(s.clone()));
         let ctx = Context {
             catalog: &catalog,
             lookup: &lookup,
@@ -274,7 +274,7 @@ fn release_restrictions(method: &str, cases: &[Value], out: &mut Outcome) -> boo
             ..Default::default()
         });
         remote.parsed = Some(ParsedEpisodeInfo::default());
-        remote.series = Some(s.clone());
+        remote.series = Some(std::sync::Arc::new(s.clone()));
         let ctx = Context {
             catalog: &catalog,
             lookup: &lookup,
@@ -333,7 +333,7 @@ fn torrent_seeding(method: &str, cases: &[Value], out: &mut Outcome) -> bool {
             ..Default::default()
         });
         remote.parsed = Some(ParsedEpisodeInfo::default());
-        remote.series = Some(s.clone());
+        remote.series = Some(std::sync::Arc::new(s.clone()));
         let ctx = Context {
             catalog: &catalog,
             lookup: &lookup,
@@ -397,7 +397,7 @@ fn season_pack_only(method: &str, cases: &[Value], out: &mut Outcome) -> bool {
         let mut parsed = parsed_with(quality(1, 2));
         parsed.full_season = full_season;
         remote.parsed = Some(parsed);
-        remote.series = Some(s.clone());
+        remote.series = Some(std::sync::Arc::new(s.clone()));
         remote.episodes = match chosen {
             Some(n) => episodes
                 .iter()

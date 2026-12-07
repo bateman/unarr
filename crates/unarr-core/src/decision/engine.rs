@@ -1,6 +1,8 @@
 //! `DownloadDecisionMaker` and `DownloadDecisionPriorizationService`.
 
 use std::cmp::Ordering;
+use std::collections::HashMap;
+use std::sync::Arc;
 
 use chrono::{DateTime, Utc};
 
@@ -11,7 +13,7 @@ use crate::decision::{
     SearchCriteria, SeedConfiguration,
 };
 use crate::indexers::rss::ReleaseInfo;
-use crate::model::{Protocol, SeriesType};
+use crate::model::{Protocol, Series, SeriesType};
 use crate::parser;
 use crate::profile;
 
@@ -45,6 +47,7 @@ pub fn decide(
     }
     let total = releases.len();
     let mut decisions = Vec::with_capacity(total);
+    let mut series = SharedSeries::default();
     for (i, report) in releases.into_iter().enumerate() {
         tracing::trace!(n = i + 1, total, "processing release");
         tracing::debug!(
@@ -52,7 +55,7 @@ pub fn decide(
             indexer = report.indexer,
             "processing release"
         );
-        let mut decision = decide_one(&ctx, report, search);
+        let mut decision = decide_one(&ctx, report, search, &mut series);
         decision.remote.release_source = match input {
             DecisionInput::Push => ReleaseSource::ReleasePush,
             DecisionInput::Rss => ReleaseSource::Rss,
@@ -81,8 +84,34 @@ pub fn decide(
     decisions
 }
 
-fn decide_one(ctx: &Context<'_>, report: ReleaseInfo, search: Option<&SearchCriteria>) -> Decision {
-    match try_decide(ctx, report.clone(), search) {
+/// The series a batch has mapped its releases to, one copy each: the
+/// decisions about one series, and the releases an interactive search keeps
+/// for a later grab, all point at it instead of holding a copy apiece.
+#[derive(Default)]
+struct SharedSeries(HashMap<i64, Arc<Series>>);
+
+impl SharedSeries {
+    /// The shared copy of a series the mapping found. A series that differs
+    /// from the copy kept under its id (the library changed during the
+    /// batch) gets a copy of its own, so no decision sees another's series.
+    fn share(&mut self, series: Arc<Series>) -> Arc<Series> {
+        match self.0.get(&series.id) {
+            Some(kept) if Arc::ptr_eq(kept, &series) || **kept == *series => Arc::clone(kept),
+            _ => {
+                self.0.insert(series.id, Arc::clone(&series));
+                series
+            }
+        }
+    }
+}
+
+fn decide_one(
+    ctx: &Context<'_>,
+    report: ReleaseInfo,
+    search: Option<&SearchCriteria>,
+    series: &mut SharedSeries,
+) -> Decision {
+    match try_decide(ctx, report.clone(), search, series) {
         Ok(Some(decision)) => decision,
         Ok(None) => {
             // Unparsable and no search: the originals yield nothing, but a
@@ -114,6 +143,7 @@ fn try_decide(
     ctx: &Context<'_>,
     report: ReleaseInfo,
     search: Option<&SearchCriteria>,
+    shared: &mut SharedSeries,
 ) -> Result<Option<Decision>, mapping::MappingError> {
     let today = ctx.now.date_naive();
     let mut parsed = parser::parse_title_at(&report.title, today);
@@ -134,6 +164,7 @@ fn try_decide(
     let mut decision: Option<Decision> = None;
     if let Some(p) = parsed.as_ref().filter(|p| !p.series_title.trim().is_empty()) {
         let mut remote = mapping::map(ctx.lookup, report.clone(), p.clone(), search)?;
+        remote.series = remote.series.take().map(|s| shared.share(s));
         if remote.series.is_none() {
             let matching =
                 scene::find_tvdb_id(ctx.lookup, &p.series_title, &p.release_title, p.season_number)?;
@@ -386,36 +417,37 @@ fn decision_for(ctx: &Context<'_>, remote: RemoteEpisode, search: Option<&Search
 /// `PrioritizeDecisions`: within each series, best first; decisions without
 /// a series keep their order at the end.
 pub fn prioritize(catalog: &Catalog, now: DateTime<Utc>, decisions: Vec<Decision>) -> Vec<Decision> {
-    let mut with_series: Vec<Decision> = Vec::new();
-    let mut without: Vec<Decision> = Vec::new();
-    for d in decisions {
-        if d.remote.series.is_some() {
-            with_series.push(d);
-        } else {
-            without.push(d);
+    // Each decision is tagged with its group: the series in order of first
+    // appearance, as `GroupBy` does, and those without one last, in their
+    // order. A stable sort by group alone gives each group its decisions in
+    // the order they came, and each group is then sorted on its own as
+    // before, best first (`OrderByDescending` is stable: ties keep their
+    // order). Sorted in place, so the decisions move instead of being
+    // copied. Each group gets its own sort, not one sort by group then
+    // score: `compare` is not a total order (a torrent and a usenet
+    // release tie on peers and on age), and one sort over the whole batch
+    // could order a group otherwise.
+    let mut groups: HashMap<i64, usize> = HashMap::new();
+    let mut tagged: Vec<(usize, Decision)> = decisions
+        .into_iter()
+        .map(|d| {
+            let group = match &d.remote.series {
+                Some(series) => {
+                    let next = groups.len();
+                    *groups.entry(series.id).or_insert(next)
+                }
+                None => usize::MAX,
+            };
+            (group, d)
+        })
+        .collect();
+    tagged.sort_by_key(|(group, _)| *group);
+    for run in tagged.chunk_by_mut(|(a, _), (b, _)| a == b) {
+        if run[0].0 != usize::MAX {
+            run.sort_by(|(_, a), (_, b)| compare(catalog, now, b, a));
         }
     }
-    // Group by series id in order of first appearance, as `GroupBy` does.
-    let mut order: Vec<i64> = Vec::new();
-    for d in &with_series {
-        let id = d.remote.series.as_ref().unwrap().id;
-        if !order.contains(&id) {
-            order.push(id);
-        }
-    }
-    let mut out = Vec::new();
-    for id in order {
-        let mut group: Vec<Decision> = with_series
-            .iter()
-            .filter(|d| d.remote.series.as_ref().unwrap().id == id)
-            .cloned()
-            .collect();
-        // OrderByDescending is stable: ties keep their order.
-        group.sort_by(|a, b| compare(catalog, now, b, a));
-        out.extend(group);
-    }
-    out.extend(without);
-    out
+    tagged.into_iter().map(|(_, d)| d).collect()
 }
 
 type Comparer = fn(&Catalog, DateTime<Utc>, &Decision, &Decision) -> Ordering;
@@ -566,4 +598,312 @@ fn compare_size(catalog: &Catalog, _now: DateTime<Utc>, x: &Decision, y: &Decisi
         }
     };
     key(x).cmp(&key(y))
+}
+
+#[cfg(test)]
+mod tests {
+    use std::cell::Cell;
+
+    use chrono::Duration;
+
+    use super::*;
+    use crate::decision::testing::{default_profile, episode, series, MemoryLookup};
+    use crate::model::{BlocklistEntry, Episode, EpisodeFile, HistoryEntry, QualityProfile, SceneMapping};
+
+    fn now() -> DateTime<Utc> {
+        DateTime::parse_from_rfc3339("2024-03-01T12:00:00Z")
+            .unwrap()
+            .with_timezone(&Utc)
+    }
+
+    fn profile() -> QualityProfile {
+        default_profile(&[], 0, true)
+    }
+
+    fn catalog() -> Catalog {
+        Catalog {
+            now: now(),
+            profiles: vec![profile()],
+            ..Default::default()
+        }
+    }
+
+    fn library() -> MemoryLookup {
+        MemoryLookup {
+            series: vec![series(1, "The Show", 1), series(2, "Other Show", 1)],
+            episodes: (1..=4)
+                .map(|n| episode(n, 1, 1, n))
+                .chain((1..=4).map(|n| episode(10 + n, 2, 1, n)))
+                .collect(),
+            ..Default::default()
+        }
+    }
+
+    fn release(title: &str) -> ReleaseInfo {
+        ReleaseInfo {
+            guid: title.into(),
+            title: title.into(),
+            size: 1024 * 1024 * 1024,
+            indexer_id: 1,
+            indexer: "Indexer".into(),
+            protocol: Protocol::Usenet,
+            publish_date: now() - Duration::hours(2),
+            ..Default::default()
+        }
+    }
+
+    fn titles(ds: &[Decision]) -> Vec<String> {
+        ds.iter().map(|d| d.remote.release.title.clone()).collect()
+    }
+
+    /// A batch of many releases keeps one copy of each series, however
+    /// many releases point at it, and the ranking moves the decisions
+    /// instead of copying them: a copy apiece is what an RSS sync of 1,100
+    /// releases and an interactive search kept in memory.
+    #[test]
+    fn the_decisions_of_a_batch_share_their_series() {
+        let lookup = library();
+        let releases: Vec<ReleaseInfo> = [
+            "The.Show.S01E01.720p.HDTV.x264-GRP",
+            "The.Show.S01E01.1080p.WEB-DL.x264-GRP",
+            "Other.Show.S01E02.720p.HDTV.x264-GRP",
+            "The.Show.S01E02.1080p.BluRay.x264-GRP",
+            "Unknown.Thing.S01E01.720p.HDTV.x264-GRP",
+            "Other.Show.S01E03.1080p.WEB-DL.x264-GRP",
+        ]
+        .iter()
+        .map(|t| release(t))
+        .collect();
+        let decisions = decide(&catalog(), &lookup, now(), releases, DecisionInput::Rss);
+        let of = |id: i64| -> Vec<&Arc<Series>> {
+            decisions
+                .iter()
+                .filter_map(|d| d.remote.series.as_ref())
+                .filter(|s| s.id == id)
+                .collect()
+        };
+        let (one, two) = (of(1), of(2));
+        assert_eq!((one.len(), two.len()), (3, 2));
+        assert!(one.iter().all(|s| Arc::ptr_eq(s, one[0])));
+        assert!(two.iter().all(|s| Arc::ptr_eq(s, two[0])));
+        let (one, two) = (Arc::clone(one[0]), Arc::clone(two[0]));
+        // The decisions and this test's handle, nothing else.
+        assert_eq!(Arc::strong_count(&one), 3 + 1);
+        assert_eq!(Arc::strong_count(&two), 2 + 1);
+
+        let buffers = |ds: &[Decision]| {
+            let mut b: Vec<_> = ds.iter().map(|d| d.remote.release.title.as_ptr()).collect();
+            b.sort();
+            b
+        };
+        let before = buffers(&decisions);
+        let ranked = prioritize(&catalog(), now(), decisions);
+        assert_eq!(buffers(&ranked), before, "prioritize copied the decisions");
+        assert_eq!(Arc::strong_count(&one), 3 + 1);
+        assert_eq!(Arc::strong_count(&two), 2 + 1);
+        assert_eq!(
+            titles(&ranked),
+            [
+                "The.Show.S01E02.1080p.BluRay.x264-GRP",
+                "The.Show.S01E01.1080p.WEB-DL.x264-GRP",
+                "The.Show.S01E01.720p.HDTV.x264-GRP",
+                "Other.Show.S01E03.1080p.WEB-DL.x264-GRP",
+                "Other.Show.S01E02.720p.HDTV.x264-GRP",
+                "Unknown.Thing.S01E01.720p.HDTV.x264-GRP",
+            ]
+        );
+    }
+
+    /// The library, its series' runtime one minute longer at each lookup
+    /// by title: a series that changes between two releases of a batch.
+    struct Changing {
+        library: MemoryLookup,
+        lookups: Cell<i64>,
+    }
+
+    impl Lookup for Changing {
+        fn series_by_id(&self, id: i64) -> Option<Series> {
+            self.library.series_by_id(id)
+        }
+        fn series_by_clean_title(&self, clean_title: &str) -> Vec<Series> {
+            self.lookups.set(self.lookups.get() + 1);
+            let mut found = self.library.series_by_clean_title(clean_title);
+            for s in &mut found {
+                s.runtime += self.lookups.get();
+            }
+            found
+        }
+        fn series_by_clean_title_and_year(&self, clean_title: &str, year: i64) -> Vec<Series> {
+            self.library.series_by_clean_title_and_year(clean_title, year)
+        }
+        fn series_inexact(&self, clean_title: &str) -> Vec<Series> {
+            self.library.series_inexact(clean_title)
+        }
+        fn series_by_tvdb_id(&self, tvdb_id: i64) -> Option<Series> {
+            self.library.series_by_tvdb_id(tvdb_id)
+        }
+        fn series_by_tv_rage_id(&self, tv_rage_id: i64) -> Option<Series> {
+            self.library.series_by_tv_rage_id(tv_rage_id)
+        }
+        fn series_by_imdb_id(&self, imdb_id: &str) -> Option<Series> {
+            self.library.series_by_imdb_id(imdb_id)
+        }
+        fn episodes_by_season(&self, series_id: i64, season: i64) -> Vec<Episode> {
+            self.library.episodes_by_season(series_id, season)
+        }
+        fn episodes_by_scene_season(&self, series_id: i64, scene_season: i64) -> Vec<Episode> {
+            self.library.episodes_by_scene_season(series_id, scene_season)
+        }
+        fn episode_by_number(&self, series_id: i64, season: i64, number: i64) -> Option<Episode> {
+            self.library.episode_by_number(series_id, season, number)
+        }
+        fn episode_by_absolute(&self, series_id: i64, absolute: i64) -> Option<Episode> {
+            self.library.episode_by_absolute(series_id, absolute)
+        }
+        fn episodes_by_scene_numbering(
+            &self,
+            series_id: i64,
+            scene_season: i64,
+            scene_episode: i64,
+        ) -> Vec<Episode> {
+            self.library
+                .episodes_by_scene_numbering(series_id, scene_season, scene_episode)
+        }
+        fn episodes_by_scene_absolute(&self, series_id: i64, scene_absolute: i64) -> Vec<Episode> {
+            self.library.episodes_by_scene_absolute(series_id, scene_absolute)
+        }
+        fn episodes_by_air_date(&self, series_id: i64, air_date: &str) -> Vec<Episode> {
+            self.library.episodes_by_air_date(series_id, air_date)
+        }
+        fn episodes_by_file(&self, file_id: i64) -> Vec<Episode> {
+            self.library.episodes_by_file(file_id)
+        }
+        fn episode_file(&self, id: i64) -> Option<EpisodeFile> {
+            self.library.episode_file(id)
+        }
+        fn scene_mappings_by_parse_term(&self, parse_term: &str) -> Vec<SceneMapping> {
+            self.library.scene_mappings_by_parse_term(parse_term)
+        }
+        fn history_for_episode(&self, episode_id: i64) -> Vec<HistoryEntry> {
+            self.library.history_for_episode(episode_id)
+        }
+        fn blocklist_for_series(&self, series_id: i64) -> Vec<BlocklistEntry> {
+            self.library.blocklist_for_series(series_id)
+        }
+        fn free_space(&self, path: &str) -> Option<i64> {
+            self.library.free_space(path)
+        }
+        fn file_exists(&self, path: &str) -> bool {
+            self.library.file_exists(path)
+        }
+    }
+
+    /// A series that changes between two releases of one batch is not
+    /// shared: the later release is judged against the series as it is
+    /// then.
+    #[test]
+    fn a_series_that_changes_during_a_batch_is_not_shared() {
+        let lookup = Changing {
+            library: library(),
+            lookups: Cell::new(0),
+        };
+        let base = lookup.library.series[0].runtime;
+        let releases = vec![
+            release("The.Show.S01E01.1080p.BluRay.x264-GRP"),
+            release("The.Show.S01E02.720p.HDTV.x264-GRP"),
+        ];
+        let decisions = decide(&catalog(), &lookup, now(), releases, DecisionInput::Rss);
+        let (first, second) = (
+            decisions[0].remote.series.as_ref().expect("mapped"),
+            decisions[1].remote.series.as_ref().expect("mapped"),
+        );
+        assert!(!Arc::ptr_eq(first, second));
+        assert_eq!(first.runtime, base + 1);
+        assert_eq!(second.runtime, base + 2);
+    }
+
+    /// `prioritize()` orders as the code first ported did, series by
+    /// series, on batches of torrents and usenet releases for several
+    /// series where no delay profile applies. There `compare` is not a
+    /// total order (a torrent and a usenet release tie on peers and on
+    /// age), so one sort over the whole batch by group and score would
+    /// order some groups otherwise. A batch that makes the sort panic must
+    /// panic alike (`compare` is the original's).
+    #[test]
+    fn prioritize_sorts_each_series_on_its_own() {
+        fn old(catalog: &Catalog, now: DateTime<Utc>, decisions: Vec<Decision>) -> Vec<Decision> {
+            let mut with_series: Vec<Decision> = Vec::new();
+            let mut without: Vec<Decision> = Vec::new();
+            for d in decisions {
+                if d.remote.series.is_some() {
+                    with_series.push(d);
+                } else {
+                    without.push(d);
+                }
+            }
+            let mut order: Vec<i64> = Vec::new();
+            for d in &with_series {
+                let id = d.remote.series.as_ref().unwrap().id;
+                if !order.contains(&id) {
+                    order.push(id);
+                }
+            }
+            let mut out = Vec::new();
+            for id in order {
+                let mut group: Vec<Decision> = with_series
+                    .iter()
+                    .filter(|d| d.remote.series.as_ref().unwrap().id == id)
+                    .cloned()
+                    .collect();
+                group.sort_by(|a, b| compare(catalog, now, b, a));
+                out.extend(group);
+            }
+            out.extend(without);
+            out
+        }
+        let catalog = catalog();
+        let all: Vec<Arc<Series>> = (1..=3).map(|i| Arc::new(series(i, "S", 1))).collect();
+        let mut seed: u64 = 42;
+        let mut rnd = |n: u64| {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            seed % n
+        };
+        let (mut same, mut diff, mut panics, mut mismatched_panic) = (0, 0, 0, 0);
+        for _ in 0..300 {
+            let n = 20 + rnd(20) as usize;
+            let ds: Vec<Decision> = (0..n)
+                .map(|i| {
+                    let mut r = RemoteEpisode::new(release(&format!("r{i}")));
+                    r.series = (rnd(10) != 0).then(|| all[rnd(3) as usize].clone());
+                    r.episodes = vec![episode(1 + rnd(3) as i64, 1, 1, 1 + rnd(3) as i64)];
+                    if rnd(2) == 0 {
+                        r.release.protocol = Protocol::Torrent;
+                        r.release.seeders = Some(10i64.pow(rnd(4) as u32));
+                        r.release.peers = Some(10i64.pow(rnd(3) as u32));
+                    }
+                    r.release.publish_date = now() - Duration::hours(rnd(24 * 30) as i64);
+                    r.release.size = (1 + rnd(5) as i64) * 1024 * 1024 * 1024;
+                    Decision {
+                        remote: r,
+                        rejections: Vec::new(),
+                    }
+                })
+                .collect();
+            let a =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| old(&catalog, now(), ds.clone())));
+            let b = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                prioritize(&catalog, now(), ds.clone())
+            }));
+            match (a, b) {
+                (Ok(a), Ok(b)) if titles(&a) == titles(&b) => same += 1,
+                (Ok(_), Ok(_)) => diff += 1,
+                (Err(_), Err(_)) => panics += 1,
+                _ => mismatched_panic += 1,
+            }
+        }
+        assert!(same > 0);
+        assert_eq!((diff, mismatched_panic), (0, 0), "{panics} panics alike");
+    }
 }

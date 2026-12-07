@@ -1,5 +1,7 @@
 //! `ParsingService`: from a parsed title to the series and episodes it names.
 
+use std::sync::Arc;
+
 use crate::decision::lookup::Lookup;
 use crate::decision::scene::{self, AmbiguousMapping};
 use crate::decision::{RemoteEpisode, SearchCriteria, SeriesMatchType};
@@ -153,7 +155,7 @@ pub fn map_to_series(
     lookup: &dyn Lookup,
     release: ReleaseInfo,
     parsed: ParsedEpisodeInfo,
-    series: Series,
+    series: Arc<Series>,
 ) -> Result<RemoteEpisode, MappingError> {
     map_inner(lookup, release, parsed, Some(series), None)
 }
@@ -162,7 +164,7 @@ fn map_inner(
     lookup: &dyn Lookup,
     release: ReleaseInfo,
     parsed: ParsedEpisodeInfo,
-    series: Option<Series>,
+    series: Option<Arc<Series>>,
     search: Option<&SearchCriteria>,
 ) -> Result<RemoteEpisode, MappingError> {
     let scene_mapping = scene::find_scene_mapping(
@@ -206,7 +208,7 @@ fn map_inner(
             scene_mapping.as_ref(),
             search,
         )? {
-            series = Some(found);
+            series = Some(Arc::new(found));
             remote.series_match_type = match_type;
         }
     }
@@ -262,7 +264,7 @@ pub fn get_episodes(
             lookup,
             ReleaseInfo::default(),
             parsed.clone(),
-            Some(series.clone()),
+            Some(Arc::new(series.clone())),
             search,
         )?;
         return Ok(remote.episodes);

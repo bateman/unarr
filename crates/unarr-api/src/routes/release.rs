@@ -66,7 +66,7 @@ pub async fn list(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<Vec
             Ok(decision::prioritize(&catalog, now, decisions))
         })
         .await?;
-    Ok(Json(map_decisions(&state, &prioritized, now)))
+    Ok(Json(map_decisions(&state, prioritized, now)))
 }
 
 fn search_error(e: SearchError, context: &str) -> ApiError {
@@ -169,7 +169,7 @@ async fn resolve_grab_target(
                 ))
             })
             .await?;
-        remote.series = series;
+        remote.series = series.map(std::sync::Arc::new);
         remote.episodes = episodes;
         let quality = &body["quality"];
         let mut parsed = remote.parsed.clone().unwrap_or_default();
@@ -203,7 +203,7 @@ async fn resolve_grab_target(
             let Some(episode) = episode else {
                 return Err(ApiError::NotFound);
             };
-            remote.series = series;
+            remote.series = series.map(std::sync::Arc::new);
             remote.episodes = vec![episode];
         } else if let Some(id) = series_id {
             let parsed = remote.parsed.clone().unwrap_or_default();
@@ -227,7 +227,7 @@ async fn resolve_grab_target(
                     "Unable to parse episodes in the release, will need to be manually provided".into(),
                 ));
             }
-            remote.series = series;
+            remote.series = series.map(std::sync::Arc::new);
             remote.episodes = episodes;
         } else {
             return Err(ApiError::NotFoundMessage(
@@ -444,18 +444,20 @@ pub async fn push(State(state): State<AppState>, Json(body): Json<Value>) -> Api
     // pending release); the answer reports the decision either way.
     unarr_core::downloads::process::process_decision(state.downloads(), &decision, download_client_id, now)
         .await?;
-    Ok(Json(map_decisions(&state, &[decision], now)))
+    Ok(Json(map_decisions(&state, vec![decision], now)))
 }
 
 /// `MapDecisions`: resources in order, cached for a later grab.
-fn map_decisions(state: &AppState, decisions: &[Decision], now: DateTime<Utc>) -> Vec<Value> {
+/// Each release moves into the cache once its resource is built, so the
+/// cache holds the only copy (its series shared with the other releases).
+fn map_decisions(state: &AppState, decisions: Vec<Decision>, now: DateTime<Utc>) -> Vec<Value> {
     decisions
-        .iter()
+        .into_iter()
         .enumerate()
         .map(|(i, d)| {
-            let resource = release_resource(d, i as i64, now);
+            let resource = release_resource(&d, i as i64, now);
             let key = format!("{}_{}", d.remote.release.indexer_id, d.remote.release.guid);
-            state.cache_release(key, d.remote.clone());
+            state.cache_release(key, d.remote);
             resource
         })
         .collect()

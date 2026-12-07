@@ -205,7 +205,7 @@ pub fn track(
                     ids
                 };
                 let mut remote = RemoteEpisode::new(release_for(&tracked.item.title));
-                remote.series = lookup.series_by_id(first.series_id);
+                remote.series = lookup.series_by_id(first.series_id).map(std::sync::Arc::new);
                 remote.episodes = store::episodes::list_episodes_by_ids(conn, &episode_ids)?;
                 remote.parsed = Some(p.clone());
                 parsed = Some(p);

@@ -8,6 +8,7 @@
 //! RSS sync until they are grabbed or rejected.
 
 use std::collections::HashMap;
+use std::sync::Arc;
 
 use chrono::{DateTime, Duration, Utc};
 use rusqlite::Connection;
@@ -89,7 +90,7 @@ pub fn include_remote_episodes(
     known: &HashMap<String, RemoteEpisode>,
 ) -> Vec<PendingRemote> {
     let mut out = Vec::with_capacity(rows.len());
-    let mut series_cache: HashMap<i64, Option<Series>> = HashMap::new();
+    let mut series_cache: HashMap<i64, Option<Arc<Series>>> = HashMap::new();
     for row in rows {
         let series = series_cache
             .entry(row.series_id)
@@ -98,7 +99,7 @@ pub fn include_remote_episodes(
                     .values()
                     .filter_map(|r| r.series.clone())
                     .find(|s| s.id == row.series_id)
-                    .or_else(|| lookup.series_by_id(row.series_id))
+                    .or_else(|| lookup.series_by_id(row.series_id).map(Arc::new))
             })
             .clone();
         let Some(series) = series else {
@@ -347,7 +348,7 @@ fn queue_item(
     let parsed = p.remote.parsed_or_default().into_owned();
     Ok(QueueItem {
         id: queue_id(p.pending.id, episode),
-        series: p.remote.series.clone(),
+        series: p.remote.series.as_deref().cloned(),
         episode: episode.cloned(),
         languages: p.remote.languages.clone(),
         quality: parsed.quality.quality,
@@ -504,7 +505,7 @@ pub fn oldest_pending_release_age_hours(
         let series = lookup.series_by_id(row.series_id)?;
         let parsed = parser::parse_title(&row.title).unwrap_or_default();
         let episodes = if mapping::validate_for_series_type(&parsed, &series) {
-            mapping::map_to_series(lookup, row.release.clone(), parsed, series)
+            mapping::map_to_series(lookup, row.release.clone(), parsed, Arc::new(series))
                 .map(|r| r.episodes)
                 .unwrap_or_default()
         } else {

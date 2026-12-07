@@ -49,7 +49,17 @@ pub async fn process_decisions(
     decisions: Vec<Decision>,
     now: DateTime<Utc>,
 ) -> anyhow::Result<Processed> {
-    let qualified_reports: Vec<Decision> = decisions.iter().filter(|d| qualified(d)).cloned().collect();
+    // A qualified report is approved or only temporarily rejected, so never
+    // also rejected: each decision moves to one list, none is copied.
+    let mut qualified_reports: Vec<Decision> = Vec::new();
+    let mut rejected: Vec<Decision> = Vec::new();
+    for d in decisions {
+        if qualified(&d) {
+            qualified_reports.push(d);
+        } else if d.rejected() {
+            rejected.push(d);
+        }
+    }
     let prioritized = downloads
         .db()
         .call(move |conn| {
@@ -58,7 +68,7 @@ pub async fn process_decisions(
         })
         .await?;
     let mut processed = Processed {
-        rejected: decisions.iter().filter(|d| d.rejected()).cloned().collect(),
+        rejected,
         ..Default::default()
     };
     let mut to_add: Vec<(Decision, PendingReleaseReason)> = Vec::new();
