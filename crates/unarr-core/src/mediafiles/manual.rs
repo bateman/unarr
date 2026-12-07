@@ -348,7 +348,7 @@ fn process_folder(
         series = tracked
             .as_ref()
             .and_then(|t| t.remote.as_ref())
-            .and_then(|r| r.series.clone());
+            .and_then(|r| r.series.as_deref().cloned());
     }
     let Some(series) = series else {
         let files = scan::filter_paths(root_folder, &scan::video_files(base_folder, false), true);
@@ -444,7 +444,7 @@ fn process_file(
         series = tracked
             .as_ref()
             .and_then(|t| t.remote.as_ref())
-            .and_then(|r| r.series.clone());
+            .and_then(|r| r.series.as_deref().cloned());
     }
     if series.is_none() {
         if let Some(parsed) = parser::parse_path(&relative) {

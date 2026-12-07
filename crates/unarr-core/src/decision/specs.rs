@@ -49,7 +49,7 @@ impl Subject<'_> {
     fn files(&self, ctx: &Context<'_>) -> Vec<EpisodeFile> {
         let mut seen = Vec::new();
         let mut out = Vec::new();
-        for e in &self.remote.episodes {
+        for e in self.remote.episodes.iter() {
             if e.episode_file_id != 0 && !seen.contains(&e.episode_file_id) {
                 seen.push(e.episode_file_id);
                 match ctx.lookup.episode_file(e.episode_file_id) {
@@ -220,7 +220,7 @@ pub fn already_imported(ctx: &Context<'_>, s: &Subject<'_>) -> Option<Rejection>
     if !ctx.catalog.config.enable_completed_download_handling {
         return None;
     }
-    for episode in &s.remote.episodes {
+    for episode in s.remote.episodes.iter() {
         if episode.episode_file_id == 0 {
             continue;
         }
@@ -863,7 +863,7 @@ pub fn history(ctx: &Context<'_>, s: &Subject<'_>) -> Option<Rejection> {
     }
     let config = &ctx.catalog.config;
     let profile = s.profile;
-    for episode in &s.remote.episodes {
+    for episode in s.remote.episodes.iter() {
         let Some(most_recent) = ctx.lookup.history_for_episode(episode.id).into_iter().next() else {
             continue;
         };

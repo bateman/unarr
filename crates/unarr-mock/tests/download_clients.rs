@@ -82,7 +82,7 @@ fn remote(mock: &Mock, title: &str, protocol: Protocol, download_url: &str) -> R
         protocol,
         ..Default::default()
     });
-    remote.episodes = vec![episode(1, 1, 1, 3)];
+    remote.episodes = vec![episode(1, 1, 1, 3)].into();
     remote
 }
 

@@ -160,7 +160,7 @@ fn map_item(t: &TrackedDownload, episode: Option<&Episode>, now: DateTime<Utc>) 
     ));
     QueueItem {
         id,
-        series: remote.and_then(|r| r.series.clone()),
+        series: remote.and_then(|r| r.series.as_deref().cloned()),
         episode: episode.cloned(),
         languages: remote
             .map(|r| r.languages.clone())

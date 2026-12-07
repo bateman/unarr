@@ -2816,7 +2816,7 @@ impl Runtime {
                     &env,
                     &path,
                     import_mode,
-                    series.as_ref(),
+                    series.as_deref(),
                     item.as_ref(),
                     now,
                 );

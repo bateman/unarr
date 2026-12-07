@@ -36,7 +36,8 @@ class ScaledFixtures(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.root = Path(tempfile.mkdtemp())
-        peak.scaled_fixtures(cls.root / "fixtures", 7, 5, (9788, "tt0384793", "Accepted", 2006))
+        peak.scaled_fixtures(cls.root / "fixtures", 7, 5, (9788, "tt0384793", "Accepted", 2006),
+                             (448176, "The Pitt", 1, 1))
         servarr.Handler.fixtures = cls.root / "fixtures"
         servarr.Handler.logfile = None
         servarr.Handler.record_metadata = False
@@ -74,6 +75,13 @@ class ScaledFixtures(unittest.TestCase):
         by_title = self.items("nzbfinder.ws", t="search", q="Accepted 2006")
         self.assertEqual(len(by_id), 5)
         self.assertEqual(by_id, by_title)
+
+    def test_the_episode_answers_by_id_and_by_title_alike(self):
+        by_id = self.items("nzbfinder.ws", t="tvsearch", tvdbid="448176", season="1", ep="1")
+        by_title = self.items("nzbfinder.ws", t="tvsearch", q="The Pitt", season="1", ep="1")
+        self.assertEqual(len(by_id), 5)
+        self.assertEqual(by_id, by_title)
+        self.assertFalse(set(by_id) & set(self.items("nzbfinder.ws", t="movie", tmdbid="9788")))
 
     def test_other_queries_keep_the_fixtures_answers(self):
         self.assertEqual(self.items("api.nzbgeek.info", t="search", q="something else"), [])
