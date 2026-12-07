@@ -410,7 +410,8 @@ def med(runs: list[dict], f) -> float:
 def report(res: dict) -> str:
     after = res["after"]
     rows = ["| Scenario | Releases | Time, s | RSS before | Peak RSS | Rise | RSS 1 s after | 5 s after | "
-            f"{after} s after | Kept after {after} s |", "|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|"]
+            f"{after} s after | Kept after {after} s | Anonymous before | Anonymous kept |",
+            "|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|"]
     for name in SCENARIOS:
         runs = res["runs"].get(name)
         if not runs:
@@ -421,8 +422,12 @@ def report(res: dict) -> str:
         a1 = med(runs, lambda r: r["after_1s"]["rss"])
         a5 = med(runs, lambda r: r["after_5s"]["rss"])
         al = med(runs, lambda r: r[f"after_{after}s"]["rss"])
+        # RSS also counts the executable's pages, which the page cache
+        # decides; the anonymous memory is the process's own.
+        ab = med(runs, lambda r: r["before"]["anon"])
+        ak = med(runs, lambda r: r[f"after_{after}s"]["anon"] - r["before"]["anon"])
         rows.append(f"| `{name}` | {rel:.0f} | {med(runs, lambda r: r['seconds']):.2f} | {b:.1f} | {p:.1f} | "
-                    f"{p - b:.1f} | {a1:.1f} | {a5:.1f} | {al:.1f} | {al - b:.1f} |")
+                    f"{p - b:.1f} | {a1:.1f} | {a5:.1f} | {al:.1f} | {al - b:.1f} | {ab:.1f} | {ak:.1f} |")
     out = [f"Unarr `{res['build']}`, {res['binary']}; {res['per_feed']} releases per RSS feed and {res['per_search']} per search answer of the mock; "
            f"median of {res['repeat']} runs, fresh process each, MiB.\n", "\n".join(rows), ""]
     rise = {n: med(r, lambda x: x["peak_rss"] - x["before"]["rss"]) for n, r in res["runs"].items() if r}
