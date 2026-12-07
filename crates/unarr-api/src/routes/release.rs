@@ -170,7 +170,7 @@ async fn resolve_grab_target(
             })
             .await?;
         remote.series = series.map(std::sync::Arc::new);
-        remote.episodes = episodes;
+        remote.episodes = episodes.into();
         let quality = &body["quality"];
         let mut parsed = remote.parsed.clone().unwrap_or_default();
         parsed.quality.quality = unarr_core::model::QualityModel {
@@ -204,7 +204,7 @@ async fn resolve_grab_target(
                 return Err(ApiError::NotFound);
             };
             remote.series = series.map(std::sync::Arc::new);
-            remote.episodes = vec![episode];
+            remote.episodes = vec![episode].into();
         } else if let Some(id) = series_id {
             let parsed = remote.parsed.clone().unwrap_or_default();
             let (series, episodes) = state
@@ -228,7 +228,7 @@ async fn resolve_grab_target(
                 ));
             }
             remote.series = series.map(std::sync::Arc::new);
-            remote.episodes = episodes;
+            remote.episodes = episodes.into();
         } else {
             return Err(ApiError::NotFoundMessage(
                 "Unable to find matching series and episodes, will need to be manually provided".into(),
@@ -257,7 +257,7 @@ async fn resolve_grab_target(
                     .collect();
             }
         }
-        remote.episodes = episodes;
+        remote.episodes = episodes.into();
     }
     if remote.episodes.is_empty() {
         return Err(ApiError::NotFoundMessage(

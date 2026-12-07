@@ -734,7 +734,7 @@ impl Notifier {
                 ImportEvent::ManualInteractionRequired(ev) => {
                     let remote = ev.tracked.remote.as_ref();
                     let series = remote.and_then(|r| r.series.as_deref());
-                    let episodes: &[Episode] = remote.map(|r| r.episodes.as_slice()).unwrap_or(&[]);
+                    let episodes: &[Episode] = remote.map(|r| &*r.episodes).unwrap_or(&[]);
                     let quality = remote.and_then(|r| r.parsed.as_ref()).map(|p| p.quality.quality);
                     let message = ManualInteractionMessage {
                         series,

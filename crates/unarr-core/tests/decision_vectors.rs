@@ -404,7 +404,7 @@ fn season_pack_only(method: &str, cases: &[Value], out: &mut Outcome) -> bool {
                 .filter(|e| e.episode_number == n)
                 .cloned()
                 .collect(),
-            None => episodes.clone(),
+            None => episodes.clone().into(),
         };
         let ctx = Context {
             catalog: &catalog,

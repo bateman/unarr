@@ -394,7 +394,7 @@ pub fn pending_queue(conn: &Connection, now: DateTime<Utc>) -> anyhow::Result<Ve
             queued.push(item);
             continue;
         }
-        for episode in p.remote.episodes.clone() {
+        for episode in p.remote.episodes.iter().cloned() {
             queued.push(queue_item(
                 conn,
                 &catalog,
@@ -506,7 +506,7 @@ pub fn oldest_pending_release_age_hours(
         let parsed = parser::parse_title(&row.title).unwrap_or_default();
         let episodes = if mapping::validate_for_series_type(&parsed, &series) {
             mapping::map_to_series(lookup, row.release.clone(), parsed, Arc::new(series))
-                .map(|r| r.episodes)
+                .map(|r| r.episodes.to_vec())
                 .unwrap_or_default()
         } else {
             Vec::new()

@@ -221,7 +221,8 @@ fn map_inner(
                 remote.mapped_season_number,
                 scene_source,
                 search,
-            )?;
+            )?
+            .into();
         }
     }
     remote.languages = parsed.languages.clone();
@@ -267,7 +268,7 @@ pub fn get_episodes(
             Some(Arc::new(series.clone())),
             search,
         )?;
-        return Ok(remote.episodes);
+        return Ok(remote.episodes.to_vec());
     }
     episodes_for(lookup, parsed, series, parsed.season_number, scene_source, search)
 }

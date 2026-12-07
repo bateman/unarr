@@ -13,7 +13,7 @@ use crate::decision::{
     SearchCriteria, SeedConfiguration,
 };
 use crate::indexers::rss::ReleaseInfo;
-use crate::model::{Protocol, Series, SeriesType};
+use crate::model::{Episode, Protocol, Series, SeriesType};
 use crate::parser;
 use crate::profile;
 
@@ -47,7 +47,7 @@ pub fn decide(
     }
     let total = releases.len();
     let mut decisions = Vec::with_capacity(total);
-    let mut series = SharedSeries::default();
+    let mut shared = Shared::default();
     for (i, report) in releases.into_iter().enumerate() {
         tracing::trace!(n = i + 1, total, "processing release");
         tracing::debug!(
@@ -55,7 +55,7 @@ pub fn decide(
             indexer = report.indexer,
             "processing release"
         );
-        let mut decision = decide_one(&ctx, report, search, &mut series);
+        let mut decision = decide_one(&ctx, report, search, &mut shared);
         decision.remote.release_source = match input {
             DecisionInput::Push => ReleaseSource::ReleasePush,
             DecisionInput::Rss => ReleaseSource::Rss,
@@ -84,22 +84,44 @@ pub fn decide(
     decisions
 }
 
-/// The series a batch has mapped its releases to, one copy each: the
-/// decisions about one series, and the releases an interactive search keeps
-/// for a later grab, all point at it instead of holding a copy apiece.
+/// The series and episode lists a batch has mapped its releases to, one
+/// copy each: the decisions about one series, or about the same episodes
+/// (every release of one episode, every pack of one season), and the
+/// releases an interactive search keeps for a later grab, all point at it
+/// instead of holding a copy apiece.
 #[derive(Default)]
-struct SharedSeries(HashMap<i64, Arc<Series>>);
+struct Shared {
+    series: HashMap<i64, Arc<Series>>,
+    episodes: HashMap<Vec<i64>, Arc<[Episode]>>,
+}
 
-impl SharedSeries {
+impl Shared {
     /// The shared copy of a series the mapping found. A series that differs
     /// from the copy kept under its id (the library changed during the
     /// batch) gets a copy of its own, so no decision sees another's series.
-    fn share(&mut self, series: Arc<Series>) -> Arc<Series> {
-        match self.0.get(&series.id) {
+    fn series(&mut self, series: Arc<Series>) -> Arc<Series> {
+        match self.series.get(&series.id) {
             Some(kept) if Arc::ptr_eq(kept, &series) || **kept == *series => Arc::clone(kept),
             _ => {
-                self.0.insert(series.id, Arc::clone(&series));
+                self.series.insert(series.id, Arc::clone(&series));
                 series
+            }
+        }
+    }
+
+    /// The shared copy of the episodes the mapping found, by their ids in
+    /// order. A list that differs from the one kept under the same ids (an
+    /// episode changed during the batch) gets a copy of its own.
+    fn episodes(&mut self, episodes: Arc<[Episode]>) -> Arc<[Episode]> {
+        if episodes.is_empty() {
+            return episodes;
+        }
+        let ids: Vec<i64> = episodes.iter().map(|e| e.id).collect();
+        match self.episodes.get(&ids) {
+            Some(kept) if Arc::ptr_eq(kept, &episodes) || **kept == *episodes => Arc::clone(kept),
+            _ => {
+                self.episodes.insert(ids, Arc::clone(&episodes));
+                episodes
             }
         }
     }
@@ -109,9 +131,9 @@ fn decide_one(
     ctx: &Context<'_>,
     report: ReleaseInfo,
     search: Option<&SearchCriteria>,
-    series: &mut SharedSeries,
+    shared: &mut Shared,
 ) -> Decision {
-    match try_decide(ctx, report.clone(), search, series) {
+    match try_decide(ctx, report.clone(), search, shared) {
         Ok(Some(decision)) => decision,
         Ok(None) => {
             // Unparsable and no search: the originals yield nothing, but a
@@ -143,7 +165,7 @@ fn try_decide(
     ctx: &Context<'_>,
     report: ReleaseInfo,
     search: Option<&SearchCriteria>,
-    shared: &mut SharedSeries,
+    shared: &mut Shared,
 ) -> Result<Option<Decision>, mapping::MappingError> {
     let today = ctx.now.date_naive();
     let mut parsed = parser::parse_title_at(&report.title, today);
@@ -164,7 +186,8 @@ fn try_decide(
     let mut decision: Option<Decision> = None;
     if let Some(p) = parsed.as_ref().filter(|p| !p.series_title.trim().is_empty()) {
         let mut remote = mapping::map(ctx.lookup, report.clone(), p.clone(), search)?;
-        remote.series = remote.series.take().map(|s| shared.share(s));
+        remote.series = remote.series.take().map(|s| shared.series(s));
+        remote.episodes = shared.episodes(std::mem::replace(&mut remote.episodes, Arc::from([])));
         if remote.series.is_none() {
             let matching =
                 scene::find_tvdb_id(ctx.lookup, &p.series_title, &p.release_title, p.season_number)?;
@@ -287,7 +310,7 @@ fn aggregate_languages(ctx: &Context<'_>, remote: &mut RemoteEpisode) {
         let normalized_release_tokens = parser::normalize_episode_title(&release_tokens);
         let mut tokens = release_tokens.clone();
         let mut to_remove: Vec<i64> = Vec::new();
-        for episode in &remote.episodes {
+        for episode in remote.episodes.iter() {
             let title = episode.title.clone().unwrap_or_default();
             let episode_languages = parser::language::parse_languages(&title);
             if episode_languages.contains(&lang::UNKNOWN) {
@@ -656,12 +679,13 @@ mod tests {
         ds.iter().map(|d| d.remote.release.title.clone()).collect()
     }
 
-    /// A batch of many releases keeps one copy of each series, however
-    /// many releases point at it, and the ranking moves the decisions
+    /// A batch of many releases keeps one copy of each series and of each
+    /// list of episodes, however many releases point at it, and the
+    /// ranking moves the decisions
     /// instead of copying them: a copy apiece is what an RSS sync of 1,100
     /// releases and an interactive search kept in memory.
     #[test]
-    fn the_decisions_of_a_batch_share_their_series() {
+    fn the_decisions_of_a_batch_share_their_series_and_episodes() {
         let lookup = library();
         let releases: Vec<ReleaseInfo> = [
             "The.Show.S01E01.720p.HDTV.x264-GRP",
@@ -690,6 +714,13 @@ mod tests {
         // The decisions and this test's handle, nothing else.
         assert_eq!(Arc::strong_count(&one), 3 + 1);
         assert_eq!(Arc::strong_count(&two), 2 + 1);
+        // The two releases of S01E01 share one list of episodes, the
+        // others have their own.
+        let e01 = Arc::clone(&decisions[0].remote.episodes);
+        assert_eq!(e01.iter().map(|e| e.id).collect::<Vec<_>>(), [1]);
+        assert!(Arc::ptr_eq(&decisions[1].remote.episodes, &e01));
+        assert!(!Arc::ptr_eq(&decisions[3].remote.episodes, &e01));
+        assert_eq!(Arc::strong_count(&e01), 2 + 1);
 
         let buffers = |ds: &[Decision]| {
             let mut b: Vec<_> = ds.iter().map(|d| d.remote.release.title.as_ptr()).collect();
@@ -701,6 +732,7 @@ mod tests {
         assert_eq!(buffers(&ranked), before, "prioritize copied the decisions");
         assert_eq!(Arc::strong_count(&one), 3 + 1);
         assert_eq!(Arc::strong_count(&two), 2 + 1);
+        assert_eq!(Arc::strong_count(&e01), 2 + 1);
         assert_eq!(
             titles(&ranked),
             [
@@ -715,7 +747,8 @@ mod tests {
     }
 
     /// The library, its series' runtime one minute longer at each lookup
-    /// by title: a series that changes between two releases of a batch.
+    /// by title, and its episodes' runtime at each lookup by number: a
+    /// series and an episode that change between two releases of a batch.
     struct Changing {
         library: MemoryLookup,
         lookups: Cell<i64>,
@@ -755,7 +788,9 @@ mod tests {
             self.library.episodes_by_scene_season(series_id, scene_season)
         }
         fn episode_by_number(&self, series_id: i64, season: i64, number: i64) -> Option<Episode> {
-            self.library.episode_by_number(series_id, season, number)
+            let mut found = self.library.episode_by_number(series_id, season, number)?;
+            found.runtime += self.lookups.get();
+            Some(found)
         }
         fn episode_by_absolute(&self, series_id: i64, absolute: i64) -> Option<Episode> {
             self.library.episode_by_absolute(series_id, absolute)
@@ -798,9 +833,9 @@ mod tests {
         }
     }
 
-    /// A series that changes between two releases of one batch is not
-    /// shared: the later release is judged against the series as it is
-    /// then.
+    /// A series or an episode that changes between two releases of one
+    /// batch is not shared: the later release is judged against it as it
+    /// is then.
     #[test]
     fn a_series_that_changes_during_a_batch_is_not_shared() {
         let lookup = Changing {
@@ -810,7 +845,7 @@ mod tests {
         let base = lookup.library.series[0].runtime;
         let releases = vec![
             release("The.Show.S01E01.1080p.BluRay.x264-GRP"),
-            release("The.Show.S01E02.720p.HDTV.x264-GRP"),
+            release("The.Show.S01E01.720p.HDTV.x264-GRP"),
         ];
         let decisions = decide(&catalog(), &lookup, now(), releases, DecisionInput::Rss);
         let (first, second) = (
@@ -820,6 +855,10 @@ mod tests {
         assert!(!Arc::ptr_eq(first, second));
         assert_eq!(first.runtime, base + 1);
         assert_eq!(second.runtime, base + 2);
+        let (first, second) = (&decisions[0].remote.episodes, &decisions[1].remote.episodes);
+        assert!(!Arc::ptr_eq(first, second));
+        assert_eq!((first[0].id, second[0].id), (1, 1));
+        assert_eq!((first[0].runtime, second[0].runtime), (1, 2));
     }
 
     /// `prioritize()` orders as the code first ported did, series by
@@ -877,7 +916,7 @@ mod tests {
                 .map(|i| {
                     let mut r = RemoteEpisode::new(release(&format!("r{i}")));
                     r.series = (rnd(10) != 0).then(|| all[rnd(3) as usize].clone());
-                    r.episodes = vec![episode(1 + rnd(3) as i64, 1, 1, 1 + rnd(3) as i64)];
+                    r.episodes = vec![episode(1 + rnd(3) as i64, 1, 1, 1 + rnd(3) as i64)].into();
                     if rnd(2) == 0 {
                         r.release.protocol = Protocol::Torrent;
                         r.release.seeders = Some(10i64.pow(rnd(4) as u32));
