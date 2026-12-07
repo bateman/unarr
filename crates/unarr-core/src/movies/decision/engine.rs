@@ -432,49 +432,27 @@ fn run_specifications(
 /// `PrioritizeDecisionsForMovies`: within each movie, best first; decisions
 /// without a movie keep their order at the end.
 pub fn prioritize(catalog: &MovieCatalog, decisions: Vec<MovieDecision>) -> Vec<MovieDecision> {
-    // Each decision is tagged with its group: the movies in order of first
-    // appearance, as `GroupBy` does, and those without one last, in their
-    // order. A stable sort by group alone gives each group its decisions in
-    // the order they came, and each group is then sorted on its own as
-    // before, best first (`OrderByDescending` is stable: ties keep their
-    // order). Sorted in place, so the decisions move instead of being
-    // copied. Each group gets its own sort, not one sort by group then
-    // score: `compare` is not a total order (a torrent and a usenet
-    // release tie on peers and on age), and one sort over the whole batch
-    // could order a group otherwise.
-    let mut groups: HashMap<i64, usize> = HashMap::new();
-    let mut tagged: Vec<(usize, MovieDecision)> = decisions
-        .into_iter()
-        .map(|d| {
-            let group = match &d.remote.movie {
-                Some(movie) => {
-                    let next = groups.len();
-                    *groups.entry(movie.id).or_insert(next)
-                }
-                None => usize::MAX,
-            };
-            (group, d)
-        })
-        .collect();
-    tagged.sort_by_key(|(group, _)| *group);
-    for run in tagged.chunk_by_mut(|(a, _), (b, _)| a == b) {
-        if run[0].0 != usize::MAX {
-            run.sort_by(|(_, a), (_, b)| compare(catalog, b, a));
-        }
-    }
-    tagged.into_iter().map(|(_, d)| d).collect()
+    crate::decision::prioritize::by_group(
+        decisions,
+        |d| d.remote.movie.as_ref().map(|m| m.id),
+        |x, y| compare(catalog, x, y),
+    )
 }
 
 type Comparer = fn(&MovieCatalog, &MovieDecision, &MovieDecision) -> Ordering;
 
-/// `DownloadDecisionComparer.Compare`: greater is better.
+/// `DownloadDecisionComparer.Compare`: greater is better. A total order on
+/// the decisions of one movie, so sorting with it cannot panic, thanks to
+/// one step of Unarr's own (`compare_protocols_still_tied`, see
+/// [`crate::decision::prioritize::compare_protocols_still_tied`]).
 pub fn compare(catalog: &MovieCatalog, x: &MovieDecision, y: &MovieDecision) -> Ordering {
-    let comparers: [Comparer; 8] = [
+    let comparers: [Comparer; 9] = [
         compare_quality,
         compare_custom_format_score,
         compare_protocol,
         compare_indexer_priority,
         compare_indexer_flags,
+        compare_protocols_still_tied,
         compare_peers_if_torrent,
         compare_age_if_usenet,
         compare_size,
@@ -568,6 +546,13 @@ fn log_bucket(n: Option<i64>) -> i64 {
         Some(n) if n > 0 => (n as f64).log10().round() as i64,
         _ => 0,
     }
+}
+
+fn compare_protocols_still_tied(_c: &MovieCatalog, x: &MovieDecision, y: &MovieDecision) -> Ordering {
+    crate::decision::prioritize::compare_protocols_still_tied(
+        x.remote.release.protocol,
+        y.remote.release.protocol,
+    )
 }
 
 fn compare_peers_if_torrent(_c: &MovieCatalog, x: &MovieDecision, y: &MovieDecision) -> Ordering {

@@ -11,6 +11,7 @@ pub mod engine;
 pub mod formats;
 pub mod lookup;
 pub mod mapping;
+pub mod prioritize;
 pub mod scene;
 pub mod specs;
 pub mod testing;

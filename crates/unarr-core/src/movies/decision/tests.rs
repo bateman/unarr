@@ -975,11 +975,8 @@ mod what_the_library_already_has {
 
 /// `prioritize()` orders as the original's code ported first did, group by
 /// group, on batches of torrents and usenet releases for several movies
-/// where no delay profile applies. There `compare` is not a total order (a
-/// torrent and a usenet release tie on peers and on age), so one sort over
-/// the whole batch by group and score orders some groups otherwise. A batch
-/// that makes the sort panic must panic alike (`compare` is the original's;
-/// fixing it is another step).
+/// where no delay profile applies, and never panics (it could while
+/// `compare` was not a total order).
 #[test]
 fn prioritize_sorts_each_movie_on_its_own() {
     use std::sync::Arc;
@@ -1060,9 +1057,78 @@ fn prioritize_sorts_each_movie_on_its_own() {
         }
     }
     assert!(same > 0);
-    assert_eq!(
-        (diff, mismatched_panic),
-        (0, 0),
-        "{panics_old} and {panics_new} panics"
+    assert_eq!((diff, mismatched_panic, panics_old, panics_new), (0, 0, 0, 0));
+}
+
+/// The cycle that made the sort panic, with no delay profile: torrent A
+/// (1,000 seeders, 1 GB) beat torrent B (10 seeders, 3 GB) on seeders, B
+/// beat usenet C (2 GB) on size and C beat A on size. Now a torrent and a
+/// usenet release still tied before the seeders are ordered usenet first;
+/// the torrents keep their order.
+#[test]
+fn a_torrent_and_a_usenet_release_tied_rank_usenet_first() {
+    let mut catalog = catalog();
+    catalog.base.delay_profiles.clear();
+    let make = |title: &str, torrent: Option<i64>, gigabytes: i64| {
+        decision(title, BLURAY1080P, |r| {
+            r.release.size = gigabytes * 1024 * 1024 * 1024;
+            if let Some(seeders) = torrent {
+                r.release.protocol = Protocol::Torrent;
+                r.release.seeders = Some(seeders);
+            }
+        })
+    };
+    let ranked = prioritize(
+        &catalog,
+        vec![
+            make("A", Some(1000), 1),
+            make("B", Some(10), 3),
+            make("C", None, 2),
+        ],
     );
+    assert_eq!(titles(&ranked), ["C", "A", "B"]);
+}
+
+/// `compare` is a total order on the decisions of one movie, on random
+/// batches of torrents and usenet releases, with no delay profile and with
+/// one preferring either protocol, with and without preferring indexer
+/// flags: the sort never panics.
+#[test]
+fn compare_is_a_total_order_within_a_movie() {
+    use crate::decision::prioritize::{assert_total_order, Rng};
+    let mut rng = Rng(7);
+    for round in 0..400 {
+        let mut catalog = catalog();
+        match round % 3 {
+            0 => catalog.base.delay_profiles.clear(),
+            1 => {}
+            _ => catalog.base.delay_profiles[0].preferred_protocol = Protocol::Torrent,
+        }
+        catalog.prefer_indexer_flags = rng.below(2) == 0;
+        let n = 5 + rng.below(20) as usize;
+        let ds: Vec<MovieDecision> = (0..n)
+            .map(|i| {
+                let quality = [BLURAY1080P, WEBDL1080P][rng.below(2) as usize];
+                let mut d = decision(&format!("r{i}"), quality, |_| {});
+                let r = &mut d.remote;
+                r.custom_format_score = rng.below(2) as i64 * 10;
+                r.release.indexer_priority = 25 * (1 + rng.below(2) as i64);
+                r.release.indexer_flags = rng.below(8) as i64;
+                if rng.below(2) == 0 {
+                    r.release.protocol = Protocol::Torrent;
+                    r.release.seeders = Some(10i64.pow(rng.below(4) as u32));
+                    r.release.peers = Some(10i64.pow(rng.below(3) as u32));
+                }
+                r.release.publish_date = now() - Duration::minutes(rng.below(60 * 24 * 30) as i64);
+                r.release.size = (1 + rng.below(5) as i64) * 1024 * 1024 * 1024;
+                d
+            })
+            .collect();
+        assert_total_order(
+            &ds,
+            |x, y| compare(&catalog, x, y),
+            |d| format!("{:?}", d.remote.release),
+        );
+        prioritize(&catalog, ds);
+    }
 }
