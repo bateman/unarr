@@ -67,8 +67,8 @@ restart, a backup download is never kept by a cache (the originals let one
 keep it a year), notifications other than Discord, the webhook and Plex keep
 their settings and send nothing. Towards indexers, download clients and
 notification targets each personality sends the pinned original's user
-agent, `Sonarr/4.0.20.3014 (ubuntu 24.04)` or `Radarr/6.4.4.10685 (ubuntu
-24.04)`, as it already did towards the Servarr metadata servers: indexers
+agent, `Sonarr/4.0.20.3014 (ubuntu 24.04)`, `Radarr/7.0.3.10918 (ubuntu
+24.04)` or `Prowlarr/3.1.0.5799 (ubuntu 24.04)`, as it already did towards the Servarr metadata servers: indexers
 and Prowlarr see the application Unarr replaces (`docs/DESIGN.md`, section
 21.13).
 
@@ -82,7 +82,7 @@ the webhook were not told, and Plex was not asked to refresh the folder of
 a movie deleted with its files, so the movie stayed in Plex (On Deck
 included) until Plex's own next scan. Both are sent as the original sends
 them now, the webhook's `addMethod` and `movieFolderSize` included, as
-recorded from Radarr 6.4.4 (`tests/fixtures/radarr/golden-notifications`).
+recorded from Radarr 7.0.3.10918 (`tests/fixtures/radarr/golden-notifications`).
 
 *On Application Update* sent nothing on either personality: Unarr is not
 updated by the originals' updater, and nothing recorded the version a start
