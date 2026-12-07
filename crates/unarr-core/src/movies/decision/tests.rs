@@ -975,8 +975,7 @@ mod what_the_library_already_has {
 
 /// `prioritize()` orders as the original's code ported first did, group by
 /// group, on batches of torrents and usenet releases for several movies
-/// where no delay profile applies, and never panics (it could while
-/// `compare` was not a total order).
+/// where no delay profile applies.
 #[test]
 fn prioritize_sorts_each_movie_on_its_own() {
     use std::sync::Arc;
@@ -1057,10 +1056,15 @@ fn prioritize_sorts_each_movie_on_its_own() {
         }
     }
     assert!(same > 0);
-    assert_eq!((diff, mismatched_panic, panics_old, panics_new), (0, 0, 0, 0));
+    assert_eq!(
+        (diff, mismatched_panic),
+        (0, 0),
+        "{panics_old} and {panics_new} panics"
+    );
 }
 
-/// The cycle that made the sort panic, with no delay profile: torrent A
+/// The cycle that made the sort panic when no delay profile prefers a
+/// protocol (here none at all): torrent A
 /// (1,000 seeders, 1 GB) beat torrent B (10 seeders, 3 GB) on seeders, B
 /// beat usenet C (2 GB) on size and C beat A on size. Now a torrent and a
 /// usenet release still tied before the seeders are ordered usenet first;
@@ -1090,19 +1094,21 @@ fn a_torrent_and_a_usenet_release_tied_rank_usenet_first() {
 }
 
 /// `compare` is a total order on the decisions of one movie, on random
-/// batches of torrents and usenet releases, with no delay profile and with
-/// one preferring either protocol, with and without preferring indexer
-/// flags: the sort never panics.
+/// batches of torrents and usenet releases (and some of unknown protocol),
+/// with no delay profile and with one preferring either protocol or neither
+/// (`Unknown`), with and without preferring indexer flags: the sort never
+/// panics.
 #[test]
 fn compare_is_a_total_order_within_a_movie() {
     use crate::decision::prioritize::{assert_total_order, Rng};
     let mut rng = Rng(7);
     for round in 0..400 {
         let mut catalog = catalog();
-        match round % 3 {
+        match round % 4 {
             0 => catalog.base.delay_profiles.clear(),
             1 => {}
-            _ => catalog.base.delay_profiles[0].preferred_protocol = Protocol::Torrent,
+            2 => catalog.base.delay_profiles[0].preferred_protocol = Protocol::Torrent,
+            _ => catalog.base.delay_profiles[0].preferred_protocol = Protocol::Unknown,
         }
         catalog.prefer_indexer_flags = rng.below(2) == 0;
         let n = 5 + rng.below(20) as usize;
@@ -1114,10 +1120,14 @@ fn compare_is_a_total_order_within_a_movie() {
                 r.custom_format_score = rng.below(2) as i64 * 10;
                 r.release.indexer_priority = 25 * (1 + rng.below(2) as i64);
                 r.release.indexer_flags = rng.below(8) as i64;
-                if rng.below(2) == 0 {
-                    r.release.protocol = Protocol::Torrent;
-                    r.release.seeders = Some(10i64.pow(rng.below(4) as u32));
-                    r.release.peers = Some(10i64.pow(rng.below(3) as u32));
+                match rng.below(9) {
+                    0..=3 => {
+                        r.release.protocol = Protocol::Torrent;
+                        r.release.seeders = Some(10i64.pow(rng.below(4) as u32));
+                        r.release.peers = Some(10i64.pow(rng.below(3) as u32));
+                    }
+                    4 => r.release.protocol = Protocol::Unknown,
+                    _ => {}
                 }
                 r.release.publish_date = now() - Duration::minutes(rng.below(60 * 24 * 30) as i64);
                 r.release.size = (1 + rng.below(5) as i64) * 1024 * 1024 * 1024;

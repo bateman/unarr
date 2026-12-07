@@ -848,8 +848,7 @@ mod tests {
 
     /// `prioritize()` orders as the code first ported did, series by
     /// series, on batches of torrents and usenet releases for several
-    /// series where no delay profile applies, and never panics (it could
-    /// while `compare` was not a total order).
+    /// series where no delay profile applies.
     #[test]
     fn prioritize_sorts_each_series_on_its_own() {
         fn old(catalog: &Catalog, now: DateTime<Utc>, decisions: Vec<Decision>) -> Vec<Decision> {
@@ -925,7 +924,7 @@ mod tests {
             }
         }
         assert!(same > 0);
-        assert_eq!((diff, mismatched_panic, panics), (0, 0, 0));
+        assert_eq!((diff, mismatched_panic), (0, 0), "{panics} panics alike");
     }
 
     fn delay_profile(preferred: Protocol) -> crate::model::DelayProfile {
@@ -944,7 +943,8 @@ mod tests {
         }
     }
 
-    /// The cycle that made the sort panic, with no delay profile: torrent A
+    /// The cycle that made the sort panic when no delay profile prefers a
+    /// protocol (here none at all): torrent A
     /// (1,000 seeders, 1 GB) beat torrent B (10 seeders, 3 GB) on seeders,
     /// B beat usenet C (2 GB) on size and C beat A on size. Now a torrent
     /// and a usenet release still tied before the seeders are ordered
@@ -981,7 +981,8 @@ mod tests {
 
     /// `compare` is a total order on the decisions of one series, on random
     /// batches of torrents and usenet releases, with no delay profile and
-    /// with one preferring either protocol, for anime and other series: the
+    /// with one preferring either protocol or neither (`Unknown`), with
+    /// some releases of unknown protocol, for anime and other series: the
     /// sort never panics.
     #[test]
     fn compare_is_a_total_order_within_a_series() {
@@ -989,10 +990,11 @@ mod tests {
         let mut rng = Rng(7);
         for round in 0..400 {
             let mut catalog = catalog();
-            catalog.delay_profiles = match round % 3 {
+            catalog.delay_profiles = match round % 4 {
                 0 => Vec::new(),
                 1 => vec![delay_profile(Protocol::Usenet)],
-                _ => vec![delay_profile(Protocol::Torrent)],
+                2 => vec![delay_profile(Protocol::Torrent)],
+                _ => vec![delay_profile(Protocol::Unknown)],
             };
             let mut show = series(1, "The Show", 1);
             if rng.below(2) == 0 {
@@ -1009,10 +1011,14 @@ mod tests {
                     r.episodes = (first..first + count).map(|e| episode(e, 1, 1, e)).collect();
                     r.custom_format_score = rng.below(2) as i64 * 10;
                     r.release.indexer_priority = 25 * (1 + rng.below(2) as i64);
-                    if rng.below(2) == 0 {
-                        r.release.protocol = Protocol::Torrent;
-                        r.release.seeders = Some(10i64.pow(rng.below(4) as u32));
-                        r.release.peers = Some(10i64.pow(rng.below(3) as u32));
+                    match rng.below(9) {
+                        0..=3 => {
+                            r.release.protocol = Protocol::Torrent;
+                            r.release.seeders = Some(10i64.pow(rng.below(4) as u32));
+                            r.release.peers = Some(10i64.pow(rng.below(3) as u32));
+                        }
+                        4 => r.release.protocol = Protocol::Unknown,
+                        _ => {}
                     }
                     r.release.publish_date = now() - Duration::minutes(rng.below(60 * 24 * 30) as i64);
                     r.release.size = (1 + rng.below(5) as i64) * 1024 * 1024 * 1024;

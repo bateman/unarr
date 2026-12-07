@@ -49,23 +49,29 @@ pub fn by_group<T>(
 
 /// Unarr's own step of `DownloadDecisionComparer`, just before
 /// `ComparePeersIfTorrent`: two releases of different protocols that are
-/// still tied, usenet first.
+/// still tied, usenet first, then torrent, then an unknown protocol.
 ///
 /// Without it the comparer is not a total order: `ComparePeersIfTorrent`
-/// and `CompareAgeIfUsenet` call a torrent and a usenet release equal, so
-/// they fall through to `CompareSize`, and torrent A (1,000 seeders, 1 GB),
-/// torrent B (10 seeders, 3 GB) and usenet C (2 GB) make a cycle,
-/// A > B > C > A. .NET's sort then gives an arbitrary order; Rust's may
-/// panic. In the original the two protocols never get this far:
-/// `CompareProtocol` always tells them apart, because
-/// `DelayProfileService.BestForTags` always finds a profile (the default
-/// one cannot be deleted) and it prefers one of the two. Only Unarr, with
-/// no delay profile at all, ties them there. Usenet goes first as the
-/// default profile prefers it. Releases of one protocol are ordered as
-/// before.
+/// and `CompareAgeIfUsenet` call two releases of different protocols
+/// equal, so they fall through to `CompareSize`, and torrent A (1,000
+/// seeders, 1 GB), torrent B (10 seeders, 3 GB) and usenet C (2 GB) make a
+/// cycle, A > B > C > A. .NET's sort then gives an arbitrary order; Rust's
+/// may panic. A torrent and a usenet release get this far only when the
+/// delay profile prefers neither protocol (`preferredProtocol` missing or
+/// unknown: the API stores it as `Unknown`, as the original does, and
+/// refuses it no more than the original); a release of unknown protocol,
+/// whenever the preferred protocol is not its own. The original's order
+/// is undefined there. Usenet goes first as the default delay profile
+/// prefers it. Releases of one protocol are ordered as before, and with a
+/// profile preferring usenet or torrent the step changes nothing for
+/// those two.
 pub fn compare_protocols_still_tied(x: Protocol, y: Protocol) -> Ordering {
-    let usenet = |p: Protocol| p == Protocol::Usenet;
-    usenet(x).cmp(&usenet(y))
+    let rank = |p: Protocol| match p {
+        Protocol::Usenet => 2,
+        Protocol::Torrent => 1,
+        Protocol::Unknown => 0,
+    };
+    rank(x).cmp(&rank(y))
 }
 
 /// Panics unless `compare` is a total order on `items` (a total preorder:
@@ -150,7 +156,9 @@ mod tests {
 
     #[test]
     fn protocols_still_tied_put_usenet_first() {
-        use Protocol::{Torrent, Usenet};
+        use Protocol::{Torrent, Unknown, Usenet};
+        assert_eq!(compare_protocols_still_tied(Torrent, Unknown), Ordering::Greater);
+        assert_eq!(compare_protocols_still_tied(Unknown, Usenet), Ordering::Less);
         assert_eq!(compare_protocols_still_tied(Usenet, Torrent), Ordering::Greater);
         assert_eq!(compare_protocols_still_tied(Torrent, Usenet), Ordering::Less);
         assert_eq!(compare_protocols_still_tied(Torrent, Torrent), Ordering::Equal);
