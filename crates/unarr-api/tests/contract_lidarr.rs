@@ -66,8 +66,10 @@ fn mode(name: &str) -> Mode {
         // Lidarr builds `contentsUrl` from a route that no longer exists
         // (`/api/v1//lidarr.txt`), as Radarr and Prowlarr do.
         "log-file" => Mode::Multiset(&["lastWriteTime", "contentsUrl", "id"]),
-        // The disk's free space moves while the replay runs.
-        n if n.starts_with("rootfolder") => Mode::Exact(&["freeSpace", "totalSpace"]),
+        // The disk's free space moves while the replay runs, and the
+        // recording's `/music` exists only where it was recorded, as
+        // Radarr's replay leaves `/movies`.
+        n if n.starts_with("rootfolder") => Mode::Exact(&["freeSpace", "totalSpace", "accessible"]),
         _ => Mode::Exact(&[]),
     }
 }

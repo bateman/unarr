@@ -749,7 +749,7 @@ files.
 |----------------|--------|
 | `make ui && make check` green | Yes. It fetches four UIs. The Sonarr, Radarr and Prowlarr replays are unchanged: none of their goldens was re-recorded. |
 | The Lidarr UI browses artists, albums, tracks, calendar, activity, wanted, every settings page and the system pages on 8686, with the three other personalities in one process | Yes. `make ui-smoke` (Playwright, headless Chromium) ran against the release binary with the four personalities in one process, on their fixtures. It opened 31 Lidarr pages, 30 of Sonarr's, 31 of Radarr's and 19 of Prowlarr's: no console error, no failed request, no page left loading. The smoke test listens on free ports. 8686 is the personality's default (`Personality::Lidarr`), used by the measurements above. |
-| The read goldens replay | 124 of 125 (`tests/contract_lidarr.rs`). They were recorded from the original through the mock. `command` is pending until 6b, which brings the command runtime. `health` is not recorded yet: its checks come with that runtime. |
+| The read goldens replay | 123 of 124 (`tests/contract_lidarr.rs`). They were recorded from the original through the mock. `command` is pending until 6b, which brings the command runtime. `health` is not recorded yet: its checks come with that runtime. |
 | Four personalities' idle memory is measured | Yes. The four in one process take 74 MiB, against 68 for the other three and 30 for Lidarr alone. The original Lidarr takes 274 MiB on the same fixture (`docs/originals-comparison.md`, section "Lidarr"). |
 
 What 6a delivered against its five points:
