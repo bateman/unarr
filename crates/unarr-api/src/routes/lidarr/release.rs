@@ -225,7 +225,7 @@ pub async fn grab(State(state): State<AppState>, Json(body): Json<Value>) -> Api
             .db()
             .call(move |conn| {
                 use unarr_core::music::store;
-                let lookup = unarr_core::music::decision::StoreMusicLookup { conn };
+                let lookup = unarr_core::music::decision::StoreMusicLookup::new(conn);
                 if had_artist.is_none() {
                     if let Some(album_id) = album_id {
                         let Some(album) = store::get_album(conn, album_id)? else {
@@ -270,7 +270,7 @@ pub async fn grab(State(state): State<AppState>, Json(body): Json<Value>) -> Api
             ));
         };
         remote.artist = artist.map(std::sync::Arc::new);
-        remote.albums = albums;
+        remote.albums = albums.into();
         if remote.albums.is_empty() {
             return Err(ApiError::NotFoundMessage(
                 "Unable to parse albums in the release".into(),

@@ -3547,6 +3547,12 @@ could not settle it. What changed, and what was decided on the way:
   clients and the command queue are the shared ones, with Lidarr's
   settings (`musicCategory`, the `Music` category of NZBGet, qBittorrent's
   `lidarr`).
+- **A batch reads the library once.** Every release of an RSS sync is
+  mapped by artist name: the artists and their aliases are read at the
+  first release of a batch and kept for its rest (`StoreMusicLookup`), as
+  the original caches them. A search's albums and a decision's albums are
+  shared (`Arc`), and a tracked download shares its `RemoteAlbum` with the
+  queue items made of it, as #87 did for Sonarr.
 - **What Lidarr writes, as it writes it.** A release's guid is prefixed by
   its indexer's id (`CleanupReleases`); history rows carry Lidarr's data
   map (camelCase keys, the protocol's class name); the queue has one item

@@ -203,7 +203,7 @@ async fn record_grab(
                     "isRepack": remote.quality().is_repack,
                 },
             });
-            for album in &remote.albums {
+            for album in remote.albums.iter() {
                 let id = crate::store::sequence::next_id(&tx, "history")?;
                 tx.execute(
                     "INSERT INTO history (id, artist_id, album_id, track_id, source_title, date, quality, data, event_type, download_id)

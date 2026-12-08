@@ -1,6 +1,8 @@
 //! `Queue` items, after Lidarr's `QueueService`: one per album of a
 //! tracked download, with the id the UI addresses it by.
 
+use std::sync::Arc;
+
 use chrono::{DateTime, Duration, Utc};
 
 use super::tracked::TrackedAlbumDownload;
@@ -28,7 +30,8 @@ pub struct AlbumQueueItem {
     pub status_messages: Vec<StatusMessage>,
     pub error_message: Option<String>,
     pub download_id: Option<String>,
-    pub remote: Option<RemoteAlbum>,
+    /// Shared with the tracked download and its other albums' items.
+    pub remote: Option<Arc<RemoteAlbum>>,
     pub protocol: Protocol,
     pub download_client: Option<String>,
     pub download_client_has_post_import_category: bool,
@@ -47,7 +50,7 @@ pub fn build(tracked: &[&TrackedAlbumDownload], now: DateTime<Utc>) -> Vec<Album
     for t in list {
         match t.remote.as_ref().filter(|r| !r.albums.is_empty()) {
             Some(remote) => {
-                for album in &remote.albums {
+                for album in remote.albums.iter() {
                     out.push(map_item(t, Some(album.album.id), now));
                 }
             }

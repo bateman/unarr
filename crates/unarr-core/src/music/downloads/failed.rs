@@ -315,7 +315,7 @@ pub async fn ignore_download(
                 "quality": quality.quality_id,
                 "revision": {"version": quality.version, "real": quality.real, "isRepack": quality.is_repack},
             });
-            for album in &remote.albums {
+            for album in remote.albums.iter() {
                 let id = crate::store::sequence::next_id(&tx, "history")?;
                 tx.execute(
                     "INSERT INTO history (id, artist_id, album_id, track_id, source_title, date, quality, data, event_type, download_id)

@@ -98,8 +98,8 @@ impl MusicSearchService {
         };
         let search = MusicSearch {
             album_title: Some(album.title.clone()),
-            artist,
-            albums,
+            artist: artist.into(),
+            albums: albums.into(),
             user_invoked,
             interactive,
         };
@@ -137,8 +137,8 @@ impl MusicSearchService {
         };
         let search = MusicSearch {
             album_title: None,
-            artist,
-            albums,
+            artist: artist.into(),
+            albums: albums.into(),
             user_invoked,
             interactive,
         };
@@ -178,7 +178,7 @@ impl MusicSearchService {
             .db
             .call(move |conn| {
                 let catalog = MusicCatalog::load(conn, now)?.with_queue(queue);
-                let lookup = StoreMusicLookup { conn };
+                let lookup = StoreMusicLookup::new(conn);
                 Ok(decision::decide(
                     &catalog,
                     &lookup,
@@ -207,7 +207,7 @@ impl MusicSearchService {
         self.db
             .call(move |conn| {
                 let catalog = MusicCatalog::load(conn, now)?.with_queue(queue);
-                let lookup = StoreMusicLookup { conn };
+                let lookup = StoreMusicLookup::new(conn);
                 Ok(decision::decide(&catalog, &lookup, &releases, None, pushed))
             })
             .await

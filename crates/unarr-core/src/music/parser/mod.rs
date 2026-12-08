@@ -434,14 +434,15 @@ pub fn parse_release_group(title: &str) -> Option<String> {
     let group = match RELEASE_GROUP_BRACKET_RE.captures(&title) {
         Some(m) => m.value("releasegroup").map(str::to_string),
         None => {
-            let lower = title.to_lowercase();
             RELEASE_GROUP_RE
                 .captures_iter(&title)
                 .into_iter()
                 .rev()
                 .find(|m| {
                     let end = m.end_of("releasegroup").unwrap_or(0);
-                    !lower[..end].contains("mp3")
+                    // The offset is the title's: lowercasing may change
+                    // its length ("ẞ").
+                    !title[..end].to_lowercase().contains("mp3")
                 })
                 .and_then(|m| m.value("releasegroup").map(str::to_string))
         }
@@ -519,4 +520,19 @@ pub fn parse_music_path(path: &str) -> Option<ParsedTrackInfo> {
             .unwrap_or_default();
         parse_music_title(&format!("{dir}{ext}"))
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The release group's offset is the title's: lowercasing "ẞ" (three
+    /// bytes) gives "ß" (two), and must not shift the slice.
+    #[test]
+    fn a_release_group_after_a_letter_that_shrinks_lowercased() {
+        assert_eq!(
+            parse_release_group("Artist - Album - GROẞ-GRP"),
+            Some("GRP".into())
+        );
+    }
 }

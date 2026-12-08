@@ -143,7 +143,7 @@ impl MusicDownloads {
         let tracked_now: Vec<TrackedAlbumDownload> = self
             .db
             .call(move |conn| {
-                let lookup = StoreMusicLookup { conn };
+                let lookup = StoreMusicLookup::new(conn);
                 let mut out = Vec::new();
                 for (definition, item) in fetched {
                     let previous = existing

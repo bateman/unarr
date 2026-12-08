@@ -282,7 +282,7 @@ fn already_imported(cx: &Context) -> anyhow::Result<Option<MusicRejection>> {
         return accept();
     }
     let release = &cx.remote.release;
-    for album in &cx.remote.albums {
+    for album in cx.remote.albums.iter() {
         if cx.lookup.track_files(album.album.id)?.is_empty() {
             continue;
         }
@@ -394,7 +394,7 @@ fn custom_format_allowed(cx: &Context) -> anyhow::Result<Option<MusicRejection>>
 
 fn cutoff(cx: &Context) -> anyhow::Result<Option<MusicRejection>> {
     let new = cx.remote.quality();
-    for album in &cx.remote.albums {
+    for album in cx.remote.albums.iter() {
         let missing = cx.lookup.tracks_missing(album.album.id)?;
         let files = cx.lookup.track_files(album.album.id)?;
         if !missing && !files.is_empty() {
@@ -643,7 +643,7 @@ fn repack(cx: &Context) -> anyhow::Result<Option<MusicRejection>> {
         return accept();
     }
     let group = cx.remote.parsed.as_ref().and_then(|p| p.release_group.clone());
-    for album in &cx.remote.albums {
+    for album in cx.remote.albums.iter() {
         for file in cx.lookup.track_files(album.album.id)? {
             if !is_revision_upgrade(&file.quality, &new) {
                 continue;
@@ -705,7 +705,7 @@ fn torrent_seeding(cx: &Context) -> anyhow::Result<Option<MusicRejection>> {
 
 fn upgrade_allowed(cx: &Context) -> anyhow::Result<Option<MusicRejection>> {
     let new = cx.remote.quality();
-    for album in &cx.remote.albums {
+    for album in cx.remote.albums.iter() {
         let missing = cx.lookup.tracks_missing(album.album.id)?;
         let files = cx.lookup.track_files(album.album.id)?;
         if !missing && !files.is_empty() {
@@ -720,7 +720,7 @@ fn upgrade_allowed(cx: &Context) -> anyhow::Result<Option<MusicRejection>> {
 
 fn upgrade_disk(cx: &Context) -> anyhow::Result<Option<MusicRejection>> {
     let new = cx.remote.quality();
-    for album in &cx.remote.albums {
+    for album in cx.remote.albums.iter() {
         let missing = cx.lookup.tracks_missing(album.album.id)?;
         let files = cx.lookup.track_files(album.album.id)?;
         if !missing && !files.is_empty() {
@@ -740,7 +740,7 @@ fn year_match(cx: &Context) -> anyhow::Result<Option<MusicRejection>> {
     let Some(year) = cx.remote.parsed.as_ref().and_then(|p| p.release_year) else {
         return accept();
     };
-    for album in &cx.remote.albums {
+    for album in cx.remote.albums.iter() {
         let m = match_album(album, Some(year));
         if !m.is_match {
             return reject(m.rejection_reason.unwrap_or_default());
@@ -767,7 +767,7 @@ fn delay(cx: &Context) -> anyhow::Result<Option<MusicRejection>> {
     let new = cx.remote.quality();
     let preferred = profile.is_preferred(p);
     if preferred {
-        for album in &cx.remote.albums {
+        for album in cx.remote.albums.iter() {
             for file in cx.lookup.track_files(album.album.id)? {
                 let same = crate::profile::index_of(cx.profile, new.quality_id)
                     == crate::profile::index_of(cx.profile, file.quality.quality_id);
@@ -822,7 +822,7 @@ fn deleted_track_file(cx: &Context) -> anyhow::Result<Option<MusicRejection>> {
     if !cx.catalog.auto_unmonitor_previously_downloaded_tracks || cx.search.is_some() {
         return accept();
     }
-    for album in &cx.remote.albums {
+    for album in cx.remote.albums.iter() {
         for file in cx.lookup.track_files(album.album.id)? {
             if !std::path::Path::new(&file.path).exists() {
                 return reject_temporarily("Artist is not monitored");
@@ -838,7 +838,7 @@ fn history(cx: &Context) -> anyhow::Result<Option<MusicRejection>> {
     }
     let cdh = cx.catalog.base.config.enable_completed_download_handling;
     let new = cx.remote.quality();
-    for album in &cx.remote.albums {
+    for album in cx.remote.albums.iter() {
         let Some(recent) = cx.lookup.history(album.album.id)?.into_iter().next() else {
             continue;
         };
@@ -915,7 +915,7 @@ fn proper(cx: &Context) -> anyhow::Result<Option<MusicRejection>> {
     }
     let new = cx.remote.quality();
     let week_ago = cx.catalog.base.now.date_naive() - chrono::Duration::days(7);
-    for album in &cx.remote.albums {
+    for album in cx.remote.albums.iter() {
         for file in cx.lookup.track_files(album.album.id)? {
             if is_revision_upgrade(&file.quality, &new) {
                 if propers == ProperDownloadTypes::DoNotUpgrade {
@@ -979,7 +979,7 @@ fn single_album_search_match(cx: &Context) -> anyhow::Result<Option<MusicRejecti
 /// extracted by `scripts/port-vectors.py`), each case set up as its
 /// fixture does. A method this module does not know fails the test.
 #[cfg(test)]
-mod vectors {
+pub(crate) mod vectors {
     use std::path::PathBuf;
     use std::sync::Arc;
 
@@ -993,11 +993,11 @@ mod vectors {
     use crate::music::decision::{BlocklistFacts, FileFacts, HistoryFacts, LibraryAlbum, ReleaseFacts};
     use crate::music::store::{Album, Artist, ArtistMetadata};
 
-    struct NoLibrary;
+    pub(crate) struct NoLibrary;
 
     impl MusicLookup for NoLibrary {
-        fn artists(&self) -> anyhow::Result<Vec<Artist>> {
-            Ok(Vec::new())
+        fn artists(&self) -> anyhow::Result<Arc<[Artist]>> {
+            Ok(Arc::from(Vec::new()))
         }
         fn aliases(&self, _: i64) -> Vec<String> {
             Vec::new()
@@ -1022,12 +1022,12 @@ mod vectors {
         }
     }
 
-    fn today() -> DateTime<Utc> {
+    pub(crate) fn today() -> DateTime<Utc> {
         Utc.with_ymd_and_hms(2026, 11, 11, 0, 0, 0).unwrap()
     }
 
     /// `Quality.<member>`, by its name.
-    fn quality_id(v: &Value) -> i64 {
+    pub(crate) fn quality_id(v: &Value) -> i64 {
         let member = v["member"].as_str().expect("a quality member");
         let name = match member {
             "MP3_VBR" => "MP3-VBR-V0".to_string(),
@@ -1040,7 +1040,7 @@ mod vectors {
             .id
     }
 
-    fn model(id: i64, version: i64) -> QualityModel {
+    pub(crate) fn model(id: i64, version: i64) -> QualityModel {
         QualityModel {
             quality_id: id,
             version,
@@ -1051,7 +1051,7 @@ mod vectors {
 
     /// `QualityFixture.GetDefaultQualities(allowed...)`: every quality, by
     /// weight, those named allowed (all when none is).
-    fn profile(allowed: &[i64], cutoff: i64) -> QualityProfile {
+    pub(crate) fn profile(allowed: &[i64], cutoff: i64) -> QualityProfile {
         let mut all: Vec<_> = crate::music::quality::ALL.iter().collect();
         all.sort_by_key(|q| q.weight);
         QualityProfile {
@@ -1076,7 +1076,7 @@ mod vectors {
         }
     }
 
-    fn artist() -> Artist {
+    pub(crate) fn artist() -> Artist {
         Artist {
             id: 1,
             clean_name: "artist".into(),
@@ -1107,7 +1107,7 @@ mod vectors {
         }
     }
 
-    fn album(id: i64, release_date: Option<DateTime<Utc>>, duration: i64) -> LibraryAlbum {
+    pub(crate) fn album(id: i64, release_date: Option<DateTime<Utc>>, duration: i64) -> LibraryAlbum {
         LibraryAlbum {
             album: Album {
                 id,
@@ -1142,7 +1142,7 @@ mod vectors {
         }
     }
 
-    fn remote(title: &str, albums: Vec<LibraryAlbum>, quality: QualityModel) -> RemoteAlbum {
+    pub(crate) fn remote(title: &str, albums: Vec<LibraryAlbum>, quality: QualityModel) -> RemoteAlbum {
         let mut remote = RemoteAlbum::new(ReleaseInfo {
             title: title.into(),
             ..ReleaseInfo::default()
@@ -1152,7 +1152,7 @@ mod vectors {
         parsed.quality.quality = quality;
         remote.parsed = Some(parsed);
         remote.artist = Some(Arc::new(artist()));
-        remote.albums = albums;
+        remote.albums = albums.into();
         remote
     }
 
@@ -1167,7 +1167,7 @@ mod vectors {
         spec(&cx).expect("the specification").is_none()
     }
 
-    fn catalog() -> MusicCatalog {
+    pub(crate) fn catalog() -> MusicCatalog {
         let mut catalog = MusicCatalog::default();
         catalog.base.now = today();
         catalog
@@ -1349,5 +1349,97 @@ mod vectors {
             failures.join("\n")
         );
         assert!(checked >= 50, "only {checked} cases checked");
+    }
+
+    /// The library with one album's history.
+    struct WithHistory(Vec<HistoryFacts>);
+
+    impl MusicLookup for WithHistory {
+        fn artists(&self) -> anyhow::Result<Arc<[Artist]>> {
+            NoLibrary.artists()
+        }
+        fn aliases(&self, id: i64) -> Vec<String> {
+            NoLibrary.aliases(id)
+        }
+        fn albums_of(&self, a: &Artist) -> anyhow::Result<Vec<LibraryAlbum>> {
+            NoLibrary.albums_of(a)
+        }
+        fn track_files(&self, id: i64) -> anyhow::Result<Vec<FileFacts>> {
+            NoLibrary.track_files(id)
+        }
+        fn tracks_missing(&self, id: i64) -> anyhow::Result<bool> {
+            NoLibrary.tracks_missing(id)
+        }
+        fn history(&self, _: i64) -> anyhow::Result<Vec<HistoryFacts>> {
+            Ok(self.0.clone())
+        }
+        fn blocklist(&self, id: i64) -> anyhow::Result<Vec<BlocklistFacts>> {
+            NoLibrary.blocklist(id)
+        }
+        fn oldest_pending(&self, a: i64, ids: &[i64]) -> anyhow::Result<Option<DateTime<Utc>>> {
+            NoLibrary.oldest_pending(a, ids)
+        }
+    }
+
+    fn q(member: &str) -> i64 {
+        quality_id(&serde_json::json!({ "member": member }))
+    }
+
+    /// `QueueSpecificationFixture`: a release of the same album queued at
+    /// a better quality rejects; at a worse one, it does not.
+    #[test]
+    fn a_queued_release_of_the_album_rejects_what_is_not_better() {
+        let profile = profile(&[], q("FLAC"));
+        let subject = remote("Artist - Album", vec![album(1, None, 0)], model(q("MP3_256"), 1));
+        for (queued, accepted_expected) in [(q("MP3_320"), false), (q("MP3_192"), true)] {
+            let mut catalog = catalog();
+            catalog.queue = vec![crate::music::decision::QueuedAlbum {
+                artist_id: 1,
+                album_ids: vec![1],
+                quality: model(queued, 1),
+                size: 0,
+                failed_pending: false,
+            }];
+            assert_eq!(
+                accepted(queue, &catalog, &subject, &profile),
+                accepted_expected,
+                "queued {queued}"
+            );
+        }
+    }
+
+    /// `HistorySpecificationFixture`: a recent grab of a better quality
+    /// rejects an RSS release; a search ignores the history.
+    #[test]
+    fn a_recent_grab_rejects_what_is_not_better() {
+        let profile = profile(&[], q("FLAC"));
+        let catalog = catalog();
+        let subject = remote("Artist - Album", vec![album(1, None, 0)], model(q("MP3_256"), 1));
+        let grabbed = HistoryFacts {
+            event_type: history_event::GRABBED,
+            date: today() - chrono::Duration::hours(1),
+            quality: model(q("MP3_320"), 1),
+            download_id: None,
+            source_title: "Artist - Album".into(),
+        };
+        let lookup = WithHistory(vec![grabbed.clone()]);
+        let cx = Context {
+            catalog: &catalog,
+            lookup: &lookup,
+            remote: &subject,
+            search: None,
+            profile: &profile,
+        };
+        let rejection = history(&cx).unwrap().expect("rejected");
+        assert_eq!(
+            rejection.message,
+            "Recent grab event in history is of equal or higher quality: MP3-320 v1"
+        );
+        let worse = WithHistory(vec![HistoryFacts {
+            quality: model(q("MP3_192"), 1),
+            ..grabbed
+        }]);
+        let cx = Context { lookup: &worse, ..cx };
+        assert!(history(&cx).unwrap().is_none());
     }
 }

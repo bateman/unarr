@@ -210,7 +210,7 @@ fn map(
     });
     let mut remote = RemoteAlbum::new(release.clone());
     if let Some(artist) = get_artist(lookup, &parsed, context.as_ref())? {
-        remote.albums = get_albums(lookup, &parsed, &artist, context.as_ref())?;
+        remote.albums = get_albums(lookup, &parsed, &artist, context.as_ref())?.into();
         let shared = artists
             .entry(artist.id)
             .or_insert_with(|| Arc::new(artist))
@@ -289,7 +289,7 @@ fn decide_one(
             // The searched artist goes in, for a grab forced from the
             // interactive search.
             if let Some(s) = search {
-                remote.artist = Some(Arc::new(s.artist.clone()));
+                remote.artist = Some(s.artist.clone());
                 remote.albums = s.albums.clone();
             }
             MusicDecision {
@@ -510,4 +510,191 @@ pub fn prioritize(catalog: &MusicCatalog, decisions: Vec<MusicDecision>) -> Vec<
         },
         |x, y| compare(catalog, x, y),
     )
+}
+
+/// Ported from Lidarr's `PrioritizeDownloadDecisionFixture`: the order of
+/// `PrioritizeDecisions`, each test named as the original's.
+#[cfg(test)]
+mod prioritize_tests {
+    use super::*;
+    use crate::model::QualityDefinition;
+    use crate::music::decision::specs::vectors::{album, catalog, model, profile, quality_id, remote, today};
+
+    fn q(member: &str) -> i64 {
+        quality_id(&serde_json::json!({ "member": member }))
+    }
+
+    /// `GivenAlbum`: an hour long.
+    fn given_album(id: i64) -> crate::music::decision::LibraryAlbum {
+        album(id, None, 3_600_000)
+    }
+
+    /// `GivenRemoteAlbum`: usenet, published now, allowed.
+    fn given(albums: &[i64], quality: &str) -> RemoteAlbum {
+        let mut r = remote(
+            "Artist - Album",
+            albums.iter().map(|id| given_album(*id)).collect(),
+            model(q(quality), 1),
+        );
+        r.release.publish_date = today();
+        r.release.protocol = Protocol::Usenet;
+        r.release.indexer_priority = 25;
+        r.parsed.as_mut().unwrap().release_year = None;
+        r.download_allowed = true;
+        r
+    }
+
+    fn base() -> MusicCatalog {
+        let mut c = catalog();
+        c.base.profiles = vec![profile(&[], q("FLAC"))];
+        c
+    }
+
+    fn first(catalog: &MusicCatalog, remotes: Vec<RemoteAlbum>) -> RemoteAlbum {
+        let decisions = remotes
+            .into_iter()
+            .map(|remote| MusicDecision {
+                remote,
+                rejections: Vec::new(),
+            })
+            .collect();
+        prioritize(catalog, decisions).remove(0).remote
+    }
+
+    fn with_preferred_size(size: f64) -> MusicCatalog {
+        let mut c = base();
+        c.base.definitions = vec![QualityDefinition {
+            id: 1,
+            quality_id: q("MP3_256"),
+            title: "MP3-256".into(),
+            min_size: None,
+            max_size: None,
+            preferred_size: Some(size),
+        }];
+        c
+    }
+
+    fn sized(mb: i64) -> RemoteAlbum {
+        let mut r = given(&[1], "MP3_256");
+        r.release.size = mb * 1024 * 1024;
+        r.release.publish_date = today() - chrono::Duration::days(1);
+        r
+    }
+
+    #[test]
+    fn should_put_higher_quality_before_lower() {
+        let top = first(&base(), vec![given(&[1], "MP3_192"), given(&[1], "MP3_256")]);
+        assert_eq!(top.quality().quality_id, q("MP3_256"));
+    }
+
+    #[test]
+    fn should_order_by_closest_to_preferred_size_if_both_under() {
+        let top = first(&with_preferred_size(1000.0), vec![sized(120), sized(400)]);
+        assert_eq!(top.release.size, 400 * 1024 * 1024);
+    }
+
+    #[test]
+    fn should_order_by_closest_to_preferred_size_if_preferred_is_in_between() {
+        let top = first(
+            &with_preferred_size(700.0),
+            vec![sized(100), sized(200), sized(300), sized(500)],
+        );
+        assert_eq!(top.release.size, 300 * 1024 * 1024);
+    }
+
+    #[test]
+    fn should_put_usenet_above_torrent_when_usenet_is_preferred() {
+        let mut torrent = given(&[1], "MP3_256");
+        torrent.release.protocol = Protocol::Torrent;
+        let top = first(&base(), vec![torrent, given(&[1], "MP3_256")]);
+        assert_eq!(top.release.protocol, Protocol::Usenet);
+    }
+
+    #[test]
+    fn should_put_torrent_above_usenet_when_torrent_is_preferred() {
+        let mut c = base();
+        let mut profile = MusicDelayProfile::default();
+        profile.items.reverse();
+        c.delay_profiles = vec![profile];
+        let mut torrent = given(&[1], "MP3_256");
+        torrent.release.protocol = Protocol::Torrent;
+        let top = first(&c, vec![torrent, given(&[1], "MP3_256")]);
+        assert_eq!(top.release.protocol, Protocol::Torrent);
+    }
+
+    #[test]
+    fn should_prefer_discography_pack_above_single_album() {
+        let mut pack = given(&[1, 2], "FLAC");
+        pack.parsed.as_mut().unwrap().discography = true;
+        let top = first(&base(), vec![pack, given(&[1], "FLAC")]);
+        assert!(top.parsed.unwrap().discography);
+    }
+
+    #[test]
+    fn should_prefer_quality_over_discography_pack() {
+        let mut pack = given(&[1, 2], "MP3_320");
+        pack.parsed.as_mut().unwrap().discography = true;
+        let top = first(&base(), vec![pack, given(&[1], "FLAC")]);
+        assert!(!top.parsed.unwrap().discography);
+    }
+
+    #[test]
+    fn should_prefer_single_album_over_multi_album() {
+        let top = first(&base(), vec![given(&[1, 2], "MP3_256"), given(&[1], "MP3_256")]);
+        assert_eq!(top.albums.len(), 1);
+    }
+
+    #[test]
+    fn should_prefer_releases_with_more_seeders() {
+        let torrent = |seeders| {
+            let mut r = given(&[1], "MP3_256");
+            r.release.protocol = Protocol::Torrent;
+            r.release.seeders = Some(seeders);
+            r
+        };
+        let top = first(&base(), vec![torrent(10), torrent(100)]);
+        assert_eq!(top.release.seeders, Some(100));
+    }
+
+    #[test]
+    fn sort_download_decisions_based_on_indexer_priority() {
+        let with_priority = |p| {
+            let mut r = given(&[1], "MP3_256");
+            r.release.indexer_priority = p;
+            r
+        };
+        let top = first(
+            &base(),
+            vec![with_priority(25), with_priority(10), with_priority(1)],
+        );
+        assert_eq!(top.release.indexer_priority, 1);
+    }
+
+    #[test]
+    fn should_prefer_release_with_matching_year() {
+        let dated = |year| {
+            let mut r = given(&[], "FLAC");
+            let mut a = given_album(1);
+            a.album.release_date = Some("2020-06-15T00:00:00Z".into());
+            r.albums = vec![a].into();
+            r.parsed.as_mut().unwrap().release_year = Some(year);
+            r
+        };
+        let top = first(&base(), vec![dated(2015), dated(2020)]);
+        assert_eq!(top.parsed.unwrap().release_year, Some(2020));
+    }
+
+    #[test]
+    fn should_prefer_quality_over_year_match() {
+        let dated = |year, quality| {
+            let mut r = given(&[], quality);
+            let mut a = given_album(1);
+            a.album.release_date = Some("2020-06-15T00:00:00Z".into());
+            r.albums = vec![a].into();
+            r.parsed.as_mut().unwrap().release_year = Some(year);
+            r
+        };
+        let top = first(&base(), vec![dated(2015, "FLAC"), dated(2020, "MP3_256")]);
+        assert_eq!(top.quality().quality_id, q("FLAC"));
+    }
 }

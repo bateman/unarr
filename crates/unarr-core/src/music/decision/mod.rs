@@ -116,7 +116,7 @@ pub struct BlocklistFacts {
 
 /// What the mapping and the specifications ask of the library.
 pub trait MusicLookup {
-    fn artists(&self) -> anyhow::Result<Vec<Artist>>;
+    fn artists(&self) -> anyhow::Result<std::sync::Arc<[Artist]>>;
     fn aliases(&self, artist_metadata_id: i64) -> Vec<String>;
     fn albums_of(&self, artist: &Artist) -> anyhow::Result<Vec<LibraryAlbum>>;
     fn track_files(&self, album_id: i64) -> anyhow::Result<Vec<FileFacts>>;
@@ -143,9 +143,43 @@ pub mod history_event {
     pub const DOWNLOAD_IGNORED: i64 = 10;
 }
 
-/// The library as the database holds it.
+/// The library as the database holds it. The artists and their aliases
+/// are read once per batch, at their first use, as the original caches
+/// them: a batch maps every release by artist name.
 pub struct StoreMusicLookup<'c> {
-    pub conn: &'c Connection,
+    conn: &'c Connection,
+    artists: std::cell::OnceCell<std::sync::Arc<[Artist]>>,
+    aliases: std::cell::OnceCell<std::collections::HashMap<i64, Vec<String>>>,
+}
+
+impl<'c> StoreMusicLookup<'c> {
+    pub fn new(conn: &'c Connection) -> StoreMusicLookup<'c> {
+        StoreMusicLookup {
+            conn,
+            artists: std::cell::OnceCell::new(),
+            aliases: std::cell::OnceCell::new(),
+        }
+    }
+
+    fn all_aliases(&self) -> std::collections::HashMap<i64, Vec<String>> {
+        let read = || -> anyhow::Result<std::collections::HashMap<i64, Vec<String>>> {
+            let mut stmt = self.conn.prepare("SELECT id, aliases FROM artist_metadata")?;
+            let rows = stmt.query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, Option<String>>(1)?)))?;
+            let mut out = std::collections::HashMap::new();
+            for row in rows {
+                let (id, aliases) = row?;
+                let aliases: Vec<String> = aliases
+                    .and_then(|a| serde_json::from_str(&a).ok())
+                    .unwrap_or_default();
+                out.insert(id, aliases);
+            }
+            Ok(out)
+        };
+        read().unwrap_or_else(|e| {
+            tracing::warn!(error = %e, "unable to read the artists' aliases");
+            std::collections::HashMap::new()
+        })
+    }
 }
 
 /// A stored `QualityModel` (`{"quality": id, "revision": {...}}`).
@@ -197,11 +231,18 @@ pub fn library_albums(conn: &Connection, albums: Vec<Album>) -> anyhow::Result<V
     let ids: Vec<i64> = albums.iter().map(|a| a.id).collect();
     let releases = store::releases_of_albums(conn, &ids)?;
     let mut clean_titles = std::collections::HashMap::new();
-    {
-        let mut stmt = conn.prepare_cached("SELECT clean_title FROM albums WHERE id = ?1")?;
-        for id in &ids {
-            let clean: String = stmt.query_row([id], |r| r.get(0))?;
-            clean_titles.insert(*id, clean);
+    // One query for the batch, the ids bound by chunks under SQLite's limit.
+    for chunk in ids.chunks(500) {
+        let marks = vec!["?"; chunk.len()].join(", ");
+        let mut stmt = conn.prepare(&format!(
+            "SELECT id, clean_title FROM albums WHERE id IN ({marks})"
+        ))?;
+        let rows = stmt.query_map(rusqlite::params_from_iter(chunk), |r| {
+            Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?))
+        })?;
+        for row in rows {
+            let (id, clean) = row?;
+            clean_titles.insert(id, clean);
         }
     }
     Ok(albums
@@ -225,19 +266,19 @@ pub fn library_albums(conn: &Connection, albums: Vec<Album>) -> anyhow::Result<V
 }
 
 impl MusicLookup for StoreMusicLookup<'_> {
-    fn artists(&self) -> anyhow::Result<Vec<Artist>> {
-        store::list_artists(self.conn)
+    fn artists(&self) -> anyhow::Result<std::sync::Arc<[Artist]>> {
+        if let Some(artists) = self.artists.get() {
+            return Ok(artists.clone());
+        }
+        let artists: std::sync::Arc<[Artist]> = store::list_artists(self.conn)?.into();
+        Ok(self.artists.get_or_init(|| artists).clone())
     }
 
     fn aliases(&self, artist_metadata_id: i64) -> Vec<String> {
-        self.conn
-            .query_row(
-                "SELECT aliases FROM artist_metadata WHERE id = ?1",
-                [artist_metadata_id],
-                |r| r.get::<_, String>(0),
-            )
-            .ok()
-            .and_then(|a| serde_json::from_str(&a).ok())
+        self.aliases
+            .get_or_init(|| self.all_aliases())
+            .get(&artist_metadata_id)
+            .cloned()
             .unwrap_or_default()
     }
 
@@ -333,7 +374,8 @@ pub struct RemoteAlbum {
     pub parsed: Option<ParsedAlbumInfo>,
     /// Shared: every decision about one artist holds the same copy.
     pub artist: Option<Arc<Artist>>,
-    pub albums: Vec<LibraryAlbum>,
+    /// Shared too: a search's decisions hold the searched albums once.
+    pub albums: Arc<[LibraryAlbum]>,
     pub download_allowed: bool,
     pub seed_configuration: Option<SeedConfiguration>,
     pub custom_format_score: i64,
@@ -346,7 +388,7 @@ impl RemoteAlbum {
             release,
             parsed: None,
             artist: None,
-            albums: Vec::new(),
+            albums: Arc::from(Vec::new()),
             download_allowed: false,
             seed_configuration: None,
             custom_format_score: 0,
@@ -408,8 +450,8 @@ impl MusicDecision {
 /// What a search was for, as the engine reads it.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MusicSearch {
-    pub artist: Artist,
-    pub albums: Vec<LibraryAlbum>,
+    pub artist: Arc<Artist>,
+    pub albums: Arc<[LibraryAlbum]>,
     /// The album's title, for an album search; `None` for an artist's.
     pub album_title: Option<String>,
     pub user_invoked: bool,

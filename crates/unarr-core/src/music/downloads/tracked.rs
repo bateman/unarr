@@ -32,7 +32,8 @@ pub struct TrackedAlbumDownload {
     pub item: DownloadClientItem,
     pub state: TrackedDownloadState,
     pub status: TrackedDownloadStatus,
-    pub remote: Option<RemoteAlbum>,
+    /// Shared with the queue items made of it.
+    pub remote: Option<Arc<RemoteAlbum>>,
     pub status_messages: Vec<StatusMessage>,
     pub protocol: Protocol,
     pub indexer: Option<String>,
@@ -142,7 +143,7 @@ fn map_by_title(
 ) -> anyhow::Result<RemoteAlbum> {
     let mut remote = RemoteAlbum::new(ReleaseInfo::default());
     if let Some(artist) = get_artist(lookup, &parsed, None)? {
-        remote.albums = get_albums(lookup, &parsed, &artist, None)?;
+        remote.albums = get_albums(lookup, &parsed, &artist, None)?.into();
         remote.artist = Some(Arc::new(artist));
     }
     remote.parsed = Some(parsed);
@@ -158,7 +159,7 @@ fn map_by_ids(
 ) -> anyhow::Result<RemoteAlbum> {
     let mut remote = RemoteAlbum::new(ReleaseInfo::default());
     remote.artist = store::get_artist(conn, artist_id)?.map(Arc::new);
-    remote.albums = library_albums(conn, store::albums_by_ids(conn, album_ids)?)?;
+    remote.albums = library_albums(conn, store::albums_by_ids(conn, album_ids)?)?.into();
     remote.parsed = Some(parsed);
     Ok(remote)
 }
@@ -183,7 +184,7 @@ pub fn track(
     let history = history_by_download_id(conn, tracked.download_id())?;
     let mut parsed = parse_album_title(&tracked.item.title);
     if let Some(p) = parsed.clone() {
-        tracked.remote = Some(map_by_title(lookup, p)?);
+        tracked.remote = Some(Arc::new(map_by_title(lookup, p)?));
     }
     let download_history = latest_download_history(conn, tracked.download_id())?;
     if let Some((event, _)) = download_history {
@@ -221,7 +222,7 @@ pub fn track(
                 }
             }
             if let Some(p) = parsed.clone() {
-                tracked.remote = Some(map_by_ids(conn, p, first.artist_id, &album_ids)?);
+                tracked.remote = Some(Arc::new(map_by_ids(conn, p, first.artist_id, &album_ids)?));
             }
         }
         if let Some(remote) = &mut tracked.remote {
@@ -229,7 +230,7 @@ pub fn track(
                 .and_then(|g| g.data["indexerFlags"].as_str())
                 .and_then(|f| f.parse::<i64>().ok())
             {
-                remote.release.indexer_flags = flags;
+                Arc::make_mut(remote).release.indexer_flags = flags;
             }
         }
     }

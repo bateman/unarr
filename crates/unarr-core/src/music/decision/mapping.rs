@@ -289,9 +289,10 @@ pub fn find_artist_inexact<'a>(
     title: &str,
 ) -> Option<&'a Artist> {
     let clean = clean_artist_name(title);
-    let starts_with_the = title.len() >= 4 && title[..4].eq_ignore_ascii_case("the ");
+    // By `get`: a title's fourth byte may fall inside a character.
+    let starts_with_the = title.get(..4).is_some_and(|p| p.eq_ignore_ascii_case("the "));
     let the_title = if starts_with_the {
-        clean_artist_name(&title[4..])
+        clean_artist_name(title.get(4..).unwrap_or_default())
     } else {
         format!("the{clean}")
     };
@@ -417,13 +418,10 @@ fn by_string_and_year<'a>(
         .collect();
     let mut out = Vec::new();
     for (i, s) in kept.iter().enumerate() {
-        // The original compares with the item before in the whole sorted
-        // list, not in the filtered one.
-        if i > 0 {
-            let position = scored.iter().position(|x| std::ptr::eq(x, *s)).unwrap_or(0);
-            if position > 0 && scored[position - 1].total - s.total >= TITLE_FUZZ_GAP {
-                break;
-            }
+        // The original's `TakeWhile` indexes the whole sorted list with the
+        // index in the filtered sequence: `sortedAlbums[i - 1]`.
+        if i > 0 && scored[i - 1].total - s.total >= TITLE_FUZZ_GAP {
+            break;
         }
         out.push(s.album);
     }
@@ -557,5 +555,61 @@ mod tests {
         assert!(!match_date(Some(2009), Some(2018)).is_match);
         assert!(match_date(None, Some(2018)).is_match);
         assert!(match_date(Some(2009), None).is_match);
+    }
+
+    /// A title whose fourth byte falls inside a character maps, with an
+    /// empty library, to nothing instead of panicking the batch.
+    #[test]
+    fn titles_beyond_ascii_map_without_panicking() {
+        let parsed =
+            crate::music::parser::parse_album_title("José González - Vestiges & Claws (2015) [FLAC]")
+                .expect("parsed");
+        assert_eq!(parsed.artist_name, "José González");
+        for name in [parsed.artist_name.as_str(), "Café Tacvba", "坂本龍一", "The"] {
+            assert!(find_artist_inexact(&[], &|_| Vec::new(), name).is_none());
+        }
+    }
+
+    fn album(id: i64, year: i64) -> LibraryAlbum {
+        LibraryAlbum {
+            album: crate::music::store::Album {
+                id,
+                foreign_album_id: String::new(),
+                artist_metadata_id: 1,
+                artist_id: 1,
+                title: format!("X{id}"),
+                overview: None,
+                disambiguation: None,
+                images: serde_json::Value::Null,
+                links: serde_json::Value::Null,
+                genres: serde_json::Value::Null,
+                ratings: serde_json::Value::Null,
+                monitored: true,
+                any_release_ok: true,
+                profile_id: 1,
+                album_type: "Album".into(),
+                secondary_types: serde_json::Value::Null,
+                release_date: Some(format!("{year}-06-15T00:00:00Z")),
+                added: None,
+                add_options: serde_json::Value::Null,
+                last_search_time: None,
+            },
+            clean_title: format!("x{id}"),
+            releases: Vec::new(),
+        }
+    }
+
+    /// `FindByStringAndYearInexact`'s gap is measured against the item
+    /// before in the whole sorted list, at the index of the filtered one:
+    /// X1 (filtered out by its title) does not shield X2 from X0.
+    #[test]
+    fn the_year_search_keeps_the_originals_neighbour() {
+        // Searched for 2000: X0 2001 (+0.1), X1 2000 (+0.2), X2 2006 (-0.25).
+        let albums = vec![album(0, 2001), album(1, 2000), album(2, 2006)];
+        let titles = [1.0, 0.6, 0.7];
+        let score = |a: &LibraryAlbum| titles[a.album.id as usize];
+        let found = by_string_and_year(&albums, &score, Some(2000));
+        let ids: Vec<i64> = found.iter().map(|a| a.album.id).collect();
+        assert_eq!(ids, vec![0]);
     }
 }

@@ -423,6 +423,12 @@ pub async fn run(ctx: &Context<'_>, sets: &[CheckSet], standing: &[HealthCheck])
                     if ctx.personality == crate::Personality::Prowlarr {
                         result.wiki_url = result.wiki_url.replace("/sonarr/", "/prowlarr/");
                     }
+                    if ctx.personality == crate::Personality::Lidarr {
+                        result.wiki_url = result
+                            .wiki_url
+                            .replace("/sonarr/", "/lidarr/")
+                            .replace("-sonarr-", "-lidarr-");
+                    }
                     if ctx.personality == crate::Personality::Radarr {
                         // The same pages under the other application's name.
                         result.wiki_url = result

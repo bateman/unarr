@@ -445,12 +445,24 @@ to the oracle; the identification vectors pass.
 7. **Measurements**: four personalities idle and at work, Lidarr's table in
    `docs/originals-comparison.md`.
 8. **The clients of the homelab** (decision 10): their exchanges replayed.
+   With them, what 6b left (its status below):
+   - the Prowlarr sync into Lidarr recorded from the original Prowlarr
+     into the original Lidarr, replayed against Unarr's Lidarr (6b's third
+     exit criterion);
+   - the real Lidarr's searches recorded into the real Prowlarr, replacing
+     the `t=music` requests 5b wrote by hand (the one exception to "no
+     Prowlarr golden re-recorded");
+   - `parse` and `history/failed` (Mark as failed), recorded and replayed;
+   - the hub of `golden-acquisition`, compared as Radarr's is.
 9. **The homelab run**: Unarr replaces Lidarr beside the other
    personalities; `docs/homelab-compose.md` gains the `lidarr` alias and its
    checklist.
 
 Exit: the UI adds an artist and saves every settings page; the audit's high
-and medium findings are closed; the homelab's clients work unchanged; on the
+and medium findings are closed; the homelab's clients work unchanged;
+Prowlarr's Lidarr sync replays, and the recorded Lidarr searches replace
+5b's hand-written ones in Prowlarr's goldens; `parse`, `history/failed`
+and the acquisition's hub replay as the original's; on the
 homelab Unarr replaces Lidarr, and an album is searched, grabbed, identified,
 imported and renamed with history, hub messages and notifications as the
 original's.
@@ -821,13 +833,13 @@ done, point 5 in part (below).
 |----------------|--------|
 | An `RssSync` and an `AlbumSearch` each end in a grab with the queue, history and commands equal to the oracle | Yes. `golden-acquisition` (52 answers, `make golden-lidarr-acquisition`) records the real Lidarr's interactive searches, grabs, push, queue, removal to the blocklist, then `RssSync` (7 reports, 3 grabbed), `AlbumSearch` (1 grabbed) and `ArtistSearch` (none). `tests/contract_lidarr.rs` replays all 52 with the command runtime against the Rust mock. Not compared: the clocks, and the download ids the clients make up (and the queue ids hashed from them). The hub is not compared yet. |
 | The parser and decision vectors pass | Yes. The parser's (`music_parser_vectors.rs`), four methods skipped (three `[Ignore]` in the original, one random); the seven decision fixtures driven by test cases, 60 cases (`music::decision::specs`). |
-| Prowlarr's Lidarr sync replays | No. Not recorded: left to the next step (below). |
+| Prowlarr's Lidarr sync replays | No. Not recorded: moved to 6d, point 8, and its exit criteria. |
 
 What 6b delivered against its five points:
 
 1. **Parser and qualities**: `music::parser` (titles, artist and album
    names, release groups, the search-criteria variant) and
-   `music::parser::quality` (the 39 qualities, codec, bitrate, extension).
+   `music::parser::quality` (the 38 qualities, codec, bitrate, extension).
 2. **Search**: `AlbumSearch`, `ArtistSearch`, `MissingAlbumSearch`,
    `CutoffUnmetAlbumSearch` and `RssSync` as commands; `t=music` with
    `artist` and `album`, then the text tier; the music categories; the
@@ -850,14 +862,12 @@ Measured by hand (`docs/originals-comparison.md`, "Lidarr at work"):
 302 MiB idle for the original against 41, 6.06 s of CPU over the commands
 and reads against 0.17.
 
-Not done, for the next step:
+Moved to 6d, point 8: the Prowlarr sync into Lidarr, the real Lidarr's
+searches into the real Prowlarr, `parse` and `history/failed`, and the hub
+of the acquisition list.
 
-- the Prowlarr sync into Lidarr recorded from the original Prowlarr into
-  the original Lidarr and replayed against Unarr's Lidarr;
-- the real Lidarr's searches recorded into the real Prowlarr, replacing
-  the `t=music` requests 5b wrote by hand;
-- `parse` and `history/failed` (Mark as failed), not served yet;
-- the hub of the acquisition list, compared as Radarr's is;
+Not done otherwise:
+
 - Lidarr's custom formats (score 0, an empty list), the pending releases
   listed in the queue, the `RemovedArtistCheck`.
 
