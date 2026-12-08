@@ -90,9 +90,8 @@ database read-only and changes none of its data.
 1. Stop the originals. Back up their config folders.
 2. Mount each config folder, and your media and downloads at the same
    paths the originals saw: the imported root folders and download client
-   paths are used as they are. Do not mount the config folders read-only:
-   the originals keep their databases in SQLite's WAL mode, and SQLite
-   cannot open one read-only without creating a `-shm` file next to it.
+   paths are used as they are. The config folders can be mounted
+   read-only (`:ro`).
 3. Create `./unarr` (as above) and start Unarr, here with all three:
 
    ```yaml
@@ -109,9 +108,9 @@ database read-only and changes none of its data.
          - "9696:9696"
        volumes:
          - ./unarr:/config
-         - ./sonarr:/import/sonarr
-         - ./radarr:/import/radarr
-         - ./prowlarr:/import/prowlarr
+         - ./sonarr:/import/sonarr:ro
+         - ./radarr:/import/radarr:ro
+         - ./prowlarr:/import/prowlarr:ro
          - /data:/data
        networks:
          media:
