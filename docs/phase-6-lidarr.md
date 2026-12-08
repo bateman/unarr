@@ -456,9 +456,9 @@ original's.
 
 ## Decisions
 
-Each with its options and the recommendation. Those settled by the facts of
-the maintainer's installation say so; those only the maintainer can settle
-are marked **(maintainer)**.
+Each with its options, the recommendation and the option taken. Those
+settled by the facts of the maintainer's installation say so; the others
+were settled by the maintainer on 8 December 2026.
 
 - **The pin**: 3.1.6.5079, the latest stable and what the NAS runs.
 - **The branch flavor** `lidarr`, already in `CLAUDE.md`. Branches:
@@ -487,13 +487,17 @@ default), so A would import less than the original on the NAS.
   decoders for every format of decision 3, and fingerprints that must equal `fpcalc`'s
   bit for bit.
 
-**Settled: A**, by the ffprobe precedent. The oracle and the tests use one
-`fpcalc` pinned by SHA-256 (chromaprint's release), as the replay uses the
-original's ffprobe. **(maintainer)**: how the NAS's container gets it
-(mounted, or a derived image); without it the NAS would identify by tags
-and distance only, under the health warning of 6c. Not checked: whether
-the linuxserver Lidarr image ships chromaprint's `fpcalc` (it would say
-whether the maintainer's Lidarr fingerprints today).
+**Settled: A** by the maintainer, by the ffprobe precedent: `fpcalc` is
+external and mounted into the container as ffprobe is. Checked on the NAS:
+the linuxserver Lidarr image ships `/usr/bin/fpcalc` 1.6.0, built with
+FFmpeg, so the maintainer's Lidarr fingerprints today. Unarr's image is
+distroless with no C library, so that binary cannot be reused: the NAS
+gets a static one, chromaprint's own release asset
+`chromaprint-fpcalc-1.6.0-linux-x86_64.tar.gz` (github.com/acoustid/chromaprint,
+tag `v1.6.0`, the version the NAS runs today), pinned by SHA-256. That it
+is statically linked is checked when it is pinned. 1.6.0 meets the 1.4.3
+floor of `FpcalcCheck`. The oracle and the tests use the same pinned
+binary, as the replay uses the original's ffprobe.
 
 ### 3. Reading tags
 
@@ -525,10 +529,12 @@ Recommended: **A**. The imported library holds all its metadata and runs
 without the server; the original already lets the user point at a mirror;
 tests and the oracle use recorded answers under
 `tests/fixtures/metadata/api.lidarr.audio/`, and the daily
-`metadata-servers` check covers the new host. **(maintainer)**: A, B or C;
-and whether the NAS's Lidarr has `MetadataSource` set (read in 6a). Not
-checked: whether `api.lidarr.audio` refuses data-centre networks; if it
-does, the recordings and the daily check are made from the NAS.
+`metadata-servers` check covers the new host.
+
+**Taken: A**, as the original, as recommended. Whether the NAS's Lidarr has
+`MetadataSource` set is read from the backup in 6a. Not checked: whether
+`api.lidarr.audio` refuses data-centre networks; if it does, the
+recordings and the daily check are made from the NAS.
 
 ### 5. Tag writing
 
@@ -544,10 +550,12 @@ rescan.
   recordings), only the padding set aside, with the `retag` preview as the
   dry run.
 
-**Settled for the NAS by the facts**: `WriteAudioTags` is `No` and no
-scrubbing, so nothing is written there either way. Recommended: **B**, as
-#13 says, since the setting is the original's. **(maintainer)**: B, or A
-and the phase closes sooner by some 1.5 thousand lines.
+`WriteAudioTags` is `No` on the NAS and nothing is scrubbed, so nothing
+is written there either way. Recommended: **B**, as #13 says, since the
+setting is the original's.
+
+**Taken: B**, in 6d, format by format, as recommended. The sizing already
+counts it.
 
 ### 6. AcoustID's client key
 
@@ -563,7 +571,14 @@ AcoustID.
 
 Recommended: **B**. A key is an application's registration, not a user
 agent: using Lidarr's is a claim to be Lidarr that section 7's rule does
-not cover. **(maintainer)**.
+not cover.
+
+**Taken: A for now**, against the recommendation: Lidarr's key, as the
+original sends it. The question is tied to the user agents towards the
+Servarr services, which are on hold (`docs/DESIGN.md` section 7), and is
+settled with them. Follow-up outside phase 6: documentation on creating
+MusicBrainz and AcoustID accounts for Unarr; nothing more is decided
+here.
 
 ### 7. Import lists
 
@@ -582,19 +597,25 @@ three metadata writers keep their settings, as in the earlier phases.
 
 ### 9. Plugins
 
-**Settled: not supported.** `system/plugins` answers an empty list, an
-install is refused with a message. **(maintainer)**: confirm the NAS's
-Lidarr has no plugin installed (the backup cannot show it).
+**Settled: not implemented, for now.** The maintainer confirmed that the
+NAS's Lidarr has no plugin. `system/plugins` answers an empty list, an
+install is refused with a message. In 6a the README says so, in a "What it
+does not do" section (created then: the README has none today), for when
+the Lidarr personality becomes available.
 
 ### 10. The clients of this personality
 
 - **Prowlarr**: Unarr's own syncs into Unarr's Lidarr over HTTP (phase 5's
   decision 2); the real Prowlarr syncing into the real Lidarr is recorded
   in 6b.
-- **Unpackerr**, **Recyclarr**, the homelab's scripts (the list is
-  confirmed): their requests read from the homelab repository or recorded
-  against the original, replayed in 6d. **(maintainer)**: access to the
-  homelab repository, or the requests each makes.
+- **Unpackerr**, **Recyclarr**, the homelab's scripts `check-downloads`,
+  `check-seeders`, `check-coverage` and `assess-logs` (the list is
+  confirmed): **settled**, their requests are read from the homelab
+  repository (endpoints and parameters only; nothing of that repository
+  enters this tree: no addresses, host names, keys or paths) and replayed
+  in 6d. The table of endpoints per client is not written yet: this
+  session could not attach the homelab repository (the permission was
+  refused). It is written here, or in 6a, by a session that can read it.
 
 ### 11. Credentials and the maintainer's data in `lidarr.db`
 
@@ -629,22 +650,16 @@ under a non-commercial licence and do not enter the tree.
 
 Answered on 7 December 2026: the version, the backup, fingerprinting and
 tag writing, the import lists, download clients, notifications, indexers
-and metadata writers, what talks to Lidarr (the map above). Open:
-
-1. Decision 2: how the NAS's container gets `fpcalc`.
-2. Decision 4: A, B or C for the metadata server.
-3. Decision 5: tag writing B, or A.
-4. Decision 6: AcoustID's key.
-5. Decision 9: no plugins on the NAS.
-6. Decision 10: the requests each homelab client makes, or access to the
-   homelab repository to read them.
+and metadata writers, what talks to Lidarr (the map above). Answered on 8
+December 2026: decisions 2, 4, 5, 6, 9 and 10 (above). Nothing is left
+open with the maintainer.
 
 ## Out of scope
 
 Bazarr; streaming or playing music; import lists; download clients outside
 Unarr's four; notification kinds beyond Discord, Plex and the webhook;
 Lidarr's native indexers; the metadata writers (Kodi, WDTV, Roksbox);
-plugins; MusicBrainz asked directly (unless decision 4 takes C); HTTPS
+plugins (for now); MusicBrainz asked directly (decision 4); HTTPS
 serving; the switch of the user agents to Unarr's own (section 7, on hold);
 anything the maintainer's Lidarr does not use.
 
@@ -669,8 +684,7 @@ tag reader is as large as the formats it covers: 6c reads only the NAS's
 formats with MP3 and FLAC, and each other format is sized when it is
 planned (WMA needs a reader of its own). If 6c's first half (tags,
 fingerprints, metadata read, identification) is the size of 6b alone, it is
-cut there, as 4c was. Without tag writing (decision 5, A) 6d is some 1.5 thousand lines
-smaller.
+cut there, as 4c was.
 
 ## Verification strategy
 
