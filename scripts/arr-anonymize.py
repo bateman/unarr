@@ -840,8 +840,17 @@ LIDARR_SAFE_CONFIG = {
 LIDARR_HISTORY_KEYS = {
     "age", "ageHours", "ageMinutes", "publishedDate", "size", "protocol", "downloadForced", "releaseGroup",
     "releaseSource", "indexerFlags", "customFormatScore", "reason", "fileId", "trackFileId", "importedTrackFileId",
-    "preferredWordScore", "qualityVersion", "downloadClient", "skipped",
+    "preferredWordScore", "qualityVersion", "skipped",
+    # DownloadHistory's release: its public name (the History's SourceTitle
+    # keeps it too) and what the release says of itself.
+    "title", "artist", "album", "downloadProtocol",
 }
+# Public services a notification posts to: their host is no one's (an
+# artist's links may name it), the rest of the URL is the user's secret.
+LIDARR_PUBLIC_SERVICES = {"discord.com", "discordapp.com", "ptb.discord.com", "canary.discord.com",
+                          "hooks.slack.com", "api.telegram.org", "api.pushover.net", "ntfy.sh", "plex.tv"}
+# Values kept whatever their key: dates, numbers, booleans.
+LIDARR_PLAIN_VALUE = re.compile(r"\d{4}-\d{2}-\d{2}(T[\d:.]+Z?)?|-?\d+(\.\d+)?|true|false|True|False")
 # The metadata server the original asks unless `metadatasource` says
 # another: an address of a mirror that is not this one is replaced.
 LIDARR_PUBLIC_METADATA = {"api.lidarr.audio"}
@@ -867,6 +876,20 @@ class LidarrAnonymizer(Anonymizer):
         return (digest * 4)[: len(value)]
 
     def replace_url(self, value: str, implementation: str) -> str:
+        try:
+            public = (urllib.parse.urlsplit(value).hostname or "").lower() in LIDARR_PUBLIC_SERVICES
+        except ValueError:
+            public = False
+        if public:
+            # A public service's host is in the library's own links (an
+            # artist's Discord): what is the user's is the rest of the URL,
+            # remembered whole and segment by segment.
+            self.secrets.setdefault(value, "url")
+            for part in re.split(r"[/?&=#]", urllib.parse.urlsplit(value).path + "?" + urllib.parse.urlsplit(value).query):
+                if len(part) >= 8:
+                    self.forget(part, "credential")
+            trailing = "/" if value.endswith("/") else ""
+            return f"https://{implementation.lower()}.invalid{trailing}"
         self.forget(value)
         try:
             parts = urllib.parse.urlsplit(value)
@@ -976,6 +999,9 @@ class LidarrAnonymizer(Anonymizer):
         for key, value in list(data.items()):
             if key in LIDARR_HISTORY_KEYS or not isinstance(value, str) or value == "":
                 continue
+            # A date, a number or a flag says nothing of anyone.
+            if LIDARR_PLAIN_VALUE.fullmatch(value):
+                continue
             k = key.lower()
             if value.lower().startswith("magnet:"):
                 self.forget(value, "url")
@@ -987,9 +1013,11 @@ class LidarrAnonymizer(Anonymizer):
                 data[key] = self.token(value)
             elif k in HISTORY_PATH_KEYS or value.startswith("/") or self.is_windows(value):
                 data[key] = self.rewrite_path(value)
-            elif k in HISTORY_TEXT_KEYS:
+            elif k in HISTORY_TEXT_KEYS or k == "downloadclient":
+                # The names the user gave the indexers and clients, as the
+                # providers' own are replaced.
                 self.forget(value, "provider name" if k != "message" else "message")
-                data[key] = HISTORY_TEXT_KEYS[k]
+                data[key] = HISTORY_TEXT_KEYS.get(k, "Download client")
             else:
                 self.forget(value, "history value")
                 data[key] = "redacted"

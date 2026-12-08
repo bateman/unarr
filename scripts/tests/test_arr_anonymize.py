@@ -317,3 +317,16 @@ class LidarrAllowlist(unittest.TestCase):
         self.con.execute("UPDATE Albums SET Overview = ? WHERE Id = 1", (self.library.SECRETS["plex token"],))
         leaked = self.anon.verify({})
         self.assertEqual([kind for _, kind, _ in leaked], ["credential"])
+
+    def test_a_public_service_host_in_the_library_is_no_leak(self):
+        # The webhook's host is Discord's, which an artist's links name too:
+        # the webhook's path is the secret, not the host.
+        con = self.library.blank()
+        self.library.populate(con)
+        con.execute("UPDATE ArtistMetadata SET Links = ? WHERE Id = 1",
+                    (json.dumps([{"url": "https://discord.com/invite/someband", "name": "discord"}]),))
+        anon = anonymize.LidarrAnonymizer(con)
+        anon.run()
+        self.assertEqual(anon.verify({}), [])
+        self.assertNotIn("AbCdEfGhIjKlMnOpQrStUvWxYz0123456789", "\n".join(con.iterdump()))
+        con.close()
