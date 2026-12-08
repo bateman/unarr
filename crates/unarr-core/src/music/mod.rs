@@ -7,6 +7,7 @@ pub mod countries;
 pub mod decision;
 pub mod defaults;
 pub mod downloads;
+pub mod fingerprint;
 pub mod parser;
 pub mod quality;
 pub mod request;

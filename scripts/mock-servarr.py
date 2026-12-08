@@ -221,9 +221,10 @@ METADATA_HOSTS = (
     # the definitions of its data folder, the fixture's pinned copy.
     "prowlarr.servarr.com",
     # Lidarr's: its metadata server, the Servarr services and the cover
-    # image hosts its metadata answers name. AcoustID (api.acoustid.org)
-    # is refused until milestone 6c gives it hand-made answers.
+    # image hosts its metadata answers name, and AcoustID, answered by
+    # fingerprint from hand-made answers (see `acoustid` below).
     "api.lidarr.audio",
+    "api.acoustid.org",
     "lidarr.servarr.com",
     "imagecache.lidarr.audio",
     "images.lidarr.audio",
@@ -721,6 +722,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         q = dict(urllib.parse.parse_qsl(parsed.query, keep_blank_values=True))
         path = parsed.path
         host, _, rest = path[1:].partition("/")
+        if host == "api.acoustid.org":
+            return self.acoustid(body)
         if host in METADATA_HOSTS:
             return self.metadata(host, "/" + rest, parsed.query)
         if host in tracker_hosts():
@@ -1341,6 +1344,39 @@ class Handler(http.server.BaseHTTPRequestHandler):
         return self.json({"result": f"method name not recognized: {method}", "arguments": {}}, f"transmission/{method}")
 
     # --- Metadata upstreams
+
+    def acoustid(self, body: bytes) -> None:
+        """AcoustID's lookup (Lidarr's FingerprintingService): a form, gzip
+        compressed, of `fingerprint.<i>` and `duration.<i>`. Each
+        fingerprint is answered from tests/fixtures/metadata/api.acoustid.org/
+        fingerprints.json, hand-made in AcoustID's shape (decision 12 of
+        docs/phase-6-lidarr.md: AcoustID knows no generated tone); an
+        unknown one gets no result. The form is logged whole, so that a
+        clip's fingerprint can be read from a recording."""
+        if self.headers.get("Content-Encoding", "").lower() == "gzip":
+            import gzip
+
+            body = gzip.decompress(body)
+        form = dict(urllib.parse.parse_qsl(body.decode("utf-8", "replace"), keep_blank_values=True))
+        log(f"acoustid lookup: {json.dumps(form)}")
+        if self.logfile:
+            with self.logfile.open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"acoustidForm": form}, ensure_ascii=False) + "\n")
+        stored = self.fixtures / "metadata" / "api.acoustid.org" / "fingerprints.json"
+        known = json.loads(stored.read_text(encoding="utf-8")) if stored.exists() else {}
+        answers = []
+        i = 0
+        while f"fingerprint.{i}" in form:
+            if f"duration.{i}" not in form:
+                return self.json(
+                    {"error": {"code": 2, "message": f'missing required parameter "duration.{i}"'}, "status": "error"},
+                    "acoustid error",
+                )
+            entry = known.get(form[f"fingerprint.{i}"])
+            results = [] if entry is None else [entry]
+            answers.append({"index": i, "results": results})
+            i += 1
+        return self.json({"fingerprints": answers, "status": "ok"}, f"acoustid {i} fingerprints")
 
     def metadata(self, host: str, path: str, query: str) -> None:
         if host in ARTWORK_HOSTS:

@@ -1,0 +1,12 @@
+# The fpcalc Lidarr's fingerprinting runs (docs/phase-6-lidarr.md, decision 2):
+# chromaprint's own static build, the version the maintainer's Lidarr image
+# ships, external to Unarr as ffprobe is (--fpcalc / UNARR_FPCALC, else the
+# PATH). Checked statically linked when pinned (readelf: no dynamic section,
+# no interpreter).
+#
+# version  chromaprint's release tag, without the v
+# url      the release asset
+# sha256   of that tarball
+version = 1.6.0
+url = https://github.com/acoustid/chromaprint/releases/download/v1.6.0/chromaprint-fpcalc-1.6.0-linux-x86_64.tar.gz
+sha256 = 946dc3eade645eb835c8d163c6bb354e092239988bff190b9c42589e8d5cf00a

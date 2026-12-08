@@ -1,0 +1,39 @@
+{
+  "_comment": "Hand-made AcoustID answers (docs/phase-6-lidarr.md, decision 12): the fingerprints the original's fpcalc gives the untagged clips of tests/fixtures/music (read from the mock's log of its lookups), each mapped to the recording of its track. The result ids are made up; AcoustID knows no generated tone.",
+  "AQAAG5ESLUmiTE1wBDgA_MBxwMeB9BAAIAAAmcGwTIEA": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "score": 0.95,
+    "recordings": [
+      {
+        "id": "81d260e3-995c-49be-b28b-6a5f82b084ec"
+      }
+    ]
+  },
+  "AQAAG020ZJSm4AB-A8dxADhy_NBxHQBwAAEOViBo1zIogBPQAA": {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "score": 0.95,
+    "recordings": [
+      {
+        "id": "295d16bc-d21c-49b3-9795-2b83cfe5ac9a"
+      }
+    ]
+  },
+  "AQAAG4mSSEoSURNw4AAA_MCPXziOEwAA4AAAQygRwRlCDQw": {
+    "id": "00000000-0000-4000-8000-000000000003",
+    "score": 0.95,
+    "recordings": [
+      {
+        "id": "e42610ac-c8f6-4302-9fa2-987c1410c2b6"
+      }
+    ]
+  },
+  "AQAAG8kSLUmiRIqBA8CBG8AB7MABAACwAzKu9eYD": {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "score": 0.95,
+    "recordings": [
+      {
+        "id": "685ad532-33a1-403e-9790-2d800c72c64b"
+      }
+    ]
+  }
+}
