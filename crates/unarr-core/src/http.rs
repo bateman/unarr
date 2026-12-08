@@ -42,11 +42,14 @@ pub fn servarr_proxy_user_agent(personality: crate::Personality) -> String {
 /// [`crate::pin`]).
 const ORIGINAL_PLATFORM: &str = "ubuntu 24.04";
 
-/// The pinned original's own `User-Agent`, built here and nowhere else;
-/// none for a personality with no pin.
+/// The pinned original's own `User-Agent`, built here and nowhere else.
+/// Every personality has a pin since milestone 6a; the `Option` keeps the
+/// rule of DESIGN.md section 7 as it stands, Unarr's own name for none
+/// (the user-agent topic is on hold).
 fn original_user_agent(personality: crate::Personality) -> Option<String> {
-    crate::pin::of(personality)
-        .map(|pin| format!("{}/{} ({ORIGINAL_PLATFORM})", personality.app_name(), pin.version))
+    let pin = crate::pin::of(personality);
+    let agent = format!("{}/{} ({ORIGINAL_PLATFORM})", personality.app_name(), pin.version);
+    Some(agent)
 }
 
 /// Unarr's own name, for a personality with no original pinned.

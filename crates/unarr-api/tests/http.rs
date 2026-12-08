@@ -1358,7 +1358,7 @@ fn without_auth(personality: Personality, url_base: &str) -> axum::Router {
 /// Read from the pin, so that a new pin needs no edit here; the format
 /// itself is checked by the unit tests of `src/http.rs`.
 fn built(personality: Personality) -> String {
-    let pin = unarr_core::pin::of(personality).expect("a pinned release");
+    let pin = unarr_core::pin::of(personality);
     chrono::DateTime::parse_from_rfc3339(pin.build_time)
         .expect("the pin's build_time")
         .with_timezone(&chrono::Utc)

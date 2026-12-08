@@ -1187,7 +1187,7 @@ mod tests {
             "Thu, 29 Feb 2024 08:05:09 GMT"
         );
         for personality in [Personality::Sonarr, Personality::Radarr, Personality::Lidarr] {
-            let pinned = unarr_core::pin::of(personality).unwrap().build_time;
+            let pinned = unarr_core::pin::of(personality).build_time;
             assert_eq!(build_date(personality), http_date(pinned).as_str());
             assert!(!http_date(pinned).is_empty(), "{pinned}");
         }
