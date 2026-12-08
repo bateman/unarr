@@ -382,33 +382,33 @@ without it: about what the table above gives for the unwinding (28 to
 
 ### Real library (38 series, 193 movies)
 
-Library `real`; Unarr `6d6c2d3, sha256 037e0896af70`; Sonarr 4.0.20.3014, Radarr 7.0.3.10918; first start 300 s, idle 900 s, tail 300 s; .NET heap limit 768 MiB; 5 warm-up passes; 2026-12-07.
+Library `real`; Unarr `d74c33d-dirty, sha256 0e9c46ca7490`; Sonarr 4.0.20.3014, Radarr 7.0.3.10918; first start 300 s, idle 900 s, tail 300 s; .NET heap limit 768 MiB; **warm-up not settled for originals and unarr: raise --warmup**; 5 warm-up passes; 2026-12-08.
 
 | | Sonarr + Radarr | Unarr | Less |
 |---|--:|--:|--:|
-| First answer on both ports | 1.82 s | 0.23 s | 7.9× sooner |
-| Idle, at the end of the idle window: RSS | 522 MiB | 40 MiB | 92 % |
-| Same, anonymous memory | 302 MiB | 17 MiB | 94 % |
-| Idle CPU, from minute 5 of the window | 19.9 s/h | 1.2 s/h | 94 % |
-| The reads: CPU | 2.95 s | 0.96 s | 67 % |
-| The reads: time | 2.89 s | 1.09 s | 62 % |
+| First answer on both ports | 1.81 s | 0.19 s | 9.6× sooner |
+| Idle, at the end of the idle window: RSS | 514 MiB | 40 MiB | 92 % |
+| Same, anonymous memory | 293 MiB | 17 MiB | 94 % |
+| Idle CPU, from minute 5 of the window | 18.9 s/h | 1.3 s/h | 93 % |
+| The reads: CPU | 2.71 s | 0.94 s | 65 % |
+| The reads: time | 2.60 s | 1.07 s | 59 % |
 | Peak anonymous memory during the reads | 393 MiB | 48 MiB | 88 % |
-| Anonymous memory at the end of the tail | 393 MiB | 40 MiB | 90 % |
-| Idle CPU in the tail, from its first minute | 8.7 s/h | 1.2 s/h | 86 % |
+| Anonymous memory at the end of the tail | 401 MiB | 40 MiB | 90 % |
+| Idle CPU in the tail, from its first minute | 7.6 s/h | 0.9 s/h | 88 % |
 
 | p50 / max, ms | Originals | Unarr |
 |---|--:|--:|
-| Sonarr /api/v3/series | 8.5 / 11.6 | 3.4 / 4.2 |
-| Sonarr /api/v3/history | 30.0 / 40.3 | 4.0 / 4.7 |
-| Sonarr /api/v3/wanted/missing | 5.3 / 8.9 | 2.6 / 4.6 |
-| Sonarr /api/v3/calendar | 4.9 / 5.9 | 2.0 / 2.4 |
-| Sonarr /api/v3/queue | 1.8 / 2.2 | 0.7 / 1.0 |
-| Radarr /api/v3/movie | 23.0 / 33.3 | 20.7 / 30.7 |
-| Radarr /api/v3/history | 25.3 / 37.6 | 7.4 / 10.1 |
-| Radarr /api/v3/wanted/missing | 18.6 / 30.3 | 4.1 / 4.6 |
-| Radarr /api/v3/calendar | 12.0 / 14.7 | 4.3 / 5.9 |
-| Radarr /api/v3/queue | 1.6 / 2.4 | 0.6 / 1.0 |
-| Sonarr /api/v3/episode | 5.9 / 44.1 | 2.3 / 4.6 |
+| Sonarr /api/v3/series | 8.8 / 11.8 | 3.4 / 4.2 |
+| Sonarr /api/v3/history | 27.5 / 37.4 | 4.0 / 5.0 |
+| Sonarr /api/v3/wanted/missing | 4.9 / 9.3 | 2.5 / 3.0 |
+| Sonarr /api/v3/calendar | 4.8 / 6.1 | 2.1 / 5.2 |
+| Sonarr /api/v3/queue | 1.5 / 1.8 | 0.6 / 2.0 |
+| Radarr /api/v3/movie | 17.6 / 24.5 | 20.9 / 22.8 |
+| Radarr /api/v3/history | 19.2 / 33.8 | 7.9 / 9.7 |
+| Radarr /api/v3/wanted/missing | 18.4 / 27.6 | 4.0 / 6.3 |
+| Radarr /api/v3/calendar | 9.3 / 13.9 | 3.9 / 5.5 |
+| Radarr /api/v3/queue | 1.5 / 1.8 | 0.6 / 1.2 |
+| Sonarr /api/v3/episode | 5.2 / 45.0 | 2.2 / 4.3 |
 
 ### Scaled library (950 series, 2,123 movies)
 
@@ -448,11 +448,12 @@ Prowlarr's forced sync into Sonarr and Radarr (milestone 5e, the section
 time of the applications' tests of the new indexers through Prowlarr,
 both sides paced by its rate limit. A single run, not repeated.
 
-On the real library, in the `6d6c2d3` run (#87, the decisions of a
-Sonarr batch sharing their series and episodes), no route is slower than
-the original's, at p50 or at the maximum. Radarr's `/movie`, slower in
-the `2af4641`, `ed16a60`, `d9c712e` and `6087468` runs, is 20.7 ms at p50
-against 23.0.
+On the real library, in the `d74c33d` run (milestone 6a, Lidarr
+read-only; Sonarr's and Radarr's routes unchanged), Radarr's `/movie`:
+20.9 ms at p50 against 17.6. It is faster at the maximum (22.8 against
+24.5). It was not slower in the `6d6c2d3` run (20.7 against 23.0): the
+change is on the originals' side, and the branch does not touch the
+route. A single run, not repeated.
 
 On the scaled library, in the `6d6c2d3` run, Radarr's `/movie`: 235.1 ms
 at p50 against 219.0, and 272.8 at the maximum against 264.7. It was
@@ -836,6 +837,69 @@ the timed call is the second to each indexer. The originals' idle CPU
 includes the three .NET runtimes' start-up work in the first minutes. A
 single run, not repeated.
 
+### Lidarr (milestone 6a, read-only)
+
+`scripts/compare-originals.py` does not cover Lidarr yet, as it did not
+cover Prowlarr in 5a: Lidarr was measured by hand on 2026-12-08 in the
+cloud session. The original 3.1.6.5079, run by `make lidarr` with the mock
+its only way out, against Unarr's release build at `d74c33d`
+(`lidarr/phase-6a-read-only`), glibc's allocator, Lidarr alone. Two
+libraries:
+
+- the fixture in the tree: 9 artists, 36 albums, 3,199 tracks, 311 files;
+- the maintainer's whole backup, anonymised, which stays under `.cache`:
+  96 artists, 1,520 albums, 251,915 tracks, 4,726 files.
+
+Each side started, idled three minutes, then made ten reads twice; the
+second call is timed. RSS and anonymous memory come from
+`/proc/<pid>/smaps_rollup`, in MiB:
+
+| | Lidarr 3.1.6, fixture | Unarr, fixture | Lidarr 3.1.6, whole backup | Unarr, whole backup |
+|---|--:|--:|--:|--:|
+| Idle, after three minutes: RSS / anonymous | 274 / 135 | 30 / 10 | 281 / 142 | 30 / 10 |
+| Just after the reads: RSS / anonymous | 327 / 183 | 37 / 17 | 484 / 338 | 100 / 79 |
+
+| Second call, s | Lidarr, fixture | Unarr, fixture | Lidarr, whole backup | Unarr, whole backup |
+|---|--:|--:|--:|--:|
+| `/artist` | 0.013 | 0.004 | 0.108 | 0.052 |
+| `/album` (all of them) | 0.015 | 0.008 | 0.568 | 0.217 |
+| `/artist/{id}` | 0.006 | 0.002 | 0.009 | 0.005 |
+| `/track?artistId=` (the artist with the most tracks) | 0.341 | 0.003 | 4.972 | 0.044 |
+| `/trackfile?artistId=` | 0.011 | 0.003 | 0.011 | 0.003 |
+| `/wanted/missing`, a page by release date | 0.019 | 0.004 | 0.019 | 0.007 |
+| `/wanted/cutoff`, a page | 0.018 | 0.006 | 0.036 | 0.008 |
+| `/calendar`, thirty years | 0.043 | 0.006 | 0.093 | 0.015 |
+| `/history`, a page with artist and album | 0.051 | 0.011 | 0.053 | 0.012 |
+| `/qualityprofile` | 0.003 | 0.001 | 0.003 | 0.001 |
+
+On the whole backup, `/album` answers 1,520 albums with their releases
+and statistics. Unarr streams that answer, and the peak it leaves is
+handed back to the system by Lidarr's trim timer, every 30 seconds. The
+row "just after the reads" is taken before that timer runs.
+
+Importing the whole backup takes 2.3 to 2.7 s, with a 30 MiB peak.
+Importing the fixture takes about 15 ms.
+
+Idle memory of one process (`unarrd`), three minutes after start, on the
+fixtures in the tree:
+
+| `--personalities` | RSS / anonymous, MiB |
+|---|--:|
+| `sonarr,radarr,prowlarr` | 68 / 37 |
+| `sonarr,radarr,prowlarr,lidarr` | 74 / 42 |
+| `lidarr` alone | 30 / 10 |
+
+Lidarr adds 6 MiB at rest (5 of it anonymous) to the process that serves
+the other three. The original Lidarr alone takes 274 MiB on the same
+fixture.
+
+Not measured yet:
+
+- CPU and start times;
+- the scaled Lidarr fixture (`scale-fixture.py` grows it, but no script
+  runs the original beside it);
+- anything Lidarr does at work, which starts in 6b.
+
 ### Memory peaks of a sync and a search
 
 `make memory-peak` (#87): one `unarrd` with the three personalities
@@ -1019,6 +1083,8 @@ idle CPU of each side.
 
 | Date | Library | Unarr | Runs | Originals: idle RSS / CPU | Unarr: idle RSS / CPU | Note |
 |---|---|---|--:|--:|--:|---|
+| 2026-12-08 | real | `d74c33d` | 1 | 514 MiB / 18.9 s/h | 40 MiB / 1.3 s/h | milestone 6a (Lidarr read-only), Sonarr and Radarr measured as before: Lidarr's code in the binary, not run with two personalities; the working tree held only docs changes (`-dirty` in the report); both warm-ups flagged; the scaled library not measured again (no change to Sonarr's or Radarr's routes); Radarr's `/movie` slower than the original's at p50, 20.9 ms against 17.6 (above) |
+| 2026-12-08 | Lidarr fixture and whole backup | `d74c33d` | 1 | 274 MiB, 281 on the backup / not measured | 30 MiB alone, 74 MiB with the four personalities (68 with three) / not measured | milestone 6a, by hand (the script does not cover Lidarr): Lidarr 3.1.6.5079 against Unarr's read-only Lidarr; the section above |
 | 2026-12-07 | scaled | `6d6c2d3` | 1 | 541 MiB / 19.0 s/h | 56 MiB / 2.3 s/h | the same; the reads' peak 154 MiB, from 274 in the `2af4641` run; idle 9 MiB above it, not separated from the machine (another container); Radarr's `/movie` slower than the original's, 235.1 ms at p50 against 219.0 and at the maximum (above) |
 | 2026-12-07 | real | `6d6c2d3` | 1 | 522 MiB / 19.9 s/h | 40 MiB / 1.2 s/h | #87, Sonarr's step (`sonarr/decision-memory-peak`): a batch's decisions share one `Series` and one episode list per episode set, `prioritize()` moves them, the release cache and `process_decisions` take them without a copy; `make memory-peak`: an interactive search of an episode, 3,337 releases, rises 111.0 MiB, from 426.9, and keeps 45.3 MiB of anonymous memory after 30 s, from 193.9 (section "Sonarr's engine"); no route slower than the original's |
 | 2026-12-07 | scaled | `2af4641` | 1 | 540 MiB / 17.3 s/h | 47 MiB / 1.6 s/h | the same; the first scaled run since Radarr 7 was pinned; the originals' warm-up flagged; Radarr's `/movie` slower than the original's at p50, 264.1 ms against 227.7 (above) |
