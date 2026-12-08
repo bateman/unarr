@@ -974,3 +974,380 @@ fn single_album_search_match(cx: &Context) -> anyhow::Result<Option<MusicRejecti
     }
     accept()
 }
+
+/// Lidarr's decision-engine test vectors (`tests/vectors/lidarr/decisionengine`,
+/// extracted by `scripts/port-vectors.py`), each case set up as its
+/// fixture does. A method this module does not know fails the test.
+#[cfg(test)]
+mod vectors {
+    use std::path::PathBuf;
+    use std::sync::Arc;
+
+    use chrono::{DateTime, TimeZone, Utc};
+    use serde_json::Value;
+
+    use super::*;
+    use crate::decision::lookup::IndexerInfo;
+    use crate::indexers::rss::ReleaseInfo;
+    use crate::model::{ProfileItem, QualityDefinition, ReleaseProfile};
+    use crate::music::decision::{BlocklistFacts, FileFacts, HistoryFacts, LibraryAlbum, ReleaseFacts};
+    use crate::music::store::{Album, Artist, ArtistMetadata};
+
+    struct NoLibrary;
+
+    impl MusicLookup for NoLibrary {
+        fn artists(&self) -> anyhow::Result<Vec<Artist>> {
+            Ok(Vec::new())
+        }
+        fn aliases(&self, _: i64) -> Vec<String> {
+            Vec::new()
+        }
+        fn albums_of(&self, _: &Artist) -> anyhow::Result<Vec<LibraryAlbum>> {
+            Ok(Vec::new())
+        }
+        fn track_files(&self, _: i64) -> anyhow::Result<Vec<FileFacts>> {
+            Ok(Vec::new())
+        }
+        fn tracks_missing(&self, _: i64) -> anyhow::Result<bool> {
+            Ok(true)
+        }
+        fn history(&self, _: i64) -> anyhow::Result<Vec<HistoryFacts>> {
+            Ok(Vec::new())
+        }
+        fn blocklist(&self, _: i64) -> anyhow::Result<Vec<BlocklistFacts>> {
+            Ok(Vec::new())
+        }
+        fn oldest_pending(&self, _: i64, _: &[i64]) -> anyhow::Result<Option<DateTime<Utc>>> {
+            Ok(None)
+        }
+    }
+
+    fn today() -> DateTime<Utc> {
+        Utc.with_ymd_and_hms(2026, 11, 11, 0, 0, 0).unwrap()
+    }
+
+    /// `Quality.<member>`, by its name.
+    fn quality_id(v: &Value) -> i64 {
+        let member = v["member"].as_str().expect("a quality member");
+        let name = match member {
+            "MP3_VBR" => "MP3-VBR-V0".to_string(),
+            m => m.replace('_', "-"),
+        };
+        crate::music::quality::ALL
+            .iter()
+            .find(|q| q.name.eq_ignore_ascii_case(&name))
+            .unwrap_or_else(|| panic!("unknown quality {member}"))
+            .id
+    }
+
+    fn model(id: i64, version: i64) -> QualityModel {
+        QualityModel {
+            quality_id: id,
+            version,
+            real: 0,
+            is_repack: false,
+        }
+    }
+
+    /// `QualityFixture.GetDefaultQualities(allowed...)`: every quality, by
+    /// weight, those named allowed (all when none is).
+    fn profile(allowed: &[i64], cutoff: i64) -> QualityProfile {
+        let mut all: Vec<_> = crate::music::quality::ALL.iter().collect();
+        all.sort_by_key(|q| q.weight);
+        QualityProfile {
+            id: 1,
+            name: "Test".into(),
+            cutoff,
+            upgrade_allowed: true,
+            items: all
+                .iter()
+                .map(|q| ProfileItem {
+                    id: None,
+                    name: None,
+                    quality: Some(q.id),
+                    items: Vec::new(),
+                    allowed: allowed.is_empty() || allowed.contains(&q.id),
+                })
+                .collect(),
+            format_items: Vec::new(),
+            min_format_score: 0,
+            cutoff_format_score: 0,
+            min_upgrade_format_score: 0,
+        }
+    }
+
+    fn artist() -> Artist {
+        Artist {
+            id: 1,
+            clean_name: "artist".into(),
+            sort_name: None,
+            path: "/music/Artist".into(),
+            monitored: true,
+            monitor_new_items: 0,
+            quality_profile_id: 1,
+            metadata_profile_id: 1,
+            tags: Vec::new(),
+            added: None,
+            add_options: Value::Null,
+            last_info_sync: None,
+            metadata: ArtistMetadata {
+                id: 1,
+                foreign_artist_id: String::new(),
+                name: "Artist".into(),
+                overview: None,
+                disambiguation: None,
+                artist_type: None,
+                status: 0,
+                images: Value::Null,
+                links: Value::Null,
+                genres: Value::Null,
+                ratings: Value::Null,
+                members: Value::Null,
+            },
+        }
+    }
+
+    fn album(id: i64, release_date: Option<DateTime<Utc>>, duration: i64) -> LibraryAlbum {
+        LibraryAlbum {
+            album: Album {
+                id,
+                foreign_album_id: String::new(),
+                artist_metadata_id: 1,
+                artist_id: 1,
+                title: "Test Album".into(),
+                overview: None,
+                disambiguation: None,
+                images: Value::Null,
+                links: Value::Null,
+                genres: Value::Null,
+                ratings: Value::Null,
+                monitored: true,
+                any_release_ok: true,
+                profile_id: 1,
+                album_type: "Album".into(),
+                secondary_types: Value::Null,
+                release_date: release_date.map(crate::time::format_utc),
+                added: None,
+                add_options: Value::Null,
+                last_search_time: None,
+            },
+            clean_title: "testalbum".into(),
+            releases: vec![ReleaseFacts {
+                id,
+                duration,
+                monitored: true,
+                release_date: None,
+                track_count: 10,
+            }],
+        }
+    }
+
+    fn remote(title: &str, albums: Vec<LibraryAlbum>, quality: QualityModel) -> RemoteAlbum {
+        let mut remote = RemoteAlbum::new(ReleaseInfo {
+            title: title.into(),
+            ..ReleaseInfo::default()
+        });
+        let mut parsed = crate::music::parser::parse_album_title("Artist - Test Album (2020) FLAC")
+            .expect("a parsable title");
+        parsed.quality.quality = quality;
+        remote.parsed = Some(parsed);
+        remote.artist = Some(Arc::new(artist()));
+        remote.albums = albums;
+        remote
+    }
+
+    fn accepted(spec: Spec, catalog: &MusicCatalog, remote: &RemoteAlbum, profile: &QualityProfile) -> bool {
+        let cx = Context {
+            catalog,
+            lookup: &NoLibrary,
+            remote,
+            search: None,
+            profile,
+        };
+        spec(&cx).expect("the specification").is_none()
+    }
+
+    fn catalog() -> MusicCatalog {
+        let mut catalog = MusicCatalog::default();
+        catalog.base.now = today();
+        catalog
+    }
+
+    fn indexer(minimum_seeders: Option<i64>) -> IndexerInfo {
+        IndexerInfo {
+            id: 1,
+            name: "Indexer".into(),
+            tags: Vec::new(),
+            minimum_seeders,
+            multi_languages: Vec::new(),
+            seed_ratio: None,
+            seed_time: None,
+            season_pack_seed_time: None,
+        }
+    }
+
+    fn int(v: &Value) -> i64 {
+        const CONSTANTS: &[(&str, i64)] = &[
+            ("TWENTY_MINUTE_EP_MILLIS", 20 * 60 * 1000),
+            ("FORTY_FIVE_MINUTE_LP_MILLIS", 45 * 60 * 1000),
+        ];
+        match v.get("ident").and_then(Value::as_str) {
+            Some(name) => {
+                CONSTANTS
+                    .iter()
+                    .find(|(n, _)| *n == name)
+                    .unwrap_or_else(|| panic!("unknown constant {name}"))
+                    .1
+            }
+            None => v.as_i64().expect("an integer"),
+        }
+    }
+
+    /// One case; `None` when the method is unknown.
+    fn run(method: &str, a: &[Value]) -> Option<bool> {
+        let mp3_192 = quality_id(&serde_json::json!({"member": "MP3_192"}));
+        Some(match method {
+            // AcceptableSize: MP3-192 between 150 and 210 kbps; one, two or
+            // six albums of the runtime.
+            "single_album" | "multi_album" | "multiset_album" => {
+                let count = match method {
+                    "single_album" => 1,
+                    "multi_album" => 2,
+                    _ => 6,
+                };
+                let mut catalog = catalog();
+                catalog.base.definitions = vec![QualityDefinition {
+                    id: 1,
+                    quality_id: mp3_192,
+                    title: "MP3-192".into(),
+                    min_size: Some(150.0),
+                    max_size: Some(210.0),
+                    preferred_size: None,
+                }];
+                let albums = (0..count).map(|i| album(i, None, int(&a[0]))).collect();
+                let mut remote = remote("Artist - Album", albums, model(mp3_192, 2));
+                remote.release.size = int(&a[1]) * 1024 * 1024;
+                accepted(acceptable_size, &catalog, &remote, &profile(&[], mp3_192))
+                    == a[2].as_bool().unwrap()
+            }
+            // EarlyRelease: the album out today, the indexer's limit 5 days.
+            "should_return_true_if_publish_date_above_or_equal_to_limit"
+            | "should_return_false_if_publish_date_belove_limit"
+            | "should_return_true_if_limit_null" => {
+                let mut catalog = catalog();
+                if method != "should_return_true_if_limit_null" {
+                    catalog.early_release_limits.insert(1, 5);
+                }
+                let mut remote = remote(
+                    "Artist - Album [FLAC-RlsGrp]",
+                    vec![album(1, Some(today()), 0)],
+                    model(mp3_192, 1),
+                );
+                remote.release.indexer_id = 1;
+                remote.release.protocol = Protocol::Torrent;
+                remote.release.publish_date = today() + chrono::Duration::days(int(&a[0]));
+                let ok = accepted(early_release, &catalog, &remote, &profile(&[], mp3_192));
+                ok == (method != "should_return_false_if_publish_date_belove_limit")
+            }
+            "should_allow_if_quality_is_defined_in_profile"
+            | "should_not_allow_if_quality_is_not_defined_in_profile" => {
+                let allowed: Vec<i64> = ["MP3_192", "MP3_256", "MP3_320"]
+                    .iter()
+                    .map(|m| quality_id(&serde_json::json!({ "member": m })))
+                    .collect();
+                let remote = remote("Artist - Album", Vec::new(), model(quality_id(&a[0]), 2));
+                let profile = profile(&allowed, allowed[2]);
+                accepted(quality_allowed, &catalog(), &remote, &profile)
+                    == (method == "should_allow_if_quality_is_defined_in_profile")
+            }
+            // ReleaseRestrictions: an untagged profile on the title.
+            "should_ignore_case_when_matching_required"
+            | "should_ignore_case_when_matching_ignored"
+            | "should_match_perl_regex" => {
+                let terms: Vec<String> = a[0].as_str().unwrap().split(',').map(String::from).collect();
+                let ignored = method == "should_ignore_case_when_matching_ignored";
+                let mut catalog = catalog();
+                catalog.base.release_profiles = vec![ReleaseProfile {
+                    id: 1,
+                    name: None,
+                    enabled: true,
+                    required: if ignored { Vec::new() } else { terms.clone() },
+                    ignored: if ignored { terms } else { Vec::new() },
+                    indexer_id: 0,
+                    tags: Vec::new(),
+                }];
+                let remote = remote(
+                    "Dexter.S08E01.EDITED.WEBRip.x264-KYR",
+                    Vec::new(),
+                    model(mp3_192, 1),
+                );
+                let expected = match method {
+                    "should_match_perl_regex" => a[1].as_bool().unwrap(),
+                    _ => !ignored,
+                };
+                accepted(release_restrictions, &catalog, &remote, &profile(&[], mp3_192)) == expected
+            }
+            // TorrentSeeding: the indexer wants 5 seeders.
+            "should_return_true_if_seeds_above_or_equal_to_limit"
+            | "should_return_false_if_seeds_belove_limit" => {
+                let mut catalog = catalog();
+                catalog.base.indexers = vec![indexer(Some(5))];
+                let mut remote = remote("Artist - Album [FLAC-RlsGrp]", Vec::new(), model(mp3_192, 1));
+                remote.release.indexer_id = 1;
+                remote.release.protocol = Protocol::Torrent;
+                remote.release.seeders = Some(int(&a[0]));
+                accepted(torrent_seeding, &catalog, &remote, &profile(&[], mp3_192))
+                    == (method == "should_return_true_if_seeds_above_or_equal_to_limit")
+            }
+            "IsUpgradeTest" => {
+                let profile = profile(&[], quality_id(&a[4]));
+                let current = model(quality_id(&a[0]), int(&a[1]));
+                let new = model(quality_id(&a[2]), int(&a[3]));
+                is_upgradable(&catalog(), &profile, &[current], &new) == a[5].as_bool().unwrap()
+            }
+            "should_handle_various_year_differences" => {
+                let released = Utc.with_ymd_and_hms(int(&a[0]) as i32, 6, 15, 0, 0, 0).unwrap();
+                // The fixture's album has no releases loaded: one without a
+                // date would match any year.
+                let mut subject = album(1, Some(released), 0);
+                subject.releases.clear();
+                let mut remote = remote(
+                    "Artist - Test Album (2020) FLAC",
+                    vec![subject],
+                    model(mp3_192, 1),
+                );
+                remote.parsed.as_mut().unwrap().release_year = Some(int(&a[1]));
+                accepted(year_match, &catalog(), &remote, &profile(&[], mp3_192)) == a[2].as_bool().unwrap()
+            }
+            _ => return None,
+        })
+    }
+
+    #[test]
+    fn the_originals_decision_vectors_pass() {
+        let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tests/vectors/lidarr/decisionengine");
+        let mut failures = Vec::new();
+        let mut checked = 0;
+        for entry in std::fs::read_dir(&dir).expect("the vectors") {
+            let path = entry.unwrap().path();
+            let fixture: Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+            for (method, body) in fixture["methods"].as_object().unwrap() {
+                for case in body["cases"].as_array().unwrap() {
+                    let a = case.as_array().cloned().unwrap_or_default();
+                    match run(method, &a) {
+                        None => failures.push(format!("{method}: unknown method")),
+                        Some(false) => failures.push(format!("{method}{case}")),
+                        Some(true) => checked += 1,
+                    }
+                }
+            }
+        }
+        assert!(
+            failures.is_empty(),
+            "{} cases fail:\n{}",
+            failures.len(),
+            failures.join("\n")
+        );
+        assert!(checked >= 50, "only {checked} cases checked");
+    }
+}

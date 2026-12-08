@@ -3,9 +3,10 @@
 //! Unarr on the imported fixture and compare status and JSON body, with the
 //! comparison modes of the other replays (`tests/common`).
 //!
-//! Milestone 6a reads only: no command runtime runs for Lidarr, and what
-//! the original's own runs leave (the commands of its start) is not
-//! compared, and its health checks are not recorded.
+//! The reads of milestone 6a replay without a command runtime: what the
+//! original's own runs leave (the commands of its start) is not compared,
+//! and its health checks are not recorded. The acquisition of 6b
+//! (`golden-acquisition`) replays with the runtime and the mock.
 
 use std::path::{Path, PathBuf};
 
@@ -25,8 +26,8 @@ const API_KEY: &str = "0123456789abcdef0123456789abcdef";
 /// Goldens recorded and not answered as the original yet, with the
 /// milestone that brings them.
 const PENDING: &[&str] = &[
-    // The commands of the original's start: the command runtime comes
-    // with the acquisition (6b).
+    // The commands of the original's start: this replay of the reads
+    // starts no command runtime (the acquisition's replay does).
     "command",
 ];
 
