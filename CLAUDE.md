@@ -53,6 +53,27 @@ Anything else needs them: code, scripts, tests and their fixtures and
 goldens, `upstream/`, the `Makefile`, the `Dockerfile`, `Cargo.*`,
 `deny.toml` and `.github/`. When in doubt, it needs them.
 
+## Disk space in a cloud session
+
+A cloud session has a fixed disk allowance, and `make check` needs room:
+the Radarr replay (`crates/unarr-api/tests/contract_radarr.rs`) asserts 9 GB
+free in the temporary directory, because the goldens' releases need it,
+and fails without it. `target/` alone reaches 16 GB, 6 of them the
+incremental cache. So, in every session that builds:
+
+- Build without the incremental cache: `export CARGO_INCREMENTAL=0` before
+  the first `cargo` or `make`.
+- Before `make check`, and after a long build, look at the room left
+  (`df -h --output=avail /tmp`) and at what takes it
+  (`du -sh target .cache`). Under 12 GB free, make room first.
+- Make room by deleting what can be rebuilt: `target/debug/incremental`,
+  `cargo clean --release` once a release measurement is done, and in
+  `.cache` the originals, scaled fixtures and comparison runs the step no
+  longer needs. Never delete a backup the step still needs: it cannot be
+  rebuilt.
+- When a test fails for want of space, make room and run it again once;
+  do not retry it as it is.
+
 ## Developing a plan in steps
 
 A plan in steps (a phase work order `docs/phase-*.md` with its milestones,
