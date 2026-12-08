@@ -199,13 +199,13 @@ delay profile, no release profiles, no tags. Database 284 MB.
   import).
 - **Indexers**: 16, synced from Prowlarr: Newznab ×9, Torznab ×7.
 - **Metadata writers**: Kodi, WDTV, Roksbox, present and off.
-- **What talks to Lidarr** (confirmed by the maintainer on 7 December):
-  Prowlarr (full sync), Recyclarr, Unpackerr
-  (`scripts/unpackerr-lidarr-import.sh`), and the scripts
-  `check-downloads`, `check-seeders`, `check-coverage` and `assess-logs`.
-  Recyclarr 8.8.1, the version phase 3b recorded, has no Lidarr support
-  that its fixture shows: which version the homelab runs and which
-  requests it makes to Lidarr are recorded in 6d (decision 10).
+- **What talks to Lidarr** (confirmed by the maintainer on 7 December,
+  then read from the homelab repository): Prowlarr (full sync), Unpackerr
+  and its import hook script, the script `check-downloads`, and
+  `assess-logs`, which reads the log file. `check-seeders` and
+  `check-coverage` make no request to Lidarr, and Recyclarr does not talk
+  to it (it supports Sonarr and Radarr only). Cleanuparr is configured
+  against it. Decision 10 has the requests.
 
 Not yet read from the backup, for 6a: the `MetadataSource` setting (empty
 means the official server), the naming and media management settings, and
@@ -225,8 +225,8 @@ met, so neither the importer nor the API holds the tracks in memory whole.
 - **Music needs no ffprobe.** Media info and quality come from the tags'
   audio properties.
 - **Lidarr 3 has plugins**, not in the issue's list (decision 9).
-- **Recyclarr**: what it asks of Lidarr is to be recorded; the version
-  phase 3b recorded syncs Sonarr and Radarr only (above).
+- **Recyclarr** does not talk to Lidarr: it supports Sonarr and Radarr
+  only.
 - **Sizing**: the phase comes out near Radarr's, a little above it, and
   below Prowlarr's (whose natives decision 1 brought in). Not the largest.
   The two subsystems with no twin, identification and tags, are some 3.5
@@ -608,14 +608,21 @@ the Lidarr personality becomes available.
 - **Prowlarr**: Unarr's own syncs into Unarr's Lidarr over HTTP (phase 5's
   decision 2); the real Prowlarr syncing into the real Lidarr is recorded
   in 6b.
-- **Unpackerr**, **Recyclarr**, the homelab's scripts `check-downloads`,
-  `check-seeders`, `check-coverage` and `assess-logs` (the list is
-  confirmed): **settled**, their requests are read from the homelab
-  repository (endpoints and parameters only; nothing of that repository
-  enters this tree: no addresses, host names, keys or paths) and replayed
-  in 6d. The table of endpoints per client is not written yet: this
-  session could not attach the homelab repository (the permission was
-  refused). It is written here, or in 6a, by a session that can read it.
+- **The homelab's clients**: **settled**, their requests are read from the
+  homelab repository and replayed in 6d. Endpoints and parameters only:
+  nothing else of that repository enters this tree (no addresses, host
+  names, keys or paths). All requests carry the `X-Api-Key` header, with
+  JSON bodies.
+
+| Client | Requests to Lidarr | Milestone |
+|--------|--------------------|-----------|
+| Unpackerr | `GET /api/v1/queue`, paged, polled for completed downloads. Its own requests are not in the repository: recorded against the original | 6b (queue), 6d (recording) |
+| Unpackerr's import hook script (on the extracted event) | `GET /api/v1/queue?includeUnknownArtistItems=true&pageSize=2000`; `DELETE /api/v1/queue/{id}?removeFromClient=true&blocklist=false&skipRedownload=true`; `GET /api/v1/manualimport?folder=…&filterExistingFiles=false&replaceExistingFiles=false`, with `artistId` when known and no `downloadId` (Lidarr ignores `albumId` there, so the script filters by album itself); `POST /api/v1/command` with `name: ManualImport`, `importMode: move` and `files` carrying `albumId` and `downloadId` when known; `GET /api/v1/command/{id}`, polled until it completes | 6b (queue), 6c (manual import, the command) |
+| `check-downloads` | `GET /api/v1/history/since?date=…&eventType=1` (grabbed) and `eventType=4` (download failed); reads `albumId`, `sourceTitle`, `data.indexer`, `downloadId`, `date` | 6a (read), 6b (the events written) |
+| `assess-logs` | no request: reads Lidarr's log file `lidarr.txt`, so its name and line format are kept as the original writes them | 6a (log files) |
+| `check-seeders`, `check-coverage` | none: they read Prowlarr only | |
+| Recyclarr | none: it supports Sonarr and Radarr only | |
+| Cleanuparr | configured against Lidarr on the homelab, its requests not in the repository: to be confirmed by the maintainer, and recorded against the original | 6d |
 
 ### 11. Credentials and the maintainer's data in `lidarr.db`
 
@@ -651,8 +658,8 @@ under a non-commercial licence and do not enter the tree.
 Answered on 7 December 2026: the version, the backup, fingerprinting and
 tag writing, the import lists, download clients, notifications, indexers
 and metadata writers, what talks to Lidarr (the map above). Answered on 8
-December 2026: decisions 2, 4, 5, 6, 9 and 10 (above). Nothing is left
-open with the maintainer.
+December 2026: decisions 2, 4, 5, 6, 9 and 10 (above). Open: whether
+Cleanuparr talks to Lidarr, and what it calls (decision 10).
 
 ## Out of scope
 
