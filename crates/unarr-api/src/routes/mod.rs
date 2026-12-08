@@ -11,6 +11,7 @@ pub mod episodes;
 pub mod feed;
 pub mod importlist_writes;
 pub mod indexer_writes;
+pub mod lidarr;
 pub mod mediafiles;
 pub mod metadata_writes;
 pub mod notification_writes;
@@ -39,12 +40,11 @@ use crate::http::formatter_chooses;
 use crate::state::AppState;
 
 /// Routes under `/api/v3` (Sonarr, Radarr) or `/api/v1` (Prowlarr,
-/// Lidarr): each personality has its own table. Lidarr has none yet and
-/// shows Sonarr's, as every personality did before there were two.
+/// Lidarr): each personality has its own table.
 pub fn api_router(state: &AppState) -> Router<AppState> {
     let api = match state.personality() {
         Personality::Sonarr => sonarr_api_router(),
-        Personality::Lidarr => sonarr_api_router(),
+        Personality::Lidarr => lidarr::api_router(),
         Personality::Radarr => radarr::api_router(),
         Personality::Prowlarr => prowlarr::api_router(),
     };
@@ -60,7 +60,7 @@ pub fn feed_router(state: &AppState) -> Router<AppState> {
     let name = state.personality().app_name();
     let handler = match state.personality() {
         Personality::Sonarr => get(feed::calendar),
-        Personality::Lidarr => get(feed::calendar),
+        Personality::Lidarr => get(lidarr::feed::calendar),
         Personality::Radarr => get(radarr::feed::calendar),
         // No calendar: `GET /api` alone, with Prowlarr's version.
         Personality::Prowlarr => {
@@ -69,11 +69,19 @@ pub fn feed_router(state: &AppState) -> Router<AppState> {
                 .merge(prowlarr::served_router())
         }
     };
-    // `GET /api`, which the originals answer with the versions they speak.
+    // `GET /api`, which the originals answer with the versions they speak;
+    // Lidarr's feed is under its API's version.
+    let (root, version) = match state.personality() {
+        Personality::Lidarr => (get(prowlarr::system::api_root), "v1"),
+        _ => (get(system::api_root), "v3"),
+    };
     Router::new()
-        .route("/api", get(system::api_root))
-        .route(&format!("/feed/v3/calendar/{name}.ics"), handler.clone())
-        .route(&format!("/feed/v3/calendar/{}.ics", name.to_lowercase()), handler)
+        .route("/api", root)
+        .route(&format!("/feed/{version}/calendar/{name}.ics"), handler.clone())
+        .route(
+            &format!("/feed/{version}/calendar/{}.ics", name.to_lowercase()),
+            handler,
+        )
 }
 
 /// The actions Sonarr 4 declares without `[Produces("application/json")]`

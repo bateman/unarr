@@ -324,6 +324,12 @@ impl AppState {
             return Ok(());
         }
         self.apply_network_settings().await?;
+        // Lidarr's library is read-only in milestone 6a: no command queue,
+        // scheduler or health checks run for it yet, as Radarr ran none in
+        // 4a. Its commands and tasks come with the acquisition (6b).
+        if self.personality() == Personality::Lidarr {
+            return Ok(());
+        }
         let fixed = self.0.fixed_now.clone();
         let clock: unarr_core::commands::executor::Clock =
             Arc::new(move || fixed.lock().recover().unwrap_or_else(Utc::now));

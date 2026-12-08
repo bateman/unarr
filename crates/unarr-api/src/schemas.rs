@@ -152,9 +152,13 @@ pub fn render_fields(schema: &Value, settings: &Value) -> Vec<Value> {
                         let name = obj.get("name").and_then(Value::as_str).unwrap_or("").to_string();
                         let privacy = obj.get("privacy").and_then(Value::as_str).unwrap_or("normal");
                         match lookup_path(settings, &name) {
-                            Some(Value::Null) | None => {
+                            Some(Value::Null) => {
                                 obj.remove("value");
                             }
+                            // A setting the stored document lacks is its
+                            // class's default, which is what the schema
+                            // shows (a newer field, a row written before it).
+                            None => {}
                             Some(v)
                                 if matches!(privacy, "apiKey" | "password")
                                     && v.as_str().is_some_and(|s| !s.is_empty()) =>
