@@ -119,14 +119,15 @@ class Allowed:
 # would hide the defects this test is for.
 ALLOWED: list[Allowed] = [
     Allowed(
-        ("sonarr", "radarr", "lidarr"), "GET", r"/MediaCover/(\d+)/(?:poster|fanart|banner|clearlogo|headshot)(?:-\d+)?\.(?:jpg|png)", 404,
+        ("sonarr", "radarr", "lidarr"), "GET", r"/MediaCover/(\d+)/(?:poster|fanart|banner|clearlogo|headshot|logo)(?:-\d+)?(?:\.(?:jpg|png))?", 404,
         "the fixture holds no artwork: the originals download it from the metadata servers, which the "
         "smoke test does not reach, and answer 404 for a cover that is not on disk, as Unarr does; the "
-        "UI then shows its placeholder. Admitted only while the item has no cover folder.",
+        "UI then shows its placeholder. Lidarr names a cover with no extension when its stored image has "
+        "no remote URL to take one from. Admitted only while the item has no cover folder.",
         absent="MediaCover/{0}",
     ),
     Allowed(
-        ("lidarr",), "GET", r"/MediaCover/Albums/(\d+)/(?:cover|disc|poster|fanart)(?:-\d+)?\.(?:jpg|png)", 404,
+        ("lidarr",), "GET", r"/MediaCover/Albums/(\d+)/(?:cover|disc|poster|fanart)(?:-\d+)?(?:\.(?:jpg|png))?", 404,
         "the fixture holds no album artwork either: Lidarr keeps it under MediaCover/Albums, fetched from "
         "its metadata server's image hosts, and answers 404 for a cover not on disk, as Unarr does. "
         "Admitted only while the album has no cover folder.",
