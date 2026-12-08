@@ -38,7 +38,8 @@ their schemas, and the errors (a missing id, a refused query).
 
 ## Not compared
 
-- `health` and `command`: the original runs its health checks and the
-  commands of its start; Unarr runs no command for Lidarr until 6b.
+- `command`: the original runs the commands of its start; Unarr runs no
+  command for Lidarr until 6b. `health` is not recorded: its checks
+  come with the command runtime, in 6b.
 - What the machine is (`system/status`'s paths, runtime and start time),
   the log's lines, the free space of the root folder's disk.

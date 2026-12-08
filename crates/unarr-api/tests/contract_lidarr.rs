@@ -4,8 +4,8 @@
 //! comparison modes of the other replays (`tests/common`).
 //!
 //! Milestone 6a reads only: no command runtime runs for Lidarr, and what
-//! the original's own runs leave (its health checks, the commands of its
-//! start) is not compared.
+//! the original's own runs leave (the commands of its start) is not
+//! compared, and its health checks are not recorded.
 
 use std::path::{Path, PathBuf};
 
@@ -25,9 +25,9 @@ const API_KEY: &str = "0123456789abcdef0123456789abcdef";
 /// Goldens recorded and not answered as the original yet, with the
 /// milestone that brings them.
 const PENDING: &[&str] = &[
-    // The health checks and the commands of the original's start: the
-    // command runtime comes with the acquisition (6b).
-    "health", "command",
+    // The commands of the original's start: the command runtime comes
+    // with the acquisition (6b).
+    "command",
 ];
 
 fn mode(name: &str) -> Mode {
