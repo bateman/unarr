@@ -725,7 +725,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if host == "api.acoustid.org":
             return self.acoustid(body)
         if host in METADATA_HOSTS:
-            return self.metadata(host, "/" + rest, parsed.query)
+            return self.metadata(host, "/" + rest, parsed.query, body if self.command == "POST" else None)
         if host in tracker_hosts():
             return self.tracker(host, "/" + rest, parsed.query, body)
         if host in INDEXER_HOSTS:
@@ -1378,7 +1378,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             i += 1
         return self.json({"fingerprints": answers, "status": "ok"}, f"acoustid {i} fingerprints")
 
-    def metadata(self, host: str, path: str, query: str) -> None:
+    def metadata(self, host: str, path: str, query: str, body: bytes | None = None) -> None:
         if host in ARTWORK_HOSTS:
             name = artwork_file(path)
             image = self.fixtures / "metadata" / "artwork" / name
@@ -1393,19 +1393,25 @@ class Handler(http.server.BaseHTTPRequestHandler):
         # runtime in the query: one recording answers every version, so a
         # bump records from the new original with what the old one recorded.
         name = metadata_name(path, "" if host in SERVICES_HOSTS else query)
+        if body is not None:
+            # A POST (Lidarr's `search/fingerprint`): named by its body.
+            name = metadata_name(path, body.decode("utf-8", "replace"))
         stored = self.fixtures / "metadata" / host / f"{name}.json"
         status_file = stored.with_suffix(".status")
         if not stored.is_file() and Handler.record_metadata and host not in NEVER_RECORDED:
-            self.fetch_upstream(host, path, query, stored)
+            self.fetch_upstream(host, path, query, stored, body)
         if not stored.is_file():
             return self.json({"message": "NotFound", "description": f"no fixture {host}/{name}.json"}, f"{host}/{name} (missing)", 404)
         status = int(status_file.read_text()) if status_file.is_file() else 200
         self.reply(status, stored.read_bytes(), "application/json; charset=utf-8", f"{host}/{name}")
 
-    def fetch_upstream(self, host: str, path: str, query: str, stored: Path) -> None:
+    def fetch_upstream(self, host: str, path: str, query: str, stored: Path, body: bytes | None = None) -> None:
         """Ask the real host once and keep the answer as the fixture."""
         url = f"https://{host}{path}" + (f"?{query}" if query else "")
-        request = urllib.request.Request(url, headers={"User-Agent": self.headers.get("User-Agent", ""), "Accept": "application/json"})
+        headers = {"User-Agent": self.headers.get("User-Agent", ""), "Accept": "application/json"}
+        if body is not None:
+            headers["Content-Type"] = self.headers.get("Content-Type", "application/json")
+        request = urllib.request.Request(url, data=body, headers=headers)
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
                 status, body = response.status, response.read()

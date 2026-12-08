@@ -9,6 +9,7 @@ pub mod defaults;
 pub mod downloads;
 pub mod fingerprint;
 pub mod identification;
+pub mod metadata;
 pub mod parser;
 pub mod quality;
 pub mod request;

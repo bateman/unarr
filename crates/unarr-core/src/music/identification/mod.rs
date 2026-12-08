@@ -8,10 +8,16 @@
 pub mod calculator;
 pub mod candidates;
 pub mod distance;
+pub mod filename;
 pub mod grouping;
+pub mod memory;
 pub mod model;
 pub mod munkres;
 pub mod service;
 
 #[cfg(test)]
 mod munkres_tests;
+#[cfg(test)]
+mod tests;
+#[cfg(test)]
+mod vectors;
