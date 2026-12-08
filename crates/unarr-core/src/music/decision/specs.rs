@@ -259,7 +259,7 @@ fn acceptable_size(cx: &Context) -> anyhow::Result<Option<MusicRejection>> {
     }
     match definition.max_size {
         None => {}
-        Some(m) if m == 0.0 => {}
+        Some(0.0) => {}
         Some(_) if max_duration == 0 => {
             return reject("Album duration is 0, unable to validate size until it is available")
         }

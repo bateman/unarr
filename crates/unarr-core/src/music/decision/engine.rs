@@ -272,8 +272,8 @@ fn decide_one(
     if let Some(p) = parsed.clone().filter(|p| !p.artist_name.trim().is_empty()) {
         let mut remote = map(lookup, p, release, search, artists)?;
         // Parsed but mapped to nothing: read again with the search's names.
-        if (remote.artist.is_none() || remote.albums.is_empty()) && search.is_some() {
-            let s = search.expect("checked");
+        let unmapped = remote.artist.is_none() || remote.albums.is_empty();
+        if let Some(s) = search.filter(|_| unmapped) {
             if let Some(again) = parse_album_title_with_search_criteria(
                 &release.title,
                 &s.artist.metadata.name,

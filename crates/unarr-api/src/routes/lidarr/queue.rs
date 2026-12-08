@@ -294,6 +294,9 @@ fn progress(q: &AlbumQueueItem) -> f64 {
     }
 }
 
+/// How two queue items compare under a sort key.
+type Compare<'a> = dyn Fn(&AlbumQueueItem, &AlbumQueueItem) -> Ordering + 'a;
+
 /// The original's order: the sort key, then progress descending.
 fn sort(items: &mut [AlbumQueueItem], embedded: &Embedded, key: &str, descending: bool) {
     let text = |a: Option<&str>, b: Option<&str>| {
@@ -302,7 +305,7 @@ fn sort(items: &mut [AlbumQueueItem], embedded: &Embedded, key: &str, descending
             .cmp(&b.unwrap_or("").to_lowercase())
     };
     let album = |q: &AlbumQueueItem| q.album_id.and_then(|id| embedded.albums.get(&id));
-    let by: Box<dyn Fn(&AlbumQueueItem, &AlbumQueueItem) -> Ordering> = match key {
+    let by: Box<Compare<'_>> = match key {
         "estimatedCompletionTime" => {
             Box::new(|a, b| compare_dates(a.estimated_completion_time, b.estimated_completion_time))
         }
@@ -343,10 +346,7 @@ fn sort(items: &mut [AlbumQueueItem], embedded: &Embedded, key: &str, descending
             key(a).cmp(&key(b))
         }),
         "size" => Box::new(|a, b| a.size.cmp(&b.size)),
-        "progress" => Box::new(|a, b| {
-            let key = |q: &AlbumQueueItem| 100.0 - q.size_left as f64 / (q.size as f64 * 100.0).max(1.0);
-            key(a).partial_cmp(&key(b)).unwrap_or(Ordering::Equal)
-        }),
+        "progress" => Box::new(|a, b| progress(a).partial_cmp(&progress(b)).unwrap_or(Ordering::Equal)),
         _ => Box::new(|a, b| unarr_core::downloads::queue::compare_time_left(a.time_left, b.time_left)),
     };
     items.sort_by(|a, b| {

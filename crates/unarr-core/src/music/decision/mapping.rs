@@ -224,7 +224,7 @@ fn bitap(text: &[u16], pattern: &[u16], threshold: f64) -> f64 {
         let mut rd = vec![0u128; finish + 2];
         rd[finish + 1] = (1u128 << d).wrapping_sub(1);
         for j in (1..=finish).rev() {
-            let char_match = if text.len() <= j - 1 {
+            let char_match = if text.len() < j {
                 0
             } else {
                 alphabet.get(&text[j - 1]).copied().unwrap_or(0)
@@ -251,9 +251,12 @@ fn bitap(text: &[u16], pattern: &[u16], threshold: f64) -> f64 {
     score_threshold
 }
 
+/// One of the scores a name is matched by.
+type Scorer<'a, T> = Box<dyn Fn(&T) -> f64 + 'a>;
+
 /// `FindByStringInexact`: the candidates by descending score, kept while
 /// close to the one before and over the threshold.
-fn inexact<'a, T>(items: &'a [T], score: impl Fn(&T) -> f64, threshold: f64, gap: f64) -> Vec<&'a T> {
+fn inexact<T>(items: &[T], score: impl Fn(&T) -> f64, threshold: f64, gap: f64) -> Vec<&T> {
     let mut scored: Vec<(f64, &T)> = items.iter().map(|i| (score(i), i)).collect();
     // `OrderByDescending` is stable.
     scored.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal));
@@ -292,7 +295,7 @@ pub fn find_artist_inexact<'a>(
     } else {
         format!("the{clean}")
     };
-    let functions: Vec<Box<dyn Fn(&Artist) -> f64>> = vec![
+    let functions: Vec<Scorer<'_, Artist>> = vec![
         Box::new(|a: &Artist| fuzzy_match(&a.clean_name, &clean)),
         Box::new(|a: &Artist| fuzzy_match(&a.metadata.name, title)),
         Box::new(|a: &Artist| {
@@ -345,7 +348,7 @@ fn find_album_inexact<'a>(
     let no_brackets = clean_artist_name(&remove_brackets_and_contents(title));
     let no_dash = clean_artist_name(&remove_after_dash(title));
     let neither = clean_artist_name(&remove_after_dash(&remove_brackets_and_contents(title)));
-    let functions: Vec<Box<dyn Fn(&LibraryAlbum) -> f64>> = vec![
+    let functions: Vec<Scorer<'_, LibraryAlbum>> = vec![
         Box::new(|a: &LibraryAlbum| fuzzy_match(&a.clean_title, &clean)),
         Box::new(|a: &LibraryAlbum| fuzzy_match(&a.album.title, title)),
         Box::new(|a: &LibraryAlbum| fuzzy_match(&a.clean_title, &no_brackets)),

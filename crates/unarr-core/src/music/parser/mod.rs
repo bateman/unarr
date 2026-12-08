@@ -438,11 +438,11 @@ pub fn parse_release_group(title: &str) -> Option<String> {
             RELEASE_GROUP_RE
                 .captures_iter(&title)
                 .into_iter()
-                .filter(|m| {
+                .rev()
+                .find(|m| {
                     let end = m.end_of("releasegroup").unwrap_or(0);
                     !lower[..end].contains("mp3")
                 })
-                .last()
                 .and_then(|m| m.value("releasegroup").map(str::to_string))
         }
     }?;
