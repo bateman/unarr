@@ -43,7 +43,8 @@ use crate::state::AppState;
 /// shows Sonarr's, as every personality did before there were two.
 pub fn api_router(state: &AppState) -> Router<AppState> {
     let api = match state.personality() {
-        Personality::Sonarr | Personality::Lidarr => sonarr_api_router(),
+        Personality::Sonarr => sonarr_api_router(),
+        Personality::Lidarr => sonarr_api_router(),
         Personality::Radarr => radarr::api_router(),
         Personality::Prowlarr => prowlarr::api_router(),
     };
@@ -58,7 +59,8 @@ pub fn api_router(state: &AppState) -> Router<AppState> {
 pub fn feed_router(state: &AppState) -> Router<AppState> {
     let name = state.personality().app_name();
     let handler = match state.personality() {
-        Personality::Sonarr | Personality::Lidarr => get(feed::calendar),
+        Personality::Sonarr => get(feed::calendar),
+        Personality::Lidarr => get(feed::calendar),
         Personality::Radarr => get(radarr::feed::calendar),
         // No calendar: `GET /api` alone, with Prowlarr's version.
         Personality::Prowlarr => {

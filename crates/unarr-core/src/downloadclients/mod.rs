@@ -71,10 +71,12 @@ pub struct App {
 
 impl App {
     /// The application a personality emulates. Lidarr's download client
-    /// settings are not ported; nothing asks for them yet.
+    /// settings (`musicCategory`) come with its acquisition (milestone 6b);
+    /// until then nothing grabs for it, and Sonarr's stand in.
     pub fn of(personality: crate::Personality) -> App {
         match personality {
-            crate::Personality::Sonarr | crate::Personality::Lidarr => SONARR,
+            crate::Personality::Sonarr => SONARR,
+            crate::Personality::Lidarr => SONARR,
             crate::Personality::Prowlarr => PROWLARR,
             crate::Personality::Radarr => RADARR,
         }

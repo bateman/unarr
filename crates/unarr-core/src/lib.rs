@@ -1,4 +1,5 @@
-//! Domain model shared by every personality (Sonarr, Radarr, Lidarr).
+//! Domain model shared by every personality (Sonarr, Radarr, Lidarr,
+//! Prowlarr).
 //!
 //! Nothing here knows about HTTP or about the on-disk layout of the original
 //! applications; that lives in `unarr-api` and `unarr-import` respectively.
@@ -50,7 +51,7 @@ pub enum Personality {
     Sonarr,
     /// Movies, API-compatible with Radarr v5 (`/api/v3`, port 7878).
     Radarr,
-    /// Music, API-compatible with Lidarr v2 (`/api/v1`, port 8686).
+    /// Music, API-compatible with Lidarr v3 (`/api/v1`, port 8686).
     Lidarr,
     /// Indexers, API-compatible with Prowlarr v3 (`/api/v1`, port 9696).
     Prowlarr,

@@ -71,12 +71,13 @@ const PROWLARR_MIGRATIONS: &[&str] = &[concat!(
 /// by the importer on a database older than 243.
 pub const RADARR_MEDIA_INFO_STREAMS: &str = include_str!("../migrations/radarr/0002_media_info_streams.sql");
 
-/// The migration set of a personality's database. Lidarr has none yet and
-/// gets Sonarr's, as it did before the sets were split: it serves nothing
-/// of its own.
+/// The migration set of a personality's database. Lidarr's own comes with
+/// its plumbing; until then it gets Sonarr's, as it did before the sets
+/// were split.
 fn migrations(personality: Personality) -> &'static [&'static str] {
     match personality {
-        Personality::Sonarr | Personality::Lidarr => SONARR_MIGRATIONS,
+        Personality::Sonarr => SONARR_MIGRATIONS,
+        Personality::Lidarr => SONARR_MIGRATIONS,
         Personality::Radarr => RADARR_MIGRATIONS,
         Personality::Prowlarr => PROWLARR_MIGRATIONS,
     }
@@ -225,7 +226,8 @@ fn refuse_another_personality(conn: &Connection, personality: Personality) -> an
     };
     let foreign = match personality {
         Personality::Radarr => has("series")?,
-        Personality::Sonarr | Personality::Lidarr => has("movies")?,
+        Personality::Sonarr => has("movies")?,
+        Personality::Lidarr => has("movies")?,
         Personality::Prowlarr => has("series")? || has("movies")?,
     };
     anyhow::ensure!(

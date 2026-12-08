@@ -100,8 +100,10 @@ fn serve_asset(personality: Personality, path: &str) -> Option<Response> {
 /// turns into problem details, `problem+json` in both originals.
 pub fn static_not_found(personality: Personality) -> Response {
     let document = match personality {
-        Personality::Radarr | Personality::Prowlarr => crate::error::NOT_FOUND_TYPE_RFC9110,
-        Personality::Sonarr | Personality::Lidarr => crate::error::NOT_FOUND_TYPE_RFC7231,
+        Personality::Radarr | Personality::Prowlarr | Personality::Lidarr => {
+            crate::error::NOT_FOUND_TYPE_RFC9110
+        }
+        Personality::Sonarr => crate::error::NOT_FOUND_TYPE_RFC7231,
     };
     crate::error::not_found_problem(document, "application/problem+json; charset=utf-8")
 }

@@ -61,10 +61,10 @@ unarrd  ──┬── personality Sonarr    :8989  /api/v3  /signalr
           └── personality Lidarr    :8686  /api/v1  /signalr
                      │
         ┌────────────┴────────────┐
-        │        unarr-core       │  domain: media, quality, custom formats,
-        │                         │  parser, decision engine, indexers and
-        │                         │  their definitions, download clients,
-        │                         │  history, scheduler
+        │        unarr-core       │  domain: series, movies, music, quality,
+        │                         │  custom formats, parser, decision engine,
+        │                         │  indexers and their definitions,
+        │                         │  download clients, history, scheduler
         └────────────┬────────────┘
                      │
              SQLite (WAL), one file per personality
@@ -86,7 +86,12 @@ The personalities:
 | Sonarr      | 8989 | `/api/v3`  | `sonarr.db`         | `unarr-sonarr.db`   | phase 1 |
 | Radarr      | 7878 | `/api/v3`  | `radarr.db`         | `unarr-radarr.db`   | phase 4 |
 | Prowlarr    | 9696 | `/api/v1`  | `prowlarr.db`       | `unarr-prowlarr.db` | phase 5 |
-| Lidarr      | 8686 | `/api/v1`  | `lidarr.db`         | `unarr-lidarr.db`   | phase 6; today a name only, with Sonarr's tables |
+| Lidarr      | 8686 | `/api/v1`  | `lidarr.db`         | `unarr-lidarr.db`   | phase 6 (Lidarr 3, from milestone 6a) |
+
+Lidarr is the music personality: a library three levels deep (artists,
+albums with their releases, tracks and track files), in a `music` family
+of `unarr-core` beside the series and the movies, and `routes/lidarr`
+beside `routes/radarr` (docs/phase-6-lidarr.md).
 
 Prowlarr also answers outside its prefix, keyed by `apikey`: `/{id}/api`
 and `/{id}/download`, the Newznab and Torznab feeds the applications'

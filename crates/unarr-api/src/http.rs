@@ -153,12 +153,10 @@ async fn framework_answer(response: Response, personality: Personality, command:
             json!({"": ["A non-empty request body is required."]}),
         ),
         // Radarr 7 and Prowlarr 3 run on .NET 10.
-        Personality::Radarr | Personality::Prowlarr => {
+        Personality::Radarr | Personality::Prowlarr | Personality::Lidarr => {
             (crate::error::BAD_REQUEST_TYPE_RFC9110, json!({"$": [detail]}))
         }
-        Personality::Sonarr | Personality::Lidarr => {
-            (crate::error::BAD_REQUEST_TYPE_RFC7231, json!({"$": [detail]}))
-        }
+        Personality::Sonarr => (crate::error::BAD_REQUEST_TYPE_RFC7231, json!({"$": [detail]})),
     };
     // `POST /command` reads its body itself and says plain JSON.
     let content_type = if command {

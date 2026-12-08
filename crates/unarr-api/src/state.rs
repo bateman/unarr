@@ -258,9 +258,8 @@ impl AppState {
         // settings saved for one never reach another's requests.
         let http = match personality {
             Personality::Sonarr => unarr_core::http::Clients::process(),
-            Personality::Radarr | Personality::Lidarr | Personality::Prowlarr => {
-                unarr_core::http::Clients::new(personality)
-            }
+            Personality::Radarr | Personality::Prowlarr => unarr_core::http::Clients::new(personality),
+            Personality::Lidarr => unarr_core::http::Clients::new(personality),
         };
         let clients = DownloadClientService::with_client(
             db.clone(),

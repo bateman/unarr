@@ -104,7 +104,8 @@ pub fn all(personality: Personality, kind: SchemaKind) -> &'static [Value] {
     static RADARR_PARSED: Parsed = [const { OnceLock::new() }; 9];
     static PROWLARR_PARSED: Parsed = [const { OnceLock::new() }; 9];
     let (parsed, sources) = match personality {
-        Personality::Sonarr | Personality::Lidarr => (&SONARR_PARSED, &SONARR),
+        Personality::Sonarr => (&SONARR_PARSED, &SONARR),
+        Personality::Lidarr => (&SONARR_PARSED, &SONARR),
         Personality::Radarr => (&RADARR_PARSED, &RADARR),
         Personality::Prowlarr => (&PROWLARR_PARSED, &PROWLARR),
     };
