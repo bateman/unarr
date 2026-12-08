@@ -426,13 +426,28 @@ pub async fn album(State(state): State<AppState>, Path(id): Path<i64>) -> ApiRes
     Ok(Json(album_top(&state, &data.albums[0], &data)))
 }
 
-/// Per album id, the id of its artist.
-fn album_artists(conn: &Connection) -> anyhow::Result<HashMap<i64, i64>> {
-    let mut stmt = conn.prepare(
-        "SELECT b.id, a.id FROM albums b JOIN artists a ON a.artist_metadata_id = b.artist_metadata_id",
-    )?;
-    let rows = stmt.query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?)))?;
-    Ok(rows.collect::<Result<_, _>>()?)
+/// Per album of `album_ids`, its artist's id and quality profile: only the
+/// albums asked for, a few hundred at a time.
+fn album_artists(conn: &Connection, album_ids: &[i64]) -> anyhow::Result<HashMap<i64, (i64, i64)>> {
+    let mut ids = album_ids.to_vec();
+    ids.sort_unstable();
+    ids.dedup();
+    let mut out = HashMap::new();
+    for chunk in ids.chunks(500) {
+        let marks = vec!["?"; chunk.len()].join(", ");
+        let mut stmt = conn.prepare(&format!(
+            "SELECT b.id, a.id, a.quality_profile_id FROM albums b
+             JOIN artists a ON a.artist_metadata_id = b.artist_metadata_id WHERE b.id IN ({marks})"
+        ))?;
+        let rows = stmt.query_map(rusqlite::params_from_iter(chunk), |r| {
+            Ok((r.get::<_, i64>(0)?, (r.get::<_, i64>(1)?, r.get::<_, i64>(2)?)))
+        })?;
+        for row in rows {
+            let (album, artist) = row?;
+            out.insert(album, artist);
+        }
+    }
+    Ok(out)
 }
 
 /// `GET /track`: by artist, release, album or ids.
@@ -481,7 +496,9 @@ pub async fn tracks(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<V
                 );
                 found
             };
-            Ok((tracks, album_artists(conn)?))
+            let albums: Vec<i64> = tracks.iter().map(|t| t.album_id).collect();
+            let artists = album_artists(conn, &albums)?;
+            Ok((tracks, artists))
         })
         .await
         .map_err(|e| ApiError::ServerMessage(e.to_string()))?;
@@ -492,7 +509,7 @@ pub async fn tracks(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<V
             .map(|t| {
                 Value::Object(res::track_resource(
                     t,
-                    artists.get(&t.album_id).copied().unwrap_or(0),
+                    artists.get(&t.album_id).map_or(0, |(artist, _)| *artist),
                 ))
             })
             .collect(),
@@ -515,7 +532,9 @@ pub async fn track(State(state): State<AppState>, Path(id): Path<i64>) -> ApiRes
             let Some(t) = store::get_track(conn, id)? else {
                 return Ok(None);
             };
-            let artist_id = album_artists(conn)?.get(&t.album_id).copied().unwrap_or(0);
+            let artist_id = album_artists(conn, &[t.album_id])?
+                .get(&t.album_id)
+                .map_or(0, |(artist, _)| *artist);
             let artist = store::get_artist(conn, artist_id)?;
             let file = if t.track_file_id > 0 {
                 store::get_track_file(conn, t.track_file_id)?
@@ -541,18 +560,6 @@ pub async fn track(State(state): State<AppState>, Path(id): Path<i64>) -> ApiRes
         out.insert("artist".into(), Value::Object(res::artist_plain(a)));
     }
     Ok(Json(Value::Object(out)))
-}
-
-/// Per track file, the artist it belongs to and its profile.
-fn file_artists(conn: &Connection) -> anyhow::Result<HashMap<i64, (i64, i64)>> {
-    let mut stmt = conn.prepare(
-        "SELECT f.id, a.id, a.quality_profile_id FROM track_files f JOIN albums b ON b.id = f.album_id
-         JOIN artists a ON a.artist_metadata_id = b.artist_metadata_id",
-    )?;
-    let rows = stmt.query_map([], |r| {
-        Ok((r.get::<_, i64>(0)?, (r.get::<_, i64>(1)?, r.get::<_, i64>(2)?)))
-    })?;
-    Ok(rows.collect::<Result<_, _>>()?)
 }
 
 /// `GET /trackfile`: by artist, albums, ids, or those mapped to no track.
@@ -606,16 +613,31 @@ pub async fn track_files(State(state): State<AppState>, uri: Uri) -> ApiResult<J
                     )?);
                 }
                 out
+            } else if file_ids.is_empty() {
+                // `unmapped=false` alone: the original's `Get` of no ids.
+                Vec::new()
             } else {
-                let marks = vec!["?"; file_ids.len().max(1)].join(", ");
-                store::track_files_where(
+                let marks = vec!["?"; file_ids.len()].join(", ");
+                let found = store::track_files_where(
                     conn,
                     &format!("WHERE f.id IN ({marks}) ORDER BY f.id"),
                     rusqlite::params_from_iter(&file_ids),
-                )?
+                )?;
+                let mut wanted = file_ids.clone();
+                wanted.sort_unstable();
+                wanted.dedup();
+                anyhow::ensure!(
+                    found.len() == wanted.len(),
+                    "Expected query to return {} rows but returned {}",
+                    wanted.len(),
+                    found.len()
+                );
+                found
             };
             let profiles = unarr_core::store::catalog::list_quality_profiles(conn)?;
-            Ok(Ok((files, file_artists(conn)?, profiles)))
+            let albums: Vec<i64> = files.iter().map(|f| f.album_id).collect();
+            let artists = album_artists(conn, &albums)?;
+            Ok(Ok((files, artists, profiles)))
         })
         .await??;
     let (files, artists, profiles) = found;
@@ -624,7 +646,7 @@ pub async fn track_files(State(state): State<AppState>, uri: Uri) -> ApiResult<J
             .iter()
             .map(|f| {
                 let artist = artists
-                    .get(&f.id)
+                    .get(&f.album_id)
                     .filter(|_| f.album_id > 0)
                     .map(|(id, profile)| (*id, below_cutoff(&profiles, *profile, &f.quality)));
                 res::track_file_resource(f, artist)
@@ -651,15 +673,17 @@ pub async fn track_file(State(state): State<AppState>, Path(id): Path<i64>) -> A
     let found = state
         .db()
         .call(move |conn| {
-            let file = store::get_track_file(conn, id)?;
+            let Some(file) = store::get_track_file(conn, id)? else {
+                return Ok(None);
+            };
+            let artists = album_artists(conn, &[file.album_id])?;
             let profiles = unarr_core::store::catalog::list_quality_profiles(conn)?;
-            Ok(file.map(|f| (f, profiles)))
+            Ok(Some((file, artists, profiles)))
         })
         .await?;
-    let (f, profiles) = found.ok_or_else(|| not_found("TrackFile", id))?;
-    let artists = state.db().call(|c| file_artists(c)).await?;
+    let (f, artists, profiles) = found.ok_or_else(|| not_found("TrackFile", id))?;
     let artist = artists
-        .get(&f.id)
+        .get(&f.album_id)
         .map(|(aid, profile)| (*aid, below_cutoff(&profiles, *profile, &f.quality)));
     let mut out = res::track_file_resource(&f, artist);
     // `audioTags`: the tags read from the file on disk (milestone 6c reads

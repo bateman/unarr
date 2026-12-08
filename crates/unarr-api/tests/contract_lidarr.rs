@@ -219,3 +219,61 @@ async fn lidarr_golden_responses_match() {
         failures.join("\n")
     );
 }
+
+/// `trackfile` by ids answers as the original's `BasicRepository.Get`:
+/// no ids (`unmapped=false` alone) give an empty list, and a missing id
+/// the error `album?albumIds=` gives (golden `album-ids-missing`).
+#[tokio::test]
+async fn trackfile_by_ids_answers_as_the_originals_get() {
+    let root = std::env::temp_dir().join(format!("unarr-lidarr-trackfile-{}", std::process::id()));
+    let app = unarr_api::router(build_state(&root));
+    let golden = |name: &str, path: String| Golden {
+        name: name.into(),
+        method: "GET".into(),
+        to_mock: false,
+        path,
+        request_body: None,
+        status: 200,
+        body: Value::Null,
+        recorded_at: None,
+    };
+    let (status, body) = send(
+        &app,
+        &golden(
+            "trackfile-unmapped-false",
+            "/api/v1/trackfile?unmapped=false".into(),
+        ),
+        "",
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body, serde_json::json!([]));
+
+    let (_, files) = send(
+        &app,
+        &golden("trackfile-by-artist", "/api/v1/trackfile?artistId=27".into()),
+        "",
+    )
+    .await;
+    let first = files[0]["id"].as_i64().expect("a file of artist 27");
+    let (status, body) = send(
+        &app,
+        &golden("trackfile-ids", format!("/api/v1/trackfile?trackFileIds={first}")),
+        "",
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body.as_array().map(Vec::len), Some(1));
+    let (status, body) = send(
+        &app,
+        &golden(
+            "trackfile-ids-missing",
+            format!("/api/v1/trackfile?trackFileIds={first}&trackFileIds=9999999"),
+        ),
+        "",
+    )
+    .await;
+    assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR);
+    assert_eq!(body["message"], "Expected query to return 2 rows but returned 1");
+    let _ = std::fs::remove_dir_all(&root);
+}
