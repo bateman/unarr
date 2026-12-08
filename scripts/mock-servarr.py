@@ -221,6 +221,7 @@ METADATA_HOSTS = (
     "api.lidarr.audio",
     "lidarr.servarr.com",
     "imagecache.lidarr.audio",
+    "images.lidarr.audio",
     "coverartarchive.org",
     "assets.fanart.tv",
 )
@@ -289,7 +290,7 @@ def request_cookies(headers) -> dict[str, str]:
 
 
 # The hosts that serve images: answered with a stand-in, never fetched.
-ARTWORK_HOSTS = ("artworks.thetvdb.com", "image.tmdb.org", "imagecache.lidarr.audio", "coverartarchive.org", "assets.fanart.tv")
+ARTWORK_HOSTS = ("artworks.thetvdb.com", "image.tmdb.org", "imagecache.lidarr.audio", "images.lidarr.audio", "coverartarchive.org", "assets.fanart.tv")
 # The Servarr services, whose `v1/time` is answered with the clock and
 # whose other answers are named without the query.
 SERVICES_HOSTS = ("services.sonarr.tv", "radarr.servarr.com", "prowlarr.servarr.com", "lidarr.servarr.com")
