@@ -1,6 +1,7 @@
 # Phase 6: Lidarr
 
-Work order for the fifth personality (issue #13). Read `docs/DESIGN.md`
+Work order for the fourth personality built (issue #13; the third in the
+`Personality` type). Read `docs/DESIGN.md`
 first (sections 2, 4 to 9 for the goals, the architecture and the targets,
 7 and 21.13 for the user agents, 15 to 18 for what the Radarr milestones
 decided, 23 to 27 for Prowlarr's, 19 for what is open), then
@@ -18,7 +19,8 @@ and fingerprint, a part Unarr has no twin of.
 `unarrd --personalities sonarr,radarr,prowlarr,lidarr` also replaces Lidarr:
 port 8686, `/api/v1`, `lidarr.db` and `config.xml` imported, the official
 Lidarr web UI embedded, the same API key. Music is searched, grabbed,
-identified, imported, renamed and notified as the original does, and Prowlarr
+identified, imported, renamed, notified, and tagged when decision 5 takes
+B, as the original does, and Prowlarr
 (Unarr's or the original) keeps syncing its indexers into it.
 
 ## The map
@@ -37,7 +39,7 @@ credentials.
 | Area | In Lidarr 3.1.6 | Unarr has |
 |------|-----------------|-----------|
 | API | 235 operations on 161 paths (`src/Lidarr.Api.V1/openapi.json`), against 280 routes for Sonarr and 259 for Radarr (audits 3 and 8) | the shared ones (below) |
-| Database | 42 tables, 82 migration files up to 81 | the shared tables |
+| Database | 42 tables, 81 migration files (000 to 081, 048 missing) | the shared tables |
 | Code | `NzbDrone.Core` 95 thousand lines of C#, `Lidarr.Api.V1` 10.9; tests 49 | the series family (some 40 thousand lines of Rust with its routes), the movie family (`movies/` 30.3 thousand, `routes/radarr/` 6.8) |
 | Model (`Music/`) | artists and artist metadata, albums, album releases, media, tracks; 5.7 thousand lines, of which the services 3.2 (add, refresh of artist, album, release and track, monitoring of new albums, move) | none: `tv/` and `movies/` are the twins |
 | Metadata (`MetadataSource/`) | one proxy, 1.1 thousand lines: `api.lidarr.audio/api/v0.4/` (`artist/{mbid}`, `album/{mbid}`, `search`, `search/fingerprint`, `recent/artist`, `recent/album`), or the URL of the `MetadataSource` setting when it is set | the `MetadataProvider` trait, Skyhook and `api.radarr.video` |
@@ -62,7 +64,7 @@ credentials.
   `config/host`, `config/ui`, `config/downloadclient`, `config/indexer`,
   `config/mediamanagement`, `config/naming` (tokens differ), `log`,
   `log/file`, `update`, `localization`, `filesystem`, `diskspace`,
-  `rootfolder`, `remotepathmapping`, `qualitydefinition`, `qualityprofile`,
+  `remotepathmapping`, `qualitydefinition`, `qualityprofile`,
   `delayprofile`, `releaseprofile`, `customformat`, `autotagging`,
   `language`, `indexerflag`, `downloadclient`, `indexer`, `notification`,
   `importlist` and `metadata` with their `schema`, `test`, `testall`,
@@ -73,6 +75,8 @@ credentials.
   `lookup`, `monitor`), `albumstudio`, `track`, `trackfile` (and `editor`,
   `bulk`), `wanted/missing` and `wanted/cutoff`, `calendar`,
   `metadataprofile` (and `schema`), `config/metadataprovider`,
+  `rootfolder` (Lidarr-shaped: name, default quality and metadata profiles,
+  monitoring and tags, migrations 039 and 056),
   `manualimport`, `rename`, `retag`, `release` and `release/push`,
   `search` (artists and albums together), `parse`, `mediacover/artist` and
   `mediacover/album`, `importlistexclusion`, `system/plugins`. Some 60
@@ -258,11 +262,25 @@ label, as `radarr` was before 4a; nothing of it is kept. Some forty
 **Hard-wired, to be made a choice for Lidarr**: the tooling
 (`scripts/<app>-fixture.sh`, `arr-anonymize.py --app`, `record-golden.py`,
 `route-audit.py`, `http-audit.py`, `compare-originals.py`,
-`upstream-triage.py`, `pin-bump.py`, `metadata-check.py`), the Makefile,
+`upstream-triage.py`, `pin-bump.py`, `metadata-check.py`,
+`metadata-fixtures.py`, `scale-fixture.py` (`--app` knows `sonarr` and
+`radarr` only), `confine-to-mock.py` (Prowlarr only today)), the Makefile,
 CI's UI cache, the image's health check; the mocks' indexers (`t=music`
-with artist and album) and download clients (`musicCategory`).
+with artist and album), download clients (`musicCategory`), and an
+AcoustID host: the lookup is a gzip-compressed `POST` form
+(`FingerprintingService.GenerateRequest`), which neither `mock-servarr.py`
+nor `unarr-mock` can route by path and query today, so both gain a handler
+that decompresses the body and answers by fingerprint.
 
-## How the fifth personality is added
+**Hosts the original reaches** besides the indexers and clients:
+`api.lidarr.audio`, `api.acoustid.org`, `lidarr.servarr.com/v1/` (update
+check, notifications, time; not yet under `tests/fixtures/metadata/`, as
+`radarr.servarr.com` is), the image hosts the metadata answers name, and
+Sentry. Every recording, compare and audit run confines the original to
+the mock (`confine-to-mock.py`), so that a copy of the fixture with its 16
+indexers and 3 clients reaches no real host.
+
+## How the fourth personality is added
 
 Decided in phase 4 and kept: parallel modules, shared generics, extraction
 only on second use, the earlier goldens as the safety net (no Sonarr,
@@ -297,7 +315,7 @@ here. If one grows, it is cut as 4c was.
 
 ### 6a. Lidarr, read-only
 
-1. **The fifth personality** (first, in its own commit): Lidarr's own arm in
+1. **The personality** (first, in its own commit): Lidarr's own arm in
    each `match`; `docs/DESIGN.md` section 4's diagram and table; the doc
    comment's version.
 2. **Oracle and fixture.** `upstream/lidarr.pin` (3.1.6.5079, migration
@@ -305,9 +323,18 @@ here. If one grows, it is cut as 4c was.
    three: the tarball pinned, started without Docker, tasks frozen, the
    metadata server and AcoustID out of reach; `make ui-lidarr`, `make
    golden-lidarr`, `make lidarr`; `make ui` fetches four UIs. The
-   anonymiser for `lidarr.db` (decision 11) and the fixture: the
-   maintainer's backup, anonymised, the track table kept whole for the
-   scale.
+   anonymiser for `lidarr.db` (decision 11) and the fixture. The backup is
+   284 MB, above GitHub's 100 MB limit and far above the earlier fixtures
+   (7 to 9 MB): the tree gets a trimmed copy (a few artists with all their
+   albums, releases, tracks and files, the settings and providers whole);
+   the whole anonymised backup lives only under `.cache`, for the scale
+   runs. `scale-fixture.py --app lidarr` grows the trimmed copy for `make
+   scale-fixture` and `make compare-originals LIBRARY=scaled`. Read from
+   the backup for the later milestones: which formats the 4,726 track files
+   have (decision 3), the `MetadataSource` setting (decision 4).
+   `lidarr.servarr.com` recorded under `tests/fixtures/metadata/`, the cover
+   image hosts given stand-ins as `image.tmdb.org` had, and
+   `confine-to-mock.py --app lidarr`.
 3. **Per-personality plumbing**: migrations, router, schemas, strings, UI
    embed, `PUT` resources, HTTP clients, importer and defaults, the test
    harness, CI, the image.
@@ -318,6 +345,7 @@ here. If one grows, it is cut as 4c was.
 5. **Read endpoints** under `/api/v1`: `artist`, `album`, `albumstudio`,
    `track`, `trackfile`, `wanted/*`, `calendar` and the feed, `history`,
    `queue` (empty without a client), `blocklist`, `metadataprofile`,
+   `importlistexclusion`,
    `qualityprofile`, `qualitydefinition`, every `config/*`, the providers
    with their schemas, `tag`, `customfilter`, `rootfolder`,
    `system/*` (`system/plugins` empty), `health`, `log`, `update`,
@@ -339,6 +367,7 @@ personalities' idle memory is measured.
 2. **Search**: album and artist searches (`AlbumSearch`, `ArtistSearch`,
    `MissingAlbumSearch`, `CutoffUnmetAlbumSearch`), `t=music` with
    `artist` and `album`, the text fallback, the music categories, RSS sync.
+   `parse`, on the parser.
 3. **Decisions**: `RemoteAlbum`, mapping by artist and album, the music
    specifications beside the shared ones, prioritisation.
 4. **Grab and queue**: NZBGet and qBittorrent with `musicCategory`; tracked
@@ -347,7 +376,11 @@ personalities' idle memory is measured.
 5. **Indexer writes** for Newznab and Torznab; the Prowlarr sync into
    Lidarr recorded from the original Prowlarr into the original Lidarr
    (phase 5's decision 5, B, deferred until this fixture), replayed
-   against Unarr's Lidarr.
+   against Unarr's Lidarr. The real Lidarr's searches into the real
+   Prowlarr recorded too: they are added to Prowlarr's goldens beside
+   the `t=music` requests 5b wrote by hand, which are removed once the
+   recorded ones pass (the one exception to "no Prowlarr golden
+   re-recorded", since those were never recorded).
 
 Exit: an `RssSync` and an `AlbumSearch` each end in a grab with the queue,
 history and commands equal to the oracle; the parser and decision vectors
@@ -355,26 +388,37 @@ pass; Prowlarr's Lidarr sync replays.
 
 ### 6c. Import, identification, rename, notify
 
-1. **Tags read** from MP3 (ID3v2, ID3v1), FLAC and Ogg (Vorbis comments),
-   Opus, M4A and ALAC (MP4 atoms), APE and WavPack (APEv2), WMA, WAV, AIFF,
-   MP2 (the extensions of `MediaFileExtensions`): the
-   fields and audio properties `AudioTag` reads, quality and media info from
-   them (decision 3).
+1. **Tags read**, the fields and audio properties `AudioTag` reads,
+   quality and media info from them (decision 3), for the formats the
+   maintainer's 4,726 track files have (read in 6a) and MP3 and FLAC in any
+   case. The other extensions of `MediaFileExtensions` (Ogg, Opus, M4A and
+   ALAC, APE, WavPack, WMA, WAV, AIFF, MP2) follow in a later step, each
+   with its reader sized when it is planned; a file of a format not read
+   yet is imported as the original imports a file whose tags it cannot
+   read.
 2. **Fingerprints** as `AllowFingerprinting` says: `fpcalc` (decision 2)
-   and the AcoustID lookup, both mocked in tests.
-3. **Identification**: grouping, candidates (library, then the metadata
-   server, recorded), distance, assignment, the threshold, the original's
-   seven JSON cases and its unit tests as vectors.
-4. **The import pipeline**: completed download handling, the
+   and the AcoustID lookup, mocked in tests. Health as the original's
+   `FpcalcCheck`: "fpcalc could not be found. Audio fingerprinting
+   disabled." when it is missing, and "You have an old version of fpcalc.
+   Please upgrade to 1.4.3 or newer." below 1.4.3, the floor; under
+   decision 2 A the NAS meets the first unless `fpcalc` is provided.
+3. **The metadata server, read**: the `api.lidarr.audio` client for what
+   identification asks (`album/{id}`, `search`, `search/fingerprint`, as
+   `GetRemoteCandidates` does), with recorded answers. Add, refresh,
+   profiles and monitoring stay in 6d.
+4. **Identification**: grouping, candidates (library, then the metadata
+   server), distance, assignment, the threshold, the original's seven JSON
+   cases and its unit tests as vectors.
+5. **The import pipeline**: completed download handling, the
    specifications and aggregation, manual import (`manualimport` and its
    decisions), disk scan and root folder watching, upgrades, moves,
    deletion and recycle bin, lyrics and other extras.
-5. **Rename**: `FileNameBuilder` for tracks and albums, multi-disc folders,
+6. **Rename**: `FileNameBuilder` for tracks and albums, multi-disc folders,
    `rename`, `config/naming` examples.
-6. **Notifications**: Discord on grab and import, Plex on import (the
+7. **Notifications**: Discord on grab and import, Plex on import (the
    music sections, by artist path), the webhook for the tests, in Lidarr's
    words and payloads.
-7. **The `retag` preview**, read-only: what the original would write.
+8. **The `retag` preview**, read-only: what the original would write.
 
 Exit: a mock client's completed download of the test clips ends as named
 track files, identified to the right release with and without tags, with
@@ -383,8 +427,8 @@ to the oracle; the identification vectors pass.
 
 ### 6d. Library, settings, tag writing, homelab
 
-1. **Metadata**: `api.lidarr.audio` (decision 4), lookup and `search`, add
-   of artists and albums, refresh of artist, album, release and track, the
+1. **Metadata**: `api.lidarr.audio` (decision 4) on 6c's client, lookup,
+   add of artists and albums, refresh of artist, album, release and track, the
    metadata profiles, monitoring of new albums, `MediaCover`.
 2. **Artist and album management**: edit, monitor, move, delete, the
    editors, `albumstudio`.
@@ -447,14 +491,17 @@ default), so A would import less than the original on the NAS.
 `fpcalc` pinned by SHA-256 (chromaprint's release), as the replay uses the
 original's ffprobe. **(maintainer)**: how the NAS's container gets it
 (mounted, or a derived image); without it the NAS would identify by tags
-and distance only.
+and distance only, under the health warning of 6c. Not checked: whether
+the linuxserver Lidarr image ships chromaprint's `fpcalc` (it would say
+whether the maintainer's Lidarr fingerprints today).
 
 ### 3. Reading tags
 
 - **A. A native Rust reader** (a crate under a licence `deny.toml`
   allows, or Unarr's own), the fields and audio properties mapped to what
   TagLibSharp gives, checked against the original on every format of the
-  clips.
+  clips. The crates known to the map read no ASF, so WMA would need a
+  reader of Unarr's own; which formats come first is 6c's point 1.
 - **B. TagLib through C bindings.** Cost: a C++ dependency in the static
   musl build.
 
@@ -479,7 +526,9 @@ without the server; the original already lets the user point at a mirror;
 tests and the oracle use recorded answers under
 `tests/fixtures/metadata/api.lidarr.audio/`, and the daily
 `metadata-servers` check covers the new host. **(maintainer)**: A, B or C;
-and whether the NAS's Lidarr has `MetadataSource` set (read in 6a).
+and whether the NAS's Lidarr has `MetadataSource` set (read in 6a). Not
+checked: whether `api.lidarr.audio` refuses data-centre networks; if it
+does, the recordings and the daily check are made from the NAS.
 
 ### 5. Tag writing
 
@@ -491,7 +540,8 @@ rescan.
   for writing.
 - **B. Written in 6d**, last, format by format: each one enabled only after
   the clips written by Unarr read back equal to the clips written by the
-  original (tags, pictures, padding aside), with the `retag` preview as the
+  original, the embedded cover's bytes included (the stand-in cover of the
+  recordings), only the padding set aside, with the `retag` preview as the
   dry run.
 
 **Settled for the NAS by the facts**: `WriteAudioTags` is `No` and no
@@ -560,14 +610,20 @@ the fixture enters the tree only once the anonymiser refuses nothing.
 ### 12. The oracle
 
 **Settled**, as #13 says: the real Lidarr 3.1.6.5079 from its tarball, on
-mock indexers and mock clients, the metadata server and AcoustID answered by
-recordings (`tests/fixtures/metadata/api.lidarr.audio/`, a mock AcoustID
-host) through the mock as the original's proxy, as Prowlarr's trackers
-were; small audio clips made for the tests (generated tones, a few seconds
-per track, in every format of decision 3, tagged with the MusicBrainz ids
-of recorded releases and untagged), as the video clips of phase 3a. The
-original's own clips (`nin.*`) are under a non-commercial licence and do
-not enter the tree.
+mock indexers and mock clients, the metadata server answered by recordings
+(`tests/fixtures/metadata/api.lidarr.audio/`) and `lidarr.servarr.com`
+likewise, through the mock as the original's proxy, as Prowlarr's trackers
+were. AcoustID cannot be recorded for the clips (it knows no generated
+tone): its answers are hand-made in AcoustID's shape, each clip's
+fingerprint mapped to the recording ids of its release, served by the
+mock's gzip `POST` handler; the `client=` field is ignored when the
+requests are compared (decision 6). Small audio clips made for the tests:
+generated tones, a few seconds per track, in the formats of 6c point 1,
+tagged with the MusicBrainz ids of recorded releases and untagged, as the
+video clips of phase 3a; each format's encoder named and pinned in the
+script that makes them (ffmpeg for most; Monkey's Audio's own encoder for
+APE, which ffmpeg cannot write). The original's own clips (`nin.*`) are
+under a non-commercial licence and do not enter the tree.
 
 ## Asked of the maintainer
 
@@ -603,15 +659,17 @@ deeper, and adds identification and tags, which have no twin.
 |-----------|---------------|---------|
 | 6a read-only, plumbing, importer | 7 to 9 thousand | about 200 |
 | 6b parser, qualities, search, decisions, grab, queue | 8 to 10 thousand | about 250, and the parser and decision vectors |
-| 6c tags, fingerprints, identification, import, rename, notifications | 12 to 15 thousand | about 300, and the seven identification cases |
-| 6d metadata, management, writes, tag writing, audit, homelab | 9 to 12 thousand | about 250 |
-| **Phase 6** | **36 to 46 thousand** | **about 1,000** |
+| 6c tags (the NAS's formats, MP3, FLAC), fingerprints, metadata read, identification, import, rename, notifications | 12 to 15 thousand | about 300, and the seven identification cases |
+| 6d metadata writes and refresh, management, writes, tag writing, audit, homelab | 8 to 11 thousand | about 250 |
+| **Phase 6** | **35 to 45 thousand** | **about 1,000** |
 
 The least certain line is 6c: identification is small in C# (1.9 thousand
 lines) but its vectors carry the whole metadata of their releases, and the
-tag reader is as large as the formats it covers. If 6c's first half (tags,
-fingerprints, identification) is the size of 6b alone, it is cut there, as
-4c was. Without tag writing (decision 5, A) 6d is some 1.5 thousand lines
+tag reader is as large as the formats it covers: 6c reads only the NAS's
+formats with MP3 and FLAC, and each other format is sized when it is
+planned (WMA needs a reader of its own). If 6c's first half (tags,
+fingerprints, metadata read, identification) is the size of 6b alone, it is
+cut there, as 4c was. Without tag writing (decision 5, A) 6d is some 1.5 thousand lines
 smaller.
 
 ## Verification strategy
@@ -624,11 +682,14 @@ Docker in the cloud session. Added for Lidarr:
   fixture's artists and albums that the goldens touch, recorded once from
   the NAS or a session that may reach it, and checked daily by
   `metadata-servers`; never contacted by tests.
-- **AcoustID mocked**: the lookups answered from recordings and the
-  original's `AcoustidResponses.json`; `api.acoustid.org` never contacted
-  by tests.
+- **AcoustID mocked**: the lookups answered by hand-made answers keyed by
+  fingerprint (decision 12) and the original's `AcoustidResponses.json`;
+  `api.acoustid.org` never contacted by tests.
 - **Clips made for the tests** (decision 12), with their fingerprints
-  computed by the pinned `fpcalc` and the recorded lookups keyed by them.
+  computed by the pinned `fpcalc` and the hand-made lookups keyed by them.
+- **Confined to the mock**: every run of the original (recording, compare,
+  audit) through `confine-to-mock.py`, the fixture's real indexer and
+  client hosts never reached.
 - **Identification as data**: the original's seven JSON cases and its unit
   tests (`IdentificationServiceFixture`, `CandidateServiceFixture`,
   `TrackGroupingServiceFixture`, `TrackMappingFixture`, the three distance
@@ -636,7 +697,8 @@ Docker in the cloud session. Added for Lidarr:
 - **Tags compared field by field** on every clip, read by Unarr and by the
   original (`trackfile` after a scan), and, under decision 5 B, written by
   each and read back.
-- **Scale**: the fixture's 251,915 tracks in the importer, the endpoints and
+- **Scale**: the whole anonymised backup under `.cache` (251,915 tracks)
+  and the scaled fixture in the importer, the endpoints and
   `compare-originals`, with time and memory.
 - **The audit method per milestone** for what it adds.
 - **Credentials and the maintainer's data never in the tree**: checked
