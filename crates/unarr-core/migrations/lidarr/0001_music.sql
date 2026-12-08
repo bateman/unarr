@@ -189,7 +189,8 @@ CREATE TABLE blocklist (
     date              TEXT NOT NULL,
     published_date    TEXT,
     size              INTEGER,
-    protocol          INTEGER,
+    -- `DownloadProtocol` by its class name (`UsenetDownloadProtocol`).
+    protocol          TEXT,
     indexer           TEXT,
     message           TEXT,
     torrent_info_hash TEXT,
@@ -203,7 +204,7 @@ CREATE TABLE download_history (
     download_id        TEXT NOT NULL,
     source_title       TEXT NOT NULL,
     date               TEXT NOT NULL,
-    protocol           INTEGER,
+    protocol           TEXT,
     indexer_id         INTEGER,
     download_client_id INTEGER,
     release            TEXT,

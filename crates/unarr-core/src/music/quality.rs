@@ -429,3 +429,62 @@ mod tests {
         assert_eq!(ids.len(), 38);
     }
 }
+
+/// `QualityParser.CodecRegex` of the pin: the codec a tag's audio format
+/// (TagLib's description, `Flac Audio`, `MPEG Version 1 Audio, Layer 3`)
+/// or a release title names.
+const CODEC_PATTERN: &str = r"(?i)\b(?:(?<MP1>MPEG Version \d(.5)? Audio, Layer 1|MP1)|(?<MP2>MPEG Version \d(.5)? Audio, Layer 2|MP2)|(?<MP3VBR>MP3.*VBR|MPEG Version \d(.5)? Audio, Layer 3 vbr)|(?<MP3CBR>MP3|MPEG Version \d(.5)? Audio, Layer 3)|(?<FLAC>(web)?flac(?:24(?:[-._ ]?bit)?)?|TR24)|(?<WAVPACK>wavpack|wv)|(?<ALAC>alac)|(?<WMA>WMA\d?)|(?<WAV>WAV|PCM)|(?<AAC>M4A|M4P|M4B|AAC|mp4a|MPEG-4 Audio(?!.*alac))|(?<OGG>OGG|OGA|Vorbis))\b|(?<APE>monkey's audio|[\[|\(].*\bape\b.*[\]|\)])|(?<OPUS>Opus Version \d(.5)? Audio|[\[|\(].*\bopus\b.*[\]|\)])";
+
+/// `QualityParser.ParseCodec`: the codec's group, in the order the
+/// original tests them; `None` for `Codec.Unknown`.
+pub fn parse_codec(name: &str) -> Option<&'static str> {
+    static CODEC: std::sync::OnceLock<fancy_regex::Regex> = std::sync::OnceLock::new();
+    let re =
+        CODEC.get_or_init(|| fancy_regex::Regex::new(CODEC_PATTERN).expect("the codec pattern compiles"));
+    let caps = re.captures(name).ok()??;
+    [
+        "FLAC", "ALAC", "WMA", "WAV", "AAC", "OGG", "OPUS", "MP1", "MP2", "MP3VBR", "MP3CBR", "WAVPACK",
+        "APE",
+    ]
+    .into_iter()
+    .find(|group| caps.name(group).is_some())
+}
+
+/// `MediaInfoFormatter.FormatAudioCodec`: the name the resources give a
+/// file's codec, `Unknown` when the format names none.
+pub fn format_audio_codec(audio_format: &str) -> &'static str {
+    match parse_codec(audio_format) {
+        Some("MP1") => "MP1",
+        Some("MP2") => "MP2",
+        Some("AAC") => "AAC",
+        Some("ALAC") => "ALAC",
+        Some("APE") => "APE",
+        Some("FLAC") => "FLAC",
+        Some("MP3CBR" | "MP3VBR") => "MP3",
+        Some("OGG") => "OGG",
+        Some("OPUS") => "OPUS",
+        Some("WAV") => "PCM",
+        Some("WAVPACK") => "WavPack",
+        Some("WMA") => "WMA",
+        _ => "Unknown",
+    }
+}
+
+#[cfg(test)]
+mod codec_tests {
+    use super::*;
+
+    /// The descriptions TagLib gives the formats of the maintainer's files.
+    #[test]
+    fn the_tags_formats_name_their_codec() {
+        assert_eq!(format_audio_codec("Flac Audio"), "FLAC");
+        assert_eq!(format_audio_codec("MPEG Version 1 Audio, Layer 3"), "MP3");
+        assert_eq!(format_audio_codec("MPEG Version 1 Audio, Layer 3 VBR"), "MP3");
+        assert_eq!(format_audio_codec("MPEG-4 Audio (mp4a)"), "AAC");
+        assert_eq!(format_audio_codec("MPEG-4 Audio (alac)"), "ALAC");
+        assert_eq!(format_audio_codec("Microsoft WMA2 Audio"), "WMA");
+        assert_eq!(format_audio_codec("WavPack Version 4 Audio"), "WavPack");
+        assert_eq!(format_audio_codec(""), "Unknown");
+        assert_eq!(parse_codec("MPEG Version 1 Audio, Layer 3 VBR"), Some("MP3VBR"));
+    }
+}

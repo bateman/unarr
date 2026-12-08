@@ -428,7 +428,6 @@ pub fn album_resource(b: &Album, cx: &AlbumContext) -> Value {
         ("images", images),
         ("links", b.links.clone()),
         ("lastSearchTime", date(b.last_search_time.as_deref())),
-        ("addOptions", b.add_options.clone()),
         ("id", json!(b.id)),
     ];
     if let Some(Some(stats)) = cx.statistics {
@@ -499,28 +498,7 @@ fn media_info(stored: &Value) -> Value {
     if !stored.is_object() {
         return Value::Null;
     }
-    let codec = match stored["audioFormat"]
-        .as_str()
-        .unwrap_or("")
-        .to_ascii_lowercase()
-        .as_str()
-    {
-        f if f.contains("mpeg") && f.contains("layer 1") => "MP1",
-        f if f.contains("mpeg") && f.contains("layer 2") => "MP2",
-        "mp1" => "MP1",
-        "mp2" => "MP2",
-        "aac" | "mp4" | "m4a" => "AAC",
-        "alac" => "ALAC",
-        "ape" | "monkey's audio" => "APE",
-        "flac" => "FLAC",
-        "mp3" | "mpeg" => "MP3",
-        "ogg" | "vorbis" => "OGG",
-        "opus" => "OPUS",
-        "wav" | "pcm" => "PCM",
-        "wavpack" => "WavPack",
-        "wma" => "WMA",
-        _ => "Unknown",
-    };
+    let codec = quality::format_audio_codec(stored["audioFormat"].as_str().unwrap_or(""));
     let bits = stored["audioBits"].as_i64().unwrap_or(0);
     let rate = stored["audioSampleRate"].as_i64().unwrap_or(0);
     let khz = {

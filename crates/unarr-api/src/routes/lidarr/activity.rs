@@ -390,7 +390,7 @@ type BlocklistRow = (
     String,
     String,
     Option<String>,
-    Option<i64>,
+    rusqlite::types::Value,
     Option<String>,
     Option<String>,
 );
@@ -443,11 +443,15 @@ pub async fn blocklist(State(state): State<AppState>, uri: Uri) -> ApiResult<Jso
         .iter()
         .map(
             |(id, artist_id, album_ids, title, quality, date, protocol, indexer, message)| {
+                // `DownloadProtocol`, Lidarr 3's protocol by its class name as
+                // stored; a number in rows of older releases.
+                use rusqlite::types::Value as Sql;
                 let protocol = match protocol {
-                    Some(1) => json!("usenet"),
-                    Some(2) => json!("torrent"),
-                    Some(_) => json!("unknown"),
-                    None => Value::Null,
+                    Sql::Integer(1) => json!("UsenetDownloadProtocol"),
+                    Sql::Integer(2) => json!("TorrentDownloadProtocol"),
+                    Sql::Integer(_) => json!("UnknownDownloadProtocol"),
+                    Sql::Text(t) => json!(t),
+                    _ => Value::Null,
                 };
                 object(vec![
                     ("artistId", json!(artist_id)),

@@ -73,8 +73,9 @@ pub async fn calendar(State(state): State<AppState>, uri: Uri) -> ApiResult<Resp
             .as_array()
             .map(|g| g.iter().filter_map(|x| x.as_str().map(escape)).collect())
             .unwrap_or_default();
-        if !genres.is_empty() {
-            line(&mut out, &format!("CATEGORIES:{}", genres.join(",")));
+        // ical.net writes each category on a line of its own.
+        for genre in &genres {
+            line(&mut out, &format!("CATEGORIES:{genre}"));
         }
         line(
             &mut out,
