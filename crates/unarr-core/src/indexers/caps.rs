@@ -31,6 +31,9 @@ pub struct Capabilities {
     /// Radarr's `SupportsAggregateIdSearch`: set when `movie-search` lists
     /// its parameters.
     pub supports_aggregate_movie_id_search: bool,
+    /// `None` when `audio-search` is unavailable: Lidarr's side.
+    pub supported_audio_search_parameters: Option<Vec<String>>,
+    pub audio_text_search_engine: String,
     pub categories: Vec<Category>,
 }
 
@@ -57,6 +60,9 @@ impl Default for Capabilities {
                 "imdbyear".into(),
             ]),
             supports_aggregate_movie_id_search: false,
+            supported_audio_search_parameters: Some(vec!["q".into(), "artist".into(), "album".into()]),
+            // `sphinx` for older newznab installs, as the original notes.
+            audio_text_search_engine: "sphinx".into(),
             categories: Vec::new(),
         }
     }
@@ -71,6 +77,12 @@ impl Capabilities {
 
     pub fn supports_tv_param(&self, p: &str) -> bool {
         self.supported_tv_search_parameters
+            .as_ref()
+            .is_some_and(|v| v.iter().any(|x| x == p))
+    }
+
+    pub fn supports_audio_param(&self, p: &str) -> bool {
+        self.supported_audio_search_parameters
             .as_ref()
             .is_some_and(|v| v.iter().any(|x| x == p))
     }
@@ -97,7 +109,7 @@ impl Capabilities {
                 self.default_page_size.clamp(100.min(max), max)
             }
             crate::Personality::Sonarr | crate::Personality::Prowlarr => self.page_size(),
-            // Lidarr's Newznab requests come with milestone 6b.
+            // Lidarr's `GetProviderPageSize` is Sonarr's.
             crate::Personality::Lidarr => self.page_size(),
         }
     }
@@ -155,6 +167,17 @@ pub fn parse_caps(xml: &str, request_url: &str) -> Result<Capabilities, IndexerE
                 }
             }
             _ => caps.supported_movie_search_parameters = None,
+        }
+        match searching.children().find(|n| n.has_tag_name("audio-search")) {
+            Some(s) if s.attribute("available") == Some("yes") => {
+                if let Some(p) = s.attribute("supportedParams") {
+                    caps.supported_audio_search_parameters = Some(split(p));
+                }
+                if let Some(e) = s.attribute("searchEngine") {
+                    caps.audio_text_search_engine = e.to_string();
+                }
+            }
+            _ => caps.supported_audio_search_parameters = None,
         }
     }
     if let Some(categories) = root.children().find(|n| n.has_tag_name("categories")) {

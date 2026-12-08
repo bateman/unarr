@@ -371,6 +371,22 @@ pub enum CommandBody {
         filter_key: Option<String>,
         filter_value: Option<String>,
     },
+    /// Lidarr's `AlbumSearchCommand`.
+    AlbumSearch {
+        album_ids: Vec<i64>,
+    },
+    /// Lidarr's `ArtistSearchCommand`.
+    ArtistSearch {
+        artist_id: i64,
+    },
+    /// Lidarr's `MissingAlbumSearchCommand`.
+    MissingAlbumSearch {
+        artist_id: Option<i64>,
+    },
+    /// Lidarr's `CutoffUnmetAlbumSearchCommand`.
+    CutoffUnmetAlbumSearch {
+        artist_id: Option<i64>,
+    },
 }
 
 /// `(name, .NET type name)` of every command, for `POST /command` (the
@@ -520,6 +536,16 @@ const NAMES: &[(&str, &str)] = &[
     (
         "CutoffUnmetMoviesSearch",
         "NzbDrone.Core.IndexerSearch.CutoffUnmetMoviesSearchCommand",
+    ),
+    ("AlbumSearch", "NzbDrone.Core.IndexerSearch.AlbumSearchCommand"),
+    ("ArtistSearch", "NzbDrone.Core.IndexerSearch.ArtistSearchCommand"),
+    (
+        "MissingAlbumSearch",
+        "NzbDrone.Core.IndexerSearch.MissingAlbumSearchCommand",
+    ),
+    (
+        "CutoffUnmetAlbumSearch",
+        "NzbDrone.Core.IndexerSearch.CutoffUnmetAlbumSearchCommand",
     ),
 ];
 
@@ -769,6 +795,26 @@ impl CommandBody {
                             | CommandBody::RenameMovieFolder { .. }
                     )
             }
+            // Lidarr has what its milestones brought so far: the
+            // acquisition's commands and those with no media in them.
+            crate::Personality::Lidarr => matches!(
+                self,
+                CommandBody::RssSync
+                    | CommandBody::RefreshMonitoredDownloads
+                    | CommandBody::CheckForFinishedDownload
+                    | CommandBody::ProcessMonitoredDownloads
+                    | CommandBody::MessagingCleanup
+                    | CommandBody::CheckHealth
+                    | CommandBody::AlbumSearch { .. }
+                    | CommandBody::ArtistSearch { .. }
+                    | CommandBody::MissingAlbumSearch { .. }
+                    | CommandBody::CutoffUnmetAlbumSearch { .. }
+                    | CommandBody::ClearBlocklist
+                    | CommandBody::ClearLog
+                    | CommandBody::DeleteLogFiles
+                    | CommandBody::DeleteUpdateLogFiles
+                    | CommandBody::ResetApiKey
+            ),
             // Prowlarr has what its milestones brought so far: the
             // commands about what it stores, and those with no media.
             crate::Personality::Prowlarr => matches!(
@@ -791,7 +837,11 @@ impl CommandBody {
                 !movies
                     && !matches!(
                         self,
-                        CommandBody::CleanUpHistory
+                        CommandBody::AlbumSearch { .. }
+                            | CommandBody::ArtistSearch { .. }
+                            | CommandBody::MissingAlbumSearch { .. }
+                            | CommandBody::CutoffUnmetAlbumSearch { .. }
+                            | CommandBody::CleanUpHistory
                             | CommandBody::ClearHistory
                             | CommandBody::IndexerDefinitionUpdate
                             | CommandBody::ApplicationIndexerSync { .. }
@@ -996,6 +1046,18 @@ impl CommandBody {
                 filter_key: body["filterKey"].as_str().map(String::from),
                 filter_value: body["filterValue"].as_str().map(String::from),
             },
+            "AlbumSearch" => CommandBody::AlbumSearch {
+                album_ids: ints(&body["albumIds"]),
+            },
+            "ArtistSearch" => CommandBody::ArtistSearch {
+                artist_id: body["artistId"].as_i64().unwrap_or(0),
+            },
+            "MissingAlbumSearch" => CommandBody::MissingAlbumSearch {
+                artist_id: body["artistId"].as_i64(),
+            },
+            "CutoffUnmetAlbumSearch" => CommandBody::CutoffUnmetAlbumSearch {
+                artist_id: body["artistId"].as_i64(),
+            },
             _ => unreachable!("every name in NAMES is handled"),
         }
     }
@@ -1051,6 +1113,10 @@ impl CommandBody {
             CommandBody::MoviesSearch { .. } => "MoviesSearch",
             CommandBody::MissingMoviesSearch { .. } => "MissingMoviesSearch",
             CommandBody::CutoffUnmetMoviesSearch { .. } => "CutoffUnmetMoviesSearch",
+            CommandBody::AlbumSearch { .. } => "AlbumSearch",
+            CommandBody::ArtistSearch { .. } => "ArtistSearch",
+            CommandBody::MissingAlbumSearch { .. } => "MissingAlbumSearch",
+            CommandBody::CutoffUnmetAlbumSearch { .. } => "CutoffUnmetAlbumSearch",
         }
     }
 
@@ -1272,6 +1338,16 @@ impl CommandBody {
             }
             CommandBody::MoviesSearch { movie_ids } => {
                 m.insert("movieIds".into(), json!(movie_ids));
+            }
+            CommandBody::AlbumSearch { album_ids } => {
+                m.insert("albumIds".into(), json!(album_ids));
+            }
+            CommandBody::ArtistSearch { artist_id } => {
+                m.insert("artistId".into(), json!(artist_id));
+            }
+            CommandBody::MissingAlbumSearch { artist_id: Some(id) }
+            | CommandBody::CutoffUnmetAlbumSearch { artist_id: Some(id) } => {
+                m.insert("artistId".into(), json!(id));
             }
             CommandBody::RescanMovie { movie_id: Some(id) } => {
                 m.insert("movieId".into(), json!(id));
@@ -1557,7 +1633,11 @@ impl CommandQueue {
                 client_user_agent: None,
                 last_execution_time: None,
                 last_start_time: None,
-                type_exclusive: (self.personality == crate::Personality::Radarr).then_some(type_exclusive),
+                type_exclusive: matches!(
+                    self.personality,
+                    crate::Personality::Radarr | crate::Personality::Lidarr
+                )
+                .then_some(type_exclusive),
             };
             adjust(&mut model);
             items.push(model.clone());
@@ -1641,7 +1721,10 @@ impl CommandQueue {
         let exclusive_running = started.iter().any(|b| b.is_exclusive());
         // `IsTypeExclusive`: Radarr starts no command of a type one of
         // which is running (its import list sync); Sonarr has no such flag.
-        let busy_types: Vec<&'static str> = if self.personality == crate::Personality::Radarr {
+        let busy_types: Vec<&'static str> = if matches!(
+            self.personality,
+            crate::Personality::Radarr | crate::Personality::Lidarr
+        ) {
             started
                 .iter()
                 .filter(|b| b.type_exclusive())

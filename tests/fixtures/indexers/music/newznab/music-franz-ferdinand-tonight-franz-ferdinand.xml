@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:newznab="http://www.newznab.com/DTD/2010/feeds/attributes/">
+  <channel>
+    <atom:link href="http://127.0.0.1:18989/music/newznab/api" rel="self" type="application/rss+xml"/>
+    <title>Fixture Newznab (music)</title>
+    <description>Unarr test indexer</description>
+    <link>http://127.0.0.1:18989/music/newznab/</link>
+    <language>en-gb</language>
+    <item>
+      <title>Franz Ferdinand - Tonight Franz Ferdinand (2009) [FLAC]</title>
+      <guid>http://127.0.0.1:18989/music/newznab/details/2cfbab7c9a3c9b7c11598e3fff4a18eb</guid>
+      <link>http://127.0.0.1:18989/music/newznab/download/2cfbab7c9a3c9b7c11598e3fff4a18eb.nzb</link>
+      <comments>http://127.0.0.1:18989/music/newznab/details/2cfbab7c9a3c9b7c11598e3fff4a18eb#comments</comments>
+      <pubDate>Mon, 30 Nov 2026 20:10:00 +0000</pubDate>
+      <size>369098752</size>
+      <description>Franz Ferdinand - Tonight Franz Ferdinand (2009) [FLAC]</description>
+      <category>3000</category>
+      <category>3040</category>
+      <enclosure url="http://127.0.0.1:18989/music/newznab/download/2cfbab7c9a3c9b7c11598e3fff4a18eb.nzb" length="369098752" type="application/x-nzb"/>
+      <newznab:attr name="category" value="3000"/>
+      <newznab:attr name="category" value="3040"/>
+      <newznab:attr name="size" value="369098752"/>
+      <newznab:attr name="grabs" value="12"/>
+    </item>
+    <item>
+      <title>Franz.Ferdinand-Tonight.Franz.Ferdinand-CD-FLAC-2009-FATHEAD</title>
+      <guid>http://127.0.0.1:18989/music/newznab/details/32275cfa005e6fd50b74502f6cc1453f</guid>
+      <link>http://127.0.0.1:18989/music/newznab/download/32275cfa005e6fd50b74502f6cc1453f.nzb</link>
+      <comments>http://127.0.0.1:18989/music/newznab/details/32275cfa005e6fd50b74502f6cc1453f#comments</comments>
+      <pubDate>Sun, 29 Nov 2026 08:00:00 +0000</pubDate>
+      <size>399507456</size>
+      <description>Franz.Ferdinand-Tonight.Franz.Ferdinand-CD-FLAC-2009-FATHEAD</description>
+      <category>3000</category>
+      <category>3040</category>
+      <enclosure url="http://127.0.0.1:18989/music/newznab/download/32275cfa005e6fd50b74502f6cc1453f.nzb" length="399507456" type="application/x-nzb"/>
+      <newznab:attr name="category" value="3000"/>
+      <newznab:attr name="category" value="3040"/>
+      <newznab:attr name="size" value="399507456"/>
+      <newznab:attr name="grabs" value="12"/>
+    </item>
+    <item>
+      <title>Franz Ferdinand - Tonight Franz Ferdinand (2009) [MP3 320]</title>
+      <guid>http://127.0.0.1:18989/music/newznab/details/3ecf831e022b9ad9d8c36e793b18c6d2</guid>
+      <link>http://127.0.0.1:18989/music/newznab/download/3ecf831e022b9ad9d8c36e793b18c6d2.nzb</link>
+      <comments>http://127.0.0.1:18989/music/newznab/details/3ecf831e022b9ad9d8c36e793b18c6d2#comments</comments>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 +0000</pubDate>
+      <size>100663296</size>
+      <description>Franz Ferdinand - Tonight Franz Ferdinand (2009) [MP3 320]</description>
+      <category>3000</category>
+      <category>3010</category>
+      <enclosure url="http://127.0.0.1:18989/music/newznab/download/3ecf831e022b9ad9d8c36e793b18c6d2.nzb" length="100663296" type="application/x-nzb"/>
+      <newznab:attr name="category" value="3000"/>
+      <newznab:attr name="category" value="3010"/>
+      <newznab:attr name="size" value="100663296"/>
+      <newznab:attr name="grabs" value="12"/>
+    </item>
+    <item>
+      <title>Franz Ferdinand - Always Ascending (2018) [FLAC]</title>
+      <guid>http://127.0.0.1:18989/music/newznab/details/82b738240af20916060d41f0598f61e1</guid>
+      <link>http://127.0.0.1:18989/music/newznab/download/82b738240af20916060d41f0598f61e1.nzb</link>
+      <comments>http://127.0.0.1:18989/music/newznab/details/82b738240af20916060d41f0598f61e1#comments</comments>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate>
+      <size>304087040</size>
+      <description>Franz Ferdinand - Always Ascending (2018) [FLAC]</description>
+      <category>3000</category>
+      <category>3040</category>
+      <enclosure url="http://127.0.0.1:18989/music/newznab/download/82b738240af20916060d41f0598f61e1.nzb" length="304087040" type="application/x-nzb"/>
+      <newznab:attr name="category" value="3000"/>
+      <newznab:attr name="category" value="3040"/>
+      <newznab:attr name="size" value="304087040"/>
+      <newznab:attr name="grabs" value="12"/>
+    </item>
+  </channel>
+</rss>

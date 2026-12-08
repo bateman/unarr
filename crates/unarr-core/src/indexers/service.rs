@@ -30,6 +30,7 @@ enum Query<'a> {
     Rss,
     Series(&'a SearchCriteria),
     Movie(&'a crate::movies::request::MovieSearchCriteria),
+    Music(&'a crate::music::request::MusicSearchCriteria),
 }
 
 /// What a search dispatch found, and from how many indexers.
@@ -146,9 +147,12 @@ impl IndexerService {
             tasks.spawn(async move { (position, service.fetch_one(&definition, None, now).await) });
         }
         let mut releases = in_indexer_order(&mut tasks).await?;
-        // Sonarr lists the newest first; Radarr keeps the feeds one after
-        // the other, in the indexers' order.
-        if self.client.personality() != crate::Personality::Radarr {
+        // Sonarr lists the newest first; Radarr and Lidarr keep the feeds
+        // one after the other, in the indexers' order.
+        if !matches!(
+            self.client.personality(),
+            crate::Personality::Radarr | crate::Personality::Lidarr
+        ) {
             releases.sort_by_key(|r| std::cmp::Reverse(r.publish_date));
         }
         tracing::debug!(count = releases.len(), "reports from the RSS sync");
@@ -238,6 +242,48 @@ impl IndexerService {
         })
     }
 
+    /// Lidarr's `ReleaseSearchService.Dispatch`: an album or artist search
+    /// sent to every indexer enabled for it whose tags fit the artist.
+    pub async fn search_music(
+        &self,
+        criteria: &crate::music::request::MusicSearchCriteria,
+        interactive: bool,
+        artist_tags: &[i64],
+        now: DateTime<Utc>,
+    ) -> anyhow::Result<SearchResult> {
+        let purpose = if interactive {
+            Purpose::InteractiveSearch
+        } else {
+            Purpose::AutomaticSearch
+        };
+        let definitions: Vec<IndexerDefinition> = self
+            .enabled_for(purpose, now)
+            .await?
+            .into_iter()
+            .filter(|d| d.tags.is_empty() || d.tags.iter().any(|t| artist_tags.contains(t)))
+            .collect();
+        tracing::info!(count = definitions.len(), interactive, "searching indexers");
+        let indexers_searched = definitions.len();
+        let mut tasks = tokio::task::JoinSet::new();
+        for (position, definition) in definitions.into_iter().enumerate() {
+            let service = self.clone();
+            let criteria = criteria.clone();
+            tasks.spawn(async move {
+                (
+                    position,
+                    service
+                        .fetch_with(&definition, Query::Music(&criteria), now)
+                        .await,
+                )
+            });
+        }
+        let releases = in_indexer_order(&mut tasks).await?;
+        Ok(SearchResult {
+            releases,
+            indexers_searched,
+        })
+    }
+
     /// One indexer's RSS feed (`criteria` `None`) or search, with the status
     /// bookkeeping of `HttpIndexerBase.FetchReleases`: success steps the
     /// back-off down, a failure steps it up (a request limit by an hour at
@@ -267,6 +313,11 @@ impl IndexerService {
             Query::Movie(criteria) => self
                 .client
                 .search_movie(definition, criteria)
+                .await
+                .map(|r| (r, None)),
+            Query::Music(criteria) => self
+                .client
+                .search_music(definition, criteria)
                 .await
                 .map(|r| (r, None)),
             Query::Rss => {

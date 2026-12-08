@@ -9,6 +9,8 @@ One process, one port, several services told apart by path prefix:
     /movies/newznab/..., /movies/torznab/...   the same two with movie
                       feeds (tests/fixtures/indexers/movies/), for Radarr
     /movies/empty/api a Newznab indexer that has caps and no release at all
+    /music/newznab/..., /music/torznab/..., /music/empty/api   the same three
+                      with music feeds (tests/fixtures/indexers/music/), for Lidarr
     /sabnzbd/api          SABnzbd 4.4       (api key below, or ma_username=mock&ma_password=mock)
     /nzbget/jsonrpc       NZBGet 24         (basic auth mock:mock)
     /qbittorrent/api/v2/  qBittorrent 5.1   (Bearer api key, or the login form mock/mock)
@@ -35,6 +37,9 @@ Routing, by the `t` query parameter (missing files answer `empty.xml`):
     t=movie&tmdbid=N[&imdbid=M]           movie-tmdbid{N}.xml
     t=movie&imdbid=M                      movie-imdbid{M}.xml
     t=movie with no id                    rss.xml
+    t=music&artist=A&album=B              music-{slug(A)}-{slug(B)}.xml
+    t=music&artist=A                      music-{slug(A)}.xml
+    t=music with no artist                rss.xml
     offset=N>0                            the same name with `-offset{N}`, else empty.xml
 
 `slug` lower-cases, replaces every run of non-alphanumerics with `-` and
@@ -348,7 +353,14 @@ def result_file(q: dict[str, str]) -> str:
         if ep:
             suffix += f"E{ep}"
     name = None
-    if t == "movie":
+    if t == "music":
+        # Lidarr's searches: by artist, and album when it names one; its
+        # RSS names neither.
+        if q.get("artist"):
+            name = f"music-{slug(q['artist'])}"
+            if q.get("album"):
+                name += f"-{slug(q['album'])}"
+    elif t == "movie":
         # Radarr's searches: by TMDB id, else by IMDb id; its RSS has neither.
         for key in ("tmdbid", "imdbid"):
             if q.get(key):
@@ -362,7 +374,7 @@ def result_file(q: dict[str, str]) -> str:
     if name is None and q.get("q"):
         name = f"search-{slug(q['q'])}{suffix}"
     if name is None:
-        name = "rss" if t in ("tvsearch", "movie") else "empty"
+        name = "rss" if t in ("tvsearch", "movie", "music") else "empty"
     offset = q.get("offset", "0")
     if offset not in ("", "0"):
         name += f"-offset{offset}"
@@ -497,7 +509,7 @@ class ClientState:
         self.sab: list[dict] = []
         self.nzbget: list[dict] = []
         self.qbit: list[dict] = []
-        self.qbit_categories: dict[str, str] = {"tv": "", "movies": dl("/movies")}
+        self.qbit_categories: dict[str, str] = {"tv": "", "movies": dl("/movies"), "music": dl("/music")}
         self.notifications: list[dict] = []
         self.transmission: list[dict] = []
         self.seq = 0
@@ -723,7 +735,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.indexer(kind, q, any_key=True, host=host)
         # The indexers Radarr is pointed at live under /movies, with their
         # own caps and feeds, so Sonarr's answers never change with them.
-        for kind in ("newznab", "torznab", "movies/newznab", "movies/torznab", "movies/empty"):
+        for kind in ("newznab", "torznab", "movies/newznab", "movies/torznab", "movies/empty", "music/newznab", "music/torznab", "music/empty"):
             prefix = f"/{kind}"
             if path == f"{prefix}/api":
                 return self.indexer(kind, q)
@@ -1124,6 +1136,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 ("AppendCategoryDir", "yes"), ("KeepHistory", "7"),
                 ("Category1.Name", "tv"), ("Category1.DestDir", ""), ("Category1.Unpack", "yes"), ("Category1.DefScript", ""), ("Category1.Aliases", ""),
                 ("Category2.Name", "movies"), ("Category2.DestDir", dl("/movies")), ("Category2.Unpack", "yes"), ("Category2.DefScript", ""), ("Category2.Aliases", ""),
+                ("Category3.Name", "music"), ("Category3.DestDir", dl("/music")), ("Category3.Unpack", "yes"), ("Category3.DefScript", ""), ("Category3.Aliases", ""),
             ]
             return ok([{"Name": k, "Value": v} for k, v in cfg], "config")
         if method == "status":

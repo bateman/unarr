@@ -212,7 +212,17 @@ pub fn result_file(q: &BTreeMap<String, String>) -> String {
         }
     }
     let mut name = None;
-    if get("t") == Some("movie") {
+    if get("t") == Some("music") {
+        // Lidarr's searches: by artist, and album when it names one; its
+        // RSS names neither.
+        if let Some(artist) = get("artist") {
+            let mut n = format!("music-{}", slug(artist));
+            if let Some(album) = get("album") {
+                n.push_str(&format!("-{}", slug(album)));
+            }
+            name = Some(n);
+        }
+    } else if get("t") == Some("movie") {
         // Radarr's searches: by TMDB id, else by IMDb id; its RSS has neither.
         for key in ["tmdbid", "imdbid"] {
             if let Some(v) = get(key) {
@@ -234,7 +244,7 @@ pub fn result_file(q: &BTreeMap<String, String>) -> String {
         }
     }
     let mut name = name.unwrap_or_else(|| {
-        if matches!(get("t"), Some("tvsearch" | "movie")) {
+        if matches!(get("t"), Some("tvsearch" | "movie" | "music")) {
             "rss"
         } else {
             "empty"
@@ -357,6 +367,9 @@ async fn handle(
             "movies/newznab",
             "movies/torznab",
             "movies/empty",
+            "music/newznab",
+            "music/torznab",
+            "music/empty",
         ] {
             if path == format!("/{kind}/api") {
                 break 'route indexer(&shared, kind, &query).into();
