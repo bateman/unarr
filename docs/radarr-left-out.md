@@ -21,8 +21,8 @@ others are settled as written.
   are answered and stored; choosing OIDC is refused with a validation
   error, and a `config.xml` that names it stops the start with a message.
   Left for the future by the maintainer's decision of 1 December 2026, and
-  taken up only if it is needed: behind Traefik, Authelia already guards
-  the UI. The design is in [OIDC sign-in, if it is taken
+  taken up only if it is needed: a reverse proxy with its own sign-in can
+  guard the UI instead. The design is in [OIDC sign-in, if it is taken
   up](#oidc-sign-in-if-it-is-taken-up) below (from #30).
   **Still being considered**, on that condition.
 - **HTTPS** is not served. `EnableSsl`, `SslPort`, `SslCertPath`,
@@ -202,9 +202,9 @@ for it, `AuthenticationBuilderExtensions` alone 344).
 - `authenticationMethod: "oidc"` is refused with a validation error on
   `AuthenticationMethod` (a wanted difference from the original, issue #9
   "Decisions").
-- A `config.xml` whose `AuthenticationMethod` is `Oidc` stops the start:
-  "OIDC sign-in is not supported yet", with the methods to set instead
-  (`crates/unarr-import/src/config_xml.rs`).
+- A `config.xml` whose `AuthenticationMethod` is `Oidc` stops the start
+  with a message saying that OIDC sign-in is not supported yet and which
+  methods to set instead (`crates/unarr-import/src/config_xml.rs`).
 
 ### Design sketch
 

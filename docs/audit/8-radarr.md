@@ -83,10 +83,10 @@ Every fix below was recorded from the real Radarr first, into
     (`{Quality Full}`, `{Edition Tags}`, `{MediaInfo …}`, …), and runs the
     check again on a save of the naming (`ModelEvent<NamingConfig>`). The
     settings page refuses such a format, but a database imported from an
-    older Radarr can hold one. Found while the list of what is left out
-    (`docs/radarr-left-out.md`) read the health
-    checks at the pin; ported behind the personality (Sonarr has none),
-    with the original's message and its derived wiki link; tests
+    older Radarr can hold one. Found while issue #49 (now
+    `docs/radarr-left-out.md`) read the health checks at the pin; ported
+    behind the personality (Sonarr has none), with the original's message
+    and its derived wiki link; tests
     `health.rs` `deprecated_movie_folder_tokens_are_an_error`,
     `the_naming_check_is_radarrs_alone` and `contract_radarr.rs`
     `deprecated_movie_folder_tokens_are_reported_until_the_naming_is_saved`.
@@ -113,8 +113,8 @@ Every fix below was recorded from the real Radarr first, into
 13. **Simkl's user watchlist was not fetched.** Radarr's import lists
     fetched the IMDb lists alone; a `SimklUserImport` list was saved,
     passed its test untested and was skipped at each sync. The maintainer
-    keeps movies on Simkl too (`docs/radarr-left-out.md`). Driven as Radarr 7.0.3 drives
-    it: Radarr's own application at Simkl and relay, the movies or anime
+    keeps movies on Simkl too (#56). Driven as Radarr 7.0.3 drives it:
+    Radarr's own application at Simkl and relay, the movies or anime
     list of the type chosen, the activities read first, the token renewed
     and stored, each movie mapped by TMDB id, IMDb id or title, and added
     with the list's settings; the sign-in's two actions answer for it. The
