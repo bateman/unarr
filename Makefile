@@ -9,7 +9,7 @@ TAG   ?= dev
 	upstream-assemble-sonarr upstream-assemble-radarr upstream-assemble-prowlarr upstream-pr-sonarr upstream-pr-radarr upstream-pr-prowlarr \
 	upstream-apply-sonarr upstream-apply-radarr upstream-apply-prowlarr upstream-prowlarr-definitions upstream-prowlarr-definitions-issue \
 	upstream-plan-prowlarr-definitions bump-prowlarr-definitions upstream-assemble-prowlarr-definitions \
-	upstream-apply-prowlarr-definitions upstream-pr-prowlarr-definitions metadata-check metadata-check-issue
+	upstream-apply-prowlarr-definitions upstream-pr-prowlarr-definitions metadata-check metadata-check-issue music-clips
 UNARR_URL ?= http://127.0.0.1:8989
 RADARR_URL ?= http://127.0.0.1:7878
 PROWLARR_URL ?= http://127.0.0.1:9696
@@ -24,6 +24,7 @@ AUDIT_REQUESTS = $(or $(REQUESTS),tests/fixtures/$(AUDIT_APP)/golden/requests.tx
 # ui-smoke: the personalities to open, and where its Python packages live.
 SMOKE_APP ?= sonarr,radarr,prowlarr,lidarr
 UI_SMOKE_VENV ?= $(or $(UNARR_CACHE),.cache)/ui-smoke-venv
+MUSIC_CLIPS_VENV ?= $(or $(UNARR_CACHE),.cache)/music-clips-venv
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-14s %s\n", $$1, $$2}'
@@ -67,6 +68,14 @@ ui-smoke: ui-present $(UI_SMOKE_VENV)/.installed ## Open every page of the embed
 $(UI_SMOKE_VENV)/.installed: scripts/ui-smoke-requirements.txt
 	python3 -m venv $(UI_SMOKE_VENV)
 	$(UI_SMOKE_VENV)/bin/pip install -q -r $<
+	@touch $@
+
+music-clips: $(MUSIC_CLIPS_VENV)/.installed ## Regenerate Lidarr's audio clips in tests/fixtures/music (ffmpeg, mutagen); re-record tests/fixtures/lidarr/tags after
+	@$(MUSIC_CLIPS_VENV)/bin/python -I scripts/music-clips.py
+
+$(MUSIC_CLIPS_VENV)/.installed: scripts/music-clips-requirements.txt
+	python3 -m venv $(MUSIC_CLIPS_VENV)
+	$(MUSIC_CLIPS_VENV)/bin/pip install -q -r $<
 	@touch $@
 
 # The metadata servers' check (issue #9, section 7; .github/workflows/metadata-servers.yml):

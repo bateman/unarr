@@ -1,0 +1,3 @@
+# The Python packages of scripts/music-clips.py; `make music-clips` installs
+# them in a virtual environment of their own (<UNARR_CACHE or .cache>/music-clips-venv).
+mutagen==1.47.0

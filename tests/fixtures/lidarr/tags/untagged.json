@@ -1,0 +1,254 @@
+{
+  "body": [
+    {
+      "additionalFile": false,
+      "albumReleaseId": 0,
+      "audioTags": {
+        "artistTitleInfo": {
+          "year": 0
+        },
+        "discCount": 0,
+        "discNumber": 0,
+        "duration": "00:00:06.0725625",
+        "mediaInfo": {
+          "audioBitrate": 128,
+          "audioBits": 0,
+          "audioChannels": 1,
+          "audioFormat": "MPEG Version 1 Audio, Layer 3",
+          "audioSampleRate": 44100
+        },
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "title": "track01",
+        "trackNumbers": [
+          0
+        ],
+        "year": 0
+      },
+      "disableReleaseSwitching": false,
+      "id": 1576725958,
+      "indexerFlags": 0,
+      "name": "track01",
+      "path": "{MUSIC}/untagged/track01.mp3",
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityWeight": 14,
+      "rejections": [
+        {
+          "reason": "Couldn't find similar album for [{MUSIC}/untagged]",
+          "type": "permanent"
+        }
+      ],
+      "replaceExistingFiles": true,
+      "size": 97010,
+      "tracks": []
+    },
+    {
+      "additionalFile": false,
+      "albumReleaseId": 0,
+      "audioTags": {
+        "artistTitleInfo": {
+          "year": 0
+        },
+        "discCount": 0,
+        "discNumber": 0,
+        "duration": "00:00:06.0725625",
+        "mediaInfo": {
+          "audioBitrate": 128,
+          "audioBits": 0,
+          "audioChannels": 1,
+          "audioFormat": "MPEG Version 1 Audio, Layer 3",
+          "audioSampleRate": 44100
+        },
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "title": "track02",
+        "trackNumbers": [
+          0
+        ],
+        "year": 0
+      },
+      "disableReleaseSwitching": false,
+      "id": 1471541577,
+      "indexerFlags": 0,
+      "name": "track02",
+      "path": "{MUSIC}/untagged/track02.mp3",
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityWeight": 14,
+      "rejections": [
+        {
+          "reason": "Couldn't find similar album for [{MUSIC}/untagged]",
+          "type": "permanent"
+        }
+      ],
+      "replaceExistingFiles": true,
+      "size": 97010,
+      "tracks": []
+    },
+    {
+      "additionalFile": false,
+      "albumReleaseId": 0,
+      "audioTags": {
+        "artistTitleInfo": {
+          "year": 0
+        },
+        "discCount": 0,
+        "discNumber": 0,
+        "duration": "00:00:06.0725625",
+        "mediaInfo": {
+          "audioBitrate": 128,
+          "audioBits": 0,
+          "audioChannels": 1,
+          "audioFormat": "MPEG Version 1 Audio, Layer 3",
+          "audioSampleRate": 44100
+        },
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "title": "track03",
+        "trackNumbers": [
+          0
+        ],
+        "year": 0
+      },
+      "disableReleaseSwitching": false,
+      "id": 683121077,
+      "indexerFlags": 0,
+      "name": "track03",
+      "path": "{MUSIC}/untagged/track03.mp3",
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityWeight": 14,
+      "rejections": [
+        {
+          "reason": "Couldn't find similar album for [{MUSIC}/untagged]",
+          "type": "permanent"
+        }
+      ],
+      "replaceExistingFiles": true,
+      "size": 97010,
+      "tracks": []
+    },
+    {
+      "additionalFile": false,
+      "albumReleaseId": 0,
+      "audioTags": {
+        "artistTitleInfo": {
+          "year": 0
+        },
+        "discCount": 0,
+        "discNumber": 0,
+        "duration": "00:00:06.0725625",
+        "mediaInfo": {
+          "audioBitrate": 128,
+          "audioBits": 0,
+          "audioChannels": 1,
+          "audioFormat": "MPEG Version 1 Audio, Layer 3",
+          "audioSampleRate": 44100
+        },
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "title": "track04",
+        "trackNumbers": [
+          0
+        ],
+        "year": 0
+      },
+      "disableReleaseSwitching": false,
+      "id": 485135640,
+      "indexerFlags": 0,
+      "name": "track04",
+      "path": "{MUSIC}/untagged/track04.mp3",
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityWeight": 14,
+      "rejections": [
+        {
+          "reason": "Couldn't find similar album for [{MUSIC}/untagged]",
+          "type": "permanent"
+        }
+      ],
+      "replaceExistingFiles": true,
+      "size": 97010,
+      "tracks": []
+    }
+  ],
+  "request": {
+    "filterExistingFiles": false,
+    "folder": "{MUSIC}/untagged",
+    "method": "GET",
+    "path": "/api/v1/manualimport"
+  }
+}

@@ -655,19 +655,6 @@ pub async fn track_files(State(state): State<AppState>, uri: Uri) -> ApiResult<J
     ))
 }
 
-/// The quality a file's name gives where its tags cannot be read: the
-/// lossless containers by their extension (`QualityParser`); the lossy
-/// ones need the bit rate of the tags, milestone 6c's.
-fn quality_of_name(path: &str) -> i64 {
-    match path.rsplit('.').next().map(str::to_ascii_lowercase).as_deref() {
-        Some("flac") => 6,
-        Some("wav") => 13,
-        Some("ape") => 35,
-        Some("wv") => 36,
-        _ => 0,
-    }
-}
-
 /// `GET /trackfile/{id}`.
 pub async fn track_file(State(state): State<AppState>, Path(id): Path<i64>) -> ApiResult<Json<Value>> {
     let found = state
@@ -686,20 +673,17 @@ pub async fn track_file(State(state): State<AppState>, Path(id): Path<i64>) -> A
         .get(&f.album_id)
         .map(|(aid, profile)| (*aid, below_cutoff(&profiles, *profile, &f.quality)));
     let mut out = res::track_file_resource(&f, artist);
-    // `audioTags`: the tags read from the file on disk (milestone 6c reads
-    // them); a file it cannot read gives the parser's defaults.
+    // `audioTags`: the tags read from the file on disk, as the original's
+    // controller reads them on each request; a file it cannot read gives
+    // the quality of its name.
+    let path = std::path::PathBuf::from(&f.path);
+    let tags = tokio::task::spawn_blocking(move || unarr_core::music::tags::read_tags(&path))
+        .await
+        .map_err(|e| anyhow::anyhow!("reading tags: {e}"))?;
     if let Value::Object(o) = &mut out {
         o.insert(
             "audioTags".into(),
-            json!({
-                "discNumber": 0,
-                "discCount": 0,
-                "year": 0,
-                "duration": "00:00:00",
-                "quality": res::quality_resource(&json!({"quality": quality_of_name(&f.path)})),
-                "mediaInfo": {"audioBitrate": 0, "audioChannels": 0, "audioBits": 0, "audioSampleRate": 0},
-                "trackNumbers": [],
-            }),
+            unarr_core::music::tags::parsed_track_info_resource(&tags),
         );
     }
     Ok(Json(out))
