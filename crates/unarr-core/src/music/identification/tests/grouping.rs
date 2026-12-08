@@ -67,6 +67,9 @@ impl Random {
 /// `RandomValueNamerShortStrings.GetString`: 1 to 99 characters out of
 /// `a`..`y`, `A`..`Y` and `0`..`7` (the C# loops stop before the last
 /// letter, and the index before the last of the list).
+// The original's loops stop short of `z`, `Z` and `9`: the ranges are
+// half-open on purpose.
+#[allow(clippy::almost_complete_range)]
 fn random_string(rng: &mut Random) -> String {
     let allowed: Vec<char> = ('a'..'z').chain('A'..'Z').chain('0'..'9').collect();
     let length = rng.next(1, 100);

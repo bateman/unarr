@@ -11,6 +11,9 @@ use super::model::{
 use crate::music::decision::mapping::{fuzzy_contains, fuzzy_match, inexact};
 use crate::music::parser::{clean_artist_name, remove_after_dash, remove_brackets_and_contents};
 
+/// One of the scores a title is matched by.
+type Scorer<'a, T> = Box<dyn Fn(&T) -> f64 + 'a>;
+
 /// What identification asks of the library.
 pub trait Library {
     /// `GetReleaseByForeignReleaseId(id, checkRedirect: true)`.
@@ -108,7 +111,7 @@ pub fn album_candidates(library: &dyn Library, artist_metadata_id: i64, title: &
     let no_dash = clean_artist_name(&remove_after_dash(title));
     let neither = clean_artist_name(&remove_after_dash(&remove_brackets_and_contents(title)));
     let indexed: Vec<usize> = (0..albums.len()).collect();
-    let scorers: Vec<Box<dyn Fn(&usize) -> f64 + '_>> = vec![
+    let scorers: Vec<Scorer<'_, usize>> = vec![
         Box::new(|i: &usize| fuzzy_match(&clean_titles[*i], &clean)),
         Box::new(|i: &usize| fuzzy_match(&albums[*i].title, title)),
         Box::new(|i: &usize| fuzzy_match(&clean_titles[*i], &no_brackets)),
@@ -138,7 +141,7 @@ pub fn artist_candidates(library: &dyn Library, title: &str) -> Vec<Arc<ArtistRe
     } else {
         format!("the{clean}")
     };
-    let scorers: Vec<Box<dyn Fn(&LibraryArtist) -> f64 + '_>> = vec![
+    let scorers: Vec<Scorer<'_, LibraryArtist>> = vec![
         Box::new(|a: &LibraryArtist| fuzzy_match(&a.clean_name, &clean)),
         Box::new(|a: &LibraryArtist| fuzzy_match(&a.artist.name, title)),
         Box::new(|a: &LibraryArtist| {

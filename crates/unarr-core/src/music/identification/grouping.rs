@@ -31,7 +31,7 @@ fn group_by<K: PartialEq + Clone, T: Clone>(items: &[T], key: impl Fn(&T) -> K) 
 fn has_common_entry(values: &[Option<String>], threshold: f64, fuzz: f64) -> bool {
     let mut groups = group_by(values, |v| v.clone());
     // `OrderByDescending(count)`, stable.
-    groups.sort_by(|a, b| b.1.len().cmp(&a.1.len()));
+    groups.sort_by_key(|g| std::cmp::Reverse(g.1.len()));
     let mut distinct = groups.len();
     let Some((most_common, first)) = groups.first() else {
         return true;
@@ -98,7 +98,7 @@ pub fn is_various_artists(tracks: &[LocalTrack]) -> bool {
         return true;
     }
     let mut groups = group_by(&artists, |v| v.clone());
-    groups.sort_by(|a, b| b.1.len().cmp(&a.1.len()));
+    groups.sort_by_key(|g| std::cmp::Reverse(g.1.len()));
     // A null artist is not among the titles (`StringComparer.Contains(null)`
     // is false for these non-null entries).
     match groups.first().and_then(|(k, _)| k.as_deref()) {

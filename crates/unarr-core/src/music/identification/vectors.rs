@@ -130,8 +130,9 @@ const MOVED: &[(&str, &str, &str)] = &[
 ];
 
 fn run(name: &str) {
-    let case: Value =
+    let wrapped: Value =
         serde_json::from_slice(&std::fs::read(dir().join(format!("{name}.json"))).unwrap()).unwrap();
+    let case = wrapped["data"].clone();
     let mut gz = Vec::new();
     flate2::read::GzDecoder::new(&std::fs::read(dir().join(format!("{name}.library.json.gz"))).unwrap()[..])
         .read_to_end(&mut gz)

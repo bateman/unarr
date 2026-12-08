@@ -3,7 +3,8 @@ use super::*;
 fn vectors() -> Vec<serde_json::Value> {
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../tests/vectors/lidarr/fingerprinting/AcoustidResponses.json");
-    serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap()
+    let wrapped: serde_json::Value = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+    serde_json::from_value(wrapped["data"].clone()).unwrap()
 }
 
 /// The fingerprints and durations of a recorded request's form.

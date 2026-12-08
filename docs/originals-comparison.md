@@ -946,6 +946,26 @@ items, within what one run tells apart.
 Not measured: the scaled library and a run repeated (`REPEAT`): the
 script does not cover Lidarr yet.
 
+### Lidarr's tag reading (milestone 6c, first half)
+
+Measured by hand on 2026-12-08 in the cloud session: the original
+3.1.6.5079 by `scripts/lidarr-fixture.sh shell`, then Unarr's release
+build at `32a2a4c` (`lidarr/phase-6c-import-identification`) with
+`--personalities lidarr`, each on the fixture in the tree. One clip
+(`tests/fixtures/music/tagged`, track 1) was put at the path of track file
+207, so that `trackfile/207` reads real tags on both sides; its
+`audioTags` are equal. The route was asked 21 times after a first request,
+the median kept. Memory from `/proc/<pid>/smaps_rollup`, in MiB, after
+about two minutes idle:
+
+| | Lidarr 3.1.6 | Unarr |
+|---|--:|--:|
+| Idle: RSS / anonymous | 268 / 128 | 37 / 14 |
+| `/trackfile/207`, tags read from the file, median, ms | 3.7 | 0.95 |
+
+Not measured: identification and fingerprinting at work, which need the
+import pipeline of the second half.
+
 ### Memory peaks of a sync and a search
 
 `make memory-peak` (#87): one `unarrd` with the three personalities
@@ -1129,6 +1149,7 @@ idle CPU of each side.
 
 | Date | Library | Unarr | Runs | Originals: idle RSS / CPU | Unarr: idle RSS / CPU | Note |
 |---|---|---|--:|--:|--:|---|
+| 2026-12-08 | Lidarr fixture | `32a2a4c` | 1 | 268 MiB / not measured | 37 MiB / not measured | milestone 6c, first half, by hand: `trackfile/{id}` reads tags on both sides, 3.7 ms against 0.95 at the median (section "Lidarr's tag reading") |
 | 2026-12-08 | Lidarr fixture | `2d2936c` | 1 | 302 MiB / not measured | 41 MiB / not measured | milestone 6b, by hand: Lidarr 3.1.6.5079 against Unarr's Lidarr at work, an RSS sync, an album and an artist search, 6.06 s of CPU against 0.17; `/queue` 5 ms against 4 (section "Lidarr at work") |
 | 2026-12-08 | Lidarr fixture and whole backup | `d74c33d` | 1 | 274 MiB, 281 on the backup / not measured | 30 MiB alone, 74 MiB with the four personalities (68 with three) / not measured | milestone 6a, by hand (the script does not cover Lidarr): Lidarr 3.1.6.5079 against Unarr's read-only Lidarr; the section above |
 | 2026-12-07 | scaled | `6d6c2d3` | 1 | 541 MiB / 19.0 s/h | 56 MiB / 2.3 s/h | the same; the reads' peak 154 MiB, from 274 in the `2af4641` run; idle 9 MiB above it, not separated from the machine (another container); Radarr's `/movie` slower than the original's, 235.1 ms at p50 against 219.0 and at the maximum (above) |

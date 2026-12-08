@@ -20,7 +20,8 @@ in the tree, per case, only what identification can reach and reads:
   read, in the server's shape.
 
 Writes tests/vectors/lidarr/identification/<case>.json (the case as the
-original ships it) and <case>.library.json.gz.
+original ships it, under `data`, its `source` beside) and
+<case>.library.json.gz.
 """
 
 import argparse
@@ -28,7 +29,6 @@ import gzip
 import difflib
 import json
 import re
-import shutil
 import sys
 from pathlib import Path
 
@@ -122,7 +122,9 @@ def main() -> None:
                     "albums": albums,
                 }
             )
-        shutil.copyfile(case_file, OUT / case_file.name)
+        # As the other vectors: where it comes from, then the original's data.
+        wrapped = {"source": f"src/NzbDrone.Core.Test/Files/Identification/{case_file.name}", "data": case}
+        (OUT / case_file.name).write_text(json.dumps(wrapped, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         # Compressed: one release group can hold two hundred releases.
         out = OUT / case_file.name.replace(".json", ".library.json.gz")
         body = (json.dumps(library, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
