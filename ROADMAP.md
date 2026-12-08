@@ -47,7 +47,7 @@ the first will be a preview until the soak of #10 is over
   release by release, one assessed pull request per personality.
 - **Lidarr**, phase 6 ([#13](https://github.com/bateman/unarr/issues/13)).
 - **Left out by decision** for Radarr, a map for later, not a plan:
-  [#49](https://github.com/bateman/unarr/issues/49).
+  [docs/radarr-left-out.md](docs/radarr-left-out.md).
 
 Not phases, and not decided: doing inside Unarr what Recyclarr and
 Cleanuparr do beside it today. To be weighed after the personalities.
