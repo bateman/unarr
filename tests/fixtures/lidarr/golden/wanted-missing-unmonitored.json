@@ -1,0 +1,1410 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 20,
+    "records": [
+      {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:37:19Z",
+          "artistName": "Porno for Pyros",
+          "artistType": "Group",
+          "cleanName": "pornoforpyros",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "foreignArtistId": "211ee5ca-67e3-4845-8313-6e6cbab95b1b",
+          "genres": [],
+          "id": 56,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/252152"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q932429"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000355208"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/porno_for_pyros"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/58etTNn7xmsQZhjnfjpAXL"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/175963"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/13897"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/266682"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "path": "/music/Porno for Pyros",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 8.0,
+            "votes": 1
+          },
+          "sortName": "porno for pyros",
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 56,
+        "disambiguation": "",
+        "duration": 2372970,
+        "foreignAlbumId": "b943dfc5-0abf-3d26-8f18-66799f53c03a",
+        "genres": [
+          "Alternative Rock",
+          "Heavy Metal",
+          "Rock",
+          "Dance-Rock"
+        ],
+        "id": 600,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/85b503ed-3f14-4c01-a5ee-02edafab4677/33693330146-1200.jpg",
+            "url": "/MediaCover/Albums/600/cover.jpg"
+          },
+          {
+            "coverType": "disc",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/0d195f66-db2c-4aa1-b093-246a81d98c7c/9837203330-1200.jpg",
+            "url": "/MediaCover/Albums/600/disc.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/32037"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q1769214"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0000094416"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 2,
+        "ratings": {
+          "value": 8.0,
+          "votes": 2
+        },
+        "releaseDate": "1993-04-27T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 600,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2372970,
+            "foreignReleaseId": "0d195f66-db2c-4aa1-b093-246a81d98c7c",
+            "format": "CD",
+            "id": 8455,
+            "label": [
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Porno for Pyros",
+            "trackCount": 11
+          },
+          {
+            "albumId": 600,
+            "country": [
+              "Europe"
+            ],
+            "disambiguation": "",
+            "duration": 2372970,
+            "foreignReleaseId": "d0eb33d3-a241-458d-9075-f149d90c38b1",
+            "format": "CD",
+            "id": 8456,
+            "label": [
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Porno for Pyros",
+            "trackCount": 11
+          },
+          {
+            "albumId": 600,
+            "country": [
+              "Japan"
+            ],
+            "disambiguation": "",
+            "duration": 2357000,
+            "foreignReleaseId": "a5e846ed-feaf-4b21-9ded-4122b9022a1e",
+            "format": "CD",
+            "id": 8457,
+            "label": [
+              "Warner Bros. Records",
+              "Warner Music"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Porno For Pyros",
+            "trackCount": 11
+          },
+          {
+            "albumId": 600,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2372970,
+            "foreignReleaseId": "8102655c-37ea-4793-ad40-30ebdce17a67",
+            "format": "CD",
+            "id": 8458,
+            "label": [
+              "BMG Direct Marketing, Inc.",
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Porno for Pyros",
+            "trackCount": 11
+          },
+          {
+            "albumId": 600,
+            "country": [
+              "Canada"
+            ],
+            "disambiguation": "",
+            "duration": 2372970,
+            "foreignReleaseId": "0f30be39-c83b-3685-90bb-c964eed3e1ca",
+            "format": "CD",
+            "id": 8459,
+            "label": [
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Porno for Pyros",
+            "trackCount": 11
+          },
+          {
+            "albumId": 600,
+            "country": [],
+            "disambiguation": "",
+            "duration": 2375291,
+            "foreignReleaseId": "85b503ed-3f14-4c01-a5ee-02edafab4677",
+            "format": "Digital Media",
+            "id": 8460,
+            "label": [],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Porno For Pyros",
+            "trackCount": 11
+          },
+          {
+            "albumId": 600,
+            "country": [
+              "Europe"
+            ],
+            "disambiguation": "GEMA/BIEM placed left on disc",
+            "duration": 2374395,
+            "foreignReleaseId": "5258f717-0da9-4221-8d4e-00768e0f48b2",
+            "format": "CD",
+            "id": 8461,
+            "label": [
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Porno for Pyros",
+            "trackCount": 11
+          }
+        ],
+        "secondaryTypes": [],
+        "statistics": {
+          "percentOfTracks": 0,
+          "sizeOnDisk": 0,
+          "totalTrackCount": 11,
+          "trackCount": 11,
+          "trackFileCount": 0
+        },
+        "title": "Porno for Pyros"
+      },
+      {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:30:23Z",
+          "artistName": "Course of Nature",
+          "artistType": "Group",
+          "cleanName": "coursenature",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "foreignArtistId": "cef7cb41-f001-45e7-9e07-335a78232c05",
+          "genres": [
+            "Alternative Rock"
+          ],
+          "id": 16,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Course_of_Nature"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/course_of_nature"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000782815"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/1072899"
+            },
+            {
+              "name": "google",
+              "url": "https://play.google.com/store/music/artist?id=Awmfudstufp3w3cerlgr5d44a2e"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id150750"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "path": "/music/Course of Nature",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 8.0,
+            "votes": 1
+          },
+          "sortName": "course nature",
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 16,
+        "disambiguation": "",
+        "duration": 2280000,
+        "foreignAlbumId": "a346b399-01ac-32cc-b12a-dc53bbef0efa",
+        "genres": [
+          "Alternative Rock"
+        ],
+        "id": 398,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/6ebd11e9-af72-4088-9c0c-cc7dc4dc13eb/46332937432-1200.jpg",
+            "url": "/MediaCover/Albums/398/cover.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Damaged_(Course_of_Nature_album)"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q651994"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 2,
+        "ratings": {
+          "value": 8.0,
+          "votes": 1
+        },
+        "releaseDate": "2008-01-29T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 398,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2280000,
+            "foreignReleaseId": "6ebd11e9-af72-4088-9c0c-cc7dc4dc13eb",
+            "format": "CD",
+            "id": 4940,
+            "label": [
+              "Silent Majority Group"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Damaged",
+            "trackCount": 10
+          }
+        ],
+        "secondaryTypes": [],
+        "statistics": {
+          "percentOfTracks": 0,
+          "sizeOnDisk": 0,
+          "totalTrackCount": 10,
+          "trackCount": 10,
+          "trackFileCount": 0
+        },
+        "title": "Damaged"
+      },
+      {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:33:12Z",
+          "artistName": "Julian Plenti",
+          "artistType": "Person",
+          "cleanName": "julianplenti",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "b786b1c2-be35-497e-8d0f-089265f177da",
+          "genres": [
+            "Indie Rock"
+          ],
+          "id": 39,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "julianplenti",
+              "url": "http://julianplenti.com/"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/493046"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q1986211"
+            },
+            {
+              "name": "wikimedia",
+              "url": "https://commons.wikimedia.org/wiki/File:Paul_Banks_(2009).jpg"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/3632933"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/261220"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/4RlEYUI2Q5gKfDn1VwKQpK"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "overview": "Paul Julian Banks is a British-American musician, singer, songwriter, and DJ. Noted for his baritone singing voice, he is best known as the lead vocalist, rhythm guitarist, and studio bassist of the American rock band Interpol. He released a solo album called Julian Plenti is... Skyscraper in 2009 under the name Julian Plenti, though his solo material is now recorded under his real name.",
+          "path": "/music/Julian Plenti",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 0,
+            "votes": 0
+          },
+          "sortName": "julian plenti",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 39,
+        "disambiguation": "",
+        "duration": 2246051,
+        "foreignAlbumId": "e304e2bd-73c4-4da2-85ce-65f708d23ee6",
+        "genres": [],
+        "id": 1794,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/a9cdb2cc-1dae-48ca-b6b7-207bd246fcf3/46025880019-1200.jpg",
+            "url": "/MediaCover/Albums/1794/cover.jpg"
+          }
+        ],
+        "links": [],
+        "media": [
+          {
+            "mediumFormat": "Digital Media",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 2,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "2009-08-03T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 1794,
+            "country": [],
+            "disambiguation": "",
+            "duration": 2246051,
+            "foreignReleaseId": "a9cdb2cc-1dae-48ca-b6b7-207bd246fcf3",
+            "format": "Digital Media",
+            "id": 14533,
+            "label": [
+              "Matador"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Julian Plenti Is… Skyscraper",
+            "trackCount": 11
+          }
+        ],
+        "secondaryTypes": [],
+        "statistics": {
+          "percentOfTracks": 0,
+          "sizeOnDisk": 0,
+          "totalTrackCount": 11,
+          "trackCount": 11,
+          "trackFileCount": 0
+        },
+        "title": "Julian Plenti Is… Skyscraper"
+      },
+      {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:31:54Z",
+          "artistName": "Franz Ferdinand",
+          "artistType": "Group",
+          "cleanName": "franzferdinand",
+          "disambiguation": "Scottish rock band",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+          "genres": [
+            "Indie Rock",
+            "Post-Punk Revival",
+            "Dance-Punk",
+            "Art Rock",
+            "Alternative Dance",
+            "Alternative Rock",
+            "Post-Punk",
+            "New Wave",
+            "Rock",
+            "Indietronica",
+            "Dance-Rock",
+            "Indie Pop",
+            "Britpop",
+            "Pop"
+          ],
+          "id": 27,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "franzferdinand",
+              "url": "http://www.franzferdinand.co.uk/"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/170994"
+            },
+            {
+              "name": "franzferdinand",
+              "url": "http://www.franzferdinand.net/"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm1661222/"
+            },
+            {
+              "name": "myspace",
+              "url": "https://myspace.com/franzferdinand"
+            },
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/officialfranzferdinand"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000172582"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Franz+Ferdinand"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q173180"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+            },
+            {
+              "name": "secondhandsongs",
+              "url": "https://secondhandsongs.com/artist/18999"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/168721284"
+            },
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/Franz_Ferdinand"
+            },
+            {
+              "name": "wikimedia",
+              "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+            },
+            {
+              "name": "muzikum",
+              "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+            },
+            {
+              "name": "tumblr",
+              "url": "http://rightthoughtsrightwords.tumblr.com/"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/franzferdinand"
+            },
+            {
+              "name": "worldcat",
+              "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+            },
+            {
+              "name": "d-nb",
+              "url": "https://d-nb.info/gnd/6507800-7"
+            },
+            {
+              "name": "loc",
+              "url": "http://id.loc.gov/authorities/names/no2004019522"
+            },
+            {
+              "name": "bnf",
+              "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/franz_ferdinand/"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/323763"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/919"
+            },
+            {
+              "name": "franzferdinand",
+              "url": "https://franzferdinand.com/"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/franz-ferdinand"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/27439"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/596"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Franz-Ferdinand/"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/6596751"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/6596751"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id6596751"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+            },
+            {
+              "name": "junodownload",
+              "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+            },
+            {
+              "name": "tiktok",
+              "url": "https://www.tiktok.com/@officialfranzferdinand"
+            },
+            {
+              "name": "threads",
+              "url": "https://www.threads.com/@franz_ferdinand"
+            },
+            {
+              "name": "jaxsta",
+              "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+            },
+            {
+              "name": "bandcamp",
+              "url": "https://franzferdinand.bandcamp.com/"
+            },
+            {
+              "name": "punk-lyrics",
+              "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Franz Ferdinand",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 8.8,
+            "votes": 16
+          },
+          "sortName": "franz ferdinand",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 27,
+        "disambiguation": "",
+        "duration": 4932000,
+        "foreignAlbumId": "d6294f6e-6ec3-4e17-9381-9377598f2eb7",
+        "genres": [
+          "Indie Rock",
+          "Dance-Punk",
+          "Post-Punk Revival",
+          "Rock"
+        ],
+        "id": 97,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/9ff8b51b-910a-45a0-a1b3-082d1b8453cd/12342198591-1200.jpg",
+            "url": "/MediaCover/Albums/97/cover.jpg"
+          },
+          {
+            "coverType": "disc",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/d06987c1-130a-4fb2-bb2c-8956a697fbd5/35826927208-1200.jpg",
+            "url": "/MediaCover/Albums/97/disc.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/589452"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0002553571"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q13400653"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/release/album/franz_ferdinand/right_thoughts__right_words__right_action/"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "https://www.musik-sammler.de/album/632161/"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Franz+Ferdinand/Right+Thoughts,+Right+Words,+Right+Action"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "Digital Media",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": false,
+        "overview": "",
+        "profileId": 0,
+        "ratings": {
+          "value": 8.8,
+          "votes": 5
+        },
+        "releaseDate": "2013-08-21T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 97,
+            "country": [],
+            "disambiguation": "deluxe edition, 24 Bit – 44.10 kHz",
+            "duration": 4938318,
+            "foreignReleaseId": "23874e4a-7dbc-4900-9085-a17c33488475",
+            "format": "Digital Media",
+            "id": 1201,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Right Thoughts, Right Words, Right Action",
+            "trackCount": 23
+          },
+          {
+            "albumId": 97,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2109024,
+            "foreignReleaseId": "a2f8b19f-0f6b-4b9a-a155-e99ff9f768ff",
+            "format": "CD",
+            "id": 1202,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Right Thoughts, Right Words, Right Action",
+            "trackCount": 10
+          },
+          {
+            "albumId": 97,
+            "country": [
+              "Europe"
+            ],
+            "disambiguation": "",
+            "duration": 2109024,
+            "foreignReleaseId": "804542bc-7656-4d11-be3e-2c5350ed593d",
+            "format": "12\" Vinyl",
+            "id": 1203,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Right Thoughts, Right Words, Right Action",
+            "trackCount": 10
+          },
+          {
+            "albumId": 97,
+            "country": [
+              "Japan"
+            ],
+            "disambiguation": "",
+            "duration": 5901000,
+            "foreignReleaseId": "ce167ba1-4507-4bc9-83b5-2b840664b378",
+            "format": "2xCD",
+            "id": 1204,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "Right Thoughts, Right Words, Right Action",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "Right Notes, Right Words, Wrong Order",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Right Thoughts, Right Words, Right Action",
+            "trackCount": 28
+          },
+          {
+            "albumId": 97,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "Passport Edition",
+            "duration": 11242842,
+            "foreignReleaseId": "9e8d33c0-92e0-4da0-a411-da994aa8ec19",
+            "format": "3x12\" Vinyl, 2xCD, 2x7\" Vinyl",
+            "id": 1205,
+            "label": [
+              "Domino",
+              "Domino",
+              "Domino",
+              "Domino",
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "Right Thoughts, Right Words, Right Action",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "Right Notes, Right Words, Wrong Order",
+                "mediumNumber": 2
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "Right Thoughts, Right Words, Right Action",
+                "mediumNumber": 3
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "Right Notes, Right Words, Wrong Order",
+                "mediumNumber": 4
+              },
+              {
+                "mediumFormat": "7\" Vinyl",
+                "mediumName": "Right Action",
+                "mediumNumber": 5
+              },
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "Evil Eye (Todd Terje extended mix)",
+                "mediumNumber": 6
+              },
+              {
+                "mediumFormat": "7\" Vinyl",
+                "mediumName": "Outsiders/Tell Her Tonight (Recorded live at Konk Studios)",
+                "mediumNumber": 7
+              }
+            ],
+            "mediumCount": 7,
+            "monitored": false,
+            "status": "Official",
+            "title": "Right Thoughts, Right Words, Right Action",
+            "trackCount": 52
+          },
+          {
+            "albumId": 97,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "deluxe edition",
+            "duration": 4932000,
+            "foreignReleaseId": "9ff8b51b-910a-45a0-a1b3-082d1b8453cd",
+            "format": "Digital Media",
+            "id": 1206,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Right Thoughts, Right Words, Right Action",
+            "trackCount": 23
+          },
+          {
+            "albumId": 97,
+            "country": [
+              "France"
+            ],
+            "disambiguation": "",
+            "duration": 2104000,
+            "foreignReleaseId": "4b6736d8-2123-4cbf-b6f2-fb7d79b30745",
+            "format": "Digital Media",
+            "id": 1207,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Right Thoughts, Right Words, Right Action",
+            "trackCount": 10
+          },
+          {
+            "albumId": 97,
+            "country": [
+              "Japan"
+            ],
+            "disambiguation": "",
+            "duration": 3069318,
+            "foreignReleaseId": "70eca181-d494-4e2e-ab88-93538754e7f5",
+            "format": "CD",
+            "id": 1208,
+            "label": [
+              "Domino",
+              "Hostess Entertainment Unlimited"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Right Thoughts, Right Words, Right Action",
+            "trackCount": 15
+          },
+          {
+            "albumId": 97,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "deluxe edition",
+            "duration": 4940074,
+            "foreignReleaseId": "d06987c1-130a-4fb2-bb2c-8956a697fbd5",
+            "format": "2xCD",
+            "id": 1209,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "Right Notes, Right Words, Wrong Order",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Right Thoughts, Right Words, Right Action",
+            "trackCount": 23
+          },
+          {
+            "albumId": 97,
+            "country": [
+              "South Africa"
+            ],
+            "disambiguation": "",
+            "duration": 2109024,
+            "foreignReleaseId": "6449b85b-4a39-4ecf-8d27-5ff6038958cd",
+            "format": "CD",
+            "id": 1210,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Right Thoughts, Right Words, Right Action",
+            "trackCount": 10
+          },
+          {
+            "albumId": 97,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2109024,
+            "foreignReleaseId": "86b660ab-5c88-43bb-9353-202d376a1abb",
+            "format": "CD",
+            "id": 1211,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Right Thoughts, Right Words, Right Action",
+            "trackCount": 10
+          }
+        ],
+        "secondaryTypes": [],
+        "statistics": {
+          "percentOfTracks": 100,
+          "sizeOnDisk": 452279918,
+          "totalTrackCount": 23,
+          "trackCount": 10,
+          "trackFileCount": 10
+        },
+        "title": "Right Thoughts, Right Words, Right Action"
+      },
+      {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:37:19Z",
+          "artistName": "Porno for Pyros",
+          "artistType": "Group",
+          "cleanName": "pornoforpyros",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "foreignArtistId": "211ee5ca-67e3-4845-8313-6e6cbab95b1b",
+          "genres": [],
+          "id": 56,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/252152"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q932429"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000355208"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/porno_for_pyros"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/58etTNn7xmsQZhjnfjpAXL"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/175963"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/13897"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/266682"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "path": "/music/Porno for Pyros",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 8.0,
+            "votes": 1
+          },
+          "sortName": "porno for pyros",
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 56,
+        "disambiguation": "",
+        "duration": 2316000,
+        "foreignAlbumId": "0ef41724-84e2-4418-bf6e-d85ab6b0dc19",
+        "genres": [],
+        "id": 1608,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/8252d38c-8d61-49dd-9e9c-3d9f231df8b1/40465792989-1200.jpg",
+            "url": "/MediaCover/Albums/1608/cover.jpg"
+          }
+        ],
+        "links": [],
+        "media": [
+          {
+            "mediumFormat": "Vinyl",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 2,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "2024-10-25T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 1608,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2316000,
+            "foreignReleaseId": "8252d38c-8d61-49dd-9e9c-3d9f231df8b1",
+            "format": "Vinyl",
+            "id": 14300,
+            "label": [
+              "Rhino Vinyl"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Pyrotechnics: Porno for Pyros' Latest & Greatest",
+            "trackCount": 10
+          },
+          {
+            "albumId": 1608,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 2323000,
+            "foreignReleaseId": "5bda0e87-5c4f-4671-8e85-e5bd8fe5f765",
+            "format": "Digital Media",
+            "id": 14301,
+            "label": [
+              "Rhino",
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Pyrotechnics: Porno For Pyros' Latest & Greatest",
+            "trackCount": 10
+          }
+        ],
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "statistics": {
+          "percentOfTracks": 0,
+          "sizeOnDisk": 0,
+          "totalTrackCount": 10,
+          "trackCount": 10,
+          "trackFileCount": 0
+        },
+        "title": "Pyrotechnics: Porno for Pyros' Latest & Greatest"
+      }
+    ],
+    "sortDirection": "ascending",
+    "sortKey": "releaseDate",
+    "totalRecords": 5
+  },
+  "recordedAt": "2026-12-08T11:24:04Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/wanted/missing?page=1&pageSize=20&sortKey=releaseDate&sortDirection=ascending&monitored=false"
+  },
+  "status": 200
+}

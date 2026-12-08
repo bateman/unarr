@@ -1,0 +1,14 @@
+{
+  "body": {
+    "status": 404,
+    "title": "Not Found",
+    "traceId": "00-db92705c6af4a373930dcb2911185b99-12310cd92685625e-00",
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5"
+  },
+  "recordedAt": "2026-12-08T11:24:04Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/mediacover/artist/99999/poster.jpg"
+  },
+  "status": 404
+}

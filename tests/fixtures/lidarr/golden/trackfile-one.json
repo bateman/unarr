@@ -1,0 +1,63 @@
+{
+  "body": {
+    "albumId": 56,
+    "artistId": 16,
+    "audioTags": {
+      "discCount": 0,
+      "discNumber": 0,
+      "duration": "00:00:00",
+      "mediaInfo": {
+        "audioBitrate": 0,
+        "audioBits": 0,
+        "audioChannels": 0,
+        "audioSampleRate": 0
+      },
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "trackNumbers": [],
+      "year": 0
+    },
+    "customFormatScore": 0,
+    "customFormats": [],
+    "dateAdded": "2026-03-07T15:43:59Z",
+    "id": 207,
+    "indexerFlags": 0,
+    "mediaInfo": {
+      "audioBitRate": "319 kbps",
+      "audioBits": "",
+      "audioChannels": 2,
+      "audioCodec": "MP3",
+      "audioSampleRate": "44.1kHz"
+    },
+    "path": "/music/Course of Nature/Superkala (2002)/Course of Nature - Superkala - 01 - Wall of Shame.mp3",
+    "quality": {
+      "quality": {
+        "id": 2,
+        "name": "MP3-VBR-V0"
+      },
+      "revision": {
+        "isRepack": false,
+        "real": 0,
+        "version": 1
+      }
+    },
+    "qualityCutoffNotMet": true,
+    "qualityWeight": 20,
+    "size": 9719792
+  },
+  "recordedAt": "2026-12-08T11:24:04Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/trackfile/207"
+  },
+  "status": 200
+}

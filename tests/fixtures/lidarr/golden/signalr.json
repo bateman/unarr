@@ -1,0 +1,35 @@
+[
+  {
+    "after": "noauth-system-status",
+    "messages": [
+      {
+        "body": {
+          "version": "3.1.6.5079"
+        },
+        "name": "version"
+      }
+    ]
+  },
+  {
+    "after": "localization",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  },
+  {
+    "after": "metadata-schema",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  }
+]

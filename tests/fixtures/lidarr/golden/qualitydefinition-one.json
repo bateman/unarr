@@ -1,0 +1,20 @@
+{
+  "body": {
+    "id": 5,
+    "maxSize": 40,
+    "minSize": 0,
+    "preferredSize": 35,
+    "quality": {
+      "id": 29,
+      "name": "MP3-32"
+    },
+    "title": "MP3-32",
+    "weight": 5
+  },
+  "recordedAt": "2026-12-08T11:24:05Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/qualitydefinition/5"
+  },
+  "status": 200
+}

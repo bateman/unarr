@@ -1,0 +1,15 @@
+{
+  "body": {
+    "id": 1,
+    "maximumSize": 0,
+    "minimumAge": 0,
+    "retention": 0,
+    "rssSyncInterval": 110
+  },
+  "recordedAt": "2026-12-08T11:24:05Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/config/indexer"
+  },
+  "status": 200
+}
