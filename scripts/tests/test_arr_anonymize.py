@@ -227,3 +227,93 @@ class StandInsAreKeyed(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LidarrAllowlist(unittest.TestCase):
+    """Lidarr's database by allowlist (decision 11 of docs/phase-6-lidarr.md),
+    on the schema the pinned Lidarr creates and a made-up library."""
+
+    def setUp(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import lidarr_library
+
+        self.library = lidarr_library
+        self.con = lidarr_library.blank()
+        lidarr_library.populate(self.con)
+        self.anon = anonymize.LidarrAnonymizer(self.con)
+        self.anon.run()
+        self.addCleanup(self.con.close)
+
+    def settings(self, table: str, id_: int) -> dict:
+        return json.loads(self.con.execute(f"SELECT Settings FROM {table} WHERE Id = ?", (id_,)).fetchone()[0])
+
+    def test_nothing_original_survives(self):
+        self.assertEqual(self.anon.verify({}), [])
+        dump = "\n".join(self.con.iterdump())
+        for kind, secret in self.library.SECRETS.items():
+            self.assertNotIn(secret, dump, kind)
+
+    def test_the_library_is_kept_under_music(self):
+        self.assertEqual(self.con.execute("SELECT Path FROM RootFolders").fetchone()[0], "/music")
+        self.assertEqual(
+            [r[0] for r in self.con.execute("SELECT Path FROM Artists ORDER BY Id")],
+            ["/music/Ane Brun", "/music/The Unknown Band"],
+        )
+        path = self.con.execute("SELECT Path FROM TrackFiles WHERE Id = 1").fetchone()[0]
+        self.assertTrue(path.startswith("/music/Ane Brun/"), path)
+        self.assertEqual(self.con.execute("SELECT count(*) FROM Tracks").fetchone()[0], 9)
+        self.assertEqual(self.con.execute("SELECT Title FROM Albums WHERE Id = 1").fetchone()[0], "Ane Brun Album 1")
+        self.assertEqual(self.anon.facts["trackFileFormats"], {".flac": 3})
+        self.assertEqual(self.anon.facts["metadataSource"], "the official server")
+
+    def test_providers_keep_configuration_only(self):
+        newznab = self.settings("Indexers", 1)
+        self.assertEqual(newznab["apiPath"], "/api")
+        self.assertEqual(newznab["categories"], [3000, 3010, 3040])
+        self.assertEqual(newznab["baseUrl"], "http://newznab.invalid:9696/")
+        self.assertEqual(len(newznab["apiKey"]), 32)
+        nzbget = self.settings("DownloadClients", 1)
+        self.assertEqual((nzbget["musicCategory"], nzbget["port"]), ("lidarr", 6789))
+        self.assertEqual((nzbget["username"], nzbget["password"], nzbget["host"]), ("redacted", "redacted", "nzbget.invalid"))
+        plex = self.settings("Notifications", 2)
+        self.assertEqual((plex["mapFrom"], plex["mapTo"]), ("/music", "/downloads/music"))
+        self.assertEqual(
+            [r[0] for r in self.con.execute("SELECT Name FROM Indexers UNION ALL SELECT Name FROM Notifications")],
+            ["Newznab 1", "Discord 1", "PlexServer 2"],
+        )
+
+    def test_history_keeps_how_not_where(self):
+        grabbed = json.loads(self.con.execute("SELECT Data FROM History WHERE EventType = 1 AND ArtistId = 1").fetchone()[0])
+        self.assertEqual((grabbed["releaseGroup"], grabbed["size"], grabbed["protocol"]), ("GRP", "75000000", "1"))
+        self.assertEqual(grabbed["indexer"], "Indexer")
+        self.assertTrue(grabbed["downloadUrl"].startswith("http://indexer.invalid/"))
+        imported = json.loads(self.con.execute("SELECT Data FROM History WHERE EventType = 3").fetchone()[0])
+        self.assertTrue(imported["importedPath"].startswith("/music/"))
+        self.assertEqual(imported["droppedPath"], "/downloads/01.flac")
+        message = self.con.execute("SELECT Message FROM Blocklist").fetchone()[0]
+        self.assertEqual(message, "redacted")
+
+    def test_config_by_allowlist(self):
+        config = dict(self.con.execute("SELECT Key, Value FROM Config"))
+        self.assertEqual(config["proxypassword"], "redacted")
+        self.assertEqual(config["allowfingerprinting"], "newFiles")
+        self.assertEqual(config["downloadclientworkingfolders"], "_UNPACK_|_FAILED_")
+
+    def test_the_trim_keeps_whole_artists(self):
+        deleted = anonymize.lidarr_trim(self.con, [1])
+        self.assertEqual(deleted["Artists"], 1)
+        self.assertEqual(self.con.execute("SELECT count(*) FROM Albums").fetchone()[0], 2)
+        self.assertEqual(self.con.execute("SELECT count(*) FROM Tracks").fetchone()[0], 6)
+        self.assertEqual(self.con.execute("SELECT count(*) FROM TrackFiles").fetchone()[0], 3)
+        self.assertEqual(self.con.execute("SELECT count(*) FROM History").fetchone()[0], 2)
+        self.assertEqual(self.con.execute("SELECT count(*) FROM Blocklist").fetchone()[0], 0)
+        self.assertEqual(self.con.execute("SELECT count(*) FROM ArtistMetadata").fetchone()[0], 1)
+
+    def test_the_pick_takes_monitored_artists_with_files_first(self):
+        self.assertEqual(anonymize.lidarr_pick_artists(self.con, 1), [1])
+        self.assertEqual(anonymize.lidarr_pick_artists(self.con, 2), [1, 2])
+
+    def test_the_scan_refuses_a_value_left_behind(self):
+        self.con.execute("UPDATE Albums SET Overview = ? WHERE Id = 1", (self.library.SECRETS["plex token"],))
+        leaked = self.anon.verify({})
+        self.assertEqual([kind for _, kind, _ in leaked], ["credential"])
