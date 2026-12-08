@@ -41,6 +41,18 @@ locally and push `main`: GitHub deletes a pull request's head branch when
 the pull request is merged, and only then. Do not ask whether to delete
 merged branches, and do not delete them yourself.
 
+## Changes that need no checks
+
+A branch that changes only text that nothing builds, tests or runs needs
+neither `make ui && make check` nor a green CI: open the PR and report
+without waiting for either. Such text is Markdown documentation (`README.md`,
+`ROADMAP.md`, `CHANGELOG.md`, `CLAUDE.md`, `docs/`, the `README.md` files
+elsewhere), issue and pull request text.
+
+Anything else needs them: code, scripts, tests and their fixtures and
+goldens, `upstream/`, the `Makefile`, the `Dockerfile`, `Cargo.*`,
+`deny.toml` and `.github/`. When in doubt, it needs them.
+
 ## Developing a plan in steps
 
 A plan in steps (a phase work order `docs/phase-*.md` with its milestones,
@@ -60,13 +72,14 @@ otherwise for that plan.
    name as `outcome_branch`, named as above (without it the session gets a
    branch this file forbids). A step split over several flavors gets one
    session per branch. The session opens a PR into `main` for its branch
-   (this counts as the user asking for it), waits for CI to be green, never
+   (this counts as the user asking for it), waits for CI to be green (unless
+   it needs no checks, see above), never
    merges, and ends by sending the main session a report: branch, PR, CI,
    what it did not do.
 4. **Effort**: the model's default. Leave `effort` unset unless the user
    names a level.
 5. **Review.** A step is done when its branches have `make ui && make check`
-   green, `docs/originals-comparison.md` updated when the step counts (see
+   green (unless they need no checks, see above), `docs/originals-comparison.md` updated when the step counts (see
    below), the PR open and CI green. The main conversation then runs
    `/ponytail-review` on each branch, once: no review loop.
 6. **Fixes.** The findings go back to the step's session, which handles
