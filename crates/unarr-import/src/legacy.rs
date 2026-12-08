@@ -123,8 +123,9 @@ pub(crate) fn read_statuses(
     })
 }
 
-/// Open the legacy database read-only, and only read-only: the original files
-/// are never modified, as the README promises.
+/// Open the legacy database read-only, and only read-only: the original's
+/// data is never changed, as the README promises. (In a writable folder,
+/// SQLite may leave a `-shm` and an empty `-wal` next to a WAL database.)
 ///
 /// When the folder is writable, SQLite replays a leftover `-wal` itself,
 /// creating the `-shm` it needs; a leftover rollback journal cannot be
@@ -162,14 +163,17 @@ fn open_legacy_in(path: &Path, writable: bool) -> anyhow::Result<Connection> {
         Connection::open_with_flags(path, ro)
             .with_context(|| format!("opening {} read-only", path.display()))?
     } else {
-        for suffix in ["-wal", "-journal"] {
+        for (suffix, holds) in [
+            ("-wal", "changes not yet in the database"),
+            ("-journal", "a write that did not finish"),
+        ] {
             let mut side = path.as_os_str().to_owned();
             side.push(suffix);
             let side = Path::new(&side);
             if std::fs::metadata(side).is_ok_and(|m| m.len() > 0) {
                 anyhow::bail!(
-                    "{} is left next to {} in a folder Unarr cannot write to: it holds changes \
-                     not yet in the database, which a read-only folder does not let SQLite apply. \
+                    "{} is left next to {} in a folder Unarr cannot write to: it holds {holds}, \
+                     which a read-only folder does not let SQLite resolve. \
                      Start the original application and stop it cleanly (it then removes the file), \
                      or import a copy of the folder from a writable place",
                     side.display(),
@@ -193,12 +197,13 @@ fn open_legacy_in(path: &Path, writable: bool) -> anyhow::Result<Connection> {
     Ok(conn)
 }
 
-/// `file:<absolute path>?immutable=1`, with the characters a URI path
-/// cannot hold as such percent-encoded.
+/// `file://<absolute path>?immutable=1`, with the characters a URI path
+/// cannot hold as such percent-encoded. The authority is spelled out
+/// (empty) so that a path starting with `//` is not read as one.
 fn immutable_uri(path: &Path) -> anyhow::Result<String> {
     use std::os::unix::ffi::OsStrExt;
     let path = std::path::absolute(path).with_context(|| format!("resolving {}", path.display()))?;
-    let mut uri = String::from("file:");
+    let mut uri = String::from("file://");
     for &b in path.as_os_str().as_bytes() {
         if b.is_ascii_alphanumeric() || b"/-._~".contains(&b) {
             uri.push(b as char);
@@ -452,10 +457,16 @@ mod tests {
     #[test]
     fn the_immutable_uri_encodes_the_path() {
         let uri = immutable_uri(Path::new("/data/a b?#%/sonarr.db")).unwrap();
-        assert_eq!(uri, "file:/data/a%20b%3F%23%25/sonarr.db?immutable=1");
+        assert_eq!(uri, "file:///data/a%20b%3F%23%25/sonarr.db?immutable=1");
+        // A path given with two leading slashes is not read as an authority.
+        let uri = immutable_uri(Path::new("//data/sonarr.db")).unwrap();
+        assert_eq!(uri, "file:////data/sonarr.db?immutable=1");
         let dir = temp_dir("a b?#%");
         let copy = wal_copy("sonarr/sonarr.db", &dir);
         open_legacy_in(&copy, false).unwrap();
+        let mut doubled = std::ffi::OsString::from("/");
+        doubled.push(&copy);
+        open_legacy_in(Path::new(&doubled), false).unwrap();
         let _ = std::fs::remove_dir_all(&dir);
     }
 
