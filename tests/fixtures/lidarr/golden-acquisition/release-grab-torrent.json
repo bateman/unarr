@@ -1,0 +1,28 @@
+{
+  "body": {
+    "age": 0,
+    "ageHours": 0,
+    "ageMinutes": 0,
+    "approved": false,
+    "customFormatScore": 0,
+    "discography": false,
+    "downloadAllowed": false,
+    "guid": "28_http://127.0.0.1:18989/music/torznab/details/9e1a331d73e48b9109ea334d5cf0b7b6",
+    "indexerFlags": 0,
+    "indexerId": 28,
+    "publishDate": "0001-01-01T00:00:00Z",
+    "qualityWeight": 0,
+    "rejected": false,
+    "releaseWeight": 0,
+    "sceneSource": false,
+    "size": 0,
+    "temporarilyRejected": false
+  },
+  "recordedAt": "2026-12-08T19:08:25Z",
+  "request": {
+    "body": "bodies/release-grab-torrent.json",
+    "method": "POST",
+    "path": "/api/v1/release"
+  },
+  "status": 200
+}

@@ -407,6 +407,34 @@ pub fn by_id(id: i64) -> &'static AudioQuality {
     ALL.iter().find(|q| q.id == id).unwrap_or(&ALL[0])
 }
 
+/// The position of a quality in the profile `GetDefaultProfile` builds:
+/// every quality in the definitions' order, those of one group together
+/// as one item. What the release resources weigh qualities by.
+pub fn default_profile_index(id: i64) -> i64 {
+    let mut slots: Vec<Option<&str>> = Vec::new();
+    let mut found = 0;
+    for q in ALL {
+        let slot = q.group;
+        let index = match slot {
+            Some(g) => match slots.iter().position(|s| *s == Some(g)) {
+                Some(i) => i,
+                None => {
+                    slots.push(Some(g));
+                    slots.len() - 1
+                }
+            },
+            None => {
+                slots.push(None);
+                slots.len() - 1
+            }
+        };
+        if q.id == id {
+            found = index;
+        }
+    }
+    found as i64
+}
+
 /// `{"id": .., "name": ..}`, as a resource names a quality.
 pub fn resource(id: i64) -> serde_json::Value {
     let q = by_id(id);
@@ -423,6 +451,11 @@ mod tests {
         assert_eq!(by_id(6).name, "FLAC");
         assert_eq!(by_id(21).weight, 23);
         assert_eq!(by_id(999).name, "Unknown");
+        // As the recorded releases weigh them: FLAC and FLAC 24bit in the
+        // lossless group, the seventh item.
+        assert_eq!(default_profile_index(6), 6);
+        assert_eq!(default_profile_index(21), 6);
+        assert_eq!(default_profile_index(0), 0);
         let mut ids: Vec<i64> = ALL.iter().map(|q| q.id).collect();
         ids.sort();
         ids.dedup();

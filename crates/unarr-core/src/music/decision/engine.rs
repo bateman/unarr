@@ -184,10 +184,11 @@ impl MusicCatalog {
     }
 }
 
-/// `GetReleaseSource`.
-fn release_source(pushed: bool, search: Option<&MusicSearch>) -> ReleaseSource {
+/// `GetReleaseSource`. Lidarr's push decides as RSS does and keeps its
+/// source (`releaseSource` is `Rss` in the grab's history): `pushed` only
+/// changes which specifications run.
+fn release_source(_pushed: bool, search: Option<&MusicSearch>) -> ReleaseSource {
     match search {
-        None if pushed => ReleaseSource::ReleasePush,
         None => ReleaseSource::Rss,
         Some(s) if s.interactive => ReleaseSource::InteractiveSearch,
         Some(s) if s.user_invoked => ReleaseSource::UserInvokedSearch,

@@ -1,0 +1,34 @@
+{
+  "body": {
+    "body": {
+      "isExclusive": false,
+      "isLongRunning": true,
+      "isTypeExclusive": false,
+      "name": "RssSync",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Rss Sync",
+    "id": 522741,
+    "name": "RssSync",
+    "priority": "normal",
+    "queued": "2026-12-08T19:08:40Z",
+    "result": "unknown",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-08T19:08:40Z",
+    "stateChangeTime": "2026-12-08T19:08:40Z",
+    "status": "started",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-08T19:08:40Z",
+  "request": {
+    "body": "bodies/command-rsssync.json",
+    "method": "POST",
+    "path": "/api/v1/command"
+  },
+  "status": 201
+}

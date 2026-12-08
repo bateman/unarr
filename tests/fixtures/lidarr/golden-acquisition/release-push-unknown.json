@@ -1,0 +1,51 @@
+{
+  "body": {
+    "age": 3,
+    "ageHours": 79.14109136972222,
+    "ageMinutes": 4748.465482198333,
+    "albumTitle": "Debut",
+    "approved": false,
+    "artistName": "Some Unknown Band",
+    "customFormatScore": 0,
+    "customFormats": [],
+    "discography": false,
+    "downloadAllowed": false,
+    "downloadUrl": "http://127.0.0.1:18989/music/newznab/download/pushed-unknown.nzb",
+    "guid": "PUSH-http://127.0.0.1:18989/music/newznab/download/pushed-unknown.nzb",
+    "indexer": "Pushed",
+    "indexerFlags": 0,
+    "indexerId": 0,
+    "protocol": "UsenetDownloadProtocol",
+    "publishDate": "2026-12-05T12:00:00Z",
+    "quality": {
+      "quality": {
+        "id": 6,
+        "name": "FLAC"
+      },
+      "revision": {
+        "isRepack": false,
+        "real": 0,
+        "version": 1
+      }
+    },
+    "qualityWeight": 601,
+    "rejected": true,
+    "rejections": [
+      "Unknown Artist"
+    ],
+    "releaseGroup": "FLAC",
+    "releaseHash": "",
+    "releaseWeight": 0,
+    "sceneSource": false,
+    "size": 250000000,
+    "temporarilyRejected": false,
+    "title": "Some Unknown Band - Debut (2024) [FLAC]"
+  },
+  "recordedAt": "2026-12-08T19:08:27Z",
+  "request": {
+    "body": "bodies/release-push-unknown.json",
+    "method": "POST",
+    "path": "/api/v1/release/push"
+  },
+  "status": 200
+}

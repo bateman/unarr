@@ -38,6 +38,9 @@ pub struct TrackedAlbumDownload {
     pub indexer: Option<String>,
     pub added: Option<DateTime<Utc>>,
     pub is_trackable: bool,
+    /// Its place in the clients' last answers: the queue's order where its
+    /// sort ties, as the original's list of tracked downloads keeps it.
+    pub order: usize,
 }
 
 impl TrackedAlbumDownload {
@@ -53,6 +56,7 @@ impl TrackedAlbumDownload {
             indexer: None,
             added: None,
             is_trackable: true,
+            order: 0,
         }
     }
 

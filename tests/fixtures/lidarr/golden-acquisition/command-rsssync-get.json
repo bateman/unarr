@@ -1,0 +1,36 @@
+{
+  "body": {
+    "body": {
+      "isExclusive": false,
+      "isLongRunning": true,
+      "isTypeExclusive": false,
+      "name": "RssSync",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Rss Sync",
+    "duration": "00:00:06.0594398",
+    "ended": "2026-12-08T19:08:46Z",
+    "id": 522741,
+    "message": "RSS Sync Completed. Reports found: 7, Reports grabbed: 3",
+    "name": "RssSync",
+    "priority": "normal",
+    "queued": "2026-12-08T19:08:40Z",
+    "result": "successful",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-08T19:08:40Z",
+    "stateChangeTime": "2026-12-08T19:08:40Z",
+    "status": "completed",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-08T19:08:52Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/command/522741"
+  },
+  "status": 200
+}

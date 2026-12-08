@@ -184,7 +184,8 @@ impl MusicDownloads {
                     t.is_trackable = false;
                 }
             }
-            for mut t in processed {
+            for (order, mut t) in processed.into_iter().enumerate() {
+                t.order = order;
                 t.is_trackable = !matches!(
                     t.state,
                     TrackedDownloadState::Imported
@@ -238,7 +239,7 @@ impl MusicDownloads {
         let items = {
             let tracked = self.tracked.lock().recover();
             let mut all: Vec<&TrackedAlbumDownload> = tracked.values().collect();
-            all.sort_by_key(|t| t.item.download_id.clone());
+            all.sort_by_key(|t| (t.order, t.item.download_id.clone()));
             queue::build(&all, now)
         };
         *self.queue.lock().recover() = items;

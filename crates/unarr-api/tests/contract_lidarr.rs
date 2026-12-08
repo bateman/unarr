@@ -277,3 +277,231 @@ async fn trackfile_by_ids_answers_as_the_originals_get() {
     assert_eq!(body["message"], "Expected query to return 2 rows but returned 1");
     let _ = std::fs::remove_dir_all(&root);
 }
+
+/// The port the recordings name for the mock services: the Python mock's.
+const RECORDED_MOCK_PORT: u16 = 18989;
+
+/// Where a connection names the mock, the recording's port swapped for
+/// the replay's.
+fn swap_mock_port(v: &mut Value, from: u16, to: u16) {
+    match v {
+        Value::String(s) => {
+            let address = format!("127.0.0.1:{from}");
+            if s.contains(&address) {
+                *s = s.replace(&address, &format!("127.0.0.1:{to}"));
+            }
+        }
+        Value::Array(items) => items.iter_mut().for_each(|i| swap_mock_port(i, from, to)),
+        Value::Object(map) => {
+            // A download client's `port` field.
+            if map.get("name").and_then(Value::as_str) == Some("port")
+                && map.get("value").and_then(Value::as_u64) == Some(u64::from(from))
+            {
+                map.insert("value".into(), Value::from(to));
+            }
+            map.values_mut().for_each(|x| swap_mock_port(x, from, to));
+        }
+        _ => {}
+    }
+}
+
+fn acquisition_mode(name: &str) -> Mode {
+    match name {
+        // The test's message names the mock's address, the replay's port.
+        n if n.starts_with("indexer-test") || n.starts_with("downloadclient-test") => Mode::Exact(&[]),
+        // The original's exception names its stack.
+        "command-unknown" | "command-series-search" | "release-grab-uncached" => {
+            Mode::Exact(&["description"])
+        }
+        // A command just posted may or may not have started.
+        n if n.starts_with("command-") && !n.ends_with("-get") && !n.ends_with("-missing") => Mode::Exact(&[
+            "queued",
+            "started",
+            "ended",
+            "duration",
+            "stateChangeTime",
+            "lastExecutionTime",
+            "id",
+            "status",
+        ]),
+        // A command's clocks are the replay's; its body and result are
+        // compared.
+        n if n.starts_with("command-") && !n.ends_with("-missing") => Mode::Exact(&[
+            "queued",
+            "started",
+            "ended",
+            "duration",
+            "stateChangeTime",
+            "lastExecutionTime",
+            "id",
+        ]),
+        // The clients' clocks: when the mock reports the item added and
+        // how long it has left.
+        // The clients name their downloads at random, and the queue's ids
+        // are a hash of the name.
+        n if n.starts_with("queue") && !n.ends_with("-missing") => Mode::Exact(&[
+            "downloadId",
+            "id",
+            "timeleft",
+            "estimatedCompletionTime",
+            "added",
+            "lastSearchTime",
+        ]),
+        n if n.starts_with("history") || n.starts_with("blocklist") => Mode::Exact(&[
+            "date",
+            "age",
+            "ageHours",
+            "ageMinutes",
+            "publishedDate",
+            "downloadId",
+        ]),
+        n if n.starts_with("release") && !n.ends_with("-missing") => {
+            Mode::Exact(&["age", "ageHours", "ageMinutes"])
+        }
+        n if n.ends_with("-missing") => Mode::Exact(&["description"]),
+        // When a search ran is the replay's clock.
+        n if n.starts_with("wanted") => Mode::Exact(&["lastSearchTime"]),
+        _ => Mode::Exact(&[]),
+    }
+}
+
+/// Milestone 6b: an interactive search and its grabs, a push, the queue,
+/// its removal to the blocklist, then an RSS sync, an album search and an
+/// artist search through the command runtime, replayed against the Rust
+/// mock as the real Lidarr was recorded against the Python one
+/// (`tests/fixtures/lidarr/golden-acquisition`).
+#[tokio::test]
+async fn lidarr_acquisition_goldens_match() {
+    let dir = fixture_dir();
+    let golden_dir = dir.join("golden-acquisition");
+    let root = std::env::temp_dir().join(format!("unarr-lidarr-acquisition-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    let downloads = root.join("downloads");
+    std::fs::create_dir_all(&downloads).expect("downloads dir");
+    let mock = unarr_mock::Mock::start_with(
+        unarr_mock::fixtures_dir(),
+        0,
+        unarr_mock::MockDirs {
+            downloads: None,
+            tv: None,
+            movies: None,
+        },
+    )
+    .await
+    .expect("a mock on a free port");
+    let state = build_state(&root);
+    let goldens = load_goldens(&golden_dir);
+    let start = goldens
+        .iter()
+        .filter_map(|g| g.recorded_at)
+        .min()
+        .expect("a recording time");
+    state
+        .db()
+        .call(move |conn| {
+            let ids: Vec<i64> = conn
+                .prepare("SELECT id FROM scheduled_tasks")?
+                .query_map([], |r| r.get(0))?
+                .collect::<Result<_, _>>()?;
+            for id in ids {
+                unarr_core::store::providers::set_scheduled_task_execution(conn, id, start, start)?;
+            }
+            Ok(())
+        })
+        .await
+        .expect("freeze the scheduled tasks");
+    state.set_now(Some(start));
+    state.start_runtime().await.expect("the runtime");
+    let app = unarr_api::router(state.clone());
+    let session = login_cookie(&app).await;
+    let only: Vec<String> = std::env::var("UNARR_CONTRACT_ONLY")
+        .map(|v| v.split(',').map(str::to_string).collect())
+        .unwrap_or_default();
+    let dump: Vec<String> = std::env::var("UNARR_CONTRACT_DUMP")
+        .map(|v| v.split(',').map(str::to_string).collect())
+        .unwrap_or_default();
+    let mut ids = std::collections::HashMap::new();
+    let mut failures = Vec::new();
+    let mut checked = 0;
+    for g in &goldens {
+        if g.method == "sleep" {
+            let seconds: i64 = g.path.parse().expect("sleep seconds");
+            state.set_now(Some(state.now() + chrono::Duration::seconds(seconds)));
+            tokio::time::timeout(
+                std::time::Duration::from_secs(60),
+                state.commands().expect("the runtime").wait_idle(),
+            )
+            .await
+            .expect("commands finish within a minute");
+            continue;
+        }
+        if g.to_mock {
+            continue;
+        }
+        // The recorded id stands in until ours is known.
+        if let Some(id) = g
+            .body
+            .get("id")
+            .or_else(|| g.body.get(0).and_then(|first| first.get("id")))
+            .and_then(Value::as_i64)
+        {
+            ids.insert(g.name.clone(), id);
+        }
+        state.set_now(g.recorded_at);
+        let mut sent = g.clone();
+        sent.path = substitute_ids(&g.path, &ids);
+        if let Some(body) = &g.request_body {
+            let mut json: Value = serde_json::from_str(body).expect("a JSON body");
+            swap_mock_port(&mut json, RECORDED_MOCK_PORT, mock.port());
+            sent.request_body = Some(json.to_string());
+        }
+        let (status, mut body) = send(&app, &sent, &session).await;
+        swap_mock_port(&mut body, mock.port(), RECORDED_MOCK_PORT);
+        if let Some(id) = body
+            .get("id")
+            .or_else(|| body.get(0).and_then(|first| first.get("id")))
+            .and_then(Value::as_i64)
+        {
+            ids.insert(g.name.clone(), id);
+        }
+        if dump.contains(&g.name) {
+            eprintln!(
+                "--- {} answered {status}:\n{}",
+                g.name,
+                serde_json::to_string_pretty(&body).unwrap_or_default()
+            );
+        }
+        if !only.is_empty() && !only.iter().any(|p| g.name.starts_with(p.as_str())) {
+            continue;
+        }
+        checked += 1;
+        if status.as_u16() != g.status {
+            failures.push(format!(
+                "{}: status {} expected, {status} got: {}",
+                g.name,
+                g.status,
+                short(&body)
+            ));
+            continue;
+        }
+        let problems = compare(acquisition_mode(&g.name), &g.body, &body);
+        if !problems.is_empty() {
+            failures.push(format!(
+                "{} ({} {}):\n    {}",
+                g.name,
+                g.method,
+                g.path,
+                problems.join("\n    ")
+            ));
+        }
+    }
+    drop(mock);
+    let _ = std::fs::remove_dir_all(&root);
+    assert!(checked > 0, "no goldens checked");
+    assert!(
+        failures.is_empty(),
+        "{} of {checked} acquisition goldens differ:\n{}",
+        failures.len(),
+        failures.join("\n")
+    );
+}

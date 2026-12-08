@@ -1,0 +1,17 @@
+{
+  "body": [
+    {
+      "errorMessage": "Invalid API Key",
+      "isWarning": false,
+      "propertyName": "ApiKey",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-08T19:08:18Z",
+  "request": {
+    "body": "bodies/indexer-wrong-key.json",
+    "method": "POST",
+    "path": "/api/v1/indexer/test"
+  },
+  "status": 400
+}
