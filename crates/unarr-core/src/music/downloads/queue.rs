@@ -34,6 +34,8 @@ pub struct AlbumQueueItem {
     pub download_client_has_post_import_category: bool,
     pub indexer: Option<String>,
     pub output_path: Option<String>,
+    /// The grab's `downloadForced`, as its history row recorded it.
+    pub download_forced: bool,
 }
 
 /// `Handle(TrackedDownloadRefreshedEvent)`: the trackable downloads by
@@ -90,6 +92,7 @@ fn map_item(t: &TrackedAlbumDownload, album_id: Option<i64>, now: DateTime<Utc>)
         protocol: t.protocol,
         download_client: Some(t.item.client.name.clone()),
         download_client_has_post_import_category: t.item.client.has_post_import_category,
+        download_forced: t.download_forced,
         indexer: t.indexer.clone(),
         output_path: t.item.output_path.clone(),
     }

@@ -242,10 +242,7 @@ fn queue_resource(
         .unwrap_or((0, 0));
     m.insert("trackFileCount".into(), json!(tracks));
     m.insert("trackHasFileCount".into(), json!(with_files));
-    m.insert(
-        "downloadForced".into(),
-        json!(q.remote.as_ref().is_some_and(|r| !r.download_allowed && false)),
-    );
+    m.insert("downloadForced".into(), json!(q.download_forced));
     Value::Object(m)
 }
 

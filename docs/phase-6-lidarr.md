@@ -810,3 +810,57 @@ Left to the later milestones:
 
 The user-agent topic is on hold. The fourth pin follows the rule of
 DESIGN.md section 7 as it stands, and nothing about it was decided.
+
+## Status of 6b, December 2026
+
+Branch `lidarr/phase-6b-acquisition`. Stopped at a coherent point at
+about 8,500 lines of code, the top of the estimate: points 1 to 4 are
+done, point 5 in part (below).
+
+| Exit criterion | Status |
+|----------------|--------|
+| An `RssSync` and an `AlbumSearch` each end in a grab with the queue, history and commands equal to the oracle | Yes. `golden-acquisition` (52 answers, `make golden-lidarr-acquisition`) records the real Lidarr's interactive searches, grabs, push, queue, removal to the blocklist, then `RssSync` (7 reports, 3 grabbed), `AlbumSearch` (1 grabbed) and `ArtistSearch` (none). `tests/contract_lidarr.rs` replays all 52 with the command runtime against the Rust mock. Not compared: the clocks, and the download ids the clients make up (and the queue ids hashed from them). The hub is not compared yet. |
+| The parser and decision vectors pass | Yes. The parser's (`music_parser_vectors.rs`), four methods skipped (three `[Ignore]` in the original, one random); the seven decision fixtures driven by test cases, 60 cases (`music::decision::specs`). |
+| Prowlarr's Lidarr sync replays | No. Not recorded: left to the next step (below). |
+
+What 6b delivered against its five points:
+
+1. **Parser and qualities**: `music::parser` (titles, artist and album
+   names, release groups, the search-criteria variant) and
+   `music::parser::quality` (the 39 qualities, codec, bitrate, extension).
+2. **Search**: `AlbumSearch`, `ArtistSearch`, `MissingAlbumSearch`,
+   `CutoffUnmetAlbumSearch` and `RssSync` as commands; `t=music` with
+   `artist` and `album`, then the text tier; the music categories; the
+   albums' last search time.
+3. **Decisions**: `RemoteAlbum`, mapping by artist and album (the year
+   matcher, the fuzzy matches), the 32 specifications in the original's
+   order, prioritisation, the dedupe of a search.
+4. **Grab and queue**: NZBGet and qBittorrent with `musicCategory`;
+   tracked downloads mapped to albums by title or by the grab's history;
+   `queue` (list, status, details, removal, bulk), history and download
+   history, the blocklist and its deletes, pending releases, failed
+   downloads with their redownload, `release` and `release/push`. The
+   command runtime and `health` run for Lidarr.
+5. **Indexer writes**: create, update, delete, test, bulk and actions for
+   Newznab and Torznab, and the download clients', on the shared handlers.
+   `golden-acquisition` replays the creations, a duplicate refused, the
+   tests (a wrong key among them) and the clients' bulk edit.
+
+Measured by hand (`docs/originals-comparison.md`, "Lidarr at work"):
+302 MiB idle for the original against 41, 6.06 s of CPU over the commands
+and reads against 0.17.
+
+Not done, for the next step:
+
+- the Prowlarr sync into Lidarr recorded from the original Prowlarr into
+  the original Lidarr and replayed against Unarr's Lidarr;
+- the real Lidarr's searches recorded into the real Prowlarr, replacing
+  the `t=music` requests 5b wrote by hand;
+- `parse` and `history/failed` (Mark as failed), not served yet;
+- the hub of the acquisition list, compared as Radarr's is;
+- Lidarr's custom formats (score 0, an empty list), the pending releases
+  listed in the queue, the `RemovedArtistCheck`.
+
+Fixed on the way, shared with the others: none of Sonarr's or Radarr's
+goldens was recorded again. The root folder and mount health checks read
+Lidarr's artists (they read Sonarr's series before).

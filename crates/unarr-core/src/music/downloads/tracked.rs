@@ -41,6 +41,8 @@ pub struct TrackedAlbumDownload {
     /// Its place in the clients' last answers: the queue's order where its
     /// sort ties, as the original's list of tracked downloads keeps it.
     pub order: usize,
+    /// `downloadForced` of the grab's history row.
+    pub download_forced: bool,
 }
 
 impl TrackedAlbumDownload {
@@ -57,6 +59,7 @@ impl TrackedAlbumDownload {
             added: None,
             is_trackable: true,
             order: 0,
+            download_forced: false,
         }
     }
 
@@ -190,6 +193,9 @@ pub fn track(
         let grabbed = history.iter().find(|h| h.event_type == history_event::GRABBED);
         tracked.indexer = grabbed.and_then(|g| g.data["indexer"].as_str()).map(String::from);
         tracked.added = grabbed.map(|g| g.date);
+        tracked.download_forced = grabbed
+            .and_then(|g| g.data["downloadForced"].as_str())
+            .is_some_and(|f| f.eq_ignore_ascii_case("true"));
         let unmatched = parsed.is_none()
             || tracked
                 .remote

@@ -510,6 +510,10 @@ fn library_paths(
             .into_iter()
             .map(|m| m.path)
             .collect(),
+        crate::Personality::Lidarr => crate::music::store::list_artists(conn)?
+            .into_iter()
+            .map(|a| a.path)
+            .collect(),
         _ => store::series::list(conn)?.into_iter().map(|s| s.path).collect(),
     })
 }
@@ -1512,14 +1516,15 @@ async fn mount(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
         return Ok(HealthCheck::ok(SOURCE));
     }
     let (what, fragment) = match ctx.personality {
-        crate::Personality::Radarr => ("movie", "#movies-mount-ro"),
-        _ => ("series", "#series-mount-ro"),
+        crate::Personality::Radarr => ("a movie", "#movies-mount-ro"),
+        crate::Personality::Lidarr => ("an artist", "#artist-mount-is-read-only"),
+        _ => ("a series", "#series-mount-ro"),
     };
     Ok(HealthCheck::new(
         SOURCE,
         HealthType::Error,
         format!(
-            "Mount containing a {what} path is mounted read-only: {}",
+            "Mount containing {what} path is mounted read-only: {}",
             found.join(", ")
         ),
         fragment,
