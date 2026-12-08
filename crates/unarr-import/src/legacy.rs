@@ -197,10 +197,36 @@ fn open_legacy_in(path: &Path, writable: bool) -> anyhow::Result<Connection> {
     Ok(conn)
 }
 
-/// `file://<absolute path>?immutable=1`, with the characters a URI path
-/// cannot hold as such percent-encoded. The authority is spelled out
-/// (empty) so that a path starting with `//` is not read as one.
+/// The URI under which another connection (an `ATTACH`) reads the legacy
+/// database as [`open_legacy`] does: read-only, and immutable when its
+/// folder cannot be written to. Call it after [`open_legacy`], which
+/// refuses the leftover `-wal` or journal an immutable read would skip.
+pub(crate) fn read_only_uri(path: &Path) -> anyhow::Result<String> {
+    let folder = path
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    read_only_uri_in(path, is_writable(folder))
+}
+
+/// [`read_only_uri`] with the writability of the folder given.
+fn read_only_uri_in(path: &Path, writable: bool) -> anyhow::Result<String> {
+    if writable {
+        Ok(file_uri(path)? + "?mode=ro")
+    } else {
+        Ok(file_uri(path)? + "?mode=ro&immutable=1")
+    }
+}
+
+/// `file://<absolute path>?immutable=1`.
 fn immutable_uri(path: &Path) -> anyhow::Result<String> {
+    Ok(file_uri(path)? + "?immutable=1")
+}
+
+/// `file://<absolute path>`, with the characters a URI path cannot hold as
+/// such percent-encoded. The authority is spelled out (empty) so that a
+/// path starting with `//` is not read as one.
+fn file_uri(path: &Path) -> anyhow::Result<String> {
     use std::os::unix::ffi::OsStrExt;
     let path = std::path::absolute(path).with_context(|| format!("resolving {}", path.display()))?;
     let mut uri = String::from("file://");
@@ -211,7 +237,6 @@ fn immutable_uri(path: &Path) -> anyhow::Result<String> {
             uri.push_str(&format!("%{b:02X}"));
         }
     }
-    uri.push_str("?immutable=1");
     Ok(uri)
 }
 
@@ -385,7 +410,7 @@ mod tests {
 
     type Import = fn(&Path, &Db) -> anyhow::Result<ImportReport>;
 
-    const FIXTURES: [(&str, Personality, Import); 3] = [
+    const FIXTURES: [(&str, Personality, Import); 4] = [
         ("sonarr/sonarr.db", Personality::Sonarr, crate::sonarr::import),
         ("radarr/radarr.db", Personality::Radarr, crate::radarr::import),
         (
@@ -393,6 +418,7 @@ mod tests {
             Personality::Prowlarr,
             crate::prowlarr::import,
         ),
+        ("lidarr/lidarr.db", Personality::Lidarr, crate::lidarr::import),
     ];
 
     fn fixture(rel: &str) -> PathBuf {
@@ -467,6 +493,30 @@ mod tests {
         let mut doubled = std::ffi::OsString::from("/");
         doubled.push(&copy);
         open_legacy_in(Path::new(&doubled), false).unwrap();
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The URI of an `ATTACH` (Lidarr's music tables) reads a WAL database
+    /// in a read-only folder immutable too, and creates nothing next to it.
+    #[test]
+    fn an_attached_wal_database_in_a_read_only_folder_is_read_immutable() {
+        let dir = temp_dir("attach a?#%");
+        let copy = wal_copy("lidarr/lidarr.db", &dir);
+        let uri = read_only_uri_in(&copy, false).unwrap();
+        assert!(
+            uri.starts_with("file:///") && uri.ends_with("?mode=ro&immutable=1"),
+            "{uri}"
+        );
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute("ATTACH DATABASE ?1 AS legacy", [&uri]).unwrap();
+        let n: i64 = conn
+            .query_row("SELECT count(*) FROM legacy.Artists", [], |r| r.get(0))
+            .unwrap();
+        assert!(n > 0);
+        drop(conn);
+        assert!(!side(&copy, "-shm").exists(), "-shm created");
+        assert!(!side(&copy, "-wal").exists(), "-wal created");
+        assert!(read_only_uri_in(&copy, true).unwrap().ends_with("?mode=ro"));
         let _ = std::fs::remove_dir_all(&dir);
     }
 

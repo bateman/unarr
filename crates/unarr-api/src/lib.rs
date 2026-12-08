@@ -382,12 +382,42 @@ const RADARR_PUT_BY_ID: &[&str] = &[
     "tag",
 ];
 
+/// Lidarr's, read from its controllers at the pin.
+const LIDARR_PUT_BY_ID: &[&str] = &[
+    "album",
+    "artist",
+    "autotagging",
+    "config/downloadclient",
+    "config/host",
+    "config/indexer",
+    "config/mediamanagement",
+    "config/metadataprovider",
+    "config/naming",
+    "config/ui",
+    "customfilter",
+    "customformat",
+    "delayprofile",
+    "downloadclient",
+    "importlist",
+    "importlistexclusion",
+    "indexer",
+    "metadata",
+    "metadataprofile",
+    "notification",
+    "qualitydefinition",
+    "qualityprofile",
+    "releaseprofile",
+    "remotepathmapping",
+    "rootfolder",
+    "tag",
+    "trackfile",
+];
+
 fn put_by_id(personality: unarr_core::Personality) -> &'static [&'static str] {
     match personality {
         unarr_core::Personality::Radarr => RADARR_PUT_BY_ID,
-        unarr_core::Personality::Sonarr
-        | unarr_core::Personality::Lidarr
-        | unarr_core::Personality::Prowlarr => SONARR_PUT_BY_ID,
+        unarr_core::Personality::Lidarr => LIDARR_PUT_BY_ID,
+        unarr_core::Personality::Sonarr | unarr_core::Personality::Prowlarr => SONARR_PUT_BY_ID,
     }
 }
 
@@ -516,7 +546,8 @@ async fn reject_put_without_id(
 
 /// A controller's `NotFound()` is Radarr 7's `TypedResults.NotFound()`: a
 /// 404 with no body, where Sonarr, at its pin, answers ASP.NET's problem
-/// details. The handlers both share answer Sonarr's, replaced here.
+/// details. The handlers both share answer Sonarr's, replaced here. Lidarr
+/// 3 answers as Radarr 7 does.
 async fn radarr_problem_details(
     request: axum::extract::Request,
     next: axum::middleware::Next,
@@ -532,10 +563,10 @@ async fn radarr_problem_details(
 pub fn router(state: AppState) -> Router {
     let api = routes::api_router(&state);
     let api = match state.personality() {
-        unarr_core::Personality::Radarr => api.layer(axum::middleware::from_fn(radarr_problem_details)),
-        unarr_core::Personality::Sonarr
-        | unarr_core::Personality::Lidarr
-        | unarr_core::Personality::Prowlarr => api,
+        unarr_core::Personality::Radarr | unarr_core::Personality::Lidarr => {
+            api.layer(axum::middleware::from_fn(radarr_problem_details))
+        }
+        unarr_core::Personality::Sonarr | unarr_core::Personality::Prowlarr => api,
     };
     // From the inside out: what the pipeline does once the key is good,
     // the key (on a path no action takes too: an empty 401, not a 404),

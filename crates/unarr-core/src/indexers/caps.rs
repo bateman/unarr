@@ -96,9 +96,9 @@ impl Capabilities {
                 let max = self.max_page_size;
                 self.default_page_size.clamp(100.min(max), max)
             }
-            crate::Personality::Sonarr | crate::Personality::Lidarr | crate::Personality::Prowlarr => {
-                self.page_size()
-            }
+            crate::Personality::Sonarr | crate::Personality::Prowlarr => self.page_size(),
+            // Lidarr's Newznab requests come with milestone 6b.
+            crate::Personality::Lidarr => self.page_size(),
         }
     }
 }

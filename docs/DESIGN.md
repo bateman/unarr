@@ -61,10 +61,10 @@ unarrd  ──┬── personality Sonarr    :8989  /api/v3  /signalr
           └── personality Lidarr    :8686  /api/v1  /signalr
                      │
         ┌────────────┴────────────┐
-        │        unarr-core       │  domain: media, quality, custom formats,
-        │                         │  parser, decision engine, indexers and
-        │                         │  their definitions, download clients,
-        │                         │  history, scheduler
+        │        unarr-core       │  domain: series, movies, music, quality,
+        │                         │  custom formats, parser, decision engine,
+        │                         │  indexers and their definitions,
+        │                         │  download clients, history, scheduler
         └────────────┬────────────┘
                      │
              SQLite (WAL), one file per personality
@@ -86,7 +86,12 @@ The personalities:
 | Sonarr      | 8989 | `/api/v3`  | `sonarr.db`         | `unarr-sonarr.db`   | phase 1 |
 | Radarr      | 7878 | `/api/v3`  | `radarr.db`         | `unarr-radarr.db`   | phase 4 |
 | Prowlarr    | 9696 | `/api/v1`  | `prowlarr.db`       | `unarr-prowlarr.db` | phase 5 |
-| Lidarr      | 8686 | `/api/v1`  | `lidarr.db`         | `unarr-lidarr.db`   | phase 6; today a name only, with Sonarr's tables |
+| Lidarr      | 8686 | `/api/v1`  | `lidarr.db`         | `unarr-lidarr.db`   | phase 6 (Lidarr 3, from milestone 6a) |
+
+Lidarr is the music personality: a library three levels deep (artists,
+albums with their releases, tracks and track files), in a `music` family
+of `unarr-core` beside the series and the movies, and `routes/lidarr`
+beside `routes/radarr` (docs/phase-6-lidarr.md).
 
 Prowlarr also answers outside its prefix, keyed by `apikey`: `/{id}/api`
 and `/{id}/download`, the Newznab and Torznab feeds the applications'
@@ -3469,3 +3474,56 @@ could not settle it. What changed, and what was decided on the way:
   client asks them to (`socks5h`); an HTTP or SOCKS proxy of an
   indexer's tags with no host fails the request instead of letting it
   go out directly.
+
+## 28. Decisions taken in phase 6a
+
+- **The oracle is the Lidarr the maintainer runs**, 3.1.6.5079
+  (`upstream/lidarr.pin`, migration 81), run by `scripts/lidarr-fixture.sh`,
+  the twin of Radarr's: no Docker, tasks frozen, the mock its only way out
+  for `golden` and, unlike Radarr's, for `shell` too (`SHELL_DIRECT=1`
+  lets it out): the fixture keeps the maintainer's indexers and clients,
+  anonymised. `lidarr.servarr.com`'s answers are hand-made in the shape
+  of the other Servarr services' recorded ones, since no session of 6a may
+  reach the host; `api.lidarr.audio`, its image hosts and AcoustID are
+  refused until 6c records or hand-makes their answers.
+- **The pin makes Lidarr speak as Lidarr** everywhere the identity is
+  read: `system/status`, `X-Application-Version`, and, under section 7's
+  rule as it stands, the user agent towards its metadata server and the
+  Servarr services. Nothing about the user agents was decided: the rule
+  is applied as it is to the fourth pin.
+- **The anonymiser fails closed**, as Prowlarr's (decision 11): an
+  allowlist over the provider settings, the `Config` table and History's
+  data, the refusal kept; the library is public MusicBrainz data and
+  kept, under `/music`. Every text column of migration 81 is reviewed in
+  `LIDARR_TEXT_COLUMNS`. The anonymiser refuses a table with rows that
+  the list does not name, and a text column with values that it does not
+  name, such as a later migration's. The user's own words (tag labels,
+  profile, filter and format names, release profile terms) are replaced,
+  unless they are the original's defaults. A naming format must hold only
+  tokens and separators. History data is scrubbed at any depth.
+  `--keep-artists N` trims the anonymised copy to a
+  few artists with everything that hangs from them, for the tree; the
+  whole copy stays under `.cache`.
+- **Lidarr's tables keep the original's columns.** The music side
+  (`migrations/lidarr/0001_music.sql`) mirrors Lidarr's tables in Unarr's
+  spelling, the embedded documents as the JSON the original wrote, the
+  timestamps with their fraction of a second (history rows of one second
+  sort as the original's). The importer copies each music table with one
+  `INSERT … SELECT` from the attached original, so no table is held in
+  memory, the quarter of a million tracks of the NAS included. It
+  accepts migration 81 alone, the one checked; an older database is
+  refused with what to do.
+- **Resources are built per request** from the rows, as the original's
+  mappers build them; statistics, next and last albums, the wanted lists
+  and the calendar are SQL over indexed columns, nothing cached. A blank
+  start gets the rows the original writes at its first start, recorded
+  from it (`music/lidarr-blank.json`) rather than ported.
+- **No command runtime yet**, as Radarr in 4a and Prowlarr in 5a: `command`
+  and `health` answer empty, `system/task` shows the imported rows,
+  nothing runs in the background, and a write answers 405.
+- **Deliberate differences.** An unknown sort key of a paged list falls
+  back to the list's default, where the original answers a 500 with
+  SQLite's error. A track file's `audioTags`, which the original reads
+  from the file on disk, gives the defaults of a file that cannot be read,
+  with the quality its extension names for the lossless formats: the tag
+  readers are 6c's.

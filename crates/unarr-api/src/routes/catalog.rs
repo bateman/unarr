@@ -155,16 +155,20 @@ fn root_folder_resource(
     out
 }
 
-/// The folders of the library: one per series, or one per movie.
+/// The folders of the library: one per series, movie or artist.
 fn library_paths(conn: &rusqlite::Connection, personality: Personality) -> anyhow::Result<Vec<String>> {
     Ok(match personality {
         Personality::Radarr => unarr_core::movies::store::list_movies(conn)?
             .into_iter()
             .map(|m| m.path)
             .collect(),
-        Personality::Sonarr | Personality::Lidarr | Personality::Prowlarr => {
+        Personality::Sonarr | Personality::Prowlarr => {
             store::series::list(conn)?.into_iter().map(|s| s.path).collect()
         }
+        Personality::Lidarr => unarr_core::music::store::list_artists(conn)?
+            .into_iter()
+            .map(|a| a.path)
+            .collect(),
     })
 }
 

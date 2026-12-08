@@ -1,0 +1,141 @@
+# Requests replayed against the real Lidarr to record golden responses, and
+# against Unarr by the contract tests. Format: <name> <METHOD> <path> [body],
+# as for Sonarr, Radarr and Prowlarr (tests/fixtures/radarr/golden/requests.txt).
+# Names starting with "noauth" are sent without the X-Api-Key header, names
+# starting with "session" with the cookie of a forms login. `{id:name}` is the
+# id the answer recorded as `name` carried, or its first item's. Milestone
+# 6a's requests only read.
+
+# system
+system-status GET /api/v1/system/status
+noauth-system-status GET /api/v1/system/status
+apikey-query-system-status GET /api/v1/system/status?apikey=0123456789abcdef0123456789abcdef
+system-task GET /api/v1/system/task
+system-task-1 GET /api/v1/system/task/1
+system-task-404 GET /api/v1/system/task/99
+system-plugins GET /api/v1/system/plugins
+system-backup GET /api/v1/system/backup
+system-backup-404 DELETE /api/v1/system/backup/999
+log GET /api/v1/log?page=1&pageSize=10&sortKey=time&sortDirection=descending
+log-file GET /api/v1/log/file
+log-file-update GET /api/v1/log/file/update
+update GET /api/v1/update
+localization GET /api/v1/localization
+noauth-initialize-json GET /initialize.json
+session-initialize-json GET /initialize.json
+noauth-ping GET /ping
+noauth-login GET /login
+api-unknown-route GET /api/v1/doesnotexist
+api-v3-route GET /api/v3/system/status
+api-root GET /api
+feed-ics GET /feed/v1/calendar/Lidarr.ics?apikey=0123456789abcdef0123456789abcdef&pastDays=20000&futureDays=20000&unmonitored=true
+
+# the library
+artist GET /api/v1/artist
+artist-one GET /api/v1/artist/{id:artist}
+artist-404 GET /api/v1/artist/99999
+artist-not-int GET /api/v1/artist/abc
+artist-mbid-bad GET /api/v1/artist?mbId=zzz
+album GET /api/v1/album
+album-one GET /api/v1/album/{id:album}
+album-404 GET /api/v1/album/99999
+album-by-artist GET /api/v1/album?artistId={id:artist}
+album-by-artist-none GET /api/v1/album?artistId=99999
+album-ids GET /api/v1/album?albumIds={id:album}
+album-ids-missing GET /api/v1/album?albumIds=99999
+albumstudio GET /api/v1/albumstudio
+track-none GET /api/v1/track
+track-by-artist GET /api/v1/track?artistId={id:artist}
+track-by-album GET /api/v1/track?albumId={id:album}
+track-one GET /api/v1/track/{id:track-by-artist}
+track-404 GET /api/v1/track/9999999
+trackfile-none GET /api/v1/trackfile
+trackfile-by-artist GET /api/v1/trackfile?artistId={id:artist}
+trackfile-by-album GET /api/v1/trackfile?albumId={id:album}
+trackfile-by-artist-404 GET /api/v1/trackfile?artistId=99999
+trackfile-unmapped GET /api/v1/trackfile?unmapped=true
+trackfile-one GET /api/v1/trackfile/{id:trackfile-by-artist}
+trackfile-404 GET /api/v1/trackfile/9999999
+wanted-missing GET /api/v1/wanted/missing
+wanted-missing-ui GET /api/v1/wanted/missing?page=1&pageSize=20&sortKey=releaseDate&sortDirection=descending&includeArtist=true&monitored=true
+wanted-missing-unmonitored GET /api/v1/wanted/missing?page=1&pageSize=20&sortKey=releaseDate&sortDirection=ascending&monitored=false
+wanted-missing-page-2 GET /api/v1/wanted/missing?page=2&pageSize=5
+wanted-cutoff GET /api/v1/wanted/cutoff
+wanted-cutoff-ui GET /api/v1/wanted/cutoff?page=1&pageSize=20&sortKey=releaseDate&sortDirection=descending&includeArtist=true&monitored=true
+calendar GET /api/v1/calendar
+calendar-range GET /api/v1/calendar?start=2000-01-01T00:00:00Z&end=2030-01-01T00:00:00Z&unmonitored=true&includeArtist=true
+calendar-monitored GET /api/v1/calendar?start=2000-01-01T00:00:00Z&end=2030-01-01T00:00:00Z
+mediacover-404 GET /api/v1/mediacover/artist/99999/poster.jpg
+
+# activity
+history GET /api/v1/history
+history-ui GET /api/v1/history?page=1&pageSize=20&sortKey=date&sortDirection=descending&includeArtist=true&includeAlbum=true&includeTrack=true
+history-page-2 GET /api/v1/history?page=2&pageSize=10
+history-grabbed GET /api/v1/history?eventType=1
+history-since GET /api/v1/history/since?date=2026-01-01T00:00:00Z
+history-since-grabbed GET /api/v1/history/since?date=2026-01-01T00:00:00Z&eventType=1
+history-since-failed GET /api/v1/history/since?date=2026-01-01T00:00:00Z&eventType=4
+history-artist GET /api/v1/history/artist?artistId={id:artist}
+history-artist-404 GET /api/v1/history/artist?artistId=99999
+blocklist GET /api/v1/blocklist
+blocklist-ui GET /api/v1/blocklist?page=1&pageSize=20&sortKey=date&sortDirection=descending
+queue GET /api/v1/queue
+queue-unpackerr GET /api/v1/queue?includeUnknownArtistItems=true&pageSize=2000
+queue-status GET /api/v1/queue/status
+queue-details GET /api/v1/queue/details
+command GET /api/v1/command
+
+# settings
+qualityprofile GET /api/v1/qualityprofile
+qualityprofile-one GET /api/v1/qualityprofile/{id:qualityprofile}
+qualityprofile-404 GET /api/v1/qualityprofile/999
+qualityprofile-schema GET /api/v1/qualityprofile/schema
+qualitydefinition GET /api/v1/qualitydefinition
+qualitydefinition-one GET /api/v1/qualitydefinition/5
+metadataprofile GET /api/v1/metadataprofile
+metadataprofile-one GET /api/v1/metadataprofile/{id:metadataprofile}
+metadataprofile-404 GET /api/v1/metadataprofile/999
+metadataprofile-schema GET /api/v1/metadataprofile/schema
+delayprofile GET /api/v1/delayprofile
+delayprofile-one GET /api/v1/delayprofile/{id:delayprofile}
+releaseprofile GET /api/v1/releaseprofile
+customformat GET /api/v1/customformat
+customformat-schema GET /api/v1/customformat/schema
+autotagging GET /api/v1/autotagging
+autotagging-schema GET /api/v1/autotagging/schema
+importlistexclusion GET /api/v1/importlistexclusion
+rootfolder GET /api/v1/rootfolder
+rootfolder-one GET /api/v1/rootfolder/{id:rootfolder}
+rootfolder-404 GET /api/v1/rootfolder/999
+remotepathmapping GET /api/v1/remotepathmapping
+customfilter GET /api/v1/customfilter
+tag GET /api/v1/tag
+tag-detail GET /api/v1/tag/detail
+tag-404 GET /api/v1/tag/999
+language GET /api/v1/language
+indexerflag GET /api/v1/indexerflag
+config-host GET /api/v1/config/host
+config-ui GET /api/v1/config/ui
+config-ui-1 GET /api/v1/config/ui/1
+config-downloadclient GET /api/v1/config/downloadclient
+config-indexer GET /api/v1/config/indexer
+config-mediamanagement GET /api/v1/config/mediamanagement
+config-metadataprovider GET /api/v1/config/metadataprovider
+config-naming GET /api/v1/config/naming
+
+# providers
+indexer GET /api/v1/indexer
+indexer-one GET /api/v1/indexer/{id:indexer}
+indexer-404 GET /api/v1/indexer/999
+indexer-schema GET /api/v1/indexer/schema
+downloadclient GET /api/v1/downloadclient
+downloadclient-one GET /api/v1/downloadclient/{id:downloadclient}
+downloadclient-schema GET /api/v1/downloadclient/schema
+notification GET /api/v1/notification
+notification-one GET /api/v1/notification/{id:notification}
+notification-schema GET /api/v1/notification/schema
+importlist GET /api/v1/importlist
+importlist-schema GET /api/v1/importlist/schema
+metadata GET /api/v1/metadata
+metadata-one GET /api/v1/metadata/1
+metadata-schema GET /api/v1/metadata/schema

@@ -1,5 +1,5 @@
 //! The personalities side by side, as `unarrd --personalities
-//! sonarr,radarr,prowlarr` runs them: each with its own database, routes,
+//! sonarr,radarr,prowlarr,lidarr` runs them: each with its own database, routes,
 //! web UI, strings and outgoing-connection settings.
 
 use std::path::{Path, PathBuf};
@@ -27,7 +27,7 @@ fn build_state(personality: Personality) -> AppState {
         Personality::Sonarr => unarr_import::sonarr::import(&legacy, &db).map(|_| ()),
         Personality::Radarr => unarr_import::radarr::import(&legacy, &db).map(|_| ()),
         Personality::Prowlarr => unarr_import::prowlarr::import(&legacy, &db).map(|_| ()),
-        Personality::Lidarr => Ok(()),
+        Personality::Lidarr => unarr_import::lidarr::import(&legacy, &db).map(|_| ()),
     }
     .expect("import fixture");
     let host = unarr_import::config_xml::read(&dir.join("config.xml"), personality.default_port())
@@ -258,6 +258,59 @@ async fn prowlarr_serves_its_own_routes_beside_the_others() {
     }
 }
 
+/// Lidarr beside the three others (milestone 6a): its own tables, routes,
+/// strings and feed, and no write yet.
+#[tokio::test]
+async fn lidarr_serves_its_own_library_beside_the_others() {
+    let lidarr = unarr_api::router(build_state(Personality::Lidarr));
+    let (status, body) = get(&lidarr, "/api/v1/system/status").await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(body.contains("\"appName\":\"Lidarr\""));
+    assert!(body.contains(&format!("\"version\":\"{}\"", unarr_core::pin::LIDARR.version)));
+    for uri in [
+        "/api/v1/artist",
+        "/api/v1/album",
+        "/api/v1/metadataprofile",
+        "/api/v1/wanted/missing",
+    ] {
+        assert_eq!(get(&lidarr, uri).await.0, StatusCode::OK, "{uri}");
+    }
+    // The series, movie and Prowlarr routes are not its own.
+    for uri in [
+        "/api/v3/system/status",
+        "/api/v1/series",
+        "/api/v1/movie",
+        "/api/v1/appprofile",
+    ] {
+        let (status, body) = get(&lidarr, uri).await;
+        assert_eq!(status, StatusCode::NOT_FOUND, "{uri}");
+        assert!(body.is_empty(), "{uri}: {body}");
+    }
+    let (_, strings) = get(&lidarr, "/api/v1/localization").await;
+    assert!(strings.starts_with("{\"strings\":") && strings.contains("ArtistName"));
+    let (_, schema) = get(&lidarr, "/api/v1/downloadclient/schema").await;
+    assert!(schema.contains("musicCategory"));
+    assert_eq!(
+        get(&lidarr, "/api").await.1,
+        "{\"current\":\"v1\",\"deprecated\":[]}"
+    );
+    let (status, feed) = get(&lidarr, &format!("/feed/v1/calendar/Lidarr.ics?apikey={API_KEY}")).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(feed.starts_with("BEGIN:VCALENDAR"));
+    // Read-only: a write has no handler yet.
+    for (method, uri) in [
+        ("POST", "/api/v1/artist"),
+        ("PUT", "/api/v1/artist/1"),
+        ("POST", "/api/v1/tag"),
+    ] {
+        assert_eq!(
+            send(&lidarr, method, uri).await,
+            StatusCode::METHOD_NOT_ALLOWED,
+            "{method} {uri}"
+        );
+    }
+}
+
 #[tokio::test]
 async fn radarr_writes_only_what_its_milestones_brought() {
     let radarr = unarr_api::router(build_state(Personality::Radarr));
@@ -311,7 +364,13 @@ async fn each_personality_serves_its_own_web_ui() {
     let sonarr = unarr_api::router(build_state(Personality::Sonarr));
     let radarr = unarr_api::router(build_state(Personality::Radarr));
     let prowlarr = unarr_api::router(build_state(Personality::Prowlarr));
-    for (app, name) in [(&sonarr, "Sonarr"), (&radarr, "Radarr"), (&prowlarr, "Prowlarr")] {
+    let lidarr = unarr_api::router(build_state(Personality::Lidarr));
+    for (app, name) in [
+        (&sonarr, "Sonarr"),
+        (&radarr, "Radarr"),
+        (&prowlarr, "Prowlarr"),
+        (&lidarr, "Lidarr"),
+    ] {
         let response = app
             .clone()
             .oneshot(Request::builder().uri("/login").body(Body::empty()).unwrap())

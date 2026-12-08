@@ -1,0 +1,33 @@
+{
+  "body": [
+    {
+      "bypassIfAboveCustomFormatScore": false,
+      "bypassIfHighestQuality": true,
+      "id": 1,
+      "items": [
+        {
+          "allowed": true,
+          "delay": 0,
+          "name": "Usenet",
+          "protocol": "UsenetDownloadProtocol"
+        },
+        {
+          "allowed": true,
+          "delay": 0,
+          "name": "Torrent",
+          "protocol": "TorrentDownloadProtocol"
+        }
+      ],
+      "minimumCustomFormatScore": 0,
+      "name": "Default",
+      "order": 2147483647,
+      "tags": []
+    }
+  ],
+  "recordedAt": "2026-12-08T11:24:05Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/delayprofile"
+  },
+  "status": 200
+}

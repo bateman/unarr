@@ -1,0 +1,390 @@
+{
+  "body": [
+    {
+      "absoluteTrackNumber": 1,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 242333,
+      "explicit": false,
+      "foreignRecordingId": "4dfa590c-f2c0-4cca-aa12-efd063c53379",
+      "foreignTrackId": "682b8451-3623-3d31-961f-19bef3be925d",
+      "hasFile": true,
+      "id": 9426,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Wall of Shame",
+      "trackFileId": 207,
+      "trackNumber": "1"
+    },
+    {
+      "absoluteTrackNumber": 2,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 290000,
+      "explicit": false,
+      "foreignRecordingId": "0ebb01b7-bbe0-49da-88a3-4cb920de98fb",
+      "foreignTrackId": "bff802eb-a80e-3e52-9e15-958db12fd2e9",
+      "hasFile": true,
+      "id": 9427,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Caught in the Sun",
+      "trackFileId": 501,
+      "trackNumber": "2"
+    },
+    {
+      "absoluteTrackNumber": 3,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 242760,
+      "explicit": false,
+      "foreignRecordingId": "3847efac-4411-44f4-b3dd-ca4b45e85c9a",
+      "foreignTrackId": "75e5d29e-2ce0-383e-8fb8-e2060ef1172f",
+      "hasFile": true,
+      "id": 9428,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Difference of Opinion",
+      "trackFileId": 888,
+      "trackNumber": "3"
+    },
+    {
+      "absoluteTrackNumber": 4,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 247973,
+      "explicit": false,
+      "foreignRecordingId": "3ec9a427-b1ad-45cc-8570-8355ec2c1e4c",
+      "foreignTrackId": "b25ff9c7-ef2c-3261-af61-0790058212db",
+      "hasFile": true,
+      "id": 9429,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Someone Else to You",
+      "trackFileId": 1230,
+      "trackNumber": "4"
+    },
+    {
+      "absoluteTrackNumber": 5,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 189866,
+      "explicit": false,
+      "foreignRecordingId": "aa15c498-0860-47af-9c21-9df66d14392e",
+      "foreignTrackId": "bc3f66da-f77a-3a16-ac0b-8a9972ad175d",
+      "hasFile": true,
+      "id": 9430,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Remain",
+      "trackFileId": 1630,
+      "trackNumber": "5"
+    },
+    {
+      "absoluteTrackNumber": 6,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 255066,
+      "explicit": false,
+      "foreignRecordingId": "98d4d4f7-7fbf-4277-8259-b7d9418933f9",
+      "foreignTrackId": "bff52b22-164c-3567-9a61-2b82680e3152",
+      "hasFile": true,
+      "id": 9431,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Gain",
+      "trackFileId": 1882,
+      "trackNumber": "6"
+    },
+    {
+      "absoluteTrackNumber": 7,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 293826,
+      "explicit": false,
+      "foreignRecordingId": "37af70f4-ce66-4553-87d9-6c581276b68c",
+      "foreignTrackId": "c74c95a3-bba5-34ac-b97b-fa1c2a3b1d3b",
+      "hasFile": true,
+      "id": 9432,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "1000 Times",
+      "trackFileId": 2176,
+      "trackNumber": "7"
+    },
+    {
+      "absoluteTrackNumber": 8,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 243266,
+      "explicit": false,
+      "foreignRecordingId": "44b809e8-f037-4917-86fe-4c520aff74fe",
+      "foreignTrackId": "ea8213cd-2120-31bc-997c-a9ad6c3e9768",
+      "hasFile": true,
+      "id": 9433,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Could I've Been",
+      "trackFileId": 2530,
+      "trackNumber": "8"
+    },
+    {
+      "absoluteTrackNumber": 9,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 261373,
+      "explicit": false,
+      "foreignRecordingId": "67c21e9f-044b-477c-9282-032bae9d1431",
+      "foreignTrackId": "ff55e4f7-0c5f-39f7-af2b-f1ec57a5ea12",
+      "hasFile": true,
+      "id": 9434,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Better Part of Me",
+      "trackFileId": 2802,
+      "trackNumber": "9"
+    },
+    {
+      "absoluteTrackNumber": 10,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 236160,
+      "explicit": false,
+      "foreignRecordingId": "a94e3cd2-49a6-4277-b877-5f0b033e81a5",
+      "foreignTrackId": "ab37bc33-790f-3318-9b21-aff9ce2f46ab",
+      "hasFile": true,
+      "id": 9435,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "After the Fall",
+      "trackFileId": 3134,
+      "trackNumber": "10"
+    },
+    {
+      "absoluteTrackNumber": 1,
+      "albumId": 398,
+      "artistId": 16,
+      "duration": 182000,
+      "explicit": false,
+      "foreignRecordingId": "c6467c23-6d47-4f3b-ae2f-0f0873a577c7",
+      "foreignTrackId": "b837ae27-d599-32a9-b8f3-dc5f4bc01101",
+      "hasFile": false,
+      "id": 71095,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Anger Cage",
+      "trackFileId": 0,
+      "trackNumber": "1"
+    },
+    {
+      "absoluteTrackNumber": 2,
+      "albumId": 398,
+      "artistId": 16,
+      "duration": 271000,
+      "explicit": false,
+      "foreignRecordingId": "6c29a6d5-82b3-4587-80e1-31c8f5bed659",
+      "foreignTrackId": "83caa648-70ee-3bdb-a64e-53493cd14756",
+      "hasFile": false,
+      "id": 71096,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Right Before My Eyes",
+      "trackFileId": 0,
+      "trackNumber": "2"
+    },
+    {
+      "absoluteTrackNumber": 3,
+      "albumId": 398,
+      "artistId": 16,
+      "duration": 185000,
+      "explicit": false,
+      "foreignRecordingId": "a7c50a8c-21a4-4166-950c-f7b9415aad6c",
+      "foreignTrackId": "1382dafe-2577-3aa4-a140-21fc10a36cc0",
+      "hasFile": false,
+      "id": 71097,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Time Is Slipping Away",
+      "trackFileId": 0,
+      "trackNumber": "3"
+    },
+    {
+      "absoluteTrackNumber": 4,
+      "albumId": 398,
+      "artistId": 16,
+      "duration": 235000,
+      "explicit": false,
+      "foreignRecordingId": "e8881937-d04a-41c5-8400-e0f079772323",
+      "foreignTrackId": "a3711062-2a07-3de0-84d8-54c9f8d20984",
+      "hasFile": false,
+      "id": 71098,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Memory of You",
+      "trackFileId": 0,
+      "trackNumber": "4"
+    },
+    {
+      "absoluteTrackNumber": 5,
+      "albumId": 398,
+      "artistId": 16,
+      "duration": 191000,
+      "explicit": false,
+      "foreignRecordingId": "ba62d4c0-473b-4d87-999f-0670b0be7b6f",
+      "foreignTrackId": "92e82d90-49e5-3316-93d3-c2a3b5dd2597",
+      "hasFile": false,
+      "id": 71099,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "The Window",
+      "trackFileId": 0,
+      "trackNumber": "5"
+    },
+    {
+      "absoluteTrackNumber": 6,
+      "albumId": 398,
+      "artistId": 16,
+      "duration": 227000,
+      "explicit": false,
+      "foreignRecordingId": "19b52205-d36e-4e61-bbb1-0381830059d4",
+      "foreignTrackId": "5289fd68-9082-34f5-a77a-53816c80ab4e",
+      "hasFile": false,
+      "id": 71100,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Live Again",
+      "trackFileId": 0,
+      "trackNumber": "6"
+    },
+    {
+      "absoluteTrackNumber": 7,
+      "albumId": 398,
+      "artistId": 16,
+      "duration": 280000,
+      "explicit": false,
+      "foreignRecordingId": "6e35e451-065f-420f-8a04-3835fd75e0be",
+      "foreignTrackId": "c43a7d11-c1f0-3a72-a655-27de67d4838c",
+      "hasFile": false,
+      "id": 71101,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Gone",
+      "trackFileId": 0,
+      "trackNumber": "7"
+    },
+    {
+      "absoluteTrackNumber": 8,
+      "albumId": 398,
+      "artistId": 16,
+      "duration": 231000,
+      "explicit": false,
+      "foreignRecordingId": "4fa60ab2-cce7-44b3-baa5-4184e45b612a",
+      "foreignTrackId": "f1bbd1a8-5b79-38e1-893c-1c655553ff2b",
+      "hasFile": false,
+      "id": 71102,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "How Great Are You",
+      "trackFileId": 0,
+      "trackNumber": "8"
+    },
+    {
+      "absoluteTrackNumber": 9,
+      "albumId": 398,
+      "artistId": 16,
+      "duration": 197000,
+      "explicit": false,
+      "foreignRecordingId": "bffdbac1-d910-400b-882d-0ecaa350ffe7",
+      "foreignTrackId": "1646059c-68f4-3680-98ac-eadfce3ffee6",
+      "hasFile": false,
+      "id": 71103,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "World of War",
+      "trackFileId": 0,
+      "trackNumber": "9"
+    },
+    {
+      "absoluteTrackNumber": 10,
+      "albumId": 398,
+      "artistId": 16,
+      "duration": 281000,
+      "explicit": false,
+      "foreignRecordingId": "c3de1fe5-de0c-43e2-880e-ae32d9de0a51",
+      "foreignTrackId": "89c69beb-b5a6-3b32-a526-00497b9dc1e8",
+      "hasFile": false,
+      "id": 71104,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Forget Her",
+      "trackFileId": 0,
+      "trackNumber": "10"
+    }
+  ],
+  "recordedAt": "2026-12-08T11:24:03Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/track?artistId=16"
+  },
+  "status": 200
+}

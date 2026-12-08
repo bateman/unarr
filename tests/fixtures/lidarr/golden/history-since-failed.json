@@ -1,0 +1,41 @@
+{
+  "body": [
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "indexer": "Indexer",
+        "message": "redacted",
+        "releaseGroup": "BLOOM",
+        "size": "528798057"
+      },
+      "date": "2026-04-12T10:00:07Z",
+      "downloadId": "e2606a245b8c2a19e702cb324800ced5",
+      "eventType": "downloadFailed",
+      "id": 49,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Franz.Ferdinand-Some.Remixes.of.Hooked.2025.WEB.FLAC.24bit-44.1kHz.Ep-BLOOM",
+      "trackId": 0
+    }
+  ],
+  "recordedAt": "2026-12-08T11:24:05Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history/since?date=2026-01-01T00:00:00Z&eventType=4"
+  },
+  "status": 200
+}

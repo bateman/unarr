@@ -1,0 +1,17 @@
+# The Lidarr release Unarr emulates: the one place its version is written
+# (issue #9, docs/phase-6-lidarr.md). Read by scripts/lidarr-fixture.sh (the
+# tarball `make ui`, `make golden-lidarr` and `make lidarr` run) and by the
+# build of unarr-core (crates/unarr-core/build.rs: the identity, the user
+# agent towards the metadata server and the Servarr services, the tests).
+# A new version is written here alone, scripts/tests/test_pins.py checks it:
+# it fails if one of these values is written elsewhere (recordings and prose
+# aside; the test says why).
+#
+# version     the release, as `system/status` and `X-Application-Version` say it
+# build_time  its `buildTime`, also the `Last-Modified` of what clients keep
+# migration   its migration level, reported when nothing was imported
+# sha256      of Lidarr.master.<version>.linux-core-x64.tar.gz, the tarball pinned
+version = 3.1.6.5079
+build_time = 2026-09-14T15:55:45Z
+migration = 81
+sha256 = fed16c58f5de797be955e830a3a93994f020c1d8d60f5a6cb061d7647d45b8bc

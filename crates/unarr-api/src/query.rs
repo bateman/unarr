@@ -155,7 +155,7 @@ impl<'a> Binder<'a> {
         // Radarr's and Prowlarr's runtime writes the keys of `errors` in
         // camel case.
         let key = match self.personality {
-            Personality::Radarr | Personality::Prowlarr => {
+            Personality::Radarr | Personality::Prowlarr | Personality::Lidarr => {
                 let mut chars = key.chars();
                 chars
                     .next()
@@ -328,6 +328,12 @@ impl<'a> Binder<'a> {
         )
     }
 
+    /// A value of `name` the action's type cannot read (a `Guid`, say),
+    /// refused as the framework refuses it.
+    pub fn refuse_value(&mut self, name: &str, value: &str) {
+        self.refuse_unread(name, value, Unread::NotValid, None);
+    }
+
     /// What was refused so far, by key.
     #[cfg(test)]
     pub fn errors(&self) -> &BTreeMap<String, Vec<String>> {
@@ -342,7 +348,9 @@ impl<'a> Binder<'a> {
             return Ok(());
         }
         let document = match self.personality {
-            Personality::Radarr | Personality::Prowlarr => crate::error::BAD_REQUEST_TYPE_RFC9110,
+            Personality::Radarr | Personality::Prowlarr | Personality::Lidarr => {
+                crate::error::BAD_REQUEST_TYPE_RFC9110
+            }
             _ => crate::error::BAD_REQUEST_TYPE_RFC7231,
         };
         Err(ApiError::Unbound(Box::new(crate::error::validation_problem(

@@ -1,0 +1,11 @@
+{
+  "body": {
+    "message": "NotFound"
+  },
+  "recordedAt": "2026-12-08T11:24:03Z",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/system/backup/999"
+  },
+  "status": 404
+}

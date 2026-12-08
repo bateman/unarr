@@ -258,9 +258,8 @@ impl AppState {
         // settings saved for one never reach another's requests.
         let http = match personality {
             Personality::Sonarr => unarr_core::http::Clients::process(),
-            Personality::Radarr | Personality::Lidarr | Personality::Prowlarr => {
-                unarr_core::http::Clients::new(personality)
-            }
+            Personality::Radarr | Personality::Prowlarr => unarr_core::http::Clients::new(personality),
+            Personality::Lidarr => unarr_core::http::Clients::new(personality),
         };
         let clients = DownloadClientService::with_client(
             db.clone(),
@@ -325,6 +324,22 @@ impl AppState {
             return Ok(());
         }
         self.apply_network_settings().await?;
+        // Lidarr's library is read-only in milestone 6a: no command queue,
+        // scheduler or health checks run for it yet, as Radarr ran none in
+        // 4a. Its commands and tasks come with the acquisition (6b).
+        if self.personality() == Personality::Lidarr {
+            // What the scheduler's tick does for the others at each quiet
+            // moment: the allocator's free pages go back to the system, so
+            // that one large answer (a whole library's albums) does not
+            // stay in the process's size.
+            tokio::spawn(async {
+                loop {
+                    tokio::time::sleep(unarr_core::commands::scheduler::TICK).await;
+                    let _ = tokio::task::spawn_blocking(unarr_core::fs::release_idle_memory).await;
+                }
+            });
+            return Ok(());
+        }
         let fixed = self.0.fixed_now.clone();
         let clock: unarr_core::commands::executor::Clock =
             Arc::new(move || fixed.lock().recover().unwrap_or_else(Utc::now));

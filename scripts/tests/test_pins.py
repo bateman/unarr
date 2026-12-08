@@ -32,7 +32,7 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent.parent
-APPS = ("sonarr", "radarr", "prowlarr")
+APPS = ("sonarr", "radarr", "prowlarr", "lidarr")
 # The keys whose values are distinctive enough to search for: a migration
 # level is a small number found everywhere.
 SEARCHED = ("version", "build_time", "sha256")

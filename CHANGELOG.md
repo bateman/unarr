@@ -21,13 +21,14 @@ The first version, to be cut as 0.1.0: a preview until the soak of issue
 | Sonarr | 4.0.20.3014 | 8989 | `/api/v3` | the release's, embedded |
 | Radarr | 7.0.3.10918 | 7878 | `/api/v3` | the release's, embedded |
 | Prowlarr | 3.1.0.5799 | 9696 | `/api/v1` | the release's, embedded, with the indexer definitions of `Prowlarr/Indexers` at `e33e63b` |
+| Lidarr | 3.1.6.5079 | 8686 | `/api/v1` | the release's, embedded; the library read-only (milestone 6a of `docs/phase-6-lidarr.md`) |
 
-All three run in one process (`--personalities sonarr,radarr,prowlarr`),
+All four run in one process (`--personalities sonarr,radarr,prowlarr,lidarr`),
 each with its own database, settings, API key and log files.
 
 **Imports**, at a personality's first start (`--import-from`): `sonarr.db`
-at migrations 196 to 240, `radarr.db` at 208 to 243 and `prowlarr.db` at
-37 to 44, with their `config.xml`. An older level is refused; a newer one
+at migrations 196 to 240, `radarr.db` at 208 to 243, `prowlarr.db` at
+37 to 44 and `lidarr.db` at 81, with their `config.xml`. An older level is refused; a newer one
 is imported with a warning, its unknown columns ignored. The
 original's data is never changed, and its folder can be mounted read-only
 (a `-wal` or `-journal` left by an original not stopped cleanly is then

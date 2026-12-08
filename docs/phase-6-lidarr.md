@@ -734,3 +734,79 @@ body that says why; one branch per milestone (`lidarr/...`, above);
 `docs/DESIGN.md` kept current, a decisions section per milestone, the open
 questions last; the status table appended here;
 `docs/originals-comparison.md` with Lidarr's table from 6a.
+
+## Status of 6a, December 2026
+
+Branch `lidarr/phase-6a-read-only`. Recorded and replayed on the
+maintainer's Lidarr 3.1.6.5079 installation (migration 81), anonymised by
+`scripts/arr-anonymize.py --app lidarr` and trimmed with
+`--keep-artists`. The trimmed copy is in the tree: 9 artists, 36 albums,
+3,199 tracks, 311 files and 120 history rows. The whole anonymised copy
+stays under `.cache`: 96 artists, 1,520 albums, 251,915 tracks and 4,726
+files.
+
+| Exit criterion | Status |
+|----------------|--------|
+| `make ui && make check` green | Yes. It fetches four UIs. The Sonarr, Radarr and Prowlarr replays are unchanged: none of their goldens was re-recorded. |
+| The Lidarr UI browses artists, albums, tracks, calendar, activity, wanted, every settings page and the system pages on 8686, with the three other personalities in one process | Yes. `make ui-smoke` (Playwright, headless Chromium) ran against the release binary with the four personalities in one process, on their fixtures. It opened 31 Lidarr pages, 30 of Sonarr's, 31 of Radarr's and 19 of Prowlarr's: no console error, no failed request, no page left loading. The smoke test listens on free ports. 8686 is the personality's default (`Personality::Lidarr`), used by the measurements above. |
+| The read goldens replay | 123 of 124 (`tests/contract_lidarr.rs`). They were recorded from the original through the mock. `command` is pending until 6b, which brings the command runtime. `health` is not recorded yet: its checks come with that runtime. |
+| Four personalities' idle memory is measured | Yes. The four in one process take 74 MiB, against 68 for the other three and 30 for Lidarr alone. The original Lidarr takes 274 MiB on the same fixture (`docs/originals-comparison.md`, section "Lidarr"). |
+
+What 6a delivered against its five points:
+
+1. **The personality.** Lidarr has its own arm in each `match`, in its
+   own commit. DESIGN.md section 4 covers it.
+2. **Oracle and fixture.**
+   - `upstream/lidarr.pin` and `scripts/lidarr-fixture.sh`, whose `shell`
+     goes through the mock too.
+   - `make ui-lidarr`, `make golden-lidarr` and `make lidarr`.
+   - `confine-to-mock.py --app lidarr`.
+   - The Lidarr hosts are refused by the mock. The answers of
+     `lidarr.servarr.com` under `tests/fixtures/metadata/` are hand-made:
+     no session of 6a may reach the host.
+   - The anonymiser by allowlist, its refusal kept, with its tests and a
+     made-up library to test it on.
+   - `scale-fixture.py` grows the Lidarr fixture.
+   - Read from the backup, for later milestones:
+     - The track files are mp3 (2,695), flac (1,904), wma (91), wv (19)
+       and m4a (17). WMA needs a reader in 6c (decision 3).
+     - The `Config` table has no `MetadataSource` row, so the official
+       server is used (decision 4).
+     - The backup has no plugins.
+3. **Plumbing.**
+   - The migration set and the router.
+   - The recorded schemas and strings, and the embedded UI.
+   - The `PUT` resources, and RFC 9110 problem documents.
+   - The importer and the defaults of a blank start, recorded from the
+     original.
+   - The replay, CI caching the fourth tarball, and the image exposing
+     8686.
+4. **Importer** (`unarr_import::lidarr`):
+   - It accepts migration 81 only. Older is refused; newer is imported
+     with a warning.
+   - It copies each music table with one `INSERT … SELECT` from the
+     attached original, read-only.
+   - A legacy table it does not find is logged.
+   - The fixture imports in about 15 ms. The whole backup imports in 2.3
+     to 2.7 s, with a 30 MiB peak.
+5. **Read endpoints.** All of the list. These deviations are deliberate:
+   - No command runtime: `command` and `health` answer empty, and nothing
+     runs in the background.
+   - An unknown sort key falls back to the list's default, where the
+     original answers a 500.
+   - A track file's `audioTags` are the defaults of a file that cannot be
+     read. The tag readers are 6c's.
+
+DESIGN.md section 28 records the decisions. One change is shared with the
+other personalities: a provider setting the database lacks keeps the
+schema's value in `schemas.rs` (`render_fields`). Their replays are
+unchanged.
+
+Left to the later milestones:
+
+- the command runtime and `health` (6b);
+- the metadata server, AcoustID and the tag readers (6c);
+- a `compare-originals` that runs Lidarr, with the scaled library.
+
+The user-agent topic is on hold. The fourth pin follows the rule of
+DESIGN.md section 7 as it stands, and nothing about it was decided.

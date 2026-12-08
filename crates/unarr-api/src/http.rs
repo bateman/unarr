@@ -153,12 +153,10 @@ async fn framework_answer(response: Response, personality: Personality, command:
             json!({"": ["A non-empty request body is required."]}),
         ),
         // Radarr 7 and Prowlarr 3 run on .NET 10.
-        Personality::Radarr | Personality::Prowlarr => {
+        Personality::Radarr | Personality::Prowlarr | Personality::Lidarr => {
             (crate::error::BAD_REQUEST_TYPE_RFC9110, json!({"$": [detail]}))
         }
-        Personality::Sonarr | Personality::Lidarr => {
-            (crate::error::BAD_REQUEST_TYPE_RFC7231, json!({"$": [detail]}))
-        }
+        Personality::Sonarr => (crate::error::BAD_REQUEST_TYPE_RFC7231, json!({"$": [detail]})),
     };
     // `POST /command` reads its body itself and says plain JSON.
     let content_type = if command {
@@ -1188,8 +1186,8 @@ mod tests {
             http_date("2024-02-29T10:05:09+02:00"),
             "Thu, 29 Feb 2024 08:05:09 GMT"
         );
-        for personality in [Personality::Sonarr, Personality::Radarr] {
-            let pinned = unarr_core::pin::of(personality).unwrap().build_time;
+        for personality in [Personality::Sonarr, Personality::Radarr, Personality::Lidarr] {
+            let pinned = unarr_core::pin::of(personality).build_time;
             assert_eq!(build_date(personality), http_date(pinned).as_str());
             assert!(!http_date(pinned).is_empty(), "{pinned}");
         }

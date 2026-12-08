@@ -1,0 +1,19 @@
+{
+  "body": {
+    "errors": {
+      "mbId": [
+        "The value 'zzz' is not valid."
+      ]
+    },
+    "status": 400,
+    "title": "One or more validation errors occurred.",
+    "traceId": "00-ea5fcbe431305a542a305b53355e4cff-e3af059f1cf59c42-00",
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1"
+  },
+  "recordedAt": "2026-12-08T11:24:03Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/artist?mbId=zzz"
+  },
+  "status": 400
+}

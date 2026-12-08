@@ -1,0 +1,140 @@
+{
+  "body": [
+    {
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Genre(s)",
+          "name": "value",
+          "order": 0,
+          "privacy": "normal",
+          "type": "tag"
+        }
+      ],
+      "implementation": "GenreSpecification",
+      "implementationName": "Genre",
+      "negate": false,
+      "required": false
+    },
+    {
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Metadata Profile",
+          "name": "value",
+          "order": 0,
+          "privacy": "normal",
+          "type": "metadataProfile",
+          "value": 0
+        }
+      ],
+      "implementation": "MetadataProfileSpecification",
+      "implementationName": "Metadata Profile",
+      "negate": false,
+      "required": false
+    },
+    {
+      "fields": [],
+      "implementation": "MonitoredSpecification",
+      "implementationName": "Monitored",
+      "negate": false,
+      "required": false
+    },
+    {
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Quality Profile",
+          "name": "value",
+          "order": 0,
+          "privacy": "normal",
+          "type": "qualityProfile",
+          "value": 0
+        }
+      ],
+      "implementation": "QualityProfileSpecification",
+      "implementationName": "Quality Profile",
+      "negate": false,
+      "required": false
+    },
+    {
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Root Folder",
+          "name": "value",
+          "order": 0,
+          "privacy": "normal",
+          "type": "rootFolder"
+        }
+      ],
+      "implementation": "RootFolderSpecification",
+      "implementationName": "Root Folder",
+      "negate": false,
+      "required": false
+    },
+    {
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Status",
+          "name": "status",
+          "order": 0,
+          "privacy": "normal",
+          "selectOptions": [
+            {
+              "name": "Deleted",
+              "order": -1,
+              "value": -1
+            },
+            {
+              "name": "Continuing",
+              "order": 0,
+              "value": 0
+            },
+            {
+              "name": "Ended",
+              "order": 1,
+              "value": 1
+            }
+          ],
+          "type": "select",
+          "value": 0
+        }
+      ],
+      "implementation": "StatusSpecification",
+      "implementationName": "Status",
+      "negate": false,
+      "required": false
+    },
+    {
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Tag",
+          "name": "value",
+          "order": 0,
+          "privacy": "normal",
+          "type": "artistTag",
+          "value": 0
+        }
+      ],
+      "implementation": "TagSpecification",
+      "implementationName": "Tag",
+      "negate": false,
+      "required": false
+    }
+  ],
+  "recordedAt": "2026-12-08T11:24:05Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/autotagging/schema"
+  },
+  "status": 200
+}

@@ -1,0 +1,45 @@
+{
+  "body": [
+    {
+      "artistName": "Pearl Jam - DEEP: Ten",
+      "foreignId": "efa7171d-7c07-40bc-bb2c-5fca971d5ffb",
+      "id": 1
+    },
+    {
+      "artistName": "Pearl Jam - DEEP: No Code",
+      "foreignId": "1fbb070f-5208-40d9-b62b-b2f510110eb0",
+      "id": 2
+    },
+    {
+      "artistName": "Pearl Jam - DEEP: Vs.",
+      "foreignId": "b20af258-8e2e-4fd2-98eb-1ddf20a3aab0",
+      "id": 3
+    },
+    {
+      "artistName": "Pearl Jam - DEEP: 2003",
+      "foreignId": "e8aa501f-ee93-486f-ba9d-a179bc04514c",
+      "id": 4
+    },
+    {
+      "artistName": "Pearl Jam - DEEP: Vote",
+      "foreignId": "5d9ddb31-73ba-4e2c-b41f-5528bb7d2e2b",
+      "id": 5
+    },
+    {
+      "artistName": "Pearl Jam - DEEP: 2000",
+      "foreignId": "080ef021-200e-460c-b626-d79cda9c45c1",
+      "id": 6
+    },
+    {
+      "artistName": "The Black Keys - Peaches!",
+      "foreignId": "08921ee0-c9f0-4435-adad-89c9ae25be9a",
+      "id": 7
+    }
+  ],
+  "recordedAt": "2026-12-08T11:24:05Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/importlistexclusion"
+  },
+  "status": 200
+}

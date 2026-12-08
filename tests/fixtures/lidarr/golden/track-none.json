@@ -1,0 +1,12 @@
+{
+  "body": {
+    "content": "One of artistId, albumId, albumReleaseId or trackIds must be provided",
+    "message": "BadRequest: One of artistId, albumId, albumReleaseId or trackIds must be provided"
+  },
+  "recordedAt": "2026-12-08T11:24:03Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/track"
+  },
+  "status": 400
+}

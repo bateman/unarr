@@ -1,0 +1,131 @@
+[
+ {
+  "configContract": "XbmcMetadataSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "helpText": "artist.nfo",
+    "isFloat": false,
+    "label": "Artist Metadata",
+    "name": "artistMetadata",
+    "order": 0,
+    "privacy": "normal",
+    "section": "metadata",
+    "type": "checkbox",
+    "value": true
+   },
+   {
+    "advanced": false,
+    "helpText": "album.nfo",
+    "isFloat": false,
+    "label": "Album Metadata",
+    "name": "albumMetadata",
+    "order": 1,
+    "privacy": "normal",
+    "section": "metadata",
+    "type": "checkbox",
+    "value": true
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Artist Images",
+    "name": "artistImages",
+    "order": 2,
+    "privacy": "normal",
+    "section": "image",
+    "type": "checkbox",
+    "value": true
+   },
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Album Images",
+    "name": "albumImages",
+    "order": 3,
+    "privacy": "normal",
+    "section": "image",
+    "type": "checkbox",
+    "value": true
+   }
+  ],
+  "implementation": "XbmcMetadata",
+  "implementationName": "Kodi (XBMC) / Emby",
+  "infoLink": "https://wiki.servarr.com/lidarr/supported#xbmcmetadata",
+  "name": "",
+  "presets": [],
+  "tags": []
+ },
+ {
+  "configContract": "RoksboxMetadataSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "helpText": "Album\\filename.xml",
+    "isFloat": false,
+    "label": "Track Metadata",
+    "name": "trackMetadata",
+    "order": 0,
+    "privacy": "normal",
+    "section": "metadata",
+    "type": "checkbox",
+    "value": true
+   },
+   {
+    "advanced": false,
+    "helpText": "Artist Title.jpg",
+    "isFloat": false,
+    "label": "Artist Images",
+    "name": "artistImages",
+    "order": 1,
+    "privacy": "normal",
+    "section": "image",
+    "type": "checkbox",
+    "value": true
+   },
+   {
+    "advanced": false,
+    "helpText": "Album Title.jpg",
+    "isFloat": false,
+    "label": "Album Images",
+    "name": "albumImages",
+    "order": 2,
+    "privacy": "normal",
+    "section": "image",
+    "type": "checkbox",
+    "value": true
+   }
+  ],
+  "implementation": "RoksboxMetadata",
+  "implementationName": "Roksbox",
+  "infoLink": "https://wiki.servarr.com/lidarr/supported#roksboxmetadata",
+  "name": "",
+  "presets": [],
+  "tags": []
+ },
+ {
+  "configContract": "WdtvMetadataSettings",
+  "enable": false,
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Track Metadata",
+    "name": "trackMetadata",
+    "order": 0,
+    "privacy": "normal",
+    "section": "metadata",
+    "type": "checkbox",
+    "value": true
+   }
+  ],
+  "implementation": "WdtvMetadata",
+  "implementationName": "WDTV",
+  "infoLink": "https://wiki.servarr.com/lidarr/supported#wdtvmetadata",
+  "name": "",
+  "presets": [],
+  "tags": []
+ }
+]

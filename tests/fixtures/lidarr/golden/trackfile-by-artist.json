@@ -1,0 +1,320 @@
+{
+  "body": [
+    {
+      "albumId": 56,
+      "artistId": 16,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:59Z",
+      "id": 207,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "319 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Course of Nature/Superkala (2002)/Course of Nature - Superkala - 01 - Wall of Shame.mp3",
+      "quality": {
+        "quality": {
+          "id": 2,
+          "name": "MP3-VBR-V0"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 20,
+      "size": 9719792
+    },
+    {
+      "albumId": 56,
+      "artistId": 16,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:00Z",
+      "id": 501,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "319 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Course of Nature/Superkala (2002)/Course of Nature - Superkala - 02 - Caught in the Sun.mp3",
+      "quality": {
+        "quality": {
+          "id": 2,
+          "name": "MP3-VBR-V0"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 20,
+      "size": 11626145
+    },
+    {
+      "albumId": 56,
+      "artistId": 16,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:01Z",
+      "id": 888,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "319 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Course of Nature/Superkala (2002)/Course of Nature - Superkala - 03 - Difference of Opinion.mp3",
+      "quality": {
+        "quality": {
+          "id": 2,
+          "name": "MP3-VBR-V0"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 20,
+      "size": 9735884
+    },
+    {
+      "albumId": 56,
+      "artistId": 16,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:02Z",
+      "id": 1230,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Course of Nature/Superkala (2002)/Course of Nature - Superkala - 04 - Someone Else to You.mp3",
+      "quality": {
+        "quality": {
+          "id": 2,
+          "name": "MP3-VBR-V0"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 20,
+      "size": 9953041
+    },
+    {
+      "albumId": 56,
+      "artistId": 16,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:04Z",
+      "id": 1630,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Course of Nature/Superkala (2002)/Course of Nature - Superkala - 05 - Remain.mp3",
+      "quality": {
+        "quality": {
+          "id": 2,
+          "name": "MP3-VBR-V0"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 20,
+      "size": 7630114
+    },
+    {
+      "albumId": 56,
+      "artistId": 16,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:04Z",
+      "id": 1882,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Course of Nature/Superkala (2002)/Course of Nature - Superkala - 06 - Gain.mp3",
+      "quality": {
+        "quality": {
+          "id": 2,
+          "name": "MP3-VBR-V0"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 20,
+      "size": 10231545
+    },
+    {
+      "albumId": 56,
+      "artistId": 16,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:06Z",
+      "id": 2176,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Course of Nature/Superkala (2002)/Course of Nature - Superkala - 07 - 1000 Times.mp3",
+      "quality": {
+        "quality": {
+          "id": 2,
+          "name": "MP3-VBR-V0"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 20,
+      "size": 11781689
+    },
+    {
+      "albumId": 56,
+      "artistId": 16,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:08Z",
+      "id": 2530,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Course of Nature/Superkala (2002)/Course of Nature - Superkala - 08 - Could I've Been.mp3",
+      "quality": {
+        "quality": {
+          "id": 2,
+          "name": "MP3-VBR-V0"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 20,
+      "size": 9764695
+    },
+    {
+      "albumId": 56,
+      "artistId": 16,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:10Z",
+      "id": 2802,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "319 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Course of Nature/Superkala (2002)/Course of Nature - Superkala - 09 - Better Part of Me.mp3",
+      "quality": {
+        "quality": {
+          "id": 2,
+          "name": "MP3-VBR-V0"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 20,
+      "size": 10472934
+    },
+    {
+      "albumId": 56,
+      "artistId": 16,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:12Z",
+      "id": 3134,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "319 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Course of Nature/Superkala (2002)/Course of Nature - Superkala - 10 - After the Fall.mp3",
+      "quality": {
+        "quality": {
+          "id": 2,
+          "name": "MP3-VBR-V0"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 20,
+      "size": 9475711
+    }
+  ],
+  "recordedAt": "2026-12-08T11:24:03Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/trackfile?artistId=16"
+  },
+  "status": 200
+}

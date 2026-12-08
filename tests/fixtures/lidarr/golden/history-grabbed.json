@@ -1,0 +1,441 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 10,
+    "records": [
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "0",
+          "ageHours": "1.8986631002777778",
+          "ageMinutes": "113.91978688333333",
+          "customFormatScore": "0",
+          "downloadClient": "Download client",
+          "downloadForced": "False",
+          "downloadUrl": "http://indexer.invalid/3cd07c753cc1",
+          "guid": "82d32385c38268859e34e5f267482ab8e8a5784efe4dce01d7fc0b4c6bfde38782d3",
+          "indexer": "Indexer",
+          "indexerFlags": "0",
+          "nzbInfoUrl": "http://indexer.invalid/c802a3976f58",
+          "protocol": "UsenetDownloadProtocol",
+          "publishedDate": "2026-11-05T16:13:30Z",
+          "releaseGroup": "AUD",
+          "releaseSource": "Rss",
+          "size": "275947386"
+        },
+        "date": "2026-11-05T18:07:25Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "grabbed",
+        "id": 624,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Royal Blood-Dead Company-16BIT-WEB-FLAC-2026-ENViED-AUD",
+        "trackId": 0
+      },
+      {
+        "albumId": 1816,
+        "artistId": 96,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "938",
+          "ageHours": "22533.444009445473",
+          "ageMinutes": "1352006.6405669968",
+          "customFormatScore": "0",
+          "downloadClient": "Download client",
+          "downloadForced": "False",
+          "downloadUrl": "http://indexer.invalid/c4569763ecdb",
+          "guid": "8537e37eee5858576d13cab2bd02458b70d2e65ffcb3d7854504a7ebd351f6718537e37ee",
+          "indexer": "Indexer",
+          "indexerFlags": "0",
+          "nzbInfoUrl": "http://indexer.invalid/b81047b0d219",
+          "protocol": "1",
+          "publishedDate": "2024-03-23T20:21:48Z",
+          "releaseGroup": "OBZEN",
+          "releaseSource": "UserInvokedSearch",
+          "size": "992111000"
+        },
+        "date": "2026-10-18T17:48:26Z",
+        "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+        "eventType": "grabbed",
+        "id": 315,
+        "quality": {
+          "quality": {
+            "id": 21,
+            "name": "FLAC 24bit"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "FONTAINES D.C.-Dogrel-24BIT-96KHZ-WEB-FLAC-2019-OBZEN",
+        "trackId": 0
+      },
+      {
+        "albumId": 1820,
+        "artistId": 96,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "0",
+          "ageHours": "16.800522650944444",
+          "ageMinutes": "1008.03135935",
+          "customFormatScore": "0",
+          "downloadClient": "Download client",
+          "downloadForced": "False",
+          "downloadUrl": "http://indexer.invalid/4e53481eea66",
+          "guid": "4ee002b4abad09ea487d038a09fe4757f1bad5d4224f767a41bad1e04dc6c1084ee002b4abad09ea487d038a09fe4757f1bad5d4224f767a41bad1e04dc6c1084ee002b4abad09ea487d038a09fe4757f1bad5d4224f767a41bad1e04dc6c1084ee002b4abad09ea487d038a09fe4757f1bad5d4224f767a41bad1e04dc6c108",
+          "indexer": "Indexer",
+          "indexerFlags": "Freeleech",
+          "nzbInfoUrl": "http://indexer.invalid/af15e273efbf",
+          "protocol": "2",
+          "publishedDate": "2026-10-16T02:33:55Z",
+          "releaseGroup": null,
+          "releaseSource": "UserInvokedSearch",
+          "size": "943057797",
+          "torrentInfoHash": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6"
+        },
+        "date": "2026-10-16T19:21:56Z",
+        "downloadId": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6",
+        "eventType": "grabbed",
+        "id": 302,
+        "quality": {
+          "quality": {
+            "id": 21,
+            "name": "FLAC 24bit"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "FONTAINES D.C. - Dopamine Chamber (2026 Alternative and indie) [FLAC 24-96]",
+        "trackId": 0
+      },
+      {
+        "albumId": 1607,
+        "artistId": 51,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "0",
+          "ageHours": "7.968310675972222",
+          "ageMinutes": "478.09864101833335",
+          "customFormatScore": "0",
+          "downloadClient": "Download client",
+          "downloadForced": "False",
+          "downloadUrl": "http://indexer.invalid/9a5c57cc4874",
+          "guid": "dedfb84f71caa8a7c32b9cc1a6622d6ff09768701dc29d6f6bc0f345663fc",
+          "indexer": "Indexer",
+          "indexerFlags": "Freeleech",
+          "nzbInfoUrl": "http://indexer.invalid/76053633e7bf",
+          "protocol": "2",
+          "publishedDate": "2026-10-01T21:41:00Z",
+          "releaseGroup": null,
+          "releaseSource": "Rss",
+          "size": "907154554",
+          "torrentInfoHash": "922d324324be91f020aea12d82606531b8a7df2a"
+        },
+        "date": "2026-10-02T05:39:05Z",
+        "downloadId": "922d324324be91f020aea12d82606531b8a7df2a",
+        "eventType": "grabbed",
+        "id": 178,
+        "quality": {
+          "quality": {
+            "id": 21,
+            "name": "FLAC 24bit"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Nothing But Thieves - Stray Dogs (2026 Alternative and indie) [FLAC 24-96]",
+        "trackId": 0
+      },
+      {
+        "albumId": 1819,
+        "artistId": 96,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "755",
+          "ageHours": "18124.158982747445",
+          "ageMinutes": "1087449.5389649684",
+          "customFormatScore": "0",
+          "downloadClient": "Download client",
+          "downloadForced": "False",
+          "downloadUrl": "http://indexer.invalid/fcbb2e45e43e",
+          "guid": "54472a0ac2f99c529e1ae06d50efc25c12d41e3c25af4a2035045f34271ac8bb5447",
+          "indexer": "Indexer",
+          "indexerFlags": "0",
+          "nzbInfoUrl": "http://indexer.invalid/7265c70d6f62",
+          "protocol": "1",
+          "publishedDate": "2024-08-22T14:57:56Z",
+          "releaseGroup": "OBZEN",
+          "releaseSource": "UserInvokedSearch",
+          "size": "502688339"
+        },
+        "date": "2026-09-16T19:07:28Z",
+        "downloadId": "7b16402cf99fa18baad984c02f410d74",
+        "eventType": "grabbed",
+        "id": 165,
+        "quality": {
+          "quality": {
+            "id": 21,
+            "name": "FLAC 24bit"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "FONTAINES D.C.-Romance-24BIT-44KHZ-WEB-FLAC-2024-OBZEN",
+        "trackId": 0
+      },
+      {
+        "albumId": 1817,
+        "artistId": 96,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "906",
+          "ageHours": "21766.861471755637",
+          "ageMinutes": "1306011.68830545",
+          "customFormatScore": "0",
+          "downloadClient": "Download client",
+          "downloadForced": "False",
+          "downloadUrl": "http://indexer.invalid/1f7eaf74b945",
+          "guid": "6f646cce5e2c4bb7514b0db92fbf91a7716e9df0ae19c83ec14b0ca59e9d4bc86f646cce5",
+          "indexer": "Indexer",
+          "indexerFlags": "0",
+          "nzbInfoUrl": "http://indexer.invalid/6a2234b498e7",
+          "protocol": "1",
+          "publishedDate": "2024-03-23T20:11:56Z",
+          "releaseGroup": "OBZEN",
+          "releaseSource": "UserInvokedSearch",
+          "size": "1113644000"
+        },
+        "date": "2026-09-16T19:03:37Z",
+        "downloadId": "d12860eb9ab8266238490662515f01b2",
+        "eventType": "grabbed",
+        "id": 141,
+        "quality": {
+          "quality": {
+            "id": 21,
+            "name": "FLAC 24bit"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "FONTAINES D.C.-A Heros Death-24BIT-96KHZ-WEB-FLAC-2020-OBZEN",
+        "trackId": 0
+      },
+      {
+        "albumId": 1818,
+        "artistId": 96,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "1609",
+          "ageHours": "38625.79810745311",
+          "ageMinutes": "2317547.8864473035",
+          "customFormatScore": "0",
+          "downloadClient": "Download client",
+          "downloadForced": "False",
+          "downloadUrl": "http://indexer.invalid/c4cf1daf1f3b",
+          "guid": "ddf4a34dd7f3abc5dffebf6d7ec95916a23475c6aed9af336dace0329c3baa5cddf4a34dd",
+          "indexer": "Indexer",
+          "indexerFlags": "0",
+          "nzbInfoUrl": "http://indexer.invalid/fc6e53deda1e",
+          "protocol": "1",
+          "publishedDate": "2022-04-21T09:15:42Z",
+          "releaseGroup": "MOD",
+          "releaseSource": "UserInvokedSearch",
+          "size": "351261000"
+        },
+        "date": "2026-09-16T19:03:35Z",
+        "downloadId": "212fe87fdd80a589c4213f4faab991d2",
+        "eventType": "grabbed",
+        "id": 140,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Fontaines D.C.-Skinty Fia-CD-FLAC-2022-MOD",
+        "trackId": 0
+      },
+      {
+        "albumId": 659,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "0",
+          "ageHours": "0.03427958827777778",
+          "ageMinutes": "2.0567754333333332",
+          "customFormatScore": "0",
+          "downloadClient": "Download client",
+          "downloadForced": "False",
+          "downloadUrl": "magnet:?xt=urn:btih:cd155cc18f22fd5a94e9718c9d963459c824ecf3",
+          "guid": "9a5c13d99592d8566c055501a2e449c68e6",
+          "indexer": "Indexer",
+          "indexerFlags": "0",
+          "nzbInfoUrl": null,
+          "protocol": "2",
+          "publishedDate": "2026-06-15T08:29:32Z",
+          "releaseGroup": null,
+          "releaseSource": "InteractiveSearch",
+          "size": "45854068",
+          "torrentInfoHash": "041bffa83a8febfeafdc30faf8c99206"
+        },
+        "date": "2026-06-15T08:31:35Z",
+        "downloadId": "c9fd7f3478537794fe7c0bbae4c506acc9294e15",
+        "eventType": "grabbed",
+        "id": 113,
+        "quality": {
+          "quality": {
+            "id": 0,
+            "name": "Unknown"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "Royal Blood - Back To The Water Below (Bonus Edition) (2023) Hi Res - [MP3].zip",
+        "trackId": 0
+      },
+      {
+        "albumId": 659,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "0",
+          "ageHours": "0.0084685975",
+          "ageMinutes": "0.5081163283333333",
+          "customFormatScore": "0",
+          "downloadClient": "Download client",
+          "downloadForced": "False",
+          "downloadUrl": "magnet:?xt=urn:btih:7d0e02a1dfee78a97bf43c90960496603dc271df",
+          "guid": "fa2f3e47298c29349f078f0a5c9c446bafd",
+          "indexer": "Indexer",
+          "indexerFlags": "0",
+          "nzbInfoUrl": null,
+          "protocol": "2",
+          "publishedDate": "2026-06-15T08:29:32Z",
+          "releaseGroup": null,
+          "releaseSource": "InteractiveSearch",
+          "size": "78190293",
+          "torrentInfoHash": "4c78dd6be712eb3f15e11980aaf6d1d1"
+        },
+        "date": "2026-06-15T08:30:02Z",
+        "downloadId": "2b9a1611a84c6ce3c1efec8919b89c63880ca6dc",
+        "eventType": "grabbed",
+        "id": 112,
+        "quality": {
+          "quality": {
+            "id": 0,
+            "name": "Unknown"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "Royal_Blood_-_Back_To_The_Water_Below_(2023)BY_MAN.rar",
+        "trackId": 0
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "92",
+          "ageHours": "2222.4652003793058",
+          "ageMinutes": "133347.91202319833",
+          "customFormatScore": "0",
+          "downloadClient": "Download client",
+          "downloadForced": "False",
+          "downloadUrl": "http://indexer.invalid/d39f35e2d354",
+          "guid": "2202d40edfb38e47a71edf56ddc09c4ec5038a72611dc2fd960b15704b590faa2202d40ed",
+          "indexer": "Indexer",
+          "indexerFlags": "0",
+          "nzbInfoUrl": "http://indexer.invalid/05b3479c4db1",
+          "protocol": "1",
+          "publishedDate": "2026-01-09T18:44:40Z",
+          "releaseGroup": "BLOOM",
+          "releaseSource": "Search",
+          "size": "528798000"
+        },
+        "date": "2026-04-12T09:12:34Z",
+        "downloadId": "e2606a245b8c2a19e702cb324800ced5",
+        "eventType": "grabbed",
+        "id": 47,
+        "quality": {
+          "quality": {
+            "id": 21,
+            "name": "FLAC 24bit"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Franz.Ferdinand-Some.Remixes.of.Hooked.2025.WEB.FLAC.24bit-44.1kHz.Ep-BLOOM",
+        "trackId": 0
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 10
+  },
+  "recordedAt": "2026-12-08T11:24:04Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history?eventType=1"
+  },
+  "status": 200
+}

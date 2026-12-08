@@ -1,0 +1,200 @@
+{
+  "body": [
+    {
+      "absoluteTrackNumber": 1,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 242333,
+      "explicit": false,
+      "foreignRecordingId": "4dfa590c-f2c0-4cca-aa12-efd063c53379",
+      "foreignTrackId": "682b8451-3623-3d31-961f-19bef3be925d",
+      "hasFile": true,
+      "id": 9426,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Wall of Shame",
+      "trackFileId": 207,
+      "trackNumber": "1"
+    },
+    {
+      "absoluteTrackNumber": 2,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 290000,
+      "explicit": false,
+      "foreignRecordingId": "0ebb01b7-bbe0-49da-88a3-4cb920de98fb",
+      "foreignTrackId": "bff802eb-a80e-3e52-9e15-958db12fd2e9",
+      "hasFile": true,
+      "id": 9427,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Caught in the Sun",
+      "trackFileId": 501,
+      "trackNumber": "2"
+    },
+    {
+      "absoluteTrackNumber": 3,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 242760,
+      "explicit": false,
+      "foreignRecordingId": "3847efac-4411-44f4-b3dd-ca4b45e85c9a",
+      "foreignTrackId": "75e5d29e-2ce0-383e-8fb8-e2060ef1172f",
+      "hasFile": true,
+      "id": 9428,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Difference of Opinion",
+      "trackFileId": 888,
+      "trackNumber": "3"
+    },
+    {
+      "absoluteTrackNumber": 4,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 247973,
+      "explicit": false,
+      "foreignRecordingId": "3ec9a427-b1ad-45cc-8570-8355ec2c1e4c",
+      "foreignTrackId": "b25ff9c7-ef2c-3261-af61-0790058212db",
+      "hasFile": true,
+      "id": 9429,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Someone Else to You",
+      "trackFileId": 1230,
+      "trackNumber": "4"
+    },
+    {
+      "absoluteTrackNumber": 5,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 189866,
+      "explicit": false,
+      "foreignRecordingId": "aa15c498-0860-47af-9c21-9df66d14392e",
+      "foreignTrackId": "bc3f66da-f77a-3a16-ac0b-8a9972ad175d",
+      "hasFile": true,
+      "id": 9430,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Remain",
+      "trackFileId": 1630,
+      "trackNumber": "5"
+    },
+    {
+      "absoluteTrackNumber": 6,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 255066,
+      "explicit": false,
+      "foreignRecordingId": "98d4d4f7-7fbf-4277-8259-b7d9418933f9",
+      "foreignTrackId": "bff52b22-164c-3567-9a61-2b82680e3152",
+      "hasFile": true,
+      "id": 9431,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Gain",
+      "trackFileId": 1882,
+      "trackNumber": "6"
+    },
+    {
+      "absoluteTrackNumber": 7,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 293826,
+      "explicit": false,
+      "foreignRecordingId": "37af70f4-ce66-4553-87d9-6c581276b68c",
+      "foreignTrackId": "c74c95a3-bba5-34ac-b97b-fa1c2a3b1d3b",
+      "hasFile": true,
+      "id": 9432,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "1000 Times",
+      "trackFileId": 2176,
+      "trackNumber": "7"
+    },
+    {
+      "absoluteTrackNumber": 8,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 243266,
+      "explicit": false,
+      "foreignRecordingId": "44b809e8-f037-4917-86fe-4c520aff74fe",
+      "foreignTrackId": "ea8213cd-2120-31bc-997c-a9ad6c3e9768",
+      "hasFile": true,
+      "id": 9433,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Could I've Been",
+      "trackFileId": 2530,
+      "trackNumber": "8"
+    },
+    {
+      "absoluteTrackNumber": 9,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 261373,
+      "explicit": false,
+      "foreignRecordingId": "67c21e9f-044b-477c-9282-032bae9d1431",
+      "foreignTrackId": "ff55e4f7-0c5f-39f7-af2b-f1ec57a5ea12",
+      "hasFile": true,
+      "id": 9434,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Better Part of Me",
+      "trackFileId": 2802,
+      "trackNumber": "9"
+    },
+    {
+      "absoluteTrackNumber": 10,
+      "albumId": 56,
+      "artistId": 16,
+      "duration": 236160,
+      "explicit": false,
+      "foreignRecordingId": "a94e3cd2-49a6-4277-b877-5f0b033e81a5",
+      "foreignTrackId": "ab37bc33-790f-3318-9b21-aff9ce2f46ab",
+      "hasFile": true,
+      "id": 9435,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "After the Fall",
+      "trackFileId": 3134,
+      "trackNumber": "10"
+    }
+  ],
+  "recordedAt": "2026-12-08T11:24:03Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/track?albumId=56"
+  },
+  "status": 200
+}
