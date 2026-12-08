@@ -22,7 +22,7 @@ fn marks(n: usize) -> String {
 }
 
 /// What the metadata server knows about an artist.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct ArtistMetadata {
     pub id: i64,
     pub foreign_artist_id: String,
@@ -63,7 +63,7 @@ const METADATA_COLUMNS: &str =
     m.status, m.images, m.links, m.genres, m.ratings, m.members";
 
 /// An artist of the library, with its metadata.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Artist {
     pub id: i64,
     pub clean_name: String,
@@ -172,7 +172,7 @@ pub fn get_metadata(conn: &Connection, id: i64) -> anyhow::Result<Option<ArtistM
 
 /// An album, with the id of the artist it is credited to (0 when the
 /// artist is not in the library).
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Album {
     pub id: i64,
     pub foreign_album_id: String,

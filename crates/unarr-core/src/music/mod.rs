@@ -2,6 +2,12 @@
 //! releases and media, tracks and track files (docs/phase-6-lidarr.md). The
 //! twin of [`crate::tv`] and [`crate::movies`], three levels deep.
 
+pub mod commands;
+pub mod decision;
 pub mod defaults;
+pub mod downloads;
+pub mod parser;
 pub mod quality;
+pub mod request;
+pub mod search;
 pub mod store;

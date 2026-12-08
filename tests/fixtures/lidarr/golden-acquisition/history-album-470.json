@@ -1,0 +1,95 @@
+{
+  "body": [
+    {
+      "albumId": 470,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "age": "7",
+        "ageHours": "177.64054025811112",
+        "ageMinutes": "10658.43241569",
+        "customFormatScore": "0",
+        "downloadClient": "qBittorrent",
+        "downloadForced": "False",
+        "downloadUrl": "http://127.0.0.1:18989/music/torznab/download/9e1a331d73e48b9109ea334d5cf0b7b6.torrent",
+        "guid": "28_http://127.0.0.1:18989/music/torznab/details/9e1a331d73e48b9109ea334d5cf0b7b6",
+        "indexer": "Mock Torznab (music)",
+        "indexerFlags": "0",
+        "nzbInfoUrl": "http://127.0.0.1:18989/music/torznab/details/9e1a331d73e48b9109ea334d5cf0b7b6",
+        "protocol": "TorrentDownloadProtocol",
+        "publishedDate": "2026-12-01T09:30:00Z",
+        "releaseGroup": null,
+        "releaseSource": "InteractiveSearch",
+        "size": "948961280",
+        "torrentInfoHash": "6d78e336f26775350625b118cfa5eee3b60c88c9"
+      },
+      "date": "2026-12-08T19:08:25Z",
+      "downloadId": "D3C9951E04F7527A2ED3AD08D1A22863915AD489",
+      "eventType": "grabbed",
+      "id": 757,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Franz Ferdinand - Tonight: Franz Ferdinand (2009) [FLAC 24bit]",
+      "trackId": 0
+    },
+    {
+      "albumId": 470,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "age": "7",
+        "ageHours": "190.97331798241666",
+        "ageMinutes": "11458.399079206667",
+        "customFormatScore": "0",
+        "downloadClient": "NZBGet",
+        "downloadForced": "False",
+        "downloadUrl": "http://127.0.0.1:18989/music/newznab/download/2cfbab7c9a3c9b7c11598e3fff4a18eb.nzb",
+        "guid": "27_http://127.0.0.1:18989/music/newznab/details/2cfbab7c9a3c9b7c11598e3fff4a18eb",
+        "indexer": "Mock Newznab (music)",
+        "indexerFlags": "0",
+        "nzbInfoUrl": "http://127.0.0.1:18989/music/newznab/details/2cfbab7c9a3c9b7c11598e3fff4a18eb",
+        "protocol": "UsenetDownloadProtocol",
+        "publishedDate": "2026-11-30T20:10:00Z",
+        "releaseGroup": "FLAC",
+        "releaseSource": "InteractiveSearch",
+        "size": "369098752"
+      },
+      "date": "2026-12-08T19:08:23Z",
+      "downloadId": "d86d164ffced4afbbb007974ea7f006e",
+      "eventType": "grabbed",
+      "id": 756,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Franz Ferdinand - Tonight Franz Ferdinand (2009) [FLAC]",
+      "trackId": 0
+    }
+  ],
+  "recordedAt": "2026-12-08T19:08:40Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history/artist?artistId=27&albumId=470"
+  },
+  "status": 200
+}

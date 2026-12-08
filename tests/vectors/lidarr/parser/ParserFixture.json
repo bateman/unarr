@@ -1,0 +1,567 @@
+{
+ "source": "src/NzbDrone.Core.Test/ParserTests/ParserFixture.cs",
+ "methods": {
+  "should_parse_artist_name": {
+   "params": [
+    "postTitle",
+    "title"
+   ],
+   "cases": [
+    [
+     "Bad Format",
+     "badformat"
+    ]
+   ]
+  },
+  "should_remove_common_tags_from_album_title": {
+   "params": [
+    "title",
+    "correct"
+   ],
+   "cases": [
+    [
+     "Songs of Experience (Deluxe Edition)",
+     "Songs of Experience"
+    ],
+    [
+     "Songs of Experience (iTunes Deluxe Edition)",
+     "Songs of Experience"
+    ],
+    [
+     "Songs of Experience [Super Special Edition]",
+     "Songs of Experience"
+    ],
+    [
+     "Mr. Bad Guy [Special Edition]",
+     "Mr. Bad Guy"
+    ],
+    [
+     "Sweet Dreams (Album)",
+     "Sweet Dreams"
+    ],
+    [
+     "Now What?! (Limited Edition)",
+     "Now What?!"
+    ],
+    [
+     "Random Album Title (Promo CD)",
+     "Random Album Title"
+    ],
+    [
+     "Hello, I Must Be Going (2016 Remastered)",
+     "Hello, I Must Be Going"
+    ],
+    [
+     "Limited Edition",
+     "Limited Edition"
+    ]
+   ]
+  },
+  "should_remove_common_tags_from_track_title": {
+   "params": [
+    "title",
+    "correct"
+   ],
+   "cases": [
+    [
+     "Songs of Experience (Deluxe Edition)",
+     "Songs of Experience"
+    ],
+    [
+     "Mr. Bad Guy [Special Edition]",
+     "Mr. Bad Guy"
+    ],
+    [
+     "Smooth Criminal (single)",
+     "Smooth Criminal"
+    ],
+    [
+     "Wie Maak Die Jol Vol (Ft. Isaac Mutant, Knoffel, Jaak Paarl & Scallywag)",
+     "Wie Maak Die Jol Vol"
+    ],
+    [
+     "Alles Schon Gesehen (Feat. Deichkind)",
+     "Alles Schon Gesehen"
+    ],
+    [
+     "Science Fiction/Double Feature",
+     "Science Fiction/Double Feature"
+    ],
+    [
+     "Dancing Feathers",
+     "Dancing Feathers"
+    ],
+    [
+     "D.J. (2017 Remaster)",
+     "D.J."
+    ],
+    [
+     "The Kiss (Skit) (Produced By Eminem)",
+     "The Kiss (Skit)"
+    ],
+    [
+     "Without Me (Produced By Eminem & Jeff Bass)",
+     "Without Me"
+    ]
+   ]
+  },
+  "should_clean_up_invalid_path_characters": {
+   "params": [
+    "postTitle"
+   ],
+   "cases": [
+    [
+     "Discovery TV - Gold Rush : 02 Road From Hell [S04].mp4"
+    ]
+   ]
+  },
+  "should_remove_request_info_from_title": {
+   "params": [
+    "postTitle",
+    "title"
+   ],
+   "cases": [
+    [
+     "[scnzbefnet][509103] Jay-Z - 4:44 (Deluxe Edition) (2017) 320",
+     "Jay-Z"
+    ]
+   ]
+  },
+  "should_parse_quality_from_extension": {
+   "params": [
+    "title"
+   ],
+   "cases": [
+    [
+     "02 Unchained.flac"
+    ],
+    [
+     "Fall Out Boy - 02 - Title.wav"
+    ]
+   ]
+  },
+  "should_parse_artist_name_and_album_title": {
+   "params": [
+    "postTitle",
+    "name",
+    "title",
+    "false"
+   ],
+   "cases": [
+    [
+     "VA - The Best 101 Love Ballads (2017) MP3 [192 kbps]",
+     "VA",
+     "The Best 101 Love Ballads"
+    ],
+    [
+     "ATCQ - The Love Movement 1998 2CD 192kbps  RIP",
+     "ATCQ",
+     "The Love Movement"
+    ],
+    [
+     "Maula - Jism 2 [2012] Mp3 - 192Kbps [Extended]- TK",
+     "Maula",
+     "Jism 2"
+    ],
+    [
+     "VA - Complete Clubland - The Ultimate Ride Of Your Lfe [2014][MP3][192 kbps]",
+     "VA",
+     "Complete Clubland - The Ultimate Ride Of Your Lfe"
+    ],
+    [
+     "Complete Clubland - The Ultimate Ride Of Your Lfe [2014][MP3](192kbps)",
+     "Complete Clubland",
+     "The Ultimate Ride Of Your Lfe"
+    ],
+    [
+     "Gary Clark Jr - Live North America 2016 (2017) MP3 192kbps",
+     "Gary Clark Jr",
+     "Live North America 2016"
+    ],
+    [
+     "Childish Gambino - Awaken, My Love Album 2016 mp3 320 Kbps",
+     "Childish Gambino",
+     "Awaken, My Love Album"
+    ],
+    [
+     "Ricardo Arjona - APNEA (Single 2014) (320 kbps)",
+     "Ricardo Arjona",
+     "APNEA"
+    ],
+    [
+     "Kehlani - SweetSexySavage (Deluxe Edition) (2017) 320",
+     "Kehlani",
+     "SweetSexySavage"
+    ],
+    [
+     "Anderson Paak - Malibu (320)(2016)",
+     "Anderson Paak",
+     "Malibu"
+    ],
+    [
+     "Caetano Veloso Discografia Completa MP3 @256",
+     "Caetano Veloso",
+     "Discography",
+     true
+    ],
+    [
+     "Little Mix - Salute [Deluxe Edition] [2013] [M4A-256]-V3nom [GLT",
+     "Little Mix",
+     "Salute"
+    ],
+    [
+     "Ricky Martin - A Quien Quiera Escuchar (2015) 256 kbps [GloDLS]",
+     "Ricky Martin",
+     "A Quien Quiera Escuchar"
+    ],
+    [
+     "Jake Bugg - Jake Bugg (Album) [2012] {MP3 256 kbps}",
+     "Jake Bugg",
+     "Jake Bugg"
+    ],
+    [
+     "Milky Chance - Sadnecessary [256 Kbps] [M4A]",
+     "Milky Chance",
+     "Sadnecessary"
+    ],
+    [
+     "Clean Bandit - New Eyes [2014] [Mp3-256]-V3nom [GLT]",
+     "Clean Bandit",
+     "New Eyes"
+    ],
+    [
+     "Armin van Buuren - A State Of Trance 810 (20.04.2017) 256 kbps",
+     "Armin van Buuren",
+     "A State Of Trance 810"
+    ],
+    [
+     "PJ Harvey - Let England Shake [mp3-256-2011][trfkad]",
+     "PJ Harvey",
+     "Let England Shake"
+    ],
+    [
+     "Kendrick Lamar - DAMN (2017) FLAC",
+     "Kendrick Lamar",
+     "DAMN"
+    ],
+    [
+     "Alicia Keys - Vault Playlist Vol. 1 (2017) [FLAC CD]",
+     "Alicia Keys",
+     "Vault Playlist Vol  1"
+    ],
+    [
+     "Gorillaz - Humanz (Deluxe) - lossless FLAC Tracks - 2017 - CDrip",
+     "Gorillaz",
+     "Humanz"
+    ],
+    [
+     "David Bowie - Blackstar (2016) [FLAC]",
+     "David Bowie",
+     "Blackstar"
+    ],
+    [
+     "The Cure - Greatest Hits (2001) FLAC Soup",
+     "The Cure",
+     "Greatest Hits"
+    ],
+    [
+     "Slowdive - Souvlaki (FLAC)",
+     "Slowdive",
+     "Souvlaki"
+    ],
+    [
+     "John Coltrane - Kulu Se Mama (1965) [EAC-FLAC]",
+     "John Coltrane",
+     "Kulu Se Mama"
+    ],
+    [
+     "The Rolling Stones - The Very Best Of '75-'94 (1995) {FLAC}",
+     "The Rolling Stones",
+     "The Very Best Of '75-'94"
+    ],
+    [
+     "Migos-No_Label_II-CD-FLAC-2014-FORSAKEN",
+     "Migos",
+     "No Label II"
+    ],
+    [
+     "A.I. - Sex & Robots [2007/MP3/V0(VBR)]",
+     "A I",
+     "Sex & Robots"
+    ],
+    [
+     "Jay-Z - 4:44 (Deluxe Edition) (2017) 320",
+     "Jay-Z",
+     "4:44"
+    ],
+    [
+     "VA - NOW Thats What I Call Music 96 (2017) [Mp3~Kbps]",
+     "VA",
+     "NOW Thats What I Call Music 96"
+    ],
+    [
+     "Queen - The Ultimate Best Of Queen(2011)[mp3]",
+     "Queen",
+     "The Ultimate Best Of Queen"
+    ],
+    [
+     "Little Mix - Salute [Deluxe Edition] [2013] [M4A-256]-V3nom [GLT]",
+     "Little Mix",
+     "Salute"
+    ],
+    [
+     "Barış Manço - Ben Bilirim [1993/FLAC/Lossless/Log]",
+     "Barış Manço",
+     "Ben Bilirim"
+    ],
+    [
+     "Imagine Dragons-Smoke And Mirrors-Deluxe Edition-2CD-FLAC-2015-JLM",
+     "Imagine Dragons",
+     "Smoke And Mirrors"
+    ],
+    [
+     "Dani_Sbert-Togheter-WEB-2017-FURY",
+     "Dani Sbert",
+     "Togheter"
+    ],
+    [
+     "New.Edition-One.Love-CD-FLAC-2017-MrFlac",
+     "New Edition",
+     "One Love"
+    ],
+    [
+     "David_Gray-The_Best_of_David_Gray-(Deluxe_Edition)-2CD-2016-MTD",
+     "David Gray",
+     "The Best of David Gray"
+    ],
+    [
+     "Shinedown-Us and Them-NMR-2005-NMR",
+     "Shinedown",
+     "Us and Them"
+    ],
+    [
+     "Led Zeppelin - Studio Discography 1969-1982 (10 albums)(flac)",
+     "Led Zeppelin",
+     "Discography",
+     true
+    ],
+    [
+     "Minor Threat - Complete Discography [1989] [Anthology]",
+     "Minor Threat",
+     "Discography",
+     true
+    ],
+    [
+     "Captain-Discography_1998_-_2001-CD-FLAC-2007-UTP",
+     "Captain",
+     "Discography",
+     true
+    ],
+    [
+     "Coolio - Gangsta's Paradise (1995) (FLAC Lossless)",
+     "Coolio",
+     "Gangsta's Paradise"
+    ],
+    [
+     "Brother Ali-2007-The Undisputed Truth-FTD",
+     "Brother Ali",
+     "The Undisputed Truth"
+    ],
+    [
+     "Brother Ali-The Undisputed Truth-2007-FTD",
+     "Brother Ali",
+     "The Undisputed Truth"
+    ],
+    [
+     "(Eclectic Progressive Rock) [CD] Peter Hammill - From The Trees - 2017, FLAC (tracks + .cue), lossless",
+     "Peter Hammill",
+     "From The Trees"
+    ],
+    [
+     "(Folk Rock / Pop) Aztec Two-Step - Naked - 2017, MP3, 320 kbps",
+     "Aztec Two-Step",
+     "Naked"
+    ],
+    [
+     "(Zeuhl / Progressive Rock) [WEB] Dai Kaht - Dai Kaht - 2017, FLAC (tracks), lossless",
+     "Dai Kaht",
+     "Dai Kaht"
+    ],
+    [
+     "(Heavy Metal) [CD] Black Obelisk - Discography - 1991-2015 (36 releases, 32 CDs), FLAC(image + .cue), lossless",
+     "Black Obelisk",
+     "Discography",
+     true
+    ],
+    [
+     "(Heavy Metal) Aria - Discography(46 CD) [1985 - 2015], FLAC(image + .cue), lossless",
+     "Aria",
+     "Discography",
+     true
+    ],
+    [
+     "(Heavy Metal) [CD] Forces United - Discography(6 CDs), 2014-2016, FLAC(image + .cue), lossless",
+     "Forces United",
+     "Discography",
+     true
+    ],
+    [
+     "Gorillaz - The now now - 2018 [FLAC]",
+     "Gorillaz",
+     "The now now"
+    ],
+    [
+     "Bone Thugs-n-Harmony - UNI5: The World's Enemy (2010) [Album] [FLAC Lossless / CD / Log (100%) / Cue]",
+     "Bone Thugs-n-Harmony",
+     "UNI5: The World's Enemy"
+    ],
+    [
+     "Guru - Jazzmatazz, Volume 3: Streetsoul (2000) [Album] [FLAC Lossless / CD / Log (100%) / Cue]",
+     "Guru",
+     "Jazzmatazz, Volume 3: Streetsoul"
+    ],
+    [
+     "Bad Movie Cast - Bad: The Soundtrack (2024) [FLAC (M4A) Lossless] [WEB]",
+     "Bad Movie Cast",
+     "Bad: The Soundtrack"
+    ]
+   ]
+  },
+  "should_parse_artist_name_and_album_title_by_search_criteria": {
+   "params": [
+    "releaseTitle"
+   ],
+   "cases": [
+    [
+     "Black Sabbath - Black Sabbath FLAC"
+    ],
+    [
+     "Black Sabbath Black Sabbath FLAC"
+    ],
+    [
+     "BlaCk SabBaTh Black SabBatH FLAC"
+    ],
+    [
+     "Black Sabbath FLAC Black Sabbath"
+    ],
+    [
+     "Black.Sabbath-FLAC-Black.Sabbath"
+    ],
+    [
+     "Black_Sabbath-FLAC-Black_Sabbath"
+    ]
+   ]
+  },
+  "should_parse_year_or_year_range_from_discography": {
+   "params": [
+    "releaseTitle",
+    "startyear",
+    "endyear"
+   ],
+   "cases": [
+    [
+     "Captain-Discography_1998_-_2001-CD-FLAC-2007-UTP",
+     1998,
+     2001
+    ],
+    [
+     "(Heavy Metal) Aria - Discography(46 CD) [1985 - 2015]",
+     1985,
+     2015
+    ],
+    [
+     "Led Zeppelin - Studio Discography 1969-1982 (10 albums)(flac)",
+     1969,
+     1982
+    ],
+    [
+     "Minor Threat - Complete Discography [1989] [Anthology]",
+     0,
+     1989
+    ],
+    [
+     "Caetano Veloso Discografia Completa MP3 @256",
+     0,
+     0
+    ]
+   ]
+  },
+  "should_escape_albums": {
+   "params": [
+    "artist",
+    "album",
+    "releaseTitle"
+   ],
+   "cases": [
+    [
+     "Ed Sheeran",
+     "I See Fire",
+     "Ed Sheeran I See Fire[Mimp3.eu].mp3 FLAC"
+    ],
+    [
+     "Ed Sheeran",
+     "Divide",
+     "Ed Sheeran   ? Divide FLAC"
+    ],
+    [
+     "Ed Sheeran",
+     "+",
+     "Ed Sheeran + FLAC"
+    ],
+    [
+     "XXXTENTACION",
+     "?",
+     "XXXTENTACION ? FLAC"
+    ],
+    [
+     "Hey",
+     "BŁYSK",
+     "Hey - BŁYSK FLAC"
+    ]
+   ]
+  },
+  "should_escape_artists": {
+   "params": [
+    "artist",
+    "album",
+    "releaseTitle"
+   ],
+   "cases": [
+    [
+     "???",
+     "Album",
+     "??? Album FLAC"
+    ],
+    [
+     "+",
+     "Album",
+     "+ Album FLAC"
+    ],
+    [
+     "/\\",
+     "Album",
+     "/\\ Album FLAC"
+    ],
+    [
+     "+44",
+     "When Your Heart Stops Beating",
+     "+44 When Your Heart Stops Beating FLAC"
+    ]
+   ]
+  },
+  "should_match_with_accent_in_artist_and_album": {
+   "params": [
+    "artist",
+    "album",
+    "releaseTitle"
+   ],
+   "cases": [
+    [
+     "Michael Bublé",
+     "Michael Bublé",
+     "Michael Buble Michael Buble CD FLAC 2003 PERFECT"
+    ]
+   ]
+  }
+ }
+}

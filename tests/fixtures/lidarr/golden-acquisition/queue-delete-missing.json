@@ -1,0 +1,11 @@
+{
+  "body": {
+    "message": "NotFound"
+  },
+  "recordedAt": "2026-12-08T19:08:40Z",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/queue/123456?removeFromClient=true"
+  },
+  "status": 404
+}

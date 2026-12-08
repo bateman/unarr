@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:newznab="http://www.newznab.com/DTD/2010/feeds/attributes/">
+  <channel>
+    <atom:link href="http://127.0.0.1:18989/music/newznab/api" rel="self" type="application/rss+xml"/>
+    <title>Fixture Newznab (music)</title>
+    <description>Unarr test indexer</description>
+    <link>http://127.0.0.1:18989/music/newznab/</link>
+    <language>en-gb</language>
+    <item>
+      <title>Franz Ferdinand - Always Ascending (2018) [FLAC]</title>
+      <guid>http://127.0.0.1:18989/music/newznab/details/82b738240af20916060d41f0598f61e1</guid>
+      <link>http://127.0.0.1:18989/music/newznab/download/82b738240af20916060d41f0598f61e1.nzb</link>
+      <comments>http://127.0.0.1:18989/music/newznab/details/82b738240af20916060d41f0598f61e1#comments</comments>
+      <pubDate>Sun, 06 Dec 2026 10:00:00 +0000</pubDate>
+      <size>304087040</size>
+      <description>Franz Ferdinand - Always Ascending (2018) [FLAC]</description>
+      <category>3000</category>
+      <category>3040</category>
+      <enclosure url="http://127.0.0.1:18989/music/newznab/download/82b738240af20916060d41f0598f61e1.nzb" length="304087040" type="application/x-nzb"/>
+      <newznab:attr name="category" value="3000"/>
+      <newznab:attr name="category" value="3040"/>
+      <newznab:attr name="size" value="304087040"/>
+      <newznab:attr name="grabs" value="12"/>
+    </item>
+    <item>
+      <title>Royal Blood - Typhoons (2021) [FLAC]</title>
+      <guid>http://127.0.0.1:18989/music/newznab/details/6c00c152cea23d1d04e31fac4f6db284</guid>
+      <link>http://127.0.0.1:18989/music/newznab/download/6c00c152cea23d1d04e31fac4f6db284.nzb</link>
+      <comments>http://127.0.0.1:18989/music/newznab/details/6c00c152cea23d1d04e31fac4f6db284#comments</comments>
+      <pubDate>Sun, 06 Dec 2026 09:00:00 +0000</pubDate>
+      <size>293601280</size>
+      <description>Royal Blood - Typhoons (2021) [FLAC]</description>
+      <category>3000</category>
+      <category>3040</category>
+      <enclosure url="http://127.0.0.1:18989/music/newznab/download/6c00c152cea23d1d04e31fac4f6db284.nzb" length="293601280" type="application/x-nzb"/>
+      <newznab:attr name="category" value="3000"/>
+      <newznab:attr name="category" value="3040"/>
+      <newznab:attr name="size" value="293601280"/>
+      <newznab:attr name="grabs" value="12"/>
+    </item>
+    <item>
+      <title>Some Unknown Band - Debut (2024) [FLAC]</title>
+      <guid>http://127.0.0.1:18989/music/newznab/details/ad97d3601ae480b96fbf680d995eabaf</guid>
+      <link>http://127.0.0.1:18989/music/newznab/download/ad97d3601ae480b96fbf680d995eabaf.nzb</link>
+      <comments>http://127.0.0.1:18989/music/newznab/details/ad97d3601ae480b96fbf680d995eabaf#comments</comments>
+      <pubDate>Sun, 06 Dec 2026 08:00:00 +0000</pubDate>
+      <size>262144000</size>
+      <description>Some Unknown Band - Debut (2024) [FLAC]</description>
+      <category>3000</category>
+      <category>3040</category>
+      <enclosure url="http://127.0.0.1:18989/music/newznab/download/ad97d3601ae480b96fbf680d995eabaf.nzb" length="262144000" type="application/x-nzb"/>
+      <newznab:attr name="category" value="3000"/>
+      <newznab:attr name="category" value="3040"/>
+      <newznab:attr name="size" value="262144000"/>
+      <newznab:attr name="grabs" value="12"/>
+    </item>
+    <item>
+      <title>Wet Leg - moisturizer (2025) [MP3 320]</title>
+      <guid>http://127.0.0.1:18989/music/newznab/details/d5dc237900ca5679d3939ac6d281eab1</guid>
+      <link>http://127.0.0.1:18989/music/newznab/download/d5dc237900ca5679d3939ac6d281eab1.nzb</link>
+      <comments>http://127.0.0.1:18989/music/newznab/details/d5dc237900ca5679d3939ac6d281eab1#comments</comments>
+      <pubDate>Sun, 06 Dec 2026 07:00:00 +0000</pubDate>
+      <size>94371840</size>
+      <description>Wet Leg - moisturizer (2025) [MP3 320]</description>
+      <category>3000</category>
+      <category>3010</category>
+      <enclosure url="http://127.0.0.1:18989/music/newznab/download/d5dc237900ca5679d3939ac6d281eab1.nzb" length="94371840" type="application/x-nzb"/>
+      <newznab:attr name="category" value="3000"/>
+      <newznab:attr name="category" value="3010"/>
+      <newznab:attr name="size" value="94371840"/>
+      <newznab:attr name="grabs" value="12"/>
+    </item>
+    <item>
+      <title>Course of Nature - Damaged (2008) [FLAC]</title>
+      <guid>http://127.0.0.1:18989/music/newznab/details/0872fd04a1a5bc364bca239c835d2b2b</guid>
+      <link>http://127.0.0.1:18989/music/newznab/download/0872fd04a1a5bc364bca239c835d2b2b.nzb</link>
+      <comments>http://127.0.0.1:18989/music/newznab/details/0872fd04a1a5bc364bca239c835d2b2b#comments</comments>
+      <pubDate>Sun, 06 Dec 2026 06:00:00 +0000</pubDate>
+      <size>272629760</size>
+      <description>Course of Nature - Damaged (2008) [FLAC]</description>
+      <category>3000</category>
+      <category>3040</category>
+      <enclosure url="http://127.0.0.1:18989/music/newznab/download/0872fd04a1a5bc364bca239c835d2b2b.nzb" length="272629760" type="application/x-nzb"/>
+      <newznab:attr name="category" value="3000"/>
+      <newznab:attr name="category" value="3040"/>
+      <newznab:attr name="size" value="272629760"/>
+      <newznab:attr name="grabs" value="12"/>
+    </item>
+  </channel>
+</rss>

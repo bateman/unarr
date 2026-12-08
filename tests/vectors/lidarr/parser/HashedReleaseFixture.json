@@ -1,0 +1,105 @@
+{
+ "source": "src/NzbDrone.Core.Test/ParserTests/HashedReleaseFixture.cs",
+ "methods": {
+  "should_properly_parse_hashed_releases": {
+   "params": [
+    "path",
+    "title",
+    "quality",
+    "releaseGroup"
+   ],
+   "cases": [
+    [
+     "C:\\Test\\Some.Hashed.Release.(256kbps)-Mercury\\0e895c37245186812cb08aab1529cf8ee389dd05.mp3",
+     "Some Hashed Release",
+     {
+      "enum": "Quality",
+      "member": "MP3_256"
+     },
+     "Mercury"
+    ],
+    [
+     "C:\\Test-[256]\\0e895c37245186812cb08aab1529cf8ee389dd05\\Some.Hashed.Release.S01E01.720p.WEB-DL.AAC2.0.H.264-Mercury.mp3",
+     "Some Hashed Release",
+     {
+      "enum": "Quality",
+      "member": "MP3_256"
+     },
+     "Mercury"
+    ],
+    [
+     "C:\\Test\\Fake.Dir.S01E01-Test\\yrucreM-462.H.0.2CAA.LD-BEW.p027.10E10S.esaeleR.dehsaH.emoS.mp3",
+     "Some Hashed Release",
+     {
+      "enum": "Quality",
+      "member": "MP3_256"
+     },
+     "Mercury"
+    ],
+    [
+     "C:\\Test\\Fake.Dir.S01E01-Test\\yrucreM-LN 1.5DD LD-BEW P0801 10E10S esaeleR dehsaH emoS.mp3",
+     "Some Hashed Release",
+     {
+      "enum": "Quality",
+      "member": "MP3_256"
+     },
+     "Mercury"
+    ],
+    [
+     "C:\\Test\\Weeds.S01E10.DVDRip.XviD-Lidarr\\AHFMZXGHEWD660.mp3",
+     "Weeds",
+     {
+      "enum": "Quality",
+      "member": "MP3_256"
+     },
+     "Lidarr"
+    ],
+    [
+     "C:\\Test\\Deadwood.S02E12.1080p.BluRay.x264-Lidarr\\Backup_72023S02-12.mp3",
+     "Deadwood",
+     {
+      "enum": "Quality",
+      "member": "MP3_256"
+     },
+     null
+    ],
+    [
+     "C:\\Test\\Grimm S04E08 Chupacabra 720p WEB-DL DD5 1 H 264-ECI\\123.mp3",
+     "Grimm",
+     {
+      "enum": "Quality",
+      "member": "MP3_256"
+     },
+     "ECI"
+    ],
+    [
+     "C:\\Test\\Grimm S04E08 Chupacabra 720p WEB-DL DD5 1 H 264-ECI\\abc.mp3",
+     "Grimm",
+     {
+      "enum": "Quality",
+      "member": "MP3_256"
+     },
+     "ECI"
+    ],
+    [
+     "C:\\Test\\Grimm S04E08 Chupacabra 720p WEB-DL DD5 1 H 264-ECI\\b00bs.mp3",
+     "Grimm",
+     {
+      "enum": "Quality",
+      "member": "MP3_256"
+     },
+     "ECI"
+    ],
+    [
+     "C:\\Test\\The.Good.Wife.S02E23.720p.HDTV.x264-NZBgeek/cgajsofuejsa501.mp3",
+     "The Good Wife",
+     {
+      "enum": "Quality",
+      "member": "MP3_256"
+     },
+     "NZBgeek"
+    ]
+   ]
+  }
+ }
+}

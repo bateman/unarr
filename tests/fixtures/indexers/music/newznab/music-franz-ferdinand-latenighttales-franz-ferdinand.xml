@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:newznab="http://www.newznab.com/DTD/2010/feeds/attributes/">
+  <channel>
+    <atom:link href="http://127.0.0.1:18989/music/newznab/api" rel="self" type="application/rss+xml"/>
+    <title>Fixture Newznab (music)</title>
+    <description>Unarr test indexer</description>
+    <link>http://127.0.0.1:18989/music/newznab/</link>
+    <language>en-gb</language>
+    <item>
+      <title>Franz Ferdinand - LateNightTales Franz Ferdinand (2014) [FLAC]</title>
+      <guid>http://127.0.0.1:18989/music/newznab/details/94acf2c3b1dd09acbdc65cb46731f7ed</guid>
+      <link>http://127.0.0.1:18989/music/newznab/download/94acf2c3b1dd09acbdc65cb46731f7ed.nzb</link>
+      <comments>http://127.0.0.1:18989/music/newznab/details/94acf2c3b1dd09acbdc65cb46731f7ed#comments</comments>
+      <pubDate>Thu, 03 Dec 2026 18:00:00 +0000</pubDate>
+      <size>536870912</size>
+      <description>Franz Ferdinand - LateNightTales Franz Ferdinand (2014) [FLAC]</description>
+      <category>3000</category>
+      <category>3040</category>
+      <enclosure url="http://127.0.0.1:18989/music/newznab/download/94acf2c3b1dd09acbdc65cb46731f7ed.nzb" length="536870912" type="application/x-nzb"/>
+      <newznab:attr name="category" value="3000"/>
+      <newznab:attr name="category" value="3040"/>
+      <newznab:attr name="size" value="536870912"/>
+      <newznab:attr name="grabs" value="12"/>
+    </item>
+    <item>
+      <title>Franz Ferdinand - LateNightTales Franz Ferdinand (2014) [MP3 192]</title>
+      <guid>http://127.0.0.1:18989/music/newznab/details/4dbbb7d42a82d14fa82e5ad9533cba9c</guid>
+      <link>http://127.0.0.1:18989/music/newznab/download/4dbbb7d42a82d14fa82e5ad9533cba9c.nzb</link>
+      <comments>http://127.0.0.1:18989/music/newznab/details/4dbbb7d42a82d14fa82e5ad9533cba9c#comments</comments>
+      <pubDate>Thu, 03 Dec 2026 17:00:00 +0000</pubDate>
+      <size>115343360</size>
+      <description>Franz Ferdinand - LateNightTales Franz Ferdinand (2014) [MP3 192]</description>
+      <category>3000</category>
+      <category>3010</category>
+      <enclosure url="http://127.0.0.1:18989/music/newznab/download/4dbbb7d42a82d14fa82e5ad9533cba9c.nzb" length="115343360" type="application/x-nzb"/>
+      <newznab:attr name="category" value="3000"/>
+      <newznab:attr name="category" value="3010"/>
+      <newznab:attr name="size" value="115343360"/>
+      <newznab:attr name="grabs" value="12"/>
+    </item>
+  </channel>
+</rss>

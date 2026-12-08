@@ -2,27 +2,29 @@
 //! shares, and those of this module for the music library and what is
 //! shaped otherwise in Lidarr (its profiles, root folders, settings).
 //!
-//! Milestone 6a is read-only: a write answers 405 (no handler for the
-//! method), as Radarr's did in 4a; the commands and the queue are empty
-//! until the acquisition (6b).
+//! Milestone 6a made the library readable; 6b adds the acquisition: the
+//! commands, releases, the queue and the indexer and download client
+//! writes. Other writes still answer 405 (no handler for the method).
 
 pub mod activity;
 pub mod catalog;
 pub mod config;
 pub mod feed;
 pub mod library;
+pub mod queue;
+pub mod release;
 pub mod resources;
 pub mod system;
 
 use axum::middleware::map_response;
 use axum::response::{IntoResponse, Response};
-use axum::routing::{delete, get, post};
+use axum::routing::{delete, get, post, put};
 use axum::Router;
 
 use crate::http::through_mvc;
 use crate::routes::{
-    backup, catalog as shared_catalog, config as shared_config, providers as shared_providers, radarr,
-    system as shared_system,
+    backup, catalog as shared_catalog, config as shared_config, downloadclient_writes, indexer_writes,
+    providers as shared_providers, radarr, system as shared_system,
 };
 use crate::state::AppState;
 
@@ -125,8 +127,16 @@ pub fn api_router() -> Router<AppState> {
         .route("/system/task/{id}", get(system::task))
         .route("/system/backup", get(backup::list))
         .route("/system/backup/{id}", delete(backup::delete))
-        .route("/command", get(system::commands))
-        .route("/command/{id}", get(system::command))
+        .route(
+            "/command",
+            get(crate::routes::command::list).post(crate::routes::command::start),
+        )
+        .route(
+            "/command/{id}",
+            get(crate::routes::command::get).delete(crate::routes::command::cancel),
+        )
+        .route("/release", get(release::list).post(release::grab))
+        .route("/release/push", post(release::push))
         .route("/log", get(shared_system::log))
         .route("/log/file", get(backup::log_files))
         .route("/log/file/update", get(backup::update_log_files))
@@ -218,27 +228,64 @@ pub fn api_router() -> Router<AppState> {
         .route("/history/since", get(activity::history_since))
         .route("/history/artist", get(activity::history_artist))
         .route("/blocklist", get(activity::blocklist))
-        .route("/queue", get(activity::queue))
-        .route("/queue/status", get(activity::queue_status))
-        .route("/queue/details", get(activity::queue_details))
+        .route(
+            "/blocklist/bulk",
+            delete(crate::routes::activity::blocklist_bulk_delete),
+        )
+        .route(
+            "/blocklist/{id}",
+            delete(crate::routes::activity::blocklist_delete),
+        )
+        .route("/queue", get(queue::list))
+        .route("/queue/status", get(queue::status))
+        .route("/queue/details", get(queue::details))
+        .route("/queue/bulk", delete(queue::remove_many))
+        .route("/queue/{id}", delete(queue::remove))
         .route("/mediacover/artist/{id}/{filename}", get(catalog::artist_cover))
         .route("/mediacover/album/{id}/{filename}", get(catalog::album_cover));
-    let router = provider_reads!(
-        router,
-        "/indexer",
-        indexers,
-        indexer,
-        indexer_schema,
-        "IndexerDefinition"
-    );
-    let router = provider_reads!(
-        router,
-        "/downloadclient",
-        download_clients,
-        download_client,
-        download_client_schema,
-        "DownloadClientDefinition"
-    );
+    let router = router
+        .route(
+            "/indexer",
+            get(shared_providers::indexers).post(indexer_writes::create),
+        )
+        .route("/indexer/schema", get(shared_providers::indexer_schema))
+        .route("/indexer/test", post(indexer_writes::test))
+        .route("/indexer/testall", post(indexer_writes::test_all))
+        .route("/indexer/action/{name}", post(indexer_writes::action))
+        .route(
+            "/indexer/bulk",
+            put(indexer_writes::bulk_update).delete(indexer_writes::bulk_delete),
+        )
+        .route(
+            "/indexer/{id}",
+            by_id(shared_providers::indexer, "IndexerDefinition")
+                .put(indexer_writes::update)
+                .delete(indexer_writes::delete),
+        )
+        .route(
+            "/downloadclient",
+            get(shared_providers::download_clients).post(downloadclient_writes::create),
+        )
+        .route(
+            "/downloadclient/schema",
+            get(shared_providers::download_client_schema),
+        )
+        .route("/downloadclient/test", post(downloadclient_writes::test))
+        .route("/downloadclient/testall", post(downloadclient_writes::test_all))
+        .route(
+            "/downloadclient/action/{name}",
+            post(downloadclient_writes::action),
+        )
+        .route(
+            "/downloadclient/bulk",
+            put(downloadclient_writes::bulk_update).delete(downloadclient_writes::bulk_delete),
+        )
+        .route(
+            "/downloadclient/{id}",
+            by_id(shared_providers::download_client, "DownloadClientDefinition")
+                .put(downloadclient_writes::update)
+                .delete(downloadclient_writes::delete),
+        );
     let router = provider_reads!(
         router,
         "/notification",

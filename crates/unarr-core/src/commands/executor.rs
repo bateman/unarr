@@ -64,6 +64,9 @@ pub enum Event {
     /// The same for Radarr: `MovieFileImportedEvent`,
     /// `MovieFileDeletedEvent`, `DownloadCompletedEvent` and the rest.
     MovieImport(Box<crate::movies::import::events::MovieImportEvent>),
+    /// Lidarr's `AlbumGrabbedEvent`: the albums of a release sent to a
+    /// client.
+    AlbumsGrabbed { album_ids: Vec<i64> },
     /// `SeriesUpdatedEvent` and `MediaCoversUpdatedEvent` with a change:
     /// the series resource the UI holds is stale.
     SeriesUpdated { series_id: i64 },
@@ -122,6 +125,8 @@ pub struct Runtime {
     /// Radarr's downloads, searches and indexers, when the application is
     /// Radarr; the series side below is then never asked.
     movies: Option<MovieSide>,
+    /// Lidarr's, when the application is Lidarr.
+    music: Option<crate::music::commands::MusicSide>,
     db: Db,
     queue: Arc<CommandQueue>,
     downloads: Arc<Downloads>,
@@ -231,6 +236,30 @@ impl Runtime {
         .await
     }
 
+    /// Lidarr's runtime: the same queue, workers and scheduler, with the
+    /// commands about music done by `side`.
+    pub async fn new_lidarr(
+        db: Db,
+        side: crate::music::commands::MusicSide,
+        clock: Clock,
+        identity: Identity,
+    ) -> anyhow::Result<Arc<Runtime>> {
+        let downloads = Arc::new(Downloads::new(
+            db.clone(),
+            crate::downloadclients::DownloadClientService::new(db.clone()),
+        ));
+        Self::new_full(
+            crate::Personality::Lidarr,
+            None,
+            Some(side),
+            db,
+            downloads,
+            clock,
+            identity,
+        )
+        .await
+    }
+
     /// Prowlarr's runtime: the same queue, workers and scheduler, with
     /// Prowlarr's commands and tasks; the series side is built and left
     /// alone.
@@ -251,6 +280,18 @@ impl Runtime {
         clock: Clock,
         identity: Identity,
     ) -> anyhow::Result<Arc<Runtime>> {
+        Self::new_full(personality, movies, None, db, downloads, clock, identity).await
+    }
+
+    async fn new_full(
+        personality: crate::Personality,
+        movies: Option<MovieSide>,
+        music: Option<crate::music::commands::MusicSide>,
+        db: Db,
+        downloads: Arc<Downloads>,
+        clock: Clock,
+        identity: Identity,
+    ) -> anyhow::Result<Arc<Runtime>> {
         crate::time::process_start();
         let queue = Arc::new(CommandQueue::open_for(db.clone(), personality).await?);
         let now = clock();
@@ -260,9 +301,16 @@ impl Runtime {
         if let Some(side) = &movies {
             side.downloads.set_commands(queue.clone());
         }
+        if let Some(side) = &music {
+            side.downloads.set_commands(queue.clone());
+        }
         // Radarr's Discord, webhook and Plex go out through Radarr's proxy
         // and certificate settings, not through Sonarr's.
-        let notifier = Arc::new(match movies.as_ref().and_then(|side| side.http.clone()) {
+        let own_http = movies
+            .as_ref()
+            .and_then(|side| side.http.clone())
+            .or_else(|| music.as_ref().and_then(|side| side.http.clone()));
+        let notifier = Arc::new(match own_http.clone() {
             Some(http) => Notifier::with_client(db.clone(), http, identity, now),
             None => Notifier::new(db.clone(), identity, now),
         });
@@ -288,21 +336,26 @@ impl Runtime {
                 let _ = events.send(Event::MovieGrabbed { movie_id });
             }));
         }
+        if let Some(side) = &music {
+            let events: broadcast::Sender<Event> = events.clone();
+            side.downloads.set_grab_listener(Box::new(move |album_ids| {
+                let _ = events.send(Event::AlbumsGrabbed { album_ids });
+            }));
+        }
         // Radarr's covers and metadata go out through its own client,
         // that is through its own proxy and certificate settings, from
         // the start: `set_upstreams` is only called to redirect them.
-        let metadata_client = movies
-            .as_ref()
-            .and_then(|side| side.http.clone())
-            .unwrap_or_else(|| crate::http::shared().clone());
+        let metadata_client = own_http.unwrap_or_else(|| crate::http::shared().clone());
         let runtime = Arc::new(Runtime {
             personality,
             search: SearchService::new(db.clone()).with_queue(downloads.queue_source()),
-            indexers: match &movies {
-                Some(side) => side.indexers.clone(),
-                None => IndexerService::new(db.clone()),
+            indexers: match (&movies, &music) {
+                (Some(side), _) => side.indexers.clone(),
+                (None, Some(side)) => side.indexers.clone(),
+                (None, None) => IndexerService::new(db.clone()),
             },
             movies,
+            music,
             db,
             queue,
             downloads,
@@ -508,9 +561,10 @@ impl Runtime {
     /// `HealthCheckCompleteEvent`.
     async fn check_health_sets(&self, sets: &[(CheckSet, Option<ImportFailure>)]) -> bool {
         let now = self.now();
-        let clients = match &self.movies {
-            Some(side) => side.downloads.clients(),
-            None => self.downloads.clients(),
+        let clients = match (&self.movies, &self.music) {
+            (Some(side), _) => side.downloads.clients(),
+            (None, Some(side)) => side.downloads.clients(),
+            (None, None) => self.downloads.clients(),
         };
         let failure = sets.iter().find_map(|(_, f)| f.clone());
         let ctx = health::Context {
@@ -1073,6 +1127,9 @@ impl Runtime {
         if let Some(side) = &self.movies {
             return self.run_radarr(side, model, trigger).await;
         }
+        if let Some(side) = &self.music {
+            return self.run_lidarr(side, model, trigger).await;
+        }
         if self.personality == crate::Personality::Prowlarr {
             return self.run_prowlarr(model, id, trigger).await;
         }
@@ -1342,7 +1399,11 @@ impl Runtime {
                 self.progress(id, "No update available".into());
                 Ok(())
             }
-            CommandBody::RenameMovieFolder { .. }
+            CommandBody::AlbumSearch { .. }
+            | CommandBody::ArtistSearch { .. }
+            | CommandBody::MissingAlbumSearch { .. }
+            | CommandBody::CutoffUnmetAlbumSearch { .. }
+            | CommandBody::RenameMovieFolder { .. }
             | CommandBody::MoviesSearch { .. }
             | CommandBody::MissingMoviesSearch { .. }
             | CommandBody::CutoffUnmetMoviesSearch { .. }
@@ -1358,6 +1419,84 @@ impl Runtime {
                 anyhow::bail!("{} is not a command of this application", model.name())
             }
         }
+    }
+
+    /// Lidarr's commands: the ones about music done by its side, the ones
+    /// with no media in them as for the others.
+    async fn run_lidarr(
+        &self,
+        side: &crate::music::commands::MusicSide,
+        model: &CommandModel,
+        trigger: Trigger,
+    ) -> anyhow::Result<()> {
+        use crate::music::commands;
+        let id = model.id;
+        let now = self.now();
+        let progress = |message: String| self.progress(id, message);
+        let outcome = match &model.body {
+            CommandBody::RssSync => commands::rss_sync(side, &self.db, now, &progress).await?,
+            CommandBody::AlbumSearch { album_ids } => {
+                commands::album_search(side, album_ids, trigger.user_invoked, now, &progress).await?
+            }
+            CommandBody::ArtistSearch { artist_id } => {
+                commands::artist_search(side, *artist_id, trigger.user_invoked, now, &progress).await?
+            }
+            CommandBody::MissingAlbumSearch { artist_id } => {
+                commands::missing_album_search(
+                    side,
+                    &self.db,
+                    *artist_id,
+                    trigger.user_invoked,
+                    now,
+                    &progress,
+                )
+                .await?
+            }
+            CommandBody::CutoffUnmetAlbumSearch { artist_id } => {
+                commands::cutoff_unmet_album_search(
+                    side,
+                    &self.db,
+                    *artist_id,
+                    trigger.user_invoked,
+                    now,
+                    &progress,
+                )
+                .await?
+            }
+            CommandBody::RefreshMonitoredDownloads => {
+                side.downloads.refresh(now).await?;
+                self.emit(Event::QueueUpdated);
+                self.queue
+                    .push(
+                        CommandBody::ProcessMonitoredDownloads,
+                        CommandPriority::High,
+                        CommandTrigger::Unspecified,
+                        now,
+                    )
+                    .await?;
+                return Ok(());
+            }
+            CommandBody::ProcessMonitoredDownloads => {
+                // Importing is milestone 6c's: the queue is only told.
+                self.emit(Event::QueueUpdated);
+                return Ok(());
+            }
+            CommandBody::MessagingCleanup => return self.queue.clean(now).await,
+            CommandBody::CheckHealth => {
+                self.check_health(CheckSet::All).await;
+                return Ok(());
+            }
+            CommandBody::ClearBlocklist
+            | CommandBody::ClearLog
+            | CommandBody::DeleteLogFiles
+            | CommandBody::DeleteUpdateLogFiles
+            | CommandBody::ResetApiKey => return self.run_shared(model, id, trigger).await,
+            _ => anyhow::bail!("{} is not a command of this application", model.name()),
+        };
+        if outcome.pending_changed {
+            self.emit(Event::QueueUpdated);
+        }
+        Ok(())
     }
 
     /// Radarr's commands: the ones about movies done by its side, the

@@ -1,0 +1,158 @@
+{
+ "source": "src/NzbDrone.Core.Test/DecisionEngineTests/AcceptableSizeSpecificationFixture.cs",
+ "methods": {
+  "single_album": {
+   "params": [
+    "runtime",
+    "sizeInMegaBytes",
+    "expectedResult"
+   ],
+   "cases": [
+    [
+     {
+      "ident": "TWENTY_MINUTE_EP_MILLIS"
+     },
+     20,
+     false
+    ],
+    [
+     {
+      "ident": "TWENTY_MINUTE_EP_MILLIS"
+     },
+     25,
+     true
+    ],
+    [
+     {
+      "ident": "TWENTY_MINUTE_EP_MILLIS"
+     },
+     35,
+     false
+    ],
+    [
+     {
+      "ident": "FORTY_FIVE_MINUTE_LP_MILLIS"
+     },
+     45,
+     false
+    ],
+    [
+     {
+      "ident": "FORTY_FIVE_MINUTE_LP_MILLIS"
+     },
+     55,
+     true
+    ],
+    [
+     {
+      "ident": "FORTY_FIVE_MINUTE_LP_MILLIS"
+     },
+     75,
+     false
+    ]
+   ]
+  },
+  "multi_album": {
+   "params": [
+    "runtime",
+    "sizeInMegaBytes",
+    "expectedResult"
+   ],
+   "cases": [
+    [
+     {
+      "ident": "TWENTY_MINUTE_EP_MILLIS"
+     },
+     40,
+     false
+    ],
+    [
+     {
+      "ident": "TWENTY_MINUTE_EP_MILLIS"
+     },
+     50,
+     true
+    ],
+    [
+     {
+      "ident": "TWENTY_MINUTE_EP_MILLIS"
+     },
+     70,
+     false
+    ],
+    [
+     {
+      "ident": "FORTY_FIVE_MINUTE_LP_MILLIS"
+     },
+     90,
+     false
+    ],
+    [
+     {
+      "ident": "FORTY_FIVE_MINUTE_LP_MILLIS"
+     },
+     110,
+     true
+    ],
+    [
+     {
+      "ident": "FORTY_FIVE_MINUTE_LP_MILLIS"
+     },
+     150,
+     false
+    ]
+   ]
+  },
+  "multiset_album": {
+   "params": [
+    "runtime",
+    "sizeInMegaBytes",
+    "expectedResult"
+   ],
+   "cases": [
+    [
+     {
+      "ident": "TWENTY_MINUTE_EP_MILLIS"
+     },
+     120,
+     false
+    ],
+    [
+     {
+      "ident": "TWENTY_MINUTE_EP_MILLIS"
+     },
+     150,
+     true
+    ],
+    [
+     {
+      "ident": "TWENTY_MINUTE_EP_MILLIS"
+     },
+     210,
+     false
+    ],
+    [
+     {
+      "ident": "FORTY_FIVE_MINUTE_LP_MILLIS"
+     },
+     270,
+     false
+    ],
+    [
+     {
+      "ident": "FORTY_FIVE_MINUTE_LP_MILLIS"
+     },
+     330,
+     true
+    ],
+    [
+     {
+      "ident": "FORTY_FIVE_MINUTE_LP_MILLIS"
+     },
+     450,
+     false
+    ]
+   ]
+  }
+ }
+}

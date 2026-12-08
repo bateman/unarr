@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:torznab="http://torznab.com/schemas/2015/feed">
+  <channel>
+    <atom:link href="http://127.0.0.1:18989/music/torznab/api" rel="self" type="application/rss+xml"/>
+    <title>Fixture Torznab (music)</title>
+    <description>Unarr test indexer</description>
+    <link>http://127.0.0.1:18989/music/torznab/</link>
+    <language>en-gb</language>
+    <item>
+      <title>Franz Ferdinand - Remixes (2006) [FLAC]</title>
+      <guid>http://127.0.0.1:18989/music/torznab/details/2ea096c7fdc696833e32344df6229af1</guid>
+      <link>http://127.0.0.1:18989/music/torznab/download/2ea096c7fdc696833e32344df6229af1.torrent</link>
+      <comments>http://127.0.0.1:18989/music/torznab/details/2ea096c7fdc696833e32344df6229af1#comments</comments>
+      <pubDate>Sun, 06 Dec 2026 11:00:00 +0000</pubDate>
+      <size>220200960</size>
+      <description>Franz Ferdinand - Remixes (2006) [FLAC]</description>
+      <category>3000</category>
+      <category>3040</category>
+      <enclosure url="http://127.0.0.1:18989/music/torznab/download/2ea096c7fdc696833e32344df6229af1.torrent" length="220200960" type="application/x-bittorrent"/>
+      <torznab:attr name="category" value="3000"/>
+      <torznab:attr name="category" value="3040"/>
+      <torznab:attr name="size" value="220200960"/>
+      <torznab:attr name="seeders" value="14"/>
+      <torznab:attr name="peers" value="17"/>
+      <torznab:attr name="infohash" value="65011e75e1c14d0c8cbeebc60bf2371bbaac26f1"/>
+      <torznab:attr name="downloadvolumefactor" value="1"/>
+      <torznab:attr name="uploadvolumefactor" value="1"/>
+    </item>
+    <item>
+      <title>Fontaines D.C. - Romance (2024) [FLAC]</title>
+      <guid>http://127.0.0.1:18989/music/torznab/details/075f3b1a603aa399abc52d44dff105cb</guid>
+      <link>http://127.0.0.1:18989/music/torznab/download/075f3b1a603aa399abc52d44dff105cb.torrent</link>
+      <comments>http://127.0.0.1:18989/music/torznab/details/075f3b1a603aa399abc52d44dff105cb#comments</comments>
+      <pubDate>Sun, 06 Dec 2026 05:00:00 +0000</pubDate>
+      <size>314572800</size>
+      <description>Fontaines D.C. - Romance (2024) [FLAC]</description>
+      <category>3000</category>
+      <category>3040</category>
+      <enclosure url="http://127.0.0.1:18989/music/torznab/download/075f3b1a603aa399abc52d44dff105cb.torrent" length="314572800" type="application/x-bittorrent"/>
+      <torznab:attr name="category" value="3000"/>
+      <torznab:attr name="category" value="3040"/>
+      <torznab:attr name="size" value="314572800"/>
+      <torznab:attr name="seeders" value="40"/>
+      <torznab:attr name="peers" value="43"/>
+      <torznab:attr name="infohash" value="62b6deb34e28e32c5c7085b81ae252e488815e9f"/>
+      <torznab:attr name="downloadvolumefactor" value="1"/>
+      <torznab:attr name="uploadvolumefactor" value="1"/>
+    </item>
+  </channel>
+</rss>

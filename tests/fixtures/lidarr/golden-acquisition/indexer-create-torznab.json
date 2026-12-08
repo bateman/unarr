@@ -1,0 +1,152 @@
+{
+  "body": {
+    "configContract": "TorznabSettings",
+    "downloadClientId": 0,
+    "enableAutomaticSearch": true,
+    "enableInteractiveSearch": true,
+    "enableRss": true,
+    "fields": [
+      {
+        "advanced": false,
+        "isFloat": false,
+        "label": "URL",
+        "name": "baseUrl",
+        "order": 0,
+        "privacy": "normal",
+        "type": "textbox",
+        "value": "http://127.0.0.1:18989/music/torznab"
+      },
+      {
+        "advanced": true,
+        "helpText": "Path to the api, usually /api",
+        "isFloat": false,
+        "label": "API Path",
+        "name": "apiPath",
+        "order": 1,
+        "privacy": "normal",
+        "type": "textbox",
+        "value": "/api"
+      },
+      {
+        "advanced": false,
+        "isFloat": false,
+        "label": "API Key",
+        "name": "apiKey",
+        "order": 2,
+        "privacy": "apiKey",
+        "type": "textbox",
+        "value": "********"
+      },
+      {
+        "advanced": false,
+        "helpText": "Drop down list; at least one category must be selected.",
+        "isFloat": false,
+        "label": "Categories",
+        "name": "categories",
+        "order": 3,
+        "privacy": "normal",
+        "selectOptionsProviderAction": "newznabCategories",
+        "type": "select",
+        "value": [
+          3000,
+          3010,
+          3030,
+          3040
+        ]
+      },
+      {
+        "advanced": true,
+        "helpText": "Time before release date Lidarr will download from this indexer, empty is no limit",
+        "isFloat": false,
+        "label": "Early Download Limit",
+        "name": "earlyReleaseLimit",
+        "order": 4,
+        "privacy": "normal",
+        "type": "number",
+        "unit": "days"
+      },
+      {
+        "advanced": true,
+        "helpText": "Additional Newznab parameters",
+        "isFloat": false,
+        "label": "Additional Parameters",
+        "name": "additionalParameters",
+        "order": 5,
+        "privacy": "normal",
+        "type": "textbox",
+        "value": ""
+      },
+      {
+        "advanced": true,
+        "helpText": "Minimum number of seeders required.",
+        "isFloat": false,
+        "label": "Minimum Seeders",
+        "name": "minimumSeeders",
+        "order": 6,
+        "privacy": "normal",
+        "type": "textbox",
+        "value": 1
+      },
+      {
+        "advanced": false,
+        "helpText": "The ratio a torrent should reach before stopping, empty uses the download client's default. Ratio should be at least 1.0 and follow the indexers rules",
+        "isFloat": true,
+        "label": "Seed Ratio",
+        "name": "seedCriteria.seedRatio",
+        "order": 7,
+        "privacy": "normal",
+        "type": "number"
+      },
+      {
+        "advanced": true,
+        "helpText": "The time a torrent should be seeded before stopping, empty uses the download client's default",
+        "isFloat": false,
+        "label": "Seed Time",
+        "name": "seedCriteria.seedTime",
+        "order": 8,
+        "privacy": "normal",
+        "type": "number",
+        "unit": "minutes"
+      },
+      {
+        "advanced": true,
+        "helpText": "The time a torrent should be seeded before stopping, empty is download client's default",
+        "isFloat": false,
+        "label": "Discography Seed Time",
+        "name": "seedCriteria.discographySeedTime",
+        "order": 9,
+        "privacy": "normal",
+        "type": "textbox",
+        "unit": "minutes"
+      },
+      {
+        "advanced": true,
+        "helpText": "If a torrent is blocked by hash it may not properly be rejected during RSS/Search for some indexers, enabling this will allow it to be rejected after the torrent is grabbed, but before it is sent to the client.",
+        "isFloat": false,
+        "label": "Reject Blocklisted Torrent Hashes While Grabbing",
+        "name": "rejectBlocklistedTorrentHashesWhileGrabbing",
+        "order": 10,
+        "privacy": "normal",
+        "type": "checkbox",
+        "value": false
+      }
+    ],
+    "id": 28,
+    "implementation": "Torznab",
+    "implementationName": "Torznab",
+    "infoLink": "https://wiki.servarr.com/lidarr/supported#torznab",
+    "name": "Mock Torznab (music)",
+    "priority": 25,
+    "protocol": "TorrentDownloadProtocol",
+    "supportsRss": true,
+    "supportsSearch": true,
+    "tags": []
+  },
+  "recordedAt": "2026-12-08T19:08:14Z",
+  "request": {
+    "body": "bodies/indexer-create-torznab.json",
+    "method": "POST",
+    "path": "/api/v1/indexer"
+  },
+  "status": 201
+}

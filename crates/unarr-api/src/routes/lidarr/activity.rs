@@ -487,33 +487,3 @@ pub async fn blocklist(State(state): State<AppState>, uri: Uri) -> ApiResult<Jso
     }
     Ok(Json(out))
 }
-
-/// `GET /queue`: no download is tracked until milestone 6b.
-pub async fn queue(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<Value>> {
-    let p = Params::from_uri(&uri);
-    let mut b = Binder::new(&p, state.personality());
-    let paging = b.paging(&["timeleft"], "timeleft");
-    b.finish()?;
-    let mut out = serde_json::to_value(PagingResource::<Value>::new(&paging, 0, Vec::new()))
-        .map_err(anyhow::Error::from)?;
-    if let Some(key) = p.get("sortKey") {
-        out["sortKey"] = json!(key);
-    }
-    Ok(Json(out))
-}
-
-pub async fn queue_status() -> Json<Value> {
-    Json(json!({
-        "totalCount": 0,
-        "count": 0,
-        "unknownCount": 0,
-        "errors": false,
-        "warnings": false,
-        "unknownErrors": false,
-        "unknownWarnings": false,
-    }))
-}
-
-pub async fn queue_details() -> Json<Vec<Value>> {
-    Json(Vec::new())
-}

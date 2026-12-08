@@ -1,0 +1,178 @@
+{
+  "body": [
+    {
+      "age": 7,
+      "ageHours": 190.97327486575,
+      "ageMinutes": 11458.396491953334,
+      "albumTitle": "Tonight Franz Ferdinand",
+      "approved": true,
+      "artistName": "Franz Ferdinand",
+      "commentUrl": "http://127.0.0.1:18989/music/newznab/details/2cfbab7c9a3c9b7c11598e3fff4a18eb#comments",
+      "customFormatScore": 0,
+      "customFormats": [],
+      "discography": false,
+      "downloadAllowed": true,
+      "downloadUrl": "http://127.0.0.1:18989/music/newznab/download/2cfbab7c9a3c9b7c11598e3fff4a18eb.nzb",
+      "guid": "27_http://127.0.0.1:18989/music/newznab/details/2cfbab7c9a3c9b7c11598e3fff4a18eb",
+      "indexer": "Mock Newznab (music)",
+      "indexerFlags": 0,
+      "indexerId": 27,
+      "infoUrl": "http://127.0.0.1:18989/music/newznab/details/2cfbab7c9a3c9b7c11598e3fff4a18eb",
+      "protocol": "UsenetDownloadProtocol",
+      "publishDate": "2026-11-30T20:10:00Z",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityWeight": 601,
+      "rejected": false,
+      "rejections": [],
+      "releaseGroup": "FLAC",
+      "releaseHash": "",
+      "releaseWeight": 0,
+      "sceneSource": false,
+      "size": 369098752,
+      "temporarilyRejected": false,
+      "title": "Franz Ferdinand - Tonight Franz Ferdinand (2009) [FLAC]"
+    },
+    {
+      "age": 11,
+      "ageHours": 271.1399415434444,
+      "ageMinutes": 16268.396492606667,
+      "albumTitle": "Always Ascending",
+      "approved": true,
+      "artistName": "Franz Ferdinand",
+      "commentUrl": "http://127.0.0.1:18989/music/newznab/details/82b738240af20916060d41f0598f61e1#comments",
+      "customFormatScore": 0,
+      "customFormats": [],
+      "discography": false,
+      "downloadAllowed": true,
+      "downloadUrl": "http://127.0.0.1:18989/music/newznab/download/82b738240af20916060d41f0598f61e1.nzb",
+      "guid": "27_http://127.0.0.1:18989/music/newznab/details/82b738240af20916060d41f0598f61e1",
+      "indexer": "Mock Newznab (music)",
+      "indexerFlags": 0,
+      "indexerId": 27,
+      "infoUrl": "http://127.0.0.1:18989/music/newznab/details/82b738240af20916060d41f0598f61e1",
+      "protocol": "UsenetDownloadProtocol",
+      "publishDate": "2026-11-27T12:00:00Z",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityWeight": 601,
+      "rejected": false,
+      "rejections": [],
+      "releaseGroup": "FLAC",
+      "releaseHash": "",
+      "releaseWeight": 1,
+      "sceneSource": false,
+      "size": 304087040,
+      "temporarilyRejected": false,
+      "title": "Franz Ferdinand - Always Ascending (2018) [FLAC]"
+    },
+    {
+      "age": 12,
+      "ageHours": 295.1399415442222,
+      "ageMinutes": 17708.396492655,
+      "albumTitle": "Franz Ferdinand",
+      "approved": true,
+      "artistName": "Franz Ferdinand",
+      "commentUrl": "http://127.0.0.1:18989/music/newznab/details/b899e7c6cdb815ed142927ff116b513e#comments",
+      "customFormatScore": 0,
+      "customFormats": [],
+      "discography": false,
+      "downloadAllowed": true,
+      "downloadUrl": "http://127.0.0.1:18989/music/newznab/download/b899e7c6cdb815ed142927ff116b513e.nzb",
+      "guid": "27_http://127.0.0.1:18989/music/newznab/details/b899e7c6cdb815ed142927ff116b513e",
+      "indexer": "Mock Newznab (music)",
+      "indexerFlags": 0,
+      "indexerId": 27,
+      "infoUrl": "http://127.0.0.1:18989/music/newznab/details/b899e7c6cdb815ed142927ff116b513e",
+      "protocol": "UsenetDownloadProtocol",
+      "publishDate": "2026-11-26T12:00:00Z",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityWeight": 601,
+      "rejected": false,
+      "rejections": [],
+      "releaseGroup": "FLAC",
+      "releaseHash": "",
+      "releaseWeight": 2,
+      "sceneSource": false,
+      "size": 283115520,
+      "temporarilyRejected": false,
+      "title": "Franz Ferdinand - Franz Ferdinand (2004) [FLAC]"
+    },
+    {
+      "age": 13,
+      "ageHours": 319.13994154519446,
+      "ageMinutes": 19148.396492723332,
+      "albumTitle": "Discography",
+      "approved": true,
+      "artistName": "Franz Ferdinand",
+      "commentUrl": "http://127.0.0.1:18989/music/newznab/details/cfc3e2f078b22ab2855764e27d4824d5#comments",
+      "customFormatScore": 0,
+      "customFormats": [],
+      "discography": true,
+      "downloadAllowed": true,
+      "downloadUrl": "http://127.0.0.1:18989/music/newznab/download/cfc3e2f078b22ab2855764e27d4824d5.nzb",
+      "guid": "27_http://127.0.0.1:18989/music/newznab/details/cfc3e2f078b22ab2855764e27d4824d5",
+      "indexer": "Mock Newznab (music)",
+      "indexerFlags": 0,
+      "indexerId": 27,
+      "infoUrl": "http://127.0.0.1:18989/music/newznab/details/cfc3e2f078b22ab2855764e27d4824d5",
+      "protocol": "UsenetDownloadProtocol",
+      "publishDate": "2026-11-25T12:00:00Z",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityWeight": 601,
+      "rejected": false,
+      "rejections": [],
+      "releaseGroup": "FLAC",
+      "releaseHash": "",
+      "releaseWeight": 3,
+      "sceneSource": false,
+      "size": 3040870400,
+      "temporarilyRejected": false,
+      "title": "Franz Ferdinand - Discography (2004-2018) [FLAC]"
+    }
+  ],
+  "recordedAt": "2026-12-08T19:08:23Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/release?artistId=27"
+  },
+  "status": 200
+}

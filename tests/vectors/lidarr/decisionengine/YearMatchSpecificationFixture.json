@@ -1,0 +1,54 @@
+{
+ "source": "src/NzbDrone.Core.Test/DecisionEngineTests/YearMatchSpecificationFixture.cs",
+ "methods": {
+  "should_handle_various_year_differences": {
+   "params": [
+    "albumYear",
+    "parsedYear",
+    "expectedAccepted"
+   ],
+   "cases": [
+    [
+     2020,
+     2020,
+     true
+    ],
+    [
+     2020,
+     2021,
+     true
+    ],
+    [
+     2020,
+     2019,
+     true
+    ],
+    [
+     2020,
+     2023,
+     true
+    ],
+    [
+     2020,
+     2025,
+     true
+    ],
+    [
+     2020,
+     2026,
+     false
+    ],
+    [
+     2020,
+     2014,
+     false
+    ],
+    [
+     2020,
+     2005,
+     false
+    ]
+   ]
+  }
+ }
+}

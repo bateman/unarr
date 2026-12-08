@@ -1,0 +1,80 @@
+# Milestone 6b: Lidarr's acquisition, recorded from the real Lidarr on the
+# fixture against the mock's music indexers and download clients
+# (scripts/mock-servarr.py, tests/fixtures/indexers/music), and replayed by
+# tests/contract_lidarr.rs. A list of its own, beside 6a's read goldens,
+# recorded in one run: `make golden-lidarr-acquisition`.
+#
+# Format as golden/requests.txt; `sleep N` lets the original's background
+# work finish; `mock` lines call the mock's control endpoints; `{id:name}` is
+# the id the answer recorded as `name` carried, or its first item's.
+#
+# The fixture's own sixteen indexers point at *.invalid hosts and fail at
+# once, as Radarr's do in its list; its three clients are disabled, so a
+# usenet grab goes to the mock NZBGet and a torrent to the mock qBittorrent.
+# The Indexers sequence stands at 26: the created ones are 27, 28 and 29.
+
+# Indexers and download clients
+indexer-create POST /api/v1/indexer bodies/indexer-create.json
+indexer-create-torznab POST /api/v1/indexer bodies/indexer-create-torznab.json
+indexer-create-empty POST /api/v1/indexer bodies/indexer-create-empty.json
+indexer-create-duplicate POST /api/v1/indexer bodies/indexer-create.json
+indexer-test POST /api/v1/indexer/test bodies/indexer-test.json
+indexer-test-wrong-key POST /api/v1/indexer/test bodies/indexer-wrong-key.json
+indexer-27 GET /api/v1/indexer/27
+indexer-28 GET /api/v1/indexer/28
+downloadclient-create-nzbget POST /api/v1/downloadclient bodies/downloadclient-create-nzbget.json
+downloadclient-create-qbittorrent POST /api/v1/downloadclient bodies/downloadclient-create-qbittorrent.json
+downloadclient-test-nzbget POST /api/v1/downloadclient/test bodies/downloadclient-test-nzbget.json
+downloadclient-test-qbittorrent POST /api/v1/downloadclient/test bodies/downloadclient-test-qbittorrent.json
+downloadclient-disable-others PUT /api/v1/downloadclient/bulk bodies/downloadclient-disable-others.json
+downloadclient-after-create GET /api/v1/downloadclient
+
+# Interactive search: an album (Tonight: Franz Ferdinand, 470), an artist
+# (Franz Ferdinand, 27), then grabs from the cache it filled.
+release-album GET /api/v1/release?albumId=470
+release-artist GET /api/v1/release?artistId=27
+release-album-missing GET /api/v1/release?albumId=999999
+release-grab-uncached POST /api/v1/release bodies/release-grab-uncached.json
+release-grab-usenet POST /api/v1/release bodies/release-grab-usenet.json
+release-grab-torrent POST /api/v1/release bodies/release-grab-torrent.json
+release-push POST /api/v1/release/push bodies/release-push.json
+release-push-unknown POST /api/v1/release/push bodies/release-push-unknown.json
+release-push-invalid POST /api/v1/release/push bodies/release-push-invalid.json
+sleep 12
+queue-after-grab GET /api/v1/queue?page=1&pageSize=20&sortKey=timeleft&sortDirection=ascending&includeUnknownArtistItems=false&includeArtist=true&includeAlbum=true
+queue-after-grab-plain GET /api/v1/queue?page=1&pageSize=20&sortKey=timeleft&sortDirection=ascending
+queue-unpackerr GET /api/v1/queue?includeUnknownArtistItems=true&pageSize=2000
+queue-status-after-grab GET /api/v1/queue/status
+queue-details-after-grab GET /api/v1/queue/details?includeArtist=true&includeAlbum=true
+queue-details-album-470 GET /api/v1/queue/details?albumIds=470
+history-after-grab GET /api/v1/history?page=1&pageSize=10&sortKey=date&sortDirection=descending&includeArtist=true&includeAlbum=true
+history-since-grabbed GET /api/v1/history/since?date=2026-12-01T00:00:00Z&eventType=1
+history-album-470 GET /api/v1/history/artist?artistId=27&albumId=470
+queue-delete-blocklist DELETE /api/v1/queue/{id:queue-details-album-470}?removeFromClient=true&blocklist=true&skipRedownload=true
+queue-delete-missing DELETE /api/v1/queue/123456?removeFromClient=true
+queue-after-delete GET /api/v1/queue?page=1&pageSize=20&sortKey=timeleft&sortDirection=ascending
+blocklist-after-delete GET /api/v1/blocklist?page=1&pageSize=5&sortKey=date&sortDirection=descending
+
+# Commands: an RSS sync grabs Always Ascending from usenet and Remixes from
+# the torrent indexer; an AlbumSearch grabs LateNightTales; an ArtistSearch
+# of Nothing But Thieves finds nothing.
+command-rsssync POST /api/v1/command bodies/command-rsssync.json
+sleep 12
+command-rsssync-get GET /api/v1/command/{id:command-rsssync}
+command-album-search POST /api/v1/command bodies/command-album-search.json
+sleep 12
+command-album-search-get GET /api/v1/command/{id:command-album-search}
+command-artist-search POST /api/v1/command bodies/command-artist-search.json
+sleep 8
+command-artist-search-get GET /api/v1/command/{id:command-artist-search}
+command-refresh-downloads POST /api/v1/command bodies/command-refresh-downloads.json
+sleep 4
+command-refresh-downloads-get GET /api/v1/command/{id:command-refresh-downloads}
+command-unknown POST /api/v1/command bodies/command-unknown.json
+command-series-search POST /api/v1/command bodies/command-series-search.json
+command-get-missing GET /api/v1/command/999999
+queue-after-command GET /api/v1/queue?page=1&pageSize=20&sortKey=timeleft&sortDirection=ascending&includeArtist=true&includeAlbum=true
+queue-status-after-command GET /api/v1/queue/status
+history-after-command GET /api/v1/history?page=1&pageSize=5&sortKey=date&sortDirection=descending&eventType=1
+wanted-missing-after-command GET /api/v1/wanted/missing?page=1&pageSize=5&sortKey=releaseDate&sortDirection=descending&monitored=true
+indexer-after GET /api/v1/indexer

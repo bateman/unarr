@@ -3527,3 +3527,45 @@ could not settle it. What changed, and what was decided on the way:
   from the file on disk, gives the defaults of a file that cannot be read,
   with the quality its extension names for the lossless formats: the tag
   readers are 6c's.
+
+## 29. Decisions taken in phase 6b
+
+- **The music parser is a port, checked by the original's vectors.**
+  `music::parser` follows Lidarr's `Parser.cs` and `QualityParser.cs` on
+  the shared .NET regex layer (`parser::netregex`); the original's
+  `ParserTests` are the vectors (`tests/vectors/lidarr/parser`). Four
+  methods are skipped, the reason in the test: three are `[Ignore]` in
+  the original, and `should_not_parse_random` feeds it random input. The decision
+  specifications pass the seven `DecisionEngineTests` fixtures driven by
+  test cases (`music::decision::specs`, 60 cases).
+- **One engine per personality, the shared parts shared.** Lidarr's
+  specifications, prioritisation and mapping are a module of their own
+  (`music::decision`), beside Sonarr's and Radarr's: the order is the
+  original's (the folder's files, then `RssSync/`, then `Search/`; `Disk`
+  after the rest), the rejections plain strings as Lidarr writes them. The
+  indexer catalogue, the Newznab and Torznab consumer, the download
+  clients and the command queue are the shared ones, with Lidarr's
+  settings (`musicCategory`, the `Music` category of NZBGet, qBittorrent's
+  `lidarr`).
+- **A batch reads the library once.** Every release of an RSS sync is
+  mapped by artist name: the artists and their aliases are read at the
+  first release of a batch and kept for its rest (`StoreMusicLookup`), as
+  the original caches them. A search's albums and a decision's albums are
+  shared (`Arc`), and a tracked download shares its `RemoteAlbum` with the
+  queue items made of it, as #87 did for Sonarr.
+- **What Lidarr writes, as it writes it.** A release's guid is prefixed by
+  its indexer's id (`CleanupReleases`); history rows carry Lidarr's data
+  map (camelCase keys, the protocol's class name); the queue has one item
+  per album, its id the original's hash of client, download and album.
+  A pushed release keeps the source `Rss`, as the original records it.
+- **The acquisition is replayed from a recording of its own.**
+  `golden-acquisition` (52 answers, `make golden-lidarr-acquisition`) is
+  recorded from the real Lidarr against the mock's music indexers and
+  clients, as Radarr's hub list is, so the read goldens of 6a are not
+  recorded again. The replay runs the command runtime against the Rust
+  mock; the clocks of the commands and the clients, and the download ids
+  the clients make up, are not compared.
+- **Left out on purpose.** Lidarr's custom formats are not ported: their
+  score is 0 and the list empty, the specification accepts. A completed
+  download waits for the import (6c) as `ImportPending`. The pending
+  releases are kept and processed, not listed in the queue.

@@ -1,0 +1,65 @@
+{
+  "enableRss": true,
+  "enableAutomaticSearch": true,
+  "enableInteractiveSearch": true,
+  "priority": 25,
+  "name": "Mock Torznab (music)",
+  "implementationName": "Torznab",
+  "implementation": "Torznab",
+  "configContract": "TorznabSettings",
+  "infoLink": "https://wiki.servarr.com/lidarr/supported#torznab",
+  "protocol": "torrent",
+  "downloadClientId": 0,
+  "tags": [],
+  "fields": [
+    {
+      "name": "baseUrl",
+      "value": "http://127.0.0.1:18989/music/torznab"
+    },
+    {
+      "name": "apiPath",
+      "value": "/api"
+    },
+    {
+      "name": "apiKey",
+      "value": "0123456789abcdef0123456789abcdef"
+    },
+    {
+      "name": "categories",
+      "value": [
+        3000,
+        3010,
+        3030,
+        3040
+      ]
+    },
+    {
+      "name": "earlyReleaseLimit",
+      "value": null
+    },
+    {
+      "name": "additionalParameters",
+      "value": ""
+    },
+    {
+      "name": "minimumSeeders",
+      "value": 1
+    },
+    {
+      "name": "seedCriteria.seedRatio",
+      "value": null
+    },
+    {
+      "name": "seedCriteria.seedTime",
+      "value": null
+    },
+    {
+      "name": "seedCriteria.discographySeedTime",
+      "value": null
+    },
+    {
+      "name": "rejectBlocklistedTorrentHashesWhileGrabbing",
+      "value": false
+    }
+  ]
+}

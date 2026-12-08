@@ -179,6 +179,8 @@ impl ClientState {
         self.qbittorrent_categories.insert("tv".into(), String::new());
         self.qbittorrent_categories
             .insert("movies".into(), self.dl("/movies"));
+        self.qbittorrent_categories
+            .insert("music".into(), self.dl("/music"));
         self.initialised = true;
     }
 
@@ -1041,7 +1043,7 @@ fn nzbget(state: &mut ClientState, headers: &HeaderMap, body: &[u8]) -> Reply {
     match method.as_str() {
         "version" => ok(json!("24.3"), "version"),
         "config" => {
-            let (main_dir, movies_dir) = (state.dl(""), state.dl("/movies"));
+            let (main_dir, movies_dir, music_dir) = (state.dl(""), state.dl("/movies"), state.dl("/music"));
             let cfg = [
                 ("MainDir", main_dir.as_str()),
                 ("DestDir", "${MainDir}/completed"),
@@ -1058,6 +1060,11 @@ fn nzbget(state: &mut ClientState, headers: &HeaderMap, body: &[u8]) -> Reply {
                 ("Category2.Unpack", "yes"),
                 ("Category2.DefScript", ""),
                 ("Category2.Aliases", ""),
+                ("Category3.Name", "music"),
+                ("Category3.DestDir", music_dir.as_str()),
+                ("Category3.Unpack", "yes"),
+                ("Category3.DefScript", ""),
+                ("Category3.Aliases", ""),
             ];
             let items: Vec<Value> = cfg.iter().map(|(k, v)| json!({"Name": k, "Value": v})).collect();
             ok(Value::Array(items), "config")
