@@ -856,6 +856,75 @@ LIDARR_PLAIN_VALUE = re.compile(r"\d{4}-\d{2}-\d{2}(T[\d:.]+Z?)?|-?\d+(\.\d+)?|t
 LIDARR_PUBLIC_METADATA = {"api.lidarr.audio"}
 
 
+# Every text column of Lidarr's schema at migration 81, and what happens
+# to it: the anonymiser refuses a table with rows that is not here, and a
+# text column that is not here (a later migration's), rather than copy what
+# nobody reviewed. "public" is MusicBrainz's data or the original's own
+# words; "derived" is built from them (a clean name, a relative path).
+LIDARR_TEXT_COLUMNS: dict[str, dict[str, str]] = {
+    "AlbumReleases": dict.fromkeys(["ForeignReleaseId", "Title", "Status", "Label", "Disambiguation",
+                                    "Country", "Media", "OldForeignReleaseIds"], "public"),
+    "Albums": dict.fromkeys(["ForeignAlbumId", "Title", "CleanTitle", "Overview", "Images", "Ratings",
+                             "Genres", "AlbumType", "SecondaryTypes", "Disambiguation", "Links",
+                             "OldForeignAlbumIds"], "public") | {"AddOptions": "options"},
+    "ArtistMetadata": dict.fromkeys(["ForeignArtistId", "Name", "Overview", "Disambiguation", "Type",
+                                     "Images", "Links", "Genres", "Ratings", "Members", "Aliases",
+                                     "OldForeignArtistIds"], "public"),
+    "Artists": {"CleanName": "derived", "SortName": "derived", "Path": "library_paths", "Tags": "ids",
+                "AddOptions": "options"},
+    "AutoTagging": {"Name": "free_text", "Specifications": "files", "Tags": "ids"},
+    "Blocklist": {"SourceTitle": "history", "Quality": "options", "Protocol": "options",
+                  "Indexer": "history", "Message": "history", "TorrentInfoHash": "history", "AlbumIds": "ids"},
+    "Commands": dict.fromkeys(["Name", "Body", "Duration", "Exception"], "deleted"),
+    "Config": {"Key": "public", "Value": "config_table"},
+    "CustomFilters": {"Type": "public", "Label": "free_text", "Filters": "free_text"},
+    "CustomFormats": {"Name": "free_text", "Specifications": "free_text"},
+    "DelayProfiles": {"Tags": "ids", "Name": "free_text", "Items": "options"},
+    "DownloadClients": {"Name": "providers", "Implementation": "public", "Settings": "providers",
+                        "ConfigContract": "public", "Tags": "ids"},
+    "DownloadHistory": {"DownloadId": "history", "SourceTitle": "history", "Protocol": "options",
+                        "Release": "history", "Data": "history"},
+    "ExtraFiles": {"RelativePath": "derived", "Extension": "derived"},
+    "History": {"SourceTitle": "history", "Quality": "options", "Data": "history", "DownloadId": "history"},
+    "ImportListExclusions": {"ForeignId": "public", "Name": "public"},
+    "ImportLists": {"Name": "providers", "Implementation": "public", "Settings": "providers",
+                    "ConfigContract": "public", "RootFolderPath": "library_paths", "Tags": "ids"},
+    "IndexerStatus": {"LastRssSyncReleaseInfo": "deleted"},
+    "Indexers": {"Name": "providers", "Implementation": "public", "Settings": "providers",
+                 "ConfigContract": "public", "Tags": "ids"},
+    "LyricFiles": {"RelativePath": "derived", "Extension": "derived"},
+    "Metadata": {"Name": "public", "Implementation": "public", "Settings": "providers", "ConfigContract": "public"},
+    "MetadataFiles": {"Consumer": "public", "RelativePath": "derived", "Hash": "derived", "Extension": "derived"},
+    "MetadataProfiles": {"Name": "free_text", "PrimaryAlbumTypes": "options", "SecondaryAlbumTypes": "options",
+                         "ReleaseStatuses": "options"},
+    "NamingConfig": dict.fromkeys(["ArtistFolderFormat", "StandardTrackFormat", "MultiDiscTrackFormat"], "free_text"),
+    "Notifications": {"Name": "providers", "Settings": "providers", "Implementation": "public",
+                      "ConfigContract": "public", "Tags": "ids"},
+    "PendingReleases": dict.fromkeys(["Title", "Release", "ParsedAlbumInfo"], "deleted"),
+    "QualityDefinitions": {"Title": "free_text"},
+    "QualityProfiles": {"Name": "free_text", "Items": "options", "FormatItems": "options"},
+    "ReleaseProfiles": {"Required": "free_text", "Ignored": "free_text", "Tags": "ids"},
+    "RemotePathMappings": {"Host": "files", "RemotePath": "files", "LocalPath": "files"},
+    "RootFolders": {"Path": "root_folders", "Name": "free_text", "DefaultTags": "ids"},
+    "ScheduledTasks": {"TypeName": "public"},
+    "Tags": {"Label": "free_text"},
+    "TrackFiles": {"Quality": "options", "SceneName": "files", "ReleaseGroup": "files", "MediaInfo": "files",
+                   "Path": "library_paths", "OriginalFilePath": "files"},
+    "Tracks": dict.fromkeys(["ForeignTrackId", "Title", "Ratings", "TrackNumber", "ForeignRecordingId",
+                             "OldForeignRecordingIds", "OldForeignTrackIds"], "public"),
+    "Users": dict.fromkeys(["Identifier", "Username", "Password", "Salt"], "deleted"),
+    "VersionInfo": {"Description": "public"},
+}
+# Tables with no text column, reviewed all the same.
+LIDARR_PLAIN_TABLES = {"DownloadClientStatus", "ImportListStatus", "NotificationStatus"}
+# The names the original gives what it creates (`music/lidarr-blank.json`),
+# kept; a name the user gave is replaced.
+LIDARR_BLANK = Path(__file__).resolve().parent.parent / "crates/unarr-core/src/music/lidarr-blank.json"
+# A naming format of tokens and separators only; anything else may be the
+# user's own words.
+LIDARR_NAMING_RE = re.compile(r"(?:\{[A-Za-z0-9 :._-]+\}|[\s/\\()\[\]._-])*")
+
+
 class LidarrAnonymizer(Anonymizer):
     """Lidarr's database by allowlist (decision 11 of docs/phase-6-lidarr.md).
 
@@ -996,32 +1065,44 @@ class LidarrAnonymizer(Anonymizer):
             sys.exit(f"{row}: Data is not JSON; refusing to guess what it holds")
         if not isinstance(data, dict):
             return raw
-        for key, value in list(data.items()):
-            if key in LIDARR_HISTORY_KEYS or not isinstance(value, str) or value == "":
-                continue
-            # A date, a number or a flag says nothing of anyone.
-            if LIDARR_PLAIN_VALUE.fullmatch(value):
-                continue
-            k = key.lower()
-            if value.lower().startswith("magnet:"):
-                self.forget(value, "url")
-                data[key] = "magnet:?xt=urn:btih:" + self.pseudonym(value)[:40]
-            elif URL_RE.match(value):
-                self.forget(value, "url")
-                data[key] = f"http://indexer.invalid/{self.pseudonym(value)[:12]}"
-            elif k in TOKEN_KEYS or HEX_TOKEN_RE.match(value):
-                data[key] = self.token(value)
-            elif k in HISTORY_PATH_KEYS or value.startswith("/") or self.is_windows(value):
-                data[key] = self.rewrite_path(value)
-            elif k in HISTORY_TEXT_KEYS or k == "downloadclient":
-                # The names the user gave the indexers and clients, as the
-                # providers' own are replaced.
-                self.forget(value, "provider name" if k != "message" else "message")
-                data[key] = HISTORY_TEXT_KEYS.get(k, "Download client")
-            else:
-                self.forget(value, "history value")
-                data[key] = "redacted"
+        self.history_node(data)
         return json.dumps(data, indent=2)
+
+    def history_node(self, node, parent: str = ""):
+        """Each leaf by its key's rule, at any depth: a list's items by the
+        key that holds the list."""
+        items = node.items() if isinstance(node, dict) else enumerate(node)
+        for key, value in list(items):
+            name = key if isinstance(key, str) else parent
+            if isinstance(value, (dict, list)):
+                self.history_node(value, name)
+            else:
+                node[key] = self.history_leaf(name, value)
+
+    def history_leaf(self, key: str, value):
+        if key in LIDARR_HISTORY_KEYS or not isinstance(value, str) or value == "":
+            return value
+        # A date, a number or a flag says nothing of anyone.
+        if LIDARR_PLAIN_VALUE.fullmatch(value):
+            return value
+        k = key.lower()
+        if value.lower().startswith("magnet:"):
+            self.forget(value, "url")
+            return "magnet:?xt=urn:btih:" + self.pseudonym(value)[:40]
+        if URL_RE.match(value):
+            self.forget(value, "url")
+            return f"http://indexer.invalid/{self.pseudonym(value)[:12]}"
+        if k in TOKEN_KEYS or HEX_TOKEN_RE.match(value):
+            return self.token(value)
+        if k in HISTORY_PATH_KEYS or value.startswith("/") or self.is_windows(value):
+            return self.rewrite_path(value)
+        if k in HISTORY_TEXT_KEYS or k == "downloadclient":
+            # The names the user gave the indexers and clients, as the
+            # providers' own are replaced.
+            self.forget(value, "provider name" if k != "message" else "message")
+            return HISTORY_TEXT_KEYS.get(k, "Download client")
+        self.forget(value, "history value")
+        return "redacted"
 
     def history(self):
         for table in ("History", "DownloadHistory"):
@@ -1060,6 +1141,97 @@ class LidarrAnonymizer(Anonymizer):
                 self.con.execute("UPDATE TrackFiles SET Path=? WHERE Id=?", (self.rewrite_path(path), id_))
                 self.count("track file paths rewritten")
 
+    def refuse_unreviewed(self):
+        """Refuse a table with rows, or a text column, that nobody reviewed:
+        what LIDARR_TEXT_COLUMNS does not name is not copied unchecked."""
+        for table in sorted(self.tables):
+            if table.startswith("sqlite_"):
+                continue  # SQLite's own: table names and counters
+            columns = [(r[1], (r[2] or "").upper()) for r in self.con.execute(f'PRAGMA table_info("{table}")')]
+            reviewed = LIDARR_TEXT_COLUMNS.get(table)
+            if reviewed is None:
+                if table in LIDARR_PLAIN_TABLES:
+                    reviewed = {}
+                elif self.con.execute(f'SELECT count(*) FROM "{table}"').fetchone()[0]:
+                    sys.exit(f"{table}: a table this script has not reviewed holds rows; "
+                             "review it in LIDARR_TEXT_COLUMNS before anonymising")
+                else:
+                    continue
+            for name, kind in columns:
+                if kind in ("TEXT", "") and name not in reviewed and self.con.execute(
+                    f'SELECT count(*) FROM "{table}" WHERE "{name}" IS NOT NULL AND "{name}" != \'\''
+                ).fetchone()[0]:
+                    sys.exit(f"{table}.{name}: a text column this script has not reviewed holds values; "
+                             "review it in LIDARR_TEXT_COLUMNS before anonymising")
+
+    def free_text(self):
+        """The columns where the user writes their own words: kept when they
+        are the original's own (its defaults, tokens), replaced otherwise."""
+        blank = json.loads(LIDARR_BLANK.read_text())
+        default_names = {
+            "QualityProfiles": {p["Name"] for p in blank["qualityProfiles"]},
+            "MetadataProfiles": {p["Name"] for p in blank["metadataProfiles"]},
+            "DelayProfiles": {p["Name"] for p in blank["delayProfiles"]},
+            "RootFolders": {"Music"},
+        }
+        stand_in = {"QualityProfiles": "Profile", "MetadataProfiles": "Metadata profile",
+                    "DelayProfiles": "Delay profile", "RootFolders": "Root folder"}
+        for table, defaults in default_names.items():
+            if not self.has(table, "Name"):
+                continue
+            for id_, name in self.con.execute(f"SELECT Id, Name FROM {table}").fetchall():
+                if name is None or name in defaults:
+                    continue
+                self.forget(name, "name")
+                self.con.execute(f"UPDATE {table} SET Name=? WHERE Id=?", (f"{stand_in[table]} {id_}", id_))
+                self.count(f"{table} names replaced")
+        titles = {d["Quality"]: d["Title"] for d in blank["qualityDefinitions"]}
+        if self.has("QualityDefinitions", "Quality", "Title"):
+            for id_, quality, title in self.con.execute("SELECT Id, Quality, Title FROM QualityDefinitions").fetchall():
+                if title not in titles.values():
+                    self.forget(title, "name")
+                    self.con.execute("UPDATE QualityDefinitions SET Title=? WHERE Id=?",
+                                     (titles.get(quality, f"Quality {quality}"), id_))
+                    self.count("quality titles replaced")
+        if self.has("Tags", "Label"):
+            for id_, label in self.con.execute("SELECT Id, Label FROM Tags").fetchall():
+                self.forget(label, "name")
+                self.con.execute("UPDATE Tags SET Label=? WHERE Id=?", (f"tag{id_}", id_))
+                self.count("tags renamed")
+        for table, name_col, json_cols in (("AutoTagging", "Name", ()),
+                                           ("CustomFormats", "Name", ("Specifications",)),
+                                           ("CustomFilters", "Label", ("Filters",)),
+                                           ("ReleaseProfiles", None, ("Required", "Ignored"))):
+            if not self.has(table, *([name_col] if name_col else []), *json_cols):
+                continue
+            cols = ", ".join([c for c in (name_col, *json_cols) if c])
+            for row in self.con.execute(f"SELECT Id, {cols} FROM {table}").fetchall():
+                id_, values = row[0], list(row[1:])
+                sets = {}
+                if name_col:
+                    self.forget(values.pop(0), "name")
+                    sets[name_col] = f"{table[:-1]} {id_}"
+                for col, raw in zip(json_cols, values):
+                    try:
+                        tree = json.loads(raw) if raw else None
+                    except json.JSONDecodeError:
+                        sys.exit(f"{table} {id_}: {col} is not JSON; refusing to guess what it holds")
+                    if tree is not None:
+                        self.scrub_settings(tree, table[:-1])
+                        sets[col] = json.dumps(tree, indent=2)
+                if sets:
+                    assignments = ", ".join(f"{c}=?" for c in sets)
+                    self.con.execute(f"UPDATE {table} SET {assignments} WHERE Id=?", (*sets.values(), id_))
+                    self.count(f"{table} rows scrubbed")
+        if self.has("NamingConfig", "ArtistFolderFormat", "StandardTrackFormat", "MultiDiscTrackFormat"):
+            for row in self.con.execute(
+                "SELECT ArtistFolderFormat, StandardTrackFormat, MultiDiscTrackFormat FROM NamingConfig"
+            ):
+                for value in row:
+                    if value is not None and not LIDARR_NAMING_RE.fullmatch(value):
+                        sys.exit("NamingConfig: a format holds words of its own beside the tokens; "
+                                 "review it before anonymising")
+
     def read_facts(self):
         """What later milestones need from the installation, printed and
         never written: the track files' formats (decision 3)."""
@@ -1071,6 +1243,7 @@ class LidarrAnonymizer(Anonymizer):
             self.facts["trackFileFormats"] = dict(sorted(formats.items(), key=lambda kv: -kv[1]))
 
     def run(self):
+        self.refuse_unreviewed()
         self.read_facts()
         self.root_folders()
         self.library_paths()
@@ -1079,6 +1252,7 @@ class LidarrAnonymizer(Anonymizer):
         self.providers()
         self.history()
         self.files()
+        self.free_text()
         self.con.commit()
 
 

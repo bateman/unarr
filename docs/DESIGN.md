@@ -3494,7 +3494,14 @@ could not settle it. What changed, and what was decided on the way:
 - **The anonymiser fails closed**, as Prowlarr's (decision 11): an
   allowlist over the provider settings, the `Config` table and History's
   data, the refusal kept; the library is public MusicBrainz data and
-  kept, under `/music`. `--keep-artists N` trims the anonymised copy to a
+  kept, under `/music`. Every text column of migration 81 is reviewed in
+  `LIDARR_TEXT_COLUMNS`. The anonymiser refuses a table with rows that
+  the list does not name, and a text column with values that it does not
+  name, such as a later migration's. The user's own words (tag labels,
+  profile, filter and format names, release profile terms) are replaced,
+  unless they are the original's defaults. A naming format must hold only
+  tokens and separators. History data is scrubbed at any depth.
+  `--keep-artists N` trims the anonymised copy to a
   few artists with everything that hangs from them, for the tree; the
   whole copy stays under `.cache`.
 - **Lidarr's tables keep the original's columns.** The music side

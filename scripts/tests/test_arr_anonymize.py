@@ -225,9 +225,6 @@ class StandInsAreKeyed(unittest.TestCase):
         self.assertNotEqual(anonymize.Anonymizer.pseudonym(real), hashlib.sha256(real.encode()).hexdigest()[:32])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class LidarrAllowlist(unittest.TestCase):
     """Lidarr's database by allowlist (decision 11 of docs/phase-6-lidarr.md),
@@ -330,3 +327,64 @@ class LidarrAllowlist(unittest.TestCase):
         self.assertEqual(anon.verify({}), [])
         self.assertNotIn("AbCdEfGhIjKlMnOpQrStUvWxYz0123456789", "\n".join(con.iterdump()))
         con.close()
+
+    def test_nested_history_data_is_scrubbed_at_any_depth(self):
+        con = self.library.blank()
+        self.library.populate(con)
+        url = "https://tracker.example.org/download.php?id=7&passkey=0123456789abcdef0123456789abcdef"
+        con.execute("UPDATE History SET Data = ? WHERE Id = 1",
+                    (json.dumps({"nested": {"downloadUrl": url, "list": [{"note": "my own words here"}]}}),))
+        anon = anonymize.LidarrAnonymizer(con)
+        anon.run()
+        data = json.loads(con.execute("SELECT Data FROM History WHERE Id = 1").fetchone()[0])
+        self.assertTrue(data["nested"]["downloadUrl"].startswith("http://indexer.invalid/"), data)
+        self.assertEqual(data["nested"]["list"][0]["note"], "redacted")
+        dump = "\n".join(con.iterdump())
+        self.assertNotIn("0123456789abcdef0123456789abcdef", dump)
+        self.assertNotIn("my own words here", dump)
+        self.assertEqual(anon.verify({}), [])
+        con.close()
+
+    def test_the_users_words_are_replaced_and_the_originals_kept(self):
+        con = self.library.blank()
+        self.library.populate(con)
+        con.execute("INSERT INTO QualityProfiles (Id, Name, Cutoff, Items, UpgradeAllowed, FormatItems, "
+                    "MinFormatScore, CutoffFormatScore) VALUES (7, 'Lossless', 6, '[]', 0, '[]', 0, 0), "
+                    "(8, 'Someone Real Favourites', 6, '[]', 0, '[]', 0, 0)")
+        con.execute("INSERT INTO ReleaseProfiles (Id, Enabled, Required, Ignored, IndexerId, Tags) "
+                    "VALUES (1, 1, '[\"secret-term-of-someone\"]', '[]', 0, '[]')")
+        anon = anonymize.LidarrAnonymizer(con)
+        anon.run()
+        names = dict(con.execute("SELECT Id, Name FROM QualityProfiles"))
+        self.assertEqual((names[7], names[8]), ("Lossless", "Profile 8"))
+        self.assertEqual(con.execute("SELECT Label FROM Tags WHERE Id = 1").fetchone()[0], "tag1")
+        self.assertEqual(con.execute("SELECT Name FROM RootFolders").fetchone()[0], "Music")
+        self.assertEqual(json.loads(con.execute("SELECT Required FROM ReleaseProfiles").fetchone()[0]), ["redacted"])
+        dump = "\n".join(con.iterdump())
+        self.assertNotIn("Someone Real Favourites", dump)
+        self.assertNotIn("secret-term-of-someone", dump)
+        con.close()
+
+    def test_what_was_not_reviewed_is_refused(self):
+        for setup, refused in (
+            ("CREATE TABLE NewThings (Id INTEGER PRIMARY KEY, Note TEXT); INSERT INTO NewThings VALUES (1, 'x')",
+             "NewThings"),
+            ("ALTER TABLE Artists ADD COLUMN Notes TEXT; UPDATE Artists SET Notes = 'about someone'",
+             "Artists.Notes"),
+            ("UPDATE NamingConfig SET ArtistFolderFormat = 'Someone Real/{Artist Name}'", "NamingConfig"),
+        ):
+            con = self.library.blank()
+            self.library.populate(con)
+            if "NamingConfig" in setup and not con.execute("SELECT count(*) FROM NamingConfig").fetchone()[0]:
+                con.execute("INSERT INTO NamingConfig (Id, RenameTracks, ReplaceIllegalCharacters, ArtistFolderFormat, "
+                            "StandardTrackFormat, MultiDiscTrackFormat, ColonReplacementFormat) "
+                            "VALUES (1, 0, 1, '{Artist Name}', '{Track Title}', '{Track Title}', 4)")
+            con.executescript(setup)
+            with self.assertRaises(SystemExit) as refusal:
+                anonymize.LidarrAnonymizer(con).run()
+            self.assertIn(refused, str(refusal.exception))
+            con.close()
+
+
+if __name__ == "__main__":
+    unittest.main()
