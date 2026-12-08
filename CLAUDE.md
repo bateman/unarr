@@ -157,20 +157,29 @@ git config user.email "bateman@users.noreply.github.com"
 ## Comparison with the originals
 
 `docs/originals-comparison.md` keeps what Unarr saves against the original
-Sonarr and Radarr: RAM, CPU and latency on the same machine and library.
-After each substantial change, update it in the same branch:
+applications: RAM, CPU and latency on the same machine and library.
+After each substantial change, update it in the same branch, for the
+applications the change touches and no others:
 
 - what counts: a milestone, a change made for speed or memory, a new
   pinned version of an original in `upstream/<app>.pin`;
-- how: `make ui` (after a new pin, remove `.cache/sonarr/Sonarr` or
-  `.cache/radarr/Radarr`, under `UNARR_CACHE` when it is set, first:
-  `make ui` keeps a binary it already has),
+- what to measure: only the personalities the branch changes. A change to
+  shared code measures every personality that uses it. A Lidarr milestone
+  measures Lidarr alone, until `make compare-originals` covers it, by
+  hand as the Lidarr section says. It does not run the Sonarr and Radarr
+  comparison or touch its tables;
+- how, for Sonarr and Radarr: `make ui` (after a new pin, remove
+  `.cache/sonarr/Sonarr` or `.cache/radarr/Radarr`, under `UNARR_CACHE`
+  when it is set, first: `make ui` keeps a binary it already has),
   then `make compare-originals` (the real library). For a change to the
   speed or the memory of routes, also run `make scale-fixture` and
-  `make compare-originals LIBRARY=scaled`. Use `REPEAT=3` or more when the
+  `make compare-originals LIBRARY=scaled`. For Prowlarr:
+  `make compare-prowlarr`. Use `REPEAT=3` or more when the
   numbers will be cited outside the repository; a single run is enough
   otherwise;
 - what to write: replace that library's tables with the tables of
   `.cache/compare/<library>/report.md`, as the script writes them; add a
   row to the History table; and update the list of routes where Unarr is
-  slower than the original.
+  slower than the original. A run the script flags as not settled is not
+  written: run it again with a higher `--warmup`, or leave the tables as
+  they are.
