@@ -204,8 +204,9 @@ delay profile, no release profiles, no tags. Database 284 MB.
   and its import hook script, the script `check-downloads`, and
   `assess-logs`, which reads the log file. `check-seeders` and
   `check-coverage` make no request to Lidarr, and Recyclarr does not talk
-  to it (it supports Sonarr and Radarr only). Cleanuparr is configured
-  against it. Decision 10 has the requests.
+  to it (it supports Sonarr and Radarr only). Cleanuparr talks to it
+  (confirmed by the maintainer on 8 December; its requests recorded
+  against the original in 6d). Decision 10 has the requests.
 
 Not yet read from the backup, for 6a: the `MetadataSource` setting (empty
 means the official server), the naming and media management settings, and
@@ -622,7 +623,7 @@ the Lidarr personality becomes available.
 | `assess-logs` | no request: reads Lidarr's log file `lidarr.txt`, so its name and line format are kept as the original writes them | 6a (log files) |
 | `check-seeders`, `check-coverage` | none: they read Prowlarr only | |
 | Recyclarr | none: it supports Sonarr and Radarr only | |
-| Cleanuparr | configured against Lidarr on the homelab, its requests not in the repository: to be confirmed by the maintainer, and recorded against the original | 6d |
+| Cleanuparr | confirmed by the maintainer on 8 December; its requests are not in the repository and are recorded against the original | 6d |
 
 ### 11. Credentials and the maintainer's data in `lidarr.db`
 
@@ -658,8 +659,8 @@ under a non-commercial licence and do not enter the tree.
 Answered on 7 December 2026: the version, the backup, fingerprinting and
 tag writing, the import lists, download clients, notifications, indexers
 and metadata writers, what talks to Lidarr (the map above). Answered on 8
-December 2026: decisions 2, 4, 5, 6, 9 and 10 (above). Open: whether
-Cleanuparr talks to Lidarr, and what it calls (decision 10).
+December 2026: decisions 2, 4, 5, 6, 9 and 10 (above), and Cleanuparr
+among Lidarr's clients. Nothing is left open with the maintainer.
 
 ## Out of scope
 
