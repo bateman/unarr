@@ -67,17 +67,26 @@ const PROWLARR_MIGRATIONS: &[&str] = &[concat!(
     include_str!("../migrations/prowlarr/0001_prowlarr.sql")
 )];
 
+/// Lidarr's: the shared tables, and the music side.
+const LIDARR_MIGRATIONS: &[&str] = &[concat!(
+    include_str!("../migrations/shared/0001_core.sql"),
+    include_str!("../migrations/shared/0002_provider_status.sql"),
+    include_str!("../migrations/shared/0004_commands.sql"),
+    include_str!("../migrations/shared/0006_sequences.sql"),
+    include_str!("../migrations/shared/0007_import_list_status.sql"),
+    include_str!("../migrations/shared/0010_update_history.sql"),
+    include_str!("../migrations/lidarr/0001_music.sql")
+)];
+
 /// Radarr's migration 243 for the media info of the movie files, also run
 /// by the importer on a database older than 243.
 pub const RADARR_MEDIA_INFO_STREAMS: &str = include_str!("../migrations/radarr/0002_media_info_streams.sql");
 
-/// The migration set of a personality's database. Lidarr's own comes with
-/// its plumbing; until then it gets Sonarr's, as it did before the sets
-/// were split.
+/// The migration set of a personality's database.
 fn migrations(personality: Personality) -> &'static [&'static str] {
     match personality {
         Personality::Sonarr => SONARR_MIGRATIONS,
-        Personality::Lidarr => SONARR_MIGRATIONS,
+        Personality::Lidarr => LIDARR_MIGRATIONS,
         Personality::Radarr => RADARR_MIGRATIONS,
         Personality::Prowlarr => PROWLARR_MIGRATIONS,
     }
@@ -215,7 +224,8 @@ fn answer<T>(
 /// `unarr-radarr.db` Sonarr's tables. Such a file holds nothing (nothing
 /// was imported into it and it served a clone of Sonarr) and its
 /// `user_version` counts another sequence, so it is refused with what to do
-/// rather than migrated or silently replaced.
+/// rather than migrated or silently replaced. `unarr-lidarr.db` likewise,
+/// before milestone 6a gave Lidarr tables of its own.
 fn refuse_another_personality(conn: &Connection, personality: Personality) -> anyhow::Result<()> {
     let has = |table: &str| -> rusqlite::Result<bool> {
         conn.query_row(
@@ -227,14 +237,16 @@ fn refuse_another_personality(conn: &Connection, personality: Personality) -> an
     let foreign = match personality {
         Personality::Radarr => has("series")?,
         Personality::Sonarr => has("movies")?,
-        Personality::Lidarr => has("movies")?,
+        Personality::Lidarr => has("series")? || has("movies")?,
         Personality::Prowlarr => has("series")? || has("movies")?,
     };
     anyhow::ensure!(
         !foreign,
-        "{} holds another application's tables (a build older than the Radarr personality gave \
-         unarr-radarr.db Sonarr's schema and no data): move the file away and start again, with \
+        "{} holds another application's tables (a build older than the {} personality gave \
+         {} Sonarr's schema and no data): move the file away and start again, with \
          --import-from to import the original installation",
+        personality.db_file(),
+        personality.app_name(),
         personality.db_file()
     );
     Ok(())

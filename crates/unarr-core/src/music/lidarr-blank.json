@@ -1,0 +1,1287 @@
+{
+ "source": "The rows the pinned Lidarr (upstream/lidarr.pin) writes at its first start, read from a blank lidarr.db (scripts/lidarr-fixture.sh, a start with no database).",
+ "qualityDefinitions": [
+  {
+   "Id": 1,
+   "Quality": 0,
+   "Title": "Unknown",
+   "MinSize": 0,
+   "MaxSize": 350,
+   "PreferredSize": 195
+  },
+  {
+   "Id": 2,
+   "Quality": 32,
+   "Title": "MP3-8",
+   "MinSize": 0,
+   "MaxSize": 10,
+   "PreferredSize": 5
+  },
+  {
+   "Id": 3,
+   "Quality": 31,
+   "Title": "MP3-16",
+   "MinSize": 0,
+   "MaxSize": 20,
+   "PreferredSize": 15
+  },
+  {
+   "Id": 4,
+   "Quality": 30,
+   "Title": "MP3-24",
+   "MinSize": 0,
+   "MaxSize": 30,
+   "PreferredSize": 25
+  },
+  {
+   "Id": 5,
+   "Quality": 29,
+   "Title": "MP3-32",
+   "MinSize": 0,
+   "MaxSize": 40,
+   "PreferredSize": 35
+  },
+  {
+   "Id": 6,
+   "Quality": 28,
+   "Title": "MP3-40",
+   "MinSize": 0,
+   "MaxSize": 45,
+   "PreferredSize": 40
+  },
+  {
+   "Id": 7,
+   "Quality": 27,
+   "Title": "MP3-48",
+   "MinSize": 0,
+   "MaxSize": 55,
+   "PreferredSize": 50
+  },
+  {
+   "Id": 8,
+   "Quality": 26,
+   "Title": "MP3-56",
+   "MinSize": 0,
+   "MaxSize": 65,
+   "PreferredSize": 60
+  },
+  {
+   "Id": 9,
+   "Quality": 25,
+   "Title": "MP3-64",
+   "MinSize": 0,
+   "MaxSize": 75,
+   "PreferredSize": 70
+  },
+  {
+   "Id": 10,
+   "Quality": 24,
+   "Title": "MP3-80",
+   "MinSize": 0,
+   "MaxSize": 95,
+   "PreferredSize": 90
+  },
+  {
+   "Id": 11,
+   "Quality": 23,
+   "Title": "MP3-96",
+   "MinSize": 0,
+   "MaxSize": 110,
+   "PreferredSize": 95
+  },
+  {
+   "Id": 12,
+   "Quality": 33,
+   "Title": "MP3-112",
+   "MinSize": 0,
+   "MaxSize": 125,
+   "PreferredSize": 95
+  },
+  {
+   "Id": 13,
+   "Quality": 22,
+   "Title": "MP3-128",
+   "MinSize": 0,
+   "MaxSize": 140,
+   "PreferredSize": 95
+  },
+  {
+   "Id": 14,
+   "Quality": 19,
+   "Title": "OGG Vorbis Q5",
+   "MinSize": 0,
+   "MaxSize": 175,
+   "PreferredSize": 95
+  },
+  {
+   "Id": 15,
+   "Quality": 5,
+   "Title": "MP3-160",
+   "MinSize": 0,
+   "MaxSize": 175,
+   "PreferredSize": 95
+  },
+  {
+   "Id": 16,
+   "Quality": 1,
+   "Title": "MP3-192",
+   "MinSize": 0,
+   "MaxSize": 210,
+   "PreferredSize": 95
+  },
+  {
+   "Id": 17,
+   "Quality": 18,
+   "Title": "OGG Vorbis Q6",
+   "MinSize": 0,
+   "MaxSize": 210,
+   "PreferredSize": 95
+  },
+  {
+   "Id": 18,
+   "Quality": 9,
+   "Title": "AAC-192",
+   "MinSize": 0,
+   "MaxSize": 210,
+   "PreferredSize": 95
+  },
+  {
+   "Id": 19,
+   "Quality": 20,
+   "Title": "WMA",
+   "MinSize": 0,
+   "MaxSize": 350,
+   "PreferredSize": 195
+  },
+  {
+   "Id": 20,
+   "Quality": 34,
+   "Title": "MP3-224",
+   "MinSize": 0,
+   "MaxSize": 245,
+   "PreferredSize": 95
+  },
+  {
+   "Id": 21,
+   "Quality": 17,
+   "Title": "OGG Vorbis Q7",
+   "MinSize": 0,
+   "MaxSize": 245,
+   "PreferredSize": 95
+  },
+  {
+   "Id": 22,
+   "Quality": 8,
+   "Title": "MP3-VBR-V2",
+   "MinSize": 0,
+   "MaxSize": 280,
+   "PreferredSize": 95
+  },
+  {
+   "Id": 23,
+   "Quality": 3,
+   "Title": "MP3-256",
+   "MinSize": 0,
+   "MaxSize": 280,
+   "PreferredSize": 95
+  },
+  {
+   "Id": 24,
+   "Quality": 16,
+   "Title": "OGG Vorbis Q8",
+   "MinSize": 0,
+   "MaxSize": 280,
+   "PreferredSize": 95
+  },
+  {
+   "Id": 25,
+   "Quality": 10,
+   "Title": "AAC-256",
+   "MinSize": 0,
+   "MaxSize": 280,
+   "PreferredSize": 95
+  },
+  {
+   "Id": 26,
+   "Quality": 2,
+   "Title": "MP3-VBR-V0",
+   "MinSize": 0,
+   "MaxSize": 350,
+   "PreferredSize": 195
+  },
+  {
+   "Id": 27,
+   "Quality": 12,
+   "Title": "AAC-VBR",
+   "MinSize": 0,
+   "MaxSize": 350,
+   "PreferredSize": 195
+  },
+  {
+   "Id": 28,
+   "Quality": 4,
+   "Title": "MP3-320",
+   "MinSize": 0,
+   "MaxSize": 350,
+   "PreferredSize": 195
+  },
+  {
+   "Id": 29,
+   "Quality": 15,
+   "Title": "OGG Vorbis Q9",
+   "MinSize": 0,
+   "MaxSize": 350,
+   "PreferredSize": 195
+  },
+  {
+   "Id": 30,
+   "Quality": 11,
+   "Title": "AAC-320",
+   "MinSize": 0,
+   "MaxSize": 350,
+   "PreferredSize": 195
+  },
+  {
+   "Id": 31,
+   "Quality": 14,
+   "Title": "OGG Vorbis Q10",
+   "MinSize": 0,
+   "MaxSize": 550,
+   "PreferredSize": 295
+  },
+  {
+   "Id": 32,
+   "Quality": 6,
+   "Title": "FLAC",
+   "MinSize": 0,
+   "MaxSize": null,
+   "PreferredSize": 895
+  },
+  {
+   "Id": 33,
+   "Quality": 7,
+   "Title": "ALAC",
+   "MinSize": 0,
+   "MaxSize": null,
+   "PreferredSize": 895
+  },
+  {
+   "Id": 34,
+   "Quality": 35,
+   "Title": "APE",
+   "MinSize": 0,
+   "MaxSize": null,
+   "PreferredSize": 895
+  },
+  {
+   "Id": 35,
+   "Quality": 36,
+   "Title": "WavPack",
+   "MinSize": 0,
+   "MaxSize": null,
+   "PreferredSize": 895
+  },
+  {
+   "Id": 36,
+   "Quality": 21,
+   "Title": "FLAC 24bit",
+   "MinSize": 0,
+   "MaxSize": null,
+   "PreferredSize": 895
+  },
+  {
+   "Id": 37,
+   "Quality": 37,
+   "Title": "ALAC 24bit",
+   "MinSize": 0,
+   "MaxSize": null,
+   "PreferredSize": 895
+  },
+  {
+   "Id": 38,
+   "Quality": 13,
+   "Title": "WAV",
+   "MinSize": 0,
+   "MaxSize": null,
+   "PreferredSize": 895
+  }
+ ],
+ "qualityProfiles": [
+  {
+   "Id": 1,
+   "Name": "Any",
+   "Cutoff": 0,
+   "Items": [
+    {
+     "quality": 0,
+     "items": [],
+     "allowed": true
+    },
+    {
+     "id": 1000,
+     "name": "Trash Quality Lossy",
+     "items": [
+      {
+       "quality": 32,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 31,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 30,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 29,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 28,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 27,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 26,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 25,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 24,
+       "items": [],
+       "allowed": true
+      }
+     ],
+     "allowed": true
+    },
+    {
+     "id": 1001,
+     "name": "Poor Quality Lossy",
+     "items": [
+      {
+       "quality": 23,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 33,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 22,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 19,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 5,
+       "items": [],
+       "allowed": true
+      }
+     ],
+     "allowed": true
+    },
+    {
+     "id": 1002,
+     "name": "Low Quality Lossy",
+     "items": [
+      {
+       "quality": 1,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 18,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 9,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 20,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 34,
+       "items": [],
+       "allowed": true
+      }
+     ],
+     "allowed": true
+    },
+    {
+     "id": 1003,
+     "name": "Mid Quality Lossy",
+     "items": [
+      {
+       "quality": 17,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 8,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 3,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 16,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 10,
+       "items": [],
+       "allowed": true
+      }
+     ],
+     "allowed": true
+    },
+    {
+     "id": 1004,
+     "name": "High Quality Lossy",
+     "items": [
+      {
+       "quality": 2,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 12,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 4,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 15,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 11,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 14,
+       "items": [],
+       "allowed": true
+      }
+     ],
+     "allowed": true
+    },
+    {
+     "id": 1005,
+     "name": "Lossless",
+     "items": [
+      {
+       "quality": 6,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 7,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 35,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 36,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 21,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 37,
+       "items": [],
+       "allowed": true
+      }
+     ],
+     "allowed": true
+    },
+    {
+     "quality": 13,
+     "items": [],
+     "allowed": false
+    }
+   ],
+   "UpgradeAllowed": 0,
+   "FormatItems": [],
+   "MinFormatScore": 0,
+   "CutoffFormatScore": 0
+  },
+  {
+   "Id": 2,
+   "Name": "Lossless",
+   "Cutoff": 1005,
+   "Items": [
+    {
+     "quality": 0,
+     "items": [],
+     "allowed": false
+    },
+    {
+     "id": 1000,
+     "name": "Trash Quality Lossy",
+     "items": [
+      {
+       "quality": 32,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 31,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 30,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 29,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 28,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 27,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 26,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 25,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 24,
+       "items": [],
+       "allowed": false
+      }
+     ],
+     "allowed": false
+    },
+    {
+     "id": 1001,
+     "name": "Poor Quality Lossy",
+     "items": [
+      {
+       "quality": 23,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 33,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 22,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 19,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 5,
+       "items": [],
+       "allowed": false
+      }
+     ],
+     "allowed": false
+    },
+    {
+     "id": 1002,
+     "name": "Low Quality Lossy",
+     "items": [
+      {
+       "quality": 1,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 18,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 9,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 20,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 34,
+       "items": [],
+       "allowed": false
+      }
+     ],
+     "allowed": false
+    },
+    {
+     "id": 1003,
+     "name": "Mid Quality Lossy",
+     "items": [
+      {
+       "quality": 17,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 8,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 3,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 16,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 10,
+       "items": [],
+       "allowed": false
+      }
+     ],
+     "allowed": false
+    },
+    {
+     "id": 1004,
+     "name": "High Quality Lossy",
+     "items": [
+      {
+       "quality": 2,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 12,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 4,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 15,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 11,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 14,
+       "items": [],
+       "allowed": false
+      }
+     ],
+     "allowed": false
+    },
+    {
+     "id": 1005,
+     "name": "Lossless",
+     "items": [
+      {
+       "quality": 6,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 7,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 35,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 36,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 21,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 37,
+       "items": [],
+       "allowed": true
+      }
+     ],
+     "allowed": true
+    },
+    {
+     "quality": 13,
+     "items": [],
+     "allowed": false
+    }
+   ],
+   "UpgradeAllowed": 0,
+   "FormatItems": [],
+   "MinFormatScore": 0,
+   "CutoffFormatScore": 0
+  },
+  {
+   "Id": 3,
+   "Name": "Standard",
+   "Cutoff": 1002,
+   "Items": [
+    {
+     "quality": 0,
+     "items": [],
+     "allowed": false
+    },
+    {
+     "id": 1000,
+     "name": "Trash Quality Lossy",
+     "items": [
+      {
+       "quality": 32,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 31,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 30,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 29,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 28,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 27,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 26,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 25,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 24,
+       "items": [],
+       "allowed": false
+      }
+     ],
+     "allowed": false
+    },
+    {
+     "id": 1001,
+     "name": "Poor Quality Lossy",
+     "items": [
+      {
+       "quality": 23,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 33,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 22,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 19,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 5,
+       "items": [],
+       "allowed": false
+      }
+     ],
+     "allowed": false
+    },
+    {
+     "id": 1002,
+     "name": "Low Quality Lossy",
+     "items": [
+      {
+       "quality": 1,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 18,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 9,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 20,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 34,
+       "items": [],
+       "allowed": true
+      }
+     ],
+     "allowed": true
+    },
+    {
+     "id": 1003,
+     "name": "Mid Quality Lossy",
+     "items": [
+      {
+       "quality": 17,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 8,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 3,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 16,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 10,
+       "items": [],
+       "allowed": true
+      }
+     ],
+     "allowed": true
+    },
+    {
+     "id": 1004,
+     "name": "High Quality Lossy",
+     "items": [
+      {
+       "quality": 2,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 12,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 4,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 15,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 11,
+       "items": [],
+       "allowed": true
+      },
+      {
+       "quality": 14,
+       "items": [],
+       "allowed": true
+      }
+     ],
+     "allowed": true
+    },
+    {
+     "id": 1005,
+     "name": "Lossless",
+     "items": [
+      {
+       "quality": 6,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 7,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 35,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 36,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 21,
+       "items": [],
+       "allowed": false
+      },
+      {
+       "quality": 37,
+       "items": [],
+       "allowed": false
+      }
+     ],
+     "allowed": false
+    },
+    {
+     "quality": 13,
+     "items": [],
+     "allowed": false
+    }
+   ],
+   "UpgradeAllowed": 0,
+   "FormatItems": [],
+   "MinFormatScore": 0,
+   "CutoffFormatScore": 0
+  }
+ ],
+ "metadataProfiles": [
+  {
+   "Id": 1,
+   "Name": "Standard",
+   "PrimaryAlbumTypes": [
+    {
+     "primaryAlbumType": 2,
+     "allowed": false
+    },
+    {
+     "primaryAlbumType": 4,
+     "allowed": false
+    },
+    {
+     "primaryAlbumType": 1,
+     "allowed": false
+    },
+    {
+     "primaryAlbumType": 3,
+     "allowed": false
+    },
+    {
+     "primaryAlbumType": 0,
+     "allowed": true
+    }
+   ],
+   "SecondaryAlbumTypes": [
+    {
+     "secondaryAlbumType": 0,
+     "allowed": true
+    },
+    {
+     "secondaryAlbumType": 3,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 2,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 7,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 9,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 6,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 4,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 8,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 10,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 1,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 11,
+     "allowed": false
+    }
+   ],
+   "ReleaseStatuses": [
+    {
+     "releaseStatus": 3,
+     "allowed": false
+    },
+    {
+     "releaseStatus": 1,
+     "allowed": false
+    },
+    {
+     "releaseStatus": 0,
+     "allowed": true
+    },
+    {
+     "releaseStatus": 2,
+     "allowed": false
+    }
+   ]
+  },
+  {
+   "Id": 2,
+   "Name": "None",
+   "PrimaryAlbumTypes": [
+    {
+     "primaryAlbumType": 2,
+     "allowed": false
+    },
+    {
+     "primaryAlbumType": 4,
+     "allowed": false
+    },
+    {
+     "primaryAlbumType": 1,
+     "allowed": false
+    },
+    {
+     "primaryAlbumType": 3,
+     "allowed": false
+    },
+    {
+     "primaryAlbumType": 0,
+     "allowed": false
+    }
+   ],
+   "SecondaryAlbumTypes": [
+    {
+     "secondaryAlbumType": 0,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 3,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 2,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 7,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 9,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 6,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 4,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 8,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 10,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 1,
+     "allowed": false
+    },
+    {
+     "secondaryAlbumType": 11,
+     "allowed": false
+    }
+   ],
+   "ReleaseStatuses": [
+    {
+     "releaseStatus": 3,
+     "allowed": false
+    },
+    {
+     "releaseStatus": 1,
+     "allowed": false
+    },
+    {
+     "releaseStatus": 0,
+     "allowed": false
+    },
+    {
+     "releaseStatus": 2,
+     "allowed": false
+    }
+   ]
+  }
+ ],
+ "delayProfiles": [
+  {
+   "Id": 1,
+   "Order": 2147483647,
+   "Tags": [],
+   "Name": "Default",
+   "Items": [
+    {
+     "name": "Usenet",
+     "protocol": "UsenetDownloadProtocol",
+     "allowed": true,
+     "delay": 0
+    },
+    {
+     "name": "Torrent",
+     "protocol": "TorrentDownloadProtocol",
+     "allowed": true,
+     "delay": 0
+    }
+   ],
+   "BypassIfHighestQuality": 1,
+   "BypassIfAboveCustomFormatScore": 0,
+   "MinimumCustomFormatScore": null
+  }
+ ],
+ "metadata": [
+  {
+   "Id": 1,
+   "Enable": 0,
+   "Name": "Kodi (XBMC) / Emby",
+   "Implementation": "XbmcMetadata",
+   "Settings": {
+    "artistMetadata": true,
+    "albumMetadata": true,
+    "artistImages": true,
+    "albumImages": true,
+    "isValid": true
+   },
+   "ConfigContract": "XbmcMetadataSettings"
+  },
+  {
+   "Id": 2,
+   "Enable": 0,
+   "Name": "WDTV",
+   "Implementation": "WdtvMetadata",
+   "Settings": {
+    "trackMetadata": true,
+    "isValid": true
+   },
+   "ConfigContract": "WdtvMetadataSettings"
+  },
+  {
+   "Id": 3,
+   "Enable": 0,
+   "Name": "Roksbox",
+   "Implementation": "RoksboxMetadata",
+   "Settings": {
+    "trackMetadata": true,
+    "artistImages": true,
+    "albumImages": true,
+    "isValid": true
+   },
+   "ConfigContract": "RoksboxMetadataSettings"
+  }
+ ]
+}
