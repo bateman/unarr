@@ -168,7 +168,7 @@ indexer kinds (they keep their settings and do nothing); metadata files
 (Kodi, Emby and the like); import scripts; HTTPS (put a reverse proxy in
 front); OIDC sign-in; a UI language other than English; PostgreSQL; its own
 updater (change the image tag); Lidarr.
-[#49](https://github.com/bateman/unarr/issues/49) lists what is left out by
+[docs/radarr-left-out.md](docs/radarr-left-out.md) lists what is left out by
 decision for Radarr, and [docs/audit/README.md](docs/audit/README.md) the
 audits against the originals and what each found.
 

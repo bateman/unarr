@@ -2003,7 +2003,7 @@ been 20 MB since 20 November 2026 (section 21.11).
   rest keep their settings and are skipped. A list saved or added is
   synced at once; the sync of every list waits for the twelve hours the
   original's interval names, the sync of one list does not.
-- **Simkl's user watchlist is fetched for Radarr too** (issue #49, after
+- **Simkl's user watchlist is fetched for Radarr too** (`docs/radarr-left-out.md`, after
   4d): the maintainer keeps movies there as well. The requests, the
   sign-in and the renewal of the token are Sonarr's code
   (`importlists/simkl.rs`), given Radarr's application at Simkl and its
