@@ -4,145 +4,210 @@
 
 # Unarr
 
-**One *arr, written in Rust.** A lightweight, single-binary reimplementation of
-Sonarr, Radarr and Lidarr that keeps their APIs, so Prowlarr, Bazarr, Overseerr,
-Recyclarr and your dashboards keep working unchanged. Drop it in, import your
-existing databases and config, free a few hundred megabytes of RAM.
+[![CI](https://github.com/bateman/unarr/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/bateman/unarr/actions/workflows/ci.yml)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
-Status: **Sonarr and Radarr are complete**, audited against the originals'
-source, and have run in place of them on the maintainer's homelab since
-November 2026, both in one process and one container. No version is cut yet:
-the first will be a preview until the soak of
-[#10](https://github.com/bateman/unarr/issues/10) is over
-([CHANGELOG.md](CHANGELOG.md)).
+Unarr is one small binary that replaces Sonarr, Radarr and Prowlarr: the
+same APIs, the official web UIs and the same API keys, with your existing
+databases imported at first start, so the tools around them keep working
+unchanged. Each application it replaces runs inside it as a
+*personality*, with its own port, database, settings and API key. Lidarr
+is planned, not there yet. The name reads as *un arr* ("one arr" in
+Italian) and *un-arr*.
 
-For each of the two, Unarr imports the original's database and `config.xml`,
-serves `/api/v3` with the original JSON and the SignalR feed, runs the
-official web UI from the binary, searches Newznab and Torznab indexers
-(Prowlarr manages them), decides with the originals' rules, hands releases to
-SABnzbd, NZBGet, qBittorrent or Transmission, imports and renames what they
-finish, notifies Discord, webhooks and Plex, looks up, adds and refreshes
-series and movies from the originals' metadata servers, and saves every
-settings page. Prowlarr, Bazarr and Recyclarr were run against both on the
-homelab and needed no change. A panic costs one request or one command, not
-the process.
+It needs a fraction of the memory. At rest, each pair measured on the same
+machine ([docs/originals-comparison.md](docs/originals-comparison.md)):
 
-What is not there: notifications other than those three, import lists other
-than Simkl and the IMDb watchlist, download clients other than those four,
-metadata file writers, script import, HTTPS, and a UI language other than
-English. `--personalities lidarr` starts but is not usable.
+| | Originals | Unarr | Measured on |
+|---|--:|--:|---|
+| Sonarr and Radarr | 522 MiB | 40 MiB | a library of 38 series and 193 movies, 2026-12-07 |
+| Sonarr, Radarr and Prowlarr | 914 MiB | 50 MiB | Prowlarr's test fixture, 2026-12-03 |
 
-Next: Prowlarr as a fourth personality
-([#12](https://github.com/bateman/unarr/issues/12)), then Lidarr
-([#13](https://github.com/bateman/unarr/issues/13)). The versions of the
-originals Unarr answers as are pinned in `upstream/` and followed release by
-release ([#9](https://github.com/bateman/unarr/issues/9)).
+In daily use, with the three personalities and their searches, imports and
+syncs, Unarr's memory had a daily median of 113 to 133 MiB over a week
+([#12](https://github.com/bateman/unarr/issues/12)).
 
-See [docs/DESIGN.md](docs/DESIGN.md) for the reasoning and every decision,
-the work orders of each phase under `docs/`,
-[docs/audit/README.md](docs/audit/README.md) for the audits, and
-[docs/originals-comparison.md](docs/originals-comparison.md)
-for what it saves against them in RAM, CPU and latency.
+> **Preview.** No version is released yet. The first, 0.1.0, will be a
+> preview until Unarr has run a few weeks in daily use
+> ([#10](https://github.com/bateman/unarr/issues/10)). See
+> [CHANGELOG.md](CHANGELOG.md) and [ROADMAP.md](ROADMAP.md).
 
-## Goals
+## Getting started
 
-- **Drop-in**: same ports, same `/api/v3` and `/api/v1` surface, same API keys, same SignalR feed the official UIs use.
-- **Import, don't migrate**: reads `sonarr.db`, `radarr.db`, `lidarr.db` and `config.xml` as they are.
-- **Small**: one static binary, SQLite inside, tens of megabytes of RAM for all three personalities.
-- **Familiar**: the look and feel of the original apps.
+The image is `ghcr.io/bateman/unarr`, for amd64 and arm64.
 
-## Name
+| Tag | Follows |
+|---|---|
+| `main` | every push to `main`: use this one until the first release |
+| `latest` | the newest release, from 0.1.0 on. Do not use it before 0.1.0: until then it is an old build of `main` that no longer moves |
+| `0.1.0` | that release, never moved: the way back after a bad upgrade |
+| `0.1` | the newest patch of 0.1 |
 
-"Unarr" reads as *un arr* ("one arr" in Italian) and *un-arr*.
+Each personality listens on the port of the application it replaces, read
+from its `config.xml`: Sonarr 8989, Radarr 7878, Prowlarr 9696 by default.
+`/config` holds Unarr's own data, one folder per personality. The container
+runs as user 65532: when `/config` is a host folder, set `user:` to its
+owner.
 
-## Running
+### A fresh install
 
-    docker run --rm -p 8989:8989 -p 7878:7878 -p 8686:8686 ghcr.io/bateman/unarr
+Create the data folder first, so that it belongs to you and not to root
+(Docker would create it as root, and Unarr could not write there):
 
-The daemon is `unarrd`. Each personality listens on the port of the application it
-replaces: Sonarr on 8989, Radarr on 7878, Lidarr on 8686, on the `BindAddress`
-of its `config.xml` unless `--bind` says otherwise. Select them with
-`--personalities sonarr,radarr` or `UNARR_PERSONALITIES`; with several, name
-each original's folder with `--import-from` (repeated, or comma separated in
-`UNARR_IMPORT_FROM`) and each personality imports from the one that holds its
-database. The image runs as
-user 65532; when mounting a host directory on `/config`, pass `--user` with
-its owner, or the daemon cannot create its files there.
+```sh
+mkdir unarr
+```
 
-The log level is the Log Level of Settings > General (info by default), and
-changes as soon as it is saved. Setting `RUST_LOG` on the container
-overrides it: leave it unset unless a level per crate is needed, such as
-`RUST_LOG=info,unarr=trace`. As in the originals, the console (what
-`docker logs` shows) stays at info whatever that level is, unless
-`ConsoleLogLevel` in `config.xml` or `Sonarr__Log__ConsoleLevel` names
-another; `ConsoleLogFormat` `Clef`, or `SONARR__LOG__CONSOLEFORMAT=Clef`,
-writes it as one JSON object a line for a log shipper (`RADARR__` for
-Radarr).
+```yaml
+services:
+  unarr:
+    image: ghcr.io/bateman/unarr:main
+    user: "1000:1000"            # owner of ./unarr
+    environment:
+      UNARR_PERSONALITIES: sonarr
+    ports:
+      - "8989:8989"
+    volumes:
+      - ./unarr:/config
+      - /data:/data              # your media and downloads
+    restart: unless-stopped
+```
 
-### Health check
+Only Sonarr runs unless `UNARR_PERSONALITIES` says otherwise
+(`sonarr,radarr,prowlarr` for all three). A blank start generates a new API
+key, as the originals do.
 
-The image has no shell and no `curl`, so the daemon checks itself:
-`unarrd healthcheck` asks `GET /ping` of every personality the running
-daemon serves, at the address and under the URL base it recorded when it
-started listening (`<data>/listening`), and exits with 0 when all answer.
-The image declares it as its `HEALTHCHECK`; in a compose file that sets its
-own:
+### Moving from Sonarr, Radarr and Prowlarr
 
-    healthcheck:
-      test: ["CMD", "/usr/local/bin/unarrd", "healthcheck"]
+Unarr imports each original at its first start: the database
+(`sonarr.db`, `radarr.db`, `prowlarr.db`) and `config.xml`, with the port,
+URL base, API key, login and authentication settings. It copies the
+posters in `MediaCover`, and Prowlarr's `Definitions/` and
+`Definitions/Custom/`, into its own folder. It opens the original's
+database read-only and changes none of its data.
 
-The check is a second process: of the daemon's arguments it needs only the
-data directory, which the image sets through `UNARR_CONFIG`. A data
-directory given to the daemon as `--data` must be given to the check too.
+1. Stop the originals. Back up their config folders.
+2. Mount each config folder, and your media and downloads at the same
+   paths the originals saw: the imported root folders and download client
+   paths are used as they are. Do not mount the config folders read-only:
+   the originals keep their databases in SQLite's WAL mode, and SQLite
+   cannot open one read-only without creating a `-shm` file next to it.
+3. Create `./unarr` (as above) and start Unarr, here with all three:
 
-`GET /ping` itself needs no key and answers `{"status":"OK"}`, for monitors
-such as Uptime Kuma.
+   ```yaml
+   services:
+     unarr:
+       image: ghcr.io/bateman/unarr:main
+       user: "1000:1000"
+       environment:
+         UNARR_PERSONALITIES: sonarr,radarr,prowlarr
+         UNARR_IMPORT_FROM: /import/sonarr,/import/radarr,/import/prowlarr
+       ports:
+         - "8989:8989"
+         - "7878:7878"
+         - "9696:9696"
+       volumes:
+         - ./unarr:/config
+         - ./sonarr:/import/sonarr
+         - ./radarr:/import/radarr
+         - ./prowlarr:/import/prowlarr
+         - /data:/data
+       networks:
+         media:
+           aliases: [sonarr, radarr, prowlarr]
+       restart: unless-stopped
+   networks:
+     media:
+       external: true             # the network your other containers use
+   ```
 
-### Importing an existing Sonarr or Radarr
+   Each personality takes the folder that holds its database. A folder
+   without one stops the start with a message, rather than starting blank.
+4. Open the web UIs and log in as before.
 
-    unarrd --data /config --import-from /path/to/sonarr/config
-    unarrd --data /config --personalities sonarr,radarr \
-           --import-from /path/to/sonarr/config,/path/to/radarr/config
+What keeps working unchanged: every client holding an original's API key
+and address. Prowlarr, Bazarr and Recyclarr were run against Unarr's
+Sonarr and Radarr and needed no change. The aliases keep the host names
+(`sonarr`, `radarr`, `prowlarr`) your other containers already use, on the
+network they share: a network declared in this file without
+`external: true` would be a new one of its own. The indexers Prowlarr
+synced into Sonarr and Radarr keep working at the Prowlarr address they
+were given.
 
-`--data` (or `UNARR_CONFIG`, default `/config`) is where Unarr keeps its own
-files, one directory per personality. On first start, if that directory has no
-database, Unarr reads `config.xml` and `sonarr.db` (or `radarr.db`) from
-`--import-from`, keeps the port, URL base, API key and authentication
-settings, and reuses the `MediaCover` folder next to them for posters. The
-original files are not modified. Every client that held the original's API
-key keeps working; the web UI login is the one configured in the original.
+**The way back**: stop Unarr and start the original on its own folder,
+whose data Unarr has not changed. The original does not know what Unarr
+did meanwhile (grabs, imports, new series or movies, changed settings).
 
-### Web UI
+[docs/configuration.md](docs/configuration.md) lists every option and
+variable, the originals' environment overrides, the log files and the
+health check.
 
-The official Sonarr and Radarr frontends are embedded at build time. `make ui`
-fetches them from the pinned releases into `crates/unarr-api/ui/sonarr/` and
-`ui/radarr/` before `cargo build`; without them the binary serves the API and
-a placeholder page.
+## Major features
+
+- Sonarr, Radarr and Prowlarr at the versions pinned in
+  [upstream/](upstream), as their clients see them: `/api/v3` and
+  `/api/v1`, the SignalR feed, the official web UIs, every settings page.
+- Search on Newznab and Torznab indexers, with the originals' decision
+  rules (qualities, profiles, custom formats).
+- Download clients: SABnzbd, NZBGet, qBittorrent, Transmission.
+- Completed downloads imported and renamed, media info through `ffprobe`
+  (not in the image: mount a static build at `/usr/local/bin/ffprobe`).
+- Series and movies looked up, added and refreshed from the originals'
+  metadata servers.
+- Notifications: Discord, webhook, Plex. Import lists: Simkl, and IMDb
+  lists for Radarr.
+- Prowlarr: the Cardigann indexer definitions with their daily update, the
+  native indexers, FlareSolverr and HTTP or SOCKS proxies, the sync into
+  Sonarr, Radarr and Lidarr, inside Unarr or outside it.
+- Backups and restore, an original's backup included.
+- One static binary, one process; an internal error costs one request or
+  one command, not the process.
+
+What it does not do: other notifications, import lists, download clients or
+indexer kinds (they keep their settings and do nothing); metadata files
+(Kodi, Emby and the like); import scripts; HTTPS (put a reverse proxy in
+front); OIDC sign-in; a UI language other than English; PostgreSQL; its own
+updater (change the image tag); Lidarr.
+[#49](https://github.com/bateman/unarr/issues/49) lists what is left out by
+decision for Radarr, and [docs/audit/README.md](docs/audit/README.md) the
+audits against the originals and what each found.
+
+Clients read the original's version in `system/status` (`version`), and
+Unarr's own in `packageVersion`; [CHANGELOG.md](CHANGELOG.md) says which
+originals each release answers as. New original releases are followed one
+by one ([#9](https://github.com/bateman/unarr/issues/9)).
+
+## Support
+
+Report bugs and questions in [GitHub issues](https://github.com/bateman/unarr/issues).
+
+For a difference from the original, attach:
+
+- Unarr's version (*Package Version* in System > Status, or the image
+  tag) and the personality;
+- what you did, what the original does, what Unarr does;
+- the request and the answer when an API client is involved;
+- the log at debug or trace level (`/config/<personality>/logs/` in the
+  image).
+
+Remove API keys, passwords, host names and paths first. Do not attach a
+database or `config.xml`: they hold credentials.
 
 ## Development
 
-    make help          # list targets
-    make check         # fmt check, clippy, tests (what CI runs)
-    make panic-test    # what a panic costs, on a release build with the test-only switch (CI runs it too)
-    make ui-smoke      # every page of both embedded UIs in a headless browser, on the fixtures (CI runs it too)
-    make run           # run unarrd from source on the Sonarr fixture
-    make run-both      # Sonarr on 8989 and Radarr on 7878, on both fixtures
-    make ui            # fetch the official Sonarr and Radarr UIs for embedding (needed by make check)
-    make golden        # re-record the Sonarr contract-test goldens (golden-radarr for Radarr's)
-    make bazarr        # replay Bazarr's requests against a running unarrd (bazarr-radarr for movies)
-    make anonymize     # anonymised copy of a backup zip (FROM=..., APP=sonarr|radarr, OUT=...)
-    make docker        # build ghcr.io/bateman/unarr:dev locally
-    make check-name    # name availability across registries (NAME=...)
-
-The contract tests replay requests recorded from the real Sonarr
-(`tests/fixtures/sonarr/golden/`) against Unarr on the imported fixture, an
-anonymised real database (`make anonymize` produces one from a Sonarr backup).
-`make golden` re-records the responses by running the official Sonarr release.
-
-Workspace layout: `unarr-core` (domain), `unarr-api` (compatible HTTP surface),
-`unarr-import` (reads the original databases), `unarrd` (the daemon).
+Unarr is written in Rust. `make ui` fetches the official web UIs and
+Prowlarr's indexer definitions at the pinned versions; `make check` runs
+formatting, clippy and the tests, as CI does. See
+[docs/development.md](docs/development.md) for the other targets,
+[docs/DESIGN.md](docs/DESIGN.md) for the design and every decision,
+[docs/releasing.md](docs/releasing.md) for releases and
+[ROADMAP.md](ROADMAP.md) for where it stands.
 
 ## License
 
-GPL-3.0-or-later. See [LICENSE](LICENSE). Unarr reuses code from the GPL-licensed
-Sonarr, Radarr and Lidarr projects where it makes sense.
+[GPL-3.0-or-later](LICENSE). Unarr reuses code from the GPL-licensed
+Sonarr, Radarr, Prowlarr and Lidarr projects where it makes sense.
+
+Unarr is not affiliated with Sonarr, Radarr, Prowlarr, Lidarr or the
+Servarr team. The embedded web UIs are their builds and carry their names
+and logos.
