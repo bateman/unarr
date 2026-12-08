@@ -297,10 +297,14 @@ fn read_albums(conn: &Connection, albums: Vec<Album>, now: &str, whole: bool) ->
         .into_iter()
         .map(|a| (a.id, a))
         .collect();
-    let stats = if albums.len() == 1 {
-        album_stats(conn, Some(albums[0].artist_id), now)?
-    } else {
+    // A whole library's counts in one pass; a few albums' by their ids.
+    let stats = if whole || albums.len() > 500 {
         album_stats(conn, None, now)?
+    } else {
+        store::album_statistics_of(conn, &ids, now)?
+            .into_iter()
+            .map(|(artist, album, s)| (album, (artist, s)))
+            .collect()
     };
     Ok(AlbumData {
         albums,
@@ -327,8 +331,33 @@ fn albums_out(state: &AppState, data: &AlbumData) -> Vec<Value> {
     data.albums.iter().map(|b| album_top(state, b, data)).collect()
 }
 
+/// A list of albums written one album at a time: a whole library's is
+/// some 16 MB of JSON, which as one tree of values would take ten times
+/// that while it is built.
+fn albums_body(state: &AppState, data: &AlbumData) -> axum::response::Response {
+    use axum::response::IntoResponse;
+    let mut body = Vec::with_capacity(data.albums.len() * 4096);
+    body.push(b'[');
+    for (i, b) in data.albums.iter().enumerate() {
+        if i > 0 {
+            body.push(b',');
+        }
+        // Writing a `Value` into a `Vec` cannot fail.
+        let _ = serde_json::to_writer(&mut body, &album_top(state, b, data));
+    }
+    body.push(b']');
+    (
+        [(
+            axum::http::header::CONTENT_TYPE,
+            "application/json; charset=utf-8",
+        )],
+        body,
+    )
+        .into_response()
+}
+
 /// `GET /album`: by artist, by MusicBrainz id, by ids, or all of them.
-pub async fn albums(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<Vec<Value>>> {
+pub async fn albums(State(state): State<AppState>, uri: Uri) -> ApiResult<axum::response::Response> {
     let p = Params::from_uri(&uri);
     let mut b = Binder::new(&p, state.personality());
     let artist_id = b.int("artistId");
@@ -379,7 +408,7 @@ pub async fn albums(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<V
         })
         .await
         .map_err(|e| ApiError::ServerMessage(e.to_string()))?;
-    Ok(Json(albums_out(&state, &data)))
+    Ok(albums_body(&state, &data))
 }
 
 /// `GET /album/{id}`.
@@ -540,8 +569,9 @@ pub async fn track_files(State(state): State<AppState>, uri: Uri) -> ApiResult<J
             "artistId, albumId, trackFileIds or unmapped must be provided".into(),
         ));
     }
-    let monitored_files = "f.id IN (SELECT t.track_file_id FROM tracks t
-        JOIN album_releases r ON r.id = t.album_release_id WHERE r.monitored = 1)";
+    // Through the track's file index: a file of a monitored release.
+    let monitored_files = "EXISTS (SELECT 1 FROM tracks t JOIN album_releases r ON r.id = t.album_release_id
+        WHERE t.track_file_id = f.id AND r.monitored = 1)";
     let found = state
         .db()
         .call(move |conn| {
@@ -730,10 +760,13 @@ async fn wanted(state: AppState, uri: Uri, cutoff: bool) -> ApiResult<Json<Value
             } else {
                 "f.id IS NULL AND b.release_date <= ?1".to_string()
             };
+            // The join order is fixed (`CROSS JOIN`): from the artists down,
+            // each step through an index. Left to itself, SQLite scans the
+            // quarter of a million tracks first.
             let from = format!(
-                "FROM albums b JOIN artists a ON a.artist_metadata_id = b.artist_metadata_id
-                 JOIN album_releases r ON r.album_id = b.id AND r.monitored = 1
-                 JOIN tracks t ON t.album_release_id = r.id
+                "FROM artists a CROSS JOIN albums b ON a.artist_metadata_id = b.artist_metadata_id
+                 CROSS JOIN album_releases r ON r.album_id = b.id AND r.monitored = 1
+                 CROSS JOIN tracks t ON t.album_release_id = r.id
                  LEFT JOIN track_files f ON f.id = t.track_file_id
                  WHERE {condition} AND {monitored_filter} AND ?1 IS NOT NULL"
             );
@@ -835,7 +868,7 @@ pub fn calendar_albums(
 }
 
 /// `GET /calendar`.
-pub async fn calendar(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<Vec<Value>>> {
+pub async fn calendar(State(state): State<AppState>, uri: Uri) -> ApiResult<axum::response::Response> {
     let p = Params::from_uri(&uri);
     let mut b = Binder::new(&p, state.personality());
     let unmonitored = b.bool("unmonitored", false);
@@ -868,7 +901,7 @@ pub async fn calendar(State(state): State<AppState>, uri: Uri) -> ApiResult<Json
             Ok(Ok(read_albums(conn, albums, &now, false)?))
         })
         .await??;
-    Ok(Json(albums_out(&state, &data)))
+    Ok(albums_body(&state, &data))
 }
 
 #[cfg(test)]

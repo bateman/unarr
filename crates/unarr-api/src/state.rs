@@ -328,6 +328,16 @@ impl AppState {
         // scheduler or health checks run for it yet, as Radarr ran none in
         // 4a. Its commands and tasks come with the acquisition (6b).
         if self.personality() == Personality::Lidarr {
+            // What the scheduler's tick does for the others at each quiet
+            // moment: the allocator's free pages go back to the system, so
+            // that one large answer (a whole library's albums) does not
+            // stay in the process's size.
+            tokio::spawn(async {
+                loop {
+                    tokio::time::sleep(unarr_core::commands::scheduler::TICK).await;
+                    let _ = tokio::task::spawn_blocking(unarr_core::fs::release_idle_memory).await;
+                }
+            });
             return Ok(());
         }
         let fixed = self.0.fixed_now.clone();

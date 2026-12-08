@@ -473,11 +473,40 @@ pub fn album_statistics(
     artist_id: Option<i64>,
     now: &str,
 ) -> anyhow::Result<Vec<(i64, i64, Statistics)>> {
-    let filter = if artist_id.is_some() {
-        "WHERE a.id = ?2"
-    } else {
-        "WHERE ?2 IS NULL"
-    };
+    statistics_where(
+        conn,
+        if artist_id.is_some() {
+            "WHERE a.id = ?2"
+        } else {
+            "WHERE ?2 IS NULL"
+        },
+        params![now, artist_id],
+    )
+}
+
+/// [`album_statistics`] of these albums alone: a page of a list, which
+/// needs no other album's counts.
+pub fn album_statistics_of(
+    conn: &Connection,
+    album_ids: &[i64],
+    now: &str,
+) -> anyhow::Result<Vec<(i64, i64, Statistics)>> {
+    if album_ids.is_empty() {
+        return Ok(Vec::new());
+    }
+    let ids: Vec<String> = album_ids.iter().map(i64::to_string).collect();
+    statistics_where(
+        conn,
+        &format!("WHERE b.id IN ({}) AND ?2 IS NULL", ids.join(", ")),
+        params![now, Option::<i64>::None],
+    )
+}
+
+fn statistics_where(
+    conn: &Connection,
+    filter: &str,
+    args: impl rusqlite::Params,
+) -> anyhow::Result<Vec<(i64, i64, Statistics)>> {
     let sql = format!(
         "SELECT a.id AS artist_id, b.id AS album_id,
             count(t.id) AS total,
@@ -492,7 +521,7 @@ pub fn album_statistics(
          GROUP BY a.id, b.id"
     );
     let mut stmt = conn.prepare(&sql)?;
-    let rows = stmt.query_map(params![now, artist_id], |r| {
+    let rows = stmt.query_map(args, |r| {
         Ok((
             r.get::<_, i64>("artist_id")?,
             r.get::<_, i64>("album_id")?,
