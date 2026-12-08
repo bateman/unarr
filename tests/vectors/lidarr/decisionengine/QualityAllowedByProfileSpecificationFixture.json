@@ -1,0 +1,55 @@
+{
+ "source": "src/NzbDrone.Core.Test/DecisionEngineTests/QualityAllowedByProfileSpecificationFixture.cs",
+ "methods": {
+  "should_allow_if_quality_is_defined_in_profile": {
+   "params": [
+    "qualityType"
+   ],
+   "cases": [
+    [
+     {
+      "enum": "Quality",
+      "member": "MP3_192"
+     }
+    ],
+    [
+     {
+      "enum": "Quality",
+      "member": "MP3_256"
+     }
+    ],
+    [
+     {
+      "enum": "Quality",
+      "member": "MP3_320"
+     }
+    ]
+   ]
+  },
+  "should_not_allow_if_quality_is_not_defined_in_profile": {
+   "params": [
+    "qualityType"
+   ],
+   "cases": [
+    [
+     {
+      "enum": "Quality",
+      "member": "MP3_VBR"
+     }
+    ],
+    [
+     {
+      "enum": "Quality",
+      "member": "FLAC"
+     }
+    ],
+    [
+     {
+      "enum": "Quality",
+      "member": "Unknown"
+     }
+    ]
+   ]
+  }
+ }
+}

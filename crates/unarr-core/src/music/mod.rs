@@ -3,5 +3,6 @@
 //! twin of [`crate::tv`] and [`crate::movies`], three levels deep.
 
 pub mod defaults;
+pub mod parser;
 pub mod quality;
 pub mod store;

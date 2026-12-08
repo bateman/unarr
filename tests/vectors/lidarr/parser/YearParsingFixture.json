@@ -1,0 +1,174 @@
+{
+ "source": "src/NzbDrone.Core.Test/ParserTests/YearParsingFixture.cs",
+ "methods": {
+  "should_parse_year_from_standard_formats": {
+   "params": [
+    "title",
+    "expectedYear",
+    "expectedConfidence"
+   ],
+   "cases": [
+    [
+     "Artist - Album (2020) FLAC",
+     2020,
+     {
+      "enum": "YearMatchConfidence",
+      "member": "High"
+     }
+    ],
+    [
+     "Artist - Album - 2018 - FLAC",
+     2018,
+     {
+      "enum": "YearMatchConfidence",
+      "member": "High"
+     }
+    ],
+    [
+     "Artist-Album-WEB-2021-GROUP",
+     2021,
+     {
+      "enum": "YearMatchConfidence",
+      "member": "High"
+     }
+    ],
+    [
+     "Artist - Album 2022",
+     2022,
+     {
+      "enum": "YearMatchConfidence",
+      "member": "High"
+     }
+    ],
+    [
+     "(Rock) Artist - Album - 2015 FLAC",
+     2015,
+     {
+      "enum": "YearMatchConfidence",
+      "member": "High"
+     }
+    ]
+   ]
+  },
+  "should_parse_year_from_parentheses_formats": {
+   "params": [
+    "title",
+    "expectedYear"
+   ],
+   "cases": [
+    [
+     "Artist - Album (2020) [FLAC]",
+     2020
+    ],
+    [
+     "Artist - Album (Deluxe) (2020)",
+     2020
+    ]
+   ]
+  },
+  "should_have_null_year_when_not_present": {
+   "params": [
+    "title"
+   ],
+   "cases": [
+    [
+     "Artist - Album FLAC"
+    ],
+    [
+     "Artist - Album [FLAC]"
+    ],
+    [
+     "Artist - Album (Deluxe Edition)"
+    ]
+   ]
+  },
+  "should_parse_year_from_scene_formats": {
+   "params": [
+    "title",
+    "expectedYear"
+   ],
+   "cases": [
+    [
+     "Artist-Album-Deluxe Edition-2CD-FLAC-2015-GROUP",
+     2015
+    ],
+    [
+     "Artist-Album-WEB-2017-FURY",
+     2017
+    ]
+   ]
+  },
+  "should_parse_year_from_artist_year_album_format": {
+   "params": [
+    "title",
+    "expectedYear"
+   ],
+   "cases": [
+    [
+     "Artist - 2020 - Album Title",
+     2020
+    ]
+   ]
+  },
+  "should_not_set_release_year_for_discography": {
+   "params": [
+    "title",
+    "expectedYear"
+   ],
+   "cases": [
+    [
+     "Artist - Discography 1990-2020",
+     null
+    ],
+    [
+     "Artist Discography 2010-2023",
+     null
+    ]
+   ]
+  },
+  "should_ignore_years_outside_valid_range": {
+   "params": [
+    "title",
+    "expectedYear"
+   ],
+   "cases": [
+    [
+     "Artist - Album 1899 FLAC",
+     null
+    ],
+    [
+     "Artist - Album 2099 FLAC",
+     null
+    ]
+   ]
+  },
+  "should_not_parse_year_from_username_in_brackets": {
+   "params": [
+    "title",
+    "expectedYear"
+   ],
+   "cases": [
+    [
+     "Coldplay - Music of the Spheres (2021) [MP3 256kbps] [ df1975 ] [WEB]",
+     2021
+    ],
+    [
+     "Coldplay - Music of the Spheres [MP3 320kbps] [ Frederic1986 ] [WEB]",
+     null
+    ],
+    [
+     "Artist - Album (2020) [ user2001 ] [FLAC]",
+     2020
+    ],
+    [
+     "Artist - Album (2019) [MP3] [ oldschool1975 ]",
+     2019
+    ],
+    [
+     "Artist - Album [FLAC] [ john1990 ] [⚡ fast ]",
+     null
+    ]
+   ]
+  }
+ }
+}

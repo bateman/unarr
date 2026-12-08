@@ -1,0 +1,119 @@
+{
+ "source": "src/NzbDrone.Core.Test/DecisionEngineTests/UpgradeSpecificationFixture.cs",
+ "methods": {
+  "IsUpgradeTest": {
+   "params": [
+    "current",
+    "currentVersion",
+    "newQuality",
+    "newVersion",
+    "cutoff",
+    "expected"
+   ],
+   "cases": [
+    [
+     {
+      "enum": "Quality",
+      "member": "MP3_192"
+     },
+     1,
+     {
+      "enum": "Quality",
+      "member": "MP3_192"
+     },
+     2,
+     {
+      "enum": "Quality",
+      "member": "MP3_192"
+     },
+     true
+    ],
+    [
+     {
+      "enum": "Quality",
+      "member": "MP3_320"
+     },
+     1,
+     {
+      "enum": "Quality",
+      "member": "MP3_320"
+     },
+     2,
+     {
+      "enum": "Quality",
+      "member": "MP3_320"
+     },
+     true
+    ],
+    [
+     {
+      "enum": "Quality",
+      "member": "MP3_192"
+     },
+     1,
+     {
+      "enum": "Quality",
+      "member": "MP3_192"
+     },
+     1,
+     {
+      "enum": "Quality",
+      "member": "MP3_192"
+     },
+     false
+    ],
+    [
+     {
+      "enum": "Quality",
+      "member": "MP3_320"
+     },
+     1,
+     {
+      "enum": "Quality",
+      "member": "MP3_256"
+     },
+     2,
+     {
+      "enum": "Quality",
+      "member": "MP3_320"
+     },
+     false
+    ],
+    [
+     {
+      "enum": "Quality",
+      "member": "MP3_320"
+     },
+     1,
+     {
+      "enum": "Quality",
+      "member": "MP3_256"
+     },
+     2,
+     {
+      "enum": "Quality",
+      "member": "MP3_320"
+     },
+     false
+    ],
+    [
+     {
+      "enum": "Quality",
+      "member": "MP3_320"
+     },
+     1,
+     {
+      "enum": "Quality",
+      "member": "MP3_320"
+     },
+     1,
+     {
+      "enum": "Quality",
+      "member": "MP3_320"
+     },
+     false
+    ]
+   ]
+  }
+ }
+}

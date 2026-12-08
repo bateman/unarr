@@ -1,0 +1,44 @@
+{
+ "source": "src/NzbDrone.Core.Test/DecisionEngineTests/EarlyReleaseSpecificationFixture.cs",
+ "methods": {
+  "should_return_true_if_publish_date_above_or_equal_to_limit": {
+   "params": [
+    "days"
+   ],
+   "cases": [
+    [
+     -2
+    ],
+    [
+     -5
+    ]
+   ]
+  },
+  "should_return_false_if_publish_date_belove_limit": {
+   "params": [
+    "days"
+   ],
+   "cases": [
+    [
+     -10
+    ],
+    [
+     -20
+    ]
+   ]
+  },
+  "should_return_true_if_limit_null": {
+   "params": [
+    "days"
+   ],
+   "cases": [
+    [
+     -10
+    ],
+    [
+     -100
+    ]
+   ]
+  }
+ }
+}
