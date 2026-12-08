@@ -23,7 +23,8 @@ use unarr_core::store::provider_status::ProviderStatus;
 use unarr_core::{time, Db};
 
 use crate::legacy::{
-    open_legacy, provider_row as provider, read_statuses, read_table, skipped_tables, ImportReport,
+    open_legacy, provider_row as provider, read_only_uri, read_statuses, read_table, skipped_tables,
+    ImportReport,
 };
 use crate::shared::{provider_sequences, SharedTables};
 
@@ -357,22 +358,6 @@ fn music_copies() -> Vec<TableCopy> {
     ]
 }
 
-/// A path as an SQLite URI opened read-only: `%`, `?` and `#` are escaped,
-/// the rest of the path as it is.
-fn read_only_uri(path: &Path) -> String {
-    let mut out = String::from("file:");
-    for c in path.to_string_lossy().chars() {
-        match c {
-            '%' => out.push_str("%25"),
-            '?' => out.push_str("%3f"),
-            '#' => out.push_str("%23"),
-            c => out.push(c),
-        }
-    }
-    out.push_str("?mode=ro");
-    out
-}
-
 /// Import `legacy_db` into `db`, which must hold no library yet.
 pub fn import(legacy_db: &Path, db: &Db) -> anyhow::Result<ImportReport> {
     let started = std::time::Instant::now();
@@ -602,7 +587,7 @@ pub fn import(legacy_db: &Path, db: &Db) -> anyhow::Result<ImportReport> {
     report.counts.extend(small_counts);
     drop(legacy);
 
-    let uri = read_only_uri(legacy_db);
+    let uri = read_only_uri(legacy_db)?;
     let source = legacy_db.display().to_string();
     let music_counts = db.call_blocking(move |conn| {
         anyhow::ensure!(
@@ -871,13 +856,5 @@ mod tests {
         let db = Db::open_in_memory_for(Personality::Lidarr).unwrap();
         let err = import(&path, &db).unwrap_err().to_string();
         assert!(err.contains("older than 81"), "{err}");
-    }
-
-    #[test]
-    fn a_path_is_escaped_for_its_uri() {
-        assert_eq!(
-            read_only_uri(Path::new("/a b/50%?#.db")),
-            "file:/a b/50%25%3f%23.db?mode=ro"
-        );
     }
 }
