@@ -17,8 +17,8 @@ pub type HttpClient = reqwest::Client;
 /// beside it (`docs/DESIGN.md` section 21.13). Indexers, trackers and
 /// Prowlarr, which keep statistics by it, see the application they saw
 /// before, and Prowlarr counts each personality apart under the
-/// original's name. A personality with no pin yet (Lidarr) goes by
-/// Unarr's own name.
+/// original's name. A personality with no pin would go by Unarr's own
+/// name; since Lidarr's pin (milestone 6a) none is left.
 pub fn user_agent(personality: crate::Personality) -> String {
     original_user_agent(personality).unwrap_or_else(unarr_user_agent)
 }
@@ -31,8 +31,8 @@ pub fn user_agent(personality: crate::Personality) -> String {
 /// goldens were recorded with. When the maintainer says so, this becomes
 /// Unarr's own name, the Servarr team is told, and the goldens are
 /// recorded again; it is apart from [`user_agent`] so that the switch
-/// does not reach the indexers. Lidarr, which emulates nothing yet, goes
-/// by Unarr's own name.
+/// does not reach the indexers. Lidarr's are `api.lidarr.audio` and
+/// `lidarr.servarr.com`, under the same rule (docs/phase-6-lidarr.md).
 pub fn servarr_proxy_user_agent(personality: crate::Personality) -> String {
     original_user_agent(personality).unwrap_or_else(unarr_user_agent)
 }
@@ -330,8 +330,7 @@ mod tests {
     }
 
     /// Each personality goes by its pinned original's user agent, which
-    /// Prowlarr counts under the original's name; Lidarr, with no pin, by
-    /// Unarr's own.
+    /// Prowlarr counts under the original's name.
     #[test]
     fn the_user_agent_is_the_pinned_originals() {
         use crate::Personality;
@@ -345,8 +344,12 @@ mod tests {
         );
         assert_eq!(prowlarr_source(&user_agent(Personality::Sonarr)), "Sonarr");
         assert_eq!(prowlarr_source(&user_agent(Personality::Radarr)), "Radarr");
-        assert!(user_agent(Personality::Lidarr).starts_with("Unarr/"));
-        assert_eq!(prowlarr_source(&user_agent(Personality::Lidarr)), "Unarr");
+        assert_eq!(
+            user_agent(Personality::Lidarr),
+            format!("Lidarr/{} (ubuntu 24.04)", crate::pin::LIDARR.version)
+        );
+        assert_eq!(prowlarr_source(&user_agent(Personality::Lidarr)), "Lidarr");
+        assert!(unarr_user_agent().starts_with("Unarr/"));
     }
 
     /// `UserAgentParser.ParseSource` of Prowlarr 2.x, which names the
@@ -422,7 +425,10 @@ mod tests {
             servarr_proxy_user_agent(Personality::Radarr),
             format!("Radarr/{} (ubuntu 24.04)", crate::pin::RADARR.version)
         );
-        assert!(servarr_proxy_user_agent(Personality::Lidarr).starts_with("Unarr/"));
+        assert_eq!(
+            servarr_proxy_user_agent(Personality::Lidarr),
+            format!("Lidarr/{} (ubuntu 24.04)", crate::pin::LIDARR.version)
+        );
     }
 
     use crate::outbound::{CertificateValidation, Handle, Outbound, Proxy, ProxyType};

@@ -4,7 +4,7 @@ NAME  ?= unarr
 IMAGE ?= ghcr.io/bateman/unarr
 TAG   ?= dev
 
-.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr prowlarr ui ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
+.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-lidarr golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr lidarr prowlarr ui ui-sonarr ui-radarr ui-lidarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
 	upstream-plan-sonarr upstream-plan-radarr upstream-plan-prowlarr upstream-announce-sonarr upstream-announce-radarr upstream-announce-prowlarr \
 	upstream-assemble-sonarr upstream-assemble-radarr upstream-assemble-prowlarr upstream-pr-sonarr upstream-pr-radarr upstream-pr-prowlarr \
 	upstream-apply-sonarr upstream-apply-radarr upstream-apply-prowlarr upstream-prowlarr-definitions upstream-prowlarr-definitions-issue \
@@ -46,7 +46,7 @@ panic-test: ui-present ## What a panic costs, on a release build with the test-o
 	cargo test --release --target-dir target/panic-switch -p unarrd --features panic-switch --test panic
 
 ui-present:
-	@for app in sonarr radarr prowlarr; do test -f crates/unarr-api/ui/$$app/index.html || { echo "the $$app web UI is not embedded yet: run 'make ui' first (the login page tests need it)"; exit 1; }; done
+	@for app in sonarr radarr prowlarr lidarr; do test -f crates/unarr-api/ui/$$app/index.html || { echo "the $$app web UI is not embedded yet: run 'make ui' first (the login page tests need it)"; exit 1; }; done
 	@test -f crates/unarr-core/definitions/prowlarr/COMMIT || { echo "Prowlarr's indexer definitions are not there yet: run 'make ui' first (the Prowlarr tests read them)"; exit 1; }
 
 fmt: ## Format the code
@@ -107,6 +107,12 @@ golden-radarr: ## Re-record tests/fixtures/radarr/golden from the real Radarr on
 radarr: ## Run the real Radarr on a copy of the fixture, for manual comparison
 	@scripts/radarr-fixture.sh shell
 
+golden-lidarr: ## Re-record tests/fixtures/lidarr/golden from the real Lidarr on the fixture
+	@scripts/lidarr-fixture.sh golden
+
+lidarr: ## Run the real Lidarr on a copy of the fixture, for manual comparison (LIDARR_PORT moves it off 8686)
+	@scripts/lidarr-fixture.sh shell
+
 golden-prowlarr: ## Re-record tests/fixtures/prowlarr/golden from the real Prowlarr on the fixture
 	@scripts/prowlarr-fixture.sh golden
 
@@ -131,13 +137,16 @@ golden-prowlarr-writes: ## Re-record tests/fixtures/prowlarr/writes/golden: the 
 prowlarr: ## Run the real Prowlarr on a copy of the fixture, for manual comparison; the mock is its only way out (SHELL_DIRECT=1 lets it out, with a warning)
 	@scripts/prowlarr-fixture.sh shell
 
-ui: ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ## Fetch the official web UIs into crates/unarr-api/ui for embedding, and Prowlarr's pinned indexer definitions
+ui: ui-sonarr ui-radarr ui-prowlarr ui-lidarr prowlarr-definitions ## Fetch the official web UIs into crates/unarr-api/ui for embedding, and Prowlarr's pinned indexer definitions
 
 ui-sonarr: ## Fetch the official Sonarr web UI into crates/unarr-api/ui/sonarr
 	@scripts/sonarr-fixture.sh ui
 
 ui-radarr: ## Fetch the official Radarr web UI into crates/unarr-api/ui/radarr
 	@scripts/radarr-fixture.sh ui
+
+ui-lidarr: ## Fetch the official Lidarr web UI into crates/unarr-api/ui/lidarr
+	@scripts/lidarr-fixture.sh ui
 
 ui-prowlarr: ## Fetch the official Prowlarr web UI into crates/unarr-api/ui/prowlarr
 	@scripts/prowlarr-fixture.sh ui
@@ -295,8 +304,8 @@ http-audit: ## Compare status and headers of the original and of unarrd, both ru
 	@test -n "$(ORIGINAL_URL)" || { echo "usage: make http-audit ORIGINAL_URL=http://127.0.0.1:7880 [AUDIT_APP=sonarr|prowlarr] [RADARR_URL=...|UNARR_URL=...|PROWLARR_URL=...] [REQUESTS=...]"; exit 2; }
 	@python3 -I scripts/http-audit.py --app $(AUDIT_APP) --original $(ORIGINAL_URL) --unarr $(AUDIT_URL) --requests $(AUDIT_REQUESTS)
 
-anonymize: ## Anonymised copy of a Sonarr, Radarr or Prowlarr backup zip or config dir (FROM=..., APP=sonarr, OUT=.cache/anonymized)
-	@test -n "$(FROM)" || { echo "usage: make anonymize FROM=backup.zip [APP=radarr|prowlarr] [OUT=dir]"; exit 2; }
+anonymize: ## Anonymised copy of a Sonarr, Radarr, Prowlarr or Lidarr backup zip or config dir (FROM=..., APP=sonarr, OUT=.cache/anonymized)
+	@test -n "$(FROM)" || { echo "usage: make anonymize FROM=backup.zip [APP=radarr|prowlarr|lidarr] [OUT=dir]"; exit 2; }
 	@python3 scripts/arr-anonymize.py --app $(APP) --from "$(FROM)" --out "$(OUT)"
 
 check-name: ## Check a project name on crates.io, PyPI, npm, Docker Hub, brew, AUR, Repology, domains, GitHub (NAME=foo)

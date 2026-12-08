@@ -215,6 +215,14 @@ METADATA_HOSTS = (
     # indexers.prowlarr.com, is refused on purpose: the original then reads
     # the definitions of its data folder, the fixture's pinned copy.
     "prowlarr.servarr.com",
+    # Lidarr's: its metadata server, the Servarr services and the cover
+    # image hosts its metadata answers name. AcoustID (api.acoustid.org)
+    # is refused until milestone 6c gives it hand-made answers.
+    "api.lidarr.audio",
+    "lidarr.servarr.com",
+    "imagecache.lidarr.audio",
+    "coverartarchive.org",
+    "assets.fanart.tv",
 )
 # The Newznab and Torznab indexers of the Prowlarr fixture, at the hosts
 # its anonymised settings keep (decision 4 of docs/phase-5-prowlarr.md: the
@@ -281,10 +289,10 @@ def request_cookies(headers) -> dict[str, str]:
 
 
 # The hosts that serve images: answered with a stand-in, never fetched.
-ARTWORK_HOSTS = ("artworks.thetvdb.com", "image.tmdb.org")
+ARTWORK_HOSTS = ("artworks.thetvdb.com", "image.tmdb.org", "imagecache.lidarr.audio", "coverartarchive.org", "assets.fanart.tv")
 # The Servarr services, whose `v1/time` is answered with the clock and
 # whose other answers are named without the query.
-SERVICES_HOSTS = ("services.sonarr.tv", "radarr.servarr.com", "prowlarr.servarr.com")
+SERVICES_HOSTS = ("services.sonarr.tv", "radarr.servarr.com", "prowlarr.servarr.com", "lidarr.servarr.com")
 # Hosts whose fixtures are hand-made: a request for a missing one is never
 # passed on, since it would carry an account's token.
 NEVER_RECORDED = ("api.simkl.com",)

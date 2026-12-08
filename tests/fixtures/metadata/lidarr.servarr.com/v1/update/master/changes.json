@@ -1,0 +1,14 @@
+[
+ {
+  "version": "3.1.6.5079",
+  "releaseDate": "2026-09-14T15:55:45",
+  "filename": "Lidarr.master.3.1.6.5079.linux-core-x64.tar.gz",
+  "url": "https://github.com/Lidarr/Lidarr/releases/download/v3.1.6.5079/Lidarr.master.3.1.6.5079.linux-core-x64.tar.gz",
+  "changes": {
+   "new": [],
+   "fixed": []
+  },
+  "hash": "fed16c58f5de797be955e830a3a93994f020c1d8d60f5a6cb061d7647d45b8bc",
+  "branch": "master"
+ }
+]

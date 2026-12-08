@@ -9,6 +9,11 @@ reach the Internet: without this, an indexer's request from a copy of the
 fixture goes to the real host with the fixture's keys.
 
     scripts/confine-to-mock.py <copy>/prowlarr.db [--port 18989]
+    scripts/confine-to-mock.py <copy>/lidarr.db --app lidarr
+
+The settings are the same keys in every original's `Config` table; `--app`
+checks that the file is that application's database (its tables), so that
+a copy of the wrong original is not confined and then trusted.
 
 `scripts/http-audit.py --app prowlarr` and `scripts/compare-prowlarr.py`
 refuse to run against an Unarr whose `config/host` does not show such a
@@ -25,9 +30,17 @@ from pathlib import Path
 MOCK_PORT = 18989
 
 
-def confine(db: Path, port: int = MOCK_PORT) -> None:
+# A table each original's database has and the others do not.
+APP_TABLES = {"sonarr": "Series", "radarr": "Movies", "prowlarr": "Applications", "lidarr": "Artists"}
+
+
+def confine(db: Path, port: int = MOCK_PORT, app: str | None = None) -> None:
     c = sqlite3.connect(db)
     try:
+        if app is not None:
+            found = c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (APP_TABLES[app],)).fetchone()
+            if not found:
+                raise SystemExit(f"{db}: no {APP_TABLES[app]} table, not a {app} database")
         for key, value in [
             ("proxyenabled", "True"),
             ("proxytype", "Http"),
@@ -68,8 +81,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("database", type=Path)
     ap.add_argument("--port", type=int, default=MOCK_PORT)
+    ap.add_argument("--app", choices=sorted(APP_TABLES), help="the application the database must be of")
     a = ap.parse_args()
-    confine(a.database, a.port)
+    confine(a.database, a.port, a.app)
     print(f"{a.database}: proxy 127.0.0.1:{a.port}, local addresses bypassed, certificates not validated")
 
 

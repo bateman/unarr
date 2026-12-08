@@ -5,8 +5,8 @@
 //! originals use for the distribution package.
 //!
 //! The release each personality emulates is pinned in `upstream/<app>.pin`
-//! and read through [`unarr_core::pin`]; Lidarr, which emulates none yet,
-//! has placeholders here.
+//! and read through [`unarr_core::pin`]; the placeholders here stand for a
+//! personality with no pin, which none is since Lidarr's (milestone 6a).
 
 use unarr_core::{pin, Personality};
 

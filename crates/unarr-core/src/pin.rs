@@ -20,13 +20,14 @@ pub struct Pin {
 
 include!(concat!(env!("OUT_DIR"), "/pins.rs"));
 
-/// The pin of a personality; `None` for one that emulates no release yet.
+/// The pin of a personality; `None` for one that emulates no release yet
+/// (every personality has one since Lidarr's, milestone 6a).
 pub const fn of(personality: Personality) -> Option<Pin> {
     match personality {
         Personality::Sonarr => Some(SONARR),
         Personality::Radarr => Some(RADARR),
         Personality::Prowlarr => Some(PROWLARR),
-        Personality::Lidarr => None,
+        Personality::Lidarr => Some(LIDARR),
     }
 }
 
@@ -38,7 +39,7 @@ mod tests {
     /// a date such as month 13 has the right shape, and is caught here.
     #[test]
     fn the_pins_are_read() {
-        for pin in [SONARR, RADARR, PROWLARR] {
+        for pin in [SONARR, RADARR, PROWLARR, LIDARR] {
             assert!(
                 chrono::DateTime::parse_from_rfc3339(pin.build_time).is_ok(),
                 "{pin:?}"
@@ -47,6 +48,6 @@ mod tests {
         assert_eq!(of(Personality::Sonarr), Some(SONARR));
         assert_eq!(of(Personality::Radarr), Some(RADARR));
         assert_eq!(of(Personality::Prowlarr), Some(PROWLARR));
-        assert_eq!(of(Personality::Lidarr), None);
+        assert_eq!(of(Personality::Lidarr), Some(LIDARR));
     }
 }
