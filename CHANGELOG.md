@@ -29,8 +29,10 @@ each with its own database, settings, API key and log files.
 at migrations 196 to 240, `radarr.db` at 208 to 243 and `prowlarr.db` at
 37 to 44, with their `config.xml`. An older level is refused; a newer one
 is imported with a warning, its unknown columns ignored. The
-original's folder is read, never written: going back is starting the
-original again, which does not know what Unarr did meanwhile.
+original's data is never changed, and its folder can be mounted read-only
+(a `-wal` or `-journal` left by an original not stopped cleanly is then
+refused): going back is starting the original again, which does not know
+what Unarr did meanwhile.
 
 **Verified with**
 
