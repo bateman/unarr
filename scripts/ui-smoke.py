@@ -80,7 +80,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 REPO = Path(__file__).resolve().parent.parent
-APPS = ("sonarr", "radarr", "prowlarr")
+APPS = ("sonarr", "radarr", "prowlarr", "lidarr")
 # The fixtures' forms login (tests/fixtures/<app>/README.md; make golden uses it too).
 LOGIN = ("unarr", "fixture")
 MARKER = ".ui-smoke"
@@ -119,11 +119,18 @@ class Allowed:
 # would hide the defects this test is for.
 ALLOWED: list[Allowed] = [
     Allowed(
-        ("sonarr", "radarr"), "GET", r"/MediaCover/(\d+)/(?:poster|fanart|banner|clearlogo|headshot)(?:-\d+)?\.(?:jpg|png)", 404,
+        ("sonarr", "radarr", "lidarr"), "GET", r"/MediaCover/(\d+)/(?:poster|fanart|banner|clearlogo|headshot)(?:-\d+)?\.(?:jpg|png)", 404,
         "the fixture holds no artwork: the originals download it from the metadata servers, which the "
         "smoke test does not reach, and answer 404 for a cover that is not on disk, as Unarr does; the "
         "UI then shows its placeholder. Admitted only while the item has no cover folder.",
         absent="MediaCover/{0}",
+    ),
+    Allowed(
+        ("lidarr",), "GET", r"/MediaCover/Albums/(\d+)/(?:cover|disc|poster|fanart)(?:-\d+)?\.(?:jpg|png)", 404,
+        "the fixture holds no album artwork either: Lidarr keeps it under MediaCover/Albums, fetched from "
+        "its metadata server's image hosts, and answers 404 for a cover not on disk, as Unarr does. "
+        "Admitted only while the album has no cover folder.",
+        absent="MediaCover/Albums/{0}",
     ),
     Allowed(
         ("radarr",), "GET", r"/MediaCoverProxy/[0-9a-f]{64}/[A-Za-z0-9_-]+\.(?:jpg|png|gif)", 500,
@@ -156,12 +163,17 @@ PROWLARR_MINIMUM = [
 ]
 
 
+# Lidarr's: its library pages beside the pages it shares with Sonarr and
+# Radarr, its plugins page (milestone 6a's exit).
+LIDARR_MINIMUM = MINIMUM + ["/albumstudio", "/unmapped", "/system/updates", "/system/plugins"]
+
+
 def minimum(app: str) -> list[str]:
-    return PROWLARR_MINIMUM if app == "prowlarr" else MINIMUM
+    return {"prowlarr": PROWLARR_MINIMUM, "lidarr": LIDARR_MINIMUM}.get(app, MINIMUM)
 
 
 # The detail page of an item, linked from the library page; Prowlarr has none.
-DETAIL = {"sonarr": "/series/", "radarr": "/movie/", "prowlarr": None}
+DETAIL = {"sonarr": "/series/", "radarr": "/movie/", "prowlarr": None, "lidarr": "/artist/"}
 
 # The UI's CSS module classes are `<Component>-<name>-<hash>`: these match
 # whatever the hash. `prefix` is what the UI's style sheets must still define.
@@ -877,7 +889,7 @@ def claim(out: Path):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--app", default="sonarr,radarr,prowlarr", help="personalities, comma separated (default all three)")
+    ap.add_argument("--app", default="sonarr,radarr,prowlarr,lidarr", help="personalities, comma separated (default all four)")
     ap.add_argument("--unarrd", type=Path,
                     help="a prebuilt unarrd (default: cargo build --bin unarrd, the binary cargo reports)")
     ap.add_argument("--out", type=Path, help="results folder (default <UNARR_CACHE or .cache>/ui-smoke)")

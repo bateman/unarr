@@ -12,7 +12,8 @@ same APIs, the official web UIs and the same API keys, with your existing
 databases imported at first start, so the tools around them keep working
 unchanged. Each application it replaces runs inside it as a
 *personality*, with its own port, database, settings and API key. Lidarr
-is planned, not there yet. The name reads as *un arr* ("one arr" in
+is on its way: its library is imported and browsed, read-only, and it
+searches, imports and writes nothing yet. The name reads as *un arr* ("one arr" in
 Italian) and *un-arr*.
 
 It needs a fraction of the memory. At rest, each pair measured on the same
@@ -163,11 +164,18 @@ health check.
 - One static binary, one process; an internal error costs one request or
   one command, not the process.
 
-What it does not do: other notifications, import lists, download clients or
-indexer kinds (they keep their settings and do nothing); metadata files
-(Kodi, Emby and the like); import scripts; HTTPS (put a reverse proxy in
-front); OIDC sign-in; a UI language other than English; PostgreSQL; its own
-updater (change the image tag); Lidarr.
+### What it does not do
+
+- Other notifications, import lists, download clients or indexer kinds:
+  they keep their settings and do nothing.
+- Metadata files (Kodi, Emby and the like); import scripts.
+- HTTPS (put a reverse proxy in front); OIDC sign-in; a UI language other
+  than English; PostgreSQL; its own updater (change the image tag).
+- Lidarr beyond reading its library, for now (`docs/phase-6-lidarr.md`
+  has the milestones), and Lidarr's plugins: Lidarr 3 loads .NET
+  assemblies from its data folder, which Unarr cannot. `system/plugins`
+  lists none, and an install is refused.
+
 [docs/radarr-left-out.md](docs/radarr-left-out.md) lists what is left out by
 decision for Radarr, and [docs/audit/README.md](docs/audit/README.md) the
 audits against the originals and what each found.

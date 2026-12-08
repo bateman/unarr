@@ -21,7 +21,17 @@ gives 2,123 movies, past the 2,000 the targets name::
 
     scripts/scale-fixture.py --app radarr --out .cache/scaled/radarr
 
-``make scale-fixture`` writes both, under those two directories.
+``--app lidarr`` grows ``tests/fixtures/lidarr``, the trimmed copy of the
+maintainer's library: its artists with their metadata, albums, releases,
+tracks, track files and history, each copy with new ids, MusicBrainz ids
+and paths. Its default factor gives some twenty times the fixture's
+artists, the order of the maintainer's 96 artists and 250 thousand
+tracks; the whole anonymised backup under ``.cache/lidarr/full`` is the
+other measure::
+
+    scripts/scale-fixture.py --app lidarr --out .cache/scaled/lidarr
+
+``make scale-fixture`` writes all three, under those directories.
 """
 
 from __future__ import annotations
@@ -146,17 +156,105 @@ def scale_radarr(args) -> None:
     print(f"wrote {db}: {counts}")
 
 
+def scale_lidarr(args) -> None:
+    fixture = FIXTURES / "lidarr"
+    args.out.mkdir(parents=True, exist_ok=True)
+    db = args.out / "lidarr.db"
+    shutil.copy(fixture / "lidarr.db", db)
+    shutil.copy(fixture / "config.xml", args.out / "config.xml")
+    conn = sqlite3.connect(db)
+    conn.row_factory = sqlite3.Row
+
+    def rows(sql: str) -> list[dict]:
+        return [dict(r) for r in conn.execute(sql)]
+
+    artists = rows("SELECT * FROM Artists ORDER BY Id")
+    # The library's own metadata: a featured artist's stays one row.
+    metadata = rows("SELECT * FROM ArtistMetadata WHERE Id IN (SELECT ArtistMetadataId FROM Artists) ORDER BY Id")
+    owned = {m["Id"] for m in metadata}
+    albums = rows("SELECT * FROM Albums ORDER BY Id")
+    releases = rows("SELECT * FROM AlbumReleases ORDER BY Id")
+    tracks = rows("SELECT * FROM Tracks ORDER BY Id")
+    files = rows("SELECT * FROM TrackFiles ORDER BY Id")
+    history = rows("SELECT * FROM History ORDER BY Id")
+    step = 10_000_000
+
+    def moved(r: dict, k: int, *keys: str) -> dict:
+        n = dict(r)
+        for key in keys:
+            if n.get(key):
+                n[key] = n[key] + k * step
+        return n
+
+    for k in range(1, args.factor):
+        copies = []
+        for m in metadata:
+            n = moved(m, k, "Id")
+            n["ForeignArtistId"] = f"{m['ForeignArtistId']}-{k}"
+            n["Name"] = f"{m['Name']} ({k})"
+            copies.append(n)
+        copy_rows(conn, "ArtistMetadata", copies)
+        copies = []
+        for a in artists:
+            n = moved(a, k, "Id", "ArtistMetadataId")
+            n["CleanName"] = f"{a['CleanName']}{k}"
+            n["Path"] = f"{a['Path']} ({k})"
+            copies.append(n)
+        copy_rows(conn, "Artists", copies)
+        copies = []
+        for b in albums:
+            n = moved(b, k, "Id")
+            if b["ArtistMetadataId"] in owned:
+                n["ArtistMetadataId"] = b["ArtistMetadataId"] + k * step
+            n["ForeignAlbumId"] = f"{b['ForeignAlbumId']}-{k}"
+            copies.append(n)
+        copy_rows(conn, "Albums", copies)
+        copies = []
+        for r in releases:
+            n = moved(r, k, "Id", "AlbumId")
+            n["ForeignReleaseId"] = f"{r['ForeignReleaseId']}-{k}"
+            copies.append(n)
+        copy_rows(conn, "AlbumReleases", copies)
+        copies = []
+        for t in tracks:
+            n = moved(t, k, "Id", "AlbumReleaseId", "TrackFileId")
+            if t["ArtistMetadataId"] in owned:
+                n["ArtistMetadataId"] = t["ArtistMetadataId"] + k * step
+            n["ForeignTrackId"] = f"{t['ForeignTrackId']}-{k}"
+            copies.append(n)
+        copy_rows(conn, "Tracks", copies)
+        copies = []
+        for f in files:
+            n = moved(f, k, "Id", "AlbumId")
+            n["Path"] = f"{f['Path']}.{k}"
+            copies.append(n)
+        copy_rows(conn, "TrackFiles", copies)
+        copy_rows(conn, "History", [moved(h, k, "Id", "ArtistId", "AlbumId", "TrackId") for h in history])
+
+    if history:
+        pad_history(conn, args.history)
+    conn.commit()
+    tables = ("Artists", "ArtistMetadata", "Albums", "AlbumReleases", "Tracks", "TrackFiles", "History")
+    counts = {t: conn.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in tables}
+    conn.execute("VACUUM")
+    conn.close()
+    print(f"wrote {db}: {counts}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--app", choices=("sonarr", "radarr"), default="sonarr", help="which fixture to grow (default sonarr)")
-    ap.add_argument("--factor", type=int, help="how many copies of the library to hold (default 25 for sonarr, 11 for radarr)")
+    ap.add_argument("--app", choices=("sonarr", "radarr", "lidarr"), default="sonarr", help="which fixture to grow (default sonarr)")
+    ap.add_argument("--factor", type=int, help="how many copies of the library to hold (default 25 for sonarr, 11 for radarr, 20 for lidarr)")
     ap.add_argument("--history", type=int, default=50_000, help="history rows to reach (default 50000)")
     ap.add_argument("--out", type=Path, required=True, help="directory to write the database and config.xml into")
     args = ap.parse_args()
     if args.factor is None:
-        args.factor = 11 if args.app == "radarr" else 25
+        args.factor = {"radarr": 11, "lidarr": 20}.get(args.app, 25)
     if args.app == "radarr":
         scale_radarr(args)
+        return
+    if args.app == "lidarr":
+        scale_lidarr(args)
         return
 
     args.out.mkdir(parents=True, exist_ok=True)
