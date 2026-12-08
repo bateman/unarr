@@ -149,7 +149,7 @@ fn units(s: &str) -> Vec<u16> {
 }
 
 /// `LevenshteinCoefficient`.
-fn levenshtein_coefficient(a: &str, b: &str) -> f64 {
+pub(crate) fn levenshtein_coefficient(a: &str, b: &str) -> f64 {
     let (a, b) = (units(a), units(b));
     let longest = a.len().max(b.len());
     if longest == 0 {
@@ -256,7 +256,7 @@ type Scorer<'a, T> = Box<dyn Fn(&T) -> f64 + 'a>;
 
 /// `FindByStringInexact`: the candidates by descending score, kept while
 /// close to the one before and over the threshold.
-fn inexact<T>(items: &[T], score: impl Fn(&T) -> f64, threshold: f64, gap: f64) -> Vec<&T> {
+pub(crate) fn inexact<T>(items: &[T], score: impl Fn(&T) -> f64, threshold: f64, gap: f64) -> Vec<&T> {
     let mut scored: Vec<(f64, &T)> = items.iter().map(|i| (score(i), i)).collect();
     // `OrderByDescending` is stable.
     scored.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal));
