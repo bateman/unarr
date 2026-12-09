@@ -123,7 +123,7 @@ pub fn supports(kind: Kind, name: &str) -> Option<bool> {
     );
     FLAGS
         .iter()
-        .any(|f| format!("supports{}", &f[..1].to_uppercase()) + &f[1..] == name)
+        .any(|f| format!("supports{}", f[..1].to_uppercase()) + &f[1..] == name)
         .then_some(all || plex)
 }
 

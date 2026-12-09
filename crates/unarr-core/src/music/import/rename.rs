@@ -62,13 +62,16 @@ impl RenamePreview {
     }
 }
 
+/// A track file with the (absolute track number, album id) of each track it is the file of.
+type FileWithTracks = (TrackFile, Vec<(i64, i64)>);
+
 /// The files of an artist (or of one of its albums) with the tracks of
 /// the monitored releases each is the file of, in the repository's order.
 fn files_with_tracks(
     conn: &Connection,
     artist: &Artist,
     album_id: Option<i64>,
-) -> anyhow::Result<Vec<(TrackFile, Vec<(i64, i64)>)>> {
+) -> anyhow::Result<Vec<FileWithTracks>> {
     let files = match album_id {
         Some(id) => store::track_files_where(conn, "WHERE f.album_id = ?1 ORDER BY f.id", [id])?,
         None => store::track_files_where(

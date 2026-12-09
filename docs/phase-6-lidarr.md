@@ -922,3 +922,39 @@ Left to the second half: points 5 to 8 (the import pipeline, manual
 import, disk scan and watching, rename, notifications, the `retag`
 preview), the Rust mock's `search/fingerprint` by body, and the
 measurements at work of the import.
+
+## Status of 6c, December 2026 (second half)
+
+Branch `lidarr/phase-6c-import-rename`: points 5 to 8, some 6,700 lines
+of Rust with their tests, on top of the first half's 18 thousand. The
+oracle's import is recorded in `tests/fixtures/lidarr/golden-import`
+(`make golden-lidarr-import`) and replayed by `tests/contract_lidarr.rs`:
+56 answers, the hub's messages between them, and what the mock's Discord,
+webhook and Plex received.
+
+| Exit criterion | Status |
+|----------------|--------|
+| A completed download of the clips ends as named track files, identified with and without tags, with history, hub and notifications equal to the oracle | Yes, as the oracle does it. The tagged clips are identified and imported by the download monitor into the artist's folder under their own names (the fixture renames nothing, `RenameTracks` off); an upgrade of one track is refused as the original refuses it ("Has missing tracks"). The untagged clips are identified to their tracks by fingerprint and refused (40.2 % against 80 %), as the first half found, then imported by `ManualImport`. History, download history, hub messages and the three targets' payloads are equal. |
+| The identification vectors pass | Yes, the first half's, unchanged. |
+
+What the second half delivered:
+
+1. **Import** (`music::import`): the decision maker with its album and
+   track specifications, the approved-tracks import (upgrades, the old
+   file deleted to the recycle bin), completed download handling with
+   Lidarr's `importFailed`, `manualimport` (`GET`, and the `ManualImport`
+   command), the root folder scan (`RescanFolders`).
+2. **Rename** (`music::naming`, `import::rename`): the track formats,
+   multi-disc included, `rename` and `RenameFiles`.
+3. **Notifications** (`music::notifications`): Discord, the webhook and
+   Plex, created, tested and sent in Lidarr's words, on grab, import,
+   import failure and rename.
+4. **The `retag` preview**, read only.
+5. **Mocks**: both put the clips in a completed download
+   (`complete ... music=`), the Rust mock answers `search/fingerprint` by
+   its body, and the Python mock's Plex has a music section.
+
+Not done, for 6d or a later step: extras (lyrics and other files), root
+folder watching, `DownloadedAlbumsScan`, the reprocessing
+`POST /manualimport`, the metadata server in scans that add artists,
+`config/naming/examples`, and a golden of a renaming library.
