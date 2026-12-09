@@ -7,11 +7,11 @@ use std::sync::Arc;
 
 use serde_json::{json, Map, Value};
 
-use super::approve;
 use super::decide::{self, DecisionConfig, DecisionEnv, DecisionOverrides, FilterFiles};
 use super::events::MusicImportEvent;
 use super::library::DbLibrary;
 use super::local::{MusicLocalTrack, TrackDecision, TrackImportResult, TrackRejection};
+use super::{approve, completed};
 use crate::downloads::TrackedDownloadState;
 use crate::mediafiles::local::{ImportMode, ImportResultType};
 use crate::model::QualityModel;
@@ -383,11 +383,10 @@ pub fn execute(
             continue;
         };
         let output = t.item.output_path.clone().unwrap_or_default();
-        if Path::new(&output).is_dir()
-            && decide::audio_files(Path::new(&output), true).is_empty()
-            && t.item.can_move_files
-        {
-            let _ = std::fs::remove_dir_all(&output);
+        if completed::should_delete_folder(&output) && t.item.can_move_files {
+            if let Err(e) = std::fs::remove_dir_all(&output) {
+                tracing::warn!("Unable to delete folder {output}: {e}");
+            }
         }
         let album_ids = t.remote.as_ref().map(|r| r.album_ids()).unwrap_or_default();
         let expected: i64 = db
@@ -433,4 +432,170 @@ pub fn execute(
         }
     }
     (imported, events, message)
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::PathBuf;
+
+    use super::*;
+    use crate::db::Db;
+    use crate::downloadclients::DownloadClientService;
+    use crate::music::fingerprint::AllowFingerprinting;
+    use crate::store::config::MediaManagementConfig;
+    use crate::Personality;
+
+    /// A library on disk: an artist under `music/`, one album of one
+    /// track with a file, a recycle bin, and a better file in `downloads/`.
+    struct Library {
+        root: PathBuf,
+        env: DecisionEnv,
+        downloads: Arc<MusicDownloads>,
+    }
+
+    impl Library {
+        fn new(test: &str) -> Library {
+            let root =
+                std::env::temp_dir().join(format!("unarr-music-upgrade-{}-{test}", std::process::id()));
+            let _ = std::fs::remove_dir_all(&root);
+            let artist = root.join("music/Artist");
+            std::fs::create_dir_all(&artist).unwrap();
+            std::fs::create_dir_all(root.join("downloads")).unwrap();
+            std::fs::write(artist.join("old.mp3"), b"old").unwrap();
+            std::fs::write(root.join("downloads/new.mp3"), b"new").unwrap();
+            let db = Db::open_in_memory_for(Personality::Lidarr).unwrap();
+            let (artist_path, root_path) = (
+                artist.to_string_lossy().into_owned(),
+                root.join("music").to_string_lossy().into_owned(),
+            );
+            db.call_blocking(move |conn| {
+                conn.execute_batch(
+                    "INSERT INTO artist_metadata (id, foreign_artist_id, name) VALUES (1, 'a', 'Artist');
+                     INSERT INTO albums (id, foreign_album_id, artist_metadata_id, title, clean_title, album_type)
+                       VALUES (1, 'b', 1, 'Album', 'album', 'Album');
+                     INSERT INTO album_releases (id, foreign_release_id, album_id, title, status, media, track_count, monitored)
+                       VALUES (1, 'r', 1, 'Album', 'Official', '[{\"number\": 1, \"name\": \"\", \"format\": \"CD\"}]', 1, 1);
+                     INSERT INTO tracks (id, foreign_track_id, foreign_recording_id, album_release_id, artist_metadata_id,
+                                         title, track_file_id, medium_number, absolute_track_number)
+                       VALUES (1, 't', 't', 1, 1, 'Track', 1, 1, 1);",
+                )?;
+                conn.execute(
+                    "INSERT INTO artists (id, artist_metadata_id, clean_name, path) VALUES (1, 1, 'artist', ?1)",
+                    [&artist_path],
+                )?;
+                conn.execute("INSERT INTO root_folders (id, path) VALUES (1, ?1)", [&root_path])?;
+                conn.execute(
+                    "INSERT INTO track_files (id, album_id, path, size, quality, date_added, modified)
+                     VALUES (1, 1, ?1, 3, '{\"quality\": 3, \"revision\": {\"version\": 1, \"real\": 0, \"isRepack\": false}}',
+                             '2020-01-01T00:00:00Z', '2020-01-01T00:00:00Z')",
+                    [format!("{artist_path}/old.mp3")],
+                )?;
+                Ok(())
+            })
+            .unwrap();
+            let config = MediaManagementConfig {
+                recycle_bin: root.join("bin").to_string_lossy().into_owned(),
+                ..MediaManagementConfig::default()
+            };
+            let env = DecisionEnv {
+                db: db.clone(),
+                acoustid: None,
+                fpcalc: None,
+                allow_fingerprinting: AllowFingerprinting::Never,
+                config,
+                now: chrono::Utc::now(),
+            };
+            let downloads = Arc::new(MusicDownloads::new(db.clone(), DownloadClientService::new(db)));
+            Library { root, env, downloads }
+        }
+
+        /// `ManualImport` of the better file over track 1.
+        fn import(&self) -> Vec<TrackImportResult> {
+            let file = ManualImportFile {
+                path: self.root.join("downloads/new.mp3").to_string_lossy().into_owned(),
+                artist_id: 1,
+                album_id: 1,
+                album_release_id: 1,
+                track_ids: vec![1],
+                quality: QualityModel {
+                    quality_id: 6,
+                    version: 1,
+                    real: 0,
+                    is_repack: false,
+                },
+                release_group: None,
+                indexer_flags: 0,
+                download_id: None,
+                disable_release_switching: false,
+            };
+            execute(&self.env, &self.downloads, &[file], ImportMode::Move, false).0
+        }
+
+        fn rows(&self) -> Vec<String> {
+            self.env
+                .db
+                .call_blocking(|conn| {
+                    let mut stmt = conn.prepare("SELECT path FROM track_files ORDER BY id")?;
+                    let rows = stmt
+                        .query_map([], |r| r.get(0))?
+                        .collect::<Result<Vec<String>, _>>()?;
+                    Ok(rows)
+                })
+                .unwrap()
+        }
+
+        fn exists(&self, relative: &str) -> bool {
+            self.root.join(relative).is_file()
+        }
+    }
+
+    impl Drop for Library {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.root);
+        }
+    }
+
+    #[test]
+    fn an_upgrade_recycles_the_old_file_and_keeps_one_row() {
+        let library = Library::new("upgrade");
+        let results = library.import();
+        assert_eq!(results.len(), 1);
+        assert!(results[0].errors.is_empty(), "{:?}", results[0].errors);
+        assert!(
+            library.exists("bin/Artist/old.mp3"),
+            "the old file is in the recycle bin"
+        );
+        assert!(!library.exists("music/Artist/old.mp3"));
+        assert!(library.exists("music/Artist/new.mp3"), "the new file is in place");
+        assert!(!library.exists("downloads/new.mp3"));
+        let new = library
+            .root
+            .join("music/Artist/new.mp3")
+            .to_string_lossy()
+            .into_owned();
+        assert_eq!(library.rows(), vec![new]);
+    }
+
+    #[test]
+    fn a_failed_upgrade_keeps_the_old_file_and_its_row() {
+        // The recycle bin is a file: the old file cannot go, so the new one
+        // does not come.
+        let library = Library::new("refused");
+        std::fs::write(library.root.join("bin"), b"not a folder").unwrap();
+        let results = library.import();
+        assert_eq!(results.len(), 1);
+        assert_eq!(
+            results[0].errors,
+            vec!["Failed to import track, unable to move existing file to the Recycle Bin.".to_string()]
+        );
+        assert!(library.exists("music/Artist/old.mp3"), "the old file stays");
+        assert!(!library.exists("music/Artist/new.mp3"));
+        assert!(library.exists("downloads/new.mp3"), "the new file is not moved");
+        let old = library
+            .root
+            .join("music/Artist/old.mp3")
+            .to_string_lossy()
+            .into_owned();
+        assert_eq!(library.rows(), vec![old]);
+    }
 }

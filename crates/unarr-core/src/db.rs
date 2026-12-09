@@ -67,16 +67,20 @@ const PROWLARR_MIGRATIONS: &[&str] = &[concat!(
     include_str!("../migrations/prowlarr/0001_prowlarr.sql")
 )];
 
-/// Lidarr's: the shared tables, and the music side.
-const LIDARR_MIGRATIONS: &[&str] = &[concat!(
-    include_str!("../migrations/shared/0001_core.sql"),
-    include_str!("../migrations/shared/0002_provider_status.sql"),
-    include_str!("../migrations/shared/0004_commands.sql"),
-    include_str!("../migrations/shared/0006_sequences.sql"),
-    include_str!("../migrations/shared/0007_import_list_status.sql"),
-    include_str!("../migrations/shared/0010_update_history.sql"),
-    include_str!("../migrations/lidarr/0001_music.sql")
-)];
+/// Lidarr's: the shared tables and the music side, then what the music
+/// side added since.
+const LIDARR_MIGRATIONS: &[&str] = &[
+    concat!(
+        include_str!("../migrations/shared/0001_core.sql"),
+        include_str!("../migrations/shared/0002_provider_status.sql"),
+        include_str!("../migrations/shared/0004_commands.sql"),
+        include_str!("../migrations/shared/0006_sequences.sql"),
+        include_str!("../migrations/shared/0007_import_list_status.sql"),
+        include_str!("../migrations/shared/0010_update_history.sql"),
+        include_str!("../migrations/lidarr/0001_music.sql")
+    ),
+    include_str!("../migrations/lidarr/0002_tracks_recording.sql"),
+];
 
 /// Radarr's migration 243 for the media info of the movie files, also run
 /// by the importer on a database older than 243.

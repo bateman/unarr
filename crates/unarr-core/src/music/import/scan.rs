@@ -29,6 +29,11 @@ pub fn parse_filter(name: &str) -> FilterFiles {
     }
 }
 
+/// A path as `path_equals` compares it, for sets and maps.
+fn path_key(path: &str) -> String {
+    path.trim_end_matches('/').to_ascii_lowercase()
+}
+
 /// `MediaFileService.GetFilesWithBasePath`.
 fn files_with_base_path(env: &DecisionEnv, folder: &str) -> Vec<TrackFile> {
     let like = format!("{}/%", folder.trim_end_matches('/'));
@@ -50,9 +55,10 @@ fn artist_of_album(env: &DecisionEnv, album_id: i64) -> i64 {
 /// that are not on the disk dropped. Their tracks are unlinked first, so
 /// no history is written for them, as the recording shows.
 fn clean(env: &DecisionEnv, folder: &str, on_disk: &[String], events: &mut Vec<MusicImportEvent>) {
+    let on_disk: std::collections::HashSet<String> = on_disk.iter().map(|p| path_key(p)).collect();
     let missing: Vec<TrackFile> = files_with_base_path(env, folder)
         .into_iter()
-        .filter(|f| !on_disk.iter().any(|p| crate::mediafiles::path_equals(p, &f.path)))
+        .filter(|f| !on_disk.contains(&path_key(&f.path)))
         .collect();
     tracing::debug!(
         "The following files no longer exist on disk, removing from db:\n{}",
@@ -160,19 +166,18 @@ pub fn scan(env: &DecisionEnv, options: &ScanOptions) -> (Vec<MusicImportEvent>,
     events.extend(ev);
     // New files no album took are kept unmapped; known files that changed
     // are updated.
-    let mut known: Vec<TrackFile> = Vec::new();
+    let mut known: std::collections::HashMap<String, TrackFile> = std::collections::HashMap::new();
     for folder in &folders {
-        known.extend(files_with_base_path(env, folder));
+        for f in files_with_base_path(env, folder) {
+            known.entry(path_key(&f.path)).or_insert(f);
+        }
     }
     let now = env.now;
     let mut new_files = Vec::new();
     let mut updated = Vec::new();
     for d in &decisions {
         let Some(item) = &d.item else { continue };
-        match known
-            .iter()
-            .find(|f| crate::mediafiles::path_equals(&f.path, item.path()))
-        {
+        match known.get(&path_key(item.path())) {
             None => new_files.push(TrackFile {
                 id: 0,
                 album_id: 0,

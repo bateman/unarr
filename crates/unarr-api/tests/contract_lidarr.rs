@@ -525,7 +525,8 @@ fn import_mode(name: &str) -> Mode {
         | "upgrade-refresh"
         | "untagged-refresh"
         | "command-manual-import"
-        | "command-rescan-folders" => Mode::Exact(&[
+        | "command-rescan-folders"
+        | "command-rename-files" => Mode::Exact(&[
             "queued",
             "started",
             "ended",
@@ -630,8 +631,28 @@ fn import_hub_key(message: &Value) -> Option<String> {
 /// (`tests/fixtures/lidarr/golden-import`).
 #[tokio::test]
 async fn lidarr_import_goldens_match() {
-    let golden_dir = fixture_dir().join("golden-import");
-    let root = std::env::temp_dir().join(format!("unarr-lidarr-import-{}", std::process::id()));
+    replay_music_goldens("golden-import", None).await;
+}
+
+/// Milestone 6c, second half: the rename previews of the nine artists and
+/// a `RenameFiles` of one, on the fixture with renaming on, with the
+/// history, the hub and what the three targets received
+/// (`tests/fixtures/lidarr/golden-rename`).
+#[tokio::test]
+async fn lidarr_rename_goldens_match() {
+    replay_music_goldens(
+        "golden-rename",
+        Some("UPDATE naming_config SET rename_tracks = 1"),
+    )
+    .await;
+}
+
+/// Replays a set of music goldens recorded on the fixture (with `setup`
+/// run on the library first, as the recording's `setup.sh` changed the
+/// copy) against the Rust mock, the files under a folder of its own.
+async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
+    let golden_dir = fixture_dir().join(set);
+    let root = std::env::temp_dir().join(format!("unarr-lidarr-{set}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let downloads = root.join("downloads");
     let music = root.join("music");
@@ -642,8 +663,13 @@ async fn lidarr_import_goldens_match() {
         (downloads.to_string_lossy().into_owned(), "/downloads"),
         (music.to_string_lossy().into_owned(), "/music"),
     ];
-    let fpcalc = fpcalc_stand_in(&root);
-    unarr_core::music::fingerprint::set_fpcalc_path(Some(fpcalc));
+    // The stand-in is process-wide: only the set that fingerprints sets
+    // it, so that the sets can run side by side.
+    let fingerprints = set == "golden-import";
+    if fingerprints {
+        let fpcalc = fpcalc_stand_in(&root);
+        unarr_core::music::fingerprint::set_fpcalc_path(Some(fpcalc));
+    }
     let mock = unarr_mock::Mock::start_with(
         unarr_mock::fixtures_dir(),
         0,
@@ -667,6 +693,9 @@ async fn lidarr_import_goldens_match() {
                     &format!("UPDATE {table} SET path = ?1 || substr(path, 7) WHERE path LIKE '/music%'"),
                     [&music_text],
                 )?;
+            }
+            if let Some(sql) = setup {
+                conn.execute_batch(sql)?;
             }
             Ok(())
         })
@@ -861,13 +890,15 @@ async fn lidarr_import_goldens_match() {
             }
         }
     }
-    unarr_core::music::fingerprint::set_fpcalc_path(None);
+    if fingerprints {
+        unarr_core::music::fingerprint::set_fpcalc_path(None);
+    }
     drop(mock);
     let _ = std::fs::remove_dir_all(&root);
     assert!(checked > 0, "no goldens checked");
     assert!(
         failures.is_empty(),
-        "{} of {checked} import goldens differ:\n{}",
+        "{} of {checked} {set} goldens differ:\n{}",
         failures.len(),
         failures.join("\n")
     );

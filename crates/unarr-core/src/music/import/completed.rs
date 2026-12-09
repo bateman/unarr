@@ -118,7 +118,7 @@ fn empty_result_issue(folder: &str) -> Option<TrackImportResult> {
 }
 
 /// `ShouldDeleteFolder`: no audio file and no large archive left.
-fn should_delete_folder(folder: &str) -> bool {
+pub(crate) fn should_delete_folder(folder: &str) -> bool {
     if !Path::new(folder).is_dir() {
         return false;
     }

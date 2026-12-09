@@ -3628,8 +3628,18 @@ could not settle it. What changed, and what was decided on the way:
   fixture and the maintainer's Lidarr keep the files' own names
   (`RenameTracks` off): a file goes into the artist's folder under its
   name, as recorded. The track format is ported (`music::naming`) on the
-  shared token machinery, with Lidarr's tokens and cleaning; no golden
-  covers it, since the fixture does not rename.
+  shared token machinery, with Lidarr's tokens and cleaning, and checked
+  by `golden-rename`, recorded on a copy of the fixture with renaming on,
+  and by the original's two naming fixtures. Titles are cut in UTF-8
+  bytes, as the originals' `Truncate` counts them, for Sonarr's episode
+  titles as well.
+- **A move never replaces a file**: a link then an unlink, as .NET's
+  `File.Move` does on Unix, so two moves to one destination cannot
+  overwrite each other; a rename where links are not supported.
+- **A move that fails costs nothing**: the folders are checked and made
+  before an upgrade recycles the old files, a recycle that fails keeps
+  the file's row, and a rename whose row cannot be written puts the file
+  back.
 - **The retag preview reads, never writes** (decision 5): the file's tags
   against those the library gives, diffed as `AudioTag.Diff` does. No
   cover is embedded, as none is on disk for the original either.
@@ -3640,7 +3650,7 @@ could not settle it. What changed, and what was decided on the way:
 - **Disk scans drop the rows of files gone without history**, as
   recorded: the original unlinks their tracks before its history handler
   reads them.
-- **Not done here**: extras (lyrics, other files), root folder watching,
-  `DownloadedAlbumsScan`, the reprocessing `POST /manualimport`, the
-  metadata server in scans that add artists (`AddNewArtists`), and the
-  retag and rename notifications beyond Discord, webhook and Plex.
+- **Not done here, for 6d**: `config/naming/examples` and the
+  reprocessing `POST /manualimport`; possibly also extras (lyrics, other
+  files), root folder watching, `DownloadedAlbumsScan` and the metadata
+  server in scans that add artists (`AddNewArtists`).

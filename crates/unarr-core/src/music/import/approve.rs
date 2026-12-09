@@ -246,7 +246,9 @@ pub fn import(
                 if Path::new(&f.path).is_file() {
                     tracing::debug!("Removing existing track file: {}", f.path);
                     if let Err(e) = transfer::recycle_file(config, Path::new(&f.path), &subfolder) {
+                        // The file stays, and so does its row.
                         tracing::warn!(error = %e, "unable to remove {}", f.path);
+                        continue;
                     }
                 }
                 let (file, artist_id) = (f.clone(), artist.id);
@@ -329,7 +331,8 @@ pub fn import(
         )
     });
 
-    let mut imported: Vec<(TrackFile, &MusicLocalTrack, Vec<TrackFile>)> = Vec::new();
+    // Each imported file, the files it replaced, the index of its result.
+    let mut imported: Vec<(TrackFile, &MusicLocalTrack, Vec<TrackFile>, usize)> = Vec::new();
     for decision in qualified {
         let local = decision.item.as_ref().expect("approved");
         let track_ids: Vec<i64> = local.tracks().iter().map(|t| t.id).collect();
@@ -399,7 +402,7 @@ pub fn import(
         } else {
             // A file of the library matched again: its old row goes.
             let (path, artist_id) = (file.path.clone(), artist.id);
-            let _ = db.call_blocking(move |conn| {
+            let removed = db.call_blocking(move |conn| {
                 if let Some(previous) = store::track_files_where(conn, "WHERE f.path = ?1", [path])?
                     .into_iter()
                     .next()
@@ -408,12 +411,15 @@ pub fn import(
                 }
                 Ok(())
             });
+            if let Err(e) = removed {
+                tracing::warn!(error = %e, "Unable to remove the old row of {}", file.path);
+            }
             Ok(())
         };
         match outcome {
             Ok(()) => {
                 results.push(TrackImportResult::new(decision.clone(), Vec::new()));
-                imported.push((file, local, old_files));
+                imported.push((file, local, old_files, results.len() - 1));
             }
             Err(e) => {
                 tracing::warn!(error = %e, "Couldn't import track {}", local.path());
@@ -429,29 +435,38 @@ pub fn import(
     let new_download = |t: &MusicLocalTrack| !t.local.existing_file;
     let rows: Vec<(TrackFile, Vec<i64>)> = imported
         .iter()
-        .map(|(f, t, _)| (f.clone(), t.tracks().iter().map(|x| x.id).collect()))
+        .map(|(f, t, ..)| (f.clone(), t.tracks().iter().map(|x| x.id).collect()))
         .collect();
-    let inserted: Vec<TrackFile> = db
-        .call_blocking(move |conn| {
-            let tx = conn.transaction()?;
-            let mut out = Vec::new();
-            for (mut f, tracks) in rows {
-                insert_track_file(&tx, &mut f)?;
-                for t in tracks {
-                    tx.execute("UPDATE tracks SET track_file_id = ?1 WHERE id = ?2", [f.id, t])?;
-                }
-                out.push(f);
+    let written = db.call_blocking(move |conn| {
+        let tx = conn.transaction()?;
+        let mut out = Vec::new();
+        for (mut f, tracks) in rows {
+            insert_track_file(&tx, &mut f)?;
+            for t in tracks {
+                tx.execute("UPDATE tracks SET track_file_id = ?1 WHERE id = ?2", [f.id, t])?;
             }
-            tx.commit()?;
-            Ok(out)
-        })
-        .unwrap_or_default();
-    for ((_, local, old), file) in imported.iter().zip(inserted.iter()) {
+            out.push(f);
+        }
+        tx.commit()?;
+        Ok(out)
+    });
+    let inserted: Vec<TrackFile> = match written {
+        Ok(files) => files,
+        Err(e) => {
+            // The files are moved but have no row: none of them counts
+            // as imported, so the download is not completed on them.
+            tracing::error!(error = %e, "Failed to record {} imported track files", imported.len());
+            for (.., i) in &imported {
+                results[*i].errors.push("Failed to import track".into());
+            }
+            Vec::new()
+        }
+    };
+    for ((_, local, ..), file) in imported.iter().zip(inserted.iter()) {
         let artist = local.artist.as_ref().expect("approved");
         if new_download(local) {
             record_track_imported(env, file, local, artist.id, item);
         }
-        let _ = old;
         events.push(MusicImportEvent::TrackImported(Box::new(TrackImported {
             artist_id: artist.id,
             album_id: file.album_id,
@@ -485,7 +500,7 @@ pub fn import(
                 .collect();
             let old_files: Vec<TrackFile> = imported
                 .iter()
-                .flat_map(|(_, _, old)| old.iter().cloned())
+                .flat_map(|(_, _, old, _)| old.iter().cloned())
                 .filter(|f| f.album_id == album_id)
                 .collect();
             events.push(MusicImportEvent::AlbumImported(Box::new(AlbumImported {
@@ -556,6 +571,28 @@ fn upgrade_track_file(
     if !plan.existing.is_empty() && !Path::new(&parent_folder).is_dir() {
         return Err(TransferError::RootFolderMissing(parent_folder));
     }
+    // `EnsureTrackFolder`, before the old files go: a move refused
+    // for want of its folder must not cost them.
+    let root = plan.root_folder.clone().unwrap_or_default();
+    if root.trim().is_empty() {
+        return Err(TransferError::RootFolderMissing(format!(
+            "{}' is not a subdirectory of a defined root folder.",
+            plan.artist.path
+        )));
+    }
+    if !Path::new(&root).is_dir() {
+        return Err(TransferError::RootFolderMissing(root));
+    }
+    let track_folder = crate::mediafiles::parent_path(&plan.destination)
+        .unwrap_or("")
+        .to_string();
+    for folder in [plan.artist.path.as_str(), track_folder.as_str()] {
+        if !Path::new(folder).is_dir() {
+            if let Err(e) = transfer::create_folder(config, Path::new(folder)) {
+                tracing::error!(error = %e, "Unable to create directory: {folder}");
+            }
+        }
+    }
     for existing in &plan.existing {
         let parent = crate::mediafiles::parent_path(&existing.path)
             .unwrap_or("")
@@ -576,27 +613,6 @@ fn upgrade_track_file(
             artist_id: plan.artist.id,
             reason: DeleteReason::Upgrade,
         });
-    }
-    // `EnsureTrackFolder`.
-    let root = plan.root_folder.clone().unwrap_or_default();
-    if root.trim().is_empty() {
-        return Err(TransferError::RootFolderMissing(format!(
-            "{}' is not a subdirectory of a defined root folder.",
-            plan.artist.path
-        )));
-    }
-    if !Path::new(&root).is_dir() {
-        return Err(TransferError::RootFolderMissing(root));
-    }
-    let track_folder = crate::mediafiles::parent_path(&plan.destination)
-        .unwrap_or("")
-        .to_string();
-    for folder in [plan.artist.path.as_str(), track_folder.as_str()] {
-        if !Path::new(folder).is_dir() {
-            if let Err(e) = transfer::create_folder(config, Path::new(folder)) {
-                tracing::error!(error = %e, "Unable to create directory: {folder}");
-            }
-        }
     }
     let source = file.path.clone();
     if source == plan.destination {

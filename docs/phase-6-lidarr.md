@@ -930,7 +930,10 @@ of Rust with their tests, on top of the first half's 18 thousand. The
 oracle's import is recorded in `tests/fixtures/lidarr/golden-import`
 (`make golden-lidarr-import`) and replayed by `tests/contract_lidarr.rs`:
 56 answers, the hub's messages between them, and what the mock's Discord,
-webhook and Plex received.
+webhook and Plex received. Its rename is recorded in `golden-rename`
+(`make golden-lidarr-rename`), on a copy with renaming on: the previews
+of the nine artists' 311 files and a `RenameFiles`, with its history,
+hub and notifications.
 
 | Exit criterion | Status |
 |----------------|--------|
@@ -945,7 +948,8 @@ What the second half delivered:
    Lidarr's `importFailed`, `manualimport` (`GET`, and the `ManualImport`
    command), the root folder scan (`RescanFolders`).
 2. **Rename** (`music::naming`, `import::rename`): the track formats,
-   multi-disc included, `rename` and `RenameFiles`.
+   multi-disc included, `rename` and `RenameFiles`; the original's
+   `TruncatedTrackTitlesFixture` and `NestedFileNameBuilderFixture`.
 3. **Notifications** (`music::notifications`): Discord, the webhook and
    Plex, created, tested and sent in Lidarr's words, on grab, import,
    import failure and rename.
@@ -954,7 +958,7 @@ What the second half delivered:
    (`complete ... music=`), the Rust mock answers `search/fingerprint` by
    its body, and the Python mock's Plex has a music section.
 
-Not done, for 6d or a later step: extras (lyrics and other files), root
-folder watching, `DownloadedAlbumsScan`, the reprocessing
-`POST /manualimport`, the metadata server in scans that add artists,
-`config/naming/examples`, and a golden of a renaming library.
+Left to 6d: `config/naming/examples` and the reprocessing
+`POST /manualimport`; possibly also extras (lyrics and other files), root
+folder watching, `DownloadedAlbumsScan` and the metadata server in scans
+that add artists.

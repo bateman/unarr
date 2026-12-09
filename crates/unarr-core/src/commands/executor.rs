@@ -526,11 +526,12 @@ impl Runtime {
         &self.notifier
     }
 
-    /// Radarr's notifications; `None` for Sonarr's runtime.
+    /// Lidarr's notifications; `None` for the other runtimes.
     pub fn music_notifier(&self) -> Option<&Arc<crate::music::notifications::MusicNotifier>> {
         self.music_notifier.as_ref()
     }
 
+    /// Radarr's notifications; `None` for Sonarr's runtime.
     pub fn movie_notifier(&self) -> Option<&Arc<crate::movies::notifications::MovieNotifier>> {
         self.movie_notifier.as_ref()
     }

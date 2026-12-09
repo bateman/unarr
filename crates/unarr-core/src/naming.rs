@@ -336,8 +336,36 @@ fn max_length_from_formatter(formatter: Option<&str>) -> i64 {
     formatter.and_then(|f| f.trim().parse().ok()).unwrap_or(0)
 }
 
-fn take_chars(s: &str, n: usize) -> String {
-    s.chars().take(n).collect()
+/// `string.Truncate(maxLength)` of the originals: the longest start of
+/// `s`, in whole characters, that fits in `max` bytes of UTF-8.
+pub(crate) fn truncate_bytes(s: &str, max: usize) -> &str {
+    if s.len() <= max {
+        return s;
+    }
+    let mut end = 0;
+    for (i, c) in s.char_indices() {
+        if i + c.len_utf8() > max {
+            break;
+        }
+        end = i + c.len_utf8();
+    }
+    &s[..end]
+}
+
+/// The longest end of `s`, in whole characters, that fits in `max` bytes:
+/// the originals' `Reverse().Truncate(max)` read back.
+fn truncate_bytes_from_end(s: &str, max: usize) -> &str {
+    if s.len() <= max {
+        return s;
+    }
+    let mut start = s.len();
+    for (i, _) in s.char_indices().rev() {
+        if s.len() - i > max {
+            break;
+        }
+        start = i;
+    }
+    &s[start..]
 }
 
 /// `{Token:90}` keeps 90 characters and an ellipsis; `{Token:-90}` keeps the end.
@@ -352,15 +380,10 @@ pub(crate) fn truncate(input: &str, formatter: Option<&str>) -> String {
     }
     if max < 0 {
         let keep = (max.unsigned_abs() as usize).saturating_sub(3);
-        let tail: String = input.chars().rev().take(keep).collect::<String>();
-        let tail = tail
-            .trim_end_matches([' ', '.'])
-            .chars()
-            .rev()
-            .collect::<String>();
+        let tail = truncate_bytes_from_end(input, keep).trim_start_matches([' ', '.']);
         return format!("{{ellipsis}}{tail}");
     }
-    let head = take_chars(input, (max as usize).saturating_sub(3));
+    let head = truncate_bytes(input, (max as usize).saturating_sub(3));
     format!("{}{{ellipsis}}", head.trim_end_matches([' ', '.']))
 }
 
@@ -630,7 +653,14 @@ fn episode_titles(episodes: &[NamingEpisode<'_>]) -> Vec<String> {
     titles
 }
 
-fn episode_title(titles: &[String], separator: &str, max_length: i64, formatter: Option<&str>) -> String {
+/// `GetEpisodeTitle` (Sonarr), `GetTrackTitle` (Lidarr): the titles
+/// joined, or cut to `max_length` bytes as the originals count them.
+pub(crate) fn episode_title(
+    titles: &[String],
+    separator: &str,
+    max_length: i64,
+    formatter: Option<&str>,
+) -> String {
     let mut max_length = max_length;
     let from_formatter = max_length_from_formatter(formatter);
     if from_formatter > 0 {
@@ -658,7 +688,7 @@ fn episode_title(titles: &[String], separator: &str, max_length: i64, formatter:
     let keep = (max_length - 3).max(0) as usize;
     format!(
         "{}{{ellipsis}}",
-        take_chars(first, keep).trim_end_matches([' ', '.'])
+        truncate_bytes(first, keep).trim_end_matches([' ', '.'])
     )
 }
 

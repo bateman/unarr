@@ -875,7 +875,8 @@ impl MusicNotifier {
                     let p = payload(
                         &settings,
                         Some("Renamed"),
-                        Some(vec![json!({"title": lib.artist.metadata.name})]),
+                        // `Embed.Color` is an int: 0 when not set.
+                        Some(vec![json!({"title": lib.artist.metadata.name, "color": 0})]),
                     );
                     send(self.base.http(), &settings, &p)
                         .await

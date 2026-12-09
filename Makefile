@@ -4,7 +4,7 @@ NAME  ?= unarr
 IMAGE ?= ghcr.io/bateman/unarr
 TAG   ?= dev
 
-.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-lidarr golden-lidarr-acquisition golden-lidarr-import golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr lidarr prowlarr ui ui-sonarr ui-radarr ui-lidarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
+.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-lidarr golden-lidarr-acquisition golden-lidarr-import golden-lidarr-rename golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr lidarr prowlarr ui ui-sonarr ui-radarr ui-lidarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
 	upstream-plan-sonarr upstream-plan-radarr upstream-plan-prowlarr upstream-announce-sonarr upstream-announce-radarr upstream-announce-prowlarr \
 	upstream-assemble-sonarr upstream-assemble-radarr upstream-assemble-prowlarr upstream-pr-sonarr upstream-pr-radarr upstream-pr-prowlarr \
 	upstream-apply-sonarr upstream-apply-radarr upstream-apply-prowlarr upstream-prowlarr-definitions upstream-prowlarr-definitions-issue \
@@ -126,6 +126,10 @@ golden-lidarr-acquisition: ## Re-record tests/fixtures/lidarr/golden-acquisition
 golden-lidarr-import: ## Re-record tests/fixtures/lidarr/golden-import (import, manual import, previews, disk scan, notifications) from the real Lidarr on the fixture
 	@GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-import/requests.txt \
 		GOLDEN_OUT=tests/fixtures/lidarr/golden-import scripts/lidarr-fixture.sh golden
+
+golden-lidarr-rename: ## Re-record tests/fixtures/lidarr/golden-rename (rename previews and RenameFiles, renaming on) from the real Lidarr on the fixture
+	@GOLDEN_SETUP=tests/fixtures/lidarr/golden-rename/setup.sh GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-rename/requests.txt \
+		GOLDEN_OUT=tests/fixtures/lidarr/golden-rename scripts/lidarr-fixture.sh golden
 
 lidarr: ## Run the real Lidarr on a copy of the fixture, for manual comparison (LIDARR_PORT moves it off 8686)
 	@scripts/lidarr-fixture.sh shell

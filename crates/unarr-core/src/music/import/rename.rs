@@ -184,7 +184,9 @@ pub fn rename_files(
         }
         if let Some(folder) = crate::mediafiles::parent_path(&new_path) {
             if !Path::new(folder).is_dir() {
-                let _ = transfer::create_folder(&env.config, Path::new(folder));
+                if let Err(e) = transfer::create_folder(&env.config, Path::new(folder)) {
+                    tracing::warn!(error = %e, "Unable to create folder {folder}");
+                }
             }
         }
         match transfer::transfer_file(Path::new(&previous), Path::new(&new_path), TransferMode::Move) {
@@ -200,7 +202,7 @@ pub fn rename_files(
         }
         file.path = new_path;
         let (f, prev, artist_id) = (file.clone(), previous.clone(), artist.id);
-        let _ = db.call_blocking(move |conn| {
+        let written = db.call_blocking(move |conn| {
             let tx = conn.transaction()?;
             tx.execute("UPDATE track_files SET path = ?2 WHERE id = ?1", params![f.id, f.path])?;
             for track in super::approve::tracks_of_file(&tx, f.id)? {
@@ -231,6 +233,16 @@ pub fn rename_files(
             tx.commit()?;
             Ok(())
         });
+        if let Err(e) = written {
+            // The row still names the old path: put the file back there.
+            tracing::error!(error = %e, "Failed to record the rename of {previous}");
+            if let Err(e) =
+                transfer::transfer_file(Path::new(&file.path), Path::new(&previous), TransferMode::Move)
+            {
+                tracing::error!(error = %e, "Failed to move {} back to {previous}", file.path);
+            }
+            continue;
+        }
         events.push(MusicImportEvent::TrackFileRenamed {
             file: Box::new(file.clone()),
             artist_id: artist.id,

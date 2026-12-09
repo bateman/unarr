@@ -166,13 +166,23 @@ pub fn diff(old: &AudioTag, new: &AudioTag) -> Vec<(&'static str, Option<String>
     out
 }
 
-/// The previews of an album's files, or of an artist's, as
-/// `RetagTrackResource` writes them. `None` when neither is asked for.
-pub fn previews(
+/// A file the retag preview reads: its tracks, the tags the library gives
+/// it, its artist.
+pub struct RetagFile {
+    file: store::TrackFile,
+    tracks: Vec<store::Track>,
+    tags: AudioTag,
+    artist_id: i64,
+}
+
+/// What the previews of an album's files, or of an artist's, need from the
+/// database, in `RetagTrackResource`'s order. `None` when neither is asked
+/// for. The files themselves are read by [`previews`], off the database.
+pub fn load(
     conn: &Connection,
     artist_id: i64,
     album_id: Option<i64>,
-) -> anyhow::Result<Option<Vec<Value>>> {
+) -> anyhow::Result<Option<Vec<RetagFile>>> {
     let files = match album_id {
         Some(id) => store::track_files_where(conn, "WHERE f.album_id = ?1 ORDER BY f.id", [id])?,
         None => match store::get_artist(conn, artist_id)? {
@@ -207,17 +217,38 @@ pub fn previews(
             tracing::debug!("File {} is linked to multiple tracks. Not writing tags.", f.path);
             continue;
         }
-        let old = tags::read(Path::new(&f.path));
-        let Some(mut new) = track_metadata(conn, f.id)? else {
+        let Some(tags) = track_metadata(conn, f.id)? else {
             continue;
         };
+        let artist_id = store::get_album(conn, f.album_id)?.map_or(0, |a| a.artist_id);
+        out.push(RetagFile {
+            file: f,
+            tracks,
+            tags,
+            artist_id,
+        });
+    }
+    Ok(Some(out))
+}
+
+/// The previews of [`load`]'s files as `RetagTrackResource` writes them:
+/// each file's tags read from disk and diffed against the library's.
+pub fn previews(files: Vec<RetagFile>) -> Vec<Value> {
+    let mut out = Vec::new();
+    for RetagFile {
+        file: f,
+        tracks,
+        tags: mut new,
+        artist_id: artist,
+    } in files
+    {
+        let old = tags::read(Path::new(&f.path));
         // No cover is embedded (none is on disk to embed): the image stays.
         new.image_size = old.image_size;
         let changes = diff(&old, &new);
         if changes.is_empty() {
             continue;
         }
-        let artist = store::get_album(conn, f.album_id)?.map_or(0, |a| a.artist_id);
         out.push(json!({
             "artistId": artist,
             "albumId": f.album_id,
@@ -240,5 +271,5 @@ pub fn previews(
                 .collect::<Vec<_>>(),
         }));
     }
-    Ok(Some(out))
+    out
 }

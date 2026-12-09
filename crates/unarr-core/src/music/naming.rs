@@ -174,34 +174,6 @@ fn track_titles(tracks: &[NamingTrack]) -> Vec<String> {
     titles
 }
 
-fn track_title(titles: &[String], separator: &str, max_length: i64, formatter: Option<&str>) -> String {
-    let mut max_length = max_length;
-    let formatter_length = formatter.and_then(|f| f.trim().parse::<i64>().ok()).unwrap_or(0);
-    if formatter_length > 0 {
-        max_length = max_length.min(formatter_length);
-    }
-    let separator = format!(" {} ", separator.trim());
-    let joined = titles.join(&separator);
-    if joined.len() as i64 <= max_length {
-        return joined;
-    }
-    let first = titles.first().cloned().unwrap_or_default();
-    if titles.len() >= 2 {
-        let last = titles.last().cloned().unwrap_or_default();
-        if first.len() as i64 + last.len() as i64 + 3 <= max_length {
-            return format!("{}{{ellipsis}}{last}", first.trim_end_matches([' ', '.']));
-        }
-    }
-    if titles.len() > 1 && first.len() as i64 + 3 <= max_length {
-        return format!("{}{{ellipsis}}", first.trim_end_matches([' ', '.']));
-    }
-    if titles.len() == 1 && first.len() as i64 <= max_length {
-        return first;
-    }
-    let keep: String = first.chars().take((max_length - 3).max(0) as usize).collect();
-    format!("{}{{ellipsis}}", keep.trim_end_matches([' ', '.']))
-}
-
 /// `BuildTrackFileName` with renaming on.
 pub fn track_file_name(
     conn: &Connection,
@@ -463,11 +435,16 @@ pub fn track_file_name(
         let titles = track_titles(&tracks);
         let t = titles.clone();
         h.set("{Track Title}", move |m: &TokenMatch| {
-            Some(track_title(&t, "+", max_title, m.custom_format.as_deref()))
+            Some(crate::naming::episode_title(
+                &t,
+                "+",
+                max_title,
+                m.custom_format.as_deref(),
+            ))
         });
         let cleaned: Vec<String> = titles.iter().map(|t| clean_title(t)).collect();
         h.set("{Track CleanTitle}", move |m: &TokenMatch| {
-            Some(track_title(
+            Some(crate::naming::episode_title(
                 &cleaned,
                 "and",
                 max_title,
@@ -508,6 +485,255 @@ mod tests {
     #[test]
     fn a_long_title_is_cut_with_an_ellipsis() {
         let titles = vec!["A very long title indeed".to_string()];
-        assert_eq!(track_title(&titles, "+", 10, None), "A very{ellipsis}");
+        assert_eq!(
+            crate::naming::episode_title(&titles, "+", 10, None),
+            "A very{ellipsis}"
+        );
+    }
+
+    /// An in-memory library: one artist, one album, one release with the
+    /// given media numbers and names, its tracks (title, medium, number),
+    /// all on one file of the given quality.
+    struct Library {
+        conn: Connection,
+    }
+
+    impl Library {
+        fn new(
+            artist: &str,
+            album: &str,
+            media: &[(i64, &str)],
+            tracks: &[(&str, i64, i64)],
+            quality: i64,
+        ) -> Library {
+            let mut conn = Connection::open_in_memory().unwrap();
+            crate::db::migrate(&mut conn, crate::Personality::Lidarr).unwrap();
+            let media: Vec<serde_json::Value> = media
+                .iter()
+                .map(|(n, name)| serde_json::json!({"number": n, "name": name, "format": "CD"}))
+                .collect();
+            conn.execute(
+                "INSERT INTO artist_metadata (id, foreign_artist_id, name) VALUES (1, 'a', ?1)",
+                [artist],
+            )
+            .unwrap();
+            conn.execute(
+                "INSERT INTO artists (id, artist_metadata_id, clean_name, path) VALUES (1, 1, 'a', '/music/a')",
+                [],
+            )
+            .unwrap();
+            conn.execute(
+                "INSERT INTO albums (id, foreign_album_id, artist_metadata_id, title, clean_title, album_type, release_date)
+                 VALUES (1, 'b', 1, ?1, 'b', 'Album', '2020-01-15T00:00:00Z')",
+                [album],
+            )
+            .unwrap();
+            conn.execute(
+                "INSERT INTO album_releases (id, foreign_release_id, album_id, title, status, media, monitored)
+                 VALUES (1, 'r', 1, ?1, 'Official', ?2, 1)",
+                rusqlite::params![album, serde_json::Value::Array(media).to_string()],
+            )
+            .unwrap();
+            conn.execute(
+                "INSERT INTO track_files (id, album_id, path, quality, release_group, date_added, modified)
+                 VALUES (1, 1, '/downloads/x.mp3', ?1, 'LidarrTest', '2020-01-01', '2020-01-01')",
+                [serde_json::json!({"quality": quality, "revision": {"version": 1, "real": 0, "isRepack": false}}).to_string()],
+            )
+            .unwrap();
+            for (i, (title, medium, number)) in tracks.iter().enumerate() {
+                conn.execute(
+                    "INSERT INTO tracks (id, foreign_track_id, foreign_recording_id, album_release_id, artist_metadata_id,
+                                         title, track_file_id, medium_number, absolute_track_number)
+                     VALUES (?1, ?2, ?2, 1, 1, ?3, 1, ?4, ?5)",
+                    rusqlite::params![i as i64 + 1, format!("t{i}"), title, medium, number],
+                )
+                .unwrap();
+            }
+            Library { conn }
+        }
+
+        fn name(&self, naming: &NamingConfig, extension: &str) -> String {
+            let artist = store::get_artist(&self.conn, 1).unwrap().unwrap();
+            let file = store::track_files_where(&self.conn, "WHERE f.id = ?1", [1])
+                .unwrap()
+                .remove(0);
+            track_file_name(
+                &self.conn,
+                naming,
+                &artist,
+                &file,
+                extension,
+                MAX_FILE_PATH_LENGTH,
+            )
+            .unwrap()
+        }
+    }
+
+    fn renaming(standard: &str, multi: &str) -> NamingConfig {
+        NamingConfig {
+            rename_tracks: true,
+            standard_track_format: standard.into(),
+            multi_disc_track_format: multi.into(),
+            ..NamingConfig::default()
+        }
+    }
+
+    // `TruncatedTrackTitlesFixture` of the pin.
+    const LONG_FORMAT: &str = "{Artist Name} - {Album Title} - {track:00} - {Track Title} [{Quality Title}]";
+    const MP3_320: i64 = 4;
+    const SEVEN: [&str; 7] = [
+        "First Track Title 1",
+        "Another Track Title",
+        "Yet Another Track Title",
+        "Yet Another Track Title Take 2",
+        "Yet Another Track Title Take 3",
+        "Yet Another Track Title Take 4",
+        "A Really Really Really Really Long Track Title",
+    ];
+
+    fn truncated(artist: &str, titles: &[&str]) -> String {
+        let tracks: Vec<(&str, i64, i64)> = titles
+            .iter()
+            .enumerate()
+            .map(|(i, t)| (*t, 1, i as i64 + 1))
+            .collect();
+        let library = Library::new(artist, "Hail to the King", &[(14, "")], &tracks, MP3_320);
+        let name = library.name(&renaming(LONG_FORMAT, LONG_FORMAT), "");
+        assert!(name.len() <= 255, "{} bytes", name.len());
+        name
+    }
+
+    #[test]
+    fn should_truncate_with_extension() {
+        let title = "This title has to be 197 characters in length, combined with the series title, quality and episode number it becomes 254ish and the extension puts it above the 255 limit and triggers the truncation";
+        let library = Library::new(
+            "The Fantastic Life of Mr. Sisko",
+            "Hail to the King",
+            &[(14, "")],
+            &[(title, 1, 18)],
+            6,
+        );
+        let name = library.name(&renaming(LONG_FORMAT, LONG_FORMAT), ".flac");
+        assert!(name.len() <= 255);
+        assert_eq!(name, "The Fantastic Life of Mr. Sisko - Hail to the King - 18 - This title has to be 197 characters in length, combined with the series title, quality and episode number it becomes 254ish and the extension puts it above the 255 limit and triggers... [FLAC].flac");
+    }
+
+    #[test]
+    fn should_truncate_with_ellipsis_between_first_and_last_episode_titles() {
+        assert_eq!(
+            truncated("Avenged Sevenfold", &SEVEN),
+            "Avenged Sevenfold - Hail to the King - 01 - First Track Title 1...A Really Really Really Really Long Track Title [MP3-320]"
+        );
+    }
+
+    #[test]
+    fn should_truncate_with_ellipsis_if_only_first_episode_title_fits() {
+        let artist = "Lorem ipsum dolor sit amet, consectetur adipiscing elit Maecenas et magna sem Morbi vitae volutpat quam, id porta arcu Orci varius natoque penatibus et magnis dis parturient montes";
+        assert_eq!(
+            truncated(artist, &SEVEN),
+            format!("{artist} - Hail to the King - 01 - First Track Title 1... [MP3-320]")
+        );
+    }
+
+    #[test]
+    fn should_truncate_first_episode_title_with_ellipsis_if_only_partially_fits() {
+        let artist = "Lorem ipsum dolor sit amet, consectetur adipiscing elit Maecenas et magna sem Morbi vitae volutpat quam, id porta arcu Orci varius natoque penatibus et magnis dis parturient montes nascetur ridiculus musu Cras";
+        assert_eq!(
+            truncated(artist, &SEVEN[..1]),
+            format!("{artist} - Hail to the King - 01 - First... [MP3-320]")
+        );
+    }
+
+    #[test]
+    fn should_truncate_titles_measuring_artist_title_bytes() {
+        let artist = "Lor\u{e9}m ipsum dolor sit amet, consectetur adipiscing elit Maecenas et magna sem Morbi vitae volutpat quam, id porta arcu Orci varius natoque penatibus et magnis dis parturient montes nascetur ridiculus musu";
+        assert_eq!(
+            truncated(artist, &SEVEN[..1]),
+            format!("{artist} - Hail to the King - 01 - First Trac... [MP3-320]")
+        );
+    }
+
+    #[test]
+    fn should_truncate_titles_measuring_episode_title_bytes() {
+        let artist = "Lorem ipsum dolor sit amet, consectetur adipiscing elit Maecenas et magna sem Morbi vitae volutpat quam, id porta arcu Orci varius natoque penatibus et magnis dis parturient montes nascetur ridiculus musu";
+        assert_eq!(
+            truncated(artist, &["Episod\u{e9} Track Title"]),
+            format!("{artist} - Hail to the King - 01 - Episod\u{e9} Tr... [MP3-320]")
+        );
+    }
+
+    #[test]
+    fn should_truncate_titles_measuring_episode_title_bytes_middle() {
+        let artist = "Lorem ipsum dolor sit amet, consectetur adipiscing elit Maecenas et magna sem Morbi vitae volutpat quam, id porta arcu Orci varius natoque penatibus et magnis dis parturient montes nascetur ridiculus musu";
+        assert_eq!(
+            truncated(artist, &["Episode Track T\u{e9}tle"]),
+            format!("{artist} - Hail to the King - 01 - Episode Tra... [MP3-320]")
+        );
+    }
+
+    // `NestedFileNameBuilderFixture` of the pin.
+    const MP3_256: i64 = 3;
+
+    fn nested(standard: &str, multi: &str, two_media: bool) -> String {
+        let media: &[(i64, &str)] = if two_media {
+            &[(3, "Hybrid Theory"), (4, "Reanimation")]
+        } else {
+            &[(3, "Hybrid Theory")]
+        };
+        let library = Library::new(
+            "Linkin Park",
+            "Hybrid Theory",
+            media,
+            &[("City Sushi", 3, 6)],
+            MP3_256,
+        );
+        library.name(&renaming(standard, multi), "")
+    }
+
+    #[test]
+    fn should_build_nested_standard_track_filename_with_forward_slash() {
+        let format =
+            "{Album Title} {(Release Year)}/{Artist Name} - {track:00} [{Quality Title}] {[Quality Proper]}";
+        assert_eq!(
+            nested(format, format, false),
+            "Hybrid Theory (2020)/Linkin Park - 06 [MP3-256]"
+        );
+    }
+
+    #[test]
+    fn should_build_nested_standard_track_filename_with_back_slash() {
+        let format =
+            "{Album Title} {(Release Year)}\\{Artist Name} - {track:00} [{Quality Title}] {[Quality Proper]}";
+        assert_eq!(
+            nested(format, format, false),
+            "Hybrid Theory (2020)/Linkin Park - 06 [MP3-256]"
+        );
+    }
+
+    #[test]
+    fn should_build_nested_multi_track_filename_with_forward_slash() {
+        let multi = "{Album Title} {(Release Year)}/CD {medium:00}/{Artist Name} - {track:00} [{Quality Title}] {[Quality Proper]}";
+        assert_eq!(
+            nested(LONG_FORMAT, multi, true),
+            "Hybrid Theory (2020)/CD 03/Linkin Park - 06 [MP3-256]"
+        );
+    }
+
+    #[test]
+    fn should_build_nested_multi_track_filename_with_back_slash() {
+        let multi = "{Album Title} {(Release Year)}\\CD {medium:00}\\{Artist Name} - {track:00} [{Quality Title}] {[Quality Proper]}";
+        assert_eq!(
+            nested(LONG_FORMAT, multi, true),
+            "Hybrid Theory (2020)/CD 03/Linkin Park - 06 [MP3-256]"
+        );
+    }
+
+    #[test]
+    fn should_build_nested_multi_track_filename_with_medium_name() {
+        let multi = "{Album Title} {(Release Year)}/CD {medium:00} - {Medium Name}/{Artist Name} - {track:00} [{Quality Title}] {[Quality Proper]}";
+        assert_eq!(
+            nested(LONG_FORMAT, multi, true),
+            "Hybrid Theory (2020)/CD 03 - Hybrid Theory/Linkin Park - 06 [MP3-256]"
+        );
     }
 }
