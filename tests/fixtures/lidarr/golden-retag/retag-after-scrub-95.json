@@ -1,0 +1,9 @@
+{
+  "body": [],
+  "recordedAt": "2026-12-09T09:00:50Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/retag?artistId=27&albumId=95"
+  },
+  "status": 200
+}

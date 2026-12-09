@@ -1,0 +1,41 @@
+{
+  "body": {
+    "body": {
+      "artistId": 27,
+      "files": [
+        50010,
+        50011
+      ],
+      "isExclusive": false,
+      "isLongRunning": false,
+      "isTypeExclusive": false,
+      "name": "RetagFiles",
+      "requiresDiskAccess": true,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Retag Files",
+    "duration": "00:00:00.0464473",
+    "ended": "2026-12-09T09:00:42Z",
+    "id": 522740,
+    "message": "Selected track files re-tagged for Franz Ferdinand",
+    "name": "RetagFiles",
+    "priority": "normal",
+    "queued": "2026-12-09T09:00:42Z",
+    "result": "successful",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-09T09:00:42Z",
+    "stateChangeTime": "2026-12-09T09:00:42Z",
+    "status": "completed",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-09T09:00:50Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/command/522740"
+  },
+  "status": 200
+}

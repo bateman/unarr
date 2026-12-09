@@ -1,0 +1,46 @@
+{
+  "body": {
+    "body": {
+      "artistId": 27,
+      "files": [
+        50001,
+        50002,
+        50003,
+        50004,
+        50005,
+        50006,
+        50007,
+        50008,
+        50009
+      ],
+      "isExclusive": false,
+      "isLongRunning": false,
+      "isTypeExclusive": false,
+      "name": "RetagFiles",
+      "requiresDiskAccess": true,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Retag Files",
+    "id": 522739,
+    "name": "RetagFiles",
+    "priority": "normal",
+    "queued": "2026-12-09T09:00:31Z",
+    "result": "unknown",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-09T09:00:31Z",
+    "stateChangeTime": "2026-12-09T09:00:31Z",
+    "status": "started",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-09T09:00:31Z",
+  "request": {
+    "body": "bodies/command-retag-files.json",
+    "method": "POST",
+    "path": "/api/v1/command"
+  },
+  "status": 201
+}

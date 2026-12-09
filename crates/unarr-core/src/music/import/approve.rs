@@ -450,7 +450,7 @@ pub fn import(
         tx.commit()?;
         Ok(out)
     });
-    let inserted: Vec<TrackFile> = match written {
+    let mut inserted: Vec<TrackFile> = match written {
         Ok(files) => files,
         Err(e) => {
             // The files are moved but have no row: none of them counts
@@ -462,6 +462,22 @@ pub fn import(
             Vec::new()
         }
     };
+    // `WriteTags`, after the move (`UpgradeTrackFile`) or on a file of the
+    // library matched again; the size and time it leaves are the file's.
+    for ((_, local, ..), file) in imported.iter().zip(inserted.iter_mut()) {
+        match super::retag::write_tags(db, &env.tags, file.id, new_download(local), false) {
+            Ok(Some(written)) => {
+                file.size = written.size;
+                file.modified = written.modified;
+            }
+            Ok(None) => {}
+            Err(e) => tracing::warn!(
+                error = %e,
+                "Failed to write tags for {}. Try refreshing the artist to fix missing information.",
+                file.path
+            ),
+        }
+    }
     for ((_, local, ..), file) in imported.iter().zip(inserted.iter()) {
         let artist = local.artist.as_ref().expect("approved");
         if new_download(local) {

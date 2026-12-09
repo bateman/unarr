@@ -1422,6 +1422,8 @@ impl Runtime {
             | CommandBody::ManualImportTracks { .. }
             | CommandBody::RescanFolders { .. }
             | CommandBody::RenameTrackFiles { .. }
+            | CommandBody::RetagFiles { .. }
+            | CommandBody::RetagArtist { .. }
             | CommandBody::RefreshArtist { .. }
             | CommandBody::RefreshAlbum { .. }
             | CommandBody::MoveArtist { .. }
@@ -1602,6 +1604,14 @@ impl Runtime {
                 self.emit_music_import_events(side, events).await;
                 return Ok(());
             }
+            CommandBody::RetagFiles { artist_id, files } => {
+                self.retag_files(id, *artist_id, files).await?;
+                return Ok(());
+            }
+            CommandBody::RetagArtist { artist_ids } => {
+                self.retag_artists(id, artist_ids).await?;
+                return Ok(());
+            }
             CommandBody::MessagingCleanup => return self.queue.clean(now).await,
             CommandBody::CheckHealth => {
                 self.check_health(CheckSet::All).await;
@@ -1657,12 +1667,14 @@ impl Runtime {
         &self,
         side: &crate::music::commands::MusicSide,
     ) -> anyhow::Result<crate::music::import::decide::DecisionEnv> {
-        let (config, allow) = self
+        let covers = self.media_cover_dir.read().map(|d| d.clone()).ok().flatten();
+        let (config, allow, tags) = self
             .db
-            .call(|conn| {
+            .call(move |conn| {
                 Ok((
                     crate::store::config::MediaManagementConfig::load(conn)?,
                     crate::music::fingerprint::AllowFingerprinting::load(conn)?,
+                    crate::music::import::retag::TagSettings::load(conn, covers)?,
                 ))
             })
             .await?;
@@ -1675,6 +1687,7 @@ impl Runtime {
             fpcalc: crate::music::fingerprint::detected(),
             allow_fingerprinting: allow,
             config,
+            tags,
             now: self.now(),
         })
     }

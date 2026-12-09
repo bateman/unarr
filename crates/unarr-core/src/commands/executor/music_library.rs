@@ -5,6 +5,7 @@
 
 use super::{CommandBody, CommandPriority, CommandTrigger, Event, Runtime};
 use crate::music::import::events::MusicImportEvent;
+use crate::music::import::retag::TagSettings;
 use crate::music::metadata::LidarrMetadata;
 use crate::music::refresh::{self, LibraryEvent, RefreshEnv};
 use crate::search::Trigger;
@@ -443,6 +444,83 @@ impl Runtime {
                     )
                     .await?;
             }
+        }
+        Ok(())
+    }
+
+    /// What tag writing reads: the settings, this installation's covers.
+    pub(super) async fn tag_settings(&self) -> anyhow::Result<TagSettings> {
+        let covers = self.media_cover_dir.read().map(|d| d.clone()).ok().flatten();
+        self.db.call(move |conn| TagSettings::load(conn, covers)).await
+    }
+
+    /// Each file re-tagged, off the runtime's threads; a file that fails is
+    /// logged and the others go on.
+    async fn write_tags_of(&self, settings: &TagSettings, files: Vec<i64>) {
+        for file_id in files {
+            let (db, settings) = (self.db.clone(), settings.clone());
+            let written = tokio::task::spawn_blocking(move || {
+                crate::music::import::retag::write_tags(&db, &settings, file_id, false, true)
+            })
+            .await;
+            match written {
+                Ok(Ok(_)) => {}
+                Ok(Err(e)) => tracing::error!(error = %e, file_id, "Failed to write tags"),
+                Err(e) => tracing::error!(error = %e, file_id, "Failed to write tags"),
+            }
+        }
+    }
+
+    /// `AudioTagService.Execute(RetagFilesCommand)`.
+    pub(super) async fn retag_files(&self, id: i64, artist_id: i64, files: &[i64]) -> anyhow::Result<()> {
+        let ids = files.to_vec();
+        let (name, existing) = self
+            .db
+            .call(move |conn| {
+                let artist = crate::music::store::get_artist(conn, artist_id)?
+                    .ok_or_else(|| anyhow::anyhow!("Artist with ID {artist_id} does not exist"))?;
+                let mut existing = Vec::new();
+                for f in ids {
+                    if !crate::music::store::track_files_where(conn, "WHERE f.id = ?1", [f])?.is_empty() {
+                        existing.push(f);
+                    }
+                }
+                Ok((artist.metadata.name, existing))
+            })
+            .await?;
+        let settings = self.tag_settings().await?;
+        self.progress(id, format!("Re-tagging {} files for {}", existing.len(), name));
+        self.write_tags_of(&settings, existing).await;
+        self.progress(id, format!("Selected track files re-tagged for {name}"));
+        Ok(())
+    }
+
+    /// `AudioTagService.Execute(RetagArtistCommand)`.
+    pub(super) async fn retag_artists(&self, id: i64, artist_ids: &[i64]) -> anyhow::Result<()> {
+        tracing::debug!("Re-tagging all files for selected artists");
+        let settings = self.tag_settings().await?;
+        for &artist_id in artist_ids {
+            let found = self
+                .db
+                .call(move |conn| {
+                    let Some(artist) = crate::music::store::get_artist(conn, artist_id)? else {
+                        return Ok(None);
+                    };
+                    let files = crate::music::store::track_files_where(
+                        conn,
+                        "JOIN albums b ON b.id = f.album_id WHERE b.artist_metadata_id = ?1 ORDER BY f.id",
+                        [artist.metadata.id],
+                    )?;
+                    Ok(Some((
+                        artist.metadata.name,
+                        files.into_iter().map(|f| f.id).collect::<Vec<_>>(),
+                    )))
+                })
+                .await?;
+            let Some((name, files)) = found else { continue };
+            self.progress(id, format!("Re-tagging all files in artist: {name}"));
+            self.write_tags_of(&settings, files).await;
+            self.progress(id, format!("All track files re-tagged for {name}"));
         }
         Ok(())
     }

@@ -374,6 +374,15 @@ pub enum CommandBody {
         artist_id: i64,
         files: Vec<i64>,
     },
+    /// Lidarr's `RetagFilesCommand`: an artist's files re-tagged.
+    RetagFiles {
+        artist_id: i64,
+        files: Vec<i64>,
+    },
+    /// Lidarr's `RetagArtistCommand`: every file of these artists.
+    RetagArtist {
+        artist_ids: Vec<i64>,
+    },
     /// Radarr's `RenameMovieCommand`: every file of each movie.
     RenameMovie {
         movie_ids: Vec<i64>,
@@ -562,6 +571,14 @@ const NAMES: &[(&str, &str)] = &[
     ),
     ("RefreshAlbum", "NzbDrone.Core.Music.Commands.RefreshAlbumCommand"),
     ("MoveArtist", "NzbDrone.Core.Music.Commands.MoveArtistCommand"),
+    (
+        "RetagFiles",
+        "NzbDrone.Core.MediaFiles.Commands.RetagFilesCommand",
+    ),
+    (
+        "RetagArtist",
+        "NzbDrone.Core.MediaFiles.Commands.RetagArtistCommand",
+    ),
     (
         "BulkMoveArtist",
         "NzbDrone.Core.Music.Commands.BulkMoveArtistCommand",
@@ -909,6 +926,8 @@ impl CommandBody {
                     | CommandBody::ManualImportTracks { .. }
                     | CommandBody::RescanFolders { .. }
                     | CommandBody::RenameTrackFiles { .. }
+                    | CommandBody::RetagFiles { .. }
+                    | CommandBody::RetagArtist { .. }
                     | CommandBody::RefreshArtist { .. }
                     | CommandBody::RefreshAlbum { .. }
                     | CommandBody::MoveArtist { .. }
@@ -1183,6 +1202,13 @@ impl CommandBody {
                 album_id: body["albumId"].as_i64(),
                 is_new_album: body["isNewAlbum"].as_bool().unwrap_or(false),
             },
+            "RetagFiles" => CommandBody::RetagFiles {
+                artist_id: body["artistId"].as_i64().unwrap_or(0),
+                files: ints(&body["files"]),
+            },
+            "RetagArtist" => CommandBody::RetagArtist {
+                artist_ids: ints(&body["artistIds"]),
+            },
             "MoveArtist" => CommandBody::MoveArtist {
                 artist_id: body["artistId"].as_i64().unwrap_or(0),
                 source_path: body["sourcePath"].as_str().unwrap_or("").to_string(),
@@ -1269,6 +1295,8 @@ impl CommandBody {
             CommandBody::MoveArtist { .. } => "MoveArtist",
             CommandBody::BulkMoveArtist { .. } => "BulkMoveArtist",
             CommandBody::RenameTrackFiles { .. } => "RenameFiles",
+            CommandBody::RetagFiles { .. } => "RetagFiles",
+            CommandBody::RetagArtist { .. } => "RetagArtist",
             CommandBody::RenameMovie { .. } => "RenameMovie",
             CommandBody::MoviesSearch { .. } => "MoviesSearch",
             CommandBody::MissingMoviesSearch { .. } => "MissingMoviesSearch",
@@ -1364,6 +1392,8 @@ impl CommandBody {
                 | CommandBody::ManualImportTracks { .. }
                 | CommandBody::RescanFolders { .. }
                 | CommandBody::RenameTrackFiles { .. }
+                | CommandBody::RetagFiles { .. }
+                | CommandBody::RetagArtist { .. }
                 | CommandBody::RenameMovie { .. }
                 | CommandBody::MoveSeries { .. }
                 | CommandBody::BulkMoveSeries { .. }
@@ -1557,9 +1587,13 @@ impl CommandBody {
                     m.insert("artistIds".into(), json!(ids));
                 }
             }
-            CommandBody::RenameTrackFiles { artist_id, files } => {
+            CommandBody::RenameTrackFiles { artist_id, files }
+            | CommandBody::RetagFiles { artist_id, files } => {
                 m.insert("artistId".into(), json!(artist_id));
                 m.insert("files".into(), json!(files));
+            }
+            CommandBody::RetagArtist { artist_ids } => {
+                m.insert("artistIds".into(), json!(artist_ids));
             }
             CommandBody::RefreshArtist {
                 artist_ids,

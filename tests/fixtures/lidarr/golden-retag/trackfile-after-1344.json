@@ -1,0 +1,134 @@
+{
+  "body": [
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:58Z",
+      "id": 50001,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "0 kbps",
+        "audioBits": "",
+        "audioChannels": 0,
+        "audioCodec": "Unknown",
+        "audioSampleRate": "0kHz"
+      },
+      "path": "/music/Franz Ferdinand/Remixes (2006)/01.flac",
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 2,
+      "size": 67793
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:58Z",
+      "id": 50002,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "0 kbps",
+        "audioBits": "",
+        "audioChannels": 0,
+        "audioCodec": "Unknown",
+        "audioSampleRate": "0kHz"
+      },
+      "path": "/music/Franz Ferdinand/Remixes (2006)/02.flac",
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 2,
+      "size": 189953
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:58Z",
+      "id": 50003,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "0 kbps",
+        "audioBits": "",
+        "audioChannels": 0,
+        "audioCodec": "Unknown",
+        "audioSampleRate": "0kHz"
+      },
+      "path": "/music/Franz Ferdinand/Remixes (2006)/03.mp3",
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 2,
+      "size": 111048
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:58Z",
+      "id": 50004,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "0 kbps",
+        "audioBits": "",
+        "audioChannels": 0,
+        "audioCodec": "Unknown",
+        "audioSampleRate": "0kHz"
+      },
+      "path": "/music/Franz Ferdinand/Remixes (2006)/04.mp3",
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 2,
+      "size": 110507
+    }
+  ],
+  "recordedAt": "2026-12-09T09:00:42Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/trackfile?albumId=1344"
+  },
+  "status": 200
+}

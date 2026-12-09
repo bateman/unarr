@@ -595,6 +595,7 @@ mod tests {
                 fpcalc: None,
                 allow_fingerprinting: AllowFingerprinting::Never,
                 config,
+                tags: Default::default(),
                 now: chrono::Utc::now(),
             };
             let downloads = Arc::new(MusicDownloads::new(db.clone(), DownloadClientService::new(db)));

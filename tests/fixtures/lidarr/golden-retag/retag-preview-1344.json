@@ -1,0 +1,170 @@
+{
+  "body": [
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Media Format",
+          "newValue": "Unknown",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Label",
+          "oldValue": "Domino"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Glitch / Electronic / House / Indie Rock / Rock",
+          "oldValue": "Indie Rock"
+        },
+        {
+          "field": "Image Size",
+          "newValue": "11603",
+          "oldValue": "0"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Remixes (2006)/01.flac",
+      "trackFileId": 50001,
+      "trackNumbers": [
+        1
+      ]
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Title",
+          "newValue": "I’m Your Villain (Remixed by Lindstrom)",
+          "oldValue": "The Fallen (Ruined by Justice)"
+        },
+        {
+          "field": "Track",
+          "newValue": "2",
+          "oldValue": "1"
+        },
+        {
+          "field": "Media Format",
+          "newValue": "Unknown",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Label",
+          "oldValue": "Domino"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Glitch / Electronic / House / Indie Rock / Rock",
+          "oldValue": "Indie Rock"
+        },
+        {
+          "field": "Image Size",
+          "newValue": "11603",
+          "oldValue": "0"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Remixes (2006)/02.flac",
+      "trackFileId": 50002,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Title",
+          "newValue": "Do You Want To (Erol Alkan’s Glam Racket)",
+          "oldValue": "The Fallen (Ruined by Justice)"
+        },
+        {
+          "field": "Track",
+          "newValue": "3",
+          "oldValue": "1"
+        },
+        {
+          "field": "Media Format",
+          "newValue": "Unknown",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Original Release Date",
+          "newValue": "2006-01-01"
+        },
+        {
+          "field": "Label",
+          "oldValue": "Domino"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Glitch / Electronic / House / Indie Rock / Rock",
+          "oldValue": "Indie Rock"
+        },
+        {
+          "field": "Image Size",
+          "newValue": "11603",
+          "oldValue": "0"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Remixes (2006)/03.mp3",
+      "trackFileId": 50003,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Media Format",
+          "newValue": "Unknown",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Label",
+          "oldValue": "Domino"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Glitch / Electronic / House / Indie Rock / Rock",
+          "oldValue": "Indie Rock"
+        },
+        {
+          "field": "Image Size",
+          "newValue": "11603",
+          "oldValue": "0"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Remixes (2006)/04.mp3",
+      "trackFileId": 50004,
+      "trackNumbers": [
+        4
+      ]
+    }
+  ],
+  "recordedAt": "2026-12-09T09:00:31Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/retag?artistId=27&albumId=1344"
+  },
+  "status": 200
+}

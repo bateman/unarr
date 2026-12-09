@@ -526,7 +526,9 @@ fn import_mode(name: &str) -> Mode {
         | "untagged-refresh"
         | "command-manual-import"
         | "command-rescan-folders"
-        | "command-rename-files" => Mode::Exact(&[
+        | "command-rename-files"
+        | "command-retag-files"
+        | "command-retag-scrub" => Mode::Exact(&[
             "queued",
             "started",
             "ended",
@@ -744,6 +746,122 @@ async fn lidarr_settings_goldens_match() {
     replay_music_goldens("golden-settings", Some(OBSOLETE_PROVIDERS)).await;
 }
 
+/// `golden-retag/setup.sh`'s eleven track files, linked to their tracks.
+const RETAG_FILES: &str = "
+    INSERT INTO track_files (id, album_id, path, size, quality, media_info, date_added, modified, indexer_flags) VALUES
+        (50001, 1344, '/music/Franz Ferdinand/Remixes (2006)/01.flac', 0, '{\"quality\":0}', '{}', '2026-03-07T15:43:58Z', '2026-03-07T15:03:37Z', 0),
+        (50002, 1344, '/music/Franz Ferdinand/Remixes (2006)/02.flac', 0, '{\"quality\":0}', '{}', '2026-03-07T15:43:58Z', '2026-03-07T15:03:37Z', 0),
+        (50003, 1344, '/music/Franz Ferdinand/Remixes (2006)/03.mp3', 0, '{\"quality\":0}', '{}', '2026-03-07T15:43:58Z', '2026-03-07T15:03:37Z', 0),
+        (50004, 1344, '/music/Franz Ferdinand/Remixes (2006)/04.mp3', 0, '{\"quality\":0}', '{}', '2026-03-07T15:43:58Z', '2026-03-07T15:03:37Z', 0),
+        (50005, 95, '/music/Franz Ferdinand/Franz Ferdinand (2004)/01.mp3', 0, '{\"quality\":0}', '{}', '2026-03-07T15:43:58Z', '2026-03-07T15:03:37Z', 0),
+        (50006, 95, '/music/Franz Ferdinand/Franz Ferdinand (2004)/02.mp3', 0, '{\"quality\":0}', '{}', '2026-03-07T15:43:58Z', '2026-03-07T15:03:37Z', 0),
+        (50007, 95, '/music/Franz Ferdinand/Franz Ferdinand (2004)/03.m4a', 0, '{\"quality\":0}', '{}', '2026-03-07T15:43:58Z', '2026-03-07T15:03:37Z', 0),
+        (50008, 95, '/music/Franz Ferdinand/Franz Ferdinand (2004)/04.wv', 0, '{\"quality\":0}', '{}', '2026-03-07T15:43:58Z', '2026-03-07T15:03:37Z', 0),
+        (50009, 95, '/music/Franz Ferdinand/Franz Ferdinand (2004)/05.wma', 0, '{\"quality\":0}', '{}', '2026-03-07T15:43:58Z', '2026-03-07T15:03:37Z', 0),
+        (50010, 95, '/music/Franz Ferdinand/Franz Ferdinand (2004)/06.mp3', 0, '{\"quality\":0}', '{}', '2026-03-07T15:43:58Z', '2026-03-07T15:03:37Z', 0),
+        (50011, 95, '/music/Franz Ferdinand/Franz Ferdinand (2004)/07.flac', 0, '{\"quality\":0}', '{}', '2026-03-07T15:43:58Z', '2026-03-07T15:03:37Z', 0);
+    UPDATE tracks SET track_file_id = 50001 WHERE id = 229235;
+    UPDATE tracks SET track_file_id = 50002 WHERE id = 229236;
+    UPDATE tracks SET track_file_id = 50003 WHERE id = 229237;
+    UPDATE tracks SET track_file_id = 50004 WHERE id = 229238;
+    UPDATE tracks SET track_file_id = 50005 WHERE id = 16414;
+    UPDATE tracks SET track_file_id = 50006 WHERE id = 16415;
+    UPDATE tracks SET track_file_id = 50007 WHERE id = 16416;
+    UPDATE tracks SET track_file_id = 50008 WHERE id = 16417;
+    UPDATE tracks SET track_file_id = 50009 WHERE id = 16418;
+    UPDATE tracks SET track_file_id = 50010 WHERE id = 16419;
+    UPDATE tracks SET track_file_id = 50011 WHERE id = 16420;
+";
+
+/// Milestone 6d's tag writing (decision 5), recorded from the real Lidarr
+/// (`tests/fixtures/lidarr/golden-retag`): the answers, then the files
+/// Unarr wrote against those the original wrote, the padding aside.
+#[tokio::test]
+async fn lidarr_retag_goldens_match() {
+    replay_music_goldens("golden-retag", Some(RETAG_FILES)).await;
+}
+
+/// Drops, from a retag preview or a list of track files, the files of the
+/// formats Unarr does not write yet.
+fn retag_written_only(v: &mut Value) {
+    if let Value::Array(items) = v {
+        items.retain(|i| {
+            i["path"]
+                .as_str()
+                .is_none_or(|p| unarr_core::music::tags::write::supports(Path::new(p)))
+        });
+    }
+}
+
+/// A FLAC file's metadata blocks but the padding, and its frames: what
+/// two writers of the same tags agree on whatever room they leave.
+fn without_padding(name: &str, bytes: &[u8]) -> Vec<u8> {
+    if !name.ends_with(".flac") || !bytes.starts_with(b"fLaC") {
+        return bytes.to_vec();
+    }
+    let mut out = b"fLaC".to_vec();
+    let mut pos = 4;
+    while pos + 4 <= bytes.len() {
+        let kind = bytes[pos] & 0x7f;
+        let last = bytes[pos] & 0x80 != 0;
+        let len = u32::from_be_bytes([0, bytes[pos + 1], bytes[pos + 2], bytes[pos + 3]]) as usize;
+        if kind != 1 {
+            out.push(kind);
+            out.extend_from_slice(&bytes[pos + 1..(pos + 4 + len).min(bytes.len())]);
+        }
+        pos += 4 + len;
+        if last {
+            break;
+        }
+    }
+    out.extend_from_slice(&bytes[pos.min(bytes.len())..]);
+    out
+}
+
+/// The files Unarr wrote against those the original wrote: the same bytes,
+/// the padding aside, for the formats Unarr writes.
+fn compare_written(original: &Path, unarr: &Path) -> Vec<String> {
+    let mut failures = Vec::new();
+    for album in std::fs::read_dir(original).expect("written/").flatten() {
+        for file in std::fs::read_dir(album.path())
+            .expect("an album's files")
+            .flatten()
+        {
+            let path = file.path();
+            if !unarr_core::music::tags::write::supports(&path) {
+                continue;
+            }
+            let name = format!(
+                "{}/{}",
+                album.file_name().to_string_lossy(),
+                file.file_name().to_string_lossy()
+            );
+            let want = std::fs::read(&path).expect("the original's file");
+            let Ok(got) = std::fs::read(unarr.join(&name)) else {
+                failures.push(format!("written/{name}: Unarr has no such file"));
+                continue;
+            };
+            if want == got {
+                continue;
+            }
+            let (w, g) = (without_padding(&name, &want), without_padding(&name, &got));
+            if w != g {
+                let at = w
+                    .iter()
+                    .zip(&g)
+                    .position(|(a, b)| a != b)
+                    .unwrap_or(w.len().min(g.len()));
+                failures.push(format!(
+                    "written/{name}: Unarr's bytes differ from the original's at {at} (of {} and {}, padding aside)",
+                    w.len(),
+                    g.len()
+                ));
+            }
+        }
+    }
+    failures
+}
+
 /// Replays a set of music goldens recorded on the fixture (with `setup`
 /// run on the library first, as the recording's `setup.sh` changed the
 /// copy) against the Rust mock, the files under a folder of its own.
@@ -787,18 +905,28 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
     .expect("a mock on a free port");
     let state = build_state(&root);
     state.set_metadata_upstreams(unarr_core::metadata::Upstreams::mock(&mock.url()));
+    if set == "golden-retag" {
+        // `setup.sh`'s stand-in cover of Remixes.
+        let covers = root.join("appdata/MediaCover/Albums/1344");
+        std::fs::create_dir_all(&covers).expect("the covers' folder");
+        std::fs::copy(
+            fixture_dir().join("../metadata/artwork/poster.jpg"),
+            covers.join("cover.jpg"),
+        )
+        .expect("the stand-in cover");
+    }
     let music_text = music.to_string_lossy().into_owned();
     state
         .db()
         .call(move |conn| {
+            if let Some(sql) = setup {
+                conn.execute_batch(sql)?;
+            }
             for table in ["root_folders", "artists", "track_files"] {
                 conn.execute(
                     &format!("UPDATE {table} SET path = ?1 || substr(path, 7) WHERE path LIKE '/music%'"),
                     [&music_text],
                 )?;
-            }
-            if let Some(sql) = setup {
-                conn.execute_batch(sql)?;
             }
             // What the start does (`unarrd`), after the copy was changed.
             unarr_api::routes::providers::remove_missing_implementations(conn, Personality::Lidarr)?;
@@ -955,6 +1083,12 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
             _ => import_mode(&g.name),
         };
         let (mut want, mut body) = (g.body.clone(), body);
+        if set == "golden-retag" {
+            // The formats Unarr does not write yet are left out on both
+            // sides.
+            retag_written_only(&mut want);
+            retag_written_only(&mut body);
+        }
         if set == "golden-library" {
             // The covers a folder holds come in the folder's order, the
             // file system's.
@@ -1018,6 +1152,12 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
                 failures.push(format!("hub, stretch {i}: Unarr sent, the original did not: {k}"));
             }
         }
+    }
+    if set == "golden-retag" && only.is_empty() {
+        failures.extend(compare_written(
+            &golden_dir.join("written"),
+            &music.join("Franz Ferdinand"),
+        ));
     }
     drop(mock);
     let _ = std::fs::remove_dir_all(&root);

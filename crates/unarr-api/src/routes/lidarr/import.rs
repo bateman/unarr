@@ -323,14 +323,20 @@ pub async fn retag(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<Ve
     let p = Params::from_uri(&uri);
     let artist_id = p.get("artistId").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0);
     let album_id = p.get("albumId").and_then(|v| v.parse::<i64>().ok());
-    let files = state
+    let covers = Some(state.runtime().media_cover_dir.clone());
+    let (files, scrub) = state
         .db()
-        .call(move |conn| unarr_core::music::import::retag::load(conn, artist_id, album_id))
+        .call(move |conn| {
+            use unarr_core::music::import::retag;
+            let settings = retag::TagSettings::load(conn, covers)?;
+            Ok(retag::load(conn, artist_id, album_id, &settings)?.map(|f| (f, settings.scrub)))
+        })
         .await?
         .ok_or_else(|| ApiError::ModelNotFound(format!("Artist with ID {artist_id} does not exist")))?;
     // The files' tags are read off the database's thread.
-    let previews = tokio::task::spawn_blocking(move || unarr_core::music::import::retag::previews(files))
-        .await
-        .map_err(|e| ApiError::Internal(anyhow::anyhow!(e.to_string())))?;
+    let previews =
+        tokio::task::spawn_blocking(move || unarr_core::music::import::retag::previews(files, scrub))
+            .await
+            .map_err(|e| ApiError::Internal(anyhow::anyhow!(e.to_string())))?;
     Ok(Json(previews))
 }
