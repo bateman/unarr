@@ -1063,9 +1063,10 @@ Not done in this half:
   yet, as the original would; `RetagFiles` then leaves them as they are.
   The preview's resource has no field to say so, and the original's UI
   would not show one: Unarr logs it.
-- **The optional points**: root folder watching, `DownloadedAlbumsScan`,
-  extras (lyrics and other files), the metadata server in scans that add
-  artists (`AddNewArtists` adds no artist yet).
+- **The optional points**: `DownloadedAlbumsScan`, extras (lyrics and
+  other files), the metadata server in scans that add artists
+  (`AddNewArtists` adds no artist yet). Root folder watching was done
+  later ("Root folder watching", below).
 
 ## Status of 6d, December 2026 (second half)
 
@@ -1141,13 +1142,17 @@ No homelab data is in this repository: names below are placeholders.
 Before:
 
 1. **Check the NAS Lidarr's settings that Unarr does not implement**, in
-   its UI or its backup: Settings > Media Management > *Watch Root
-   Folders for file changes* (root folder watching) and *Import Extra
+   its UI or its backup: Settings > Media Management > *Import Extra
    Files* (lyrics and other files), and Settings > Metadata (Kodi, WDTV,
-   Roksbox, off on the NAS). If watching is on, new files dropped into
-   the library are found by the next scheduled rescan instead; if extra
-   files are on, they stay in the download folder. Also: plugins (none),
-   *Write Audio Tags* (No on the NAS; Unarr writes FLAC and MP3 only).
+   Roksbox, off on the NAS). If extra files are on, they stay in the
+   download folder. Also: plugins (none), *Write Audio Tags* (No on the
+   NAS; Unarr writes FLAC and MP3 only). *Watch Root Folders for file
+   changes* (on on the NAS) is implemented: check the inotify limit on
+   the NAS's host, `cat /proc/sys/fs/inotify/max_user_watches`. Unarr
+   needs one watch per folder of the library, about 1,620 for the
+   maintainer's (the root folder, 96 artists, 1,520 albums, and any disc
+   subfolders); the limit is shared by every process of the same user on
+   the host, containers included, and is at least 8,192.
 2. **`fpcalc`**: fetch the arm64 binary (the `fpcalc-1.6.0` release asset,
    or `make fpcalc-arm64` on any Linux machine with Python 3, cmake and
    make), check `sha256sum fpcalc` against `arm64.sha256` in
@@ -1196,6 +1201,92 @@ Verify:
    finding 14).
 10. Housekeeping (System > Tasks > Housekeeping) runs, and the UI stays
     responsive while it compacts the database.
+11. Root folder watching: the log says `Watching directory <root folder>`
+    at the start, and no `Error watching path` or `Error in Directory
+    watcher`. A file copied by hand into an album folder is followed,
+    about 30 seconds later, by one `RescanFolders` of the root folder
+    (System > Tasks, or the Activity page's hub); the album shows the
+    file, and History has no row for it. An import of a download is not
+    followed by one.
 
 The way back: stop Unarr, start the original Lidarr on its untouched
 config folder.
+
+## Root folder watching, December 2026
+
+Branch `lidarr/root-folder-watching`, issue #13: the original's
+`RootFolderWatchingService` (Lidarr 3.1.6.5079), for the maintainer's
+Lidarr, which has *Watch Root Folders for file changes* on.
+
+What it does, as the original:
+
+- **When**: with `WatchLibraryForChanges` on (the default), each root
+  folder is watched with all its subfolders from the start; saving the
+  settings starts or stops it when the setting changed; a root folder
+  added is watched, one deleted is not.
+- **What is gathered**: creations, deletions, renames and writes
+  (`FileName | DirectoryName | LastWrite`). Once 30 seconds pass without
+  another change (the debouncer restarts at each), the changes are
+  sorted: `.partial~` and `.backup~` files, files whose extension is not
+  an audio one, and paths with no extension that are no folder are
+  ignored; so is what Lidarr reported changing itself
+  (`ReportFileSystemChangeBeginning`), with the folders above it and the
+  folder it is in. The paths reported are kept only while a root
+  folder's watcher is alive, so that none piles up once watching
+  stopped or failed. Unarr reports where the original does: the import's
+  and the rename's folders and files (`TrackFileMovingService`), each
+  file before its tags are written (`AudioTagService`), and both folders
+  of an artist moved (`MoveArtistService`). The paths are compared as
+  strings, without the disk, as the original's are: a name with a dot
+  ("Mr. Bungle") has an "extension" and is ignored there too.
+- **What is queued**: one `RescanFolders` of the root folders the
+  changes fell in, `filter: known`, `addNewArtists: true`, no artist
+  ids, trigger `unspecified`. This is the original's scope: the root
+  folder, not the artist's folder. The `known` filter reads only the
+  files that are new or changed, and drops the rows of files gone, so
+  the scan of the maintainer's root folder lists its 4,726 files and
+  identifies none but the new ones. A disk scan writes no history; the
+  hub has the track files, albums and artists it changed, and the
+  command.
+- **Errors**: an inotify queue overflow is a warning (`The file system
+  watcher experienced an internal buffer overflow for: <root>`) and
+  queues the scan of that root folder. Two differences, on purpose: the
+  root folder is scanned even when Lidarr reported a change under it in
+  the same window (the original's ignore rules then drop it, and the
+  changes lost go unscanned), and the tree is walked again for watches,
+  so that a folder whose creation was lost is watched. A root folder that cannot be
+  watched is `Error watching path: <root>`; a subfolder whose watch
+  cannot be added (`max_user_watches` reached: `The configured user limit
+  (N) on the number of inotify watches has been reached, ...`, as .NET
+  words it) is `Error in Directory watcher for: <root>`, then `Stopping
+  directory watching for path <root>`: that root folder is no longer
+  watched, as in the original, and nothing else stops. Neither crashes
+  the process.
+
+How: inotify through the `inotify` crate (ISC; `notify` is CC0-1.0,
+which `deny.toml` does not allow), one instance per root folder and one
+watch per folder, as .NET's `FileSystemWatcher` on Linux; no polling,
+which the original does not have either. The events are read on Tokio's
+reactor, and the debouncer waits on a notification: idle, watching costs
+no CPU and no wake-up. Each watch costs the kernel about 1 KB.
+
+Tests: unit tests of the path cleaning, the ignore rules, the mapping to
+root folders and the debounce (paused clock), and of the watcher on a
+temporary folder (`music::watch`): folders made, moved and filled after
+the start, an overflow; `tests/lidarr_watch.rs` runs the
+fixture with a temporary root folder: a manual import by Unarr queues no
+scan, a file removed and a file added from outside each queue one
+`RescanFolders` of the root folder, with the hub messages above and no
+history. The Lidarr replays keep the setting on, as recorded, with a
+debounce of a day (no scan of the watcher shows in any recording).
+
+Not recorded against the original: the trigger is a kernel event
+followed by a 30-second timer in real time, while the recordings drive
+the original step by step and the replays on a frozen clock, and the
+fixture's recordings show none of the original's watcher scans. What the
+scan itself does is the `RescanFolders` already replayed in
+`golden-import` and `golden-library`.
+
+Not done: a scan that meets a folder of an artist not in the library
+adds no artist (`AddNewArtists`, above), as for every scan. `docs/originals-comparison.md` is unchanged: watching adds no idle CPU
+and its memory is the kernel's.

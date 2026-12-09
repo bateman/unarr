@@ -226,8 +226,12 @@ pub(crate) async fn save_config(state: &AppState, body: &Value, fields: &[(&str,
         })
         .await?;
     // `ConfigSavedEvent`, raised by every save whether or not a value
-    // changed: the health checks tied to it run again.
+    // changed: the health checks tied to it run again, and Lidarr's root
+    // folder watching follows its setting.
     state.check_health_after(unarr_core::health::CheckSet::ConfigSaved);
+    if let Ok(runtime) = state.commands() {
+        runtime.config_saved().await;
+    }
     Ok(())
 }
 

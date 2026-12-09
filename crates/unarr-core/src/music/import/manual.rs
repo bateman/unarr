@@ -622,6 +622,7 @@ mod tests {
                 config,
                 tags: Default::default(),
                 now: chrono::Utc::now(),
+                changes: Default::default(),
             };
             let downloads = Arc::new(MusicDownloads::new(db.clone(), DownloadClientService::new(db)));
             Library { root, env, downloads }

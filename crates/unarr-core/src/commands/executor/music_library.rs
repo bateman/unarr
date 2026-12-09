@@ -326,6 +326,7 @@ impl Runtime {
             }
         }
         let outcome: anyhow::Result<()> = if move_files {
+            self.watch_reporter().report(&[source, destination]);
             let (src, dst) = (
                 std::path::PathBuf::from(source),
                 std::path::PathBuf::from(destination),
@@ -578,7 +579,9 @@ impl Runtime {
     /// What tag writing reads: the settings, this installation's covers.
     pub(super) async fn tag_settings(&self) -> anyhow::Result<TagSettings> {
         let covers = self.media_cover_dir.read().map(|d| d.clone()).ok().flatten();
-        self.db.call(move |conn| TagSettings::load(conn, covers)).await
+        let mut settings = self.db.call(move |conn| TagSettings::load(conn, covers)).await?;
+        settings.changes = self.watch_reporter();
+        Ok(settings)
     }
 
     /// Each file re-tagged, off the runtime's threads; a file that fails is

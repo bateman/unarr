@@ -107,6 +107,8 @@ pub struct TagSettings {
     pub embed_cover_art: bool,
     /// `MediaCover`, when covers are kept.
     pub covers: Option<PathBuf>,
+    /// Root folder watching, told of each file before it is written.
+    pub changes: crate::music::watch::ChangeReporter,
 }
 
 impl TagSettings {
@@ -128,6 +130,7 @@ impl TagSettings {
             scrub: flag(config(conn, "ScrubAudioTags")?, false),
             embed_cover_art: flag(config(conn, "EmbedCoverArt")?, true),
             covers,
+            changes: Default::default(),
         })
     }
 }
@@ -458,6 +461,7 @@ pub fn write_tags(
         tracing::debug!("Scrubbing tags for {}", file.path);
     }
     tracing::debug!("Writing tags for {}", file.path);
+    settings.changes.report(&[&file.path]);
     if let Err(e) = tags::write::write(&path, &new, cover.as_deref(), settings.scrub) {
         tracing::warn!(error = %e, "Tag writing failed for {}", file.path);
         return Ok(None);

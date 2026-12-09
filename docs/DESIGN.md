@@ -2423,6 +2423,8 @@ accepted, or its loss ends the process on purpose.
 | Health check run after the debounce | `Runtime::check_health_later_with` | **Lost** and logged (`panics::spawn_logged`); the next request for a check starts another |
 | Queue status broadcast | `routes::queue::broadcast_queue`, and Radarr's | **Lost** and logged; the next change of the queue sends the status |
 | Rescan request after a movie import | `Runtime::emit_movie_events` | **Lost** and logged; the movie is rescanned by the next scheduled or manual scan |
+| Lidarr's root folder watching: the debounce loop | `RootFolderWatcher::application_started` | **Starts again** (`panics::supervised`); the changes gathered stay and are scanned after the next one |
+| Lidarr's root folder watching: one root folder's watcher | `RootFolderWatcher::start_watching` | **Lost** and logged (`panics::spawn_logged`); its entry goes with it, so turning the setting off and on, or the restart, watches the folder again. The next scheduled `RescanFolders` finds what it missed |
 | The log writer | no task: the lines are written by the thread that logs, under a lock that is recovered | |
 | The database thread | `Db::start` | **Goes on**: each call is caught where it runs (`db::answer`). A second catch in the thread's loop is for what a job does around its call (the line `answer` logs, the release of a result no caller waits for): none of it is known to panic, but the thread owns the only connection, so nothing in a job may end it. That catch reports on the standard error, since a log layer that panicked is one way to reach it |
 | The main thread: the start, then the wait for a signal or for a shutdown or restart asked through the API | `unarrd::main` | **Fatal on purpose.** A panic here is not in any personality's work, and without this thread nothing would stop the process cleanly |
@@ -2443,6 +2445,7 @@ accepted, or its loss ends the process on purpose.
   | `netregex`: a pattern's slot and the registry | Compiled patterns and when each was used | A slot holds a pattern or nothing, and nothing is compiled again |
   | `CommandQueue`: `items`, `awaited` | The commands in memory | Sections change one command's fields or push or remove one; the table has the same |
   | `Runtime`: `health`, `health_runs`, `health_pending`, `health_statuses`, `refreshed_search`; `NewCollection::command` | The health results, what waits for the debounce, the episodes a refresh wants searched | Replaced or drained whole; the next run fills them again |
+  | `RootFolderWatcher`: `watchers`, `changed`, the debouncer's `delay` and `deadline`; `ChangeReporter::paths` | The watchers of the root folders, the changes waiting for the debounce, the paths Lidarr reported changing | An entry is inserted or removed, or the whole is drained; a change lost is found by the next scan |
   | `Downloads` and `MovieDownloads`: `tracked`, `queue`, `published`, `raised`, `last_refresh` | The tracked downloads and the queue built from them | Built again from the clients at each refresh, at most ninety seconds later |
   | `LogFiles`, `LogBuffer`, `ProcessLog` | The log files and the recent lines | Already recovered before this decision: a log line must never fail |
 
