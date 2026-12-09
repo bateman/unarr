@@ -304,7 +304,7 @@ cmd_golden() {
 record_schemas() {
     local out="${SCHEMAS_OUT:-$REPO/crates/unarr-api/schemas/lidarr}"
     mkdir -p "$out"
-    for r in indexer downloadclient notification importlist metadata customformat autotagging metadataprofile; do
+    for r in indexer downloadclient notification importlist metadata customformat autotagging metadataprofile qualityprofile; do
         curl -fsS -H "X-Api-Key: $API_KEY" "http://127.0.0.1:$LIDARR_PORT/api/v1/$r/schema" \
             | python3 -I -c "import json,sys; json.dump(json.load(sys.stdin), sys.stdout, indent=1, sort_keys=True, ensure_ascii=False); print()" \
             >"$out/$r-schema.json"

@@ -280,6 +280,7 @@ class Files(unittest.TestCase):
                                  ("M", "frontend/src/System/Plugins/Plugins.tsx")])
         self.assertEqual(triage.classify_commit(plugins, wp).cls, "wontport")
         for path in ("src/NzbDrone.Core/Indexers/Gazelle/GazelleParser.cs",
+                     "src/NzbDrone.Core/Indexers/TorrentRss/TorrentRssIndexer.cs",
                      "src/NzbDrone.Core/ImportLists/Spotify/SpotifyPlaylist.cs",
                      "src/NzbDrone.Core/Extras/Metadata/Consumers/Xbmc/XbmcMetadata.cs",
                      "src/NzbDrone.Core/Update/InstallUpdateService.cs"):

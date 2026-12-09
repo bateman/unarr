@@ -665,6 +665,22 @@ class Lidarr(Temp):
             self.assertFalse((REPO / LIDARR.vectors / left_out).exists(), left_out)
 
 
+class Schemas(unittest.TestCase):
+    def test_every_schema_file_is_recorded_by_its_fixture_script(self):
+        # The bump compares and writes only what the fixture script records:
+        # a schema file it never records would stay at the old pin while its
+        # golden moves (Lidarr's qualityprofile-schema.json, review of #109).
+        import re
+        for app in (SONARR, RADARR, PROWLARR, LIDARR):
+            with self.subTest(app=app.key):
+                script = app.fixture_script.read_text()
+                m = re.search(r"(?m)^    for r in ([a-z ]+); do\n\s+curl [^\n]*/\$r/schema\"", script)
+                self.assertIsNotNone(m, "no schema loop")
+                recorded = set(m.group(1).split())
+                shipped = {p.name.removesuffix("-schema.json") for p in (REPO / app.schemas).glob("*-schema.json")}
+                self.assertEqual(shipped, recorded)
+
+
 class WithoutOrder(Temp):
     """Issue #106: Prowlarr lists its definitions in another order on each
     run; the indexer schema is compared with its items sorted."""

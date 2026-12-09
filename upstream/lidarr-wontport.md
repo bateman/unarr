@@ -32,6 +32,7 @@ reaches the schema goldens, which `make bump-lidarr` records again.
 - `src/NzbDrone.Core/Indexers/IPTorrents/*` a native indexer (decision 8)
 - `src/NzbDrone.Core/Indexers/Nyaa/*` a native indexer (decision 8)
 - `src/NzbDrone.Core/Indexers/Torrentleech/*` a native indexer (decision 8)
+- `src/NzbDrone.Core/Indexers/TorrentRss/*` a native indexer (decision 8)
 - `src/NzbDrone.Core/ImportLists/LastFm/*` an import list (decision 7: none implemented, the sync task does nothing)
 - `src/NzbDrone.Core/ImportLists/Spotify/*` an import list (decision 7)
 - `src/NzbDrone.Core/ImportLists/LidarrLists/*` an import list (decision 7)
