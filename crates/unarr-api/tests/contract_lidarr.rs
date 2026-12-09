@@ -101,6 +101,17 @@ fn build_state(root: &Path) -> AppState {
     AppState::new(Personality::Lidarr, db, settings, runtime, logs)
 }
 
+/// Root folder watching is on in the fixture, as in the original's
+/// (`WatchLibraryForChanges` is not in its `Config`, and defaults to on),
+/// and no scan of it shows in the recordings: none of their changes from
+/// outside was followed by 30 quiet seconds. A replay runs at another
+/// pace; its watcher waits a day, so that it never scans in the middle.
+fn hold_root_folder_watching(state: &AppState) {
+    if let Some(watching) = state.commands().ok().and_then(|r| r.root_folder_watching()) {
+        watching.set_debounce(std::time::Duration::from_secs(24 * 3600));
+    }
+}
+
 async fn send(app: &axum::Router, g: &Golden, session: &str) -> (StatusCode, Value) {
     let mut req = Request::builder().method(g.method.as_str()).uri(&g.path);
     if !g.name.starts_with("noauth") && !g.name.starts_with("session") {
@@ -414,6 +425,7 @@ async fn lidarr_acquisition_goldens_match() {
         .expect("freeze the scheduled tasks");
     state.set_now(Some(start));
     state.start_runtime().await.expect("the runtime");
+    hold_root_folder_watching(&state);
     // The hub, as Radarr's acquisition replay compares it: stretch by
     // stretch between the list's sleeps.
     let mut hub = state.hub().subscribe();
@@ -1163,6 +1175,7 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
         .expect("freeze the scheduled tasks");
     state.set_now(Some(start));
     state.start_runtime().await.expect("the runtime");
+    hold_root_folder_watching(&state);
     let mut hub = state.hub().subscribe();
     let app = unarr_api::router(state.clone());
     let session = login_cookie(&app).await;

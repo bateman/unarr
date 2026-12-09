@@ -224,13 +224,17 @@ fn rename(
             tracing::debug!("File not renamed, source and destination are the same: {previous}");
             continue;
         }
+        // `TrackFileMovingService`: `EnsureTrackFolder`, then the move,
+        // each told to root folder watching first.
         if let Some(folder) = crate::mediafiles::parent_path(&new_path) {
+            env.changes.report(&[artist.path.as_str(), folder]);
             if !Path::new(folder).is_dir() {
                 if let Err(e) = transfer::create_folder(&env.config, Path::new(folder)) {
                     tracing::warn!(error = %e, "Unable to create folder {folder}");
                 }
             }
         }
+        env.changes.report(&[previous.as_str(), new_path.as_str()]);
         match transfer::transfer_file(Path::new(&previous), Path::new(&new_path), TransferMode::Move) {
             Ok(_) => {}
             Err(transfer::TransferError::DestinationExists(_)) => {
@@ -370,6 +374,7 @@ mod tests {
             config: MediaManagementConfig::default(),
             tags: Default::default(),
             now: chrono::Utc::now(),
+            changes: Default::default(),
         };
 
         rename_artists(&env, &[1]);

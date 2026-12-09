@@ -63,6 +63,9 @@ pub struct DecisionEnv {
     /// Tag writing's settings (`WriteAudioTags`, scrubbing, covers).
     pub tags: crate::music::import::retag::TagSettings,
     pub now: DateTime<Utc>,
+    /// `IRootFolderWatchingService.ReportFileSystemChangeBeginning`: what
+    /// the import and the rename change in the library, told before.
+    pub changes: crate::music::watch::ChangeReporter,
 }
 
 /// `MediaFileExtensions.Extensions`.

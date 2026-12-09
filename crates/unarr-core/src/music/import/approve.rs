@@ -603,6 +603,8 @@ fn upgrade_track_file(
     let track_folder = crate::mediafiles::parent_path(&plan.destination)
         .unwrap_or("")
         .to_string();
+    env.changes
+        .report(&[plan.artist.path.as_str(), track_folder.as_str()]);
     for folder in [plan.artist.path.as_str(), track_folder.as_str()] {
         if !Path::new(folder).is_dir() {
             if let Err(e) = transfer::create_folder(config, Path::new(folder)) {
@@ -644,6 +646,7 @@ fn upgrade_track_file(
         TransferMode::Copy
     };
     tracing::debug!("Moving track file: {source} to {}", plan.destination);
+    env.changes.report(&[source.as_str(), plan.destination.as_str()]);
     transfer::transfer_file(Path::new(&source), Path::new(&plan.destination), transfer_mode)?;
     file.path = plan.destination.clone();
     // `TrackFileMovingService.TransferFile`: the file's date, then the

@@ -190,6 +190,8 @@ pub struct Runtime {
     /// `EpisodeRefreshedService._searchCache`: recently aired episodes a
     /// refresh added, searched for once the series is scanned.
     refreshed_search: Mutex<std::collections::HashMap<i64, Vec<i64>>>,
+    /// Lidarr's `RootFolderWatchingService`.
+    root_folder_watching: Option<Arc<crate::music::watch::RootFolderWatcher>>,
 }
 
 /// `HealthCheckService`'s startup grace: fifteen minutes.
@@ -363,6 +365,9 @@ impl Runtime {
         // that is through its own proxy and certificate settings, from
         // the start: `set_upstreams` is only called to redirect them.
         let metadata_client = own_http.unwrap_or_else(|| crate::http::shared().clone());
+        let root_folder_watching = music
+            .as_ref()
+            .map(|_| crate::music::watch::RootFolderWatcher::new(db.clone(), queue.clone(), clock.clone()));
         let runtime = Arc::new(Runtime {
             personality,
             search: SearchService::new(db.clone()).with_queue(downloads.queue_source()),
@@ -406,6 +411,7 @@ impl Runtime {
             definitions: std::sync::RwLock::new(None),
             applications: std::sync::RwLock::new(None),
             refreshed_search: Mutex::new(std::collections::HashMap::new()),
+            root_folder_watching,
         });
         *runtime.me.lock().recover() = Arc::downgrade(&runtime);
         Ok(runtime)
@@ -877,7 +883,31 @@ impl Runtime {
         tokio::spawn(async move {
             runtime.application_started(env!("CARGO_PKG_VERSION")).await;
         });
+        if let Some(watching) = self.root_folder_watching.clone() {
+            tokio::spawn(async move { watching.application_started().await });
+        }
         handles
+    }
+
+    /// Lidarr's root folder watching, when this is Lidarr's runtime.
+    pub fn root_folder_watching(&self) -> Option<&Arc<crate::music::watch::RootFolderWatcher>> {
+        self.root_folder_watching.as_ref()
+    }
+
+    /// What Lidarr's writes to the library tell root folder watching
+    /// first; one that keeps nothing elsewhere.
+    pub fn watch_reporter(&self) -> crate::music::watch::ChangeReporter {
+        self.root_folder_watching
+            .as_ref()
+            .map(|w| w.reporter())
+            .unwrap_or_default()
+    }
+
+    /// `ConfigSavedEvent`, for the handlers outside the health checks.
+    pub async fn config_saved(&self) {
+        if let Some(watching) = &self.root_folder_watching {
+            watching.config_saved().await;
+        }
     }
 
     /// `UpdateHistoryService`: `Handle(ApplicationStartedEvent)` records
@@ -1728,7 +1758,7 @@ impl Runtime {
         side: &crate::music::commands::MusicSide,
     ) -> anyhow::Result<crate::music::import::decide::DecisionEnv> {
         let covers = self.media_cover_dir.read().map(|d| d.clone()).ok().flatten();
-        let (config, allow, tags) = self
+        let (config, allow, mut tags) = self
             .db
             .call(move |conn| {
                 Ok((
@@ -1747,8 +1777,12 @@ impl Runtime {
             fpcalc: crate::music::fingerprint::detected(),
             allow_fingerprinting: allow,
             config,
-            tags,
+            tags: {
+                tags.changes = self.watch_reporter();
+                tags
+            },
             now: self.now(),
+            changes: self.watch_reporter(),
         })
     }
 

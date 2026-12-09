@@ -231,6 +231,10 @@ pub async fn root_folder_create(
         .await?;
     if let Ok(runtime) = state.commands() {
         use unarr_core::commands::{CommandBody, CommandPriority, CommandTrigger};
+        // `ModelEvent<RootFolder>`, `Created`.
+        if let Some(watching) = runtime.root_folder_watching() {
+            watching.root_folder_created(&path);
+        }
         let body = CommandBody::RescanFolders {
             folders: Some(vec![path]),
             filter: "none".into(),
@@ -304,12 +308,25 @@ pub async fn root_folder_update(
 pub async fn root_folder_delete(State(state): State<AppState>, Path(id): Path<i64>) -> ApiResult<Response> {
     let deleted = state
         .db()
-        .call(move |conn| store::catalog::delete_row(conn, "root_folders", id))
+        .call(move |conn| {
+            let Some(path) = store::catalog::list_root_folders(conn)?
+                .into_iter()
+                .find(|r| r.id == id)
+                .map(|r| r.path)
+            else {
+                return Ok(None);
+            };
+            Ok(store::catalog::delete_row(conn, "root_folders", id)?.then_some(path))
+        })
         .await?;
-    if !deleted {
+    let Some(path) = deleted else {
         return Err(ApiError::ModelNotFound(format!(
             "RootFolder with ID {id} does not exist"
         )));
+    };
+    // `ModelEvent<RootFolder>`, `Deleted`.
+    if let Some(watching) = state.commands().ok().and_then(|r| r.root_folder_watching()) {
+        watching.root_folder_deleted(&path);
     }
     state
         .hub()

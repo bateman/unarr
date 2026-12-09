@@ -23,3 +23,4 @@ pub mod request;
 pub mod search;
 pub mod store;
 pub mod tags;
+pub mod watch;
