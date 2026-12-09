@@ -273,6 +273,98 @@ pub fn media_files(
     new_items
 }
 
+/// `ManualImportUpdateResource`: an item of the interactive import as the
+/// UI sends it back after an artist, album or release was picked.
+#[derive(Debug, Clone, Default)]
+pub struct UpdateItem {
+    pub path: String,
+    pub artist_id: Option<i64>,
+    pub album_id: Option<i64>,
+    pub release_id: Option<i64>,
+    pub quality: Option<QualityModel>,
+    pub release_group: Option<String>,
+    pub download_id: Option<String>,
+    pub additional_file: bool,
+    pub replace_existing_files: bool,
+    pub disable_release_switching: bool,
+}
+
+/// `ManualImportService.UpdateItems`: the items decided again, album by
+/// album, against the artist, album and release picked; what the user
+/// set (a quality, a release group) kept over what the files say. The
+/// library's own files the candidates bring along follow as new items.
+pub fn update_items(env: &DecisionEnv, items: &[UpdateItem]) -> Vec<ManualItem> {
+    let replace_existing_files = items.iter().all(|i| i.replace_existing_files);
+    // `GroupBy(x => x.Album?.Id)`, in the order the groups are met.
+    let mut groups: Vec<(Option<i64>, Vec<&UpdateItem>)> = Vec::new();
+    for item in items.iter().filter(|i| !i.additional_file) {
+        match groups.iter_mut().find(|(k, _)| *k == item.album_id) {
+            Some((_, g)) => g.push(item),
+            None => groups.push((item.album_id, vec![item])),
+        }
+    }
+    let mut out = Vec::new();
+    for (_, group) in groups {
+        let first = group[0];
+        let overrides = DecisionOverrides {
+            artist_id: first.artist_id,
+            album_id: first.album_id,
+            release_id: first.release_id,
+        };
+        let config = DecisionConfig {
+            filter: FilterFiles::None,
+            new_download: true,
+            single_release: true,
+            include_existing: !replace_existing_files,
+            add_new_artists: false,
+        };
+        let files: Vec<String> = group.iter().map(|i| i.path.clone()).collect();
+        let decisions = decide::import_decisions(env, files, &overrides, None, None, &config);
+        let mut taken = vec![false; decisions.len()];
+        for item in &group {
+            let Some(i) = decisions.iter().enumerate().position(|(i, d)| {
+                !taken[i]
+                    && d.item
+                        .as_ref()
+                        .is_some_and(|t| crate::mediafiles::path_equals(t.path(), &item.path))
+            }) else {
+                continue;
+            };
+            taken[i] = true;
+            let mut decision = decisions[i].clone();
+            if let Some(t) = decision.item.as_mut() {
+                if t.artist.is_none() {
+                    if let Some(id) = item.artist_id {
+                        t.artist = env
+                            .db
+                            .call_blocking(move |conn| store::get_artist(conn, id))
+                            .ok()
+                            .flatten()
+                            .map(Arc::new);
+                    }
+                }
+                if let Some(q) = item.quality.filter(|q| q.quality_id != 0) {
+                    t.quality = q;
+                }
+                if let Some(g) = item.release_group.as_ref().filter(|g| !g.trim().is_empty()) {
+                    t.release_group = Some(g.clone());
+                }
+            }
+            let mut mapped = map_item(decision, item.download_id.clone(), item.replace_existing_files);
+            mapped.disable_release_switching = item.disable_release_switching;
+            out.push(mapped);
+        }
+        for (i, d) in decisions.into_iter().enumerate() {
+            if !taken[i] {
+                let mut mapped = map_item(d, None, replace_existing_files);
+                mapped.disable_release_switching = first.disable_release_switching;
+                out.push(mapped);
+            }
+        }
+    }
+    out
+}
+
 /// `Execute(ManualImportCommand)`: the files as the user assigned them,
 /// album by album; the downloads they came from marked imported when all
 /// their files are in. Returns the results, the events and the message.

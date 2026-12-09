@@ -447,7 +447,10 @@ pub fn api_router() -> Router<AppState> {
                 .put(crate::routes::notification_writes::update)
                 .delete(crate::routes::notification_writes::delete),
         )
-        .route("/manualimport", get(import::manual_import))
+        .route(
+            "/manualimport",
+            get(import::manual_import).post(import::manual_import_update),
+        )
         .route("/rename", get(import::rename))
         .route("/retag", get(import::retag));
     router

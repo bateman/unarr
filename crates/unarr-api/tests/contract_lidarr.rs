@@ -719,6 +719,13 @@ async fn lidarr_library_goldens_match() {
     replay_music_goldens("golden-library", None).await;
 }
 
+/// Milestone 6d's reprocessing of the interactive import, recorded from
+/// the real Lidarr (`tests/fixtures/lidarr/golden-manualimport`).
+#[tokio::test]
+async fn lidarr_manual_import_goldens_match() {
+    replay_music_goldens("golden-manualimport", None).await;
+}
+
 /// The providers `golden-settings/setup.sh` puts in the copy, of classes
 /// the original no longer has: the replay inserts them as the recording
 /// did, and the start removes them.
@@ -757,9 +764,13 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
     ];
     // The stand-in is process-wide: only the set that fingerprints sets
     // it, so that the sets can run side by side.
-    let fingerprints = set == "golden-import";
+    let fingerprints = matches!(set, "golden-import" | "golden-manualimport");
     if fingerprints {
-        let fpcalc = fpcalc_stand_in(&root);
+        // One stand-in for the sets that run side by side, never taken
+        // away while one of them runs.
+        let shared = std::env::temp_dir().join(format!("unarr-lidarr-fpcalc-{}", std::process::id()));
+        std::fs::create_dir_all(&shared).expect("the stand-in's folder");
+        let fpcalc = fpcalc_stand_in(&shared);
         unarr_core::music::fingerprint::set_fpcalc_path(Some(fpcalc));
     }
     let mock = unarr_mock::Mock::start_with(
@@ -1007,9 +1018,6 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
                 failures.push(format!("hub, stretch {i}: Unarr sent, the original did not: {k}"));
             }
         }
-    }
-    if fingerprints {
-        unarr_core::music::fingerprint::set_fpcalc_path(None);
     }
     drop(mock);
     let _ = std::fs::remove_dir_all(&root);

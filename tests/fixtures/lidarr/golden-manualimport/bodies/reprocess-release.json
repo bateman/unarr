@@ -1,0 +1,98 @@
+[
+ {
+  "path": "/downloads/manual/Franz Ferdinand - Remixes - 01 - The Fallen (Ruined by Justice).mp3",
+  "name": "Franz Ferdinand - Remixes - 01 - The Fallen (Ruined by Justice)",
+  "artistId": 27,
+  "albumId": 1344,
+  "albumReleaseId": 13521,
+  "quality": {
+   "quality": {
+    "id": 0,
+    "name": "Unknown"
+   },
+   "revision": {
+    "version": 1,
+    "real": 0,
+    "isRepack": false
+   }
+  },
+  "releaseGroup": "",
+  "indexerFlags": 0,
+  "downloadId": "",
+  "additionalFile": false,
+  "replaceExistingFiles": false,
+  "disableReleaseSwitching": true
+ },
+ {
+  "path": "/downloads/manual/Franz Ferdinand - Remixes - 02 - I’m Your Villain (Remixed by Lindstrom).mp3",
+  "name": "Franz Ferdinand - Remixes - 02 - I’m Your Villain (Remixed by Lindstrom)",
+  "artistId": 27,
+  "albumId": 1344,
+  "albumReleaseId": 13521,
+  "quality": {
+   "quality": {
+    "id": 0,
+    "name": "Unknown"
+   },
+   "revision": {
+    "version": 1,
+    "real": 0,
+    "isRepack": false
+   }
+  },
+  "releaseGroup": "",
+  "indexerFlags": 0,
+  "downloadId": "",
+  "additionalFile": false,
+  "replaceExistingFiles": false,
+  "disableReleaseSwitching": true
+ },
+ {
+  "path": "/downloads/manual/Franz Ferdinand - Remixes - 03 - Do You Want To (Erol Alkan’s Glam Racket).mp3",
+  "name": "Franz Ferdinand - Remixes - 03 - Do You Want To (Erol Alkan’s Glam Racket)",
+  "artistId": 27,
+  "albumId": 1344,
+  "albumReleaseId": 13521,
+  "quality": {
+   "quality": {
+    "id": 0,
+    "name": "Unknown"
+   },
+   "revision": {
+    "version": 1,
+    "real": 0,
+    "isRepack": false
+   }
+  },
+  "releaseGroup": "",
+  "indexerFlags": 0,
+  "downloadId": "",
+  "additionalFile": false,
+  "replaceExistingFiles": false,
+  "disableReleaseSwitching": true
+ },
+ {
+  "path": "/downloads/manual/Franz Ferdinand - Remixes - 04 - Outsiders (Remixed by Isolée).mp3",
+  "name": "Franz Ferdinand - Remixes - 04 - Outsiders (Remixed by Isolée)",
+  "artistId": 27,
+  "albumId": 1344,
+  "albumReleaseId": 13521,
+  "quality": {
+   "quality": {
+    "id": 0,
+    "name": "Unknown"
+   },
+   "revision": {
+    "version": 1,
+    "real": 0,
+    "isRepack": false
+   }
+  },
+  "releaseGroup": "",
+  "indexerFlags": 0,
+  "downloadId": "",
+  "additionalFile": false,
+  "replaceExistingFiles": false,
+  "disableReleaseSwitching": true
+ }
+]

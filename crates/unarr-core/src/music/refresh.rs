@@ -761,11 +761,11 @@ pub async fn refresh_album(
         return Ok(false);
     };
     let now = env.now;
-    let updated = env
+    let id = env
         .db
         .call(move |conn| {
             let tx = conn.unchecked_transaction()?;
-            let mut updated = upsert_metadata(&tx, &info.artists)?;
+            upsert_metadata(&tx, &info.artists)?;
             let artist_metadata = metadata_id(&tx, &info.album.artist_foreign_id)?.unwrap_or(0);
             // `IsMerge`: the server answers under another id. The album
             // takes it when no other album has it.
@@ -797,26 +797,21 @@ pub async fn refresh_album(
                         [target, album_id],
                     )?;
                     tx.execute("DELETE FROM albums WHERE id = ?1", [album_id])?;
-                    updated = true;
                     target
                 }
                 None => album_id,
             };
             update_album_metadata(&tx, id, artist_metadata, &info.album, now)?;
             refresh_releases(&tx, id, &info.album.releases)?;
-            // `UpdateEntity`'s memberwise comparison never finds the
-            // album the server answered equal to the stored one (their
-            // lazy-loaded members differ): a refreshed album is updated.
-            updated = true;
             tx.commit()?;
-            Ok((id, updated, info.album.images.clone()))
+            Ok(id)
         })
         .await?;
-    let (id, updated, _) = updated;
-    if updated {
-        events.push(LibraryEvent::AlbumUpdated(id));
-    }
-    Ok(updated)
+    // `UpdateEntity`'s memberwise comparison never finds the album the
+    // server answered equal to the stored one (their lazy-loaded members
+    // differ): a refreshed album is always updated.
+    events.push(LibraryEvent::AlbumUpdated(id));
+    Ok(true)
 }
 
 /// `CheckIfAlbumShouldBeRefreshed`.

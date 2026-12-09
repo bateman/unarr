@@ -1,0 +1,24 @@
+[
+  {
+    "after": "manualimport-folder",
+    "messages": [
+      {
+        "body": {
+          "version": "3.1.6.5079"
+        },
+        "name": "version"
+      }
+    ]
+  },
+  {
+    "after": "manualimport-reprocess-release",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  }
+]
