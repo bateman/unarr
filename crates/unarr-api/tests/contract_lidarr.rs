@@ -1001,18 +1001,15 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
             )
             .await
             .expect("commands finish within a minute");
-            // The hub's relay runs behind the commands: wait until it has
-            // been quiet for a while, so that what a command raised falls
-            // in the stretch it belongs to.
-            for _ in 0..20 {
-                tokio::time::sleep(std::time::Duration::from_millis(300)).await;
-                let before: usize = stretches.iter().map(|s| s.len()).sum();
-                heard(&mut hub, &mut stretches);
-                let after: usize = stretches.iter().map(|s| s.len()).sum();
-                if before == after {
-                    break;
-                }
-            }
+            // The relay reads what it tells the hub, so it can trail the
+            // queue: the stretch ends once it has told all that came before.
+            tokio::time::timeout(
+                std::time::Duration::from_secs(60),
+                state.commands().expect("the runtime").flush_events(),
+            )
+            .await
+            .expect("the hub relay catches up within a minute");
+            heard(&mut hub, &mut stretches);
             stretches.push(Default::default());
             continue;
         }
