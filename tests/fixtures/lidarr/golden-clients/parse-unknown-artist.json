@@ -1,0 +1,42 @@
+{
+  "body": {
+    "albums": [],
+    "customFormatScore": 0,
+    "customFormats": [],
+    "parsedAlbumInfo": {
+      "albumTitle": "Some Album",
+      "artistName": "Unknown Artist",
+      "artistTitleInfo": {
+        "title": "Unknown Artist",
+        "year": 0
+      },
+      "discography": false,
+      "discographyEnd": 0,
+      "discographyStart": 0,
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "releaseDate": "2001",
+      "releaseHash": "",
+      "releaseTitle": "Unknown Artist - Some Album (2001) MP3",
+      "releaseVersion": "",
+      "releaseYear": 2001,
+      "yearConfidence": "high"
+    },
+    "title": "Unknown Artist - Some Album (2001) MP3"
+  },
+  "recordedAt": "2026-12-09T14:21:56Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/parse?title=Unknown%20Artist%20-%20Some%20Album%20(2001)%20MP3"
+  },
+  "status": 200
+}

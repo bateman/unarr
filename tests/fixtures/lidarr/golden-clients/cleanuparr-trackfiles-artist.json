@@ -1,0 +1,2025 @@
+{
+  "body": [
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:58Z",
+      "id": 35,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "3055 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 01 - Darts of Pleasure.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 69661293
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:58Z",
+      "id": 57,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1646 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 01 - Audacious.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 42593745
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:58Z",
+      "id": 61,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1780 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 01 - Right Action.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 40801003
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:58Z",
+      "id": 89,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "997 kbps",
+        "audioBits": "16bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 01 - The Fallen.flac",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 23,
+      "size": 28370242
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:59Z",
+      "id": 219,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 01 - Jacqueline.mp3",
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 21,
+      "size": 9260898
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:59Z",
+      "id": 367,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "3036 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 02 - Take Me Out.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 91847421
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:00Z",
+      "id": 398,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1640 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 02 - Everydaydreamer.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 40253783
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:00Z",
+      "id": 402,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1759 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 02 - Evil Eye.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 37081599
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:00Z",
+      "id": 443,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "969 kbps",
+        "audioBits": "16bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 02 - Do You Want To.flac",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 23,
+      "size": 26592315
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:00Z",
+      "id": 655,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 02 - Tell Her Tonight.mp3",
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 21,
+      "size": 5602722
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:01Z",
+      "id": 713,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "2945 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 03 - The Dark of the Matinée.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 91354379
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:01Z",
+      "id": 735,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1734 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 03 - Love Illumination.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 48929560
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:01Z",
+      "id": 759,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1743 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 03 - The Doctor.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 31184261
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:01Z",
+      "id": 813,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1014 kbps",
+        "audioBits": "16bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 03 - This Boy.flac",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 23,
+      "size": 18528841
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:01Z",
+      "id": 895,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 03 - Take Me Out.mp3",
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 21,
+      "size": 9581683
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:02Z",
+      "id": 1058,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "2961 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 04 - Michael.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 76340389
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:02Z",
+      "id": 1064,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1705 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 04 - Stand on the Horizon.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 56395026
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:02Z",
+      "id": 1094,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1670 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 04 - Hooked.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 34332519
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:02Z",
+      "id": 1130,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "957 kbps",
+        "audioBits": "16bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 04 - Walk Away.flac",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 23,
+      "size": 26462776
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:02Z",
+      "id": 1234,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 04 - The Dark of the Matinée.mp3",
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 21,
+      "size": 9838752
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:03Z",
+      "id": 1395,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "3056 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 05 - This Fire.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 82699733
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:03Z",
+      "id": 1418,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1732 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 05 - Fresh Strawberries.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 43947622
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:03Z",
+      "id": 1422,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1704 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 05 - Build It Up.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 39711492
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:03Z",
+      "id": 1494,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "962 kbps",
+        "audioBits": "16bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 05 - Evil and a Heathen.flac",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 23,
+      "size": 15656931
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:03Z",
+      "id": 1560,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 05 - Auf Achse.mp3",
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 21,
+      "size": 10490741
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:04Z",
+      "id": 1730,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "2964 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 06 - Do You Want To.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 81148576
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:04Z",
+      "id": 1751,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1714 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 06 - Night or Day.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 43950179
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:04Z",
+      "id": 1762,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1777 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 06 - Bullet.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 36618594
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:04Z",
+      "id": 1807,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1002 kbps",
+        "audioBits": "16bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 06 - You’re the Reason I’m Leaving.flac",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 23,
+      "size": 21441268
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:05Z",
+      "id": 1974,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 06 - Cheating on You.mp3",
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 21,
+      "size": 6369675
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:05Z",
+      "id": 2055,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "3125 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 07 - Walk Away.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 82306313
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:06Z",
+      "id": 2067,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1554 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 07 - Tell Me I Should Stay.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 56073746
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:06Z",
+      "id": 2068,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1771 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 07 - Treason! Animals.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 55095771
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:06Z",
+      "id": 2147,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "778 kbps",
+        "audioBits": "16bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 07 - Eleanor Put Your Boots On.flac",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 23,
+      "size": 17233663
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:06Z",
+      "id": 2206,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 07 - This Fire.mp3",
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 21,
+      "size": 10288030
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:07Z",
+      "id": 2376,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "3006 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 08 - The Fallen.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 67569459
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:07Z",
+      "id": 2380,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1580 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 08 - The Universe Expanded.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 54612149
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:07Z",
+      "id": 2390,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1692 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 08 - Cats.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 42380009
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:08Z",
+      "id": 2438,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "994 kbps",
+        "audioBits": "16bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 08 - Well That Was Easy.flac",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 23,
+      "size": 23225574
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:09Z",
+      "id": 2587,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 08 - Darts of Pleasure.mp3",
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 21,
+      "size": 7287100
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:09Z",
+      "id": 2676,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "2859 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 09 - Outsiders.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 78722311
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:09Z",
+      "id": 2696,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1611 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 09 - Brief Encounters.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 38428388
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:09Z",
+      "id": 2698,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1727 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 09 - Black Eyelashes.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 37926244
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:10Z",
+      "id": 2734,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "939 kbps",
+        "audioBits": "16bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 09 - What You Meant.flac",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 23,
+      "size": 24597845
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:10Z",
+      "id": 2854,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 09 - Michael.mp3",
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 21,
+      "size": 8152255
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:11Z",
+      "id": 2971,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "2998 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 10 - Lucid Dreams.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 84818096
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:11Z",
+      "id": 2990,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1643 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 10 - Goodbye Lovers and Friends.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 40370206
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:11Z",
+      "id": 2991,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1671 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 10 - Bar Lonely.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 39461307
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:11Z",
+      "id": 3012,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1009 kbps",
+        "audioBits": "16bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 10 - I’m Your Villain.flac",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 23,
+      "size": 31316562
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:13Z",
+      "id": 3142,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 10 - Come On Home.mp3",
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 21,
+      "size": 9156414
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:13Z",
+      "id": 3255,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "2908 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 11 - Ulysses.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 70232770
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:13Z",
+      "id": 3267,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1708 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 11 - The Birds.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 42746894
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:14Z",
+      "id": 3313,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "966 kbps",
+        "audioBits": "16bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 11 - You Could Have It So Much Better.flac",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 23,
+      "size": 20050110
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:15Z",
+      "id": 3405,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 11 - 40′.mp3",
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 21,
+      "size": 8271367
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:15Z",
+      "id": 3484,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "2976 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 12 - No You Girls.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 76188911
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:15Z",
+      "id": 3534,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "756 kbps",
+        "audioBits": "16bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 12 - Fade Together.flac",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 23,
+      "size": 18015328
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:16Z",
+      "id": 3670,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "2993 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 13 - Right Action.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 66871932
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:17Z",
+      "id": 3699,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "903 kbps",
+        "audioBits": "16bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 13 - Outsiders.flac",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 23,
+      "size": 28017058
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:18Z",
+      "id": 3805,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "3036 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 14 - Evil Eye.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 64008092
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:18Z",
+      "id": 3895,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "2977 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 15 - Love Illumination.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 84698801
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:19Z",
+      "id": 3968,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "2906 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 16 - Stand on the Horizon.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 97282057
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:19Z",
+      "id": 4029,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "3041 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 17 - Always Ascending.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 88349907
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:19Z",
+      "id": 4072,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "2942 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 18 - Glimpse of Love.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 71944367
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:20Z",
+      "id": 4102,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "2968 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 19 - Curious.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 63757137
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:20Z",
+      "id": 4122,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "3079 kbps",
+        "audioBits": "24bit",
+        "audioChannels": 2,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "96kHz"
+      },
+      "path": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 20 - Billy Goodbye.flac",
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 24,
+      "size": 85974655
+    }
+  ],
+  "recordedAt": "2026-12-09T14:22:05Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/trackfile?artistId=27"
+  },
+  "status": 200
+}

@@ -1,0 +1,114 @@
+# Milestone 6d, second half: what the homelab's clients ask of Lidarr
+# (docs/phase-6-lidarr.md, decision 10), with `parse`, the history's
+# "Mark as failed" and the delay profile schema, recorded from the real
+# Lidarr on the fixture against the mock's qBittorrent and replayed by
+# tests/contract_lidarr.rs. A list of its own, recorded in one run:
+# `make golden-lidarr-clients`.
+#
+# Format as ../golden/requests.txt. Each client's requests are written as
+# the client sends them, read from its source (no homelab data):
+#
+# - Unpackerr 1.1.0 (golift.io/starr 1.4.1): the queue, sorted keys as Go
+#   encodes them, page size 2000; the manual import list it asks for a
+#   split FLAC.
+# - Unpackerr's import hook script (on the extracted event): the queue,
+#   the download removed from the queue and the client, the manual import
+#   list of the extracted folder, the ManualImport command (move) and the
+#   command polled.
+# - check-downloads: history/since, eventType 1 (grabbed) and 4 (failed).
+# - Cleanuparr (main of 30 November 2026): status, the queue with its
+#   artists and albums (page size 200), tags, artists, quality profiles,
+#   an artist's albums and track files, albums by id, grabs since a date
+#   (the date as .NET's "o", escaped), the wanted lists (page size 1000),
+#   a stalled download removed with a blocklist entry, then searched again
+#   (AlbumSearch) and the command polled.
+
+# The client.
+downloadclient-create-qbittorrent POST /api/v1/downloadclient bodies/downloadclient-create-qbittorrent.json
+downloadclient-disable-others PUT /api/v1/downloadclient/bulk bodies/downloadclient-disable-others.json
+
+# Settings > Parse, and the delay profile form.
+parse-tonight GET /api/v1/parse?title=Franz%20Ferdinand%20-%20Tonight%20(2009)%20%5BFLAC%5D
+parse-remixes GET /api/v1/parse?title=Franz%20Ferdinand%20-%20Remixes%20(2006)%20%5BMP3%20320%5D
+parse-discography GET /api/v1/parse?title=Franz%20Ferdinand%20-%20Discography%202004-2018%20%5BFLAC%5D
+parse-unknown-artist GET /api/v1/parse?title=Unknown%20Artist%20-%20Some%20Album%20(2001)%20MP3
+parse-scene GET /api/v1/parse?title=Franz_Ferdinand-Always_Ascending-WEB-2018-ENRiCH
+parse-not-a-release GET /api/v1/parse?title=nothing
+parse-empty GET /api/v1/parse?title=
+delayprofile-schema GET /api/v1/delayprofile/schema
+
+# A grab: Always Ascending, untagged clips.
+grab-push POST /api/v1/release/push bodies/untagged-push.json
+sleep 8
+
+# check-downloads, after the grab.
+check-downloads-grabbed GET /api/v1/history/since?date=2026-12-01T00:00:00Z&eventType=1
+check-downloads-failed-none GET /api/v1/history/since?date=2026-12-01T00:00:00Z&eventType=4
+
+# Cleanuparr's reads.
+cleanuparr-status GET /api/v1/system/status
+cleanuparr-queue GET /api/v1/queue?page=1&pageSize=200&includeUnknownArtistItems=true&includeArtist=true&includeAlbum=true
+cleanuparr-tags GET /api/v1/tag
+cleanuparr-artists GET /api/v1/artist
+cleanuparr-qualityprofiles GET /api/v1/qualityprofile
+cleanuparr-albums-artist GET /api/v1/album?artistId=27
+cleanuparr-trackfiles-artist GET /api/v1/trackfile?artistId=27
+cleanuparr-albums-ids GET /api/v1/album?albumIds=471&albumIds=470
+cleanuparr-grabs-since GET /api/v1/history/since?date=2026-12-01T00%3A00%3A00.0000000Z&eventType=1
+cleanuparr-wanted-missing GET /api/v1/wanted/missing?page=1&pageSize=1000&monitored=true
+cleanuparr-wanted-cutoff GET /api/v1/wanted/cutoff?page=1&pageSize=1000&monitored=true
+
+# The download completes; the untagged clips are refused by the refresh
+# and wait in the queue. Unpackerr polls the queue; it extracts the
+# release beside it (the mock writes the extracted files), then its hook
+# script imports them by hand.
+mock - POST /mock/qbittorrent/complete?title=ascending-untagged&music=untagged
+refresh POST /api/v1/command bodies/command-refresh-downloads.json
+sleep 15
+refresh-get GET /api/v1/command/{id:refresh}
+unpackerr-queue GET /api/v1/queue?includeUnknownArtistItems=true&page=1&pageSize=2000&sortDirection=ascending&sortKey=timeleft
+mock - POST /mock/fs/write?path=/downloads/music/ascending-untagged_unpackerred/track01.mp3&music=untagged/track01.mp3
+mock - POST /mock/fs/write?path=/downloads/music/ascending-untagged_unpackerred/track02.mp3&music=untagged/track02.mp3
+mock - POST /mock/fs/write?path=/downloads/music/ascending-untagged_unpackerred/track03.mp3&music=untagged/track03.mp3
+mock - POST /mock/fs/write?path=/downloads/music/ascending-untagged_unpackerred/track04.mp3&music=untagged/track04.mp3
+unpackerr-manualimport GET /api/v1/manualimport?artistId=27&downloadId=1E80FC7CE25682AF0F763F00935EB1F31570F6C3&filterExistingFiles=false&folder=/downloads/music/ascending-untagged_unpackerred&replaceExistingFiles=true
+hook-queue GET /api/v1/queue?includeUnknownArtistItems=true&pageSize=2000
+hook-queue-details GET /api/v1/queue/details?albumIds=471
+hook-queue-delete DELETE /api/v1/queue/{id:hook-queue-details}?removeFromClient=true&blocklist=false&skipRedownload=true
+hook-manualimport GET /api/v1/manualimport?folder=/downloads/music/ascending-untagged_unpackerred&artistId=27&filterExistingFiles=false&replaceExistingFiles=false
+hook-command POST /api/v1/command bodies/command-manual-import-hook.json
+sleep 15
+hook-command-get GET /api/v1/command/{id:hook-command}
+hook-queue-after GET /api/v1/queue?includeUnknownArtistItems=true&pageSize=2000
+hook-trackfiles-471 GET /api/v1/trackfile?albumId=471
+hook-history GET /api/v1/history?page=1&pageSize=12&sortKey=date&sortDirection=descending&includeArtist=false&includeAlbum=false
+
+# Cleanuparr removes a stalled download and searches again: Remixes,
+# grabbed, never completed.
+stalled-push POST /api/v1/release/push bodies/import-push-tagged.json
+sleep 8
+cleanuparr-queue-stalled GET /api/v1/queue?page=1&pageSize=200&includeUnknownArtistItems=true&includeArtist=true&includeAlbum=true
+cleanuparr-queue-details GET /api/v1/queue/details?albumIds=1344
+cleanuparr-queue-delete DELETE /api/v1/queue/{id:cleanuparr-queue-details}?blocklist=true&skipRedownload=true&changeCategory=false&removeFromClient=true
+cleanuparr-search POST /api/v1/command bodies/command-album-search.json
+sleep 10
+cleanuparr-search-get GET /api/v1/command/{id:cleanuparr-search}
+cleanuparr-blocklist GET /api/v1/blocklist?page=1&pageSize=5&sortKey=date&sortDirection=descending
+
+# The history's "Mark as failed": a grab of the fixture (an old usenet
+# download), one of this run, and a row that is not there.
+history-failed-fixture POST /api/v1/history/failed/624
+history-failed-run POST /api/v1/history/failed/{id:check-downloads-grabbed}
+history-failed-missing POST /api/v1/history/failed/999999
+sleep 10
+check-downloads-failed GET /api/v1/history/since?date=2026-12-01T00:00:00Z&eventType=4
+history-after-failed GET /api/v1/history?page=1&pageSize=10&sortKey=date&sortDirection=descending
+blocklist-after-failed GET /api/v1/blocklist?page=1&pageSize=10&sortKey=date&sortDirection=descending
+
+# The track file editor (artist > Manage Tracks > Select Quality), then
+# one file by id.
+trackfile-editor PUT /api/v1/trackfile/editor bodies/trackfile-editor.json
+trackfile-editor-missing PUT /api/v1/trackfile/editor bodies/trackfile-editor-missing.json
+trackfile-update PUT /api/v1/trackfile/895 bodies/trackfile-update.json
+trackfile-update-missing PUT /api/v1/trackfile/999999 bodies/trackfile-update-missing.json
+trackfiles-after-edit GET /api/v1/trackfile?albumId=95

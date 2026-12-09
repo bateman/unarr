@@ -1,0 +1,99 @@
+{
+  "name": "ManualImport",
+  "importMode": "move",
+  "replaceExistingFiles": false,
+  "files": [
+    {
+      "path": "/downloads/music/ascending-untagged_unpackerred/track01.mp3",
+      "artistId": 27,
+      "albumId": 471,
+      "albumReleaseId": 6240,
+      "trackIds": [
+        87636
+      ],
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "version": 1,
+          "real": 0,
+          "isRepack": false
+        }
+      },
+      "indexerFlags": 0,
+      "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+      "disableReleaseSwitching": false
+    },
+    {
+      "path": "/downloads/music/ascending-untagged_unpackerred/track02.mp3",
+      "artistId": 27,
+      "albumId": 471,
+      "albumReleaseId": 6240,
+      "trackIds": [
+        87637
+      ],
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "version": 1,
+          "real": 0,
+          "isRepack": false
+        }
+      },
+      "indexerFlags": 0,
+      "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+      "disableReleaseSwitching": false
+    },
+    {
+      "path": "/downloads/music/ascending-untagged_unpackerred/track03.mp3",
+      "artistId": 27,
+      "albumId": 471,
+      "albumReleaseId": 6240,
+      "trackIds": [
+        87638
+      ],
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "version": 1,
+          "real": 0,
+          "isRepack": false
+        }
+      },
+      "indexerFlags": 0,
+      "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+      "disableReleaseSwitching": false
+    },
+    {
+      "path": "/downloads/music/ascending-untagged_unpackerred/track04.mp3",
+      "artistId": 27,
+      "albumId": 471,
+      "albumReleaseId": 6240,
+      "trackIds": [
+        87639
+      ],
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "version": 1,
+          "real": 0,
+          "isRepack": false
+        }
+      },
+      "indexerFlags": 0,
+      "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+      "disableReleaseSwitching": false
+    }
+  ]
+}

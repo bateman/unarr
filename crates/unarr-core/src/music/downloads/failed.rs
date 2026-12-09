@@ -89,9 +89,80 @@ pub async fn mark_as_failed(
     .await
 }
 
-/// `PublishDownloadFailedEvent` and its handlers: a `downloadFailed` row
-/// per album, the blocklist row, the download history row, and the search
-/// again.
+/// `MarkAsFailed(historyId, skipRedownload)`: from the history. `None`
+/// when the history row does not exist.
+pub async fn mark_history_as_failed(
+    downloads: &MusicDownloads,
+    history_id: i64,
+    skip_redownload: bool,
+    now: DateTime<Utc>,
+) -> anyhow::Result<Option<AlbumDownloadFailed>> {
+    let found = downloads
+        .db()
+        .call(move |conn| history_item(conn, "id = ?1", rusqlite::params![history_id]))
+        .await?;
+    let Some(history) = found else {
+        return Ok(None);
+    };
+    publish_event(
+        downloads,
+        Origin::History(history),
+        "Manually marked as failed",
+        skip_redownload,
+        now,
+    )
+    .await
+}
+
+/// The history row a `DownloadFailedEvent` is made from.
+#[derive(Debug, Clone)]
+struct HistoryItem {
+    id: i64,
+    artist_id: i64,
+    album_id: i64,
+    event_type: i64,
+    source_title: String,
+    quality: String,
+    data: Value,
+    download_id: Option<String>,
+}
+
+fn history_item(
+    conn: &Connection,
+    filter: &str,
+    params: impl rusqlite::Params,
+) -> anyhow::Result<Option<HistoryItem>> {
+    use rusqlite::OptionalExtension;
+    Ok(conn
+        .query_row(
+            &format!(
+                "SELECT id, artist_id, album_id, coalesce(event_type, 0), source_title, quality, data, download_id
+                   FROM history WHERE {filter} ORDER BY date DESC, id DESC LIMIT 1"
+            ),
+            params,
+            |r| {
+                Ok(HistoryItem {
+                    id: r.get(0)?,
+                    artist_id: r.get(1)?,
+                    album_id: r.get(2)?,
+                    event_type: r.get(3)?,
+                    source_title: r.get::<_, Option<String>>(4)?.unwrap_or_default(),
+                    quality: r.get(5)?,
+                    data: serde_json::from_str(&r.get::<_, String>(6)?).unwrap_or_default(),
+                    download_id: r.get(7)?,
+                })
+            },
+        )
+        .optional()?)
+}
+
+/// Where a failure comes from: a tracked download (the queue, the
+/// monitor) or a history row (the history's "Mark as failed").
+enum Origin {
+    Tracked(TrackedAlbumDownload),
+    History(HistoryItem),
+}
+
 async fn publish(
     downloads: &MusicDownloads,
     t: Option<&TrackedAlbumDownload>,
@@ -102,45 +173,95 @@ async fn publish(
     let Some(t) = t.cloned() else {
         return Ok(None);
     };
+    publish_event(downloads, Origin::Tracked(t), message, skip_redownload, now).await
+}
+
+/// `PublishDownloadFailedEvent` and its handlers: a `downloadFailed` row
+/// per album, the blocklist row, the download history row (for a tracked
+/// download only), and the search again.
+async fn publish_event(
+    downloads: &MusicDownloads,
+    origin: Origin,
+    message: &str,
+    skip_redownload: bool,
+    now: DateTime<Utc>,
+) -> anyhow::Result<Option<AlbumDownloadFailed>> {
     let message = message.to_string();
     let event = downloads
         .db()
         .call(move |conn| {
-            let grabbed = grabbed_history(conn, t.download_id())?;
-            let Some(first) = grabbed.first().cloned() else {
-                return Ok(None);
-            };
-            let mut album_ids: Vec<i64> = Vec::new();
-            for h in &grabbed {
-                if !album_ids.contains(&h.album_id) {
-                    album_ids.push(h.album_id);
+            let (item, album_ids, t) = match origin {
+                Origin::Tracked(t) => {
+                    // `GetGrabbedHistory(downloadId)`, newest first: the
+                    // event is made from the first.
+                    let grabbed = grabbed_history(conn, t.download_id())?;
+                    if grabbed.is_empty() {
+                        return Ok(None);
+                    }
+                    let mut album_ids: Vec<i64> = Vec::new();
+                    for h in &grabbed {
+                        if !album_ids.contains(&h.album_id) {
+                            album_ids.push(h.album_id);
+                        }
+                    }
+                    let Some(item) = history_item(
+                        conn,
+                        "download_id = ?1 AND event_type = ?2",
+                        rusqlite::params![t.download_id(), history_event::GRABBED],
+                    )?
+                    else {
+                        return Ok(None);
+                    };
+                    (item, album_ids, Some(t))
                 }
-            }
-            let (quality, source_title, download_id): (String, String, Option<String>) = conn.query_row(
-                "SELECT quality, source_title, download_id FROM history WHERE download_id = ?1 AND event_type = ?2
-                  ORDER BY date DESC, id DESC LIMIT 1",
-                rusqlite::params![t.download_id(), history_event::GRABBED],
-                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
-            )?;
-            let data = &first.data;
+                Origin::History(item) => {
+                    let album_ids = match item.download_id.as_deref().filter(|d| !d.trim().is_empty()) {
+                        None => vec![item.album_id],
+                        Some(download_id) => {
+                            // The row itself first when it is a grab, then
+                            // the download's grabs, each once.
+                            let mut ids = Vec::new();
+                            if item.event_type == history_event::GRABBED {
+                                ids.push(item.album_id);
+                            }
+                            for h in grabbed_history(conn, download_id)? {
+                                if !ids.contains(&h.album_id) {
+                                    ids.push(h.album_id);
+                                }
+                            }
+                            ids
+                        }
+                    };
+                    (item, album_ids, None)
+                }
+            };
+            let data = &item.data;
             let text = |key: &str| data[key].as_str().map(String::from);
             let date = crate::time::format_utc_precise(now);
             let tx = conn.transaction()?;
-            let remote = t.remote.as_ref();
+            let remote = t.as_ref().and_then(|t| t.remote.as_ref());
             let release_group = remote
                 .and_then(|r| r.parsed.as_ref())
-                .map(|p| p.release_group.clone())
-                .unwrap_or_else(|| text("releaseGroup"));
+                .and_then(|p| p.release_group.clone())
+                .or_else(|| text("releaseGroup"));
+            let size = t
+                .as_ref()
+                .map(|t| t.item.total_size.to_string())
+                .or_else(|| text("size"));
+            // A tracked download's release has no indexer of its own (the
+            // original keeps the grab's on the tracked download): the
+            // grab's data then names it.
             let indexer = remote
-                .map(|r| Some(r.release.indexer.clone()))
-                .unwrap_or_else(|| text("indexer"));
+                .map(|r| r.release.indexer.clone())
+                .filter(|i| !i.is_empty())
+                .or_else(|| text("indexer"));
             for album_id in &album_ids {
                 let id = crate::store::sequence::next_id(&tx, "history")?;
                 let row: Value = json!({
                     "downloadClient": text("downloadClient"),
                     "message": message,
                     "releaseGroup": release_group,
-                    "size": t.item.total_size.to_string(),
+                    "size": size,
                     "indexer": indexer,
                 });
                 tx.execute(
@@ -148,76 +269,90 @@ async fn publish(
                      VALUES (?1, ?2, ?3, 0, ?4, ?5, ?6, ?7, ?8, ?9)",
                     rusqlite::params![
                         id,
-                        first.artist_id,
+                        item.artist_id,
                         album_id,
-                        source_title,
+                        item.source_title,
                         date,
-                        quality,
+                        item.quality,
                         row.to_string(),
                         history_event::DOWNLOAD_FAILED,
-                        download_id,
+                        item.download_id,
                     ],
                 )?;
             }
             // `BlocklistService.Handle(DownloadFailedEvent)`: by the
-            // protocol the grab's data names.
+            // protocol the row's data names. The original parses
+            // `publishedDate` unguarded: without one its handler throws
+            // and no row is written, the others' rows stand.
             let protocol = text("protocol").unwrap_or_default();
             if protocol == "UsenetDownloadProtocol" || protocol == "TorrentDownloadProtocol" {
-                let torrent_hash = if t.protocol == crate::model::Protocol::Torrent {
-                    Some(t.item.download_id.clone())
-                } else {
-                    text("torrentInfoHash")
-                };
-                let torrent_hash = if protocol == "TorrentDownloadProtocol" { torrent_hash } else { None };
-                let id = crate::store::sequence::next_id(&tx, "blocklist")?;
+                match text("publishedDate").as_deref().and_then(parse_date) {
+                    None => tracing::warn!(
+                        history = item.id,
+                        "no publishedDate in the history row: the failed release is not blocklisted"
+                    ),
+                    Some(published) => {
+                        let torrent_hash = if protocol != "TorrentDownloadProtocol" {
+                            None
+                        } else {
+                            match &t {
+                                Some(t) if t.protocol == crate::model::Protocol::Torrent => {
+                                    Some(t.item.download_id.clone())
+                                }
+                                _ => text("torrentInfoHash"),
+                            }
+                        };
+                        let id = crate::store::sequence::next_id(&tx, "blocklist")?;
+                        tx.execute(
+                            "INSERT INTO blocklist (id, artist_id, album_ids, source_title, quality, date, published_date, size,
+                                protocol, indexer, message, torrent_info_hash, indexer_flags)
+                             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
+                            rusqlite::params![
+                                id,
+                                item.artist_id,
+                                serde_json::to_string(&album_ids)?,
+                                item.source_title,
+                                item.quality,
+                                date,
+                                crate::time::format_utc_precise(published),
+                                text("size").and_then(|s| s.parse::<i64>().ok()).unwrap_or(0),
+                                protocol,
+                                text("indexer"),
+                                message,
+                                torrent_hash,
+                                text("indexerFlags").and_then(|s| s.parse::<i64>().ok()).unwrap_or(0),
+                            ],
+                        )?;
+                    }
+                }
+            }
+            // `DownloadHistoryService`: an unknown download is not tracked.
+            if let Some(t) = &t {
+                let id = crate::store::sequence::next_id(&tx, "download_history")?;
                 tx.execute(
-                    "INSERT INTO blocklist (id, artist_id, album_ids, source_title, quality, date, published_date, size,
-                        protocol, indexer, message, torrent_info_hash, indexer_flags)
-                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
+                    "INSERT INTO download_history (id, event_type, artist_id, download_id, source_title, date, protocol,
+                        indexer_id, download_client_id, release, data)
+                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 0, ?8, NULL, ?9)",
                     rusqlite::params![
                         id,
-                        first.artist_id,
-                        serde_json::to_string(&album_ids)?,
-                        source_title,
-                        quality,
+                        download_event::FAILED,
+                        item.artist_id,
+                        item.download_id,
+                        item.source_title,
                         date,
-                        text("publishedDate")
-                            .as_deref()
-                            .and_then(parse_date)
-                            .map(crate::time::format_utc_precise),
-                        text("size").and_then(|s| s.parse::<i64>().ok()).unwrap_or(0),
-                        protocol,
-                        text("indexer"),
-                        message,
-                        torrent_hash,
-                        text("indexerFlags").and_then(|s| s.parse::<i64>().ok()).unwrap_or(0),
+                        crate::music::decision::protocol_name(t.protocol),
+                        t.download_client,
+                        json!({
+                            "downloadClient": t.item.client.kind.display_name(),
+                            "downloadClientName": t.item.client.name,
+                        })
+                        .to_string(),
                     ],
                 )?;
             }
-            let id = crate::store::sequence::next_id(&tx, "download_history")?;
-            tx.execute(
-                "INSERT INTO download_history (id, event_type, artist_id, download_id, source_title, date, protocol,
-                    indexer_id, download_client_id, release, data)
-                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 0, ?8, NULL, ?9)",
-                rusqlite::params![
-                    id,
-                    download_event::FAILED,
-                    first.artist_id,
-                    t.download_id(),
-                    source_title,
-                    date,
-                    crate::music::decision::protocol_name(t.protocol),
-                    t.download_client,
-                    json!({
-                        "downloadClient": t.item.client.kind.display_name(),
-                        "downloadClientName": t.item.client.name,
-                    })
-                    .to_string(),
-                ],
-            )?;
             tx.commit()?;
             Ok(Some(AlbumDownloadFailed {
-                artist_id: first.artist_id,
+                artist_id: item.artist_id,
                 album_ids,
                 skip_redownload,
                 interactive: text("releaseSource").as_deref() == Some("InteractiveSearch"),

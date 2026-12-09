@@ -7,11 +7,13 @@ and print the rows that differ.
 
     scripts/route-audit.py --app radarr --source .cache/src/Radarr/src
     scripts/route-audit.py --app prowlarr --source .cache/src/Prowlarr/src
+    scripts/route-audit.py --app lidarr --source .cache/src/Lidarr/src
 
 Prowlarr's controllers are under ``Prowlarr.Api.V1`` and say
 ``[V1ApiController]``; its provider routes are written once in Unarr, by
 the ``provider_routes!`` macro of ``routes/prowlarr/mod.rs``, which this
-script expands.
+script expands. Lidarr's are under ``Lidarr.Api.V1`` too; its router is
+``routes/lidarr/mod.rs``, its provider routes written out.
 
 What it reads on each side:
 
@@ -121,7 +123,7 @@ def routes_of(text: str, prefix: str) -> list[tuple[str, str]]:
 
 def original_routes(source: Path, app: str) -> dict[tuple[str, str], str]:
     """Every (method, path) the original declares, with where it is from."""
-    api = source / f"{app.capitalize()}.Api.{'V1' if app == 'prowlarr' else 'V3'}"
+    api = source / f"{app.capitalize()}.Api.{'V1' if app in ('prowlarr', 'lidarr') else 'V3'}"
     http = source / f"{app.capitalize()}.Http"
     if not api.is_dir():
         sys.exit(f"{api} is not there: give --source the `src` directory of a checkout")
@@ -164,7 +166,11 @@ ROUTE_LINE = re.compile(r"\.route\(\s*\"([^\"]+)\"\s*,", re.S)
 def unarr_routes(app: str) -> dict[tuple[str, str], str]:
     """Every (method, path) Unarr's router declares for this personality."""
     api = REPO / "crates" / "unarr-api" / "src" / "routes"
-    files = {"radarr": [api / "radarr" / "mod.rs"], "prowlarr": [api / "prowlarr" / "mod.rs"]}.get(app, [api / "mod.rs"])
+    files = {
+        "radarr": [api / "radarr" / "mod.rs"],
+        "prowlarr": [api / "prowlarr" / "mod.rs"],
+        "lidarr": [api / "lidarr" / "mod.rs"],
+    }.get(app, [api / "mod.rs"])
     out: dict[tuple[str, str], str] = {}
     for file in files:
         text = file.read_text()
@@ -178,6 +184,9 @@ def unarr_routes(app: str) -> dict[tuple[str, str], str]:
             for verb in ("get", "post", "put", "delete", "patch", "head"):
                 if re.search(rf"\b{verb}\(", body):
                     methods.add(verb.upper())
+            # `by_id(handler, "Kind")`: a GET by id with the original's 404.
+            if re.search(r"\bby_id\(", body):
+                methods.add("GET")
             if re.search(r"\bany\(", body):
                 methods.update({"GET", "POST", "PUT", "DELETE"})
             for method in methods:
@@ -197,7 +206,7 @@ def unarr_routes(app: str) -> dict[tuple[str, str], str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--app", choices=["radarr", "sonarr", "prowlarr"], default="radarr")
+    ap.add_argument("--app", choices=["radarr", "sonarr", "prowlarr", "lidarr"], default="radarr")
     ap.add_argument("--source", default=".cache/src/Radarr/src", help="the original's `src` directory")
     ap.add_argument("--all", action="store_true", help="list the routes both sides have too")
     args = ap.parse_args()

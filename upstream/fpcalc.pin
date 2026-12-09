@@ -1,15 +1,30 @@
 # The fpcalc Lidarr's fingerprinting runs (docs/phase-6-lidarr.md, decision 2):
-# chromaprint's own static build, the version the maintainer's Lidarr image
-# ships, external to Unarr as ffprobe is (--fpcalc / UNARR_FPCALC, else the
-# PATH). Checked statically linked when pinned (readelf: no dynamic section,
-# no interpreter). No tooling reads this file yet: it is what the NAS's
-# installation follows (docs/phase-6-lidarr.md, decision 2), and its
-# SHA-256 is to be checked by whoever fetches the tarball. Unarr's tests use
-# a stand-in, never this binary.
+# chromaprint 1.6.0, the version the maintainer's Lidarr image ships,
+# external to Unarr as ffprobe is (--fpcalc / UNARR_FPCALC, else the PATH),
+# fully static so that it runs in the distroless/static image. One entry per
+# architecture. Unarr's tests use a stand-in, never these binaries.
 #
 # version  chromaprint's release tag, without the v
-# url      the release asset
-# sha256   of that tarball
+#
+# x86_64: chromaprint's own static release asset. Checked statically linked
+# when pinned (readelf: no dynamic section, no interpreter).
+#   x86_64.url     the release asset
+#   x86_64.sha256  of that tarball
+#
+# arm64 (aarch64): chromaprint's own arm64 asset is linked against glibc 2.35
+# and cannot run without a C library, so it is built here instead, by
+# `make fpcalc-arm64` (scripts/fpcalc-arm64.sh): chromaprint 1.6.0 and FFmpeg
+# 8.0 (the FFmpeg its release links, configured with the same audio-only
+# flags), cross-compiled with zig 0.13.0 against musl, linked statically.
+# `make fpcalc-arm64-check` checks it has no dynamic section and no
+# interpreter and, under qemu, that it fingerprints the test clips exactly as
+# the x86_64 release does. The build is reproducible: the same recipe gives
+# the same bytes, so the hash below checks a binary built elsewhere (CI's
+# release asset, or one built on the NAS).
+#   arm64.recipe   what builds it
+#   arm64.sha256   of the stripped `fpcalc` binary itself (no tarball)
 version = 1.6.0
-url = https://github.com/acoustid/chromaprint/releases/download/v1.6.0/chromaprint-fpcalc-1.6.0-linux-x86_64.tar.gz
-sha256 = 946dc3eade645eb835c8d163c6bb354e092239988bff190b9c42589e8d5cf00a
+x86_64.url = https://github.com/acoustid/chromaprint/releases/download/v1.6.0/chromaprint-fpcalc-1.6.0-linux-x86_64.tar.gz
+x86_64.sha256 = 946dc3eade645eb835c8d163c6bb354e092239988bff190b9c42589e8d5cf00a
+arm64.recipe = scripts/fpcalc-arm64.sh (chromaprint 1.6.0, FFmpeg 8.0, zig 0.13.0, aarch64-linux-musl)
+arm64.sha256 = PENDING

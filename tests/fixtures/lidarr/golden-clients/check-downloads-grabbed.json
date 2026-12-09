@@ -1,0 +1,52 @@
+{
+  "body": [
+    {
+      "albumId": 471,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "age": "4",
+        "ageHours": "98.36587388941666",
+        "ageMinutes": "5901.952434051666",
+        "customFormatScore": "0",
+        "downloadClient": "qBittorrent",
+        "downloadForced": "False",
+        "downloadUrl": "http://127.0.0.1:18989/music/torznab/download/ascending-untagged.torrent",
+        "guid": "PUSH-http://127.0.0.1:18989/music/torznab/download/ascending-untagged.torrent",
+        "indexer": "Pushed",
+        "indexerFlags": "0",
+        "nzbInfoUrl": null,
+        "protocol": "TorrentDownloadProtocol",
+        "publishedDate": "2026-12-05T12:00:00Z",
+        "releaseGroup": "FLAC",
+        "releaseSource": "Rss",
+        "size": "300000000"
+      },
+      "date": "2026-12-09T14:21:57Z",
+      "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+      "eventType": "grabbed",
+      "id": 756,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Franz Ferdinand - Always Ascending (2018) [FLAC]",
+      "trackId": 0
+    }
+  ],
+  "recordedAt": "2026-12-09T14:22:05Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history/since?date=2026-12-01T00:00:00Z&eventType=1"
+  },
+  "status": 200
+}

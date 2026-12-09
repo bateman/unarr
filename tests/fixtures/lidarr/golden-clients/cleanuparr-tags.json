@@ -1,0 +1,9 @@
+{
+  "body": [],
+  "recordedAt": "2026-12-09T14:22:05Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tag"
+  },
+  "status": 200
+}

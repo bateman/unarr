@@ -414,6 +414,18 @@ async fn lidarr_acquisition_goldens_match() {
         .expect("freeze the scheduled tasks");
     state.set_now(Some(start));
     state.start_runtime().await.expect("the runtime");
+    // The hub, as Radarr's acquisition replay compares it: stretch by
+    // stretch between the list's sleeps.
+    let mut hub = state.hub().subscribe();
+    let mut stretches: Vec<std::collections::BTreeSet<String>> = vec![Default::default()];
+    let heard = |hub: &mut tokio::sync::broadcast::Receiver<Value>,
+                 stretches: &mut Vec<std::collections::BTreeSet<String>>| {
+        while let Ok(m) = hub.try_recv() {
+            if let Some(k) = import_hub_key(&m) {
+                stretches.last_mut().unwrap().insert(k);
+            }
+        }
+    };
     let app = unarr_api::router(state.clone());
     let session = login_cookie(&app).await;
     let only: Vec<String> = std::env::var("UNARR_CONTRACT_ONLY")
@@ -426,6 +438,7 @@ async fn lidarr_acquisition_goldens_match() {
     let mut failures = Vec::new();
     let mut checked = 0;
     for g in &goldens {
+        heard(&mut hub, &mut stretches);
         if g.method == "sleep" {
             let seconds: i64 = g.path.parse().expect("sleep seconds");
             state.set_now(Some(state.now() + chrono::Duration::seconds(seconds)));
@@ -435,6 +448,14 @@ async fn lidarr_acquisition_goldens_match() {
             )
             .await
             .expect("commands finish within a minute");
+            tokio::time::timeout(
+                std::time::Duration::from_secs(60),
+                state.commands().expect("the runtime").flush_events(),
+            )
+            .await
+            .expect("the hub relay catches up within a minute");
+            heard(&mut hub, &mut stretches);
+            stretches.push(Default::default());
             continue;
         }
         if g.to_mock {
@@ -496,6 +517,10 @@ async fn lidarr_acquisition_goldens_match() {
                 problems.join("\n    ")
             ));
         }
+    }
+    heard(&mut hub, &mut stretches);
+    if only.is_empty() {
+        failures.extend(compare_hub(&golden_dir, &goldens, &stretches));
     }
     drop(mock);
     let _ = std::fs::remove_dir_all(&root);
@@ -733,6 +758,83 @@ async fn lidarr_manual_import_goldens_match() {
     replay_music_goldens("golden-manualimport", None).await;
 }
 
+/// How each answer of the clients' recording is compared.
+fn clients_mode(name: &str) -> Mode {
+    match name {
+        // What the machine and the runtime are, and when the original started.
+        "cleanuparr-status" => mode("system-status"),
+        // The original's exception names its stack.
+        n if n.ends_with("-missing") => Mode::Exact(&["description"]),
+        // The queue's ids hash the clients' download names.
+        n if n.contains("queue") => Mode::Unordered(&[
+            "id",
+            "timeleft",
+            "estimatedCompletionTime",
+            "added",
+            "lastSearchTime",
+        ]),
+        // The hook's import fails as the original's does: the status and
+        // the result are compared, not the stack of its exception.
+        "hook-command-get" => Mode::Exact(&[
+            "queued",
+            "started",
+            "ended",
+            "duration",
+            "stateChangeTime",
+            "lastExecutionTime",
+            "id",
+            "message",
+            "exception",
+        ]),
+        // Two rows marked failed within one second: the replay's clock keeps
+        // whole seconds, so they tie on the sort key.
+        "blocklist-after-failed" | "history-after-failed" => {
+            Mode::Unordered(&["date", "age", "ageHours", "ageMinutes", "publishedDate"])
+        }
+        // A posted command and its poll: the clocks, and whether it had
+        // started when it was answered.
+        n if n.ends_with("-get") || n == "refresh" || n == "hook-command" || n == "cleanuparr-search" => {
+            Mode::Exact(&[
+                "queued",
+                "started",
+                "ended",
+                "duration",
+                "stateChangeTime",
+                "lastExecutionTime",
+                "id",
+                "status",
+                "message",
+            ])
+        }
+        n if n.contains("history")
+            || n.contains("blocklist")
+            || n.starts_with("check-downloads")
+            || n == "cleanuparr-grabs-since" =>
+        {
+            Mode::Exact(&["date", "age", "ageHours", "ageMinutes", "publishedDate", "id"])
+        }
+        n if n.contains("trackfiles") || n.starts_with("trackfile") => Mode::Exact(&["dateAdded"]),
+        // The original lists a folder in the order the disk enumerates it;
+        // its ids hash the path, the replay's folder here.
+        n if n.contains("manualimport") => Mode::Multiset(&["id"]),
+        n if n.contains("wanted") || n.contains("albums") || n.starts_with("parse") => {
+            Mode::Exact(&["lastSearchTime"])
+        }
+        n if n.contains("-push") => Mode::Exact(&["age", "ageHours", "ageMinutes"]),
+        n if n.starts_with("downloadclient-create") => Mode::Exact(&[]),
+        _ => Mode::Exact(&[]),
+    }
+}
+
+/// Milestone 6d, second half: what the homelab's clients ask (Unpackerr,
+/// its import hook, check-downloads, Cleanuparr), `parse`, the history's
+/// "Mark as failed" and the track file editor, with the hub, replayed
+/// against the Rust mock (`tests/fixtures/lidarr/golden-clients`).
+#[tokio::test]
+async fn lidarr_clients_goldens_match() {
+    replay_music_goldens("golden-clients", None).await;
+}
+
 /// The providers `golden-settings/setup.sh` puts in the copy, of classes
 /// the original no longer has: the replay inserts them as the recording
 /// did, and the start removes them.
@@ -877,6 +979,60 @@ fn compare_written(original: &Path, unarr: &Path) -> Vec<String> {
 /// Replays a set of music goldens recorded on the fixture (with `setup`
 /// run on the library first, as the recording's `setup.sh` changed the
 /// copy) against the Rust mock, the files under a folder of its own.
+/// The hub, stretch by stretch (a `sleep` ends one), as sets of keys:
+/// what `signalr.json` recorded against what the replay heard.
+fn compare_hub(
+    golden_dir: &Path,
+    goldens: &[Golden],
+    stretches: &[std::collections::BTreeSet<String>],
+) -> Vec<String> {
+    let mut failures = Vec::new();
+    let recorded: Vec<Value> = serde_json::from_str(
+        &std::fs::read_to_string(golden_dir.join("signalr.json")).expect("signalr.json"),
+    )
+    .expect("signalr.json");
+    let mut stretch_of = std::collections::HashMap::new();
+    let mut at = 0;
+    for (index, g) in goldens.iter().enumerate() {
+        if g.method == "sleep" {
+            at += 1;
+            continue;
+        }
+        let step = if g.name == "-" {
+            format!("#{}", index + 1)
+        } else {
+            g.name.clone()
+        };
+        stretch_of.insert(step, at);
+    }
+    let mut wanted: Vec<std::collections::BTreeSet<String>> = vec![Default::default(); at + 1];
+    for step in &recorded {
+        let after = step["after"].as_str().unwrap_or("");
+        let Some(&i) = stretch_of.get(after) else {
+            failures.push(format!(
+                "signalr.json names a step the list does not have: {after}"
+            ));
+            continue;
+        };
+        for m in step["messages"].as_array().into_iter().flatten() {
+            if let Some(k) = import_hub_key(m) {
+                wanted[i].insert(k);
+            }
+        }
+    }
+    for (i, want) in wanted.iter().enumerate() {
+        let empty = Default::default();
+        let got = stretches.get(i).unwrap_or(&empty);
+        for k in want.difference(got) {
+            failures.push(format!("hub, stretch {i}: the original sent, Unarr did not: {k}"));
+        }
+        for k in got.difference(want) {
+            failures.push(format!("hub, stretch {i}: Unarr sent, the original did not: {k}"));
+        }
+    }
+    failures
+}
+
 async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
     let golden_dir = fixture_dir().join(set);
     let root = std::env::temp_dir().join(format!("unarr-lidarr-{set}-{}", std::process::id()));
@@ -894,7 +1050,7 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
     ];
     // The stand-in is process-wide: only the set that fingerprints sets
     // it, so that the sets can run side by side.
-    let fingerprints = matches!(set, "golden-import" | "golden-manualimport");
+    let fingerprints = matches!(set, "golden-import" | "golden-manualimport" | "golden-clients");
     if fingerprints {
         // One stand-in for the sets that run side by side, never taken
         // away while one of them runs.
@@ -1089,6 +1245,7 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
         let mode = match set {
             "golden-settings" => settings_mode(&g.name),
             "golden-library" => library_mode(&g.name),
+            "golden-clients" => clients_mode(&g.name),
             _ => import_mode(&g.name),
         };
         let (mut want, mut body) = (g.body.clone(), body);
@@ -1117,50 +1274,7 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
     }
     heard(&mut hub, &mut stretches);
     if only.is_empty() {
-        // The hub, stretch by stretch, as sets of keys.
-        let recorded: Vec<Value> = serde_json::from_str(
-            &std::fs::read_to_string(golden_dir.join("signalr.json")).expect("signalr.json"),
-        )
-        .expect("signalr.json");
-        let mut stretch_of = std::collections::HashMap::new();
-        let mut at = 0;
-        for (index, g) in goldens.iter().enumerate() {
-            if g.method == "sleep" {
-                at += 1;
-                continue;
-            }
-            let step = if g.name == "-" {
-                format!("#{}", index + 1)
-            } else {
-                g.name.clone()
-            };
-            stretch_of.insert(step, at);
-        }
-        let mut wanted: Vec<std::collections::BTreeSet<String>> = vec![Default::default(); at + 1];
-        for step in &recorded {
-            let after = step["after"].as_str().unwrap_or("");
-            let Some(&i) = stretch_of.get(after) else {
-                failures.push(format!(
-                    "signalr.json names a step the list does not have: {after}"
-                ));
-                continue;
-            };
-            for m in step["messages"].as_array().into_iter().flatten() {
-                if let Some(k) = import_hub_key(m) {
-                    wanted[i].insert(k);
-                }
-            }
-        }
-        for (i, want) in wanted.iter().enumerate() {
-            let empty = Default::default();
-            let got = stretches.get(i).unwrap_or(&empty);
-            for k in want.difference(got) {
-                failures.push(format!("hub, stretch {i}: the original sent, Unarr did not: {k}"));
-            }
-            for k in got.difference(want) {
-                failures.push(format!("hub, stretch {i}: Unarr sent, the original did not: {k}"));
-            }
-        }
+        failures.extend(compare_hub(&golden_dir, &goldens, &stretches));
     }
     if set == "golden-retag" && only.is_empty() {
         failures.extend(compare_written(

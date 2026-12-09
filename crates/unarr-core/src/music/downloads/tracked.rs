@@ -147,7 +147,7 @@ fn latest_download_history(
 
 /// `ParsingService.Map(parsedAlbumInfo)`: the artist and albums a title
 /// names.
-fn map_by_title(
+pub fn map_by_title(
     lookup: &dyn MusicLookup,
     parsed: crate::music::parser::ParsedAlbumInfo,
 ) -> anyhow::Result<RemoteAlbum> {

@@ -1,0 +1,9 @@
+{
+  "body": {},
+  "recordedAt": "2026-12-09T14:22:54Z",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/history/failed/756"
+  },
+  "status": 200
+}

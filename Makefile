@@ -4,12 +4,12 @@ NAME  ?= unarr
 IMAGE ?= ghcr.io/bateman/unarr
 TAG   ?= dev
 
-.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-lidarr golden-lidarr-acquisition golden-lidarr-import golden-lidarr-rename golden-lidarr-settings golden-lidarr-library golden-lidarr-manualimport golden-lidarr-retag golden-lidarr-trackfile golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr lidarr prowlarr ui ui-sonarr ui-radarr ui-lidarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
+.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-lidarr golden-lidarr-acquisition golden-lidarr-import golden-lidarr-rename golden-lidarr-settings golden-lidarr-library golden-lidarr-manualimport golden-lidarr-retag golden-lidarr-trackfile golden-lidarr-clients golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr lidarr prowlarr ui ui-sonarr ui-radarr ui-lidarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
 	upstream-plan-sonarr upstream-plan-radarr upstream-plan-prowlarr upstream-announce-sonarr upstream-announce-radarr upstream-announce-prowlarr \
 	upstream-assemble-sonarr upstream-assemble-radarr upstream-assemble-prowlarr upstream-pr-sonarr upstream-pr-radarr upstream-pr-prowlarr \
 	upstream-apply-sonarr upstream-apply-radarr upstream-apply-prowlarr upstream-prowlarr-definitions upstream-prowlarr-definitions-issue \
 	upstream-plan-prowlarr-definitions bump-prowlarr-definitions upstream-assemble-prowlarr-definitions \
-	upstream-apply-prowlarr-definitions upstream-pr-prowlarr-definitions metadata-check metadata-check-issue music-clips
+	upstream-apply-prowlarr-definitions upstream-pr-prowlarr-definitions metadata-check metadata-check-issue music-clips fpcalc-arm64 fpcalc-arm64-check
 UNARR_URL ?= http://127.0.0.1:8989
 RADARR_URL ?= http://127.0.0.1:7878
 PROWLARR_URL ?= http://127.0.0.1:9696
@@ -27,7 +27,7 @@ UI_SMOKE_VENV ?= $(or $(UNARR_CACHE),.cache)/ui-smoke-venv
 MUSIC_CLIPS_VENV ?= $(or $(UNARR_CACHE),.cache)/music-clips-venv
 
 help: ## Show this help
-	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-14s %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-14s %s\n", $$1, $$2}'
 
 build: ## Build unarrd in release mode
 	cargo build --release --bin unarrd
@@ -81,6 +81,12 @@ $(MUSIC_CLIPS_VENV)/.installed: scripts/music-clips-requirements.txt
 # The metadata servers' check (issue #9, section 7; .github/workflows/metadata-servers.yml):
 # the hosts asked for what tests/fixtures/metadata/ holds, the shapes compared.
 METADATA_CHECK_OUT ?= .cache/metadata-check
+
+fpcalc-arm64: ## Build a fully static fpcalc for linux-arm64 (chromaprint 1.6.0, FFmpeg 8.0, musl, zig 0.13.0 from PyPI) into .cache/fpcalc/out; its SHA-256 is upstream/fpcalc.pin's arm64.sha256
+	@scripts/fpcalc-arm64.sh build
+
+fpcalc-arm64-check: ## Check the built arm64 fpcalc: no dynamic section, no interpreter, and under qemu-aarch64 the same fingerprints as the pinned x86_64 release on the test clips
+	@scripts/fpcalc-arm64.sh check
 
 metadata-check: ## Ask Skyhook, api.radarr.video and the Servarr services for the recorded answers and compare the shapes (network; report in .cache/metadata-check)
 	@python3 -I scripts/metadata-check.py ask --out $(METADATA_CHECK_OUT)
@@ -152,6 +158,10 @@ golden-lidarr-retag: ## Re-record tests/fixtures/lidarr/golden-retag (tag writin
 		GOLDEN_OUT=tests/fixtures/lidarr/golden-retag scripts/lidarr-fixture.sh golden
 	@python3 -I -c 'import shutil,sys; shutil.copytree(sys.argv[1], sys.argv[2], dirs_exist_ok=True)' \
 		"$${MUSIC_DIR:-/music}/Franz Ferdinand" tests/fixtures/lidarr/golden-retag/written
+
+golden-lidarr-clients: ## Re-record tests/fixtures/lidarr/golden-clients (the homelab clients' requests, parse, history/failed, the track file editor) from the real Lidarr on the fixture
+	@GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-clients/requests.txt \
+		GOLDEN_OUT=tests/fixtures/lidarr/golden-clients scripts/lidarr-fixture.sh golden
 
 lidarr: ## Run the real Lidarr on a copy of the fixture, for manual comparison (LIDARR_PORT moves it off 8686)
 	@scripts/lidarr-fixture.sh shell

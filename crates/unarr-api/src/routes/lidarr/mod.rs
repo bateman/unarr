@@ -15,6 +15,7 @@ pub mod feed;
 pub mod import;
 pub mod library;
 pub mod library_writes;
+pub mod parse;
 pub mod queue;
 pub mod release;
 pub mod resources;
@@ -238,6 +239,7 @@ pub fn api_router() -> Router<AppState> {
             "/delayprofile",
             get(catalog::delay_profiles).post(catalog_writes::delay_profile_create),
         )
+        .route("/delayprofile/schema", get(catalog::delay_profile_schema))
         .route(
             "/delayprofile/reorder/{id}",
             put(catalog_writes::delay_profile_reorder),
@@ -363,9 +365,12 @@ pub fn api_router() -> Router<AppState> {
         .route("/track/{id}", get(library::track))
         .route("/trackfile", get(library::track_files))
         .route("/trackfile/bulk", delete(library_writes::track_file_bulk_delete))
+        .route("/trackfile/editor", put(library_writes::track_file_editor))
         .route(
             "/trackfile/{id}",
-            get(library::track_file).delete(library_writes::track_file_delete),
+            get(library::track_file)
+                .put(library_writes::track_file_update)
+                .delete(library_writes::track_file_delete),
         )
         .route("/wanted/missing", get(library::missing))
         .route("/wanted/cutoff", get(library::cutoff))
@@ -373,6 +378,8 @@ pub fn api_router() -> Router<AppState> {
         .route("/history", get(activity::history))
         .route("/history/since", get(activity::history_since))
         .route("/history/artist", get(activity::history_artist))
+        .route("/history/failed/{id}", post(activity::history_mark_failed))
+        .route("/parse", get(parse::parse))
         .route("/blocklist", get(activity::blocklist))
         .route(
             "/blocklist/bulk",

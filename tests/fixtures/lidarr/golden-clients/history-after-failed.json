@@ -1,0 +1,349 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 10,
+    "records": [
+      {
+        "albumId": 471,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "qBittorrent",
+          "indexer": "Pushed",
+          "message": "Manually marked as failed",
+          "releaseGroup": "FLAC",
+          "size": "300000000"
+        },
+        "date": "2026-12-09T14:22:54Z",
+        "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+        "eventType": "downloadFailed",
+        "id": 761,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Franz Ferdinand - Always Ascending (2018) [FLAC]",
+        "trackId": 0
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "indexer": "Indexer",
+          "message": "Manually marked as failed",
+          "releaseGroup": "AUD",
+          "size": "275947386"
+        },
+        "date": "2026-12-09T14:22:54Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "downloadFailed",
+        "id": 760,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Royal Blood-Dead Company-16BIT-WEB-FLAC-2026-ENViED-AUD",
+        "trackId": 0
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "qBittorrent",
+          "indexer": "Pushed",
+          "message": "Manually marked as failed",
+          "releaseGroup": "FLAC",
+          "size": "768000"
+        },
+        "date": "2026-12-09T14:22:44Z",
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "eventType": "downloadFailed",
+        "id": 759,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Franz Ferdinand - Remixes (2006) [FLAC]",
+        "trackId": 0
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "4",
+          "ageHours": "98.37669777625",
+          "ageMinutes": "5902.601866928333",
+          "customFormatScore": "0",
+          "downloadClient": "qBittorrent",
+          "downloadForced": "False",
+          "downloadUrl": "http://127.0.0.1:18989/music/torznab/download/remixes-tagged.torrent",
+          "guid": "PUSH-http://127.0.0.1:18989/music/torznab/download/remixes-tagged.torrent",
+          "indexer": "Pushed",
+          "indexerFlags": "0",
+          "nzbInfoUrl": null,
+          "protocol": "TorrentDownloadProtocol",
+          "publishedDate": "2026-12-05T12:00:00Z",
+          "releaseGroup": "FLAC",
+          "releaseSource": "Rss",
+          "size": "120000000"
+        },
+        "date": "2026-12-09T14:22:36Z",
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "eventType": "grabbed",
+        "id": 758,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Franz Ferdinand - Remixes (2006) [FLAC]",
+        "trackId": 0
+      },
+      {
+        "albumId": 471,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "releaseGroup": "FLAC",
+          "statusMessages": "[\n  {\n    \"title\": \"One or more tracks expected in this release were not imported or missing from the release\",\n    \"messages\": []\n  },\n  {\n    \"title\": \"track01.mp3\",\n    \"messages\": [\n      \"Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]\"\n    ]\n  },\n  {\n    \"title\": \"track02.mp3\",\n    \"messages\": [\n      \"Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]\"\n    ]\n  },\n  {\n    \"title\": \"track03.mp3\",\n    \"messages\": [\n      \"Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]\"\n    ]\n  },\n  {\n    \"title\": \"track04.mp3\",\n    \"messages\": [\n      \"Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]\"\n    ]\n  }\n]"
+        },
+        "date": "2026-12-09T14:22:05Z",
+        "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+        "eventType": "albumImportIncomplete",
+        "id": 757,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "ascending-untagged",
+        "trackId": 0
+      },
+      {
+        "albumId": 471,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "4",
+          "ageHours": "98.36587388941666",
+          "ageMinutes": "5901.952434051666",
+          "customFormatScore": "0",
+          "downloadClient": "qBittorrent",
+          "downloadForced": "False",
+          "downloadUrl": "http://127.0.0.1:18989/music/torznab/download/ascending-untagged.torrent",
+          "guid": "PUSH-http://127.0.0.1:18989/music/torznab/download/ascending-untagged.torrent",
+          "indexer": "Pushed",
+          "indexerFlags": "0",
+          "nzbInfoUrl": null,
+          "protocol": "TorrentDownloadProtocol",
+          "publishedDate": "2026-12-05T12:00:00Z",
+          "releaseGroup": "FLAC",
+          "releaseSource": "Rss",
+          "size": "300000000"
+        },
+        "date": "2026-12-09T14:21:57Z",
+        "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+        "eventType": "grabbed",
+        "id": 756,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Franz Ferdinand - Always Ascending (2018) [FLAC]",
+        "trackId": 0
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "releaseGroup": "AUD"
+        },
+        "date": "2026-11-05T18:08:59Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "downloadImported",
+        "id": 635,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Royal Blood-Dead Company-16BIT-WEB-FLAC-2026-ENViED-AUD",
+        "trackId": 0
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/10-royal_blood-the_closer-baa04490.flac",
+          "fileId": "39621",
+          "importedPath": "/music/Royal Blood/10-royal_blood-the_closer-baa04490.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "28477817"
+        },
+        "date": "2026-11-05T18:08:58Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 634,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "10-royal_blood-the_closer-baa04490",
+        "trackId": 247802
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/09-royal_blood-tapping_out-2338a219.flac",
+          "fileId": "39620",
+          "importedPath": "/music/Royal Blood/09-royal_blood-tapping_out-2338a219.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "22844262"
+        },
+        "date": "2026-11-05T18:08:57Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 633,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "09-royal_blood-tapping_out-2338a219",
+        "trackId": 247801
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/08-royal_blood-take_em_all-91a79e9b.flac",
+          "fileId": "39619",
+          "importedPath": "/music/Royal Blood/08-royal_blood-take_em_all-91a79e9b.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "24757370"
+        },
+        "date": "2026-11-05T18:08:57Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 632,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "08-royal_blood-take_em_all-91a79e9b",
+        "trackId": 247800
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 126
+  },
+  "recordedAt": "2026-12-09T14:23:04Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history?page=1&pageSize=10&sortKey=date&sortDirection=descending"
+  },
+  "status": 200
+}

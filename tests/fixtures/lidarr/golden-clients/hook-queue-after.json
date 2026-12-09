@@ -1,0 +1,16 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 2000,
+    "records": [],
+    "sortDirection": "descending",
+    "sortKey": "timeleft",
+    "totalRecords": 0
+  },
+  "recordedAt": "2026-12-09T14:22:35Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/queue?includeUnknownArtistItems=true&pageSize=2000"
+  },
+  "status": 200
+}

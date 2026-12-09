@@ -1,0 +1,65 @@
+{
+  "body": {
+    "albumId": 95,
+    "artistId": 27,
+    "audioTags": {
+      "discCount": 0,
+      "discNumber": 0,
+      "duration": "00:00:00",
+      "mediaInfo": {
+        "audioBitrate": 0,
+        "audioBits": 0,
+        "audioChannels": 0,
+        "audioSampleRate": 0
+      },
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "trackNumbers": [],
+      "year": 0
+    },
+    "customFormatScore": 0,
+    "customFormats": [],
+    "dateAdded": "2026-03-07T15:44:01Z",
+    "id": 895,
+    "indexerFlags": 0,
+    "mediaInfo": {
+      "audioBitRate": "320 kbps",
+      "audioBits": "",
+      "audioChannels": 2,
+      "audioCodec": "MP3",
+      "audioSampleRate": "44.1kHz"
+    },
+    "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 03 - Take Me Out.mp3",
+    "quality": {
+      "quality": {
+        "id": 6,
+        "name": "FLAC"
+      },
+      "revision": {
+        "isRepack": false,
+        "real": 0,
+        "version": 1
+      }
+    },
+    "qualityCutoffNotMet": false,
+    "qualityWeight": 23,
+    "releaseGroup": "EDITED",
+    "size": 9581683
+  },
+  "recordedAt": "2026-12-09T14:23:04Z",
+  "request": {
+    "body": "bodies/trackfile-update.json",
+    "method": "PUT",
+    "path": "/api/v1/trackfile/895"
+  },
+  "status": 202
+}

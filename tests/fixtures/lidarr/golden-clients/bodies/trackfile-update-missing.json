@@ -1,0 +1,14 @@
+{
+  "id": 999999,
+  "quality": {
+    "quality": {
+      "id": 6,
+      "name": "FLAC"
+    },
+    "revision": {
+      "version": 1,
+      "real": 0,
+      "isRepack": false
+    }
+  }
+}

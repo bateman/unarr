@@ -1562,13 +1562,16 @@ impl Runtime {
                     *import_mode,
                     *replace_existing_files,
                 );
-                let (_, events, message) = tokio::task::spawn_blocking(move || {
+                let (_, events, message, failure) = tokio::task::spawn_blocking(move || {
                     crate::music::import::manual::execute(&env, &downloads, &files, mode, replace)
                 })
                 .await?;
                 self.emit_music_import_events(side, events).await;
                 side.downloads.rebuild_queue_now(self.now());
                 self.emit(Event::QueueUpdated);
+                if let Some(failure) = failure {
+                    anyhow::bail!(failure);
+                }
                 progress(message);
                 return Ok(());
             }

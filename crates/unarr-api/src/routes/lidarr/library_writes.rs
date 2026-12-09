@@ -1503,3 +1503,130 @@ mod tests {
         assert_eq!(mbid_query("the la's"), None);
     }
 }
+
+/// The quality a track file editor sends, as `track_files.quality`
+/// stores it: the quality's id and the revision.
+fn stored_quality(q: &Value) -> Option<Value> {
+    let id = q.get("quality")?.get("id")?.as_i64()?;
+    let r = q.get("revision").cloned().unwrap_or(Value::Null);
+    Some(json!({
+        "quality": id,
+        "revision": {
+            "version": r.get("version").and_then(Value::as_i64).unwrap_or(1),
+            "real": r.get("real").and_then(Value::as_i64).unwrap_or(0),
+            "isRepack": r.get("isRepack").and_then(Value::as_bool).unwrap_or(false),
+        },
+    }))
+}
+
+/// One file's edit: the quality, the release group when sent. The scene
+/// name is never taken: Lidarr's `SceneChecker.IsSceneTitle` needs a
+/// release group `ParseMusicTitle` never sets, so it is always false.
+fn edit_track_file(
+    conn: &rusqlite::Connection,
+    id: i64,
+    quality: Option<&Value>,
+    release_group: Option<&str>,
+) -> anyhow::Result<()> {
+    if let Some(q) = quality {
+        conn.execute(
+            "UPDATE track_files SET quality = ?2 WHERE id = ?1",
+            rusqlite::params![id, q.to_string()],
+        )?;
+    }
+    if let Some(g) = release_group {
+        conn.execute(
+            "UPDATE track_files SET release_group = ?2 WHERE id = ?1",
+            rusqlite::params![id, g],
+        )?;
+    }
+    Ok(())
+}
+
+/// `PUT /trackfile/{id}` (and `PUT /trackfile` with the id in the body):
+/// `SetQuality(resource)`, the quality always replaced, answered 202
+/// with the file as `GET /trackfile/{id}` shows it.
+pub async fn track_file_update(
+    State(state): State<AppState>,
+    Path(id): Path<i64>,
+    Json(body): Json<Value>,
+) -> ApiResult<Response> {
+    let quality = body.get("quality").and_then(stored_quality);
+    let group = body
+        .get("releaseGroup")
+        .and_then(Value::as_str)
+        .map(str::to_string);
+    let found = state
+        .db()
+        .call(move |conn| {
+            if store::get_track_file(conn, id)?.is_none() {
+                return Ok(false);
+            }
+            // `trackFile.Quality = resource.Quality`: a missing one is null.
+            let quality = quality.unwrap_or(Value::Null);
+            edit_track_file(conn, id, Some(&quality), group.as_deref())?;
+            Ok(true)
+        })
+        .await?;
+    if !found {
+        return Err(ApiError::ModelNotFound(format!(
+            "TrackFile with ID {id} does not exist"
+        )));
+    }
+    let Json(resource) = super::library::track_file(State(state), Path(id)).await?;
+    Ok(accepted(resource))
+}
+
+/// `PUT /trackfile/editor`: `{trackFileIds, quality, sceneName,
+/// releaseGroup}` applied to each file found, answered 202 with the files
+/// as resources, in the first file's artist's context.
+pub async fn track_file_editor(
+    State(state): State<AppState>,
+    Json(body): Json<Value>,
+) -> ApiResult<Response> {
+    let ids: Vec<i64> = body
+        .get("trackFileIds")
+        .and_then(Value::as_array)
+        .map(|a| a.iter().filter_map(Value::as_i64).collect())
+        .unwrap_or_default();
+    let quality = body.get("quality").and_then(stored_quality);
+    let group = body
+        .get("releaseGroup")
+        .and_then(Value::as_str)
+        .map(str::to_string);
+    let (files, artists, profiles) = state
+        .db()
+        .call(move |conn| {
+            // `MediaFileService.Get(ids)` fails the whole request when one
+            // is missing, before anything is written.
+            let mut found = 0;
+            for id in &ids {
+                found += usize::from(store::get_track_file(conn, *id)?.is_some());
+            }
+            if found != ids.len() {
+                anyhow::bail!("Expected query to return {} rows but returned {found}", ids.len());
+            }
+            let tx = conn.transaction()?;
+            let mut files = Vec::new();
+            for id in &ids {
+                edit_track_file(&tx, *id, quality.as_ref(), group.as_deref())?;
+                files.extend(store::get_track_file(&tx, *id)?);
+            }
+            tx.commit()?;
+            let album_ids: Vec<i64> = files.iter().map(|f| f.album_id).collect();
+            let artists = super::library::album_artists(conn, &album_ids)?;
+            let profiles = unarr_core::store::catalog::list_quality_profiles(conn)?;
+            Ok((files, artists, profiles))
+        })
+        .await?;
+    let artist = files.first().and_then(|f| artists.get(&f.album_id)).copied();
+    let out: Vec<Value> = files
+        .iter()
+        .map(|f| {
+            let context = artist
+                .map(|(aid, profile)| (aid, super::library::below_cutoff(&profiles, profile, &f.quality)));
+            res::track_file_resource(f, context)
+        })
+        .collect();
+    Ok(accepted(Value::Array(out)))
+}

@@ -1,0 +1,5255 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 1000,
+    "records": [
+      {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:38:23Z",
+          "artistName": "Royal Blood",
+          "artistType": "Group",
+          "cleanName": "royalblood",
+          "disambiguation": "Brighton UK two piece rock band",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "aa62b28e-b6d4-4086-91d4-e5fac1ed56f3",
+          "genres": [
+            "Hard Rock",
+            "Alternative Rock",
+            "Blues Rock",
+            "Garage Rock",
+            "Indie Rock",
+            "Punk Blues"
+          ],
+          "id": 65,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/royalblooduk"
+            },
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/RoyalBloodUK"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCNkhZlHm1ccjIcDyt7W1Opg"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/3605179"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0003205165"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q16632343"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/royalblooduk"
+            },
+            {
+              "name": "wikimedia",
+              "url": "https://commons.wikimedia.org/wiki/File:Royalblood.jpg"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/2S5hlvw4CMtMGswFtfdK15"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/royal_blood_f2"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/aa62b28e-b6d4-4086-91d4-e5fac1ed56f3"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/1182086"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm6499930/"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/royal-blood"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Royal+Blood"
+            },
+            {
+              "name": "google",
+              "url": "https://play.google.com/store/music/artist?id=Awkngf7gvx34tath4pqhnh7rp2i"
+            },
+            {
+              "name": "genius",
+              "url": "https://genius.com/artists/Royal-blood"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/royal-blood-3da6d03.html"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/gb/artist/id809772445"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/1421389"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/1035806"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/311469592"
+            },
+            {
+              "name": "bnf",
+              "url": "https://catalogue.bnf.fr/ark:/12148/cb16940675x"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/royalblooduk/"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id809772445"
+            },
+            {
+              "name": "amazon",
+              "url": "https://music.amazon.com/artists/B00461EN1G"
+            },
+            {
+              "name": "livefans",
+              "url": "https://www.livefans.jp/artists/49823"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/royal-blood/"
+            },
+            {
+              "name": "musixmatch",
+              "url": "https://www.musixmatch.com/artist/Royal-Blood-3"
+            },
+            {
+              "name": "napster",
+              "url": "https://us.napster.com/artist/royal-blood-uk"
+            },
+            {
+              "name": "spirit-of-metal",
+              "url": "https://www.spirit-of-metal.com/en/band/Royal_Blood_(USA-2)"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Royal-Blood/"
+            },
+            {
+              "name": "junodownload",
+              "url": "https://www.junodownload.com/artists/Royal+Blood/releases/"
+            },
+            {
+              "name": "beatport",
+              "url": "https://www.beatport.com/artist/royal-blood/297321"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/4351582"
+            },
+            {
+              "name": "7digital",
+              "url": "https://uk.7digital.com/artist/royal-blood"
+            },
+            {
+              "name": "royalbloodband",
+              "url": "https://www.royalbloodband.com/"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/5506393"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/809772445"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/809772445"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/us/artist/809772445"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/us/artist/809772445"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCcGxQntsBYoh5ui9wn9Baig"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/royal-blood/1349077"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/royal-blood/1349077"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/2UeU64aHHwdmnnL2KKbDi5"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/1136614976"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/7094352"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/3162796"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/3162796"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1349077"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1349077"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Royal Blood",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 10.0,
+            "votes": 1
+          },
+          "sortName": "royal blood",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 65,
+        "disambiguation": "",
+        "duration": 1893000,
+        "foreignAlbumId": "10676a3a-980f-4226-a3bd-207a473aa600",
+        "genres": [
+          "Rock",
+          "Alternative Rock",
+          "Hard Rock",
+          "Indie Rock"
+        ],
+        "id": 659,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/49ea5ce2-2354-4979-b90b-ce455bacb1db/37541631929-1200.jpg",
+            "url": "/MediaCover/Albums/659/cover.jpg"
+          }
+        ],
+        "lastSearchTime": "2026-06-15T08:29:32Z",
+        "links": [
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q119240967"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0004008951"
+          },
+          {
+            "name": "genius",
+            "url": "https://genius.com/albums/Royal-blood/Back-to-the-water-below"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/release/album/royal-blood/back-to-the-water-below/"
+          },
+          {
+            "name": "plattentests",
+            "url": "https://www.plattentests.de/rezi.php?show=19506"
+          },
+          {
+            "name": "laut",
+            "url": "https://www.laut.de/Royal-Blood/Alben/Back-To-The-Water-Below-121721"
+          },
+          {
+            "name": "offiziellecharts",
+            "url": "https://www.offiziellecharts.de/charts/album-details-520257"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/3225106"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Royal+Blood/Back+to+the+Water+Below"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 2,
+        "ratings": {
+          "value": 7.3,
+          "votes": 3
+        },
+        "releaseDate": "2023-09-01T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 659,
+            "country": [
+              "France"
+            ],
+            "disambiguation": "",
+            "duration": 1882000,
+            "foreignReleaseId": "df433997-9525-4f3d-92f2-f4698826b609",
+            "format": "Digital Media",
+            "id": 9366,
+            "label": [
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Back to the Water Below",
+            "trackCount": 10
+          },
+          {
+            "albumId": 659,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2641000,
+            "foreignReleaseId": "882f32c4-9437-4f62-b754-d44cc809ffb2",
+            "format": "CD",
+            "id": 9367,
+            "label": [
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Back to the Water Below",
+            "trackCount": 13
+          },
+          {
+            "albumId": 659,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2246000,
+            "foreignReleaseId": "9482923a-c3da-4316-88ef-5deacc75bf84",
+            "format": "Vinyl, 7\" Vinyl",
+            "id": 9368,
+            "label": [
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "7\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Back to the Water Below",
+            "trackCount": 12
+          },
+          {
+            "albumId": 659,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "bonus edition",
+            "duration": 2072000,
+            "foreignReleaseId": "49ea5ce2-2354-4979-b90b-ce455bacb1db",
+            "format": "Digital Media",
+            "id": 9369,
+            "label": [
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Back to the Water Below",
+            "trackCount": 11
+          },
+          {
+            "albumId": 659,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 1893000,
+            "foreignReleaseId": "bcdeb00e-c6c2-42c8-a672-a2821e4fb966",
+            "format": "CD",
+            "id": 9370,
+            "label": [
+              "Black Mammoth Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Back to the Water Below",
+            "trackCount": 10
+          }
+        ],
+        "secondaryTypes": [],
+        "statistics": {
+          "percentOfTracks": 100,
+          "sizeOnDisk": 78189102,
+          "totalTrackCount": 10,
+          "trackCount": 10,
+          "trackFileCount": 10
+        },
+        "title": "Back to the Water Below"
+      },
+      {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:41:04Z",
+          "artistName": "The Glove",
+          "artistType": "Group",
+          "cleanName": "theglove",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "foreignArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+          "genres": [
+            "New Wave",
+            "Rock",
+            "Synth-Pop",
+            "Electronic"
+          ],
+          "id": 82,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Glove"
+            },
+            {
+              "name": "myspace",
+              "url": "https://myspace.com/thegl0ve"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/136501"
+            },
+            {
+              "name": "theglove",
+              "url": "http://www.theglove.de/"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q182815"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/the_glove"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/The Glove",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 9.3,
+            "votes": 3
+          },
+          "sortName": "glove",
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 82,
+        "disambiguation": "",
+        "duration": 7447557,
+        "foreignAlbumId": "6e111039-2375-33a1-8625-f63d2b293bf0",
+        "genres": [
+          "New Wave",
+          "Electronic",
+          "Rock",
+          "Synth-Pop",
+          "Post-Punk",
+          "Psychedelic Rock"
+        ],
+        "id": 271,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/5758bc88-ee7c-4ba9-9882-da5b6fa80610/46537672686-1200.jpg",
+            "url": "/MediaCover/Albums/271/cover.jpg"
+          },
+          {
+            "coverType": "disc",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/660d4dbb-fe1a-4947-82cf-29f836ac94a5/18654006375-1200.jpg",
+            "url": "/MediaCover/Albums/271/disc.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/32291"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q509867"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          },
+          {
+            "mediumFormat": "CD",
+            "mediumName": "Rarities 1983",
+            "mediumNumber": 2
+          }
+        ],
+        "mediumCount": 2,
+        "monitored": true,
+        "overview": "",
+        "profileId": 0,
+        "ratings": {
+          "value": 8.5,
+          "votes": 4
+        },
+        "releaseDate": "1983-08-23T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 271,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "Record Store Day 2013 - 3500 copies",
+            "duration": 2590000,
+            "foreignReleaseId": "122265ea-80a9-41f0-946c-aee286d252bc",
+            "format": "12\" Vinyl",
+            "id": 3414,
+            "label": [
+              "Rhino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 10
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2591000,
+            "foreignReleaseId": "5758bc88-ee7c-4ba9-9882-da5b6fa80610",
+            "format": "12\" Vinyl",
+            "id": 3415,
+            "label": [
+              "Wonderland"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 10
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "Germany"
+            ],
+            "disambiguation": "",
+            "duration": 3517996,
+            "foreignReleaseId": "32be103e-c6bd-37fc-8c2a-456312b65559",
+            "format": "CD",
+            "id": 3416,
+            "label": [
+              "Metronome"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 13
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2562000,
+            "foreignReleaseId": "d12a9ffa-db5e-45c4-bbaf-b4d559f61289",
+            "format": "Cassette",
+            "id": 3417,
+            "label": [
+              "Rough Trade"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Cassette",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Promotion",
+            "title": "Blue Sunshine",
+            "trackCount": 10
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "blue vinyl",
+            "duration": 2590000,
+            "foreignReleaseId": "009ac136-c79b-4736-8c86-d2774cfe3175",
+            "format": "12\" Vinyl",
+            "id": 3418,
+            "label": [
+              "Rough Trade America"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 10
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 3524128,
+            "foreignReleaseId": "660d4dbb-fe1a-4947-82cf-29f836ac94a5",
+            "format": "CD",
+            "id": 3419,
+            "label": [
+              "Rough Trade"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 13
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "Deluxe Edition",
+            "duration": 7447557,
+            "foreignReleaseId": "fa9ff36d-0c94-34d5-a128-09510042c50c",
+            "format": "2xCD",
+            "id": 3420,
+            "label": [
+              "Rhino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "Rarities 1983",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": true,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 31
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 3517996,
+            "foreignReleaseId": "f57f9f3c-7d9f-494a-9717-137076fa8d7e",
+            "format": "CD",
+            "id": 3421,
+            "label": [
+              "Polydor"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 13
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "Deluxe Edition",
+            "duration": 7447557,
+            "foreignReleaseId": "06981351-86dc-44ad-9781-57e060653528",
+            "format": "2xCD",
+            "id": 3422,
+            "label": [
+              "Polydor"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "Rarities 1983",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 31
+          },
+          {
+            "albumId": 271,
+            "country": [],
+            "disambiguation": "",
+            "duration": 3801199,
+            "foreignReleaseId": "676df57f-0188-44c4-8c84-15919a9433f2",
+            "format": "CD",
+            "id": 3423,
+            "label": [
+              "Rhino",
+              "Wonderland"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 15
+          }
+        ],
+        "secondaryTypes": [],
+        "statistics": {
+          "percentOfTracks": 51.61290322580645,
+          "sizeOnDisk": 156199983,
+          "totalTrackCount": 31,
+          "trackCount": 31,
+          "trackFileCount": 16
+        },
+        "title": "Blue Sunshine"
+      },
+      {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:38:23Z",
+          "artistName": "Royal Blood",
+          "artistType": "Group",
+          "cleanName": "royalblood",
+          "disambiguation": "Brighton UK two piece rock band",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "aa62b28e-b6d4-4086-91d4-e5fac1ed56f3",
+          "genres": [
+            "Hard Rock",
+            "Alternative Rock",
+            "Blues Rock",
+            "Garage Rock",
+            "Indie Rock",
+            "Punk Blues"
+          ],
+          "id": 65,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/royalblooduk"
+            },
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/RoyalBloodUK"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCNkhZlHm1ccjIcDyt7W1Opg"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/3605179"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0003205165"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q16632343"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/royalblooduk"
+            },
+            {
+              "name": "wikimedia",
+              "url": "https://commons.wikimedia.org/wiki/File:Royalblood.jpg"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/2S5hlvw4CMtMGswFtfdK15"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/royal_blood_f2"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/aa62b28e-b6d4-4086-91d4-e5fac1ed56f3"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/1182086"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm6499930/"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/royal-blood"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Royal+Blood"
+            },
+            {
+              "name": "google",
+              "url": "https://play.google.com/store/music/artist?id=Awkngf7gvx34tath4pqhnh7rp2i"
+            },
+            {
+              "name": "genius",
+              "url": "https://genius.com/artists/Royal-blood"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/royal-blood-3da6d03.html"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/gb/artist/id809772445"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/1421389"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/1035806"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/311469592"
+            },
+            {
+              "name": "bnf",
+              "url": "https://catalogue.bnf.fr/ark:/12148/cb16940675x"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/royalblooduk/"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id809772445"
+            },
+            {
+              "name": "amazon",
+              "url": "https://music.amazon.com/artists/B00461EN1G"
+            },
+            {
+              "name": "livefans",
+              "url": "https://www.livefans.jp/artists/49823"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/royal-blood/"
+            },
+            {
+              "name": "musixmatch",
+              "url": "https://www.musixmatch.com/artist/Royal-Blood-3"
+            },
+            {
+              "name": "napster",
+              "url": "https://us.napster.com/artist/royal-blood-uk"
+            },
+            {
+              "name": "spirit-of-metal",
+              "url": "https://www.spirit-of-metal.com/en/band/Royal_Blood_(USA-2)"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Royal-Blood/"
+            },
+            {
+              "name": "junodownload",
+              "url": "https://www.junodownload.com/artists/Royal+Blood/releases/"
+            },
+            {
+              "name": "beatport",
+              "url": "https://www.beatport.com/artist/royal-blood/297321"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/4351582"
+            },
+            {
+              "name": "7digital",
+              "url": "https://uk.7digital.com/artist/royal-blood"
+            },
+            {
+              "name": "royalbloodband",
+              "url": "https://www.royalbloodband.com/"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/5506393"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/809772445"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/809772445"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/us/artist/809772445"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/us/artist/809772445"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCcGxQntsBYoh5ui9wn9Baig"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/royal-blood/1349077"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/royal-blood/1349077"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/2UeU64aHHwdmnnL2KKbDi5"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/1136614976"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/7094352"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/3162796"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/3162796"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1349077"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1349077"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Royal Blood",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 10.0,
+            "votes": 1
+          },
+          "sortName": "royal blood",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 65,
+        "disambiguation": "",
+        "duration": 2291000,
+        "foreignAlbumId": "dd7e7ced-a44d-4ce5-9654-c60a0d71fc51",
+        "genres": [
+          "Alternative Rock",
+          "Hard Rock",
+          "Rock",
+          "Indie Rock",
+          "Dance-Rock"
+        ],
+        "id": 216,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/e51b32a1-4c35-4272-812b-c89b7f767ccc/35823027270-1200.jpg",
+            "url": "/MediaCover/Albums/216/cover.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "genius",
+            "url": "https://genius.com/albums/Royal-blood/Typhoons"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q105320895"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0003475445"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/release/album/royal-blood/typhoons/"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/2100211"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "Digital Media",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 0,
+        "ratings": {
+          "value": 5.3,
+          "votes": 3
+        },
+        "releaseDate": "2021-04-30T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 216,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2296130,
+            "foreignReleaseId": "7c85c03a-ef3a-4890-85e6-a80dc4f3a569",
+            "format": "CD",
+            "id": 2723,
+            "label": [
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Typhoons",
+            "trackCount": 11
+          },
+          {
+            "albumId": 216,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "deluxe split colour vinyl (w/ exclusive 7-inch single + ltd edition numbered art card",
+            "duration": 2538000,
+            "foreignReleaseId": "3cf5976b-0c2e-4e39-91a0-ba63111133da",
+            "format": "12\" Vinyl, 7\" Vinyl",
+            "id": 2724,
+            "label": [
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "7\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Typhoons",
+            "trackCount": 12
+          },
+          {
+            "albumId": 216,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 2291000,
+            "foreignReleaseId": "e51b32a1-4c35-4272-812b-c89b7f767ccc",
+            "format": "Digital Media",
+            "id": 2725,
+            "label": [
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Typhoons",
+            "trackCount": 11
+          },
+          {
+            "albumId": 216,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 2296130,
+            "foreignReleaseId": "62375d86-9cd2-4866-8274-ad738730b1e0",
+            "format": "Digital Media",
+            "id": 2726,
+            "label": [
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Typhoons",
+            "trackCount": 11
+          },
+          {
+            "albumId": 216,
+            "country": [
+              "Japan"
+            ],
+            "disambiguation": "",
+            "duration": 2542823,
+            "foreignReleaseId": "e13c6252-2e13-40fb-9af3-a34bae99e1fc",
+            "format": "CD",
+            "id": 2727,
+            "label": [
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Typhoons",
+            "trackCount": 12
+          },
+          {
+            "albumId": 216,
+            "country": [
+              "Australia"
+            ],
+            "disambiguation": "",
+            "duration": 2296130,
+            "foreignReleaseId": "d8674075-724c-45bc-8c6e-e2e94a564064",
+            "format": "CD",
+            "id": 2728,
+            "label": [
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Typhoons",
+            "trackCount": 11
+          },
+          {
+            "albumId": 216,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "Deluxe Digital Album",
+            "duration": 2742000,
+            "foreignReleaseId": "d3ede087-cb27-4f5f-afc2-1efbf47a4ac4",
+            "format": "Digital Media",
+            "id": 2729,
+            "label": [
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Typhoons",
+            "trackCount": 13
+          }
+        ],
+        "secondaryTypes": [],
+        "statistics": {
+          "percentOfTracks": 100,
+          "sizeOnDisk": 93437244,
+          "totalTrackCount": 11,
+          "trackCount": 11,
+          "trackFileCount": 11
+        },
+        "title": "Typhoons"
+      },
+      {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:38:23Z",
+          "artistName": "Royal Blood",
+          "artistType": "Group",
+          "cleanName": "royalblood",
+          "disambiguation": "Brighton UK two piece rock band",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "aa62b28e-b6d4-4086-91d4-e5fac1ed56f3",
+          "genres": [
+            "Hard Rock",
+            "Alternative Rock",
+            "Blues Rock",
+            "Garage Rock",
+            "Indie Rock",
+            "Punk Blues"
+          ],
+          "id": 65,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/royalblooduk"
+            },
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/RoyalBloodUK"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCNkhZlHm1ccjIcDyt7W1Opg"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/3605179"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0003205165"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q16632343"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/royalblooduk"
+            },
+            {
+              "name": "wikimedia",
+              "url": "https://commons.wikimedia.org/wiki/File:Royalblood.jpg"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/2S5hlvw4CMtMGswFtfdK15"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/royal_blood_f2"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/aa62b28e-b6d4-4086-91d4-e5fac1ed56f3"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/1182086"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm6499930/"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/royal-blood"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Royal+Blood"
+            },
+            {
+              "name": "google",
+              "url": "https://play.google.com/store/music/artist?id=Awkngf7gvx34tath4pqhnh7rp2i"
+            },
+            {
+              "name": "genius",
+              "url": "https://genius.com/artists/Royal-blood"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/royal-blood-3da6d03.html"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/gb/artist/id809772445"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/1421389"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/1035806"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/311469592"
+            },
+            {
+              "name": "bnf",
+              "url": "https://catalogue.bnf.fr/ark:/12148/cb16940675x"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/royalblooduk/"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id809772445"
+            },
+            {
+              "name": "amazon",
+              "url": "https://music.amazon.com/artists/B00461EN1G"
+            },
+            {
+              "name": "livefans",
+              "url": "https://www.livefans.jp/artists/49823"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/royal-blood/"
+            },
+            {
+              "name": "musixmatch",
+              "url": "https://www.musixmatch.com/artist/Royal-Blood-3"
+            },
+            {
+              "name": "napster",
+              "url": "https://us.napster.com/artist/royal-blood-uk"
+            },
+            {
+              "name": "spirit-of-metal",
+              "url": "https://www.spirit-of-metal.com/en/band/Royal_Blood_(USA-2)"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Royal-Blood/"
+            },
+            {
+              "name": "junodownload",
+              "url": "https://www.junodownload.com/artists/Royal+Blood/releases/"
+            },
+            {
+              "name": "beatport",
+              "url": "https://www.beatport.com/artist/royal-blood/297321"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/4351582"
+            },
+            {
+              "name": "7digital",
+              "url": "https://uk.7digital.com/artist/royal-blood"
+            },
+            {
+              "name": "royalbloodband",
+              "url": "https://www.royalbloodband.com/"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/5506393"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/809772445"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/809772445"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/us/artist/809772445"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/us/artist/809772445"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCcGxQntsBYoh5ui9wn9Baig"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/royal-blood/1349077"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/royal-blood/1349077"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/2UeU64aHHwdmnnL2KKbDi5"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/1136614976"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/7094352"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/3162796"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/3162796"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1349077"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1349077"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Royal Blood",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 10.0,
+            "votes": 1
+          },
+          "sortName": "royal blood",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 65,
+        "disambiguation": "",
+        "duration": 1961449,
+        "foreignAlbumId": "1e4a055a-e3de-4b82-bc34-cd6ac1967835",
+        "genres": [
+          "Rock",
+          "Alternative Rock",
+          "Hard Rock",
+          "Indie Rock",
+          "Pop Rock",
+          "Punk Blues"
+        ],
+        "id": 215,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/7684d02b-c645-4c04-b85c-19c0f6c5ed48/11056278009-1200.jpg",
+            "url": "/MediaCover/Albums/215/cover.jpg"
+          },
+          {
+            "coverType": "disc",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/30683b1f-e4df-46f7-a170-2de84a5f13bf/42058605832-1200.jpg",
+            "url": "/MediaCover/Albums/215/disc.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0002697659"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/723797"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q18153658"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Royal+Blood/Royal+Blood"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 0,
+        "ratings": {
+          "value": 7.3,
+          "votes": 8
+        },
+        "releaseDate": "2014-08-22T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 215,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 1961449,
+            "foreignReleaseId": "32e5bc77-83d0-411f-8d7b-a2aa5401311a",
+            "format": "CD",
+            "id": 2709,
+            "label": [
+              "Imperial Galactic Limited"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Royal Blood",
+            "trackCount": 10
+          },
+          {
+            "albumId": 215,
+            "country": [],
+            "disambiguation": "",
+            "duration": 1958040,
+            "foreignReleaseId": "7684d02b-c645-4c04-b85c-19c0f6c5ed48",
+            "format": "Digital Media",
+            "id": 2710,
+            "label": [
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Royal Blood",
+            "trackCount": 10
+          },
+          {
+            "albumId": 215,
+            "country": [
+              "Canada"
+            ],
+            "disambiguation": "",
+            "duration": 1954000,
+            "foreignReleaseId": "c3f87131-5feb-4794-82f6-c844927387ed",
+            "format": "CD",
+            "id": 2711,
+            "label": [
+              "Black Mammoth Records",
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Royal Blood",
+            "trackCount": 10
+          },
+          {
+            "albumId": 215,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 1961449,
+            "foreignReleaseId": "fe10706a-0b22-4f5d-93de-d9f7ac8fb96a",
+            "format": "CD",
+            "id": 2712,
+            "label": [
+              "Black Mammoth Records",
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Royal Blood",
+            "trackCount": 10
+          },
+          {
+            "albumId": 215,
+            "country": [
+              "Canada",
+              "United States"
+            ],
+            "disambiguation": "clean",
+            "duration": 1956062,
+            "foreignReleaseId": "9431e966-1960-4285-94df-28349f4d2f12",
+            "format": "Digital Media",
+            "id": 2713,
+            "label": [
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Royal Blood",
+            "trackCount": 10
+          },
+          {
+            "albumId": 215,
+            "country": [
+              "Japan"
+            ],
+            "disambiguation": "24bit/44.1kHz",
+            "duration": 1954083,
+            "foreignReleaseId": "a813d7a3-8c40-435f-afda-2ed2b37f27d9",
+            "format": "Digital Media",
+            "id": 2714,
+            "label": [
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Royal Blood",
+            "trackCount": 10
+          },
+          {
+            "albumId": 215,
+            "country": [
+              "Canada",
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 1956062,
+            "foreignReleaseId": "28c63aa9-617e-49ea-ac63-aeff90f0f2fc",
+            "format": "Digital Media",
+            "id": 2715,
+            "label": [
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Royal Blood",
+            "trackCount": 10
+          },
+          {
+            "albumId": 215,
+            "country": [
+              "Europe"
+            ],
+            "disambiguation": "10th anniversary edition",
+            "duration": 4537378,
+            "foreignReleaseId": "cba97545-7a12-4753-b0f6-905659ce38ad",
+            "format": "CD",
+            "id": 2716,
+            "label": [
+              "Black Mammoth",
+              "Imperial Galactic Limited",
+              "Warner Music UK"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Royal Blood",
+            "trackCount": 21
+          },
+          {
+            "albumId": 215,
+            "country": [
+              "Europe"
+            ],
+            "disambiguation": "",
+            "duration": 1961449,
+            "foreignReleaseId": "16177584-ca7c-40f4-92db-f1ce4a47e009",
+            "format": "CD",
+            "id": 2717,
+            "label": [
+              "Black Mammoth Records",
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Royal Blood",
+            "trackCount": 10
+          },
+          {
+            "albumId": 215,
+            "country": [],
+            "disambiguation": "",
+            "duration": 4521000,
+            "foreignReleaseId": "80ef45f0-2873-482d-ae67-5ef06b98ce6f",
+            "format": "Digital Media",
+            "id": 2718,
+            "label": [
+              "Black Mammoth",
+              "Imperial Galactic Limited",
+              "Warner Music UK"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Royal Blood (10th Anniversary Edition)",
+            "trackCount": 21
+          },
+          {
+            "albumId": 215,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "24bit/44.1kHz",
+            "duration": 1957611,
+            "foreignReleaseId": "0515e83f-66ac-480c-8a33-74685020a41f",
+            "format": "Digital Media",
+            "id": 2719,
+            "label": [
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Royal Blood",
+            "trackCount": 10
+          },
+          {
+            "albumId": 215,
+            "country": [
+              "Australia"
+            ],
+            "disambiguation": "",
+            "duration": 1961449,
+            "foreignReleaseId": "d9bebaa3-06a5-4247-8378-ff8d8320c03a",
+            "format": "CD",
+            "id": 2720,
+            "label": [
+              "Black Mammoth",
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Royal Blood",
+            "trackCount": 10
+          },
+          {
+            "albumId": 215,
+            "country": [
+              "Germany",
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 1954000,
+            "foreignReleaseId": "30683b1f-e4df-46f7-a170-2de84a5f13bf",
+            "format": "CD",
+            "id": 2721,
+            "label": [
+              "Black Mammoth Records",
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Royal Blood",
+            "trackCount": 10
+          },
+          {
+            "albumId": 215,
+            "country": [
+              "Japan"
+            ],
+            "disambiguation": "",
+            "duration": 2602994,
+            "foreignReleaseId": "eacb618d-9f5e-4b07-8e45-1453dd83b333",
+            "format": "CD",
+            "id": 2722,
+            "label": [
+              "Black Mammoth Records",
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Royal Blood",
+            "trackCount": 13
+          }
+        ],
+        "secondaryTypes": [],
+        "statistics": {
+          "percentOfTracks": 100,
+          "sizeOnDisk": 79353991,
+          "totalTrackCount": 10,
+          "trackCount": 10,
+          "trackFileCount": 10
+        },
+        "title": "Royal Blood"
+      },
+      {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:38:23Z",
+          "artistName": "Royal Blood",
+          "artistType": "Group",
+          "cleanName": "royalblood",
+          "disambiguation": "Brighton UK two piece rock band",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "aa62b28e-b6d4-4086-91d4-e5fac1ed56f3",
+          "genres": [
+            "Hard Rock",
+            "Alternative Rock",
+            "Blues Rock",
+            "Garage Rock",
+            "Indie Rock",
+            "Punk Blues"
+          ],
+          "id": 65,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/royalblooduk"
+            },
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/RoyalBloodUK"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCNkhZlHm1ccjIcDyt7W1Opg"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/3605179"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0003205165"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q16632343"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/royalblooduk"
+            },
+            {
+              "name": "wikimedia",
+              "url": "https://commons.wikimedia.org/wiki/File:Royalblood.jpg"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/2S5hlvw4CMtMGswFtfdK15"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/royal_blood_f2"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/aa62b28e-b6d4-4086-91d4-e5fac1ed56f3"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/1182086"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm6499930/"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/royal-blood"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Royal+Blood"
+            },
+            {
+              "name": "google",
+              "url": "https://play.google.com/store/music/artist?id=Awkngf7gvx34tath4pqhnh7rp2i"
+            },
+            {
+              "name": "genius",
+              "url": "https://genius.com/artists/Royal-blood"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/royal-blood-3da6d03.html"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/gb/artist/id809772445"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/1421389"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/1035806"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/311469592"
+            },
+            {
+              "name": "bnf",
+              "url": "https://catalogue.bnf.fr/ark:/12148/cb16940675x"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/royalblooduk/"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id809772445"
+            },
+            {
+              "name": "amazon",
+              "url": "https://music.amazon.com/artists/B00461EN1G"
+            },
+            {
+              "name": "livefans",
+              "url": "https://www.livefans.jp/artists/49823"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/royal-blood/"
+            },
+            {
+              "name": "musixmatch",
+              "url": "https://www.musixmatch.com/artist/Royal-Blood-3"
+            },
+            {
+              "name": "napster",
+              "url": "https://us.napster.com/artist/royal-blood-uk"
+            },
+            {
+              "name": "spirit-of-metal",
+              "url": "https://www.spirit-of-metal.com/en/band/Royal_Blood_(USA-2)"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Royal-Blood/"
+            },
+            {
+              "name": "junodownload",
+              "url": "https://www.junodownload.com/artists/Royal+Blood/releases/"
+            },
+            {
+              "name": "beatport",
+              "url": "https://www.beatport.com/artist/royal-blood/297321"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/4351582"
+            },
+            {
+              "name": "7digital",
+              "url": "https://uk.7digital.com/artist/royal-blood"
+            },
+            {
+              "name": "royalbloodband",
+              "url": "https://www.royalbloodband.com/"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/5506393"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/809772445"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/809772445"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/us/artist/809772445"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/us/artist/809772445"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCcGxQntsBYoh5ui9wn9Baig"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/royal-blood/1349077"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/royal-blood/1349077"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/2UeU64aHHwdmnnL2KKbDi5"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/1136614976"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/7094352"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/3162796"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/3162796"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1349077"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1349077"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Royal Blood",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 10.0,
+            "votes": 1
+          },
+          "sortName": "royal blood",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 65,
+        "disambiguation": "",
+        "duration": 2071000,
+        "foreignAlbumId": "64653649-ff78-4bc6-a9c2-eef09a21613d",
+        "genres": [
+          "Alternative Rock",
+          "Rock",
+          "Hard Rock"
+        ],
+        "id": 214,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/3079f92c-582c-4829-8210-e66b569a306c/17342743214-1200.jpg",
+            "url": "/MediaCover/Albums/214/cover.jpg"
+          },
+          {
+            "coverType": "disc",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/060c06ea-b415-443b-afb8-b14fd41a4ead/17065577894-1200.jpg",
+            "url": "/MediaCover/Albums/214/disc.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/1192891"
+          },
+          {
+            "name": "genius",
+            "url": "https://genius.com/albums/Royal-blood/How-did-we-get-so-dark"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q30090213"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0003041783"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/release/album/royal-blood/how-did-we-get-so-dark/"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Royal+Blood/How+Did+We+Get+So+Dark%3F"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 0,
+        "ratings": {
+          "value": 9.0,
+          "votes": 2
+        },
+        "releaseDate": "2017-06-16T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 214,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2071000,
+            "foreignReleaseId": "3079f92c-582c-4829-8210-e66b569a306c",
+            "format": "CD",
+            "id": 2702,
+            "label": [
+              "Black Mammoth Records",
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "How Did We Get So Dark?",
+            "trackCount": 10
+          },
+          {
+            "albumId": 214,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2065000,
+            "foreignReleaseId": "04d48b6b-5a75-4b5f-8297-a3b7d6d89fca",
+            "format": "12\" Vinyl",
+            "id": 2703,
+            "label": [
+              "Black Mammoth Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "How Did We Get So Dark?",
+            "trackCount": 10
+          },
+          {
+            "albumId": 214,
+            "country": [
+              "Canada"
+            ],
+            "disambiguation": "",
+            "duration": 2069412,
+            "foreignReleaseId": "060c06ea-b415-443b-afb8-b14fd41a4ead",
+            "format": "CD",
+            "id": 2704,
+            "label": [
+              "Black Mammoth Records",
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "How Did We Get So Dark?",
+            "trackCount": 10
+          },
+          {
+            "albumId": 214,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 4507412,
+            "foreignReleaseId": "2f0ed02c-c82d-4bf9-a409-5b38c9100bfa",
+            "format": "12\" Vinyl, 7\" Vinyl, CD",
+            "id": 2705,
+            "label": [
+              "Black Mammoth Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "7\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 2
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 3
+              }
+            ],
+            "mediumCount": 3,
+            "monitored": false,
+            "status": "Official",
+            "title": "How Did We Get So Dark?",
+            "trackCount": 22
+          },
+          {
+            "albumId": 214,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 2069278,
+            "foreignReleaseId": "777a187b-a478-4065-8391-bc784d5bd5f9",
+            "format": "Digital Media",
+            "id": 2706,
+            "label": [
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "How Did We Get So Dark?",
+            "trackCount": 10
+          },
+          {
+            "albumId": 214,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 2063000,
+            "foreignReleaseId": "6582a26f-3a57-46dd-80c7-db6e26ae0a6d",
+            "format": "Digital Media",
+            "id": 2707,
+            "label": [
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "How Did We Get So Dark?",
+            "trackCount": 10
+          },
+          {
+            "albumId": 214,
+            "country": [
+              "Switzerland",
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2069412,
+            "foreignReleaseId": "f1924e55-7fcf-41c5-91b3-e0b16618113e",
+            "format": "CD",
+            "id": 2708,
+            "label": [
+              "Black Mammoth Records",
+              "Warner Bros. Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "How Did We Get So Dark?",
+            "trackCount": 10
+          }
+        ],
+        "secondaryTypes": [],
+        "statistics": {
+          "percentOfTracks": 100,
+          "sizeOnDisk": 85776224,
+          "totalTrackCount": 10,
+          "trackCount": 10,
+          "trackFileCount": 10
+        },
+        "title": "How Did We Get So Dark?"
+      },
+      {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:35:38Z",
+          "artistName": "Nothing But Thieves",
+          "artistType": "Group",
+          "cleanName": "nothingbutthieves",
+          "disambiguation": "English rock band",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "7e2e4e3a-4e85-4d5a-b78e-5e4afd467a3e",
+          "genres": [
+            "Alternative Rock",
+            "Rock",
+            "Pop Rock",
+            "Art Rock",
+            "Hard Rock",
+            "Indie Rock"
+          ],
+          "id": 51,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/NothingButThieves"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/nothingbutthieves"
+            },
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/NBThieves"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/4234599"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/NothingButThieves/"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCLALxXQK2MzgTbF37FCTOSA"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0003267167"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/1kDGbuxWknIKx4FlgWxiSp"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Nothing+But+Thieves"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q20684996"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/7e2e4e3a-4e85-4d5a-b78e-5e4afd467a3e"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/4441173"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/1460592"
+            },
+            {
+              "name": "google",
+              "url": "https://play.google.com/store/music/artist?id=Ayrium47terk4yg6fik6z5xceje"
+            },
+            {
+              "name": "genius",
+              "url": "https://genius.com/artists/Nothing-but-thieves"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/2210161"
+            },
+            {
+              "name": "7digital",
+              "url": "https://www.7digital.com/artist/nothing-but-thieves"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm7914811/"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/nothing-but-thieves"
+            },
+            {
+              "name": "purevolume",
+              "url": "http://www.purevolume.com/NothingButThieves"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/nothing-but-thieves/"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Nothing-but-Thieves/"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/nothing_but_thieves"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/18145541706696600718"
+            },
+            {
+              "name": "spirit-of-rock",
+              "url": "http://www.spirit-of-rock.com/groupe-groupe-Nothing_But_Thieves-l-en.html"
+            },
+            {
+              "name": "livefans",
+              "url": "https://www.livefans.jp/artists/58249"
+            },
+            {
+              "name": "musixmatch",
+              "url": "https://www.musixmatch.com/artist/Nothing-but-Thieves"
+            },
+            {
+              "name": "napster",
+              "url": "https://us.napster.com/artist/nothing-but-thieves"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/nothing-but-thieves-2bd88822.html"
+            },
+            {
+              "name": "amazon",
+              "url": "https://music.amazon.com/artists/B0080JVO3U"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/5164477"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/524830875"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/524830875"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCAZtC3nKx-BGomyQz0Vhh3Q"
+            },
+            {
+              "name": "nbthieves",
+              "url": "https://www.nbthieves.com/"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UChT-gK2vEdLZcVu6Z1nXcIA"
+            },
+            {
+              "name": "45cat",
+              "url": "https://www.45cat.com/artist/nothing-but-thieves"
+            },
+            {
+              "name": "cdjapan",
+              "url": "https://www.cdjapan.co.jp/person/700731330"
+            },
+            {
+              "name": "mora",
+              "url": "https://mora.jp/artist/470586/all"
+            },
+            {
+              "name": "muziekweb",
+              "url": "https://www.muziekweb.nl/Link/M00000466968/POPULAR/"
+            },
+            {
+              "name": "secondhandsongs",
+              "url": "https://secondhandsongs.com/artist/188298"
+            },
+            {
+              "name": "loc",
+              "url": "http://id.loc.gov/authorities/names/n2017016485"
+            },
+            {
+              "name": "worldcat",
+              "url": "https://www.worldcat.org/identities/lccn-n2017016485/"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id524830875"
+            },
+            {
+              "name": "tiktok",
+              "url": "https://www.tiktok.com/@nbthieves"
+            },
+            {
+              "name": "threads",
+              "url": "https://www.threads.com/@nothingbutthieves"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1841735"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1841735"
+            },
+            {
+              "name": "beatport",
+              "url": "https://www.beatport.com/artist/nothing-but-thieves/440208"
+            },
+            {
+              "name": "co",
+              "url": "https://music.bugs.co.kr/artist/80198626"
+            },
+            {
+              "name": "co",
+              "url": "https://music.bugs.co.kr/artist/80198626"
+            },
+            {
+              "name": "maniadb",
+              "url": "http://www.maniadb.com/artist/423510"
+            },
+            {
+              "name": "melon",
+              "url": "https://www.melon.com/artist/detail.htm?artistId=779064"
+            },
+            {
+              "name": "melon",
+              "url": "https://www.melon.com/artist/detail.htm?artistId=779064"
+            },
+            {
+              "name": "muzikum",
+              "url": "https://muzikum.eu/en/nothing-but-thieves/lyrics"
+            },
+            {
+              "name": "ototoy",
+              "url": "https://ototoy.jp/_/default/a/711780"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/nothing-but-thieves/1841735"
+            },
+            {
+              "name": "traxsource",
+              "url": "https://www.traxsource.com/artist/752131"
+            },
+            {
+              "name": "line",
+              "url": "https://music.line.me/webapp/artist/mi0000000000994a07"
+            },
+            {
+              "name": "naver",
+              "url": "https://vibe.naver.com/artist/342169"
+            },
+            {
+              "name": "naver",
+              "url": "https://vibe.naver.com/artist/342169"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/mx/artist/524830875"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Nothing But Thieves",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 10.0,
+            "votes": 3
+          },
+          "sortName": "nothing but thieves",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 51,
+        "disambiguation": "",
+        "duration": 3316000,
+        "foreignAlbumId": "7b043d9a-b5e1-4ab8-970e-1b0130726029",
+        "genres": [
+          "Alternative Rock",
+          "Rock"
+        ],
+        "id": 161,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/a8f9dbef-27e6-4a2e-aaeb-2513fe1af2d3/38432621583-1200.jpg",
+            "url": "/MediaCover/Albums/161/cover.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0002878794"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/905068"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q21203198"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/release/album/nothing_but_thieves/nothing_but_thieves/"
+          },
+          {
+            "name": "genius",
+            "url": "https://genius.com/albums/Nothing-but-thieves/Nothing-but-thieves"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 0,
+        "ratings": {
+          "value": 8.7,
+          "votes": 3
+        },
+        "releaseDate": "2015-02-05T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 161,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "deluxe",
+            "duration": 3316000,
+            "foreignReleaseId": "691eae5f-71d1-436a-bcb4-af0f25ab1105",
+            "format": "Digital Media",
+            "id": 2094,
+            "label": [
+              "RCA"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Nothing But Thieves",
+            "trackCount": 16
+          },
+          {
+            "albumId": 161,
+            "country": [
+              "Japan"
+            ],
+            "disambiguation": "",
+            "duration": 3937514,
+            "foreignReleaseId": "2fb36b0e-026e-4a91-bcb1-96d09f3e00f5",
+            "format": "CD",
+            "id": 2095,
+            "label": [
+              "RCA",
+              "Voleur Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Nothing But Thieves",
+            "trackCount": 19
+          },
+          {
+            "albumId": 161,
+            "country": [
+              "Europe"
+            ],
+            "disambiguation": "deluxe",
+            "duration": 3316000,
+            "foreignReleaseId": "a0ac90b8-1b42-4335-a059-d532f0a65d05",
+            "format": "CD",
+            "id": 2096,
+            "label": [
+              "RCA",
+              "Sony Music",
+              "Voleur Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Nothing But Thieves",
+            "trackCount": 16
+          },
+          {
+            "albumId": 161,
+            "country": [],
+            "disambiguation": "Japan version",
+            "duration": 3929000,
+            "foreignReleaseId": "a8f9dbef-27e6-4a2e-aaeb-2513fe1af2d3",
+            "format": "Digital Media",
+            "id": 2097,
+            "label": [
+              "RCA"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Nothing But Thieves",
+            "trackCount": 19
+          },
+          {
+            "albumId": 161,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2432000,
+            "foreignReleaseId": "e659d8a3-07e1-402a-9219-bec2d120f322",
+            "format": "CD",
+            "id": 2098,
+            "label": [
+              "RCA",
+              "Voleur Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Nothing But Thieves",
+            "trackCount": 12
+          },
+          {
+            "albumId": 161,
+            "country": [],
+            "disambiguation": "",
+            "duration": 2437040,
+            "foreignReleaseId": "cec7fbc1-031c-4cb5-9540-e0491dfc6151",
+            "format": "Digital Media",
+            "id": 14270,
+            "label": [
+              "RCA"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Nothing But Thieves",
+            "trackCount": 12
+          }
+        ],
+        "secondaryTypes": [],
+        "statistics": {
+          "percentOfTracks": 100,
+          "sizeOnDisk": 133530937,
+          "totalTrackCount": 16,
+          "trackCount": 16,
+          "trackFileCount": 16
+        },
+        "title": "Nothing But Thieves"
+      },
+      {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:35:38Z",
+          "artistName": "Nothing But Thieves",
+          "artistType": "Group",
+          "cleanName": "nothingbutthieves",
+          "disambiguation": "English rock band",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "7e2e4e3a-4e85-4d5a-b78e-5e4afd467a3e",
+          "genres": [
+            "Alternative Rock",
+            "Rock",
+            "Pop Rock",
+            "Art Rock",
+            "Hard Rock",
+            "Indie Rock"
+          ],
+          "id": 51,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/NothingButThieves"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/nothingbutthieves"
+            },
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/NBThieves"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/4234599"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/NothingButThieves/"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCLALxXQK2MzgTbF37FCTOSA"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0003267167"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/1kDGbuxWknIKx4FlgWxiSp"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Nothing+But+Thieves"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q20684996"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/7e2e4e3a-4e85-4d5a-b78e-5e4afd467a3e"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/4441173"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/1460592"
+            },
+            {
+              "name": "google",
+              "url": "https://play.google.com/store/music/artist?id=Ayrium47terk4yg6fik6z5xceje"
+            },
+            {
+              "name": "genius",
+              "url": "https://genius.com/artists/Nothing-but-thieves"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/2210161"
+            },
+            {
+              "name": "7digital",
+              "url": "https://www.7digital.com/artist/nothing-but-thieves"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm7914811/"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/nothing-but-thieves"
+            },
+            {
+              "name": "purevolume",
+              "url": "http://www.purevolume.com/NothingButThieves"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/nothing-but-thieves/"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Nothing-but-Thieves/"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/nothing_but_thieves"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/18145541706696600718"
+            },
+            {
+              "name": "spirit-of-rock",
+              "url": "http://www.spirit-of-rock.com/groupe-groupe-Nothing_But_Thieves-l-en.html"
+            },
+            {
+              "name": "livefans",
+              "url": "https://www.livefans.jp/artists/58249"
+            },
+            {
+              "name": "musixmatch",
+              "url": "https://www.musixmatch.com/artist/Nothing-but-Thieves"
+            },
+            {
+              "name": "napster",
+              "url": "https://us.napster.com/artist/nothing-but-thieves"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/nothing-but-thieves-2bd88822.html"
+            },
+            {
+              "name": "amazon",
+              "url": "https://music.amazon.com/artists/B0080JVO3U"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/5164477"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/524830875"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/524830875"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCAZtC3nKx-BGomyQz0Vhh3Q"
+            },
+            {
+              "name": "nbthieves",
+              "url": "https://www.nbthieves.com/"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UChT-gK2vEdLZcVu6Z1nXcIA"
+            },
+            {
+              "name": "45cat",
+              "url": "https://www.45cat.com/artist/nothing-but-thieves"
+            },
+            {
+              "name": "cdjapan",
+              "url": "https://www.cdjapan.co.jp/person/700731330"
+            },
+            {
+              "name": "mora",
+              "url": "https://mora.jp/artist/470586/all"
+            },
+            {
+              "name": "muziekweb",
+              "url": "https://www.muziekweb.nl/Link/M00000466968/POPULAR/"
+            },
+            {
+              "name": "secondhandsongs",
+              "url": "https://secondhandsongs.com/artist/188298"
+            },
+            {
+              "name": "loc",
+              "url": "http://id.loc.gov/authorities/names/n2017016485"
+            },
+            {
+              "name": "worldcat",
+              "url": "https://www.worldcat.org/identities/lccn-n2017016485/"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id524830875"
+            },
+            {
+              "name": "tiktok",
+              "url": "https://www.tiktok.com/@nbthieves"
+            },
+            {
+              "name": "threads",
+              "url": "https://www.threads.com/@nothingbutthieves"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1841735"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1841735"
+            },
+            {
+              "name": "beatport",
+              "url": "https://www.beatport.com/artist/nothing-but-thieves/440208"
+            },
+            {
+              "name": "co",
+              "url": "https://music.bugs.co.kr/artist/80198626"
+            },
+            {
+              "name": "co",
+              "url": "https://music.bugs.co.kr/artist/80198626"
+            },
+            {
+              "name": "maniadb",
+              "url": "http://www.maniadb.com/artist/423510"
+            },
+            {
+              "name": "melon",
+              "url": "https://www.melon.com/artist/detail.htm?artistId=779064"
+            },
+            {
+              "name": "melon",
+              "url": "https://www.melon.com/artist/detail.htm?artistId=779064"
+            },
+            {
+              "name": "muzikum",
+              "url": "https://muzikum.eu/en/nothing-but-thieves/lyrics"
+            },
+            {
+              "name": "ototoy",
+              "url": "https://ototoy.jp/_/default/a/711780"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/nothing-but-thieves/1841735"
+            },
+            {
+              "name": "traxsource",
+              "url": "https://www.traxsource.com/artist/752131"
+            },
+            {
+              "name": "line",
+              "url": "https://music.line.me/webapp/artist/mi0000000000994a07"
+            },
+            {
+              "name": "naver",
+              "url": "https://vibe.naver.com/artist/342169"
+            },
+            {
+              "name": "naver",
+              "url": "https://vibe.naver.com/artist/342169"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/mx/artist/524830875"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Nothing But Thieves",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 10.0,
+            "votes": 3
+          },
+          "sortName": "nothing but thieves",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 51,
+        "disambiguation": "",
+        "duration": 3694617,
+        "foreignAlbumId": "71c5027e-7d5d-4ab3-857b-7995a2b6578a",
+        "genres": [
+          "Alternative Rock"
+        ],
+        "id": 160,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/3884327f-683e-40f4-856c-2ce7d040eba1/27659325226-1200.jpg",
+            "url": "/MediaCover/Albums/160/cover.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0003401478"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/1820087"
+          },
+          {
+            "name": "genius",
+            "url": "https://genius.com/albums/Nothing-but-thieves/Moral-panic"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/release/album/nothing-but-thieves/moral-panic/"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q100843047"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "https://www.musik-sammler.de/album/965555/"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "Digital Media",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 0,
+        "ratings": {
+          "value": 10.0,
+          "votes": 2
+        },
+        "releaseDate": "2020-10-23T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 160,
+            "country": [
+              "Afghanistan",
+              "Albania",
+              "Algeria",
+              "Andorra",
+              "Angola",
+              "Anguilla",
+              "Antigua and Barbuda",
+              "Argentina",
+              "Armenia",
+              "Australia",
+              "Austria",
+              "Azerbaijan",
+              "Bahrain",
+              "Bangladesh",
+              "Barbados",
+              "Belarus",
+              "Belgium",
+              "Benin",
+              "Bhutan",
+              "Bolivia",
+              "Bosnia and Herzegovina",
+              "Botswana",
+              "Brazil",
+              "Brunei",
+              "Bulgaria",
+              "Burkina Faso",
+              "Burundi",
+              "Cambodia",
+              "Cameroon",
+              "Canada",
+              "Cape Verde",
+              "Cayman Islands",
+              "Central African Republic",
+              "Chad",
+              "Chile",
+              "China",
+              "Colombia",
+              "Comoros",
+              "Congo",
+              "Costa Rica",
+              "Côte d'Ivoire",
+              "Croatia",
+              "Cuba",
+              "Cyprus",
+              "Czechia",
+              "Denmark",
+              "Djibouti",
+              "Dominica",
+              "Dominican Republic",
+              "Ecuador",
+              "Egypt",
+              "El Salvador",
+              "Equatorial Guinea",
+              "Eritrea",
+              "Estonia",
+              "Ethiopia",
+              "Fiji",
+              "Finland",
+              "France",
+              "Gabon",
+              "Gambia",
+              "Georgia",
+              "Ghana",
+              "Greece",
+              "Grenada",
+              "Guatemala",
+              "Guinea",
+              "Guinea-Bissau",
+              "Honduras",
+              "Hong Kong",
+              "Hungary",
+              "Iceland",
+              "India",
+              "Indonesia",
+              "Iran",
+              "Iraq",
+              "Ireland",
+              "Israel",
+              "Italy",
+              "Jamaica",
+              "Japan",
+              "Jordan",
+              "Kazakhstan",
+              "Kenya",
+              "Kiribati",
+              "South Korea",
+              "Kuwait",
+              "Kyrgyzstan",
+              "Laos",
+              "Latvia",
+              "Lebanon",
+              "Lesotho",
+              "Liberia",
+              "Libya",
+              "Liechtenstein",
+              "Lithuania",
+              "Luxembourg",
+              "North Macedonia",
+              "Madagascar",
+              "Malawi",
+              "Malaysia",
+              "Maldives",
+              "Mali",
+              "Malta",
+              "Marshall Islands",
+              "Mauritania",
+              "Mauritius",
+              "Mexico",
+              "Moldova",
+              "Monaco",
+              "Mongolia",
+              "Montserrat",
+              "Morocco",
+              "Mozambique",
+              "Namibia",
+              "Nauru",
+              "Nepal",
+              "Netherlands",
+              "New Zealand",
+              "Nicaragua",
+              "Niger",
+              "Nigeria",
+              "Norway",
+              "Oman",
+              "Pakistan",
+              "Palau",
+              "Panama",
+              "Papua New Guinea",
+              "Paraguay",
+              "Peru",
+              "Philippines",
+              "Pitcairn",
+              "Poland",
+              "Portugal",
+              "Qatar",
+              "Romania",
+              "Russia",
+              "Rwanda",
+              "Saint Kitts and Nevis",
+              "Saint Lucia",
+              "Saint Vincent and The Grenadines",
+              "Samoa",
+              "Sao Tome and Principe",
+              "Saudi Arabia",
+              "Senegal",
+              "Seychelles",
+              "Sierra Leone",
+              "Singapore",
+              "Slovakia",
+              "Slovenia",
+              "Solomon Islands",
+              "Somalia",
+              "South Africa",
+              "Spain",
+              "Sri Lanka",
+              "Sudan",
+              "Eswatini",
+              "Sweden",
+              "Switzerland",
+              "Taiwan",
+              "Tajikistan",
+              "Tanzania",
+              "Thailand",
+              "Togo",
+              "Tonga",
+              "Tunisia",
+              "Türkiye",
+              "Turkmenistan",
+              "Turks and Caicos Islands",
+              "Tuvalu",
+              "Uganda",
+              "Ukraine",
+              "United Arab Emirates",
+              "United Kingdom",
+              "United States",
+              "Uruguay",
+              "Uzbekistan",
+              "Vanuatu",
+              "Venezuela",
+              "Vietnam",
+              "British Virgin Islands",
+              "Western Sahara",
+              "Yemen",
+              "Democratic Republic of the Congo",
+              "Zambia",
+              "Zimbabwe",
+              "Montenegro",
+              "Palestine",
+              "Serbia",
+              "South Sudan",
+              "Bonaire, Sint Eustatius and Saba",
+              "Curaçao",
+              "Sint Maarten (Dutch part)",
+              "Kosovo"
+            ],
+            "disambiguation": "clean",
+            "duration": 2586611,
+            "foreignReleaseId": "3884327f-683e-40f4-856c-2ce7d040eba1",
+            "format": "Digital Media",
+            "id": 2087,
+            "label": [
+              "RCA"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Moral Panic",
+            "trackCount": 11
+          },
+          {
+            "albumId": 160,
+            "country": [
+              "Japan"
+            ],
+            "disambiguation": "",
+            "duration": 3044000,
+            "foreignReleaseId": "62c4a7f6-4fef-4656-9d84-8793979f03cd",
+            "format": "CD",
+            "id": 2088,
+            "label": [
+              "Sony Records International"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Moral Panic",
+            "trackCount": 13
+          },
+          {
+            "albumId": 160,
+            "country": [
+              "Afghanistan",
+              "Albania",
+              "Algeria",
+              "Andorra",
+              "Angola",
+              "Anguilla",
+              "Antigua and Barbuda",
+              "Argentina",
+              "Armenia",
+              "Australia",
+              "Austria",
+              "Azerbaijan",
+              "Bahamas",
+              "Bahrain",
+              "Bangladesh",
+              "Barbados",
+              "Belarus",
+              "Belgium",
+              "Belize",
+              "Benin",
+              "Bermuda",
+              "Bhutan",
+              "Bolivia",
+              "Bosnia and Herzegovina",
+              "Botswana",
+              "Brazil",
+              "Brunei",
+              "Bulgaria",
+              "Burkina Faso",
+              "Burundi",
+              "Cambodia",
+              "Cameroon",
+              "Canada",
+              "Cape Verde",
+              "Cayman Islands",
+              "Central African Republic",
+              "Chad",
+              "Chile",
+              "China",
+              "Colombia",
+              "Comoros",
+              "Congo",
+              "Costa Rica",
+              "Côte d'Ivoire",
+              "Croatia",
+              "Cuba",
+              "Cyprus",
+              "Czechia",
+              "Denmark",
+              "Djibouti",
+              "Dominica",
+              "Dominican Republic",
+              "Timor-Leste",
+              "Ecuador",
+              "Egypt",
+              "El Salvador",
+              "Equatorial Guinea",
+              "Eritrea",
+              "Estonia",
+              "Ethiopia",
+              "Fiji",
+              "Finland",
+              "France",
+              "Gabon",
+              "Gambia",
+              "Georgia",
+              "Germany",
+              "Ghana",
+              "Greece",
+              "Grenada",
+              "Guatemala",
+              "Guinea",
+              "Guinea-Bissau",
+              "Guyana",
+              "Haiti",
+              "Honduras",
+              "Hong Kong",
+              "Hungary",
+              "Iceland",
+              "India",
+              "Indonesia",
+              "Iran",
+              "Iraq",
+              "Ireland",
+              "Israel",
+              "Italy",
+              "Jamaica",
+              "Japan",
+              "Jordan",
+              "Kazakhstan",
+              "Kenya",
+              "Kiribati",
+              "South Korea",
+              "Kuwait",
+              "Kyrgyzstan",
+              "Laos",
+              "Latvia",
+              "Lebanon",
+              "Lesotho",
+              "Liberia",
+              "Libya",
+              "Liechtenstein",
+              "Lithuania",
+              "Luxembourg",
+              "Macao",
+              "North Macedonia",
+              "Madagascar",
+              "Malawi",
+              "Malaysia",
+              "Maldives",
+              "Mali",
+              "Malta",
+              "Marshall Islands",
+              "Mauritania",
+              "Mauritius",
+              "Mexico",
+              "Federated States of Micronesia",
+              "Moldova",
+              "Monaco",
+              "Mongolia",
+              "Montserrat",
+              "Morocco",
+              "Mozambique",
+              "Myanmar",
+              "Namibia",
+              "Nauru",
+              "Nepal",
+              "Netherlands",
+              "New Zealand",
+              "Nicaragua",
+              "Niger",
+              "Nigeria",
+              "Norway",
+              "Oman",
+              "Pakistan",
+              "Palau",
+              "Panama",
+              "Papua New Guinea",
+              "Paraguay",
+              "Peru",
+              "Philippines",
+              "Pitcairn",
+              "Poland",
+              "Portugal",
+              "Qatar",
+              "Romania",
+              "Russia",
+              "Rwanda",
+              "Saint Kitts and Nevis",
+              "Saint Lucia",
+              "Saint Vincent and The Grenadines",
+              "Samoa",
+              "San Marino",
+              "Sao Tome and Principe",
+              "Saudi Arabia",
+              "Senegal",
+              "Seychelles",
+              "Sierra Leone",
+              "Singapore",
+              "Slovakia",
+              "Slovenia",
+              "Solomon Islands",
+              "Somalia",
+              "South Africa",
+              "Spain",
+              "Sri Lanka",
+              "Sudan",
+              "Suriname",
+              "Eswatini",
+              "Sweden",
+              "Switzerland",
+              "Taiwan",
+              "Tajikistan",
+              "Tanzania",
+              "Thailand",
+              "Togo",
+              "Tonga",
+              "Trinidad and Tobago",
+              "Tunisia",
+              "Türkiye",
+              "Turkmenistan",
+              "Turks and Caicos Islands",
+              "Tuvalu",
+              "Uganda",
+              "Ukraine",
+              "United Arab Emirates",
+              "United Kingdom",
+              "United States",
+              "Uruguay",
+              "Uzbekistan",
+              "Vanuatu",
+              "Venezuela",
+              "Vietnam",
+              "British Virgin Islands",
+              "Western Sahara",
+              "Yemen",
+              "Democratic Republic of the Congo",
+              "Zambia",
+              "Zimbabwe",
+              "Montenegro",
+              "Palestine",
+              "Serbia",
+              "South Sudan",
+              "Bonaire, Sint Eustatius and Saba",
+              "Curaçao",
+              "Sint Maarten (Dutch part)",
+              "Kosovo"
+            ],
+            "disambiguation": "The Complete Edition",
+            "duration": 3694617,
+            "foreignReleaseId": "6e316643-9781-4e2b-95d1-5de6e4e22a61",
+            "format": "Digital Media",
+            "id": 2089,
+            "label": [
+              "RCA"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Moral Panic",
+            "trackCount": 16
+          },
+          {
+            "albumId": 160,
+            "country": [],
+            "disambiguation": "",
+            "duration": 2586607,
+            "foreignReleaseId": "39d807d8-6e6f-4547-9a66-4a96414ee8d9",
+            "format": "Digital Media",
+            "id": 2090,
+            "label": [
+              "RCA"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Moral Panic",
+            "trackCount": 11
+          },
+          {
+            "albumId": 160,
+            "country": [
+              "Europe"
+            ],
+            "disambiguation": "",
+            "duration": 2582000,
+            "foreignReleaseId": "efe645d4-a4a3-4000-816a-ab474d96d5a1",
+            "format": "CD",
+            "id": 2091,
+            "label": [
+              "RCA",
+              "Sony Music"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Moral Panic",
+            "trackCount": 11
+          },
+          {
+            "albumId": 160,
+            "country": [
+              "Afghanistan",
+              "Albania",
+              "Algeria",
+              "Andorra",
+              "Angola",
+              "Anguilla",
+              "Antigua and Barbuda",
+              "Argentina",
+              "Armenia",
+              "Australia",
+              "Austria",
+              "Azerbaijan",
+              "Bahrain",
+              "Bangladesh",
+              "Barbados",
+              "Belarus",
+              "Belgium",
+              "Benin",
+              "Bhutan",
+              "Bolivia",
+              "Bosnia and Herzegovina",
+              "Botswana",
+              "Brazil",
+              "Brunei",
+              "Bulgaria",
+              "Burkina Faso",
+              "Burundi",
+              "Cambodia",
+              "Cameroon",
+              "Canada",
+              "Cape Verde",
+              "Cayman Islands",
+              "Central African Republic",
+              "Chad",
+              "Chile",
+              "China",
+              "Colombia",
+              "Comoros",
+              "Congo",
+              "Costa Rica",
+              "Côte d'Ivoire",
+              "Croatia",
+              "Cuba",
+              "Cyprus",
+              "Czechia",
+              "Denmark",
+              "Djibouti",
+              "Dominica",
+              "Dominican Republic",
+              "Ecuador",
+              "Egypt",
+              "El Salvador",
+              "Equatorial Guinea",
+              "Eritrea",
+              "Estonia",
+              "Ethiopia",
+              "Fiji",
+              "Finland",
+              "France",
+              "Gabon",
+              "Gambia",
+              "Georgia",
+              "Germany",
+              "Ghana",
+              "Greece",
+              "Grenada",
+              "Guatemala",
+              "Guinea",
+              "Guinea-Bissau",
+              "Honduras",
+              "Hong Kong",
+              "Hungary",
+              "Iceland",
+              "India",
+              "Indonesia",
+              "Iran",
+              "Iraq",
+              "Ireland",
+              "Israel",
+              "Italy",
+              "Jamaica",
+              "Japan",
+              "Jordan",
+              "Kazakhstan",
+              "Kenya",
+              "Kiribati",
+              "South Korea",
+              "Kuwait",
+              "Kyrgyzstan",
+              "Laos",
+              "Latvia",
+              "Lebanon",
+              "Lesotho",
+              "Liberia",
+              "Libya",
+              "Liechtenstein",
+              "Lithuania",
+              "Luxembourg",
+              "North Macedonia",
+              "Madagascar",
+              "Malawi",
+              "Malaysia",
+              "Maldives",
+              "Mali",
+              "Malta",
+              "Marshall Islands",
+              "Mauritania",
+              "Mauritius",
+              "Mexico",
+              "Moldova",
+              "Monaco",
+              "Mongolia",
+              "Montserrat",
+              "Morocco",
+              "Mozambique",
+              "Namibia",
+              "Nauru",
+              "Nepal",
+              "Netherlands",
+              "New Zealand",
+              "Nicaragua",
+              "Niger",
+              "Nigeria",
+              "Norway",
+              "Oman",
+              "Pakistan",
+              "Palau",
+              "Panama",
+              "Papua New Guinea",
+              "Paraguay",
+              "Peru",
+              "Philippines",
+              "Pitcairn",
+              "Poland",
+              "Portugal",
+              "Qatar",
+              "Romania",
+              "Russia",
+              "Rwanda",
+              "Saint Kitts and Nevis",
+              "Saint Lucia",
+              "Saint Vincent and The Grenadines",
+              "Samoa",
+              "Sao Tome and Principe",
+              "Saudi Arabia",
+              "Senegal",
+              "Seychelles",
+              "Sierra Leone",
+              "Singapore",
+              "Slovakia",
+              "Slovenia",
+              "Solomon Islands",
+              "Somalia",
+              "South Africa",
+              "Spain",
+              "Sri Lanka",
+              "Sudan",
+              "Eswatini",
+              "Sweden",
+              "Switzerland",
+              "Taiwan",
+              "Tajikistan",
+              "Tanzania",
+              "Thailand",
+              "Togo",
+              "Tonga",
+              "Tunisia",
+              "Türkiye",
+              "Turkmenistan",
+              "Turks and Caicos Islands",
+              "Tuvalu",
+              "Uganda",
+              "Ukraine",
+              "United Arab Emirates",
+              "United Kingdom",
+              "United States",
+              "Uruguay",
+              "Uzbekistan",
+              "Vanuatu",
+              "Venezuela",
+              "Vietnam",
+              "British Virgin Islands",
+              "Western Sahara",
+              "Yemen",
+              "Democratic Republic of the Congo",
+              "Zambia",
+              "Zimbabwe",
+              "Montenegro",
+              "Palestine",
+              "Serbia",
+              "South Sudan",
+              "Bonaire, Sint Eustatius and Saba",
+              "Curaçao",
+              "Sint Maarten (Dutch part)",
+              "Kosovo"
+            ],
+            "disambiguation": "explicit",
+            "duration": 2586611,
+            "foreignReleaseId": "efdf7ea8-e80a-44db-9b5f-62081758aada",
+            "format": "Digital Media",
+            "id": 2092,
+            "label": [
+              "RCA"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Moral Panic",
+            "trackCount": 11
+          },
+          {
+            "albumId": 160,
+            "country": [
+              "Europe"
+            ],
+            "disambiguation": "",
+            "duration": 2587000,
+            "foreignReleaseId": "23a5ef5f-27b8-4547-9b71-a494ecd19152",
+            "format": "CD",
+            "id": 2093,
+            "label": [
+              "RCA",
+              "Sony Music"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Moral Panic",
+            "trackCount": 11
+          }
+        ],
+        "secondaryTypes": [],
+        "statistics": {
+          "percentOfTracks": 100,
+          "sizeOnDisk": 151193541,
+          "totalTrackCount": 16,
+          "trackCount": 16,
+          "trackFileCount": 16
+        },
+        "title": "Moral Panic"
+      },
+      {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:31:54Z",
+          "artistName": "Franz Ferdinand",
+          "artistType": "Group",
+          "cleanName": "franzferdinand",
+          "disambiguation": "Scottish rock band",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+          "genres": [
+            "Indie Rock",
+            "Post-Punk Revival",
+            "Dance-Punk",
+            "Art Rock",
+            "Alternative Dance",
+            "Alternative Rock",
+            "Post-Punk",
+            "New Wave",
+            "Rock",
+            "Indietronica",
+            "Dance-Rock",
+            "Indie Pop",
+            "Britpop",
+            "Pop"
+          ],
+          "id": 27,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "franzferdinand",
+              "url": "http://www.franzferdinand.co.uk/"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/170994"
+            },
+            {
+              "name": "franzferdinand",
+              "url": "http://www.franzferdinand.net/"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm1661222/"
+            },
+            {
+              "name": "myspace",
+              "url": "https://myspace.com/franzferdinand"
+            },
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/officialfranzferdinand"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000172582"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Franz+Ferdinand"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q173180"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+            },
+            {
+              "name": "secondhandsongs",
+              "url": "https://secondhandsongs.com/artist/18999"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/168721284"
+            },
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/Franz_Ferdinand"
+            },
+            {
+              "name": "wikimedia",
+              "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+            },
+            {
+              "name": "muzikum",
+              "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+            },
+            {
+              "name": "tumblr",
+              "url": "http://rightthoughtsrightwords.tumblr.com/"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/franzferdinand"
+            },
+            {
+              "name": "worldcat",
+              "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+            },
+            {
+              "name": "d-nb",
+              "url": "https://d-nb.info/gnd/6507800-7"
+            },
+            {
+              "name": "loc",
+              "url": "http://id.loc.gov/authorities/names/no2004019522"
+            },
+            {
+              "name": "bnf",
+              "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/franz_ferdinand/"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/323763"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/919"
+            },
+            {
+              "name": "franzferdinand",
+              "url": "https://franzferdinand.com/"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/franz-ferdinand"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/27439"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/596"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Franz-Ferdinand/"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/6596751"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/6596751"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id6596751"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+            },
+            {
+              "name": "junodownload",
+              "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+            },
+            {
+              "name": "tiktok",
+              "url": "https://www.tiktok.com/@officialfranzferdinand"
+            },
+            {
+              "name": "threads",
+              "url": "https://www.threads.com/@franz_ferdinand"
+            },
+            {
+              "name": "jaxsta",
+              "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+            },
+            {
+              "name": "bandcamp",
+              "url": "https://franzferdinand.bandcamp.com/"
+            },
+            {
+              "name": "punk-lyrics",
+              "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Franz Ferdinand",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 8.8,
+            "votes": 16
+          },
+          "sortName": "franz ferdinand",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 27,
+        "disambiguation": "",
+        "duration": 2329928,
+        "foreignAlbumId": "c145ca26-2556-3780-828f-82729de51f7b",
+        "genres": [
+          "Indie Rock",
+          "New Wave",
+          "Post-Punk Revival",
+          "Art Rock",
+          "Alternative Punk",
+          "Dance-Punk",
+          "Rock",
+          "Dance-Punk Revival"
+        ],
+        "id": 95,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/c70124b2-ac47-4589-8141-cc791f808c8f/33786493235-1200.jpg",
+            "url": "/MediaCover/Albums/95/cover.jpg"
+          },
+          {
+            "coverType": "disc",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/fe44f756-6566-4bd9-be62-3601ea3a11c1/3783751230-1200.jpg",
+            "url": "/MediaCover/Albums/95/disc.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/4334"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/reviews/bx8c"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0000328922"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q829973"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "http://www.musik-sammler.de/album/52011"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/release/album/franz_ferdinand/franz_ferdinand/"
+          },
+          {
+            "name": "pitchfork",
+            "url": "https://pitchfork.com/reviews/albums/3279-franz-ferdinand/"
+          },
+          {
+            "name": "indielondon",
+            "url": "https://www.indielondon.co.uk/music/cd_franz_ferdinand.html"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Franz+Ferdinand/Franz+Ferdinand"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 0,
+        "ratings": {
+          "value": 8.0,
+          "votes": 15
+        },
+        "releaseDate": "2004-02-09T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 95,
+            "country": [
+              "Australia"
+            ],
+            "disambiguation": "",
+            "duration": 2329141,
+            "foreignReleaseId": "18b05274-94b1-4fef-ad18-619ff64fadae",
+            "format": "CD",
+            "id": 1174,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 11
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2328996,
+            "foreignReleaseId": "b4c35548-1154-3d76-bafd-193d04b3565a",
+            "format": "12\" Vinyl",
+            "id": 1175,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 11
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "Argentina"
+            ],
+            "disambiguation": "",
+            "duration": 2328996,
+            "foreignReleaseId": "fa7fb4da-df64-3a60-ba50-65f0e5dde8b9",
+            "format": "CD",
+            "id": 1176,
+            "label": [
+              "Epic"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 11
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "Australia"
+            ],
+            "disambiguation": "",
+            "duration": 2855502,
+            "foreignReleaseId": "aec39d79-bfc3-33be-983e-c5128eb2988b",
+            "format": "2xCD",
+            "id": 1177,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 14
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "Canada"
+            ],
+            "disambiguation": "",
+            "duration": 2329928,
+            "foreignReleaseId": "d556f1fb-7da4-4a5e-ba08-eb588437ccd1",
+            "format": "CD",
+            "id": 1178,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 11
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2329928,
+            "foreignReleaseId": "44e33d26-df72-4ad5-8c94-d3c3dcb0068b",
+            "format": "CD",
+            "id": 1179,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 11
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "Japan"
+            ],
+            "disambiguation": "",
+            "duration": 3070782,
+            "foreignReleaseId": "7a9b1d4a-aa96-41b6-abbc-712dbabb0b70",
+            "format": "CD",
+            "id": 1180,
+            "label": [],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 15
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 4556925,
+            "foreignReleaseId": "41b38432-97a4-3a91-9d33-059caf547f37",
+            "format": "2xCD",
+            "id": 1181,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "Live at the Paradiso, Amsterdam",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 21
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2328996,
+            "foreignReleaseId": "73b4d7d1-5dc0-4e8f-a641-f0596e72ca20",
+            "format": "CD",
+            "id": 1182,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 11
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "Argentina",
+              "Belize",
+              "Bolivia",
+              "Brazil",
+              "Brunei",
+              "Cambodia",
+              "Canada",
+              "Chile",
+              "China",
+              "Colombia",
+              "Costa Rica",
+              "Ecuador",
+              "El Salvador",
+              "Guatemala",
+              "Honduras",
+              "Hong Kong",
+              "India",
+              "Indonesia",
+              "Japan",
+              "South Korea",
+              "Laos",
+              "Malaysia",
+              "Mexico",
+              "Nicaragua",
+              "Panama",
+              "Paraguay",
+              "Peru",
+              "Philippines",
+              "Singapore",
+              "South Africa",
+              "Taiwan",
+              "Thailand",
+              "United States",
+              "Uruguay",
+              "Venezuela",
+              "Vietnam"
+            ],
+            "disambiguation": "special edition version",
+            "duration": 3281000,
+            "foreignReleaseId": "6b8007e5-d85a-4044-af2c-117d94b9d001",
+            "format": "2xDigital Media",
+            "id": 1183,
+            "label": [
+              "Epic"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 16
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "Europe"
+            ],
+            "disambiguation": "",
+            "duration": 2329928,
+            "foreignReleaseId": "481aff8d-f202-454f-8527-20697fa04835",
+            "format": "CD",
+            "id": 1184,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 11
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "Canada"
+            ],
+            "disambiguation": "",
+            "duration": 3280000,
+            "foreignReleaseId": "7ecadcd6-c895-49eb-9e58-228bcdde7a12",
+            "format": "2xCD",
+            "id": 1185,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 16
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "Australia"
+            ],
+            "disambiguation": "",
+            "duration": 2329141,
+            "foreignReleaseId": "6f69c948-62d2-431c-a081-44eb7540127e",
+            "format": "CD",
+            "id": 1186,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 11
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "Japan"
+            ],
+            "disambiguation": "",
+            "duration": 3070782,
+            "foreignReleaseId": "8aae5a78-c255-4922-8b12-50fdf79106e5",
+            "format": "CD",
+            "id": 1187,
+            "label": [
+              "Epic Records International"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 15
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 4557857,
+            "foreignReleaseId": "1755aa40-6c51-4b27-82bd-bb3bb54f33f7",
+            "format": "2xCD",
+            "id": 1188,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "Live at the Paradiso, Amsterdam",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 21
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "France",
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2329928,
+            "foreignReleaseId": "fe44f756-6566-4bd9-be62-3601ea3a11c1",
+            "format": "CD",
+            "id": 1189,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 11
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 2329928,
+            "foreignReleaseId": "c70124b2-ac47-4589-8141-cc791f808c8f",
+            "format": "Digital Media",
+            "id": 1190,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 11
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2329928,
+            "foreignReleaseId": "918a750a-4308-3aab-88ef-9384608d43f4",
+            "format": "CD",
+            "id": 1191,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 11
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 3280000,
+            "foreignReleaseId": "b434a801-3c05-46e2-8d43-6a56b77f56c6",
+            "format": "2xCD",
+            "id": 1192,
+            "label": [
+              "Epic",
+              "Epic"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 16
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2328996,
+            "foreignReleaseId": "462210cb-c90c-38f9-8fcf-1a04d7c86729",
+            "format": "CD",
+            "id": 1193,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 11
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "Europe"
+            ],
+            "disambiguation": "",
+            "duration": 3285699,
+            "foreignReleaseId": "002b9cc5-d66f-4d78-bf44-6550401ebff5",
+            "format": "2xCD",
+            "id": 1194,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 16
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "Brazil"
+            ],
+            "disambiguation": "",
+            "duration": 2329928,
+            "foreignReleaseId": "7b68d780-c039-4a43-bbaa-aa1b7d25add1",
+            "format": "CD",
+            "id": 1195,
+            "label": [
+              "Sony Music"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 11
+          },
+          {
+            "albumId": 95,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2328996,
+            "foreignReleaseId": "af6691d1-12b2-4238-8380-682daa2754e3",
+            "format": "12\" Vinyl",
+            "id": 14456,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Franz Ferdinand",
+            "trackCount": 11
+          }
+        ],
+        "secondaryTypes": [],
+        "statistics": {
+          "percentOfTracks": 100,
+          "sizeOnDisk": 94299637,
+          "totalTrackCount": 11,
+          "trackCount": 11,
+          "trackFileCount": 11
+        },
+        "title": "Franz Ferdinand"
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "Albums.Id",
+    "totalRecords": 8
+  },
+  "recordedAt": "2026-12-09T14:22:05Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/wanted/cutoff?page=1&pageSize=1000&monitored=true"
+  },
+  "status": 200
+}
