@@ -1,0 +1,40 @@
+{
+  "body": [
+    {
+      "AppId": 3,
+      "IndexerId": 9,
+      "RemoteIndexerId": 6,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 3,
+      "IndexerId": 11,
+      "RemoteIndexerId": 8,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 3,
+      "IndexerId": 13,
+      "RemoteIndexerId": 9,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 3,
+      "IndexerId": 18,
+      "RemoteIndexerId": 12,
+      "RemoteIndexerName": null
+    },
+    {
+      "AppId": 3,
+      "IndexerId": 20,
+      "RemoteIndexerId": 15,
+      "RemoteIndexerName": null
+    }
+  ],
+  "recordedAt": "2026-12-09T14:27:49Z",
+  "request": {
+    "method": "SQL",
+    "path": "SELECT AppId, IndexerId, RemoteIndexerId, RemoteIndexerName FROM ApplicationIndexerMapping WHERE AppId = 3 ORDER BY IndexerId"
+  },
+  "status": 0
+}

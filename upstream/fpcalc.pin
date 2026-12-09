@@ -27,4 +27,4 @@ version = 1.6.0
 x86_64.url = https://github.com/acoustid/chromaprint/releases/download/v1.6.0/chromaprint-fpcalc-1.6.0-linux-x86_64.tar.gz
 x86_64.sha256 = 946dc3eade645eb835c8d163c6bb354e092239988bff190b9c42589e8d5cf00a
 arm64.recipe = scripts/fpcalc-arm64.sh (chromaprint 1.6.0, FFmpeg 8.0, zig 0.13.0, aarch64-linux-musl)
-arm64.sha256 = PENDING
+arm64.sha256 = ccf82fe104353009bf91068ad5ef7a7bc7f82a75c10d80682196aac0c2890e52

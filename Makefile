@@ -4,7 +4,7 @@ NAME  ?= unarr
 IMAGE ?= ghcr.io/bateman/unarr
 TAG   ?= dev
 
-.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-lidarr golden-lidarr-acquisition golden-lidarr-import golden-lidarr-rename golden-lidarr-settings golden-lidarr-library golden-lidarr-manualimport golden-lidarr-retag golden-lidarr-trackfile golden-lidarr-clients golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr lidarr prowlarr ui ui-sonarr ui-radarr ui-lidarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
+.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-lidarr golden-lidarr-acquisition golden-lidarr-import golden-lidarr-rename golden-lidarr-settings golden-lidarr-library golden-lidarr-manualimport golden-lidarr-retag golden-lidarr-trackfile golden-lidarr-clients golden-lidarr-prowlarr-sync golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr lidarr prowlarr ui ui-sonarr ui-radarr ui-lidarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
 	upstream-plan-sonarr upstream-plan-radarr upstream-plan-prowlarr upstream-announce-sonarr upstream-announce-radarr upstream-announce-prowlarr \
 	upstream-assemble-sonarr upstream-assemble-radarr upstream-assemble-prowlarr upstream-pr-sonarr upstream-pr-radarr upstream-pr-prowlarr \
 	upstream-apply-sonarr upstream-apply-radarr upstream-apply-prowlarr upstream-prowlarr-definitions upstream-prowlarr-definitions-issue \
@@ -162,6 +162,10 @@ golden-lidarr-retag: ## Re-record tests/fixtures/lidarr/golden-retag (tag writin
 golden-lidarr-clients: ## Re-record tests/fixtures/lidarr/golden-clients (the homelab clients' requests, parse, history/failed, the track file editor) from the real Lidarr on the fixture
 	@GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-clients/requests.txt \
 		GOLDEN_OUT=tests/fixtures/lidarr/golden-clients scripts/lidarr-fixture.sh golden
+
+golden-lidarr-prowlarr-sync: ## Re-record tests/fixtures/lidarr/golden-prowlarr-sync: the original Prowlarr syncing its indexers into the real Lidarr (beside it, on the Lidarr fixture)
+	@GOLDEN_LIDARR=1 GOLDEN_SETUP=tests/fixtures/lidarr/golden-prowlarr-sync/setup.sh GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-prowlarr-sync/requests.txt \
+		GOLDEN_OUT=tests/fixtures/lidarr/golden-prowlarr-sync SCHEMAS_OUT=.cache/prowlarr/lidarr-sync-schemas scripts/prowlarr-fixture.sh golden
 
 lidarr: ## Run the real Lidarr on a copy of the fixture, for manual comparison (LIDARR_PORT moves it off 8686)
 	@scripts/lidarr-fixture.sh shell
