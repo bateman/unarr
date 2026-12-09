@@ -1,0 +1,11 @@
+# The last upstream Lidarr commit Unarr has handled (issue #9; phase 6,
+# issue #13). scripts/upstream-triage.py reads it; the PR that ports up to a
+# release moves it forward, so it advances only when that PR merges.
+# `release` is the release `commit` belongs to. It is the cursor, not a copy
+# of the pin (upstream/lidarr.pin): on a port branch still under way the pin
+# moves first, and make check fails until the cursor reaches it, so a port is
+# not finished (nor green) before it does.
+repo = https://github.com/Lidarr/Lidarr.git
+branch = master
+release = 3.1.6.5079
+commit = da7b4dfb1a9e7e1d6625c2dbc3fff96971ab26bd

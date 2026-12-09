@@ -36,6 +36,7 @@ recorder = load("record_golden", "record-golden.py")
 vectors = load("port_vectors", "port-vectors.py")
 
 RADARR, SONARR, PROWLARR = bump.APPS["radarr"], bump.APPS["sonarr"], bump.APPS["prowlarr"]
+LIDARR = bump.APPS["lidarr"]
 
 
 class Temp(unittest.TestCase):
@@ -571,6 +572,162 @@ class Prowlarr(Temp):
         self.assertIn("golden-prowlarr", bump.servarr_changes_note(PROWLARR, "99.0.0.1"))
 
 
+class Lidarr(Temp):
+    def test_its_lists_with_their_own_setup(self):
+        lists = {g.key: g for g in bump.golden_lists(LIDARR)}
+        self.assertEqual(next(iter(lists)), "golden")
+        self.assertFalse(LIDARR.nested_lists)
+        # Every list of the repository but Prowlarr's side of the sync.
+        found = {p.parent for p in LIDARR.fixtures.glob("golden*/requests.txt")}
+        self.assertEqual({g.dir for g in lists.values()},
+                         found - {LIDARR.fixtures / "golden-prowlarr-sync"})
+        setups = {k: g.env.get("GOLDEN_SETUP") for k, g in lists.items() if "GOLDEN_SETUP" in g.env}
+        self.assertEqual(setups, {k: f"tests/fixtures/lidarr/{k}/setup.sh"
+                                  for k in ("golden-rename", "golden-retag", "golden-settings", "golden-trackfile")})
+        for g in lists.values():
+            with self.subTest(list=g.key):
+                self.assertTrue(g.names)
+                self.assertNotIn("GOLDEN_SIGNALR", g.env)
+                # What the bump expects a recording to write is what was committed.
+                for name in g.outputs(LIDARR):
+                    self.assertTrue((g.dir / name).exists(), f"{g.dir / name}")
+                self.assertIn("signalr.json", g.outputs(LIDARR))
+        # The setup of each list is the one its Make target passes.
+        makefile = (REPO / "Makefile").read_text()
+        for key, setup in setups.items():
+            target = "golden-lidarr" + key.removeprefix("golden")
+            recipe = makefile.split(f"\n{target}:", 1)[1].split("\n\n", 1)[0]
+            self.assertIn(f"GOLDEN_SETUP={setup}", recipe, target)
+        self.assertEqual([g.key for g in bump.golden_lists(LIDARR, ["golden-trackfile"])], ["golden-trackfile"])
+        with self.assertRaisesRegex(SystemExit, "make golden-lidarr-prowlarr-sync"):
+            bump.golden_lists(LIDARR, ["golden-prowlarr-sync"])
+
+    def test_sonarr_and_radarr_lists_take_no_setup_beside_them(self):
+        self.assertFalse(SONARR.setup_beside or RADARR.setup_beside or PROWLARR.setup_beside)
+        self.assertEqual((SONARR.foreign_lists, RADARR.foreign_lists, PROWLARR.foreign_lists), ((), (), ()))
+
+    def test_a_dry_run_of_lidarr(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            bump.main(["--app", "lidarr", "--steps", "record,apply,test,summary,cursor", "--dry-run",
+                       "--work", str(self.tmp / "work")])
+        text = out.getvalue()
+        self.assertFalse((self.tmp / "work").exists())
+        for expected in ("record: runs Lidarr", "scripts/lidarr-fixture.sh golden", "golden-settings",
+                         "GOLDEN_SETUP=tests/fixtures/lidarr/golden-trackfile/setup.sh",
+                         "scripts/lidarr-fixture.sh ui downloads", "upstream/lidarr.pin (version",
+                         "tests/vectors/lidarr/{parser,decisionengine}", "upstream/lidarr.lock stays where it is",
+                         "crates/unarr-import/src/lidarr.rs", "cursor: already at"):
+            self.assertIn(expected, text)
+        self.assertNotIn("golden-prowlarr-sync", text)
+
+    def test_its_release_asset_and_notes(self):
+        lock = mock.Mock(repo="https://github.com/Lidarr/Lidarr.git", branch="master")
+        url, name = bump.asset_url(LIDARR, lock, "3.2.1.5196")
+        self.assertEqual(name, "Lidarr.master.3.2.1.5196.linux-core-x64.tar.gz")
+        self.assertEqual(url, "https://github.com/Lidarr/Lidarr/releases/download/v3.2.1.5196/" + name)
+        # The fixture script downloads the same asset.
+        self.assertIn("Lidarr.master.${LIDARR_VERSION}.linux-core-x64.tar.gz",
+                      (REPO / "scripts" / "lidarr-fixture.sh").read_text())
+        self.assertEqual(LIDARR.suffix, "-lidarr")
+        notes = "\n".join(bump.client_notes(LIDARR, "3.2.1.5196"))
+        for expected in ("make golden-lidarr-prowlarr-sync", "golden-retag/written", "identification-vectors.py",
+                         "parser/PathParserFixture.json", "Recyclarr and Bazarr do not support Lidarr"):
+            self.assertIn(expected, notes)
+        self.assertNotIn("make recyclarr", notes)
+        note = bump.servarr_changes_note(LIDARR, "99.0.0.1")
+        self.assertIn("lidarr.servarr.com/v1/update/master/changes.json", note)
+        self.assertIn("make golden-lidarr`", note)
+
+    def test_the_vectors_phase_6_left_out_are_not_written(self):
+        ctx = bump.Context(app=LIDARR, work=self.tmp / "work")
+
+        def port_vectors(cmd, logfile, env=None, cwd=None):
+            out_dir = Path(cmd[cmd.index("--out") + 1])
+            for rel in ("parser/ParserFixture.json", "parser/PathParserFixture.json",
+                        "parser/FingerprintingServiceFixture.json", "decisionengine/NewFixture.json"):
+                (out_dir / rel).parent.mkdir(parents=True, exist_ok=True)
+                (out_dir / rel).write_text(json.dumps({"source": "x", "methods": {}}))
+            return 0
+
+        with mock.patch.object(bump, "run", side_effect=port_vectors):
+            result = bump.vector_changes(ctx, self.tmp / "source")
+        written = {Path(dest).relative_to(REPO / "tests/vectors/lidarr").as_posix() for _, dest in result["write"]}
+        self.assertEqual(written, {"parser/ParserFixture.json", "decisionengine/NewFixture.json"})
+        self.assertEqual(result["files"]["decisionengine/NewFixture.json"]["kind"], "new")
+        self.assertNotIn("parser/PathParserFixture.json", result["files"])
+        # Removed upstream: what the tree has and the tag no longer makes.
+        self.assertIn(str(REPO / "tests/vectors/lidarr/parser/CrapParserFixture.json"), result["delete"])
+        self.assertTrue(all(Path(p).name not in ("PathParserFixture.json",) for p in result["delete"]))
+
+    def test_the_shipped_vectors_are_what_the_bump_would_keep(self):
+        for left_out in LIDARR.vectors_left_out:
+            self.assertFalse((REPO / LIDARR.vectors / left_out).exists(), left_out)
+
+
+class Schemas(unittest.TestCase):
+    def test_every_schema_file_is_recorded_by_its_fixture_script(self):
+        # The bump compares and writes only what the fixture script records:
+        # a schema file it never records would stay at the old pin while its
+        # golden moves (Lidarr's qualityprofile-schema.json, review of #109).
+        import re
+        for app in (SONARR, RADARR, PROWLARR, LIDARR):
+            with self.subTest(app=app.key):
+                script = app.fixture_script.read_text()
+                m = re.search(r"(?m)^    for r in ([a-z ]+); do\n\s+curl [^\n]*/\$r/schema\"", script)
+                self.assertIsNotNone(m, "no schema loop")
+                recorded = set(m.group(1).split())
+                shipped = {p.name.removesuffix("-schema.json") for p in (REPO / app.schemas).glob("*-schema.json")}
+                self.assertEqual(shipped, recorded)
+
+
+class WithoutOrder(Temp):
+    """Issue #106: Prowlarr lists its definitions in another order on each
+    run; the indexer schema is compared with its items sorted."""
+
+    SCHEMA = [{"name": "Zooqle", "fields": [{"name": "baseUrl"}]}, {"name": "1337x", "fields": []},
+              {"name": "AnimeBytes", "fields": []}]
+
+    def compare(self, old, new, name="indexer-schema.json", app=PROWLARR):
+        ctx = bump.Context(app=app, work=self.tmp)
+        out = self.tmp / "recorded" / "golden"
+        out.mkdir(parents=True, exist_ok=True)
+        g = bump.golden_lists(app)[0]
+        names = [n for n in g.outputs(app)]
+        self.assertIn(name, names)
+        head = {}
+        for n in names:
+            rel = (g.dir / n).relative_to(REPO).as_posix()
+            body = old if n == name else {"status": 200, "body": {}}
+            head[rel] = json.dumps(body).encode()
+            (out / n).write_text(json.dumps(new if n == name else body))
+        with mock.patch.object(bump, "head_files", return_value=head):
+            return bump.recorded_changes(ctx, {"lists": [{"list": "golden", "ok": True}]})["lists"]["golden"][name]
+
+    def test_another_order_is_the_same(self):
+        old = golden(self.SCHEMA, path="/api/v1/indexer/schema")
+        new = golden(list(reversed(self.SCHEMA)), path="/api/v1/indexer/schema")
+        self.assertEqual(self.compare(old, new)["kind"], "same")
+
+    def test_a_definition_added_or_changed_is_seen(self):
+        old = golden(self.SCHEMA, path="/api/v1/indexer/schema")
+        added = golden(list(reversed(self.SCHEMA)) + [{"name": "Periodical", "fields": []}],
+                       path="/api/v1/indexer/schema")
+        self.assertEqual(self.compare(old, added)["kind"], "values")
+        changed = [dict(i) for i in reversed(self.SCHEMA)]
+        changed[0]["fields"] = [{"name": "baseUrl"}, {"name": "apiKey"}]
+        self.assertEqual(self.compare(old, golden(changed, path="/api/v1/indexer/schema"))["kind"], "values")
+        changed[1]["privacy"] = "private"
+        self.assertEqual(self.compare(old, golden(changed, path="/api/v1/indexer/schema"))["kind"], "shape")
+
+    def test_only_the_goldens_without_order(self):
+        self.assertEqual(PROWLARR.unordered, frozenset({"indexer-schema.json"}))
+        self.assertEqual(SONARR.unordered | RADARR.unordered | LIDARR.unordered, frozenset())
+        self.assertEqual(bump.without_order(golden([{"name": "b"}, {"name": "a"}]))["body"],
+                         [{"name": "a"}, {"name": "b"}])
+        self.assertEqual(bump.without_order(None), None)
+
+
 class RecordLogs(Temp):
     def test_a_recording_reads_no_log_an_earlier_run_left(self):
         logs, cache = self.tmp / "logs", self.tmp / "cache"
@@ -823,7 +980,7 @@ class ServarrChanges(unittest.TestCase):
     """The summary says when the recorded recent releases miss the new one."""
 
     def test_a_listed_release_needs_no_refresh(self):
-        for app in (RADARR, SONARR):
+        for app in (RADARR, SONARR, LIDARR):
             listed = json.loads(bump.SERVARR_CHANGES[app.key].read_text())[0]["version"]
             self.assertIsNone(bump.servarr_changes_note(app, listed))
 

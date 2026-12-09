@@ -74,6 +74,19 @@ the variables their Make targets give; the fetch step also fetches the
 pinned definitions (``upstream/prowlarr-definitions.pin``) into the work
 directory, since the record step has no network; there are no test vectors.
 
+Lidarr (phase 6, issue #13) goes the same way, but: a list's own
+``setup.sh`` is its ``GOLDEN_SETUP``, as its Make target passes it (the
+headers of its lists give no command); ``golden-prowlarr-sync`` is Prowlarr's
+side of a recording made by ``scripts/prowlarr-fixture.sh`` with both
+originals, so the bump leaves it, and ``golden-retag/written``, to the port
+(the summary says how); and the test vectors phase 6 left out
+(``LIDARR.vectors_left_out``) are not written.
+
+Some goldens have no order of their own (Prowlarr's ``indexer-schema.json``
+lists the definitions in another order on each run, issue #106): their
+items are sorted before they are compared, as the contract test compares
+them, so that a real change is seen and written.
+
 The importer's ``MAX_KNOWN_MIGRATION`` is not raised here: the test that
 compares it with the pin (``the_pinned_release_is_within_the_known_migrations``)
 is the reminder that the mapping must be checked against the new
@@ -137,6 +150,18 @@ class App:
     # Whether the request lists sit below suites (Prowlarr's
     # tests/fixtures/prowlarr/<suite>/golden/), not beside the main one.
     nested_lists: bool = False
+    # Whether a list's own setup.sh is its GOLDEN_SETUP when its header
+    # names none (Lidarr's lists, recorded by their Make targets).
+    setup_beside: bool = False
+    # Lists another fixture script records, by name, with the Make target
+    # that records them: left to the port, named in the summary.
+    foreign_lists: tuple[tuple[str, str], ...] = ()
+    # Goldens whose items have no order (the contract test compares them
+    # as a multiset): sorted before they are compared (issue #106).
+    unordered: frozenset[str] = frozenset()
+    # Vector files the replay does not read, left out of the tree on
+    # purpose (`<area>/<Fixture>.json`): never written by the bump.
+    vectors_left_out: frozenset[str] = frozenset()
 
     @property
     def fixture_script(self) -> Path:
@@ -169,7 +194,16 @@ APPS = {
     # No library: Prowlarr's fixture has indexers, not media.
     "prowlarr": App("prowlarr", "Prowlarr", "Prowlarr.{branch}.{version}.linux-core-x64.tar.gz", "prowlarr.db",
                     "PROWLARR_VERSION", "PROWLARR_SHA256", None, "crates/unarr-import/src/prowlarr.rs",
-                    "crates/unarr-api/schemas/prowlarr", "", nested_lists=True),
+                    "crates/unarr-api/schemas/prowlarr", "", nested_lists=True,
+                    unordered=frozenset({"indexer-schema.json"})),
+    "lidarr": App("lidarr", "Lidarr", "Lidarr.{branch}.{version}.linux-core-x64.tar.gz", "lidarr.db",
+                  "LIDARR_VERSION", "LIDARR_SHA256", "tests/vectors/lidarr", "crates/unarr-import/src/lidarr.rs",
+                  "crates/unarr-api/schemas/lidarr", "MUSIC_DIR", setup_beside=True,
+                  foreign_lists=(("golden-prowlarr-sync", "golden-lidarr-prowlarr-sync"),),
+                  # Not data the music replays read: fpcalc run on a file,
+                  # and paths parsed by a service phase 6 did not port.
+                  vectors_left_out=frozenset({"parser/FingerprintingServiceFixture.json",
+                                              "parser/PathParserFixture.json"})),
 }
 
 # The directories of the vectors, by the upstream test directory they come from.
@@ -421,16 +455,23 @@ def golden_lists(app: App, only: list[str] | None = None) -> list[GoldenList]:
                 continue
             out.append(GoldenList(path.parent, env, parse_requests(path.read_text()), name))
     dirs = sorted(d for d in app.fixtures.glob("golden*") if (d / "requests.txt").is_file())
+    foreign = dict(app.foreign_lists)
     for d in sorted(dirs, key=lambda d: (d.name != "golden", d.name)):
-        if only and d.name not in only:
+        if (only and d.name not in only) or d.name in foreign:
             continue
         rel = d.relative_to(REPO).as_posix()
         text = (d / "requests.txt").read_text()
         env = parse_header(text, rel) if d.name != "golden" else {}
+        if app.setup_beside and "GOLDEN_SETUP" not in env and (d / "setup.sh").is_file():
+            env["GOLDEN_SETUP"] = f"{rel}/setup.sh"
         out.append(GoldenList(d, env, parse_requests(text)))
     out.sort(key=lambda g: (g.key != "golden", g.key))
     if only:
         missing = set(only) - {g.key for g in out}
+        recorded_elsewhere = sorted(missing & foreign.keys())
+        if recorded_elsewhere:
+            die(f"{', '.join(recorded_elsewhere)} is recorded by another fixture script: "
+                + ", ".join(f"make {foreign[k]}" for k in recorded_elsewhere))
         if missing:
             die(f"no request list {', '.join(sorted(missing))} under {app.fixtures.relative_to(REPO)}")
     return out
@@ -553,6 +594,20 @@ def compare_json(old, new) -> dict:
         return {"kind": "shape", "added": sorted(sb - sa)[:12], "removed": sorted(sa - sb)[:12],
                 "values": value_diff(na, nb)}
     return {"kind": "values", "values": value_diff(na, nb)}
+
+
+def without_order(value):
+    """A golden whose items have no order (issue #106), its items sorted:
+    the body of a recording (`{"status", "body"}`) or the list itself."""
+    def key(item):
+        name = item.get("name") if isinstance(item, dict) else None
+        return (str(name), json.dumps(item, sort_keys=True, ensure_ascii=False))
+
+    if isinstance(value, dict) and isinstance(value.get("body"), list):
+        return dict(value, body=sorted(value["body"], key=key))
+    if isinstance(value, list):
+        return sorted(value, key=key)
+    return value
 
 
 def compare_text(old: str | None, new: str | None) -> dict:
@@ -1121,7 +1176,9 @@ def recorded_changes(ctx: Context, record: dict, root: str = "recorded") -> dict
                 continue
             is_json = name.endswith(".json")
             new_raw = checked_file(src, is_json)
-            if is_json:
+            if is_json and name in app.unordered:
+                files[name] = compare_json(without_order(load(old_raw)), without_order(load(new_raw)))
+            elif is_json:
                 files[name] = compare_json(load(old_raw), load(new_raw))
             else:
                 files[name] = compare_text(load(old_raw, "text"), load(new_raw, "text"))
@@ -1193,7 +1250,8 @@ def vector_changes(ctx: Context, source: Path) -> dict:
     for area_dir in VECTOR_AREAS.values():
         rel = f"{app.vectors}/{area_dir}"
         head = {Path(p).name: raw for p, raw in head_files(rel).items() if p.endswith(".json")}
-        new = {p.name: p for p in sorted((out_dir / area_dir).glob("*.json"))}
+        new = {p.name: p for p in sorted((out_dir / area_dir).glob("*.json"))
+               if f"{area_dir}/{p.name}" not in app.vectors_left_out}
         for name in sorted(head.keys() | new.keys()):
             old_data = load(head.get(name))
             new_data = load(new[name].read_bytes()) if name in new else None
@@ -1690,6 +1748,7 @@ SERVARR_CHANGES = {
     "sonarr": REPO / "tests/fixtures/metadata/services.sonarr.tv/v1/update/main/changes.json",
     "radarr": REPO / "tests/fixtures/metadata/radarr.servarr.com/v1/update/master/changes.json",
     "prowlarr": REPO / "tests/fixtures/metadata/prowlarr.servarr.com/v1/update/master/changes.json",
+    "lidarr": REPO / "tests/fixtures/metadata/lidarr.servarr.com/v1/update/master/changes.json",
 }
 
 
@@ -1709,6 +1768,25 @@ def client_notes(app: App, version: str) -> list[str]:
             "server for, the pin's `schema` and `scripts/prowlarr-fixture.sh` follow.",
             f"- Prose that names the old release: `tests/fixtures/{app.key}/README.md`, `docs/phase-5-prowlarr.md`; "
             "`docs/originals-comparison.md` (`make compare-prowlarr`) as `CLAUDE.md` says for a new pin.",
+        ]
+    if app.key == "lidarr":
+        return [
+            "- Not recorded by the bump: "
+            + ", ".join(f"`{name}` (`make {target}`, with the pinned Prowlarr beside the new Lidarr)"
+                        for name, target in app.foreign_lists)
+            + ", then `cargo test -p unarr-api --test prowlarr_sync`; and `golden-retag/written`, the files the "
+            "original wrote, which `make golden-lidarr-retag` copies from `MUSIC_DIR` after the recording.",
+            "- Vectors beyond the parser and the decisions: `tests/vectors/lidarr/identification` and "
+            "`fingerprinting` are the original's own JSON (`src/NzbDrone.Core.Test/Files/`); when the triage "
+            "lists a change there, rebuild them (`scripts/identification-vectors.py`). Left out on purpose: "
+            + ", ".join(f"`{v}`" for v in sorted(app.vectors_left_out)) + ".",
+            f"- Clients: Prowlarr (its sync, above), Unpackerr, Cleanuparr and the homelab scripts "
+            f"(`golden-clients`, `docs/phase-6-lidarr.md`, decision 10): check that their newest releases "
+            f"support {app.name} {version} (`upstream/PORTING.md`, section 8, check 8). Recyclarr and Bazarr do "
+            "not support Lidarr.",
+            f"- Prose that names the old release: `tests/vectors/README.md`, `tests/fixtures/{app.key}/README.md`, "
+            "`docs/phase-6-lidarr.md`; `docs/originals-comparison.md`, Lidarr's sections measured by hand, as "
+            "`CLAUDE.md` says for a new pin.",
         ]
     return [
         f"- Recyclarr: `tests/fixtures/recyclarr/{app.key}-exchange.json` was recorded between the real "

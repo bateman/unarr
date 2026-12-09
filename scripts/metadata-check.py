@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """The metadata servers' check (issue #9, section 7).
 
-Skyhook and `api.radarr.video` change without a release, and so do the
-Servarr services the mock answers for while an original records
-(`services.sonarr.tv`, `radarr.servarr.com`). Tests never contact them, so
+Skyhook, `api.radarr.video` and `api.lidarr.audio` change without a
+release, and so do the Servarr services the mock answers for while an
+original records (`services.sonarr.tv`, `radarr.servarr.com`,
+`lidarr.servarr.com`). Tests never contact them, so
 a change shows first on the homelab. This asks each of them for the items
 `tests/fixtures/metadata/` holds and compares the shape of the answers
 (status, keys, value types) with the recorded ones; values are not
@@ -19,6 +20,8 @@ metadata providers, the health check's ping), with Unarr's headers: the
 pinned original's user agent (`docs/DESIGN.md` section 7: the maintainer
 keeps it), `Accept: application/json`, gzip. The update check and the
 notifications, which only the originals ask, go with the original's query.
+Lidarr's `search/fingerprint` is a POST of the recording ids as a JSON
+list, as Unarr sends it; its fixture is named by that body.
 Hand-made fixtures (XEM, Simkl, the two IMDb lists) and the artwork are
 not asked.
 
@@ -57,17 +60,22 @@ HOSTS = {
     "services.sonarr.tv": "sonarr",
     "api.radarr.video": "radarr",
     "radarr.servarr.com": "radarr",
+    "api.lidarr.audio": "lidarr",
+    "lidarr.servarr.com": "lidarr",
 }
-APP_NAMES = {"sonarr": "Sonarr", "radarr": "Radarr"}
+APP_NAMES = {"sonarr": "Sonarr", "radarr": "Radarr", "lidarr": "Lidarr"}
 # `crates/unarr-core/src/http.rs`, ORIGINAL_PLATFORM.
 PLATFORM = "ubuntu 24.04"
 # The .NET runtime the pinned tarball ships with (`<App>.runtimeconfig.json`),
 # which the originals report to their update and notification services.
 # The services' answer does not depend on it for the mock, which serves one
 # recording for every version; a test checks it against a fetched tarball.
-RUNTIME = {"sonarr": "6.0.13", "radarr": "10.0.15"}
+RUNTIME = {"sonarr": "6.0.13", "radarr": "10.0.15", "lidarr": "8.0.27"}
 # The update branch each original follows by default.
-BRANCH = {"sonarr": "main", "radarr": "master"}
+BRANCH = {"sonarr": "main", "radarr": "master", "lidarr": "master"}
+# Lidarr's search terms whose slug lost a character (the fixture's name
+# keeps the query slugged): the term as it was asked.
+SPELLED = {"the-la-s": "the la's"}
 # Fixtures nobody recorded: asking the real host would compare a made-up
 # answer, or fetch someone's data.
 HAND_MADE = {
@@ -110,6 +118,7 @@ class Request:
     app: str
     url: str
     status: int  # the recorded one
+    body: bytes | None = None  # a POST's, as Unarr sends it
 
 
 def escape_data_string(s: str) -> str:
@@ -119,6 +128,21 @@ def escape_data_string(s: str) -> str:
 
 # Skyhook's id lookups by another id: `tvdb:`, `tmdb:`, `imdb:`, `tvmaze:`.
 ID_TERM = re.compile(r"^(tvdb|tmdb|imdb|tvmaze)-([a-z0-9]+)$")
+MBID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+LIDARR_SEARCH = re.compile(r"api/v0\.4/search/type-(all|artist|album)-query-([a-z0-9-]+?)"
+                           r"(?:-artist(?:-([a-z0-9-]+?))?-includetracks-1)?")
+LIDARR_FINGERPRINT = re.compile(rf"api/v0\.4/search/fingerprint/((?:{MBID}-)*{MBID})")
+
+
+def body_for(host: str, name: str) -> bytes | None:
+    """The body of a POST Unarr sends for the fixture `name` of `host`, or
+    None for a GET: Lidarr's `search/fingerprint`, the recording ids as a
+    JSON list (`search_by_recording_ids`)."""
+    m = LIDARR_FINGERPRINT.fullmatch(name) if host == "api.lidarr.audio" else None
+    if not m:
+        return None
+    ids = re.findall(MBID, m.group(1))
+    return json.dumps(ids, separators=(",", ":")).encode()
 
 
 def query_for(host: str, name: str) -> tuple[str, str] | None:
@@ -151,11 +175,27 @@ def query_for(host: str, name: str) -> tuple[str, str] | None:
             since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=1, minutes=15))
             return "/" + name, "since=" + escape_data_string(since.strftime("%Y-%m-%dT%H:00:00"))
         return None
+    if host == "api.lidarr.audio":
+        if re.fullmatch(rf"api/v0\.4/(artist|album)/{MBID}", name):
+            return "/" + name, ""
+        if LIDARR_FINGERPRINT.fullmatch(name):
+            return "/api/v0.4/search/fingerprint", ""
+        m = LIDARR_SEARCH.fullmatch(name)
+        if m:
+            # As `LidarrMetadata::search` builds it: the term lowered, and
+            # for albums the artist and the tracks.
+            term = SPELLED.get(m.group(2), m.group(2).replace("-", " "))
+            query = [("type", m.group(1)), ("query", term)]
+            if name.endswith("-includetracks-1"):
+                artist = m.group(3) or ""
+                query += [("artist", SPELLED.get(artist, artist.replace("-", " "))), ("includeTracks", "1")]
+            return "/api/v0.4/search", urllib.parse.urlencode(query)
+        return None
     # The Servarr services. Unarr asks the ping, the daily series and the
     # scene mappings bare; the update check and the notifications are the
     # original's (UpdatePackageProvider, ServerSideNotificationService).
     if name in ("v1/ping", "v1/dailyseries", "v1/scenemapping"):
-        if host == "radarr.servarr.com" and name != "v1/ping":
+        if host in ("radarr.servarr.com", "lidarr.servarr.com") and name != "v1/ping":
             return None
         return "/" + name, ""
     common = [("version", pin_version(app)), ("os", "linux"), ("arch", "X64"), ("runtime", "netcore"),
@@ -194,7 +234,7 @@ def plan(root: Path = FIXTURES) -> tuple[list[Request], list[tuple[str, str]]]:
         status_file = root / host / f"{name}.status"
         status = int(status_file.read_text()) if status_file.is_file() else 200
         url = f"https://{host}{path}" + (f"?{query}" if query else "")
-        requests.append(Request(fixture, HOSTS[host], url, status))
+        requests.append(Request(fixture, HOSTS[host], url, status, body_for(host, name)))
     return requests, skipped
 
 
@@ -285,9 +325,11 @@ class Outcome:
     unreachable: str | None = None
 
 
-def fetch(url: str, ua: str) -> tuple[int, bytes]:
-    request = urllib.request.Request(url, headers={
-        "User-Agent": ua, "Accept": "application/json", "Accept-Encoding": "gzip"})
+def fetch(url: str, ua: str, body: bytes | None = None) -> tuple[int, bytes]:
+    headers = {"User-Agent": ua, "Accept": "application/json", "Accept-Encoding": "gzip"}
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+    request = urllib.request.Request(url, data=body, headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as resp:
             status, body, enc = resp.status, resp.read(), resp.headers.get("Content-Encoding", "")
@@ -327,7 +369,8 @@ def ask(requests: list[Request], fetcher=fetch, delay: float = DELAY, root: Path
         failure = None
         for attempt in range(2):
             try:
-                status, body = fetcher(req.url, agents[req.app])
+                status, body = (fetcher(req.url, agents[req.app], req.body) if req.body is not None
+                                else fetcher(req.url, agents[req.app]))
             except (urllib.error.URLError, OSError, EOFError) as err:
                 failure = f"no answer: {err}"
             else:
@@ -392,9 +435,11 @@ def render(rep: dict) -> str:
     if diffs:
         lines += ["", "## What to do", "",
                   "- Check that Unarr still reads the new shape: `crates/unarr-core/src/metadata/` (Skyhook, "
-                  "the Servarr services), `crates/unarr-core/src/movies/metadata.rs` (`api.radarr.video`).",
+                  "the Servarr services), `crates/unarr-core/src/movies/metadata.rs` (`api.radarr.video`), "
+                  "`crates/unarr-core/src/music/metadata.rs` (`api.lidarr.audio`).",
                   "- Record the answers again as `tests/fixtures/metadata/README.md` says (remove the file, "
-                  "then `RECORD_METADATA=1 make golden` or `make golden-radarr`), and follow what changes in the "
+                  "then `RECORD_METADATA=1 make golden`, `make golden-radarr` or `make golden-lidarr-library`), "
+                  "and follow what changes in the "
                   "goldens.",
                   "- The check runs again every day and does not open a second issue while this one is open: "
                   "close it once the fixtures are recorded again."]
@@ -480,7 +525,7 @@ def main(argv: list[str] | None = None) -> None:
         requests, skipped = plan()
         agents = {app: user_agent(app) for app in APP_NAMES}
         for r in requests:
-            print(f"{r.status} {r.url}  [{agents[r.app]}]")
+            print(f"{r.status} {r.url}" + (f" POST {r.body.decode()}" if r.body is not None else "") + f"  [{agents[r.app]}]")
         for fixture, why in skipped:
             print(f"skipped {fixture}: {why}")
         return

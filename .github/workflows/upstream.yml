@@ -1,6 +1,7 @@
-# Follow the Sonarr, Radarr and Prowlarr releases, up to the draft PR (issue
-# #9; upstream/README.md, "The workflow: up to the draft PR"), and Prowlarr's
-# indexer definitions (phase 5, decision 6C; "Prowlarr's definitions").
+# Follow the Sonarr, Radarr, Prowlarr and Lidarr releases, up to the draft
+# PR (issue #9; upstream/README.md, "The workflow: up to the draft PR";
+# Lidarr from issue #13), and Prowlarr's indexer definitions (phase 5,
+# decision 6C; "Prowlarr's definitions").
 #
 # Every Monday, and on request, per personality, one chain of jobs:
 #
@@ -36,7 +37,7 @@
 #                               changes go on prowlarr/definitions-<commit>, a
 #                               draft PR; one open at a time. No loop: no port
 #
-# What decides is in scripts/upstream-workflow.py, through Make. The three
+# What decides is in scripts/upstream-workflow.py, through Make. The
 # chains are the same steps (YAML anchors): an error in one does not stop
 # the others. Upstream text is data: no expression of it reaches a `run:`.
 name: upstream
@@ -50,7 +51,7 @@ on:
       app:
         description: The personality
         type: choice
-        options: [radarr, sonarr, prowlarr]
+        options: [radarr, sonarr, prowlarr, lidarr]
         required: true
       target:
         description: "The release to go to, X.Y.Z.BUILD (empty: the rule of issue #9)"
@@ -155,7 +156,7 @@ jobs:
           name: fetched-${{ env.APP }}
           path: ${{ runner.temp }}/fetched
       # The FreeSpace rule of the goldens wants room on / (as in ci.yml);
-      # /movies, /tv and /downloads with the fixture scripts' marker.
+      # /movies, /tv, /music and /downloads with the fixture scripts' marker.
       # Everything that needs root comes first.
       - name: The tree, a user of its own, and its folders
         run: |
@@ -164,8 +165,8 @@ jobs:
           sudo mkdir -p /srv/unarr/.cache/bump
           sudo tar -xzf "$RUNNER_TEMP/fetched/source.tar.gz" -C /srv/unarr
           sudo cp -a "$RUNNER_TEMP/fetched/fetched" "/srv/unarr/.cache/bump/$APP"
-          for d in /movies /tv /downloads; do sudo mkdir -p "$d"; sudo touch "$d/.unarr-fixture"; done
-          sudo chown -R unarr-recorder: /srv/unarr /movies /tv /downloads
+          for d in /movies /tv /music /downloads; do sudo mkdir -p "$d"; sudo touch "$d/.unarr-fixture"; done
+          sudo chown -R unarr-recorder: /srv/unarr /movies /tv /music /downloads
       - name: The new original records, with no network
         working-directory: /srv/unarr
         run: sudo scripts/run-unprivileged.sh unarr-recorder make bump-"$APP" STEPS=record
@@ -201,7 +202,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions: {}
-    env: { APP: radarr, OTHERS: ui-sonarr ui-prowlarr prowlarr-definitions }
+    env: { APP: radarr, OTHERS: ui-sonarr ui-prowlarr ui-lidarr prowlarr-definitions }
     steps: &test-steps
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -384,7 +385,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions: {}
-    env: { APP: sonarr, OTHERS: ui-radarr ui-prowlarr prowlarr-definitions }
+    env: { APP: sonarr, OTHERS: ui-radarr ui-prowlarr ui-lidarr prowlarr-definitions }
     steps: *test-steps
 
   publish-sonarr:
@@ -459,7 +460,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions: {}
-    env: { APP: prowlarr, OTHERS: ui-sonarr ui-radarr prowlarr-definitions }
+    env: { APP: prowlarr, OTHERS: ui-sonarr ui-radarr ui-lidarr prowlarr-definitions }
     steps: *test-steps
 
   publish-prowlarr:
@@ -489,6 +490,81 @@ jobs:
     uses: ./.github/workflows/upstream-loop.yml
     with:
       pr: ${{ fromJSON(needs.publish-prowlarr.outputs.pr) }}
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+  plan-lidarr:
+    name: plan (lidarr)
+    if: github.event_name == 'schedule' || inputs.app == 'lidarr'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions: { contents: read, pull-requests: read }
+    env: { APP: lidarr }
+    outputs:
+      action: ${{ steps.plan.outputs.action }}
+      target: ${{ steps.plan.outputs.target }}
+      jump: ${{ steps.plan.outputs.jump }}
+      pr: ${{ steps.plan.outputs.pr }}
+    steps: *plan-steps
+
+  announce-lidarr:
+    name: announce a major (lidarr)
+    needs: plan-lidarr
+    if: needs.plan-lidarr.outputs.action == 'announce'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { issues: write }
+    concurrency: { group: upstream-announce-lidarr, cancel-in-progress: false }
+    env: { APP: lidarr }
+    steps: *announce-steps
+
+  record-lidarr:
+    name: record (lidarr)
+    needs: plan-lidarr
+    if: needs.plan-lidarr.outputs.action == 'bump'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions: {}
+    env: { APP: lidarr }
+    steps: *record-steps
+
+  test-lidarr:
+    name: test (lidarr)
+    needs: [plan-lidarr, record-lidarr]
+    if: needs.record-lidarr.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions: {}
+    env: { APP: lidarr, OTHERS: ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions }
+    steps: *test-steps
+
+  publish-lidarr:
+    name: bump and draft PR (lidarr)
+    needs: [plan-lidarr, record-lidarr, test-lidarr]
+    if: needs.test-lidarr.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: { contents: write, pull-requests: read }
+    concurrency: { group: upstream-publish-lidarr, cancel-in-progress: false }
+    env: { APP: lidarr }
+    outputs:
+      pr: ${{ steps.pr.outputs.pr }}
+      branch: ${{ steps.pr.outputs.branch }}
+      app: ${{ steps.pr.outputs.app }}
+      target: ${{ steps.pr.outputs.target }}
+      jump: ${{ steps.pr.outputs.jump }}
+      url: ${{ steps.pr.outputs.url }}
+      opened: ${{ steps.pr.outputs.opened }}
+    steps: *publish-steps
+
+  loop-lidarr:
+    name: the port's agent and the checks (lidarr)
+    needs: publish-lidarr
+    if: needs.publish-lidarr.outputs.opened == 'true'
+    permissions: { contents: write, pull-requests: write, issues: write }
+    uses: ./.github/workflows/upstream-loop.yml
+    with:
+      pr: ${{ fromJSON(needs.publish-lidarr.outputs.pr) }}
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
@@ -595,7 +671,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions: {}
-    env: { APP: prowlarr-definitions, OTHERS: ui-sonarr ui-radarr ui-prowlarr }
+    env: { APP: prowlarr-definitions, OTHERS: ui-sonarr ui-radarr ui-prowlarr ui-lidarr }
     steps: *test-steps
 
   publish-prowlarr-definitions:

@@ -4,7 +4,7 @@ name: upstream-loop
 # draft PR (issue #9; upstream/README.md, "The loop: the agent and the
 # checks"). Called by the weekly workflow on the draft PR it opened, and
 # started on request with a PR's number to go on where a run stopped. One
-# loop serves every personality, Prowlarr's included: the personality is
+# loop serves every personality, Prowlarr's and Lidarr's included: the personality is
 # the PR's branch's (<app>/upstream-<version>), read by main's scripts.
 #
 #   ready     a port's draft, ANTHROPIC_API_KEY set, main protected from
