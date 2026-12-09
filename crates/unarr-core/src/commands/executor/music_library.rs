@@ -190,11 +190,10 @@ impl Runtime {
             .to_ascii_lowercase();
         let (should_rescan, filter, folders) = if is_new {
             (true, "matched", Some(paths))
-        } else if rescan_after == "never" {
-            (false, "matched", None)
-        } else if rescan_after == "aftermanual" && !manual {
-            (false, "matched", None)
-        } else if !updated && !manual {
+        } else if rescan_after == "never"
+            || (rescan_after == "aftermanual" && !manual)
+            || (!updated && !manual)
+        {
             (false, "matched", None)
         } else if !updated {
             (true, "known", None)

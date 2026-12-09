@@ -128,6 +128,7 @@ pub fn new_artist_path(conn: &Connection, root: &str, metadata: &RemoteMetadata)
 
 /// `AlbumService.AddAlbum`'s row: an album added by hand (`AddType`
 /// manual) under an artist's metadata, its releases left to the refresh.
+#[allow(clippy::too_many_arguments)]
 pub fn insert_album(
     conn: &Connection,
     album: &RemoteAlbum,
@@ -234,7 +235,8 @@ pub fn set_album_monitored_status(
     let today = crate::time::format_utc_precise(now);
     let released = |d: &Option<String>| d.as_deref().is_some_and(|d| d <= today.as_str());
     let mut state: Vec<(i64, Option<bool>)> = albums.iter().map(|a| (a.0, None)).collect();
-    let mut set = |pred: &dyn Fn(&(i64, String, Option<String>, bool)) -> bool, value: bool| {
+    type Row = (i64, String, Option<String>, bool);
+    let mut set = |pred: &dyn Fn(&Row) -> bool, value: bool| {
         for (i, a) in albums.iter().enumerate() {
             if pred(a) {
                 state[i].1 = Some(value);
@@ -245,7 +247,7 @@ pub fn set_album_monitored_status(
         set(&|a| albums_to_monitor.contains(&a.1), true);
         set(&|a| !albums_to_monitor.contains(&a.1), false);
     } else {
-        let without_files = |a: &(i64, String, Option<String>, bool)| !a.3 && released(&a.2);
+        let without_files = |a: &Row| !a.3 && released(&a.2);
         match monitor {
             "all" => set(&|_| true, true),
             "future" => {
