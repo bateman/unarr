@@ -1,6 +1,7 @@
 //! TagLib's `Flac.File` and `Flac.StreamHeader`.
 
 use super::mpeg::read_outer;
+use super::source::Source;
 use super::xiph::Comment;
 use super::{corrupt, ticks_from_seconds, total_seconds, Codec, ReadFile, TagResult, TagTypes};
 
@@ -45,28 +46,39 @@ impl StreamHeader {
 
 /// `Flac.File`: the tags around the stream (ID3v2 before `fLaC`, ID3v1 or
 /// APE after), the metadata blocks, the stream header.
-pub fn read(data: &[u8]) -> TagResult<ReadFile> {
-    let outer = read_outer(data)?;
+pub fn read(src: &mut Source) -> TagResult<ReadFile> {
+    let outer = read_outer(src)?;
+    // `ReadBlocks`: `fLaC` is looked for from the start, a window at a time.
+    const WINDOW: usize = 64 * 1024;
     let mut pos = outer.start;
-    // `ReadBlocks`: `fLaC` is looked for from the start.
-    let Some(found) = data[pos..].windows(4).position(|w| w == b"fLaC") else {
-        return corrupt("FLAC stream not found at starting position.");
-    };
-    pos += found + 4;
+    loop {
+        let chunk = src.read(pos, WINDOW + 3)?;
+        if let Some(found) = chunk.windows(4).position(|w| w == b"fLaC") {
+            pos += found + 4;
+            break;
+        }
+        if chunk.len() < WINDOW + 3 {
+            return corrupt("FLAC stream not found at starting position.");
+        }
+        pos += WINDOW;
+    }
     let mut stream_info: Option<Vec<u8>> = None;
     let mut first = true;
     let mut comment: Option<Comment> = None;
     let mut pictures = Vec::new();
     loop {
-        let Some(h) = data.get(pos..pos + 4) else {
+        let h = src.read(pos, 4)?;
+        if h.len() < 4 {
             return corrupt("Block header could not be read.");
-        };
+        }
         let last = h[0] & 0x80 != 0;
         let ty = h[0] & 0x7f;
         let len = u32::from_be_bytes([0, h[1], h[2], h[3]]) as usize;
-        let Some(body) = data.get(pos + 4..pos + 4 + len) else {
+        let body = src.read(pos + 4, len)?;
+        if body.len() < len {
             return corrupt("Block data could not be read.");
-        };
+        }
+        let body = &body[..];
         if first && ty != 0 {
             return corrupt("FLAC stream does not begin with StreamInfo.");
         }

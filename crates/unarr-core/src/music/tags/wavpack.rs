@@ -8,11 +8,12 @@ const SAMPLE_RATES: [u32; 15] = [
     6000, 8000, 9600, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000, 192000,
 ];
 
-pub fn read(data: &[u8]) -> TagResult<ReadFile> {
-    let outer = read_outer(data)?;
-    let Some(h) = data.get(outer.start..outer.start + 32) else {
+pub fn read(src: &mut super::source::Source) -> TagResult<ReadFile> {
+    let outer = read_outer(src)?;
+    let h = src.read(outer.start, 32)?;
+    if h.len() < 32 {
         return corrupt("Insufficient data in stream header");
-    };
+    }
     if &h[..4] != b"wvpk" {
         return corrupt("Data does not begin with identifier.");
     }

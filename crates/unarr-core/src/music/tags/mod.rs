@@ -15,6 +15,7 @@ pub mod id3v1;
 pub mod id3v2;
 pub mod mp4;
 pub mod mpeg;
+pub mod source;
 pub mod wavpack;
 pub mod xiph;
 
@@ -273,13 +274,26 @@ pub fn read_container(path: &Path) -> TagResult<ReadFile> {
         .and_then(|e| e.to_str())
         .unwrap_or("")
         .to_ascii_lowercase();
-    let data = std::fs::read(path)?;
-    match ext.as_str() {
-        "mp3" | "mp2" | "mp1" => mpeg::read(&data),
-        "flac" => flac::read(&data),
-        "wma" | "asf" | "wmv" => asf::read(&data),
-        "wv" => wavpack::read(&data),
-        "m4a" | "m4b" | "m4p" | "mp4" | "m4v" => mp4::read(&data),
+    let reader: fn(&mut source::Source) -> TagResult<ReadFile> = match ext.as_str() {
+        "mp3" | "mp2" | "mp1" => mpeg::read,
+        "flac" => flac::read,
+        "wma" | "asf" | "wmv" => asf::read,
+        "wv" => wavpack::read,
+        "m4a" | "m4b" | "m4p" | "mp4" | "m4v" => mp4::read,
+        other => return Err(TagError::Unsupported(format!(".{other}"))),
+    };
+    reader(&mut source::Source::open(std::fs::File::open(path)?)?)
+}
+
+/// The reader of a format, on bytes in memory (the tests).
+pub fn read_bytes(extension: &str, data: Vec<u8>) -> TagResult<ReadFile> {
+    let mut src = source::Source::Memory(data);
+    match extension {
+        "mp3" => mpeg::read(&mut src),
+        "flac" => flac::read(&mut src),
+        "wma" => asf::read(&mut src),
+        "wv" => wavpack::read(&mut src),
+        "m4a" => mp4::read(&mut src),
         other => Err(TagError::Unsupported(format!(".{other}"))),
     }
 }
@@ -322,7 +336,9 @@ fn estimate_bitrate(size: u64, duration: Ticks) -> i32 {
     // `(int)` of a double: truncation, and .NET 8 saturates (an infinity or
     // NaN of a zero duration gives int.MinValue on x64; the original logs it
     // and goes on). Out of range values saturate here.
-    if v.is_nan() {
+    // .NET on x64 gives int.MinValue for any value out of range, an
+    // infinity or NaN among them.
+    if !v.is_finite() || v >= 2147483648.0 || v < -2147483648.0 {
         return i32::MIN;
     }
     v as i32

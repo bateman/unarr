@@ -88,3 +88,99 @@ fn clips_read_as_the_original_reads_them() {
     }
     assert_eq!(compared, 15);
 }
+
+/// A reader run on its own thread: it must answer, Ok or Err, within a
+/// few seconds and without a panic.
+fn answers(extension: &'static str, data: Vec<u8>) {
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let ok = std::panic::catch_unwind(|| read_bytes(extension, data).is_ok()).is_ok();
+        let _ = tx.send(ok);
+    });
+    match rx.recv_timeout(std::time::Duration::from_secs(5)) {
+        Ok(true) => {}
+        Ok(false) => panic!("the {extension} reader panicked"),
+        Err(_) => panic!("the {extension} reader did not answer"),
+    }
+}
+
+#[test]
+fn crafted_files_are_refused_without_hanging_or_panicking() {
+    // An APE tag of size 0 after a 32-byte ID3v2 tag.
+    let mut ape = b"ID3\x04\x00\x00\x00\x00\x00\x16".to_vec();
+    ape.extend([0u8; 22]);
+    ape.extend(b"APETAGEX");
+    ape.extend([0u8; 24]);
+    ape.extend([0u8; 64]);
+    answers("mp3", ape);
+    // An MP4 box whose 64-bit size wraps.
+    let mut mp4 = 1u32.to_be_bytes().to_vec();
+    mp4.extend(b"moov");
+    mp4.extend(u64::MAX.to_be_bytes());
+    mp4.extend([0u8; 32]);
+    answers("m4a", mp4);
+    // An ASF header with four billion children, the first of a size that
+    // wraps.
+    let mut asf = vec![
+        0x30, 0x26, 0xB2, 0x75, 0x8E, 0x66, 0xCF, 0x11, 0xA6, 0xD9, 0x00, 0xAA, 0x00, 0x62, 0xCE, 0x6C,
+    ];
+    asf.extend(200u64.to_le_bytes());
+    asf.extend(u32::MAX.to_le_bytes());
+    asf.extend([0u8; 2]);
+    asf.extend([0x11u8; 16]);
+    asf.extend(u64::MAX.to_le_bytes());
+    asf.extend([0u8; 150]);
+    answers("wma", asf);
+    // ID3v2 versions 2.0 and 2.1, which do not exist.
+    for major in [0u8, 1] {
+        let mut id3 = vec![b'I', b'D', b'3', major, 0, 0, 0, 0, 0, 0x20];
+        id3.extend(b"TIT2");
+        id3.extend([0u8; 60]);
+        answers("mp3", id3);
+    }
+    // A Vorbis comment of 200,000 keys.
+    let mut flac = b"fLaC".to_vec();
+    flac.push(0);
+    flac.extend([0, 0, 34]);
+    flac.extend([0u8; 10]);
+    flac.extend([0x0a, 0xc4, 0x40, 0xf0]);
+    flac.extend([0u8; 20]);
+    let mut comment = 0u32.to_le_bytes().to_vec();
+    let n = 200_000u32;
+    comment.extend(n.to_le_bytes());
+    for i in 0..n {
+        let entry = format!("K{i}=v");
+        comment.extend((entry.len() as u32).to_le_bytes());
+        comment.extend(entry.as_bytes());
+    }
+    flac.push(0x84);
+    flac.extend(&(comment.len() as u32).to_be_bytes()[1..]);
+    flac.extend(comment);
+    flac.extend([0u8; 64]);
+    answers("flac", flac);
+}
+
+#[test]
+fn every_clip_cut_short_is_read_or_refused() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/music/formats");
+    for entry in std::fs::read_dir(root).unwrap() {
+        let path = entry.unwrap().path();
+        let ext: &'static str = match path.extension().and_then(|e| e.to_str()) {
+            Some("mp3") => "mp3",
+            Some("flac") => "flac",
+            Some("wma") => "wma",
+            Some("wv") => "wv",
+            Some("m4a") => "m4a",
+            _ => continue,
+        };
+        let data = std::fs::read(&path).unwrap();
+        for cut in (0..data.len()).step_by(97) {
+            let piece = data[..cut].to_vec();
+            assert!(
+                std::panic::catch_unwind(|| read_bytes(ext, piece).is_ok()).is_ok(),
+                "{} cut at {cut}",
+                path.display()
+            );
+        }
+    }
+}

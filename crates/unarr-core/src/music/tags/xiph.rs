@@ -7,6 +7,8 @@ use super::{try_parse_date, Extras, TagFields};
 #[derive(Debug, Clone, Default)]
 pub struct Comment {
     fields: Vec<(String, Vec<String>)>,
+    /// The position of each key in `fields`: a million entries stay linear.
+    index: std::collections::HashMap<String, usize>,
 }
 
 impl Comment {
@@ -32,9 +34,12 @@ impl Comment {
             let Some(eq) = entry.find('=') else { continue };
             let key = entry[..eq].to_uppercase();
             let value = entry[eq + 1..].to_string();
-            match c.fields.iter_mut().find(|(k, _)| *k == key) {
-                Some((_, v)) => v.push(value),
-                None => c.fields.push((key, vec![value])),
+            match c.index.get(&key) {
+                Some(i) => c.fields[*i].1.push(value),
+                None => {
+                    c.index.insert(key.clone(), c.fields.len());
+                    c.fields.push((key, vec![value]));
+                }
             }
         }
         c
@@ -42,11 +47,9 @@ impl Comment {
 
     /// `GetField`.
     pub fn field(&self, key: &str) -> Vec<String> {
-        let key = key.to_uppercase();
-        self.fields
-            .iter()
-            .find(|(k, _)| *k == key)
-            .map(|(_, v)| v.clone())
+        self.index
+            .get(&key.to_uppercase())
+            .map(|i| self.fields[*i].1.clone())
             .unwrap_or_default()
     }
 

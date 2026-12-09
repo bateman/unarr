@@ -30,7 +30,7 @@ fn boxes(data: &[u8]) -> Vec<BoxRef<'_>> {
             }
             n => (8, n),
         };
-        if size < header || p + size > data.len() {
+        if size < header || size > data.len() - p {
             break;
         }
         out.push(BoxRef {
@@ -287,9 +287,42 @@ fn esds_bitrate(esds: &[u8]) -> Option<u32> {
     None
 }
 
-pub fn read(data: &[u8]) -> TagResult<ReadFile> {
-    let Some(moov) = child(data, b"moov") else {
+/// The `moov` box, found by its header among the top-level boxes, read
+/// whole: the media data is never read.
+fn read_moov(src: &mut super::source::Source) -> TagResult<Option<Vec<u8>>> {
+    let len = src.len();
+    let mut p = 0usize;
+    while len - p >= 8 {
+        let h = src.read(p, 16)?;
+        let size32 = u32::from_be_bytes([h[0], h[1], h[2], h[3]]) as usize;
+        let (header, size) = match size32 {
+            0 => (8, len - p),
+            1 if h.len() >= 16 => (
+                16,
+                usize::try_from(u64::from_be_bytes(h[8..16].try_into().unwrap_or([0; 8])))
+                    .unwrap_or(usize::MAX),
+            ),
+            1 => return Ok(None),
+            n => (8, n),
+        };
+        if size < header || size > len - p {
+            return Ok(None);
+        }
+        if &h[4..8] == b"moov" {
+            return Ok(Some(src.read(p + header, size - header)?));
+        }
+        p += size;
+    }
+    Ok(None)
+}
+
+pub fn read(src: &mut super::source::Source) -> TagResult<ReadFile> {
+    let Some(moov_body) = read_moov(src)? else {
         return corrupt("mvhd box not found.");
+    };
+    let moov = BoxRef {
+        kind: *b"moov",
+        body: &moov_body,
     };
     let mut on_disk = TagTypes::default();
     let ilst = child(moov.body, b"udta")

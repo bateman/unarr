@@ -476,7 +476,7 @@ were settled by the maintainer on 8 December 2026.
 - **The pin**: 3.1.6.5079, the latest stable and what the NAS runs.
 - **The branch flavor** `lidarr`, already in `CLAUDE.md`. Branches:
   `lidarr/phase-6a-readonly`, `lidarr/phase-6b-acquisition`,
-  `lidarr/phase-6c-import-identify`, `lidarr/phase-6d-library`.
+  `lidarr/phase-6c-import-identification`, `lidarr/phase-6d-library`.
 
 ### 1. How far identification goes
 

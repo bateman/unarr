@@ -261,7 +261,19 @@ fn picture_size(b: &[u8]) -> Option<usize> {
 }
 
 /// `Asf.File`.
-pub fn read(data: &[u8]) -> TagResult<ReadFile> {
+pub fn read(src: &mut super::source::Source) -> TagResult<ReadFile> {
+    // The header object alone: its size is in its first 24 bytes.
+    let head = src.read(0, 24)?;
+    if head.len() < 24 {
+        return corrupt("File does not start with AsfHeaderObject.");
+    }
+    let size = u64::from_le_bytes(head[16..24].try_into().unwrap_or([0; 8]));
+    let size = usize::try_from(size).unwrap_or(usize::MAX).min(src.len());
+    parse(&src.read(0, size)?)
+}
+
+/// The header object's children.
+fn parse(data: &[u8]) -> TagResult<ReadFile> {
     let mut r = Reader { d: data, p: 0 };
     if r.take(16)? != HEADER {
         return corrupt("File does not start with AsfHeaderObject.");
@@ -280,7 +292,9 @@ pub fn read(data: &[u8]) -> TagResult<ReadFile> {
         if size < 24 {
             return corrupt("Object size too small.");
         }
-        let end = start + size;
+        let Some(end) = start.checked_add(size).filter(|e| *e <= data.len()) else {
+            return corrupt("Object size reaches past the header.");
+        };
         if id == FILE_PROPERTIES {
             r.take(16 + 8 + 8 + 8)?;
             let play = r.qword()? as i64;

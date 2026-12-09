@@ -239,12 +239,11 @@ fn identify_release(
                     new_candidates.push(c);
                 }
             }
-            let new_files: Vec<super::model::ExistingFile> = distinct_files(&new_candidates)
-                .into_iter()
-                .filter(|f| !all_local.iter().any(|t| t.path == f.path))
-                .collect();
+            // The original adds the new candidates' library files with
+            // `ExceptBy(..., allLocalTracks, ...)` after `AddRange`: the
+            // extension is lazy, and by then every candidate is among those
+            // excepted, so no file is added. Their files are not scored.
             candidates.extend(new_candidates);
-            all_local.extend(to_local_tracks(sources, &new_files, local));
         }
         sources.fingerprints.lookup(&mut all_local, 0.5);
         best_release(local, &candidates, &all_local);

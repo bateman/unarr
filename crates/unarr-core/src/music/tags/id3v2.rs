@@ -28,6 +28,11 @@ impl Header {
             return corrupt("Provided data does not start with the file identifier");
         }
         let major = data[3];
+        // Version 2.0 and 2.1 do not exist; frame headers of a size TagLib
+        // does not know are refused here, as `FrameHeader` refuses them.
+        if major < 2 {
+            return corrupt("Unsupported tag version.");
+        }
         if major > 4 {
             return corrupt("ID3v2 versions newer than ID3v2.4 are not supported.");
         }

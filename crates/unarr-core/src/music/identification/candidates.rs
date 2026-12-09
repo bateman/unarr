@@ -322,8 +322,7 @@ pub fn remote_candidates(remote: &dyn RemoteAlbums, local: &LocalAlbumRelease) -
             album_ids.push(t.file_track_info.album_mbid.clone());
         }
     }
-    let mut ids = recording_ids(local);
-    ids.dedup();
+    let ids = recording_ids(local);
     let found = if album_ids.len() == 1 && album_ids[0].as_deref().is_some_and(|i| !i.trim().is_empty()) {
         remote.search_by_mbid(album_ids[0].as_deref().unwrap_or_default())
     } else if !ids.is_empty() {

@@ -2,6 +2,7 @@
 //! stream) and `Mpeg.AudioFile` with its `AudioHeader`, `XingHeader` and
 //! `VBRIHeader`: MP3's tags and properties.
 
+use super::source::Source;
 use super::{
     ape, corrupt, id3v1, id3v2, ticks_from_seconds, total_seconds, Codec, Extras, ReadFile, TagFields,
     TagResult, TagTypes, Ticks,
@@ -64,77 +65,71 @@ const START_READ: usize = 32;
 const END_READ: usize = 128;
 
 /// `StartTag.Read` then `EndTag.Read`.
-pub fn read_outer(data: &[u8]) -> TagResult<Outer> {
+pub fn read_outer(src: &mut Source) -> TagResult<Outer> {
+    let len = src.len();
     let mut out = Outer::default();
     // Start: ID3v2 or APE tags, one after the other.
     let mut start = 0usize;
     loop {
-        let block = &data[start.min(data.len())..(start + START_READ).min(data.len())];
+        let block = src.read(start, START_READ)?;
         if block.starts_with(ape::IDENTIFIER) {
-            match ape::Footer::parse(block) {
-                Ok(footer) => {
-                    // An APE tag at the start begins with its header.
-                    let size = footer.complete_size();
-                    let tag_end = start + size;
-                    if tag_end > data.len() || tag_end < ape::FOOTER_SIZE {
-                        break;
-                    }
-                    out.tags.push(OuterTag::Ape(ape::Tag::parse_at_footer(
-                        data,
-                        tag_end - ape::FOOTER_SIZE,
-                    )?));
-                    start = tag_end;
-                    continue;
-                }
-                Err(_) => break,
+            // An APE tag at the start begins with its header; one of no
+            // size, or reaching past the file, ends the start tags.
+            let Ok(footer) = ape::Footer::parse(&block) else {
+                break;
+            };
+            let size = footer.complete_size();
+            if size < ape::FOOTER_SIZE || size > len - start {
+                break;
             }
+            let tag = src.read(start, size)?;
+            out.tags.push(OuterTag::Ape(ape::Tag::parse_at_footer(
+                &tag,
+                size - ape::FOOTER_SIZE,
+            )?));
+            start += size;
+            continue;
         }
         if block.starts_with(b"ID3") {
-            match id3v2::Header::parse(block) {
-                Ok(header) => {
-                    let size = header.complete_size();
-                    let tag = id3v2::Tag::parse(&data[start..])?;
-                    out.tags.push(OuterTag::Id3v2(tag));
-                    start += size;
-                    continue;
-                }
-                Err(_) => break,
-            }
+            let Ok(header) = id3v2::Header::parse(&block) else {
+                break;
+            };
+            let size = header.complete_size();
+            let tag = id3v2::Tag::parse(&src.read(start, size)?)?;
+            out.tags.push(OuterTag::Id3v2(tag));
+            start = start.saturating_add(size);
+            continue;
         }
         break;
     }
-    out.start = start.min(data.len());
+    out.start = start.min(len);
     for t in &out.tags {
         out.on_disk.insert(t.kind());
     }
-    if out.start == data.len() {
-        out.end = data.len();
+    if out.start == len {
+        out.end = len;
         return Ok(out);
     }
     // End: APE, ID3v2 with a footer, ID3v1, read backwards.
-    let mut end = data.len();
+    let mut end = len;
     let mut end_tags = Vec::new();
-    loop {
-        if end < END_READ {
-            break;
-        }
-        let block = &data[end - END_READ..end];
+    while end >= END_READ && end > out.start {
+        let block = src.read(end - END_READ, END_READ)?;
         let ape_at = END_READ - ape::FOOTER_SIZE;
         if &block[ape_at..ape_at + 8] == ape::IDENTIFIER {
             let Ok(footer) = ape::Footer::parse(&block[ape_at..]) else {
                 break;
             };
-            if footer.complete_size() == 0 || footer.is_header() {
+            let size = footer.complete_size();
+            if size < ape::FOOTER_SIZE || footer.is_header() || size > end {
                 break;
             }
-            let Some(tag_start) = end.checked_sub(footer.complete_size()) else {
-                break;
-            };
-            match ape::Tag::parse_at_footer(data, end - ape::FOOTER_SIZE) {
+            let tag = src.read(end - size, size)?;
+            match ape::Tag::parse_at_footer(&tag, size - ape::FOOTER_SIZE) {
                 Ok(t) => end_tags.insert(0, OuterTag::Ape(t)),
                 Err(_) => break,
             }
-            end = tag_start;
+            end -= size;
             continue;
         }
         let id3_at = END_READ - 10;
@@ -146,18 +141,18 @@ pub fn read_outer(data: &[u8]) -> TagResult<Outer> {
                 break;
             };
             let size = h.complete_size();
-            let Some(tag_start) = end.checked_sub(size) else {
+            if size > end {
                 break;
-            };
-            match id3v2::Tag::parse(&data[tag_start..end]) {
+            }
+            match id3v2::Tag::parse(&src.read(end - size, size)?) {
                 Ok(t) => end_tags.insert(0, OuterTag::Id3v2(t)),
                 Err(_) => break,
             }
-            end = tag_start;
+            end -= size;
             continue;
         }
         if block.starts_with(b"TAG") {
-            end_tags.insert(0, OuterTag::Id3v1(Box::new(id3v1::parse(block))));
+            end_tags.insert(0, OuterTag::Id3v1(Box::new(id3v1::parse(&block))));
             end -= id3v1::SIZE;
             continue;
         }
@@ -373,9 +368,12 @@ impl AudioHeader {
 }
 
 /// `Mpeg.AudioFile`.
-pub fn read(data: &[u8]) -> TagResult<ReadFile> {
-    let outer = read_outer(data)?;
-    let Some(mut header) = AudioHeader::find(data, outer.start, 0x4000) else {
+pub fn read(src: &mut Source) -> TagResult<ReadFile> {
+    let outer = read_outer(src)?;
+    // `AudioHeader.Find(start, 0x4000)`, and the Xing or VBRI header after
+    // the last place one may begin.
+    let head = src.read(outer.start, 0x4000 + 64)?;
+    let Some(mut header) = AudioHeader::find(&head, 0, 0x4000) else {
         return corrupt("MPEG audio header not found.");
     };
     header.stream_length = (outer.end - outer.start) as i64;
