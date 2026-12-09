@@ -1,0 +1,13 @@
+{
+  "body": {
+    "id": 2,
+    "label": "hi-res"
+  },
+  "recordedAt": "2026-12-09T07:43:07Z",
+  "request": {
+    "body": "bodies/tag-update.json",
+    "method": "PUT",
+    "path": "/api/v1/tag/2"
+  },
+  "status": 202
+}

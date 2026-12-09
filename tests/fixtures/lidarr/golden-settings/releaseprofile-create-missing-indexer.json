@@ -1,0 +1,16 @@
+{
+  "body": [
+    {
+      "errorMessage": "Indexer does not exist",
+      "propertyName": "IndexerId",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:08Z",
+  "request": {
+    "body": "bodies/releaseprofile-create-missing-indexer.json",
+    "method": "POST",
+    "path": "/api/v1/releaseprofile"
+  },
+  "status": 400
+}

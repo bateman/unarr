@@ -1,0 +1,27 @@
+{
+  "body": {
+    "id": 1,
+    "name": "Monitored",
+    "removeTagsAutomatically": true,
+    "specifications": [
+      {
+        "fields": [],
+        "implementation": "MonitoredSpecification",
+        "implementationName": "Monitored",
+        "name": "monitored",
+        "negate": false,
+        "required": false
+      }
+    ],
+    "tags": [
+      2
+    ]
+  },
+  "recordedAt": "2026-12-09T07:43:09Z",
+  "request": {
+    "body": "bodies/autotagging-create.json",
+    "method": "POST",
+    "path": "/api/v1/autotagging"
+  },
+  "status": 201
+}

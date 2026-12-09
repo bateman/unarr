@@ -1,0 +1,15 @@
+{
+  "body": {
+    "host": "nzbget.invalid",
+    "id": 1,
+    "localPath": "/downloads/",
+    "remotePath": "/data/music/"
+  },
+  "recordedAt": "2026-12-09T07:43:08Z",
+  "request": {
+    "body": "bodies/remotepathmapping-create.json",
+    "method": "POST",
+    "path": "/api/v1/remotepathmapping"
+  },
+  "status": 201
+}

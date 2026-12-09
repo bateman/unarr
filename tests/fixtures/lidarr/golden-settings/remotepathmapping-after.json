@@ -1,0 +1,16 @@
+{
+  "body": [
+    {
+      "host": "qbit.invalid",
+      "id": 1,
+      "localPath": "/downloads/",
+      "remotePath": "/data/music2/"
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:08Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/remotepathmapping"
+  },
+  "status": 200
+}

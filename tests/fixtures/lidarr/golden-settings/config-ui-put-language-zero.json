@@ -1,0 +1,25 @@
+{
+  "body": [
+    {
+      "attemptedValue": 0,
+      "errorCode": "GreaterThanOrEqualValidator",
+      "errorMessage": "The UI Language value cannot be less than 1",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "comparisonProperty": "",
+        "comparisonValue": 1,
+        "propertyName": "UI Language",
+        "propertyValue": 0
+      },
+      "propertyName": "UILanguage",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:06Z",
+  "request": {
+    "body": "bodies/config-ui-put-language-zero.json",
+    "method": "PUT",
+    "path": "/api/v1/config/ui/1"
+  },
+  "status": 400
+}

@@ -1,0 +1,16 @@
+{
+  "body": {
+    "id": 1,
+    "maximumSize": 0,
+    "minimumAge": 0,
+    "retention": 0,
+    "rssSyncInterval": 110
+  },
+  "recordedAt": "2026-12-09T07:43:07Z",
+  "request": {
+    "body": "bodies/config-indexer-restore.json",
+    "method": "PUT",
+    "path": "/api/v1/config/indexer/1"
+  },
+  "status": 202
+}

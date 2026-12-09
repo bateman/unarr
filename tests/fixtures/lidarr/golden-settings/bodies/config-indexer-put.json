@@ -1,0 +1,7 @@
+{
+ "minimumAge": 30,
+ "maximumSize": 5000,
+ "retention": 1000,
+ "rssSyncInterval": 60,
+ "id": 1
+}

@@ -1,0 +1,67 @@
+{
+  "body": {
+    "configContract": "XbmcMetadataSettings",
+    "enable": false,
+    "fields": [
+      {
+        "advanced": false,
+        "helpText": "artist.nfo",
+        "isFloat": false,
+        "label": "Artist Metadata",
+        "name": "artistMetadata",
+        "order": 0,
+        "privacy": "normal",
+        "section": "metadata",
+        "type": "checkbox",
+        "value": true
+      },
+      {
+        "advanced": false,
+        "helpText": "album.nfo",
+        "isFloat": false,
+        "label": "Album Metadata",
+        "name": "albumMetadata",
+        "order": 1,
+        "privacy": "normal",
+        "section": "metadata",
+        "type": "checkbox",
+        "value": true
+      },
+      {
+        "advanced": false,
+        "isFloat": false,
+        "label": "Artist Images",
+        "name": "artistImages",
+        "order": 2,
+        "privacy": "normal",
+        "section": "image",
+        "type": "checkbox",
+        "value": true
+      },
+      {
+        "advanced": false,
+        "isFloat": false,
+        "label": "Album Images",
+        "name": "albumImages",
+        "order": 3,
+        "privacy": "normal",
+        "section": "image",
+        "type": "checkbox",
+        "value": true
+      }
+    ],
+    "id": 1,
+    "implementation": "XbmcMetadata",
+    "implementationName": "Kodi (XBMC) / Emby",
+    "infoLink": "https://wiki.servarr.com/lidarr/supported#xbmcmetadata",
+    "name": "Kodi (XBMC) / Emby",
+    "tags": []
+  },
+  "recordedAt": "2026-12-09T07:43:10Z",
+  "request": {
+    "body": "bodies/metadata-restore-kodi.json",
+    "method": "PUT",
+    "path": "/api/v1/metadata/1"
+  },
+  "status": 202
+}

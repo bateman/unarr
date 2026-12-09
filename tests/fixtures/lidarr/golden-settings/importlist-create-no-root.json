@@ -1,0 +1,24 @@
+{
+  "body": [
+    {
+      "attemptedValue": "",
+      "errorCode": "PathValidator",
+      "errorMessage": "Invalid Path: ''",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "path": "",
+        "propertyName": "Root Folder Path",
+        "propertyValue": ""
+      },
+      "propertyName": "RootFolderPath",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:10Z",
+  "request": {
+    "body": "bodies/importlist-create-no-root.json",
+    "method": "POST",
+    "path": "/api/v1/importlist?forceSave=true"
+  },
+  "status": 400
+}

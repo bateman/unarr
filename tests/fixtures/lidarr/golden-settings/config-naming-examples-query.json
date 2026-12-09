@@ -1,0 +1,13 @@
+{
+  "body": {
+    "artistFolderExample": "The Artist Name (US Rock Band)",
+    "multiDiscTrackExample": "CD 01/03 - Track Title (1)",
+    "singleTrackExample": "The Artist Name - The Album Title - 03 - Track Title (1)"
+  },
+  "recordedAt": "2026-12-09T07:43:07Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/config/naming/examples?renameTracks=true&replaceIllegalCharacters=true&colonReplacementFormat=4&standardTrackFormat=%7BArtist%20Name%7D%20-%20%7BAlbum%20Title%7D%20-%20%7Btrack%3A00%7D%20-%20%7BTrack%20Title%7D&multiDiscTrackFormat=%7BMedium%20Format%7D%20%7Bmedium%3A00%7D%2F%7Btrack%3A00%7D%20-%20%7BTrack%20Title%7D&artistFolderFormat=%7BArtist%20Name%7D%20%28%7BArtist%20Disambiguation%7D%29&id=1"
+  },
+  "status": 200
+}

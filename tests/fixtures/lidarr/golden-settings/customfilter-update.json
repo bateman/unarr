@@ -1,0 +1,21 @@
+{
+  "body": {
+    "filters": [
+      {
+        "key": "monitored",
+        "type": "equal",
+        "value": false
+      }
+    ],
+    "id": 1,
+    "label": "Unmonitored",
+    "type": "artistIndex"
+  },
+  "recordedAt": "2026-12-09T07:43:08Z",
+  "request": {
+    "body": "bodies/customfilter-update.json",
+    "method": "PUT",
+    "path": "/api/v1/customfilter/1"
+  },
+  "status": 202
+}

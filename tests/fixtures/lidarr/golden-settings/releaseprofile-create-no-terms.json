@@ -1,0 +1,16 @@
+{
+  "body": [
+    {
+      "errorMessage": "Either 'Must contain' or 'Must not contain' is required",
+      "propertyName": "",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:08Z",
+  "request": {
+    "body": "bodies/releaseprofile-create-no-terms.json",
+    "method": "POST",
+    "path": "/api/v1/releaseprofile"
+  },
+  "status": 400
+}

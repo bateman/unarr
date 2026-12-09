@@ -1,0 +1,18 @@
+{
+  "body": [
+    {
+      "id": 2,
+      "label": "hi-res"
+    },
+    {
+      "id": 3,
+      "label": "vinyl"
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:07Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tag"
+  },
+  "status": 200
+}

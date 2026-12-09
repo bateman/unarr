@@ -1,0 +1,23 @@
+{
+  "body": [
+    {
+      "attemptedValue": "{Album Title}/{track:00}",
+      "errorCode": "ValidStandardTrackFormatValidator",
+      "errorMessage": "Must contain Track Title and Track numbers OR Original Title",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Standard Track Format",
+        "propertyValue": "{Album Title}/{track:00}"
+      },
+      "propertyName": "StandardTrackFormat",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:07Z",
+  "request": {
+    "body": "bodies/config-naming-put-no-track-title.json",
+    "method": "PUT",
+    "path": "/api/v1/config/naming/1"
+  },
+  "status": 400
+}

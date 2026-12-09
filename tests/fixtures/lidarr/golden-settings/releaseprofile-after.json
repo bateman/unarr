@@ -1,0 +1,23 @@
+{
+  "body": [
+    {
+      "enabled": false,
+      "id": 1,
+      "ignored": [
+        "MP3-128"
+      ],
+      "indexerId": 0,
+      "required": [
+        "FLAC",
+        "24bit"
+      ],
+      "tags": []
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:08Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/releaseprofile"
+  },
+  "status": 200
+}

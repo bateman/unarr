@@ -1564,6 +1564,8 @@ impl Runtime {
                 self.check_health(CheckSet::All).await;
                 return Ok(());
             }
+            // Decision 7 of phase 6: the lists are kept, never read.
+            CommandBody::ImportListSync { .. } => return Ok(()),
             CommandBody::ClearBlocklist
             | CommandBody::ClearLog
             | CommandBody::DeleteLogFiles

@@ -1,0 +1,16 @@
+{
+  "body": {
+    "autoRedownloadFailed": false,
+    "autoRedownloadFailedFromInteractiveSearch": false,
+    "downloadClientWorkingFolders": "_UNPACK_",
+    "enableCompletedDownloadHandling": false,
+    "id": 1
+  },
+  "recordedAt": "2026-12-09T07:43:07Z",
+  "request": {
+    "body": "bodies/config-downloadclient-put.json",
+    "method": "PUT",
+    "path": "/api/v1/config/downloadclient/1"
+  },
+  "status": 202
+}

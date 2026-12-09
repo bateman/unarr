@@ -1,0 +1,5 @@
+{
+ "host": "nzbget.invalid",
+ "remotePath": "/data/music/",
+ "localPath": "/downloads/"
+}

@@ -1,0 +1,38 @@
+{
+  "body": [
+    {
+      "attemptedValue": "/downloads/no-such-bin",
+      "errorCode": "FolderWritableValidator",
+      "errorMessage": "Folder '/downloads/no-such-bin' is not writable by user 'root'",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "path": "/downloads/no-such-bin",
+        "propertyName": "Recycle Bin",
+        "propertyValue": "/downloads/no-such-bin",
+        "user": "root"
+      },
+      "propertyName": "RecycleBin",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": "/downloads/no-such-bin",
+      "errorCode": "PathExistsValidator",
+      "errorMessage": "Path '/downloads/no-such-bin' does not exist",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "path": "/downloads/no-such-bin",
+        "propertyName": "Recycle Bin",
+        "propertyValue": "/downloads/no-such-bin"
+      },
+      "propertyName": "RecycleBin",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:07Z",
+  "request": {
+    "body": "bodies/config-mediamanagement-put-bin-missing.json",
+    "method": "PUT",
+    "path": "/api/v1/config/mediamanagement/1"
+  },
+  "status": 400
+}

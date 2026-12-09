@@ -1,0 +1,33 @@
+{
+  "body": {
+    "allowFingerprinting": "newFiles",
+    "autoUnmonitorPreviouslyDownloadedTracks": false,
+    "chmodFolder": "755",
+    "chownGroup": "",
+    "copyUsingHardlinks": true,
+    "createEmptyArtistFolders": false,
+    "deleteEmptyFolders": false,
+    "downloadPropersAndRepacks": "preferAndUpgrade",
+    "enableMediaInfo": true,
+    "extraFileExtensions": "srt",
+    "fileDate": "none",
+    "id": 1,
+    "importExtraFiles": false,
+    "minimumFreeSpaceWhenImporting": 100,
+    "recycleBin": "/downloads",
+    "recycleBinCleanupDays": 7,
+    "rescanAfterRefresh": "always",
+    "scriptImportPath": "",
+    "setPermissionsLinux": false,
+    "skipFreeSpaceCheckWhenImporting": false,
+    "useScriptImport": false,
+    "watchLibraryForChanges": true
+  },
+  "recordedAt": "2026-12-09T07:43:07Z",
+  "request": {
+    "body": "bodies/config-mediamanagement-put-bin.json",
+    "method": "PUT",
+    "path": "/api/v1/config/mediamanagement/1"
+  },
+  "status": 202
+}

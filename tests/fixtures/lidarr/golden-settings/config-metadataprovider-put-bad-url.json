@@ -1,0 +1,24 @@
+{
+  "body": [
+    {
+      "attemptedValue": "not a url",
+      "errorCode": "UrlValidator",
+      "errorMessage": "Invalid Url: 'not a url'",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Metadata Source",
+        "propertyValue": "not a url",
+        "url": "not a url"
+      },
+      "propertyName": "MetadataSource",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:07Z",
+  "request": {
+    "body": "bodies/config-metadataprovider-put-bad-url.json",
+    "method": "PUT",
+    "path": "/api/v1/config/metadataprovider/1"
+  },
+  "status": 400
+}

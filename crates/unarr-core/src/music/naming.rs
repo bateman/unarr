@@ -469,6 +469,151 @@ pub fn track_file_name(
     Ok(format!("{}{extension}", components.join("/")))
 }
 
+/// `GetArtistFolder`: the artist folder format with the artist's tokens,
+/// each component cleaned as a folder name.
+pub fn artist_folder(
+    name: &str,
+    genre: Option<&str>,
+    foreign_artist_id: &str,
+    disambiguation: Option<&str>,
+    naming: &NamingConfig,
+) -> String {
+    let clean = |t: &str| clean_file_name(t, naming);
+    let mut h = Handlers::new();
+    let n = name.to_string();
+    h.set("{Artist Name}", move |m: &TokenMatch| {
+        Some(truncate(&n, m.custom_format.as_deref()))
+    });
+    let n = name.to_string();
+    h.set("{Artist CleanName}", move |m: &TokenMatch| {
+        Some(truncate(&clean_title(&n), m.custom_format.as_deref()))
+    });
+    let n = name.to_string();
+    h.set("{Artist NameThe}", move |m: &TokenMatch| {
+        Some(truncate(&title_the(&n), m.custom_format.as_deref()))
+    });
+    let n = name.to_string();
+    h.set("{Artist CleanNameThe}", move |m: &TokenMatch| {
+        Some(truncate(&clean_title_the(&n), m.custom_format.as_deref()))
+    });
+    h.value("{Artist Genre}", genre.unwrap_or("").to_string());
+    h.value(
+        "{Artist NameFirstCharacter}",
+        title_first_character(&title_the(name)),
+    );
+    h.value("{Artist MbId}", foreign_artist_id.to_string());
+    if let Some(d) = disambiguation {
+        h.value("{Artist Disambiguation}", d.to_string());
+    }
+    let mut components = Vec::new();
+    for part in naming.artist_folder_format.split(['\\', '/']).filter(|p| !p.is_empty()) {
+        let mut component = replace_tokens_by(part, &h, &clean, false);
+        component = cleanup_re()
+            .replace_all(&component, |c: &fancy_regex::Captures<str>| {
+                c[0].chars().next().map(String::from).unwrap_or_default()
+            })
+            .into_owned();
+        component = component.trim_matches([' ', '.']).to_string();
+        component = reserved_device_re()
+            .replace_all(&component, |c: &fancy_regex::Captures<str>| c[0].replace('.', "_"))
+            .into_owned();
+        component = component.replace("{ellipsis}", "...");
+        if !component.trim().is_empty() {
+            components.push(component);
+        }
+    }
+    components.join("/")
+}
+
+/// What `config/naming/examples` answers (`FileNameSampleService` and
+/// `NamingConfigController.GetExamples`): the standard and multi-disc
+/// samples (`ValidateTrackFilename` of the pin refuses none), and the
+/// artist folder's, `None` when there is no folder format.
+pub struct NamingExamples {
+    pub single_track: Option<String>,
+    pub multi_disc_track: Option<String>,
+    pub artist_folder: Option<String>,
+}
+
+/// The samples of the pin's `FileNameSampleService`, released `today`.
+pub fn naming_examples(naming: &NamingConfig, today: chrono::NaiveDate) -> anyhow::Result<NamingExamples> {
+    let single = sample_track_name(naming, today, false)?;
+    let multi = sample_track_name(naming, today, true)?;
+    let artist_folder = (!naming.artist_folder_format.trim().is_empty()).then(|| {
+        artist_folder(
+            "The Artist Name",
+            Some("Pop"),
+            "db92a151-1ac2-438b-bc43-b82e149ddd50",
+            Some("US Rock Band"),
+            naming,
+        )
+    });
+    Ok(NamingExamples {
+        single_track: Some(single),
+        multi_disc_track: Some(multi),
+        artist_folder,
+    })
+}
+
+fn sample_track_name(naming: &NamingConfig, today: chrono::NaiveDate, multi: bool) -> anyhow::Result<String> {
+    if !naming.rename_tracks {
+        return Ok("Artist.Name.Album.Name.TrackNum.Track.Title.MP3256".into());
+    }
+    let mut conn = Connection::open_in_memory()?;
+    crate::db::migrate(&mut conn, crate::Personality::Lidarr)?;
+    let media = if multi {
+        serde_json::json!([
+            {"number": 1, "name": "First Years", "format": "CD"},
+            {"number": 2, "name": "Second Best", "format": "CD"}
+        ])
+    } else {
+        serde_json::json!([{"number": 1, "name": "First Years", "format": "CD"}])
+    };
+    conn.execute(
+        "INSERT INTO artist_metadata (id, foreign_artist_id, name, disambiguation, genres)
+         VALUES (1, 'db92a151-1ac2-438b-bc43-b82e149ddd50', 'The Artist Name', 'US Rock Band', '[\"Pop\"]')",
+        [],
+    )?;
+    conn.execute(
+        "INSERT INTO artists (id, artist_metadata_id, clean_name, path) VALUES (1, 1, 'theartistname', '/music/a')",
+        [],
+    )?;
+    conn.execute(
+        "INSERT INTO albums (id, foreign_album_id, artist_metadata_id, title, clean_title, album_type, release_date,
+                             disambiguation, genres)
+         VALUES (1, '082c6aff-a7cc-36e0-a960-35a578ecd937', 1, 'The Album Title', 'thealbumtitle', 'Album', ?1,
+                 'The Best Album', '[\"Rock\"]')",
+        [format!("{}T00:00:00Z", today.format("%Y-%m-%d"))],
+    )?;
+    conn.execute(
+        "INSERT INTO album_releases (id, foreign_release_id, album_id, title, status, media, monitored)
+         VALUES (1, 'r', 1, 'The Album Title', 'Official', ?1, 1)",
+        [media.to_string()],
+    )?;
+    conn.execute(
+        "INSERT INTO track_files (id, album_id, path, quality, scene_name, release_group, media_info, date_added, modified)
+         VALUES (1, 1, '/music/Artist.Name.Album.Name.TrackNum.Track.Title.MP3256.mp3', ?1,
+                 'Artist.Name.Album.Name.TrackNum.Track.Title.MP3256', 'RlsGrp', ?2, '2020-01-01', '2020-01-01')",
+        [
+            serde_json::json!({"quality": 3, "revision": {"version": 2, "real": 0, "isRepack": false}}).to_string(),
+            serde_json::json!({"audioFormat": "Flac Audio", "audioChannels": 2, "audioBitrate": 875,
+                               "audioBits": 24, "audioSampleRate": 44100})
+            .to_string(),
+        ],
+    )?;
+    conn.execute(
+        "INSERT INTO tracks (id, foreign_track_id, foreign_recording_id, album_release_id, artist_metadata_id,
+                             title, track_file_id, medium_number, absolute_track_number)
+         VALUES (1, 't', 't', 1, 1, 'Track Title (1)', 1, 1, 3)",
+        [],
+    )?;
+    crate::music::defaults::ensure(&conn)?;
+    let artist = store::get_artist(&conn, 1)?.ok_or_else(|| anyhow::anyhow!("the sample artist"))?;
+    let file = store::track_files_where(&conn, "WHERE f.id = ?1", [1])?.remove(0);
+    // `NamingFormatException` gives an empty sample.
+    Ok(track_file_name(&conn, naming, &artist, &file, "", MAX_FILE_PATH_LENGTH).unwrap_or_default())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

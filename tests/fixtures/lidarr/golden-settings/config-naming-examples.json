@@ -1,0 +1,13 @@
+{
+  "body": {
+    "artistFolderExample": "The Artist Name",
+    "multiDiscTrackExample": "Artist.Name.Album.Name.TrackNum.Track.Title.MP3256",
+    "singleTrackExample": "Artist.Name.Album.Name.TrackNum.Track.Title.MP3256"
+  },
+  "recordedAt": "2026-12-09T07:43:07Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/config/naming/examples"
+  },
+  "status": 200
+}

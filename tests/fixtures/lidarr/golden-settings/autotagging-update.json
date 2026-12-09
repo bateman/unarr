@@ -1,0 +1,40 @@
+{
+  "body": {
+    "id": 1,
+    "name": "Rock",
+    "removeTagsAutomatically": true,
+    "specifications": [
+      {
+        "fields": [
+          {
+            "advanced": false,
+            "isFloat": false,
+            "label": "Genre(s)",
+            "name": "value",
+            "order": 0,
+            "privacy": "normal",
+            "type": "tag",
+            "value": [
+              "Rock"
+            ]
+          }
+        ],
+        "implementation": "GenreSpecification",
+        "implementationName": "Genre",
+        "name": "genre",
+        "negate": false,
+        "required": false
+      }
+    ],
+    "tags": [
+      2
+    ]
+  },
+  "recordedAt": "2026-12-09T07:43:09Z",
+  "request": {
+    "body": "bodies/autotagging-update.json",
+    "method": "PUT",
+    "path": "/api/v1/autotagging/1"
+  },
+  "status": 202
+}

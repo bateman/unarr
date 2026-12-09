@@ -1,0 +1,11 @@
+{
+ "type": "artistIndex",
+ "label": "Monitored only",
+ "filters": [
+  {
+   "key": "monitored",
+   "value": true,
+   "type": "equal"
+  }
+ ]
+}

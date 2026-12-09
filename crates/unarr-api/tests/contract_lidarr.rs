@@ -647,6 +647,49 @@ async fn lidarr_rename_goldens_match() {
     .await;
 }
 
+/// How a settings golden compares.
+fn settings_mode(name: &str) -> Mode {
+    match name {
+        // An exception's description names its stack.
+        n if n.ends_with("-missing")
+            || n.ends_with("-used")
+            || n.ends_with("-relative")
+            || n.ends_with("-empty") && n.starts_with("rootfolder")
+            || n.ends_with("-duplicate")
+            || n.ends_with("-bad-regex") =>
+        {
+            Mode::Exact(&["description"])
+        }
+        // The disk's free space moves while the replay runs.
+        n if n.starts_with("rootfolder") => Mode::Exact(&["freeSpace", "totalSpace"]),
+        // `UpdateMany` leaves the five-second cache as it was: the
+        // original answers, and reads back, what was there before; Unarr
+        // answers with what it wrote.
+        "qualitydefinition-update-many" | "qualitydefinition-after" => {
+            Mode::Exact(&["minSize", "maxSize", "preferredSize"])
+        }
+        _ => Mode::Exact(&[]),
+    }
+}
+
+/// The providers `golden-settings/setup.sh` puts in the copy, of classes
+/// the original no longer has: the replay inserts them as the recording
+/// did, and the start removes them.
+const OBSOLETE_PROVIDERS: &str = "
+    INSERT INTO providers (kind, id, name, implementation, config_contract) VALUES
+        ('indexer', 901, 'Old Waffles', 'Waffles', 'WafflesSettings'),
+        ('indexer', 902, 'Old Omgwtfnzbs', 'Omgwtfnzbs', 'OmgwtfnzbsSettings'),
+        ('notification', 903, 'Old NMA', 'NotifyMyAndroid', 'NotifyMyAndroidSettings'),
+        ('metadata', 904, 'Old MediaBrowser', 'MediaBrowserMetadata', 'MediaBrowserMetadataSettings');
+";
+
+/// Milestone 6d's settings writes, recorded from the real Lidarr
+/// (`tests/fixtures/lidarr/golden-settings`).
+#[tokio::test]
+async fn lidarr_settings_goldens_match() {
+    replay_music_goldens("golden-settings", Some(OBSOLETE_PROVIDERS)).await;
+}
+
 /// Replays a set of music goldens recorded on the fixture (with `setup`
 /// run on the library first, as the recording's `setup.sh` changed the
 /// copy) against the Rust mock, the files under a folder of its own.
@@ -697,6 +740,8 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
             if let Some(sql) = setup {
                 conn.execute_batch(sql)?;
             }
+            // What the start does (`unarrd`), after the copy was changed.
+            unarr_api::routes::providers::remove_missing_implementations(conn, Personality::Lidarr)?;
             Ok(())
         })
         .await
@@ -805,11 +850,13 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
         let (status, body) = send(&app, &sent, &session).await;
         let mut body = unmap_paths(&body, &mappings);
         swap_mock_port(&mut body, mock.port(), RECORDED_MOCK_PORT);
-        if let Some(id) = body
-            .get("id")
-            .or_else(|| body.get(0).and_then(|first| first.get("id")))
-            .and_then(Value::as_i64)
-        {
+        // The id Unarr answered, else the recording's, so that one
+        // failure does not stop the replay of the steps after it.
+        if let Some(id) = [&body, &g.body].into_iter().find_map(|b| {
+            b.get("id")
+                .or_else(|| b.get(0).and_then(|first| first.get("id")))
+                .and_then(Value::as_i64)
+        }) {
             ids.insert(g.name.clone(), id);
         }
         if dump.contains(&g.name) {
@@ -832,7 +879,12 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
             ));
             continue;
         }
-        let problems = compare(import_mode(&g.name), &g.body, &body);
+        let mode = if set == "golden-settings" {
+            settings_mode(&g.name)
+        } else {
+            import_mode(&g.name)
+        };
+        let problems = compare(mode, &g.body, &body);
         if !problems.is_empty() {
             failures.push(format!(
                 "{} ({} {}):\n    {}",

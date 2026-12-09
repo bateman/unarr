@@ -1,0 +1,50 @@
+{
+  "body": [
+    {
+      "attemptedValue": "/downloads/library2",
+      "errorCode": "PathExistsValidator",
+      "errorMessage": "Path '/downloads/library2' does not exist",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "path": "/downloads/library2",
+        "propertyName": "Path",
+        "propertyValue": "/downloads/library2"
+      },
+      "propertyName": "Path",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": 99,
+      "errorCode": "MetadataProfileExistsValidator",
+      "errorMessage": "Metadata profile does not exist",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Default Metadata Profile Id",
+        "propertyValue": 99
+      },
+      "propertyName": "DefaultMetadataProfileId",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": 0,
+      "errorCode": "GreaterThanValidator",
+      "errorMessage": "'Default Quality Profile Id' must be greater than '0'.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "comparisonProperty": "",
+        "comparisonValue": 0,
+        "propertyName": "Default Quality Profile Id",
+        "propertyValue": 0
+      },
+      "propertyName": "DefaultQualityProfileId",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:08Z",
+  "request": {
+    "body": "bodies/rootfolder-create-bad-profiles.json",
+    "method": "POST",
+    "path": "/api/v1/rootfolder"
+  },
+  "status": 400
+}

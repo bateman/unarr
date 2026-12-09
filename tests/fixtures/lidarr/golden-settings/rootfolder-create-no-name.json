@@ -1,0 +1,36 @@
+{
+  "body": [
+    {
+      "attemptedValue": "/downloads/library2",
+      "errorCode": "PathExistsValidator",
+      "errorMessage": "Path '/downloads/library2' does not exist",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "path": "/downloads/library2",
+        "propertyName": "Path",
+        "propertyValue": "/downloads/library2"
+      },
+      "propertyName": "Path",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": "",
+      "errorCode": "NotEmptyValidator",
+      "errorMessage": "'Name' must not be empty.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Name",
+        "propertyValue": ""
+      },
+      "propertyName": "Name",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:08Z",
+  "request": {
+    "body": "bodies/rootfolder-create-no-name.json",
+    "method": "POST",
+    "path": "/api/v1/rootfolder"
+  },
+  "status": 400
+}

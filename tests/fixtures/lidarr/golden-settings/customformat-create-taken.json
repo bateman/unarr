@@ -1,0 +1,23 @@
+{
+  "body": [
+    {
+      "attemptedValue": "Hi-Res",
+      "errorCode": "PredicateValidator",
+      "errorMessage": "Must be unique.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Name",
+        "propertyValue": "Hi-Res"
+      },
+      "propertyName": "Name",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:09Z",
+  "request": {
+    "body": "bodies/customformat-create-taken.json",
+    "method": "POST",
+    "path": "/api/v1/customformat"
+  },
+  "status": 400
+}

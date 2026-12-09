@@ -1,0 +1,23 @@
+{
+  "body": [
+    {
+      "attemptedValue": "",
+      "errorCode": "NotEmptyValidator",
+      "errorMessage": "'Name' must not be empty.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Name",
+        "propertyValue": ""
+      },
+      "propertyName": "Name",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:09Z",
+  "request": {
+    "body": "bodies/autotagging-create-no-name.json",
+    "method": "POST",
+    "path": "/api/v1/autotagging"
+  },
+  "status": 400
+}

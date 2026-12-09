@@ -1,0 +1,12 @@
+{
+  "body": {
+    "message": "constraint failed\nUNIQUE constraint failed: QualityProfiles.Name"
+  },
+  "recordedAt": "2026-12-09T07:43:09Z",
+  "request": {
+    "body": "bodies/qualityprofile-create-taken.json",
+    "method": "POST",
+    "path": "/api/v1/qualityprofile"
+  },
+  "status": 409
+}

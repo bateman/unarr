@@ -1,0 +1,460 @@
+{
+  "body": [
+    {
+      "id": 1,
+      "maxSize": 300,
+      "minSize": 400,
+      "preferredSize": 195,
+      "quality": {
+        "id": 0,
+        "name": "Unknown"
+      },
+      "title": "Unknown",
+      "weight": 1
+    },
+    {
+      "id": 2,
+      "maxSize": 10,
+      "minSize": 0,
+      "preferredSize": 5,
+      "quality": {
+        "id": 32,
+        "name": "MP3-8"
+      },
+      "title": "MP3-8",
+      "weight": 2
+    },
+    {
+      "id": 3,
+      "maxSize": 20,
+      "minSize": 0,
+      "preferredSize": 15,
+      "quality": {
+        "id": 31,
+        "name": "MP3-16"
+      },
+      "title": "MP3-16",
+      "weight": 3
+    },
+    {
+      "id": 4,
+      "maxSize": 30,
+      "minSize": 0,
+      "preferredSize": 25,
+      "quality": {
+        "id": 30,
+        "name": "MP3-24"
+      },
+      "title": "MP3-24",
+      "weight": 4
+    },
+    {
+      "id": 5,
+      "maxSize": 40,
+      "minSize": 0,
+      "preferredSize": 35,
+      "quality": {
+        "id": 29,
+        "name": "MP3-32"
+      },
+      "title": "MP3-32",
+      "weight": 5
+    },
+    {
+      "id": 6,
+      "maxSize": 45,
+      "minSize": 0,
+      "preferredSize": 40,
+      "quality": {
+        "id": 28,
+        "name": "MP3-40"
+      },
+      "title": "MP3-40",
+      "weight": 6
+    },
+    {
+      "id": 7,
+      "maxSize": 55,
+      "minSize": 0,
+      "preferredSize": 50,
+      "quality": {
+        "id": 27,
+        "name": "MP3-48"
+      },
+      "title": "MP3-48",
+      "weight": 7
+    },
+    {
+      "id": 8,
+      "maxSize": 65,
+      "minSize": 0,
+      "preferredSize": 60,
+      "quality": {
+        "id": 26,
+        "name": "MP3-56"
+      },
+      "title": "MP3-56",
+      "weight": 8
+    },
+    {
+      "id": 9,
+      "maxSize": 75,
+      "minSize": 0,
+      "preferredSize": 70,
+      "quality": {
+        "id": 25,
+        "name": "MP3-64"
+      },
+      "title": "MP3-64",
+      "weight": 9
+    },
+    {
+      "id": 10,
+      "maxSize": 95,
+      "minSize": 0,
+      "preferredSize": 90,
+      "quality": {
+        "id": 24,
+        "name": "MP3-80"
+      },
+      "title": "MP3-80",
+      "weight": 10
+    },
+    {
+      "id": 11,
+      "maxSize": 110,
+      "minSize": 0,
+      "preferredSize": 95,
+      "quality": {
+        "id": 23,
+        "name": "MP3-96"
+      },
+      "title": "MP3-96",
+      "weight": 11
+    },
+    {
+      "id": 12,
+      "maxSize": 125,
+      "minSize": 0,
+      "preferredSize": 95,
+      "quality": {
+        "id": 33,
+        "name": "MP3-112"
+      },
+      "title": "MP3-112",
+      "weight": 12
+    },
+    {
+      "id": 13,
+      "maxSize": 140,
+      "minSize": 0,
+      "preferredSize": 95,
+      "quality": {
+        "id": 22,
+        "name": "MP3-128"
+      },
+      "title": "MP3-128",
+      "weight": 13
+    },
+    {
+      "id": 14,
+      "maxSize": 175,
+      "minSize": 0,
+      "preferredSize": 95,
+      "quality": {
+        "id": 19,
+        "name": "OGG Vorbis Q5"
+      },
+      "title": "OGG Vorbis Q5",
+      "weight": 14
+    },
+    {
+      "id": 15,
+      "maxSize": 175,
+      "minSize": 0,
+      "preferredSize": 95,
+      "quality": {
+        "id": 5,
+        "name": "MP3-160"
+      },
+      "title": "MP3-160",
+      "weight": 14
+    },
+    {
+      "id": 16,
+      "maxSize": 210,
+      "minSize": 0,
+      "preferredSize": 95,
+      "quality": {
+        "id": 1,
+        "name": "MP3-192"
+      },
+      "title": "MP3-192",
+      "weight": 15
+    },
+    {
+      "id": 17,
+      "maxSize": 210,
+      "minSize": 0,
+      "preferredSize": 95,
+      "quality": {
+        "id": 18,
+        "name": "OGG Vorbis Q6"
+      },
+      "title": "OGG Vorbis Q6",
+      "weight": 15
+    },
+    {
+      "id": 18,
+      "maxSize": 210,
+      "minSize": 0,
+      "preferredSize": 95,
+      "quality": {
+        "id": 9,
+        "name": "AAC-192"
+      },
+      "title": "AAC-192",
+      "weight": 15
+    },
+    {
+      "id": 19,
+      "maxSize": 350,
+      "minSize": 0,
+      "preferredSize": 195,
+      "quality": {
+        "id": 20,
+        "name": "WMA"
+      },
+      "title": "WMA",
+      "weight": 15
+    },
+    {
+      "id": 20,
+      "maxSize": 245,
+      "minSize": 0,
+      "preferredSize": 95,
+      "quality": {
+        "id": 34,
+        "name": "MP3-224"
+      },
+      "title": "MP3-224",
+      "weight": 16
+    },
+    {
+      "id": 21,
+      "maxSize": 245,
+      "minSize": 0,
+      "preferredSize": 95,
+      "quality": {
+        "id": 17,
+        "name": "OGG Vorbis Q7"
+      },
+      "title": "OGG Vorbis Q7",
+      "weight": 17
+    },
+    {
+      "id": 22,
+      "maxSize": 280,
+      "minSize": 0,
+      "preferredSize": 95,
+      "quality": {
+        "id": 8,
+        "name": "MP3-VBR-V2"
+      },
+      "title": "MP3-VBR-V2",
+      "weight": 18
+    },
+    {
+      "id": 23,
+      "maxSize": 280,
+      "minSize": 0,
+      "preferredSize": 95,
+      "quality": {
+        "id": 3,
+        "name": "MP3-256"
+      },
+      "title": "MP3-256",
+      "weight": 18
+    },
+    {
+      "id": 24,
+      "maxSize": 280,
+      "minSize": 0,
+      "preferredSize": 95,
+      "quality": {
+        "id": 16,
+        "name": "OGG Vorbis Q8"
+      },
+      "title": "OGG Vorbis Q8",
+      "weight": 18
+    },
+    {
+      "id": 25,
+      "maxSize": 280,
+      "minSize": 0,
+      "preferredSize": 95,
+      "quality": {
+        "id": 10,
+        "name": "AAC-256"
+      },
+      "title": "AAC-256",
+      "weight": 18
+    },
+    {
+      "id": 26,
+      "maxSize": 350,
+      "minSize": 0,
+      "preferredSize": 195,
+      "quality": {
+        "id": 2,
+        "name": "MP3-VBR-V0"
+      },
+      "title": "MP3-VBR-V0",
+      "weight": 19
+    },
+    {
+      "id": 27,
+      "maxSize": 350,
+      "minSize": 0,
+      "preferredSize": 195,
+      "quality": {
+        "id": 12,
+        "name": "AAC-VBR"
+      },
+      "title": "AAC-VBR",
+      "weight": 19
+    },
+    {
+      "id": 28,
+      "maxSize": 350,
+      "minSize": 0,
+      "preferredSize": 195,
+      "quality": {
+        "id": 4,
+        "name": "MP3-320"
+      },
+      "title": "MP3-320",
+      "weight": 20
+    },
+    {
+      "id": 29,
+      "maxSize": 350,
+      "minSize": 0,
+      "preferredSize": 195,
+      "quality": {
+        "id": 15,
+        "name": "OGG Vorbis Q9"
+      },
+      "title": "OGG Vorbis Q9",
+      "weight": 20
+    },
+    {
+      "id": 30,
+      "maxSize": 350,
+      "minSize": 0,
+      "preferredSize": 195,
+      "quality": {
+        "id": 11,
+        "name": "AAC-320"
+      },
+      "title": "AAC-320",
+      "weight": 20
+    },
+    {
+      "id": 31,
+      "maxSize": 550,
+      "minSize": 0,
+      "preferredSize": 295,
+      "quality": {
+        "id": 14,
+        "name": "OGG Vorbis Q10"
+      },
+      "title": "OGG Vorbis Q10",
+      "weight": 21
+    },
+    {
+      "id": 32,
+      "minSize": 0,
+      "preferredSize": 895,
+      "quality": {
+        "id": 6,
+        "name": "FLAC"
+      },
+      "title": "FLAC",
+      "weight": 22
+    },
+    {
+      "id": 33,
+      "minSize": 0,
+      "preferredSize": 895,
+      "quality": {
+        "id": 7,
+        "name": "ALAC"
+      },
+      "title": "ALAC",
+      "weight": 22
+    },
+    {
+      "id": 34,
+      "minSize": 0,
+      "preferredSize": 895,
+      "quality": {
+        "id": 35,
+        "name": "APE"
+      },
+      "title": "APE",
+      "weight": 22
+    },
+    {
+      "id": 35,
+      "minSize": 0,
+      "preferredSize": 895,
+      "quality": {
+        "id": 36,
+        "name": "WavPack"
+      },
+      "title": "WavPack",
+      "weight": 22
+    },
+    {
+      "id": 36,
+      "minSize": 0,
+      "preferredSize": 895,
+      "quality": {
+        "id": 21,
+        "name": "FLAC 24bit"
+      },
+      "title": "FLAC 24bit",
+      "weight": 23
+    },
+    {
+      "id": 37,
+      "minSize": 0,
+      "preferredSize": 895,
+      "quality": {
+        "id": 37,
+        "name": "ALAC 24bit"
+      },
+      "title": "ALAC 24bit",
+      "weight": 23
+    },
+    {
+      "id": 38,
+      "minSize": 0,
+      "preferredSize": 895,
+      "quality": {
+        "id": 13,
+        "name": "WAV"
+      },
+      "title": "WAV",
+      "weight": 24
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:10Z",
+  "request": {
+    "body": "bodies/qualitydefinition-update-many.json",
+    "method": "PUT",
+    "path": "/api/v1/qualitydefinition/update"
+  },
+  "status": 202
+}

@@ -1,0 +1,21 @@
+{
+  "body": {
+    "enabled": true,
+    "id": 1,
+    "ignored": [
+      "MP3-128"
+    ],
+    "indexerId": 0,
+    "required": [
+      "FLAC"
+    ],
+    "tags": []
+  },
+  "recordedAt": "2026-12-09T07:43:08Z",
+  "request": {
+    "body": "bodies/releaseprofile-create.json",
+    "method": "POST",
+    "path": "/api/v1/releaseprofile"
+  },
+  "status": 201
+}

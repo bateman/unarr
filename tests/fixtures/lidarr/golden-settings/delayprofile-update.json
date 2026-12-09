@@ -1,0 +1,34 @@
+{
+  "body": {
+    "bypassIfAboveCustomFormatScore": false,
+    "bypassIfHighestQuality": false,
+    "id": 2,
+    "items": [
+      {
+        "allowed": true,
+        "delay": 0,
+        "name": "Torrent",
+        "protocol": "TorrentDownloadProtocol"
+      },
+      {
+        "allowed": false,
+        "delay": 120,
+        "name": "Usenet",
+        "protocol": "UsenetDownloadProtocol"
+      }
+    ],
+    "minimumCustomFormatScore": 0,
+    "name": "Torrents only",
+    "order": 0,
+    "tags": [
+      2
+    ]
+  },
+  "recordedAt": "2026-12-09T07:43:08Z",
+  "request": {
+    "body": "bodies/delayprofile-update.json",
+    "method": "PUT",
+    "path": "/api/v1/delayprofile/2"
+  },
+  "status": 202
+}

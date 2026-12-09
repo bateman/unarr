@@ -1,0 +1,9 @@
+{
+  "body": null,
+  "recordedAt": "2026-12-09T07:43:10Z",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/importlistexclusion/999"
+  },
+  "status": 200
+}

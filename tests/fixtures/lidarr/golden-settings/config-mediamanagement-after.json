@@ -1,0 +1,32 @@
+{
+  "body": {
+    "allowFingerprinting": "allFiles",
+    "autoUnmonitorPreviouslyDownloadedTracks": true,
+    "chmodFolder": "755",
+    "chownGroup": "",
+    "copyUsingHardlinks": false,
+    "createEmptyArtistFolders": true,
+    "deleteEmptyFolders": true,
+    "downloadPropersAndRepacks": "doNotPrefer",
+    "enableMediaInfo": true,
+    "extraFileExtensions": "srt,lrc",
+    "fileDate": "albumReleaseDate",
+    "id": 1,
+    "importExtraFiles": true,
+    "minimumFreeSpaceWhenImporting": 100,
+    "recycleBin": "",
+    "recycleBinCleanupDays": 14,
+    "rescanAfterRefresh": "never",
+    "scriptImportPath": "",
+    "setPermissionsLinux": false,
+    "skipFreeSpaceCheckWhenImporting": false,
+    "useScriptImport": false,
+    "watchLibraryForChanges": false
+  },
+  "recordedAt": "2026-12-09T07:43:07Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/config/mediamanagement"
+  },
+  "status": 200
+}

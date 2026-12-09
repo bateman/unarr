@@ -1,0 +1,22 @@
+{
+  "body": {
+    "accessible": true,
+    "defaultMetadataProfileId": 1,
+    "defaultMonitorOption": "future",
+    "defaultNewItemMonitorOption": "none",
+    "defaultQualityProfileId": 1,
+    "defaultTags": [],
+    "freeSpace": 61454913536,
+    "id": 2,
+    "name": "Library",
+    "path": "/downloads/library",
+    "totalSpace": 270553174016
+  },
+  "recordedAt": "2026-12-09T07:43:08Z",
+  "request": {
+    "body": "bodies/rootfolder-create.json",
+    "method": "POST",
+    "path": "/api/v1/rootfolder"
+  },
+  "status": 201
+}

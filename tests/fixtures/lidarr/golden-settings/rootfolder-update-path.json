@@ -1,0 +1,24 @@
+{
+  "body": [
+    {
+      "attemptedValue": "/downloads/library3",
+      "errorCode": "PathExistsValidator",
+      "errorMessage": "Path '/downloads/library3' does not exist",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "path": "/downloads/library3",
+        "propertyName": "Path",
+        "propertyValue": "/downloads/library3"
+      },
+      "propertyName": "Path",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T07:43:08Z",
+  "request": {
+    "body": "bodies/rootfolder-update-path.json",
+    "method": "PUT",
+    "path": "/api/v1/rootfolder/2"
+  },
+  "status": 400
+}

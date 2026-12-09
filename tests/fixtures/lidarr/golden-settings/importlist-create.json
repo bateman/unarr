@@ -1,0 +1,53 @@
+{
+  "body": {
+    "configContract": "LastFmTagSettings",
+    "enableAutomaticAdd": false,
+    "fields": [
+      {
+        "advanced": false,
+        "helpText": "Tag to pull artists from",
+        "isFloat": false,
+        "label": "Last.fm Tag",
+        "name": "tagId",
+        "order": 0,
+        "privacy": "normal",
+        "type": "textbox",
+        "value": "rock"
+      },
+      {
+        "advanced": false,
+        "helpText": "Number of results to pull from list (Max 1000)",
+        "isFloat": false,
+        "label": "Count",
+        "name": "count",
+        "order": 1,
+        "privacy": "normal",
+        "type": "number",
+        "value": 25
+      }
+    ],
+    "id": 1,
+    "implementation": "LastFmTag",
+    "implementationName": "Last.fm Tag",
+    "infoLink": "https://wiki.servarr.com/lidarr/supported#lastfmtag",
+    "listOrder": 2,
+    "listType": "lastFm",
+    "metadataProfileId": 1,
+    "minRefreshInterval": "12:00:00",
+    "monitorNewItems": "all",
+    "name": "Last.fm rock",
+    "qualityProfileId": 1,
+    "rootFolderPath": "/music",
+    "shouldMonitor": "none",
+    "shouldMonitorExisting": false,
+    "shouldSearch": false,
+    "tags": []
+  },
+  "recordedAt": "2026-12-09T07:43:10Z",
+  "request": {
+    "body": "bodies/importlist-create.json",
+    "method": "POST",
+    "path": "/api/v1/importlist"
+  },
+  "status": 201
+}

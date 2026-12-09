@@ -1,0 +1,21 @@
+{
+  "body": {
+    "id": 1,
+    "maxSize": 300,
+    "minSize": 1,
+    "preferredSize": 200,
+    "quality": {
+      "id": 0,
+      "name": "Unknown"
+    },
+    "title": "Unknown Audio",
+    "weight": 1
+  },
+  "recordedAt": "2026-12-09T07:43:10Z",
+  "request": {
+    "body": "bodies/qualitydefinition-put.json",
+    "method": "PUT",
+    "path": "/api/v1/qualitydefinition/1"
+  },
+  "status": 202
+}

@@ -1,0 +1,7 @@
+{
+ "metadataSource": "https://api.lidarr.audio/api/v0.4/",
+ "writeAudioTags": "no",
+ "scrubAudioTags": false,
+ "embedCoverArt": true,
+ "id": 1
+}
