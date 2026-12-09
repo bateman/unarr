@@ -441,7 +441,7 @@ pub fn write_tags(
     };
     let path = PathBuf::from(&file.path);
     if !tags::write::supports(&path) {
-        tracing::debug!(
+        tracing::info!(
             "Not writing tags for {}: Unarr does not write this format yet",
             file.path
         );

@@ -1422,3 +1422,84 @@ mod tests {
         assert_eq!(mbid_query("the la's"), None);
     }
 }
+
+// --- track files
+
+/// One track file deleted by hand, off the runtime's threads; its event
+/// told to the hub.
+async fn delete_track_file(state: &AppState, id: i64) -> ApiResult<bool> {
+    let config = state
+        .db()
+        .call(|c| unarr_core::store::config::MediaManagementConfig::load(c))
+        .await?;
+    let (db, now) = (state.db().clone(), state.now());
+    let outcome =
+        tokio::task::spawn_blocking(move || manage::delete_track_file_by_hand(&db, &config, id, now))
+            .await
+            .map_err(|e| ApiError::Internal(anyhow::anyhow!(e.to_string())))??;
+    match outcome {
+        None => Ok(false),
+        Some(Err(refused)) => Err(match refused.status {
+            500 => ApiError::ServerMessage(refused.message),
+            s => ApiError::ClientMessage(
+                StatusCode::from_u16(s).unwrap_or(StatusCode::CONFLICT),
+                refused.message,
+            ),
+        }),
+        Some(Ok(event)) => {
+            music_event(state, event);
+            Ok(true)
+        }
+    }
+}
+
+/// `DELETE /trackfile/{id}`.
+pub async fn track_file_delete(State(state): State<AppState>, Path(id): Path<i64>) -> ApiResult<Response> {
+    if !delete_track_file(&state, id).await? {
+        return Err(ApiError::ModelNotFound(format!(
+            "TrackFile with ID {id} does not exist"
+        )));
+    }
+    Ok(StatusCode::OK.into_response())
+}
+
+/// `DELETE /trackfile/bulk`: the files named, all of them there or none
+/// deleted (`BasicRepository.Get(ids)`), in the database's order.
+pub async fn track_file_bulk_delete(
+    State(state): State<AppState>,
+    Json(body): Json<Value>,
+) -> ApiResult<Response> {
+    let ids = ints(&body["trackFileIds"]);
+    let wanted = ids.len();
+    let found: Vec<i64> = state
+        .db()
+        .call(move |conn| {
+            let mut found = Vec::new();
+            let mut stmt = conn.prepare("SELECT id FROM track_files WHERE id = ?1")?;
+            for id in &ids {
+                if let Some(id) =
+                    rusqlite::OptionalExtension::optional(stmt.query_row([id], |r| r.get::<_, i64>(0)))?
+                {
+                    if !found.contains(&id) {
+                        found.push(id);
+                    }
+                }
+            }
+            found.sort_unstable();
+            Ok(found)
+        })
+        .await?;
+    if found.len() != wanted {
+        return Err(ApiError::ServerException {
+            message: format!(
+                "Expected query to return {wanted} rows but returned {}",
+                found.len()
+            ),
+            exception: "System.ApplicationException".into(),
+        });
+    }
+    for id in found {
+        delete_track_file(&state, id).await?;
+    }
+    Ok(Json(json!({})).into_response())
+}

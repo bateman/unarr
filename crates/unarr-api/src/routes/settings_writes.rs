@@ -3024,8 +3024,6 @@ pub async fn quality_profile_update(
     Ok(accepted(profile_out(state, id).await?))
 }
 
-/// `QualityProfileService.Delete`: refused while a series or an import
-/// list uses the profile.
 /// The table's unique index on the name, as Lidarr meets it.
 async fn quality_profile_name_free(state: &AppState, name: &str, id: i64) -> ApiResult<()> {
     let name = name.to_string();
@@ -3080,6 +3078,8 @@ async fn lidarr_quality_profile_delete(state: &AppState, id: i64) -> ApiResult<R
     Ok(ok_empty())
 }
 
+/// `QualityProfileService.Delete`: refused while a series or an import
+/// list uses the profile.
 pub async fn quality_profile_delete(
     State(state): State<AppState>,
     Path(id): Path<i64>,

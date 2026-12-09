@@ -61,7 +61,17 @@ pub async fn broadcast_import(state: &AppState, e: &MusicImportEvent) {
             album_updated(state, ev.album_id).await;
             artist_updated(state, ev.artist_id).await;
         }
-        MusicImportEvent::TrackFileDeleted { file, artist_id, .. } => {
+        MusicImportEvent::TrackFileDeleted {
+            file,
+            artist_id,
+            track_ids,
+            ..
+        } => {
+            for id in track_ids {
+                if let Some(r) = resource_of(|| library::track(State(state.clone()), Path(*id))).await {
+                    send(state, "track", "updated", r);
+                }
+            }
             send(state, "trackfile", "deleted", json!({"id": file.id}));
             if *artist_id > 0 {
                 artist_updated(state, *artist_id).await;

@@ -1,0 +1,19 @@
+# Milestone 6d, first half: deleting track files (`DELETE /trackfile/{id}`
+# and `/trackfile/bulk`), the UI's "delete file", recorded from the real
+# Lidarr on the fixture with golden-retag's track files linked by its
+# setup.sh, `make golden-lidarr-trackfile`. Three of them are put on disk;
+# 50005 is not, and its row goes all the same.
+
+mock - POST /mock/fs/write?path=/music/Franz%20Ferdinand/Remixes%20%282006%29/01.flac&music=formats/01.flac
+mock - POST /mock/fs/write?path=/music/Franz%20Ferdinand/Remixes%20%282006%29/02.flac&music=formats/01-24bit.flac
+mock - POST /mock/fs/write?path=/music/Franz%20Ferdinand/Remixes%20%282006%29/03.mp3&music=formats/01-id3v23.mp3
+trackfile-delete-missing DELETE /api/v1/trackfile/999999
+trackfile-delete DELETE /api/v1/trackfile/50001
+trackfile-delete-not-on-disk DELETE /api/v1/trackfile/50005
+trackfile-bulk-delete-missing DELETE /api/v1/trackfile/bulk bodies/trackfile-bulk-delete-missing.json
+trackfile-bulk-delete DELETE /api/v1/trackfile/bulk bodies/trackfile-bulk-delete.json
+sleep 3
+trackfile-after GET /api/v1/trackfile?albumId=1344
+trackfile-after-95 GET /api/v1/trackfile?albumId=95
+track-after GET /api/v1/track?albumId=1344
+history-after GET /api/v1/history?page=1&pageSize=20&sortKey=date&sortDirection=descending

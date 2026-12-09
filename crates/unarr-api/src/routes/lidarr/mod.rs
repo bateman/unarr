@@ -362,7 +362,11 @@ pub fn api_router() -> Router<AppState> {
         .route("/track", get(library::tracks))
         .route("/track/{id}", get(library::track))
         .route("/trackfile", get(library::track_files))
-        .route("/trackfile/{id}", get(library::track_file))
+        .route("/trackfile/bulk", delete(library_writes::track_file_bulk_delete))
+        .route(
+            "/trackfile/{id}",
+            get(library::track_file).delete(library_writes::track_file_delete),
+        )
         .route("/wanted/missing", get(library::missing))
         .route("/wanted/cutoff", get(library::cutoff))
         .route("/calendar", get(library::calendar))

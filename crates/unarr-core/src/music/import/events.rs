@@ -77,6 +77,9 @@ pub enum MusicImportEvent {
         file: Box<TrackFile>,
         artist_id: i64,
         reason: DeleteReason,
+        /// The tracks the file had, told to the UI as updated (the track
+        /// file routes' deletions; the import's and the scan's tell none).
+        track_ids: Vec<i64>,
     },
     AlbumImported(Box<AlbumImported>),
     /// `DownloadCompletedEvent`.

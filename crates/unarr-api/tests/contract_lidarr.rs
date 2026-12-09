@@ -520,6 +520,8 @@ fn import_mode(name: &str) -> Mode {
         "id",
     ];
     match name {
+        // The exception's description names the original's stack.
+        "trackfile-delete-missing" | "trackfile-bulk-delete-missing" => Mode::Exact(&["description"]),
         // A command just posted may or may not have started.
         "import-refresh-1"
         | "upgrade-refresh"
@@ -784,6 +786,13 @@ async fn lidarr_retag_goldens_match() {
     replay_music_goldens("golden-retag", Some(RETAG_FILES)).await;
 }
 
+/// Track files deleted by hand, one and in bulk
+/// (`tests/fixtures/lidarr/golden-trackfile`, on golden-retag's files).
+#[tokio::test]
+async fn lidarr_trackfile_goldens_match() {
+    replay_music_goldens("golden-trackfile", Some(RETAG_FILES)).await;
+}
+
 /// Drops, from a retag preview or a list of track files, the files of the
 /// formats Unarr does not write yet.
 fn retag_written_only(v: &mut Value) {
@@ -908,7 +917,7 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
     .expect("a mock on a free port");
     let state = build_state(&root);
     state.set_metadata_upstreams(unarr_core::metadata::Upstreams::mock(&mock.url()));
-    if set == "golden-retag" {
+    if set == "golden-retag" || set == "golden-trackfile" {
         // `setup.sh`'s stand-in cover of Remixes.
         let covers = root.join("appdata/MediaCover/Albums/1344");
         std::fs::create_dir_all(&covers).expect("the covers' folder");

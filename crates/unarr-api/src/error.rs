@@ -282,8 +282,6 @@ pub(crate) fn pascal_placeholders(mut failure: serde_json::Value) -> serde_json:
     failure
 }
 
-/// The body of an `NzbDroneClientException`: the message, and a description
-/// that the originals fill with the exception and its stack.
 /// What the originals answer for a constraint the database refuses
 /// (`SQLiteException` mapped by their error handler): 409 with the
 /// message alone.
@@ -293,6 +291,8 @@ pub(crate) fn database_conflict(message: &str) -> ApiError {
     ))
 }
 
+/// The body of an `NzbDroneClientException`: the message, and a description
+/// that the originals fill with the exception and its stack.
 fn client_exception(message: &str) -> serde_json::Value {
     json!({
         "message": message,

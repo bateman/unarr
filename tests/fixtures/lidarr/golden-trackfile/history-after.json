@@ -1,0 +1,658 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 20,
+    "records": [
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "reason": "Manual",
+          "releaseGroup": null,
+          "size": "0"
+        },
+        "date": "2026-12-09T11:56:08Z",
+        "eventType": "trackFileDeleted",
+        "id": 759,
+        "quality": {
+          "quality": {
+            "id": 0,
+            "name": "Unknown"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "/music/Franz Ferdinand/Remixes (2006)/03.mp3",
+        "trackId": 229237
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "reason": "Manual",
+          "releaseGroup": null,
+          "size": "0"
+        },
+        "date": "2026-12-09T11:56:08Z",
+        "eventType": "trackFileDeleted",
+        "id": 758,
+        "quality": {
+          "quality": {
+            "id": 0,
+            "name": "Unknown"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "/music/Franz Ferdinand/Remixes (2006)/02.flac",
+        "trackId": 229236
+      },
+      {
+        "albumId": 95,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "reason": "Manual",
+          "releaseGroup": null,
+          "size": "0"
+        },
+        "date": "2026-12-09T11:56:08Z",
+        "eventType": "trackFileDeleted",
+        "id": 757,
+        "quality": {
+          "quality": {
+            "id": 0,
+            "name": "Unknown"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "/music/Franz Ferdinand/Franz Ferdinand (2004)/01.mp3",
+        "trackId": 16414
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "reason": "Manual",
+          "releaseGroup": null,
+          "size": "0"
+        },
+        "date": "2026-12-09T11:56:08Z",
+        "eventType": "trackFileDeleted",
+        "id": 756,
+        "quality": {
+          "quality": {
+            "id": 0,
+            "name": "Unknown"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "/music/Franz Ferdinand/Remixes (2006)/01.flac",
+        "trackId": 229235
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "releaseGroup": "AUD"
+        },
+        "date": "2026-11-05T18:08:59Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "downloadImported",
+        "id": 635,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Royal Blood-Dead Company-16BIT-WEB-FLAC-2026-ENViED-AUD",
+        "trackId": 0
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/10-royal_blood-the_closer-baa04490.flac",
+          "fileId": "39621",
+          "importedPath": "/music/Royal Blood/10-royal_blood-the_closer-baa04490.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "28477817"
+        },
+        "date": "2026-11-05T18:08:58Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 634,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "10-royal_blood-the_closer-baa04490",
+        "trackId": 247802
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/09-royal_blood-tapping_out-2338a219.flac",
+          "fileId": "39620",
+          "importedPath": "/music/Royal Blood/09-royal_blood-tapping_out-2338a219.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "22844262"
+        },
+        "date": "2026-11-05T18:08:57Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 633,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "09-royal_blood-tapping_out-2338a219",
+        "trackId": 247801
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/08-royal_blood-take_em_all-91a79e9b.flac",
+          "fileId": "39619",
+          "importedPath": "/music/Royal Blood/08-royal_blood-take_em_all-91a79e9b.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "24757370"
+        },
+        "date": "2026-11-05T18:08:57Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 632,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "08-royal_blood-take_em_all-91a79e9b",
+        "trackId": 247800
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/07-royal_blood-rear_view_mirror-03c5cf88.flac",
+          "fileId": "39618",
+          "importedPath": "/music/Royal Blood/07-royal_blood-rear_view_mirror-03c5cf88.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "21699207"
+        },
+        "date": "2026-11-05T18:08:57Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 631,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "07-royal_blood-rear_view_mirror-03c5cf88",
+        "trackId": 247799
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/06-royal_blood-ride-449daf81.flac",
+          "fileId": "39617",
+          "importedPath": "/music/Royal Blood/06-royal_blood-ride-449daf81.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "27432095"
+        },
+        "date": "2026-11-05T18:08:57Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 630,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "06-royal_blood-ride-449daf81",
+        "trackId": 247798
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/05-royal_blood-nowhere_all_along-1167dde1.flac",
+          "fileId": "39616",
+          "importedPath": "/music/Royal Blood/05-royal_blood-nowhere_all_along-1167dde1.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "27577183"
+        },
+        "date": "2026-11-05T18:08:57Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 629,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "05-royal_blood-nowhere_all_along-1167dde1",
+        "trackId": 247797
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/04-royal_blood-mother_never_told_you-4b9de545.flac",
+          "fileId": "39615",
+          "importedPath": "/music/Royal Blood/04-royal_blood-mother_never_told_you-4b9de545.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "23250800"
+        },
+        "date": "2026-11-05T18:08:57Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 628,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "04-royal_blood-mother_never_told_you-4b9de545",
+        "trackId": 247796
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/03-royal_blood-ten_over_ten-8be26a0b.flac",
+          "fileId": "39614",
+          "importedPath": "/music/Royal Blood/03-royal_blood-ten_over_ten-8be26a0b.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "25665746"
+        },
+        "date": "2026-11-05T18:08:57Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 627,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "03-royal_blood-ten_over_ten-8be26a0b",
+        "trackId": 247795
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/02-royal_blood-swallow_the_bomb-56dcb7c7.flac",
+          "fileId": "39613",
+          "importedPath": "/music/Royal Blood/02-royal_blood-swallow_the_bomb-56dcb7c7.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "25787582"
+        },
+        "date": "2026-11-05T18:08:56Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 626,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "02-royal_blood-swallow_the_bomb-56dcb7c7",
+        "trackId": 247794
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/01-royal_blood-dead_company-d6a74db2.flac",
+          "fileId": "39612",
+          "importedPath": "/music/Royal Blood/01-royal_blood-dead_company-d6a74db2.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "26328272"
+        },
+        "date": "2026-11-05T18:08:56Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 625,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "01-royal_blood-dead_company-d6a74db2",
+        "trackId": 247793
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "0",
+          "ageHours": "1.8986631002777778",
+          "ageMinutes": "113.91978688333333",
+          "customFormatScore": "0",
+          "downloadClient": "Download client",
+          "downloadForced": "False",
+          "downloadUrl": "http://indexer.invalid/3cd07c753cc1",
+          "guid": "82d32385c38268859e34e5f267482ab8e8a5784efe4dce01d7fc0b4c6bfde38782d3",
+          "indexer": "Indexer",
+          "indexerFlags": "0",
+          "nzbInfoUrl": "http://indexer.invalid/c802a3976f58",
+          "protocol": "UsenetDownloadProtocol",
+          "publishedDate": "2026-11-05T16:13:30Z",
+          "releaseGroup": "AUD",
+          "releaseSource": "Rss",
+          "size": "275947386"
+        },
+        "date": "2026-11-05T18:07:25Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "grabbed",
+        "id": 624,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Royal Blood-Dead Company-16BIT-WEB-FLAC-2026-ENViED-AUD",
+        "trackId": 0
+      },
+      {
+        "albumId": 1816,
+        "artistId": 96,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "releaseGroup": "OBZEN"
+        },
+        "date": "2026-10-18T17:51:18Z",
+        "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+        "eventType": "downloadImported",
+        "id": 327,
+        "quality": {
+          "quality": {
+            "id": 21,
+            "name": "FLAC 24bit"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "FONTAINES D.C.-Dogrel-24BIT-96KHZ-WEB-FLAC-2019-OBZEN",
+        "trackId": 0
+      },
+      {
+        "albumId": 1816,
+        "artistId": 96,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/11-fontaines_d.c.-dublin_city_sky.flac",
+          "fileId": "36948",
+          "importedPath": "/music/Fontaines D.C/11-fontaines_d.c.-dublin_city_sky.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "OBZEN",
+          "size": "105156631"
+        },
+        "date": "2026-10-18T17:51:17Z",
+        "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+        "eventType": "trackFileImported",
+        "id": 326,
+        "quality": {
+          "quality": {
+            "id": 21,
+            "name": "FLAC 24bit"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "11-fontaines_d.c.-dublin_city_sky",
+        "trackId": 249924
+      },
+      {
+        "albumId": 1816,
+        "artistId": 96,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/10-fontaines_d.c.-boys_in_the_better_land.flac",
+          "fileId": "36947",
+          "importedPath": "/music/Fontaines D.C/10-fontaines_d.c.-boys_in_the_better_land.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "OBZEN",
+          "size": "117033845"
+        },
+        "date": "2026-10-18T17:51:17Z",
+        "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+        "eventType": "trackFileImported",
+        "id": 325,
+        "quality": {
+          "quality": {
+            "id": 21,
+            "name": "FLAC 24bit"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "10-fontaines_d.c.-boys_in_the_better_land",
+        "trackId": 249923
+      },
+      {
+        "albumId": 1816,
+        "artistId": 96,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/09-fontaines_d.c.-liberty_belle.flac",
+          "fileId": "36946",
+          "importedPath": "/music/Fontaines D.C/09-fontaines_d.c.-liberty_belle.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "OBZEN",
+          "size": "56882834"
+        },
+        "date": "2026-10-18T17:51:17Z",
+        "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+        "eventType": "trackFileImported",
+        "id": 324,
+        "quality": {
+          "quality": {
+            "id": 21,
+            "name": "FLAC 24bit"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "09-fontaines_d.c.-liberty_belle",
+        "trackId": 249922
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 124
+  },
+  "recordedAt": "2026-12-09T11:56:12Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history?page=1&pageSize=20&sortKey=date&sortDirection=descending"
+  },
+  "status": 200
+}

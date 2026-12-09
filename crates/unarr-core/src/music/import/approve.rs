@@ -259,6 +259,7 @@ pub fn import(
                     .is_ok()
                 {
                     events.push(MusicImportEvent::TrackFileDeleted {
+                        track_ids: Vec::new(),
                         file: Box::new(f),
                         artist_id: artist.id,
                         reason: DeleteReason::Upgrade,
@@ -625,6 +626,7 @@ fn upgrade_track_file(
         db.call_blocking(move |conn| delete_track_file(conn, &f, artist_id, DeleteReason::Upgrade, now))
             .map_err(|e| TransferError::Io(std::io::Error::other(e.to_string())))?;
         events.push(MusicImportEvent::TrackFileDeleted {
+            track_ids: Vec::new(),
             file: Box::new(existing.clone()),
             artist_id: plan.artist.id,
             reason: DeleteReason::Upgrade,

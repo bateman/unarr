@@ -480,6 +480,114 @@ pub fn set_albums_monitored(conn: &Connection, album_ids: &[i64], monitored: boo
     Ok(())
 }
 
+/// Why `MediaFileDeletionService.DeleteTrackFile` refused: the status
+/// and message of its `NzbDroneClientException`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Refused {
+    pub status: u16,
+    pub message: String,
+}
+
+/// `TrackFileController.DeleteTrackFile`: a track file deleted by hand,
+/// into the recycling bin under its folder below the root folder (an
+/// unmapped one under `Unmapped_Files`), its row gone even when the file
+/// was not on disk; then `DeleteEmptyFolders`. `None` for a file that is
+/// not there.
+pub fn delete_track_file_by_hand(
+    db: &crate::db::Db,
+    config: &MediaManagementConfig,
+    file_id: i64,
+    now: DateTime<Utc>,
+) -> anyhow::Result<Option<Result<crate::music::import::events::MusicImportEvent, Refused>>> {
+    use crate::mediafiles::{parent_path, relative_path, transfer};
+    use crate::music::import::events::{DeleteReason, MusicImportEvent};
+    let found = db.call_blocking(move |conn| {
+        let Some(file) = super::store::track_files_where(conn, "WHERE f.id = ?1", [file_id])?.pop() else {
+            return Ok(None);
+        };
+        let artist = if file.album_id > 0 {
+            match super::store::get_album(conn, file.album_id)? {
+                Some(album) => super::store::get_artist(conn, album.artist_id)?,
+                None => None,
+            }
+        } else {
+            None
+        };
+        let tracks = crate::music::import::approve::tracks_of_file(conn, file_id)?;
+        Ok(Some((file, artist, tracks)))
+    })?;
+    let Some((file, artist, track_ids)) = found else {
+        return Ok(None);
+    };
+    let refused = |status: u16, message: String| Ok(Some(Err(Refused { status, message })));
+    let path = std::path::Path::new(&file.path);
+    let on_disk = |subfolder: &str| -> Result<(), Refused> {
+        if path.is_file() {
+            tracing::info!("Deleting track file: {}", file.path);
+            if let Err(e) = transfer::recycle_file(config, path, subfolder) {
+                tracing::error!(error = %e, "Unable to delete track file");
+                return Err(Refused {
+                    status: 500,
+                    message: "Unable to delete track file".into(),
+                });
+            }
+        }
+        Ok(())
+    };
+    match &artist {
+        Some(artist) => {
+            let root = parent_path(&artist.path).unwrap_or("").to_string();
+            let root_path = std::path::Path::new(&root);
+            if !root_path.is_dir() {
+                tracing::warn!("Artist's root folder ({root}) doesn't exist.");
+                return refused(409, format!("Artist's root folder ({root}) doesn't exist."));
+            }
+            if transfer::directories_under(root_path).is_empty() {
+                tracing::warn!("Artist's root folder ({root}) is empty.");
+                return refused(409, format!("Artist's root folder ({root}) is empty."));
+            }
+            if std::path::Path::new(&artist.path).is_dir() {
+                let folder = parent_path(&file.path).unwrap_or("");
+                if let Err(r) = on_disk(relative_path(&root, folder)) {
+                    return Ok(Some(Err(r)));
+                }
+            }
+        }
+        None => {
+            if let Err(r) = on_disk("Unmapped_Files") {
+                return Ok(Some(Err(r)));
+            }
+        }
+    }
+    let artist_id = artist.as_ref().map_or(0, |a| a.id);
+    let row = file.clone();
+    db.call_blocking(move |conn| {
+        let tx = conn.unchecked_transaction()?;
+        crate::music::import::approve::delete_track_file(&tx, &row, artist_id, DeleteReason::Manual, now)?;
+        Ok(tx.commit()?)
+    })?;
+    // `MediaFileDeletionService.Handle(TrackFileDeletedEvent)`.
+    if config.delete_empty_folders {
+        if let Some(artist) = &artist {
+            let artist_path = std::path::Path::new(&artist.path);
+            let album_folder = parent_path(&file.path).map(std::path::PathBuf::from);
+            if artist_path.is_dir() && transfer::files_under(artist_path).is_empty() {
+                let _ = std::fs::remove_dir_all(artist_path);
+            } else if let Some(album) = album_folder.filter(|a| a.is_dir()) {
+                if transfer::files_under(&album).is_empty() {
+                    transfer::remove_empty_subfolders(&album);
+                }
+            }
+        }
+    }
+    Ok(Some(Ok(MusicImportEvent::TrackFileDeleted {
+        file: Box::new(file),
+        artist_id,
+        reason: DeleteReason::Manual,
+        track_ids,
+    })))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

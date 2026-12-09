@@ -570,6 +570,16 @@ setting is the original's.
 **Taken: B**, in 6d, format by format, as recommended. The sizing already
 counts it.
 
+How a file is rewritten, settled in 6d: TagLib# writes the new tags into
+the file itself, moving the audio within it when their size changes.
+Unarr does the same when the tags keep their size (the usual case: the
+padding absorbs the change); when they do not, it writes the file anew
+beside the old one, the audio streamed from it, and renames it over it,
+with the old file's mode and, where it may, its owner. A file that had
+other hard links stops sharing them then, and a crash leaves the old
+file whole rather than a file half moved. Taken as the lesser risk for
+the user's files.
+
 ### 6. AcoustID's client key
 
 `FingerprintingService` sends Lidarr's own key, which names Lidarr to
@@ -967,7 +977,7 @@ that add artists.
 
 Branch `lidarr/phase-6d-library`: points 1 to 5 of 6d, some 8,900 lines
 of Rust with their tests. Every write is recorded from the oracle and
-replayed by `tests/contract_lidarr.rs`, in four new sets:
+replayed by `tests/contract_lidarr.rs`, in five new sets:
 
 - `golden-settings` (`make golden-lidarr-settings`, 147 answers): every
   settings page saved, with the original's validation (good and bad
@@ -985,6 +995,9 @@ replayed by `tests/contract_lidarr.rs`, in four new sets:
 - `golden-manualimport` (`make golden-lidarr-manualimport`): the
   interactive import's reprocessing (`POST /manualimport`) with a release,
   an album and a quality picked.
+- `golden-trackfile` (`make golden-lidarr-trackfile`): track files
+  deleted by hand, one and in bulk (the UI's "delete file"), a missing
+  one and a bulk naming one, with the history and the hub.
 - `golden-retag` (`make golden-lidarr-retag`): tag writing (decision 5,
   B). Eleven track files, one clip per format, previewed, re-tagged by
   `RetagFiles`, previewed again, two of them after `ScrubAudioTags` is
@@ -994,7 +1007,7 @@ replayed by `tests/contract_lidarr.rs`, in four new sets:
 | Exit criterion | Status |
 |----------------|--------|
 | The UI adds an artist and saves every settings page | Yes: the requests the UI sends are those of `golden-library` and `golden-settings`, answered as the original answers them. |
-| Every write recorded from the oracle and replayed by goldens | Yes, the four sets above. |
+| Every write recorded from the oracle and replayed by goldens | Yes, the five sets above. |
 | Tag writing verified format by format | FLAC and MP3 (ID3v2.3, ID3v2.4, a tag with almost nothing in it, a scrubbed file, the cover embedded or not): the eight files Unarr writes are byte for byte the original's, padding included. M4A, WMA and WavPack are recorded but not written yet (see below). |
 | No Sonarr, Radarr or Prowlarr golden changed | Yes. |
 | `docs/originals-comparison.md`, Lidarr only, by hand | Yes, "Lidarr's library at work (milestone 6d, first half)". |
@@ -1043,8 +1056,13 @@ Not done in this half:
 - **`WriteAudioTags = Sync`** (tags rewritten after a refresh) and the
   MusicBrainz tags removed from the files of an album a refresh deletes;
   the retag notification (`OnTrackRetag`).
-- **Track file writes**: `PUT` and `DELETE /trackfile`, the bulk and
-  editor routes; the artist import (`/artist/import`).
+- **Track file edits**: `PUT /trackfile` and its editor (the quality and
+  release group); the artist import (`/artist/import`). Deleting track
+  files, one and in bulk, is done (`golden-trackfile`).
+- **The retag preview** lists the files of formats Unarr does not write
+  yet, as the original would; `RetagFiles` then leaves them as they are.
+  The preview's resource has no field to say so, and the original's UI
+  would not show one: Unarr logs it.
 - **The optional points**: root folder watching, `DownloadedAlbumsScan`,
   extras (lyrics and other files), the metadata server in scans that add
   artists (`AddNewArtists` adds no artist yet).
