@@ -1408,21 +1408,6 @@ pub async fn album_studio(State(state): State<AppState>, Json(body): Json<Value>
     Ok(accepted(json!({})))
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn an_mbid_query_names_a_guid_or_nothing() {
-        assert_eq!(
-            mbid_query("lidarr:FF3E88B3-7354-4f30-967c-1a61ebc8c642"),
-            Some(Some("ff3e88b3-7354-4f30-967c-1a61ebc8c642".into()))
-        );
-        assert_eq!(mbid_query("lidarr:not-an-id"), Some(None));
-        assert_eq!(mbid_query("the la's"), None);
-    }
-}
-
 // --- track files
 
 /// One track file deleted by hand, off the runtime's threads; its event
@@ -1502,4 +1487,19 @@ pub async fn track_file_bulk_delete(
         delete_track_file(&state, id).await?;
     }
     Ok(Json(json!({})).into_response())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_mbid_query_names_a_guid_or_nothing() {
+        assert_eq!(
+            mbid_query("lidarr:FF3E88B3-7354-4f30-967c-1a61ebc8c642"),
+            Some(Some("ff3e88b3-7354-4f30-967c-1a61ebc8c642".into()))
+        );
+        assert_eq!(mbid_query("lidarr:not-an-id"), Some(None));
+        assert_eq!(mbid_query("the la's"), None);
+    }
 }
