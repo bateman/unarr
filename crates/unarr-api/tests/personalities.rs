@@ -297,11 +297,10 @@ async fn lidarr_serves_its_own_library_beside_the_others() {
     let (status, feed) = get(&lidarr, &format!("/feed/v1/calendar/Lidarr.ics?apikey={API_KEY}")).await;
     assert_eq!(status, StatusCode::OK);
     assert!(feed.starts_with("BEGIN:VCALENDAR"));
-    // Read-only: a write has no handler yet.
+    // The writes 6d has not brought yet have no handler.
     for (method, uri) in [
-        ("POST", "/api/v1/artist"),
-        ("PUT", "/api/v1/artist/1"),
-        ("POST", "/api/v1/tag"),
+        ("PUT", "/api/v1/trackfile/1"),
+        ("DELETE", "/api/v1/trackfile/1"),
     ] {
         assert_eq!(
             send(&lidarr, method, uri).await,
