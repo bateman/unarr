@@ -221,7 +221,11 @@ pub fn percent(files: i64, tracks: i64) -> Value {
     }
     let digits = format!("{:0>width$}", m, width = s as usize + 1);
     let (int, frac) = digits.split_at(digits.len() - s as usize);
-    serde_json::from_str(&format!("{int}.{frac}")).unwrap_or(json!(0))
+    // Rust's own parse rounds correctly; serde_json's, without its
+    // `float_roundtrip` feature, can miss the nearest double by one.
+    format!("{int}.{frac}")
+        .parse::<f64>()
+        .map_or(json!(0), |f| json!(f))
 }
 
 pub fn statistics(s: &Statistics, with_album_count: bool) -> Value {

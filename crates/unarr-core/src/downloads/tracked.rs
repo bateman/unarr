@@ -23,6 +23,8 @@ pub enum TrackedDownloadState {
     ImportPending,
     Importing,
     Imported,
+    /// Lidarr's: a download whose import left tracks behind.
+    ImportFailed,
     FailedPending,
     Failed,
     Ignored,
@@ -36,6 +38,7 @@ impl TrackedDownloadState {
             TrackedDownloadState::ImportPending => "importPending",
             TrackedDownloadState::Importing => "importing",
             TrackedDownloadState::Imported => "imported",
+            TrackedDownloadState::ImportFailed => "importFailed",
             TrackedDownloadState::FailedPending => "failedPending",
             TrackedDownloadState::Failed => "failed",
             TrackedDownloadState::Ignored => "ignored",

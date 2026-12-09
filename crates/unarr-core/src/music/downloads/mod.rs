@@ -5,7 +5,7 @@
 //! Radarr. The pieces with no media notion in them (the states, the
 //! queue's ids and order, what a removal can ask for, how a grab can
 //! fail) are the series side's. Completed downloads wait: their import is
-//! milestone 6c's.
+//! `crate::music::import::completed`.
 
 pub mod failed;
 pub mod grab;
@@ -49,6 +49,7 @@ pub struct MusicDownloads {
     refresh_lock: tokio::sync::Mutex<()>,
     commands: OnceLock<Arc<CommandQueue>>,
     grab_listener: OnceLock<GrabListener>,
+    notifier: OnceLock<Arc<crate::music::notifications::MusicNotifier>>,
 }
 
 impl MusicDownloads {
@@ -62,6 +63,7 @@ impl MusicDownloads {
             refresh_lock: tokio::sync::Mutex::new(()),
             commands: OnceLock::new(),
             grab_listener: OnceLock::new(),
+            notifier: OnceLock::new(),
         }
     }
 
@@ -71,6 +73,15 @@ impl MusicDownloads {
 
     pub fn commands(&self) -> Option<&Arc<CommandQueue>> {
         self.commands.get()
+    }
+
+    /// The notifications a grab is told to.
+    pub fn set_notifier(&self, notifier: Arc<crate::music::notifications::MusicNotifier>) {
+        let _ = self.notifier.set(notifier);
+    }
+
+    pub fn notifier(&self) -> Option<&Arc<crate::music::notifications::MusicNotifier>> {
+        self.notifier.get()
     }
 
     pub fn set_grab_listener(&self, listener: GrabListener) {
@@ -155,8 +166,8 @@ impl MusicDownloads {
                         Ok(mut t) => {
                             if t.state == TrackedDownloadState::Downloading {
                                 failed::check(conn, &mut t)?;
-                                completed_check(&mut t);
                             }
+                            crate::music::import::completed::check(conn, &mut t)?;
                             out.push(t);
                         }
                         Err(e) => tracing::error!(title, error = %e, "couldn't process tracked download"),
@@ -232,6 +243,23 @@ impl MusicDownloads {
                 tracked.remove(id);
             }
         }
+        self.rebuild_queue(now);
+    }
+
+    /// A tracked download as its import left it.
+    pub fn update_tracked(&self, mut t: TrackedAlbumDownload) {
+        t.is_trackable = !matches!(
+            t.state,
+            TrackedDownloadState::Imported | TrackedDownloadState::Failed | TrackedDownloadState::Ignored
+        );
+        self.tracked
+            .lock()
+            .recover()
+            .insert(t.item.download_id.clone(), t);
+    }
+
+    /// The queue made again from the tracked downloads as they are now.
+    pub fn rebuild_queue_now(&self, now: DateTime<Utc>) {
         self.rebuild_queue(now);
     }
 
@@ -340,13 +368,5 @@ impl MusicDownloads {
             failed::ignore_download(self, tracked, now).await?;
         }
         Ok(failed)
-    }
-}
-
-/// `CompletedDownloadService.Check`, up to where an import would start:
-/// a completed download waits for the importer of milestone 6c.
-fn completed_check(t: &mut TrackedAlbumDownload) {
-    if t.item.status == crate::downloadclients::DownloadItemStatus::Completed {
-        t.state = TrackedDownloadState::ImportPending;
     }
 }

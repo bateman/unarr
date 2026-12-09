@@ -1,0 +1,54 @@
+{
+  "onGrab": false,
+  "onReleaseImport": true,
+  "onUpgrade": true,
+  "onRename": true,
+  "onArtistAdd": false,
+  "onArtistDelete": false,
+  "onAlbumDelete": false,
+  "onHealthIssue": false,
+  "onHealthRestored": false,
+  "onDownloadFailure": false,
+  "onImportFailure": false,
+  "onTrackRetag": false,
+  "onApplicationUpdate": false,
+  "includeHealthWarnings": false,
+  "tags": [],
+  "name": "Mock Plex",
+  "implementation": "PlexServer",
+  "configContract": "PlexServerSettings",
+  "fields": [
+    {
+      "name": "host",
+      "value": "127.0.0.1"
+    },
+    {
+      "name": "port",
+      "value": 18989
+    },
+    {
+      "name": "useSsl",
+      "value": false
+    },
+    {
+      "name": "urlBase",
+      "value": ""
+    },
+    {
+      "name": "authToken",
+      "value": "mock-plex-token"
+    },
+    {
+      "name": "updateLibrary",
+      "value": true
+    },
+    {
+      "name": "mapFrom",
+      "value": ""
+    },
+    {
+      "name": "mapTo",
+      "value": ""
+    }
+  ]
+}

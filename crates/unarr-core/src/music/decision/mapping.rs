@@ -486,6 +486,21 @@ pub fn get_artist(
     Ok(find_artist_inexact(&artists, &aliases, &parsed.artist_name).cloned())
 }
 
+/// `ParsingService.GetArtist(title)`: by the artist name the title
+/// parses to, else the title itself, exactly then inexactly.
+pub fn get_artist_by_title(lookup: &dyn MusicLookup, title: &str) -> anyhow::Result<Option<Artist>> {
+    let name = crate::music::parser::parse_album_title(title)
+        .map(|p| p.artist_name)
+        .filter(|n| !n.trim().is_empty())
+        .unwrap_or_else(|| title.to_string());
+    let artists = lookup.artists()?;
+    if let Some(a) = find_artist_by_name(&artists, &name) {
+        return Ok(Some(a.clone()));
+    }
+    let aliases = |a: &Artist| lookup.aliases(a.metadata.id);
+    Ok(find_artist_inexact(&artists, &aliases, &name).cloned())
+}
+
 /// `ParsingService.GetAlbums`.
 pub fn get_albums(
     lookup: &dyn MusicLookup,

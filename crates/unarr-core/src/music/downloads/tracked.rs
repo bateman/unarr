@@ -84,7 +84,7 @@ fn state_from_history(event: i64) -> TrackedDownloadState {
         download_event::IMPORTED => TrackedDownloadState::Imported,
         download_event::FAILED => TrackedDownloadState::Failed,
         download_event::IGNORED => TrackedDownloadState::Ignored,
-        download_event::IMPORT_INCOMPLETE => TrackedDownloadState::ImportBlocked,
+        download_event::IMPORT_INCOMPLETE => TrackedDownloadState::ImportFailed,
         _ => TrackedDownloadState::Downloading,
     }
 }
@@ -122,15 +122,25 @@ pub fn history_by_download_id(
     Ok(rows.collect::<Result<_, _>>()?)
 }
 
-/// The latest download history event of a download, with its indexer.
-fn latest_download_history(conn: &Connection, download_id: &str) -> anyhow::Result<Option<(i64, i64)>> {
+/// The latest download history event of a download, with its data.
+fn latest_download_history(
+    conn: &Connection,
+    download_id: &str,
+) -> anyhow::Result<Option<(i64, serde_json::Value)>> {
     let mut stmt = conn.prepare_cached(
-        "SELECT event_type, coalesce(indexer_id, 0) FROM download_history WHERE download_id = ?1
+        "SELECT event_type, data FROM download_history WHERE download_id = ?1
           ORDER BY date DESC, id DESC LIMIT 1",
     )?;
     let mut rows = stmt.query([download_id])?;
     Ok(match rows.next()? {
-        Some(r) => Some((r.get(0)?, r.get(1)?)),
+        Some(r) => {
+            let data: Option<String> = r.get(1)?;
+            Some((
+                r.get(0)?,
+                data.and_then(|d| serde_json::from_str(&d).ok())
+                    .unwrap_or_default(),
+            ))
+        }
         None => None,
     })
 }
@@ -187,8 +197,25 @@ pub fn track(
         tracked.remote = Some(Arc::new(map_by_title(lookup, p)?));
     }
     let download_history = latest_download_history(conn, tracked.download_id())?;
-    if let Some((event, _)) = download_history {
+    if let Some((event, data)) = download_history {
         tracked.state = state_from_history(event);
+        if event == download_event::IMPORT_INCOMPLETE {
+            let messages: Vec<StatusMessage> = data["statusMessages"]
+                .as_str()
+                .and_then(|m| serde_json::from_str::<Vec<serde_json::Value>>(m).ok())
+                .unwrap_or_default()
+                .iter()
+                .map(|m| StatusMessage {
+                    title: m["title"].as_str().unwrap_or("").to_string(),
+                    messages: m["messages"]
+                        .as_array()
+                        .map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect())
+                        .unwrap_or_default(),
+                })
+                .collect();
+            tracked.status = TrackedDownloadStatus::Warning;
+            tracked.status_messages = messages;
+        }
     }
     if let Some(first) = history.first() {
         let grabbed = history.iter().find(|h| h.event_type == history_event::GRABBED);

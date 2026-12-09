@@ -1,0 +1,86 @@
+{
+  "body": [
+    {
+      "absoluteTrackNumber": 1,
+      "albumId": 1344,
+      "artistId": 27,
+      "duration": 236786,
+      "explicit": false,
+      "foreignRecordingId": "81d260e3-995c-49be-b28b-6a5f82b084ec",
+      "foreignTrackId": "aeaf330e-ae4e-3df1-abf2-e659ea64d041",
+      "hasFile": true,
+      "id": 229235,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "The Fallen (Ruined by Justice)",
+      "trackFileId": 43921,
+      "trackNumber": "1"
+    },
+    {
+      "absoluteTrackNumber": 2,
+      "albumId": 1344,
+      "artistId": 27,
+      "duration": 372120,
+      "explicit": false,
+      "foreignRecordingId": "295d16bc-d21c-49b3-9795-2b83cfe5ac9a",
+      "foreignTrackId": "868bbc3e-9507-311b-b64f-07a5153ef3f1",
+      "hasFile": true,
+      "id": 229236,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "I’m Your Villain (Remixed by Lindstrom)",
+      "trackFileId": 43922,
+      "trackNumber": "2"
+    },
+    {
+      "absoluteTrackNumber": 3,
+      "albumId": 1344,
+      "artistId": 27,
+      "duration": 463546,
+      "explicit": false,
+      "foreignRecordingId": "e42610ac-c8f6-4302-9fa2-987c1410c2b6",
+      "foreignTrackId": "28b84b48-e8dd-3d7e-ac21-da5e948eee6f",
+      "hasFile": true,
+      "id": 229237,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Do You Want To (Erol Alkan’s Glam Racket)",
+      "trackFileId": 43923,
+      "trackNumber": "3"
+    },
+    {
+      "absoluteTrackNumber": 4,
+      "albumId": 1344,
+      "artistId": 27,
+      "duration": 401626,
+      "explicit": false,
+      "foreignRecordingId": "685ad532-33a1-403e-9790-2d800c72c64b",
+      "foreignTrackId": "5a2a700d-04da-3f72-907a-9db90d8957a6",
+      "hasFile": true,
+      "id": 229238,
+      "mediumNumber": 1,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "title": "Outsiders (Remixed by Isolée)",
+      "trackFileId": 43924,
+      "trackNumber": "4"
+    }
+  ],
+  "recordedAt": "2026-12-09T02:03:52Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/track?albumId=1344"
+  },
+  "status": 200
+}

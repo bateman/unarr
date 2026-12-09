@@ -69,6 +69,9 @@ recorder creates for real), and `complete` copies a clip from
 picks the clip (`episode` by default; `episode-dual`, `sample`), and
 `extras=<clip>:<relative name>,...` adds more files under the folder, with
 `{title}` replaced by the item's title (`extras=sample:Sample/{title}.sample.mkv`).
+`music=<folder>[,<folder>/<file>...]` copies Lidarr's audio clips from
+`tests/fixtures/music/` instead, under their own names: a whole folder
+(`music=tagged`) or single files (`music=formats/01.flac`).
 
 The Plex, Discord and webhook stand-ins keep every request they receive,
 with method, path, query, the headers that matter and the parsed body:
@@ -79,16 +82,18 @@ with method, path, query, the headers that matter and the parsed body:
 
 Plex answers one TV section whose location is `--tv DIR` (`/tv` by default,
 the Sonarr fixture's root folder) and one movie section at `--movies DIR`
-(`/movies`, the Radarr fixture's), accepts the token `mock-plex-token` and rejects
+(`/movies`, the Radarr fixture's) and one music section at `--music DIR`
+(`/music`, the Lidarr fixture's), accepts the token `mock-plex-token` and rejects
 any other with 401, as a real server does.
 
 A removal that asks for the data to go (SABnzbd `del_files=1`, NZBGet
 `GroupFinalDelete`, qBittorrent `deleteFiles=true`, Transmission
 `delete-local-data`) deletes the item's folder, as the real clients do. Two
 more control endpoints put files on disk for the disk-scan and drop-folder
-flows, under the downloads, TV or movies directory only:
+flows, under the downloads, TV, movies or music directory only:
 
     POST /mock/fs/write?path=<absolute>&clip=<name>   copy a clip there (parents created)
+    POST /mock/fs/write?path=<absolute>&music=<folder>/<file>   the same with an audio clip
     POST /mock/fs/remove?path=<absolute>              delete that file or folder
 
 Metadata upstreams. The originals call Skyhook, the Servarr services, XEM
@@ -171,6 +176,7 @@ PLEX_VERSION = "1.41.0.8992-8e6b099a8"
 DOWNLOADS = "/downloads"
 TV = "/tv"
 MOVIES = "/movies"
+MUSIC = "/music"
 # The movie section's location as Plex reports it, when a recording moves
 # it away from MOVIES (`POST /mock/plex/sections?movies=<path>`).
 PLEX_MOVIES = None
@@ -182,6 +188,8 @@ LIDARR_HOSTS: set[str] = set()
 LIDARR_VERSION = "2.14.5.4836"
 # The clips `complete` copies into the download folders.
 MEDIA = Path("tests/fixtures/media")
+# Lidarr's audio clips (tests/fixtures/music/README.md).
+MUSIC_CLIPS = Path("tests/fixtures/music")
 
 
 def dl(rest: str = "") -> str:
@@ -567,7 +575,7 @@ def inside_mock_dirs(path: str) -> bool:
     """Only the mock's own directories are written to or deleted from."""
     if not path.startswith("/") or "/../" in path + "/":
         return False
-    return any(path == d or path.startswith(d + "/") for d in (DOWNLOADS, TV, MOVIES))
+    return any(path == d or path.startswith(d + "/") for d in (DOWNLOADS, TV, MOVIES, MUSIC))
 
 
 def remove_path(path: str) -> bool:
@@ -595,10 +603,32 @@ def qbit_save_path(t: dict) -> str:
     return dl(f"/{t['category']}/") if t["category"] else dl("/")
 
 
+def music_clips(spec: str) -> list[Path]:
+    """The audio clips `music=` names: folders whole, or single files, all
+    under tests/fixtures/music and nowhere else."""
+    clips: list[Path] = []
+    for item in filter(None, spec.split(",")):
+        if item.startswith("/") or ".." in item.split("/"):
+            log(f"music clip {item} refused")
+            continue
+        source = MUSIC_CLIPS / item
+        clips.extend(sorted(p for p in source.iterdir() if p.is_file()) if source.is_dir() else [source])
+    return clips
+
+
 def materialise(folder: str, title: str, q: dict[str, str]) -> None:
     """Copy the fixture clips into `folder` as the download's files."""
     target = Path(folder)
     target.mkdir(parents=True, exist_ok=True)
+    if q.get("music"):
+        for source in music_clips(q["music"]):
+            if not source.is_file():
+                log(f"no clip {source}; not written")
+                continue
+            dest = target / source.name
+            dest.write_bytes(source.read_bytes())
+            log(f"wrote {dest} ({dest.stat().st_size} bytes)")
+        return
     files = [(q.get("clip") or "episode", f"{title}.mkv")]
     for extra in filter(None, (q.get("extras") or "").split(",")):
         clip, _, name = extra.partition(":")
@@ -839,9 +869,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if rest in ("fs/write", "fs/remove"):
             path = q.get("path", "")
             if not inside_mock_dirs(path):
-                return self.json({"ok": False, "error": f"{path} is not under {DOWNLOADS}, {TV} or {MOVIES}"}, f"mock/{rest}", 400)
+                return self.json({"ok": False, "error": f"{path} is not under {DOWNLOADS}, {TV}, {MOVIES} or {MUSIC}"}, f"mock/{rest}", 400)
             if rest == "fs/write":
-                source = MEDIA / f"{q.get('clip') or 'episode'}.mkv"
+                source = (music_clips(q["music"]) or [MUSIC_CLIPS / q["music"]])[0] if q.get("music") else MEDIA / f"{q.get('clip') or 'episode'}.mkv"
                 if not source.is_file():
                     return self.json({"ok": False, "error": f"no clip {source}"}, "mock/fs/write", 404)
                 Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -962,9 +992,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if path == "/identity":
             return self.json({"MediaContainer": {"size": 0, "claimed": True, "machineIdentifier": "6d0f2a9c1b3e4d5f8a7b6c5d4e3f2a1b0c9d8e7f", "version": PLEX_VERSION}}, "plex/identity")
         if path == "/library/sections":
-            return self.json({"MediaContainer": {"size": 2, "allowSync": False, "title1": "Plex Library", "Directory": [
+            return self.json({"MediaContainer": {"size": 3, "allowSync": False, "title1": "Plex Library", "Directory": [
                 {"allowSync": True, "art": "/:/resources/show-fanart.jpg", "composite": "/library/sections/2/composite/1736478720", "filters": True, "refreshing": False, "thumb": "/:/resources/show.png", "key": "2", "type": "show", "title": "TV Shows", "agent": "tv.plex.agents.series", "scanner": "Plex TV Series", "language": "en-US", "uuid": "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0", "updatedAt": 1736478720, "createdAt": 1736478720, "scannedAt": 1736478720, "content": True, "directory": True, "contentChangedAt": 1, "hidden": 0, "Location": [{"id": 2, "path": TV}]},
                 {"allowSync": True, "art": "/:/resources/movie-fanart.jpg", "composite": "/library/sections/1/composite/1736478720", "filters": True, "refreshing": False, "thumb": "/:/resources/movie.png", "key": "1", "type": "movie", "title": "Movies", "agent": "tv.plex.agents.movie", "scanner": "Plex Movie", "language": "en-US", "uuid": "1a2b3c4d-5e6f-7081-92a3-b4c5d6e7f809", "updatedAt": 1736478720, "createdAt": 1736478720, "scannedAt": 1736478720, "content": True, "directory": True, "contentChangedAt": 1, "hidden": 0, "Location": [{"id": 1, "path": PLEX_MOVIES or MOVIES}]},
+                {"allowSync": True, "art": "/:/resources/artist-fanart.jpg", "composite": "/library/sections/3/composite/1736478720", "filters": True, "refreshing": False, "thumb": "/:/resources/artist.png", "key": "3", "type": "artist", "title": "Music", "agent": "tv.plex.agents.music", "scanner": "Plex Music", "language": "en-US", "uuid": "2b3c4d5e-6f70-8192-a3b4-c5d6e7f8091a", "updatedAt": 1736478720, "createdAt": 1736478720, "scannedAt": 1736478720, "content": True, "directory": True, "contentChangedAt": 1, "hidden": 0, "Location": [{"id": 3, "path": MUSIC}]},
             ]}}, "plex/sections")
         m = re.fullmatch(r"/library/sections/(\d+)/refresh", path)
         if m:
@@ -1537,7 +1568,7 @@ class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
 
 
 def main() -> None:
-    global DOWNLOADS, TV, MOVIES, MEDIA
+    global DOWNLOADS, TV, MOVIES, MUSIC, MEDIA, MUSIC_CLIPS
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--listen", default="127.0.0.1:18989")
     ap.add_argument("--fixtures", default="tests/fixtures", type=Path)
@@ -1545,6 +1576,7 @@ def main() -> None:
     ap.add_argument("--downloads", default=DOWNLOADS, help="the directory the download clients report and fill (default /downloads)")
     ap.add_argument("--tv", default=TV, help="the TV library location Plex reports (default /tv)")
     ap.add_argument("--movies", default=MOVIES, help="the movie library location Plex reports (default /movies)")
+    ap.add_argument("--music", default=MUSIC, help="the music library location Plex reports (default /music)")
     ap.add_argument("--tls-cert", type=Path, help="certificate for the metadata hosts' CONNECT tunnels")
     ap.add_argument("--tls-key", type=Path, help="its private key")
     ap.add_argument("--record-metadata", action="store_true", help="fetch a missing metadata fixture from the real host and keep it")
@@ -1568,7 +1600,9 @@ def main() -> None:
     DOWNLOADS = args.downloads.rstrip("/") or "/"
     TV = args.tv.rstrip("/") or "/"
     MOVIES = args.movies.rstrip("/") or "/"
+    MUSIC = args.music.rstrip("/") or "/"
     MEDIA = args.fixtures / "media"
+    MUSIC_CLIPS = args.fixtures / "music"
     STATE.reset()
     host, _, port = args.listen.rpartition(":")
     Handler.fixtures = args.fixtures

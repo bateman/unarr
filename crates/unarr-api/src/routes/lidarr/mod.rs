@@ -10,6 +10,7 @@ pub mod activity;
 pub mod catalog;
 pub mod config;
 pub mod feed;
+pub mod import;
 pub mod library;
 pub mod queue;
 pub mod release;
@@ -286,14 +287,33 @@ pub fn api_router() -> Router<AppState> {
                 .put(downloadclient_writes::update)
                 .delete(downloadclient_writes::delete),
         );
-    let router = provider_reads!(
-        router,
-        "/notification",
-        notifications,
-        notification,
-        notification_schema,
-        "NotificationDefinition"
-    );
+    let router = router
+        .route(
+            "/notification",
+            get(shared_providers::notifications).post(crate::routes::notification_writes::create),
+        )
+        .route("/notification/schema", get(shared_providers::notification_schema))
+        .route(
+            "/notification/test",
+            post(crate::routes::notification_writes::test),
+        )
+        .route(
+            "/notification/testall",
+            post(crate::routes::notification_writes::test_all),
+        )
+        .route(
+            "/notification/action/{name}",
+            post(crate::routes::notification_writes::action),
+        )
+        .route(
+            "/notification/{id}",
+            by_id(shared_providers::notification, "NotificationDefinition")
+                .put(crate::routes::notification_writes::update)
+                .delete(crate::routes::notification_writes::delete),
+        )
+        .route("/manualimport", get(import::manual_import))
+        .route("/rename", get(import::rename))
+        .route("/retag", get(import::retag));
     let router = provider_reads!(
         router,
         "/importlist",

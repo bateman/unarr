@@ -1133,7 +1133,7 @@ pub fn requires_episode_title(
 fn replace_token(
     c: &fancy_regex::Captures<str>,
     h: &Handlers<'_>,
-    config: &NamingConfig,
+    clean: &dyn Fn(&str) -> String,
     escape: bool,
 ) -> String {
     if let Some(escaped) = c.name("escaped") {
@@ -1173,7 +1173,7 @@ fn replace_token(
     if !is_blank(&m.separator) {
         text = text.replace(' ', &m.separator);
     }
-    text = clean_file_name(&text, config);
+    text = clean(&text);
     if !is_blank(&text) {
         text = format!("{}{}{}", m.prefix, text, m.suffix);
     }
@@ -1184,9 +1184,19 @@ fn replace_token(
 }
 
 fn replace_tokens(pattern: &str, h: &Handlers<'_>, config: &NamingConfig, escape: bool) -> String {
+    replace_tokens_by(pattern, h, &|t| clean_file_name(t, config), escape)
+}
+
+/// `ReplaceTokens` with the application's own cleaning of each value.
+pub(crate) fn replace_tokens_by(
+    pattern: &str,
+    h: &Handlers<'_>,
+    clean: &dyn Fn(&str) -> String,
+    escape: bool,
+) -> String {
     title_re()
         .replace_all(pattern, |c: &fancy_regex::Captures<str>| {
-            replace_token(c, h, config, escape)
+            replace_token(c, h, clean, escape)
         })
         .into_owned()
 }

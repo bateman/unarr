@@ -1,0 +1,134 @@
+{
+  "body": [
+    {
+      "albumId": 471,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-12-09T02:04:38Z",
+      "id": 43925,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "128 kbps",
+        "audioBits": "",
+        "audioChannels": 1,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/track01.mp3",
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 14,
+      "size": 97010
+    },
+    {
+      "albumId": 471,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-12-09T02:04:38Z",
+      "id": 43926,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "128 kbps",
+        "audioBits": "",
+        "audioChannels": 1,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/track02.mp3",
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 14,
+      "size": 97010
+    },
+    {
+      "albumId": 471,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-12-09T02:04:38Z",
+      "id": 43927,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "128 kbps",
+        "audioBits": "",
+        "audioChannels": 1,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/track03.mp3",
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 14,
+      "size": 97010
+    },
+    {
+      "albumId": 471,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-12-09T02:04:38Z",
+      "id": 43928,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "128 kbps",
+        "audioBits": "",
+        "audioChannels": 1,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/track04.mp3",
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 14,
+      "size": 97010
+    }
+  ],
+  "recordedAt": "2026-12-09T02:04:53Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/trackfile?albumId=471"
+  },
+  "status": 200
+}

@@ -251,7 +251,6 @@ pub fn state_name(s: TrackedDownloadState) -> &'static str {
     match s {
         TrackedDownloadState::FailedPending => "downloadFailedPending",
         TrackedDownloadState::Failed => "downloadFailed",
-        TrackedDownloadState::ImportBlocked => "importFailed",
         other => other.as_str(),
     }
 }

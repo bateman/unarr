@@ -91,6 +91,8 @@ pub struct MockDirs {
     pub tv: Option<PathBuf>,
     /// The movie library location Plex reports; `/movies` when `None`.
     pub movies: Option<PathBuf>,
+    /// The music library location Plex reports; `/music` when `None`.
+    pub music: Option<PathBuf>,
 }
 
 impl Mock {
@@ -105,6 +107,7 @@ impl Mock {
     pub async fn start_with(fixtures: PathBuf, port: u16, dirs: MockDirs) -> anyhow::Result<Mock> {
         let mut state = clients::ClientState::default();
         state.media = fixtures.join("media");
+        state.music_clips = fixtures.join("music");
         if let Some(d) = &dirs.downloads {
             state.downloads = d.to_string_lossy().trim_end_matches('/').to_string();
             state.owned.push(state.downloads.clone());
@@ -116,6 +119,10 @@ impl Mock {
         if let Some(d) = &dirs.movies {
             state.movies = d.to_string_lossy().trim_end_matches('/').to_string();
             state.owned.push(state.movies.clone());
+        }
+        if let Some(d) = &dirs.music {
+            state.music = d.to_string_lossy().trim_end_matches('/').to_string();
+            state.owned.push(state.music.clone());
         }
         let shared = Shared {
             fixtures,
@@ -395,7 +402,14 @@ async fn handle(
         if let Some(reply) = acoustid::handle(&shared.fixtures, &method, &path, &headers, &body) {
             break 'route reply;
         }
-        if let Some(reply) = metadata::handle(&shared.fixtures, &path, uri.query().unwrap_or("")) {
+        // A POST (Lidarr's `search/fingerprint`) is named by its body, as
+        // the Python mock names it.
+        let metadata_query = if method == axum::http::Method::POST && !body.is_empty() {
+            String::from_utf8_lossy(&body).into_owned()
+        } else {
+            uri.query().unwrap_or("").to_string()
+        };
+        if let Some(reply) = metadata::handle(&shared.fixtures, &path, &metadata_query) {
             break 'route reply;
         }
         if let Some(reply) = capture::handle(&shared.fixtures, &method, &path, &query, &headers, &body) {

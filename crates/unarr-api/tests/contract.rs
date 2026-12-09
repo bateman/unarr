@@ -475,6 +475,7 @@ async fn start_mock(dirs: &ReplayDirs) -> unarr_mock::Mock {
             downloads: Some(dirs.downloads.clone()),
             tv: Some(dirs.tv.clone()),
             movies: None,
+            music: None,
         },
     )
     .await
@@ -1693,6 +1694,7 @@ async fn the_hub_tells_other_tabs_what_the_original_tells_them() {
             downloads: Some(dirs.downloads.clone()),
             tv: Some(dirs.tv.clone()),
             movies: None,
+            music: None,
         },
     )
     .await
@@ -2316,6 +2318,7 @@ async fn replay_with_own_mock(list: &str) -> Replayed {
             downloads: Some(dirs.downloads.clone()),
             tv: Some(dirs.tv.clone()),
             movies: None,
+            music: None,
         },
     )
     .await

@@ -512,6 +512,7 @@ async fn radarr_golden_responses_match() {
             downloads: Some(dirs.downloads.clone()),
             tv: None,
             movies: Some(dirs.movies.clone()),
+            music: None,
         },
     )
     .await
@@ -898,6 +899,7 @@ async fn the_hub_and_the_refresh_after_a_scan_are_the_originals() {
             downloads: Some(dirs.downloads.clone()),
             tv: None,
             movies: Some(dirs.movies.clone()),
+            music: None,
         },
     )
     .await
@@ -1063,6 +1065,7 @@ async fn live_app(name: &str) -> (ReplayDirs, unarr_mock::Mock, AppState, axum::
             downloads: Some(dirs.downloads.clone()),
             tv: None,
             movies: Some(dirs.movies.clone()),
+            music: None,
         },
     )
     .await
@@ -1423,6 +1426,7 @@ async fn replay_list(list: &'static str, mode: fn(&str) -> Mode, excused_hub: &[
             downloads: Some(dirs.downloads.clone()),
             tv: None,
             movies: Some(dirs.movies.clone()),
+            music: None,
         },
     )
     .await
