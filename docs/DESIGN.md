@@ -3569,3 +3569,38 @@ could not settle it. What changed, and what was decided on the way:
   score is 0 and the list empty, the specification accepts. A completed
   download waits for the import (6c) as `ImportPending`. The pending
   releases are kept and processed, not listed in the queue.
+
+## 30. Decisions taken in phase 6c (first half)
+
+- **Tag readers of Unarr's own** (decision 3, A). `music::tags` reads
+  MP3 (ID3v2.2 to 2.4, ID3v1, APE), FLAC (Vorbis comments, pictures),
+  WMA (ASF), WavPack (APEv2) and M4A (iTunes atoms), ported from the
+  TagLibSharp fork Lidarr ships, quirks included: the combined tag's first
+  value wins, the 2.3 date frames are folded into `TDRC` as `yyyy-dd-MM`,
+  only `Xing` (not `Info`) marks an MPEG file VBR, and a WMA's duration
+  takes the preroll off twice. Any other format reads as a file TagLib
+  refuses: no tags, the quality from the name. The test is the original's
+  reading of the clips (`tests/fixtures/lidarr/tags`, `manualimport`).
+- **`fpcalc` external, AcoustID with Lidarr's key** (decisions 2 and 6,
+  A). Found as ffprobe is (`--fpcalc`, `UNARR_FPCALC`, the `PATH`); the
+  pinned binary is chromaprint's static 1.6.0 (`upstream/fpcalc.pin`).
+  The original's tarball ships a static `fpcalc` of its own, so the
+  oracle fingerprints: both mocks answer AcoustID's gzip lookup from
+  hand-made answers keyed by the clips' fingerprints, read from the
+  mock's log of the original's lookups.
+- **The metadata server read as the original reads it** (decision 4, A):
+  `album/{id}`, the album search and `search/fingerprint`, mapped by
+  `SkyHookProxy`'s rules, keys read in any case as Json.NET reads them.
+  Only a root folder scan that adds artists asks it; a download or a
+  manual import never does.
+- **Identification behind two traits.** `Library` (the database, or a
+  library in memory) and `RemoteAlbums` (the server) answer the
+  candidates; fingerprints and the aggregators are traits too, so the
+  service runs alike in the tests and the import. Munkres keeps the
+  original's step order: ties fall the same way.
+- **The vectors on recorded metadata.** The original's seven cases fetch
+  their artists live and run only by hand. Their answers are recorded once
+  and trimmed to what a case can reach (`scripts/identification-vectors.py`).
+  Three cases no longer give the release they name, for reasons of the
+  data, not of the port (two exact ties, one new release); the test says
+  which release the original's rules pick and why.

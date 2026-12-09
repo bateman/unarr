@@ -1,0 +1,6808 @@
+[
+ {
+  "id": "9c03cd1a-4bde-30ca-b06a-e62dfc066b11",
+  "oldids": [],
+  "disambiguation": "",
+  "title": "Remixes",
+  "aliases": [],
+  "type": "Album",
+  "secondarytypes": [
+   "Compilation",
+   "Remix"
+  ],
+  "releasedate": "2006-01-01",
+  "artistid": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+  "rating": {
+   "Count": 1,
+   "Value": 4.0
+  },
+  "links": [
+   {
+    "target": "https://www.discogs.com/master/74769",
+    "type": "discogs"
+   }
+  ],
+  "genres": [
+   "Glitch",
+   "Electronic",
+   "House",
+   "Indie Rock",
+   "Rock"
+  ],
+  "images": [
+   {
+    "CoverType": "Cover",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/cc7536ba-7325-44cc-9240-14b73721a167/37912157336-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/cc7536ba-7325-44cc-9240-14b73721a167/37912157336-1200.jpg"
+   }
+  ],
+  "Releases": [
+   {
+    "Id": "6157b318-0987-4f51-8d5c-b301b6fd6998",
+    "OldIds": [],
+    "Title": "Remixes",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [],
+    "Label": [],
+    "Media": [],
+    "ReleaseDate": null,
+    "TrackCount": 4,
+    "Tracks": [
+     {
+      "Id": "aeaf330e-ae4e-3df1-abf2-e659ea64d041",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "81d260e3-995c-49be-b28b-6a5f82b084ec",
+      "OldRecordingIds": [
+       "ad909351-48c6-4ce1-b42f-f4e17db32b97",
+       "64045731-6287-4066-84e6-ee95b0d68dc5",
+       "cf13234a-ef68-4993-8eb2-371a947e6319",
+       "711a8d6c-dbd4-450e-9968-7d8be1768d6a",
+       "31f09f29-6bee-45a8-84bd-54c6bf168101"
+      ],
+      "TrackName": "The Fallen (Ruined by Justice)",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 236786,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "868bbc3e-9507-311b-b64f-07a5153ef3f1",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "295d16bc-d21c-49b3-9795-2b83cfe5ac9a",
+      "OldRecordingIds": [],
+      "TrackName": "I’m Your Villain (Remixed by Lindstrom)",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 372120,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "28b84b48-e8dd-3d7e-ac21-da5e948eee6f",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "e42610ac-c8f6-4302-9fa2-987c1410c2b6",
+      "OldRecordingIds": [
+       "d9e80edc-f8c6-4554-9dc4-3b0ebd1ca567",
+       "79a0992b-ad8b-4deb-81c2-53255ae69c3e",
+       "7a30fd4f-0aa8-4616-8265-4069b841d520",
+       "2867e085-3672-48fe-aca0-e2974e007d8c",
+       "5391fa75-a021-4a05-927f-3e4457c42149"
+      ],
+      "TrackName": "Do You Want To (Erol Alkan’s Glam Racket)",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 463546,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5a2a700d-04da-3f72-907a-9db90d8957a6",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "685ad532-33a1-403e-9790-2d800c72c64b",
+      "OldRecordingIds": [],
+      "TrackName": "Outsiders (Remixed by Isolée)",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 401626,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "cbda6484-2564-4d2c-a298-a73751fe3da3",
+    "OldIds": [],
+    "Title": "Remixes",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United States"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "12\" Vinyl"
+     }
+    ],
+    "ReleaseDate": "2006-01-01",
+    "TrackCount": 4,
+    "Tracks": [
+     {
+      "Id": "a094be50-1233-4d09-afba-ec5bcac3150e",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "81d260e3-995c-49be-b28b-6a5f82b084ec",
+      "OldRecordingIds": [
+       "ad909351-48c6-4ce1-b42f-f4e17db32b97",
+       "64045731-6287-4066-84e6-ee95b0d68dc5",
+       "cf13234a-ef68-4993-8eb2-371a947e6319",
+       "711a8d6c-dbd4-450e-9968-7d8be1768d6a",
+       "31f09f29-6bee-45a8-84bd-54c6bf168101"
+      ],
+      "TrackName": "The Fallen (Ruined by Justice)",
+      "TrackNumber": "A1",
+      "TrackPosition": 1,
+      "DurationMs": 236786,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "4d628801-0908-4dff-9e0b-fd1a03190e43",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "295d16bc-d21c-49b3-9795-2b83cfe5ac9a",
+      "OldRecordingIds": [],
+      "TrackName": "I’m Your Villain (Remixed by Lindstrom)",
+      "TrackNumber": "A2",
+      "TrackPosition": 2,
+      "DurationMs": 372120,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "49bb1659-93d6-494b-aded-088ff97bf130",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "e42610ac-c8f6-4302-9fa2-987c1410c2b6",
+      "OldRecordingIds": [
+       "d9e80edc-f8c6-4554-9dc4-3b0ebd1ca567",
+       "79a0992b-ad8b-4deb-81c2-53255ae69c3e",
+       "7a30fd4f-0aa8-4616-8265-4069b841d520",
+       "2867e085-3672-48fe-aca0-e2974e007d8c",
+       "5391fa75-a021-4a05-927f-3e4457c42149"
+      ],
+      "TrackName": "Do You Want To (Erol Alkan’s Glam Racket)",
+      "TrackNumber": "B1",
+      "TrackPosition": 3,
+      "DurationMs": 463546,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "6c54bf2f-45df-4192-9fbd-238d7fe61700",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "685ad532-33a1-403e-9790-2d800c72c64b",
+      "OldRecordingIds": [],
+      "TrackName": "Outsiders (Remixed by Isolée)",
+      "TrackNumber": "B2",
+      "TrackPosition": 4,
+      "DurationMs": 401626,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "cc7536ba-7325-44cc-9240-14b73721a167",
+    "OldIds": [],
+    "Title": "Remixes",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United States"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2006-01-01",
+    "TrackCount": 4,
+    "Tracks": [
+     {
+      "Id": "2abce7af-9fd5-42f5-8474-5f208a7ebfa9",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "81d260e3-995c-49be-b28b-6a5f82b084ec",
+      "OldRecordingIds": [
+       "ad909351-48c6-4ce1-b42f-f4e17db32b97",
+       "64045731-6287-4066-84e6-ee95b0d68dc5",
+       "cf13234a-ef68-4993-8eb2-371a947e6319",
+       "711a8d6c-dbd4-450e-9968-7d8be1768d6a",
+       "31f09f29-6bee-45a8-84bd-54c6bf168101"
+      ],
+      "TrackName": "The Fallen (Ruined by Justice)",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 236786,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "4d4bfe12-abcb-4fcd-b1c6-ff818841e9a2",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "295d16bc-d21c-49b3-9795-2b83cfe5ac9a",
+      "OldRecordingIds": [],
+      "TrackName": "I’m Your Villain (Remixed by Lindstrom)",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 372120,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "8a9ab10e-1264-4b08-afc2-a1d709e751df",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "e42610ac-c8f6-4302-9fa2-987c1410c2b6",
+      "OldRecordingIds": [
+       "d9e80edc-f8c6-4554-9dc4-3b0ebd1ca567",
+       "79a0992b-ad8b-4deb-81c2-53255ae69c3e",
+       "7a30fd4f-0aa8-4616-8265-4069b841d520",
+       "2867e085-3672-48fe-aca0-e2974e007d8c",
+       "5391fa75-a021-4a05-927f-3e4457c42149"
+      ],
+      "TrackName": "Do You Want To (Erol Alkan’s Glam Racket)",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 463546,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0b382b23-e7d9-4598-b48f-f525417480b0",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "685ad532-33a1-403e-9790-2d800c72c64b",
+      "OldRecordingIds": [],
+      "TrackName": "Outsiders (Remixed by Isolée)",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 401626,
+      "MediumNumber": 1
+     }
+    ]
+   }
+  ],
+  "overview": null,
+  "artists": [
+   {
+    "artistaliases": [
+     "Ferdinand, Franz"
+    ],
+    "artistname": "Franz Ferdinand",
+    "disambiguation": "Scottish rock band",
+    "genres": [
+     "Indie Rock",
+     "Post-Punk Revival",
+     "Dance-Punk",
+     "Art Rock",
+     "Alternative Dance",
+     "Alternative Rock",
+     "Post-Punk",
+     "New Wave",
+     "Rock",
+     "Indietronica",
+     "Dance-Rock",
+     "Indie Pop",
+     "Britpop",
+     "Pop"
+    ],
+    "id": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+    "images": [],
+    "links": [
+     {
+      "target": "http://www.franzferdinand.co.uk/",
+      "type": "franzferdinand"
+     },
+     {
+      "target": "https://www.discogs.com/artist/170994",
+      "type": "discogs"
+     },
+     {
+      "target": "http://www.franzferdinand.net/",
+      "type": "franzferdinand"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm1661222/",
+      "type": "imdb"
+     },
+     {
+      "target": "https://myspace.com/franzferdinand",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.facebook.com/officialfranzferdinand",
+      "type": "facebook"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000172582",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.last.fm/music/Franz+Ferdinand",
+      "type": "last"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q173180",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/franz-ferdinand",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://secondhandsongs.com/artist/18999",
+      "type": "secondhandsongs"
+     },
+     {
+      "target": "http://viaf.org/viaf/168721284",
+      "type": "viaf"
+     },
+     {
+      "target": "https://twitter.com/Franz_Ferdinand",
+      "type": "twitter"
+     },
+     {
+      "target": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg",
+      "type": "wikimedia"
+     },
+     {
+      "target": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html",
+      "type": "muzikum"
+     },
+     {
+      "target": "http://rightthoughtsrightwords.tumblr.com/",
+      "type": "tumblr"
+     },
+     {
+      "target": "https://soundcloud.com/franzferdinand",
+      "type": "soundcloud"
+     },
+     {
+      "target": "http://www.worldcat.org/identities/nc-franz%20ferdinand/",
+      "type": "worldcat"
+     },
+     {
+      "target": "https://d-nb.info/gnd/6507800-7",
+      "type": "d-nb"
+     },
+     {
+      "target": "http://id.loc.gov/authorities/names/no2004019522",
+      "type": "loc"
+     },
+     {
+      "target": "https://catalogue.bnf.fr/ark:/12148/cb145855762",
+      "type": "bnf"
+     },
+     {
+      "target": "https://www.instagram.com/franz_ferdinand/",
+      "type": "instagram"
+     },
+     {
+      "target": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A",
+      "type": "spotify"
+     },
+     {
+      "target": "https://www.songkick.com/artists/323763",
+      "type": "songkick"
+     },
+     {
+      "target": "https://www.deezer.com/artist/919",
+      "type": "deezer"
+     },
+     {
+      "target": "https://franzferdinand.com/",
+      "type": "franzferdinand"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ",
+      "type": "youtube"
+     },
+     {
+      "target": "https://imvdb.com/n/franz-ferdinand",
+      "type": "imvdb"
+     },
+     {
+      "target": "https://tidal.com/artist/27439",
+      "type": "tidal"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.bandsintown.com/a/596",
+      "type": "bandsintown"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.whosampled.com/Franz-Ferdinand/",
+      "type": "whosampled"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/6596751",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/6596751",
+      "type": "apple"
+     },
+     {
+      "target": "https://itunes.apple.com/us/artist/id6596751",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.musik-sammler.de/artist/franz-ferdinand/",
+      "type": "musik-sammler"
+     },
+     {
+      "target": "https://www.junodownload.com/artists/Franz+Ferdinand/",
+      "type": "junodownload"
+     },
+     {
+      "target": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.tiktok.com/@officialfranzferdinand",
+      "type": "tiktok"
+     },
+     {
+      "target": "https://www.threads.com/@franz_ferdinand",
+      "type": "threads"
+     },
+     {
+      "target": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028",
+      "type": "jaxsta"
+     },
+     {
+      "target": "https://franzferdinand.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://www.punk-lyrics.net/band/franz-ferdinand",
+      "type": "punk-lyrics"
+     },
+     {
+      "target": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA",
+      "type": "youtube"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 16,
+     "Value": 8.8
+    },
+    "sortname": "Franz Ferdinand",
+    "status": "active",
+    "type": "Group"
+   }
+  ],
+  "releasestatuses": [
+   "Official"
+  ]
+ },
+ {
+  "id": "ace6283a-c2b2-3796-afc6-b43d6c917aa7",
+  "oldids": [],
+  "disambiguation": "",
+  "title": "The Fallen / L. Wells",
+  "aliases": [
+   "The Fallen"
+  ],
+  "type": "Single",
+  "secondarytypes": [],
+  "releasedate": "2006-02-20",
+  "artistid": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+  "rating": {
+   "Count": 0,
+   "Value": null
+  },
+  "links": [
+   {
+    "target": "https://en.wikipedia.org/wiki/The_Fallen_(song)",
+    "type": "wikipedia"
+   },
+   {
+    "target": "https://www.discogs.com/master/74777",
+    "type": "discogs"
+   },
+   {
+    "target": "https://www.wikidata.org/wiki/Q1215909",
+    "type": "wikidata"
+   },
+   {
+    "target": "https://www.discogs.com/master/1299206",
+    "type": "discogs"
+   }
+  ],
+  "genres": [
+   "Electronic",
+   "Indie Rock",
+   "Rock"
+  ],
+  "images": [
+   {
+    "CoverType": "Cover",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/c865c153-6da7-4dba-b089-a4dfdfd10d91/18900648176-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/c865c153-6da7-4dba-b089-a4dfdfd10d91/18900648176-1200.jpg"
+   },
+   {
+    "CoverType": "Disc",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/c865c153-6da7-4dba-b089-a4dfdfd10d91/18900650743-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/c865c153-6da7-4dba-b089-a4dfdfd10d91/18900650743-1200.jpg"
+   }
+  ],
+  "Releases": [
+   {
+    "Id": "c865c153-6da7-4dba-b089-a4dfdfd10d91",
+    "OldIds": [],
+    "Title": "The Fallen",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "7\" Vinyl"
+     }
+    ],
+    "ReleaseDate": "2006-04-03",
+    "TrackCount": 3,
+    "Tracks": [
+     {
+      "Id": "cae49214-ebef-36bd-9cb9-db07dca07c31",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "81d260e3-995c-49be-b28b-6a5f82b084ec",
+      "OldRecordingIds": [
+       "ad909351-48c6-4ce1-b42f-f4e17db32b97",
+       "64045731-6287-4066-84e6-ee95b0d68dc5",
+       "cf13234a-ef68-4993-8eb2-371a947e6319",
+       "711a8d6c-dbd4-450e-9968-7d8be1768d6a",
+       "31f09f29-6bee-45a8-84bd-54c6bf168101"
+      ],
+      "TrackName": "The Fallen (Ruined by Justice)",
+      "TrackNumber": "A",
+      "TrackPosition": 1,
+      "DurationMs": 235000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5fcc8de0-f3f4-392f-9b6e-80ff667f85a5",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "40a93c87-a3d9-4ff1-b2b6-ccbe02845ded",
+      "OldRecordingIds": [
+       "69a60af1-bbf9-4eab-a77f-11bc2e761d90",
+       "ae7ab699-3d0e-47d1-88b2-1496fe081c44",
+       "7a391dc7-25fe-448a-920e-b558af71f62a",
+       "20cc086e-e191-475d-b760-37fe3acd5950"
+      ],
+      "TrackName": "L. Wells",
+      "TrackNumber": "AA1",
+      "TrackPosition": 2,
+      "DurationMs": 209000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "1126b55b-8fdf-3b1d-a66b-85404f3f6e95",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "e2e52dd5-8599-4934-a6b1-12676e41e67a",
+      "OldRecordingIds": [],
+      "TrackName": "Brown Onions",
+      "TrackNumber": "AA2",
+      "TrackPosition": 3,
+      "DurationMs": 182000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "763f57d8-2486-482a-9e06-6165401a305b",
+    "OldIds": [],
+    "Title": "The Fallen",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "Australia"
+    ],
+    "Label": [
+     "Epic"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2006-02-20",
+    "TrackCount": 4,
+    "Tracks": [
+     {
+      "Id": "414c6fa8-aadf-3f31-8261-945f025f5658",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "87802163-248b-4766-a051-ac5fcd5dd548",
+      "OldRecordingIds": [
+       "5cd4e92f-a0b1-4751-89da-24a8ab7f2861",
+       "b9e0e028-b3dc-4db0-8b1d-76de022ed016",
+       "00728dab-c6db-4533-bcd8-51241dce3021",
+       "e0268abb-7acb-42d9-9989-79902796f971",
+       "0b8a4629-425c-4cc3-bc90-cf5806f121bb",
+       "e9a2409c-c894-47cd-ae00-985a76825078",
+       "3bc2bd78-78d4-490b-9e49-e060425e56e1",
+       "801a073c-f1af-48bc-811e-03ca4c01de96",
+       "4de08783-86ac-4bfe-b5a5-da4f0ab88bbb",
+       "c0e8c8df-51e2-468b-a21d-14aff04c3c9d",
+       "9b403f96-a01c-4aea-9ca7-768428ee7661",
+       "529e94dd-12c5-460f-9767-0e016798c547",
+       "2d55f330-db9b-4694-8443-9a91c865d29c",
+       "6d399681-b949-4c88-b8d7-708475102804",
+       "09bc138a-6f81-4aeb-bd20-a087a75d2d31"
+      ],
+      "TrackName": "The Fallen (album version)",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 223253,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "7ea7e767-fc0c-35b9-9d78-2496e94627ef",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "fd5cf7a3-4da9-4c2f-91aa-623348ceb439",
+      "OldRecordingIds": [
+       "ebdf8766-bdca-455e-b54e-4512305670ff"
+      ],
+      "TrackName": "Sexy Boy",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 220040,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "cc62aa61-4d98-3794-9801-6c75fbeaf295",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "502e2c79-658f-4876-83dd-5f0a68ef0453",
+      "OldRecordingIds": [],
+      "TrackName": "The Fallen (acoustic)",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 164573,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "eb37e10e-b5d4-3e22-888f-d27673fd0ad5",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "e42610ac-c8f6-4302-9fa2-987c1410c2b6",
+      "OldRecordingIds": [
+       "d9e80edc-f8c6-4554-9dc4-3b0ebd1ca567",
+       "79a0992b-ad8b-4deb-81c2-53255ae69c3e",
+       "7a30fd4f-0aa8-4616-8265-4069b841d520",
+       "2867e085-3672-48fe-aca0-e2974e007d8c",
+       "5391fa75-a021-4a05-927f-3e4457c42149"
+      ],
+      "TrackName": "Do You Want To (Erol Alkan remix)",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 461280,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "ca5b51a0-1768-432d-9d1c-09d3d37b8ebb",
+    "OldIds": [],
+    "Title": "The Fallen",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "[Worldwide]"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "Digital Media"
+     }
+    ],
+    "ReleaseDate": "2011-12-05",
+    "TrackCount": 7,
+    "Tracks": [
+     {
+      "Id": "d9707d34-9af6-4331-a5da-a172f5837142",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "35481764-d1fc-4567-90d4-8e2e91987b64",
+      "OldRecordingIds": [
+       "1610fa62-c693-4948-9608-3202b1d065eb",
+       "e99d706a-c673-4e57-8fda-df3aa9eeadf2"
+      ],
+      "TrackName": "The Fallen (radio edit)",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 167000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "ac3a0302-27a9-4342-a8d9-3c5060d4997e",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "40a93c87-a3d9-4ff1-b2b6-ccbe02845ded",
+      "OldRecordingIds": [
+       "69a60af1-bbf9-4eab-a77f-11bc2e761d90",
+       "ae7ab699-3d0e-47d1-88b2-1496fe081c44",
+       "7a391dc7-25fe-448a-920e-b558af71f62a",
+       "20cc086e-e191-475d-b760-37fe3acd5950"
+      ],
+      "TrackName": "L. Wells",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 211000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "ffccd7e4-b1a2-4565-b237-c4a324fe28bd",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "a70c5b1a-dfb3-4ea4-bafe-af08eff05a49",
+      "OldRecordingIds": [
+       "4c932e62-7845-4999-bd5e-32983631cf0e",
+       "8dfac6b4-dc31-4e22-b615-2999ec723e6d"
+      ],
+      "TrackName": "Jeremy Fraser",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 235000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "dc024ccb-4a5b-48cb-b24f-162242a838f2",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "81d260e3-995c-49be-b28b-6a5f82b084ec",
+      "OldRecordingIds": [
+       "ad909351-48c6-4ce1-b42f-f4e17db32b97",
+       "64045731-6287-4066-84e6-ee95b0d68dc5",
+       "cf13234a-ef68-4993-8eb2-371a947e6319",
+       "711a8d6c-dbd4-450e-9968-7d8be1768d6a",
+       "31f09f29-6bee-45a8-84bd-54c6bf168101"
+      ],
+      "TrackName": "The Fallen (Ruined by Justice)",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 236000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f673f315-edad-4f1b-840c-1550d80577e7",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "87802163-248b-4766-a051-ac5fcd5dd548",
+      "OldRecordingIds": [
+       "5cd4e92f-a0b1-4751-89da-24a8ab7f2861",
+       "b9e0e028-b3dc-4db0-8b1d-76de022ed016",
+       "00728dab-c6db-4533-bcd8-51241dce3021",
+       "e0268abb-7acb-42d9-9989-79902796f971",
+       "0b8a4629-425c-4cc3-bc90-cf5806f121bb",
+       "e9a2409c-c894-47cd-ae00-985a76825078",
+       "3bc2bd78-78d4-490b-9e49-e060425e56e1",
+       "801a073c-f1af-48bc-811e-03ca4c01de96",
+       "4de08783-86ac-4bfe-b5a5-da4f0ab88bbb",
+       "c0e8c8df-51e2-468b-a21d-14aff04c3c9d",
+       "9b403f96-a01c-4aea-9ca7-768428ee7661",
+       "529e94dd-12c5-460f-9767-0e016798c547",
+       "2d55f330-db9b-4694-8443-9a91c865d29c",
+       "6d399681-b949-4c88-b8d7-708475102804",
+       "09bc138a-6f81-4aeb-bd20-a087a75d2d31"
+      ],
+      "TrackName": "The Fallen (album version)",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 222000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5105a4d7-3d72-49b8-bf4d-322f149b419d",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "e2e52dd5-8599-4934-a6b1-12676e41e67a",
+      "OldRecordingIds": [],
+      "TrackName": "Brown Onions",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 182000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "d6d3d94a-dcdc-4ec0-b9d7-69b22cd8b78e",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "5565fdba-848a-4d62-b88e-6f29788473c5",
+      "OldRecordingIds": [],
+      "TrackName": "The Fallen (live in Bologna)",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 190000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "c452c843-ad58-42ed-b212-93063468a3ff",
+    "OldIds": [],
+    "Title": "The Fallen",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "7\" Vinyl"
+     }
+    ],
+    "ReleaseDate": "2006-04-03",
+    "TrackCount": 2,
+    "Tracks": [
+     {
+      "Id": "ab7a4356-3da0-30fd-83d3-a4f08041f570",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "87802163-248b-4766-a051-ac5fcd5dd548",
+      "OldRecordingIds": [
+       "5cd4e92f-a0b1-4751-89da-24a8ab7f2861",
+       "b9e0e028-b3dc-4db0-8b1d-76de022ed016",
+       "00728dab-c6db-4533-bcd8-51241dce3021",
+       "e0268abb-7acb-42d9-9989-79902796f971",
+       "0b8a4629-425c-4cc3-bc90-cf5806f121bb",
+       "e9a2409c-c894-47cd-ae00-985a76825078",
+       "3bc2bd78-78d4-490b-9e49-e060425e56e1",
+       "801a073c-f1af-48bc-811e-03ca4c01de96",
+       "4de08783-86ac-4bfe-b5a5-da4f0ab88bbb",
+       "c0e8c8df-51e2-468b-a21d-14aff04c3c9d",
+       "9b403f96-a01c-4aea-9ca7-768428ee7661",
+       "529e94dd-12c5-460f-9767-0e016798c547",
+       "2d55f330-db9b-4694-8443-9a91c865d29c",
+       "6d399681-b949-4c88-b8d7-708475102804",
+       "09bc138a-6f81-4aeb-bd20-a087a75d2d31"
+      ],
+      "TrackName": "The Fallen",
+      "TrackNumber": "A",
+      "TrackPosition": 1,
+      "DurationMs": 222000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "625b12a3-9b2e-3930-afe4-57669a9e090a",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "40a93c87-a3d9-4ff1-b2b6-ccbe02845ded",
+      "OldRecordingIds": [
+       "69a60af1-bbf9-4eab-a77f-11bc2e761d90",
+       "ae7ab699-3d0e-47d1-88b2-1496fe081c44",
+       "7a391dc7-25fe-448a-920e-b558af71f62a",
+       "20cc086e-e191-475d-b760-37fe3acd5950"
+      ],
+      "TrackName": "L. Wells",
+      "TrackNumber": "B",
+      "TrackPosition": 2,
+      "DurationMs": 209000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "d8fef726-9e3c-4f79-bc48-163b9579741f",
+    "OldIds": [],
+    "Title": "The Fallen",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "12\" Vinyl"
+     }
+    ],
+    "ReleaseDate": "2006-05-08",
+    "TrackCount": 4,
+    "Tracks": [
+     {
+      "Id": "03b960ba-cbcf-3d4c-90fb-bec9a12433f6",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "81d260e3-995c-49be-b28b-6a5f82b084ec",
+      "OldRecordingIds": [
+       "ad909351-48c6-4ce1-b42f-f4e17db32b97",
+       "64045731-6287-4066-84e6-ee95b0d68dc5",
+       "cf13234a-ef68-4993-8eb2-371a947e6319",
+       "711a8d6c-dbd4-450e-9968-7d8be1768d6a",
+       "31f09f29-6bee-45a8-84bd-54c6bf168101"
+      ],
+      "TrackName": "The Fallen (Ruined by Justice)",
+      "TrackNumber": "A1",
+      "TrackPosition": 1,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "8dc03586-7824-350a-92bf-daf8101efc86",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "87802163-248b-4766-a051-ac5fcd5dd548",
+      "OldRecordingIds": [
+       "5cd4e92f-a0b1-4751-89da-24a8ab7f2861",
+       "b9e0e028-b3dc-4db0-8b1d-76de022ed016",
+       "00728dab-c6db-4533-bcd8-51241dce3021",
+       "e0268abb-7acb-42d9-9989-79902796f971",
+       "0b8a4629-425c-4cc3-bc90-cf5806f121bb",
+       "e9a2409c-c894-47cd-ae00-985a76825078",
+       "3bc2bd78-78d4-490b-9e49-e060425e56e1",
+       "801a073c-f1af-48bc-811e-03ca4c01de96",
+       "4de08783-86ac-4bfe-b5a5-da4f0ab88bbb",
+       "c0e8c8df-51e2-468b-a21d-14aff04c3c9d",
+       "9b403f96-a01c-4aea-9ca7-768428ee7661",
+       "529e94dd-12c5-460f-9767-0e016798c547",
+       "2d55f330-db9b-4694-8443-9a91c865d29c",
+       "6d399681-b949-4c88-b8d7-708475102804",
+       "09bc138a-6f81-4aeb-bd20-a087a75d2d31"
+      ],
+      "TrackName": "The Fallen (original version)",
+      "TrackNumber": "A2",
+      "TrackPosition": 2,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "4714537e-d639-37a1-aea9-128291ee424f",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "f12e71f4-1479-4c22-9629-866bc70d8f63",
+      "OldRecordingIds": [
+       "68314198-5db6-4c75-bd1a-dd8c10e0e4f9",
+       "b99ea070-208b-441c-9b43-2f0dc62d7240"
+      ],
+      "TrackName": "Do You Want To (Max Tundra remix)",
+      "TrackNumber": "B1",
+      "TrackPosition": 3,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "4959c862-b6fc-3eda-8124-3e23fc4cb856",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "79b89cb5-a751-4cd7-9908-46448cf3b09f",
+      "OldRecordingIds": [
+       "19081a1a-468e-43e6-bce1-07f41e05b2d8",
+       "64640670-9e51-4022-8d48-9f70bd105f5e"
+      ],
+      "TrackName": "Do You Want To (Max Tundra remix instrumental)",
+      "TrackNumber": "B2",
+      "TrackPosition": 4,
+      "DurationMs": null,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "4b180d88-ea37-4429-a2f5-8d87e1b5c924",
+    "OldIds": [
+     "99b80af8-6d5e-4f84-b929-8da6698a1238"
+    ],
+    "Title": "The Fallen / L. Wells",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "Enhanced CD"
+     }
+    ],
+    "ReleaseDate": "2006-04-03",
+    "TrackCount": 5,
+    "Tracks": [
+     {
+      "Id": "28d635f9-e331-3888-9f45-028aac2d605c",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "35481764-d1fc-4567-90d4-8e2e91987b64",
+      "OldRecordingIds": [
+       "1610fa62-c693-4948-9608-3202b1d065eb",
+       "e99d706a-c673-4e57-8fda-df3aa9eeadf2"
+      ],
+      "TrackName": "The Fallen (radio edit)",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 167000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f40a49cf-3ca2-3577-928b-06af0eaaf725",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "81d260e3-995c-49be-b28b-6a5f82b084ec",
+      "OldRecordingIds": [
+       "ad909351-48c6-4ce1-b42f-f4e17db32b97",
+       "64045731-6287-4066-84e6-ee95b0d68dc5",
+       "cf13234a-ef68-4993-8eb2-371a947e6319",
+       "711a8d6c-dbd4-450e-9968-7d8be1768d6a",
+       "31f09f29-6bee-45a8-84bd-54c6bf168101"
+      ],
+      "TrackName": "The Fallen (Ruined by Justice)",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 236000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "78d5fc2c-4abc-3487-9c22-55b366769f4a",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "40a93c87-a3d9-4ff1-b2b6-ccbe02845ded",
+      "OldRecordingIds": [
+       "69a60af1-bbf9-4eab-a77f-11bc2e761d90",
+       "ae7ab699-3d0e-47d1-88b2-1496fe081c44",
+       "7a391dc7-25fe-448a-920e-b558af71f62a",
+       "20cc086e-e191-475d-b760-37fe3acd5950"
+      ],
+      "TrackName": "L. Wells",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 209000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "db313af1-852c-3e26-8233-a1dfaf5c82aa",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "a70c5b1a-dfb3-4ea4-bafe-af08eff05a49",
+      "OldRecordingIds": [
+       "4c932e62-7845-4999-bd5e-32983631cf0e",
+       "8dfac6b4-dc31-4e22-b615-2999ec723e6d"
+      ],
+      "TrackName": "Jeremy Fraser",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 236000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "03df2ada-5a9e-41e2-bba1-a8757b8de288",
+    "OldIds": [],
+    "Title": "The Fallen",
+    "Status": "Promotion",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2006-01-01",
+    "TrackCount": 3,
+    "Tracks": [
+     {
+      "Id": "3e6fbee3-0b9c-34c0-befa-988acf17e308",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "35481764-d1fc-4567-90d4-8e2e91987b64",
+      "OldRecordingIds": [
+       "1610fa62-c693-4948-9608-3202b1d065eb",
+       "e99d706a-c673-4e57-8fda-df3aa9eeadf2"
+      ],
+      "TrackName": "The Fallen (radio edit)",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 166000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "96a24044-8d18-3c34-9759-4274a2ef3065",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "87802163-248b-4766-a051-ac5fcd5dd548",
+      "OldRecordingIds": [
+       "5cd4e92f-a0b1-4751-89da-24a8ab7f2861",
+       "b9e0e028-b3dc-4db0-8b1d-76de022ed016",
+       "00728dab-c6db-4533-bcd8-51241dce3021",
+       "e0268abb-7acb-42d9-9989-79902796f971",
+       "0b8a4629-425c-4cc3-bc90-cf5806f121bb",
+       "e9a2409c-c894-47cd-ae00-985a76825078",
+       "3bc2bd78-78d4-490b-9e49-e060425e56e1",
+       "801a073c-f1af-48bc-811e-03ca4c01de96",
+       "4de08783-86ac-4bfe-b5a5-da4f0ab88bbb",
+       "c0e8c8df-51e2-468b-a21d-14aff04c3c9d",
+       "9b403f96-a01c-4aea-9ca7-768428ee7661",
+       "529e94dd-12c5-460f-9767-0e016798c547",
+       "2d55f330-db9b-4694-8443-9a91c865d29c",
+       "6d399681-b949-4c88-b8d7-708475102804",
+       "09bc138a-6f81-4aeb-bd20-a087a75d2d31"
+      ],
+      "TrackName": "The Fallen (album version)",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 224000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "e161a7b0-361b-363b-b388-9323d6cbb428",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "118c82f6-644f-405b-ac35-8c976c492b22",
+      "OldRecordingIds": [
+       "4513c7d3-3114-4b6e-a695-707ea1d95a7e"
+      ],
+      "TrackName": "The Fallen (Justice remix)",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 235000,
+      "MediumNumber": 1
+     }
+    ]
+   }
+  ],
+  "overview": null,
+  "artists": [
+   {
+    "artistaliases": [
+     "Ferdinand, Franz"
+    ],
+    "artistname": "Franz Ferdinand",
+    "disambiguation": "Scottish rock band",
+    "genres": [
+     "Indie Rock",
+     "Post-Punk Revival",
+     "Dance-Punk",
+     "Art Rock",
+     "Alternative Dance",
+     "Alternative Rock",
+     "Post-Punk",
+     "New Wave",
+     "Rock",
+     "Indietronica",
+     "Dance-Rock",
+     "Indie Pop",
+     "Britpop",
+     "Pop"
+    ],
+    "id": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+    "images": [],
+    "links": [
+     {
+      "target": "http://www.franzferdinand.co.uk/",
+      "type": "franzferdinand"
+     },
+     {
+      "target": "https://www.discogs.com/artist/170994",
+      "type": "discogs"
+     },
+     {
+      "target": "http://www.franzferdinand.net/",
+      "type": "franzferdinand"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm1661222/",
+      "type": "imdb"
+     },
+     {
+      "target": "https://myspace.com/franzferdinand",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.facebook.com/officialfranzferdinand",
+      "type": "facebook"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000172582",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.last.fm/music/Franz+Ferdinand",
+      "type": "last"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q173180",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/franz-ferdinand",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://secondhandsongs.com/artist/18999",
+      "type": "secondhandsongs"
+     },
+     {
+      "target": "http://viaf.org/viaf/168721284",
+      "type": "viaf"
+     },
+     {
+      "target": "https://twitter.com/Franz_Ferdinand",
+      "type": "twitter"
+     },
+     {
+      "target": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg",
+      "type": "wikimedia"
+     },
+     {
+      "target": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html",
+      "type": "muzikum"
+     },
+     {
+      "target": "http://rightthoughtsrightwords.tumblr.com/",
+      "type": "tumblr"
+     },
+     {
+      "target": "https://soundcloud.com/franzferdinand",
+      "type": "soundcloud"
+     },
+     {
+      "target": "http://www.worldcat.org/identities/nc-franz%20ferdinand/",
+      "type": "worldcat"
+     },
+     {
+      "target": "https://d-nb.info/gnd/6507800-7",
+      "type": "d-nb"
+     },
+     {
+      "target": "http://id.loc.gov/authorities/names/no2004019522",
+      "type": "loc"
+     },
+     {
+      "target": "https://catalogue.bnf.fr/ark:/12148/cb145855762",
+      "type": "bnf"
+     },
+     {
+      "target": "https://www.instagram.com/franz_ferdinand/",
+      "type": "instagram"
+     },
+     {
+      "target": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A",
+      "type": "spotify"
+     },
+     {
+      "target": "https://www.songkick.com/artists/323763",
+      "type": "songkick"
+     },
+     {
+      "target": "https://www.deezer.com/artist/919",
+      "type": "deezer"
+     },
+     {
+      "target": "https://franzferdinand.com/",
+      "type": "franzferdinand"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ",
+      "type": "youtube"
+     },
+     {
+      "target": "https://imvdb.com/n/franz-ferdinand",
+      "type": "imvdb"
+     },
+     {
+      "target": "https://tidal.com/artist/27439",
+      "type": "tidal"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.bandsintown.com/a/596",
+      "type": "bandsintown"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.whosampled.com/Franz-Ferdinand/",
+      "type": "whosampled"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/6596751",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/6596751",
+      "type": "apple"
+     },
+     {
+      "target": "https://itunes.apple.com/us/artist/id6596751",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.musik-sammler.de/artist/franz-ferdinand/",
+      "type": "musik-sammler"
+     },
+     {
+      "target": "https://www.junodownload.com/artists/Franz+Ferdinand/",
+      "type": "junodownload"
+     },
+     {
+      "target": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.tiktok.com/@officialfranzferdinand",
+      "type": "tiktok"
+     },
+     {
+      "target": "https://www.threads.com/@franz_ferdinand",
+      "type": "threads"
+     },
+     {
+      "target": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028",
+      "type": "jaxsta"
+     },
+     {
+      "target": "https://franzferdinand.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://www.punk-lyrics.net/band/franz-ferdinand",
+      "type": "punk-lyrics"
+     },
+     {
+      "target": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA",
+      "type": "youtube"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 16,
+     "Value": 8.8
+    },
+    "sortname": "Franz Ferdinand",
+    "status": "active",
+    "type": "Group"
+   }
+  ],
+  "releasestatuses": [
+   "Official",
+   "Promotion"
+  ]
+ },
+ {
+  "id": "011b3f70-9dbb-4a35-961c-029e9997a1fa",
+  "oldids": [],
+  "disambiguation": "",
+  "title": "I’m Your Villain",
+  "aliases": [],
+  "type": "Single",
+  "secondarytypes": [],
+  "releasedate": "2006-05-01",
+  "artistid": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+  "rating": {
+   "Count": 0,
+   "Value": null
+  },
+  "links": [],
+  "genres": [
+   "Disco",
+   "Electronic"
+  ],
+  "images": [
+   {
+    "CoverType": "Cover",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/7d0e457b-e669-4713-bb88-a217551452fe/40823286507-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/7d0e457b-e669-4713-bb88-a217551452fe/40823286507-1200.jpg"
+   }
+  ],
+  "Releases": [
+   {
+    "Id": "7d0e457b-e669-4713-bb88-a217551452fe",
+    "OldIds": [],
+    "Title": "I’m Your Villain",
+    "Status": "Promotion",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "12\" Vinyl"
+     }
+    ],
+    "ReleaseDate": "2006-05-01",
+    "TrackCount": 2,
+    "Tracks": [
+     {
+      "Id": "61eaba53-f008-48d8-a3fe-91646e0ce650",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "295d16bc-d21c-49b3-9795-2b83cfe5ac9a",
+      "OldRecordingIds": [],
+      "TrackName": "I’m Your Villain (Lindstrøm mix)",
+      "TrackNumber": "A",
+      "TrackPosition": 1,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "bb201122-cd09-44fc-8d1f-6917a54d52ab",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "b7456ee2-14f8-47c6-83dc-95618e681f73",
+      "OldRecordingIds": [],
+      "TrackName": "I’m Your Villain (Lindstrøm - extended)",
+      "TrackNumber": "AA",
+      "TrackPosition": 2,
+      "DurationMs": null,
+      "MediumNumber": 1
+     }
+    ]
+   }
+  ],
+  "overview": null,
+  "artists": [
+   {
+    "artistaliases": [
+     "Ferdinand, Franz"
+    ],
+    "artistname": "Franz Ferdinand",
+    "disambiguation": "Scottish rock band",
+    "genres": [
+     "Indie Rock",
+     "Post-Punk Revival",
+     "Dance-Punk",
+     "Art Rock",
+     "Alternative Dance",
+     "Alternative Rock",
+     "Post-Punk",
+     "New Wave",
+     "Rock",
+     "Indietronica",
+     "Dance-Rock",
+     "Indie Pop",
+     "Britpop",
+     "Pop"
+    ],
+    "id": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+    "images": [],
+    "links": [
+     {
+      "target": "http://www.franzferdinand.co.uk/",
+      "type": "franzferdinand"
+     },
+     {
+      "target": "https://www.discogs.com/artist/170994",
+      "type": "discogs"
+     },
+     {
+      "target": "http://www.franzferdinand.net/",
+      "type": "franzferdinand"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm1661222/",
+      "type": "imdb"
+     },
+     {
+      "target": "https://myspace.com/franzferdinand",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.facebook.com/officialfranzferdinand",
+      "type": "facebook"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000172582",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.last.fm/music/Franz+Ferdinand",
+      "type": "last"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q173180",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/franz-ferdinand",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://secondhandsongs.com/artist/18999",
+      "type": "secondhandsongs"
+     },
+     {
+      "target": "http://viaf.org/viaf/168721284",
+      "type": "viaf"
+     },
+     {
+      "target": "https://twitter.com/Franz_Ferdinand",
+      "type": "twitter"
+     },
+     {
+      "target": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg",
+      "type": "wikimedia"
+     },
+     {
+      "target": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html",
+      "type": "muzikum"
+     },
+     {
+      "target": "http://rightthoughtsrightwords.tumblr.com/",
+      "type": "tumblr"
+     },
+     {
+      "target": "https://soundcloud.com/franzferdinand",
+      "type": "soundcloud"
+     },
+     {
+      "target": "http://www.worldcat.org/identities/nc-franz%20ferdinand/",
+      "type": "worldcat"
+     },
+     {
+      "target": "https://d-nb.info/gnd/6507800-7",
+      "type": "d-nb"
+     },
+     {
+      "target": "http://id.loc.gov/authorities/names/no2004019522",
+      "type": "loc"
+     },
+     {
+      "target": "https://catalogue.bnf.fr/ark:/12148/cb145855762",
+      "type": "bnf"
+     },
+     {
+      "target": "https://www.instagram.com/franz_ferdinand/",
+      "type": "instagram"
+     },
+     {
+      "target": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A",
+      "type": "spotify"
+     },
+     {
+      "target": "https://www.songkick.com/artists/323763",
+      "type": "songkick"
+     },
+     {
+      "target": "https://www.deezer.com/artist/919",
+      "type": "deezer"
+     },
+     {
+      "target": "https://franzferdinand.com/",
+      "type": "franzferdinand"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ",
+      "type": "youtube"
+     },
+     {
+      "target": "https://imvdb.com/n/franz-ferdinand",
+      "type": "imvdb"
+     },
+     {
+      "target": "https://tidal.com/artist/27439",
+      "type": "tidal"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.bandsintown.com/a/596",
+      "type": "bandsintown"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.whosampled.com/Franz-Ferdinand/",
+      "type": "whosampled"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/6596751",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/6596751",
+      "type": "apple"
+     },
+     {
+      "target": "https://itunes.apple.com/us/artist/id6596751",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.musik-sammler.de/artist/franz-ferdinand/",
+      "type": "musik-sammler"
+     },
+     {
+      "target": "https://www.junodownload.com/artists/Franz+Ferdinand/",
+      "type": "junodownload"
+     },
+     {
+      "target": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.tiktok.com/@officialfranzferdinand",
+      "type": "tiktok"
+     },
+     {
+      "target": "https://www.threads.com/@franz_ferdinand",
+      "type": "threads"
+     },
+     {
+      "target": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028",
+      "type": "jaxsta"
+     },
+     {
+      "target": "https://franzferdinand.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://www.punk-lyrics.net/band/franz-ferdinand",
+      "type": "punk-lyrics"
+     },
+     {
+      "target": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA",
+      "type": "youtube"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 16,
+     "Value": 8.8
+    },
+    "sortname": "Franz Ferdinand",
+    "status": "active",
+    "type": "Group"
+   }
+  ],
+  "releasestatuses": [
+   "Promotion"
+  ]
+ },
+ {
+  "id": "88145468-191b-4c89-9897-abfa80f66eba",
+  "oldids": [
+   "72eaffad-5479-3269-a084-5e12489a1bca",
+   "22fd7dc9-2e00-3e7e-9012-a62facc72ac4",
+   "56a3b4f8-73a3-3d3a-b5cb-0baca4ea9784"
+  ],
+  "disambiguation": "",
+  "title": "Do You Want To",
+  "aliases": [
+   "Do You Want To (Promo)"
+  ],
+  "type": "Single",
+  "secondarytypes": [],
+  "releasedate": "2005-09-06",
+  "artistid": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+  "rating": {
+   "Count": 0,
+   "Value": null
+  },
+  "links": [
+   {
+    "target": "https://www.discogs.com/master/74753",
+    "type": "discogs"
+   },
+   {
+    "target": "https://www.wikidata.org/wiki/Q2041518",
+    "type": "wikidata"
+   },
+   {
+    "target": "https://rateyourmusic.com/release/single/franz-ferdinand/do-you-want-to/",
+    "type": "rateyourmusic"
+   },
+   {
+    "target": "https://www.allmusic.com/album/mw0001467959",
+    "type": "allmusic"
+   }
+  ],
+  "genres": [
+   "Electronic",
+   "Indie Rock",
+   "Pop Rock",
+   "Rock",
+   "Alternative Rock",
+   "Post-Punk Revival"
+  ],
+  "images": [
+   {
+    "CoverType": "Cover",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/42799694-3abf-408a-814b-3f3b39076077/24216827196-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/42799694-3abf-408a-814b-3f3b39076077/24216827196-1200.jpg"
+   },
+   {
+    "CoverType": "Disc",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/98edfa57-5c25-4b1c-b836-b42de0d97ed1/18841768200-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/98edfa57-5c25-4b1c-b836-b42de0d97ed1/18841768200-1200.jpg"
+   }
+  ],
+  "Releases": [
+   {
+    "Id": "3d4b5970-337c-43f6-a6d3-786f036e5e56",
+    "OldIds": [],
+    "Title": "Do You Want To (Promo)",
+    "Status": "Promotion",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [],
+    "Media": [],
+    "ReleaseDate": "2005-01-01",
+    "TrackCount": 2,
+    "Tracks": [
+     {
+      "Id": "1d2e9d45-d267-342c-9b9e-6676d2509ec2",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "f12e71f4-1479-4c22-9629-866bc70d8f63",
+      "OldRecordingIds": [
+       "68314198-5db6-4c75-bd1a-dd8c10e0e4f9",
+       "b99ea070-208b-441c-9b43-2f0dc62d7240"
+      ],
+      "TrackName": "Do You Want To (Max Tundra remix)",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "fe87dd03-cb8a-3cac-85df-777889215963",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "79b89cb5-a751-4cd7-9908-46448cf3b09f",
+      "OldRecordingIds": [
+       "19081a1a-468e-43e6-bce1-07f41e05b2d8",
+       "64640670-9e51-4022-8d48-9f70bd105f5e"
+      ],
+      "TrackName": "Do You Want To (Max Tundra instrumental remix)",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": null,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "2c226236-7382-4ddf-9ffa-9e0dc2cc12b8",
+    "OldIds": [],
+    "Title": "Do You Want To",
+    "Status": "Promotion",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "12\" Vinyl"
+     }
+    ],
+    "ReleaseDate": "2005-01-01",
+    "TrackCount": 2,
+    "Tracks": [
+     {
+      "Id": "2c4e5457-2af8-330c-a401-3fe7548a4063",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "bae08e14-689e-40b0-81cd-b42d00c64f79",
+      "OldRecordingIds": [],
+      "TrackName": "Do You Want To (Soft Pink Truth remix)",
+      "TrackNumber": "A",
+      "TrackPosition": 1,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "4ff6f5fc-802d-39b2-b227-df213acbf52b",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "aa384632-a478-43d6-9ebf-ca6e68040f9b",
+      "OldRecordingIds": [],
+      "TrackName": "Do You Want To (Metronomy remix)",
+      "TrackNumber": "B",
+      "TrackPosition": 2,
+      "DurationMs": 250000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "99cb5fc7-f182-4fcf-9a42-0b79d2b7bcc2",
+    "OldIds": [],
+    "Title": "Do You Want To",
+    "Status": "Official",
+    "Disambiguation": "Single #1",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2005-09-19",
+    "TrackCount": 2,
+    "Tracks": [
+     {
+      "Id": "23a2ab38-bf01-32eb-9845-7dbd0d6cb91b",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "9b29230d-ac19-4f6b-a231-6f0655d33da9",
+      "OldRecordingIds": [
+       "56f9321b-efbc-4996-bd2d-fafffea512cb"
+      ],
+      "TrackName": "Do You Want To",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 221040,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "865cb623-6604-3a63-8716-1b39b0cbcfe2",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "5eb3bad7-1931-46e1-a0a1-4e7ec74690eb",
+      "OldRecordingIds": [
+       "82de7f36-b5ff-4cc4-862a-bd232584fcb2",
+       "9bf9df47-a5ea-4284-8db0-cfc813928654",
+       "498dd862-05d5-42e6-aaad-39225a4bd587",
+       "34a81b92-2e53-4c8a-93d9-5288981d3929",
+       "41e1df7e-35ef-4286-b60f-ce22c675476d",
+       "6451b1eb-18ff-4f0b-aad3-c99c1241f895",
+       "21a9f3e8-af14-4c64-b3ba-a3581cec5385",
+       "7785dfd7-6506-4279-abb1-0998cc1c5393"
+      ],
+      "TrackName": "Your Diary",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 191066,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "c1c3fd18-14d6-4806-9251-f2fdc26f098f",
+    "OldIds": [],
+    "Title": "Do You Want To",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "Japan"
+    ],
+    "Label": [
+     "Sony Music Japan International Inc."
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2005-11-16",
+    "TrackCount": 1,
+    "Tracks": [
+     {
+      "Id": "bf33aca5-7cba-3e31-ab1c-4d55b0f1331e",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "243ef71b-0c2f-4baa-a9da-a0f4cc9c8f2c",
+      "OldRecordingIds": [
+       "210494fc-17a3-4720-a2b9-264884f33746",
+       "ebb993c7-4d3b-4bfe-be6f-0d4aba4ba338",
+       "3364d268-823e-4f07-83bb-eeb24f4af565",
+       "1da55505-128c-4e0c-8b3f-8844a01e777b",
+       "674dcc6e-a0bb-40e2-bba5-c865196f6eb7",
+       "1276f5dd-f293-42be-bde9-ec8730f63a38",
+       "0ed492ea-0201-449e-8141-e418ef1185b5",
+       "e883ff89-049c-4a40-b84d-e377b7fdec94",
+       "86455e9a-8631-4740-94dd-d1e82d7dbb79",
+       "b44fe863-e730-4e3c-8456-2b4ba9e248ea",
+       "00730ccd-8b6f-4bb2-90ec-b96e1c557466",
+       "f64d7710-dc62-489c-90d0-f7dc59896a2f",
+       "d36b0bd9-f8cb-4241-b7b6-151c7eb8e05d",
+       "572ed925-0e06-43b3-b60e-b1381cf12051",
+       "123a8279-5f1f-4d74-bd44-bdd19fee6609",
+       "a68ff1f4-24af-42fb-ba38-0f1c089c1918",
+       "04d74053-4e7b-4926-93af-d34e628bb18a",
+       "bf37da4d-5605-497b-a987-b22431f1eb50",
+       "bef95dc5-0836-4c9d-83ed-dde02f6de2fa",
+       "de4e1f42-3a17-45ac-ac60-52494188d101",
+       "acd83498-f05a-46f0-a62d-bc649451cb14",
+       "41b9a835-af9e-4dca-ba9c-4dc580f5b94e",
+       "5877397e-e59a-4460-b98a-12b84213d2e6",
+       "9b7e414b-d021-4396-9a2f-68e79575ae53",
+       "4ffd79a1-8a2a-4872-8729-b4448d69aa15",
+       "8a1f3371-daf9-4633-abed-1d47e6260efe",
+       "108c4f54-1dea-4f56-a93d-a38718f2bd1e",
+       "c98830ec-c612-42ec-a1db-09990289b4f0",
+       "2045e5c6-f76c-40f1-8f3d-25a0f94b68dd",
+       "5efa83b9-1e2a-490e-9015-3ada32572a0f"
+      ],
+      "TrackName": "Do You Want To",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 218426,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "6ae48f4e-a22d-4757-83fa-6e083e146f0e",
+    "OldIds": [],
+    "Title": "Do You Want To",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "[Worldwide]"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "Digital Media"
+     }
+    ],
+    "ReleaseDate": "2011-12-05",
+    "TrackCount": 8,
+    "Tracks": [
+     {
+      "Id": "c460e321-179f-3d87-b141-af0174d11448",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "243ef71b-0c2f-4baa-a9da-a0f4cc9c8f2c",
+      "OldRecordingIds": [
+       "210494fc-17a3-4720-a2b9-264884f33746",
+       "ebb993c7-4d3b-4bfe-be6f-0d4aba4ba338",
+       "3364d268-823e-4f07-83bb-eeb24f4af565",
+       "1da55505-128c-4e0c-8b3f-8844a01e777b",
+       "674dcc6e-a0bb-40e2-bba5-c865196f6eb7",
+       "1276f5dd-f293-42be-bde9-ec8730f63a38",
+       "0ed492ea-0201-449e-8141-e418ef1185b5",
+       "e883ff89-049c-4a40-b84d-e377b7fdec94",
+       "86455e9a-8631-4740-94dd-d1e82d7dbb79",
+       "b44fe863-e730-4e3c-8456-2b4ba9e248ea",
+       "00730ccd-8b6f-4bb2-90ec-b96e1c557466",
+       "f64d7710-dc62-489c-90d0-f7dc59896a2f",
+       "d36b0bd9-f8cb-4241-b7b6-151c7eb8e05d",
+       "572ed925-0e06-43b3-b60e-b1381cf12051",
+       "123a8279-5f1f-4d74-bd44-bdd19fee6609",
+       "a68ff1f4-24af-42fb-ba38-0f1c089c1918",
+       "04d74053-4e7b-4926-93af-d34e628bb18a",
+       "bf37da4d-5605-497b-a987-b22431f1eb50",
+       "bef95dc5-0836-4c9d-83ed-dde02f6de2fa",
+       "de4e1f42-3a17-45ac-ac60-52494188d101",
+       "acd83498-f05a-46f0-a62d-bc649451cb14",
+       "41b9a835-af9e-4dca-ba9c-4dc580f5b94e",
+       "5877397e-e59a-4460-b98a-12b84213d2e6",
+       "9b7e414b-d021-4396-9a2f-68e79575ae53",
+       "4ffd79a1-8a2a-4872-8729-b4448d69aa15",
+       "8a1f3371-daf9-4633-abed-1d47e6260efe",
+       "108c4f54-1dea-4f56-a93d-a38718f2bd1e",
+       "c98830ec-c612-42ec-a1db-09990289b4f0",
+       "2045e5c6-f76c-40f1-8f3d-25a0f94b68dd",
+       "5efa83b9-1e2a-490e-9015-3ada32572a0f"
+      ],
+      "TrackName": "Do You Want To",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 221000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f43f2848-4ff1-3b0e-92a8-79147e6e8b3d",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "5eb3bad7-1931-46e1-a0a1-4e7ec74690eb",
+      "OldRecordingIds": [
+       "82de7f36-b5ff-4cc4-862a-bd232584fcb2",
+       "9bf9df47-a5ea-4284-8db0-cfc813928654",
+       "498dd862-05d5-42e6-aaad-39225a4bd587",
+       "34a81b92-2e53-4c8a-93d9-5288981d3929",
+       "41e1df7e-35ef-4286-b60f-ce22c675476d",
+       "6451b1eb-18ff-4f0b-aad3-c99c1241f895",
+       "21a9f3e8-af14-4c64-b3ba-a3581cec5385",
+       "7785dfd7-6506-4279-abb1-0998cc1c5393"
+      ],
+      "TrackName": "Your Diary",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 191000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "3c42503e-25a7-3b12-8507-72b8cf5dc91b",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "c253df68-eb34-49ed-a9f2-52a478723737",
+      "OldRecordingIds": [
+       "77342283-4f92-4592-ad86-b1f7cde64b7b",
+       "5f1081de-425a-4f5d-9f64-0e7dd8fdc528",
+       "fd774c88-cf99-43e2-ac20-46479c8561c3",
+       "959f0035-c5c0-4d25-9105-58d687e4e78c",
+       "5b2abf18-a19a-42da-b38b-c7385c3754b9",
+       "cc825978-72f4-4683-b9cd-d285a7860b52"
+      ],
+      "TrackName": "Fabulously Lazy",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 177000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "23639429-6ba8-3a9d-8bdd-6a1140313bdd",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "3b1c6d8a-ba84-4a46-93c8-6233f0a5a17d",
+      "OldRecordingIds": [
+       "ab632c8f-db0b-4067-82e0-717ea44a5e52",
+       "0d1dd532-623b-4faa-90a1-dd0d7e2e2531",
+       "df3e41b5-c9ab-4259-afbd-7bb6ad22a496"
+      ],
+      "TrackName": "What You Meant (acoustic)",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 174000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "ab68f11b-29a6-3354-ab13-2cf33bf6d4b2",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "3330e977-ce2e-4fe5-9e79-f7edb59ba2a6",
+      "OldRecordingIds": [
+       "4d08f4d9-8932-43ed-b326-662caa0940c4",
+       "10b9908b-b4d0-4869-b087-032bd5609586"
+      ],
+      "TrackName": "Get Away",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 87000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "9dbaf41d-22e6-36e4-9d5c-baf942ee4046",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "3bbc01d5-c997-40cb-9d4b-88df58747a98",
+      "OldRecordingIds": [
+       "42a764eb-878b-4ba1-bc60-da5f1551b937"
+      ],
+      "TrackName": "Do You Want To (Erol Alkan’s Glam Racket)",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 465000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5b11d65d-7062-3d71-af40-a97f4f3447b4",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "f12e71f4-1479-4c22-9629-866bc70d8f63",
+      "OldRecordingIds": [
+       "68314198-5db6-4c75-bd1a-dd8c10e0e4f9",
+       "b99ea070-208b-441c-9b43-2f0dc62d7240"
+      ],
+      "TrackName": "Do You Want To (Max Tundra remix)",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 265000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5e86900d-ed13-3059-943e-a6920e0bfe27",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "79b89cb5-a751-4cd7-9908-46448cf3b09f",
+      "OldRecordingIds": [
+       "19081a1a-468e-43e6-bce1-07f41e05b2d8",
+       "64640670-9e51-4022-8d48-9f70bd105f5e"
+      ],
+      "TrackName": "Do You Want To (Max Tundra instrumental)",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 263000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "fa245e3d-6e4f-4b77-b0d6-31994225c87b",
+    "OldIds": [
+     "9975999a-624f-4420-a7b0-2ecb6b58fa20"
+    ],
+    "Title": "Do You Want To",
+    "Status": "Official",
+    "Disambiguation": "Single #2",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2005-09-19",
+    "TrackCount": 3,
+    "Tracks": [
+     {
+      "Id": "27a85122-7650-37af-88ee-520de4ca6292",
+      "OldIds": [
+       "305cc747-6977-3f9e-8a8b-45e3610ee8b0"
+      ],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "cd0a1422-72cf-4025-beb5-1a8805555964",
+      "OldRecordingIds": [
+       "930a72e8-b79a-4eec-8779-0dd7394b53f6"
+      ],
+      "TrackName": "Do You Want To",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 221480,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "d26c461b-dfad-38c2-82e9-5f1699a3e4ac",
+      "OldIds": [
+       "9222b0f2-1412-3c71-aba8-5c474895ffe8"
+      ],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "c253df68-eb34-49ed-a9f2-52a478723737",
+      "OldRecordingIds": [
+       "77342283-4f92-4592-ad86-b1f7cde64b7b",
+       "5f1081de-425a-4f5d-9f64-0e7dd8fdc528",
+       "fd774c88-cf99-43e2-ac20-46479c8561c3",
+       "959f0035-c5c0-4d25-9105-58d687e4e78c",
+       "5b2abf18-a19a-42da-b38b-c7385c3754b9",
+       "cc825978-72f4-4683-b9cd-d285a7860b52"
+      ],
+      "TrackName": "Fabulously Lazy",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 177200,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "418bbe1a-a437-3d54-a471-49c23ae82580",
+      "OldIds": [
+       "de63c086-bc7d-3658-a3ae-01c5836bd59c"
+      ],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "3b1c6d8a-ba84-4a46-93c8-6233f0a5a17d",
+      "OldRecordingIds": [
+       "ab632c8f-db0b-4067-82e0-717ea44a5e52",
+       "0d1dd532-623b-4faa-90a1-dd0d7e2e2531",
+       "df3e41b5-c9ab-4259-afbd-7bb6ad22a496"
+      ],
+      "TrackName": "What You Meant (acoustic)",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 174640,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "98edfa57-5c25-4b1c-b836-b42de0d97ed1",
+    "OldIds": [],
+    "Title": "Do You Want To",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "7\" Vinyl"
+     }
+    ],
+    "ReleaseDate": "2005-09-19",
+    "TrackCount": 2,
+    "Tracks": [
+     {
+      "Id": "08fefe10-cf02-3b64-bd4c-8d173a0bcfa6",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "df0b8dba-7140-4347-9fd1-b73b6b15d425",
+      "OldRecordingIds": [],
+      "TrackName": "Do You Want To",
+      "TrackNumber": "A",
+      "TrackPosition": 1,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "1c305a13-f925-33df-aaaf-2c1a09df69d2",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "3330e977-ce2e-4fe5-9e79-f7edb59ba2a6",
+      "OldRecordingIds": [
+       "4d08f4d9-8932-43ed-b326-662caa0940c4",
+       "10b9908b-b4d0-4869-b087-032bd5609586"
+      ],
+      "TrackName": "Get Away",
+      "TrackNumber": "B",
+      "TrackPosition": 2,
+      "DurationMs": null,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "b179a587-2cd7-45da-b872-cc4f4841ad1a",
+    "OldIds": [],
+    "Title": "Do You Want To",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "Argentina",
+     "Australia",
+     "Bolivia",
+     "Brazil",
+     "Canada",
+     "Chile",
+     "Colombia",
+     "Costa Rica",
+     "Ecuador",
+     "El Salvador",
+     "Guatemala",
+     "Honduras",
+     "Hong Kong",
+     "India",
+     "Indonesia",
+     "Japan",
+     "Malaysia",
+     "Mexico",
+     "New Zealand",
+     "Nicaragua",
+     "Panama",
+     "Paraguay",
+     "Peru",
+     "Philippines",
+     "Singapore",
+     "South Africa",
+     "Taiwan",
+     "Thailand",
+     "United States",
+     "Uruguay",
+     "Vietnam"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "Digital Media"
+     }
+    ],
+    "ReleaseDate": "2005-09-19",
+    "TrackCount": 8,
+    "Tracks": [
+     {
+      "Id": "030a32bb-8b75-4c94-a18d-3d8f42c45171",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "243ef71b-0c2f-4baa-a9da-a0f4cc9c8f2c",
+      "OldRecordingIds": [
+       "210494fc-17a3-4720-a2b9-264884f33746",
+       "ebb993c7-4d3b-4bfe-be6f-0d4aba4ba338",
+       "3364d268-823e-4f07-83bb-eeb24f4af565",
+       "1da55505-128c-4e0c-8b3f-8844a01e777b",
+       "674dcc6e-a0bb-40e2-bba5-c865196f6eb7",
+       "1276f5dd-f293-42be-bde9-ec8730f63a38",
+       "0ed492ea-0201-449e-8141-e418ef1185b5",
+       "e883ff89-049c-4a40-b84d-e377b7fdec94",
+       "86455e9a-8631-4740-94dd-d1e82d7dbb79",
+       "b44fe863-e730-4e3c-8456-2b4ba9e248ea",
+       "00730ccd-8b6f-4bb2-90ec-b96e1c557466",
+       "f64d7710-dc62-489c-90d0-f7dc59896a2f",
+       "d36b0bd9-f8cb-4241-b7b6-151c7eb8e05d",
+       "572ed925-0e06-43b3-b60e-b1381cf12051",
+       "123a8279-5f1f-4d74-bd44-bdd19fee6609",
+       "a68ff1f4-24af-42fb-ba38-0f1c089c1918",
+       "04d74053-4e7b-4926-93af-d34e628bb18a",
+       "bf37da4d-5605-497b-a987-b22431f1eb50",
+       "bef95dc5-0836-4c9d-83ed-dde02f6de2fa",
+       "de4e1f42-3a17-45ac-ac60-52494188d101",
+       "acd83498-f05a-46f0-a62d-bc649451cb14",
+       "41b9a835-af9e-4dca-ba9c-4dc580f5b94e",
+       "5877397e-e59a-4460-b98a-12b84213d2e6",
+       "9b7e414b-d021-4396-9a2f-68e79575ae53",
+       "4ffd79a1-8a2a-4872-8729-b4448d69aa15",
+       "8a1f3371-daf9-4633-abed-1d47e6260efe",
+       "108c4f54-1dea-4f56-a93d-a38718f2bd1e",
+       "c98830ec-c612-42ec-a1db-09990289b4f0",
+       "2045e5c6-f76c-40f1-8f3d-25a0f94b68dd",
+       "5efa83b9-1e2a-490e-9015-3ada32572a0f"
+      ],
+      "TrackName": "Do You Want To",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 215000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "97b218b5-62c1-4f17-83e1-4174b82e55c5",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "5eb3bad7-1931-46e1-a0a1-4e7ec74690eb",
+      "OldRecordingIds": [
+       "82de7f36-b5ff-4cc4-862a-bd232584fcb2",
+       "9bf9df47-a5ea-4284-8db0-cfc813928654",
+       "498dd862-05d5-42e6-aaad-39225a4bd587",
+       "34a81b92-2e53-4c8a-93d9-5288981d3929",
+       "41e1df7e-35ef-4286-b60f-ce22c675476d",
+       "6451b1eb-18ff-4f0b-aad3-c99c1241f895",
+       "21a9f3e8-af14-4c64-b3ba-a3581cec5385",
+       "7785dfd7-6506-4279-abb1-0998cc1c5393"
+      ],
+      "TrackName": "Your Diary",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 191000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5c0cbf15-cc59-4f06-90d5-242ef9b95f4b",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "c253df68-eb34-49ed-a9f2-52a478723737",
+      "OldRecordingIds": [
+       "77342283-4f92-4592-ad86-b1f7cde64b7b",
+       "5f1081de-425a-4f5d-9f64-0e7dd8fdc528",
+       "fd774c88-cf99-43e2-ac20-46479c8561c3",
+       "959f0035-c5c0-4d25-9105-58d687e4e78c",
+       "5b2abf18-a19a-42da-b38b-c7385c3754b9",
+       "cc825978-72f4-4683-b9cd-d285a7860b52"
+      ],
+      "TrackName": "Fabulously Lazy",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 177000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "ba6b1960-18c8-4dcf-9801-21fb4e30eb20",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "cc748101-d3b4-486c-873b-a6b192dc1b53",
+      "OldRecordingIds": [],
+      "TrackName": "What You Meant (acoustic version)",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 174000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0b5c5c0f-3868-42ef-a1ca-c74c0c0c8362",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "aed5222a-db73-4660-8902-4c320f4899e1",
+      "OldRecordingIds": [],
+      "TrackName": "Get Away",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 87000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "e492b204-741b-477f-8d9d-ab396ae5ccde",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "e42610ac-c8f6-4302-9fa2-987c1410c2b6",
+      "OldRecordingIds": [
+       "d9e80edc-f8c6-4554-9dc4-3b0ebd1ca567",
+       "79a0992b-ad8b-4deb-81c2-53255ae69c3e",
+       "7a30fd4f-0aa8-4616-8265-4069b841d520",
+       "2867e085-3672-48fe-aca0-e2974e007d8c",
+       "5391fa75-a021-4a05-927f-3e4457c42149"
+      ],
+      "TrackName": "Do You Want To (Erol Alkan’s Glam Racket)",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 465000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "075adbcc-b388-486c-843a-e2ae59adaf38",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "fba4ead4-345a-435e-8fd5-940ce54af7e0",
+      "OldRecordingIds": [],
+      "TrackName": "Do You Want To (Max Tundra remix)",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 275000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "af6ec099-b471-402b-9c14-1e29d13c242e",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "622c499a-13a6-4fb4-9e1a-5638b12cdd77",
+      "OldRecordingIds": [],
+      "TrackName": "Do You Want To (Max Tundra instrumental)",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 262000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "b570959d-6aae-4670-81bc-bfe1a75cf959",
+    "OldIds": [],
+    "Title": "Do You Want To",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "Brazil"
+    ],
+    "Label": [
+     "Trama"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2005-01-01",
+    "TrackCount": 4,
+    "Tracks": [
+     {
+      "Id": "3e4111c7-b45b-37fe-bf9d-bcb69ee4c5b5",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "9b29230d-ac19-4f6b-a231-6f0655d33da9",
+      "OldRecordingIds": [
+       "56f9321b-efbc-4996-bd2d-fafffea512cb"
+      ],
+      "TrackName": "Do You Want To",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 220120,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "6bca2e8d-b85f-3889-bd94-e22169315a4d",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "5eb3bad7-1931-46e1-a0a1-4e7ec74690eb",
+      "OldRecordingIds": [
+       "82de7f36-b5ff-4cc4-862a-bd232584fcb2",
+       "9bf9df47-a5ea-4284-8db0-cfc813928654",
+       "498dd862-05d5-42e6-aaad-39225a4bd587",
+       "34a81b92-2e53-4c8a-93d9-5288981d3929",
+       "41e1df7e-35ef-4286-b60f-ce22c675476d",
+       "6451b1eb-18ff-4f0b-aad3-c99c1241f895",
+       "21a9f3e8-af14-4c64-b3ba-a3581cec5385",
+       "7785dfd7-6506-4279-abb1-0998cc1c5393"
+      ],
+      "TrackName": "Your Diary",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 190186,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5c5c7c84-146f-3134-9519-0ae19320ddf1",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "c253df68-eb34-49ed-a9f2-52a478723737",
+      "OldRecordingIds": [
+       "77342283-4f92-4592-ad86-b1f7cde64b7b",
+       "5f1081de-425a-4f5d-9f64-0e7dd8fdc528",
+       "fd774c88-cf99-43e2-ac20-46479c8561c3",
+       "959f0035-c5c0-4d25-9105-58d687e4e78c",
+       "5b2abf18-a19a-42da-b38b-c7385c3754b9",
+       "cc825978-72f4-4683-b9cd-d285a7860b52"
+      ],
+      "TrackName": "Fabulously Lazy",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 177226,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "7dbe9cf8-4b95-3cac-9757-d9c39e9e90f6",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "3330e977-ce2e-4fe5-9e79-f7edb59ba2a6",
+      "OldRecordingIds": [
+       "4d08f4d9-8932-43ed-b326-662caa0940c4",
+       "10b9908b-b4d0-4869-b087-032bd5609586"
+      ],
+      "TrackName": "Get Away",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 87253,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "42799694-3abf-408a-814b-3f3b39076077",
+    "OldIds": [],
+    "Title": "Do You Want To",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "Argentina",
+     "Bolivia",
+     "Brazil",
+     "Canada",
+     "Chile",
+     "Colombia",
+     "Costa Rica",
+     "Ecuador",
+     "El Salvador",
+     "Guatemala",
+     "Honduras",
+     "Japan",
+     "Mexico",
+     "Nicaragua",
+     "Panama",
+     "Paraguay",
+     "Peru",
+     "United States",
+     "Uruguay"
+    ],
+    "Label": [
+     "Epic"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "Digital Media"
+     }
+    ],
+    "ReleaseDate": "2005-09-06",
+    "TrackCount": 1,
+    "Tracks": [
+     {
+      "Id": "a968e236-9b91-4e72-a384-71b85c6e21a7",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "c7974edf-aaa5-46a4-beef-151d3935a6b6",
+      "OldRecordingIds": [],
+      "TrackName": "Do You Want To (single version)",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 215000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "c9a79153-f519-4826-9d71-bf49364eaddd",
+    "OldIds": [],
+    "Title": "Do You Want To",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "12\" Vinyl"
+     }
+    ],
+    "ReleaseDate": "2005-01-01",
+    "TrackCount": 2,
+    "Tracks": [
+     {
+      "Id": "ef2feead-d7c0-39ae-8e64-6225c8f3f636",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "3bbc01d5-c997-40cb-9d4b-88df58747a98",
+      "OldRecordingIds": [
+       "42a764eb-878b-4ba1-bc60-da5f1551b937"
+      ],
+      "TrackName": "Do You Want To (Erol Alkan’s Glam Racket)",
+      "TrackNumber": "A",
+      "TrackPosition": 1,
+      "DurationMs": 460000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "fba15c51-978b-3f60-a94e-91049dff239b",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "b578d401-f3e5-461a-acf8-4e22835ae010",
+      "OldRecordingIds": [],
+      "TrackName": "Do You Want To (original version)",
+      "TrackNumber": "AA",
+      "TrackPosition": 2,
+      "DurationMs": 216000,
+      "MediumNumber": 1
+     }
+    ]
+   }
+  ],
+  "overview": null,
+  "artists": [
+   {
+    "artistaliases": [
+     "Ferdinand, Franz"
+    ],
+    "artistname": "Franz Ferdinand",
+    "disambiguation": "Scottish rock band",
+    "genres": [
+     "Indie Rock",
+     "Post-Punk Revival",
+     "Dance-Punk",
+     "Art Rock",
+     "Alternative Dance",
+     "Alternative Rock",
+     "Post-Punk",
+     "New Wave",
+     "Rock",
+     "Indietronica",
+     "Dance-Rock",
+     "Indie Pop",
+     "Britpop",
+     "Pop"
+    ],
+    "id": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+    "images": [],
+    "links": [
+     {
+      "target": "http://www.franzferdinand.co.uk/",
+      "type": "franzferdinand"
+     },
+     {
+      "target": "https://www.discogs.com/artist/170994",
+      "type": "discogs"
+     },
+     {
+      "target": "http://www.franzferdinand.net/",
+      "type": "franzferdinand"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm1661222/",
+      "type": "imdb"
+     },
+     {
+      "target": "https://myspace.com/franzferdinand",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.facebook.com/officialfranzferdinand",
+      "type": "facebook"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000172582",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.last.fm/music/Franz+Ferdinand",
+      "type": "last"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q173180",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/franz-ferdinand",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://secondhandsongs.com/artist/18999",
+      "type": "secondhandsongs"
+     },
+     {
+      "target": "http://viaf.org/viaf/168721284",
+      "type": "viaf"
+     },
+     {
+      "target": "https://twitter.com/Franz_Ferdinand",
+      "type": "twitter"
+     },
+     {
+      "target": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg",
+      "type": "wikimedia"
+     },
+     {
+      "target": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html",
+      "type": "muzikum"
+     },
+     {
+      "target": "http://rightthoughtsrightwords.tumblr.com/",
+      "type": "tumblr"
+     },
+     {
+      "target": "https://soundcloud.com/franzferdinand",
+      "type": "soundcloud"
+     },
+     {
+      "target": "http://www.worldcat.org/identities/nc-franz%20ferdinand/",
+      "type": "worldcat"
+     },
+     {
+      "target": "https://d-nb.info/gnd/6507800-7",
+      "type": "d-nb"
+     },
+     {
+      "target": "http://id.loc.gov/authorities/names/no2004019522",
+      "type": "loc"
+     },
+     {
+      "target": "https://catalogue.bnf.fr/ark:/12148/cb145855762",
+      "type": "bnf"
+     },
+     {
+      "target": "https://www.instagram.com/franz_ferdinand/",
+      "type": "instagram"
+     },
+     {
+      "target": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A",
+      "type": "spotify"
+     },
+     {
+      "target": "https://www.songkick.com/artists/323763",
+      "type": "songkick"
+     },
+     {
+      "target": "https://www.deezer.com/artist/919",
+      "type": "deezer"
+     },
+     {
+      "target": "https://franzferdinand.com/",
+      "type": "franzferdinand"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ",
+      "type": "youtube"
+     },
+     {
+      "target": "https://imvdb.com/n/franz-ferdinand",
+      "type": "imvdb"
+     },
+     {
+      "target": "https://tidal.com/artist/27439",
+      "type": "tidal"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.bandsintown.com/a/596",
+      "type": "bandsintown"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.whosampled.com/Franz-Ferdinand/",
+      "type": "whosampled"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/6596751",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/6596751",
+      "type": "apple"
+     },
+     {
+      "target": "https://itunes.apple.com/us/artist/id6596751",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.musik-sammler.de/artist/franz-ferdinand/",
+      "type": "musik-sammler"
+     },
+     {
+      "target": "https://www.junodownload.com/artists/Franz+Ferdinand/",
+      "type": "junodownload"
+     },
+     {
+      "target": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.tiktok.com/@officialfranzferdinand",
+      "type": "tiktok"
+     },
+     {
+      "target": "https://www.threads.com/@franz_ferdinand",
+      "type": "threads"
+     },
+     {
+      "target": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028",
+      "type": "jaxsta"
+     },
+     {
+      "target": "https://franzferdinand.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://www.punk-lyrics.net/band/franz-ferdinand",
+      "type": "punk-lyrics"
+     },
+     {
+      "target": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA",
+      "type": "youtube"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 16,
+     "Value": 8.8
+    },
+    "sortname": "Franz Ferdinand",
+    "status": "active",
+    "type": "Group"
+   }
+  ],
+  "releasestatuses": [
+   "Official",
+   "Promotion"
+  ]
+ },
+ {
+  "id": "fb19bec4-7437-4a42-99de-1ebe4860d120",
+  "oldids": [],
+  "disambiguation": "",
+  "title": "Motion Sickness: A Domino Remix Compilation",
+  "aliases": [
+   "Motion Sickness - A Domino Remix Compilation"
+  ],
+  "type": "Album",
+  "secondarytypes": [
+   "Compilation"
+  ],
+  "releasedate": "2012-12-03",
+  "artistid": "89ad4ac3-39f7-470e-963a-56509c546377",
+  "rating": {
+   "Count": 0,
+   "Value": null
+  },
+  "links": [],
+  "genres": [],
+  "images": [
+   {
+    "CoverType": "Cover",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/672bcc5a-be5a-48a5-a9ee-f34565cd9016/44218257186-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/672bcc5a-be5a-48a5-a9ee-f34565cd9016/44218257186-1200.jpg"
+   }
+  ],
+  "Releases": [
+   {
+    "Id": "d8ddfc74-c7b3-4d4a-88e7-e6cce8c1c2f0",
+    "OldIds": [],
+    "Title": "Motion Sickness: A Domino Remix Compilation",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "Digital Media"
+     }
+    ],
+    "ReleaseDate": "2012-12-03",
+    "TrackCount": 20,
+    "Tracks": [
+     {
+      "Id": "488bc082-cf8b-3d42-92ae-88680819e7d0",
+      "OldIds": [],
+      "ArtistId": "af9e8d94-d471-4f91-82c7-250c22545162",
+      "RecordingId": "028f562e-4cf8-44e6-8a3d-77b42bd19ee3",
+      "OldRecordingIds": [
+       "dff15f71-4a47-42a8-a8ef-f9f7f80f2ee5",
+       "f859d1fa-e1e0-4308-8c5b-8b9afd42877e",
+       "d83be90e-abe1-44d4-bf6c-3da6b1c485e8"
+      ],
+      "TrackName": "Beat & the Pulse (Still Going remix)",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 367391,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "53c816dd-fd0d-33ad-85fc-255dbdf9ba88",
+      "OldIds": [],
+      "ArtistId": "5bf64d94-efd9-4334-96fd-e6197b0b02b8",
+      "RecordingId": "23c893a0-40eb-41ba-95b3-b60dd4ecb521",
+      "OldRecordingIds": [],
+      "TrackName": "Time to Dance (Maya Jane Coles remix)",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 275100,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "a1645378-7b0d-3a9d-a4fc-0afc32b1650d",
+      "OldIds": [],
+      "ArtistId": "86a064f9-3ed4-4621-b29d-d05442c6b1ae",
+      "RecordingId": "6b5d467f-312f-429b-a2ce-f92c0271df92",
+      "OldRecordingIds": [],
+      "TrackName": "Like a Child (Carl Craig remix)",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 622827,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "26bcbe20-340d-3613-86bd-b403488e0ba4",
+      "OldIds": [],
+      "ArtistId": "eca5dd0e-edc7-4658-85f0-762e263b4acd",
+      "RecordingId": "1869a523-2996-4183-a5da-736f74517610",
+      "OldRecordingIds": [],
+      "TrackName": "Un Dia (Reboot remix)",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 616108,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "a2bfbb9e-59e3-3527-9a95-0ba55db0c5eb",
+      "OldIds": [],
+      "ArtistId": "ef52c079-9d84-4409-b7c2-24902dfdec1b",
+      "RecordingId": "aa7cba8c-3b65-4478-907d-eb42ba6821c4",
+      "OldRecordingIds": [],
+      "TrackName": "You're No Good (Theo Parrish Mix)",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 551922,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "e620410a-bdc5-3c25-ba1c-d9dc7b6b1d85",
+      "OldIds": [],
+      "ArtistId": "3bcff06f-675a-451f-9075-99e8657047e8",
+      "RecordingId": "97498e6e-a9c8-4254-80f0-dda4b81f639c",
+      "OldRecordingIds": [
+       "2af9731f-d493-40e2-abf2-21cd3c47a8e2",
+       "f8ee6b79-b8e8-4d7e-af33-cc1f17ce6900"
+      ],
+      "TrackName": "Love Cry (Joy Orbison remix)",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 293662,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "140219ff-36b6-36a0-aff6-95fcc40bc69a",
+      "OldIds": [],
+      "ArtistId": "4ba3563c-a27e-4bce-9e3e-5d6b4f1cde6d",
+      "RecordingId": "ae818249-b094-4a5d-9f13-345caad0fd42",
+      "OldRecordingIds": [],
+      "TrackName": "Optimo (Matthew Dear remix)",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 663691,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "fdc8ef59-5fe5-33da-9125-411f0e6561d7",
+      "OldIds": [],
+      "ArtistId": "d8915e13-d67a-4aa0-9c0b-1f126af951af",
+      "RecordingId": "adc863c8-660d-4e6e-8e61-0c89f56c42fa",
+      "OldRecordingIds": [
+       "236fed74-174d-4b5f-84a2-e83e7ce9a62b",
+       "14d8007f-ed77-4ccf-a560-6904a2d1b18d",
+       "eac14e59-6834-420b-a79e-d77fe701f7eb",
+       "bf1d592d-3291-436c-87ad-a0eeb4c4df7f"
+      ],
+      "TrackName": "Night and Day (Daphni mix)",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 459264,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "ad60838e-8470-3732-8b93-1d7d24478778",
+      "OldIds": [],
+      "ArtistId": "eaefd603-84c1-4db4-a72b-0cb718a0cc07",
+      "RecordingId": "20979220-1bcd-434f-8c6d-7426eabd9fa7",
+      "OldRecordingIds": [],
+      "TrackName": "Kindling for the Master (Major Swellings remix)",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": 552445,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "d7b27500-99c7-3be9-bab1-892769531e1d",
+      "OldIds": [],
+      "ArtistId": "aca2f168-fec7-459e-a91e-3f5cd504189b",
+      "RecordingId": "39228c4c-4f17-48b6-95ee-018d611c955f",
+      "OldRecordingIds": [
+       "0198100b-1485-4f59-a927-f92222d6c0d6"
+      ],
+      "TrackName": "Orion (Emperor Machine remix)",
+      "TrackNumber": "10",
+      "TrackPosition": 10,
+      "DurationMs": 698490,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "6ee72e41-ef79-392b-a1ee-5ef85eb8c721",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "81d260e3-995c-49be-b28b-6a5f82b084ec",
+      "OldRecordingIds": [
+       "ad909351-48c6-4ce1-b42f-f4e17db32b97",
+       "64045731-6287-4066-84e6-ee95b0d68dc5",
+       "cf13234a-ef68-4993-8eb2-371a947e6319",
+       "711a8d6c-dbd4-450e-9968-7d8be1768d6a",
+       "31f09f29-6bee-45a8-84bd-54c6bf168101"
+      ],
+      "TrackName": "The Fallen (Ruined by Justice)",
+      "TrackNumber": "11",
+      "TrackPosition": 11,
+      "DurationMs": 234235,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "facf9be9-e172-379f-9f65-82d332901022",
+      "OldIds": [],
+      "ArtistId": "2c629b8c-d751-4131-b785-5690bb5e0fd7",
+      "RecordingId": "ad10c921-e5a9-4ecb-bb38-542d411fcce1",
+      "OldRecordingIds": [],
+      "TrackName": "Cheap and Cheerful (Sebastian remix)",
+      "TrackNumber": "12",
+      "TrackPosition": 12,
+      "DurationMs": 358920,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f47f93a5-f928-3696-aa5e-a5091a2b6648",
+      "OldIds": [],
+      "ArtistId": "719490ec-2962-41b9-a54e-a4cc7b65c86c",
+      "RecordingId": "64000103-9de9-4344-ae45-9da816abd4b3",
+      "OldRecordingIds": [],
+      "TrackName": "Marina Gasolina (Fake Blood remix)",
+      "TrackNumber": "13",
+      "TrackPosition": 13,
+      "DurationMs": 342998,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "b9b13e89-90d7-38bc-9daa-8f3da587dca3",
+      "OldIds": [],
+      "ArtistId": "f1ce0a98-fed9-4337-b817-398720ff6bd8",
+      "RecordingId": "a935f48d-3b28-4a2f-aeaa-f8c99ad30de9",
+      "OldRecordingIds": [],
+      "TrackName": "Whats Your Damage (Alan Braxe & Fred Falke remix)",
+      "TrackNumber": "14",
+      "TrackPosition": 14,
+      "DurationMs": 261112,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "d0d914af-9479-3bf3-a7cc-82aea1e29beb",
+      "OldIds": [],
+      "ArtistId": "1ea2c08f-323c-4207-9af1-e2fb8588f08e",
+      "RecordingId": "23cadf58-aeff-4475-a9ac-c3df8ca8bb8c",
+      "OldRecordingIds": [],
+      "TrackName": "Tomorrow (DFA remix)",
+      "TrackNumber": "15",
+      "TrackPosition": 15,
+      "DurationMs": 472415,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "699f737d-96de-3825-a6fb-f7b941a03368",
+      "OldIds": [],
+      "ArtistId": "3d254f1e-7d18-431b-baeb-68e57695dfdb",
+      "RecordingId": "07d1d7a3-f400-4ce3-8067-c021afc04ec3",
+      "OldRecordingIds": [],
+      "TrackName": "Champagne Coast (Mike Simonetti remix)",
+      "TrackNumber": "16",
+      "TrackPosition": 16,
+      "DurationMs": 446061,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "e148a2c2-2aec-3d5d-91ea-495d3f2f3460",
+      "OldIds": [],
+      "ArtistId": "0c751690-c784-4a4f-b1e4-c1de27d47581",
+      "RecordingId": "6bd97d0e-e8c8-41de-b568-b52bc59bd61b",
+      "OldRecordingIds": [
+       "ae6a8da2-33b1-4936-889c-a99af776d431"
+      ],
+      "TrackName": "Summertime Clothes (Dam Funk remix)",
+      "TrackNumber": "17",
+      "TrackPosition": 17,
+      "DurationMs": 336540,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "b8000e97-956f-36b2-95c7-d52e8207ad4a",
+      "OldIds": [],
+      "ArtistId": "6a9e9e71-916f-4ac3-b9c4-7aa520b7d97a",
+      "RecordingId": "7a68f9b8-da12-490c-bebb-fbad2fe436a9",
+      "OldRecordingIds": [],
+      "TrackName": "Woozy With Cider (Jon Hopkins remix)",
+      "TrackNumber": "18",
+      "TrackPosition": 18,
+      "DurationMs": 276982,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "9a9c56b5-3f24-3276-92dd-1e88f658bdaa",
+      "OldIds": [],
+      "ArtistId": "04b3a7ac-865b-41be-88bb-a49cb8bb568b",
+      "RecordingId": "9549b05e-5470-45e0-82ab-075e84b39fbe",
+      "OldRecordingIds": [],
+      "TrackName": "Kimmi in a Rice Field (Balam Acab remix)",
+      "TrackNumber": "19",
+      "TrackPosition": 19,
+      "DurationMs": 197789,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "6bb48484-4dab-34ea-9dff-1afd21809185",
+      "OldIds": [],
+      "ArtistId": "46a31d29-e073-44c8-b4de-54b31f37d0de",
+      "RecordingId": "116bd99a-0294-467f-b0ef-fffe472d7f44",
+      "OldRecordingIds": [],
+      "TrackName": "Two Dancers (II) (Oneohtrix Point Never White Knights remix)",
+      "TrackNumber": "20",
+      "TrackPosition": 20,
+      "DurationMs": 187488,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "672bcc5a-be5a-48a5-a9ee-f34565cd9016",
+    "OldIds": [],
+    "Title": "Motion Sickness - A Domino Remix Compilation",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Domino"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     },
+     {
+      "Position": 2,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2012-12-03",
+    "TrackCount": 20,
+    "Tracks": [
+     {
+      "Id": "7dade4b4-6234-4d4e-958c-2faed9a92991",
+      "OldIds": [],
+      "ArtistId": "af9e8d94-d471-4f91-82c7-250c22545162",
+      "RecordingId": "028f562e-4cf8-44e6-8a3d-77b42bd19ee3",
+      "OldRecordingIds": [
+       "dff15f71-4a47-42a8-a8ef-f9f7f80f2ee5",
+       "f859d1fa-e1e0-4308-8c5b-8b9afd42877e",
+       "d83be90e-abe1-44d4-bf6c-3da6b1c485e8"
+      ],
+      "TrackName": "Beat & The Pulse (Still Going remix)",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 367000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "cf1c6091-70d5-4552-b6b6-b3d400ee51e7",
+      "OldIds": [],
+      "ArtistId": "5bf64d94-efd9-4334-96fd-e6197b0b02b8",
+      "RecordingId": "23c893a0-40eb-41ba-95b3-b60dd4ecb521",
+      "OldRecordingIds": [],
+      "TrackName": "Time to Dance (Maya Jane Coles remix)",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 274786,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "213f7711-8c80-4bab-bb66-5d2da6e0c382",
+      "OldIds": [],
+      "ArtistId": "86a064f9-3ed4-4621-b29d-d05442c6b1ae",
+      "RecordingId": "6b5d467f-312f-429b-a2ce-f92c0271df92",
+      "OldRecordingIds": [],
+      "TrackName": "Like a Child (Carl Craig remix)",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 622213,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "e581d52b-bab5-40cd-abb8-a7b3d508278f",
+      "OldIds": [],
+      "ArtistId": "eca5dd0e-edc7-4658-85f0-762e263b4acd",
+      "RecordingId": "1869a523-2996-4183-a5da-736f74517610",
+      "OldRecordingIds": [],
+      "TrackName": "Un Dia (Reboot remix)",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 615506,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "a5c22899-6085-4c06-9ec9-d2f206301c49",
+      "OldIds": [],
+      "ArtistId": "ef52c079-9d84-4409-b7c2-24902dfdec1b",
+      "RecordingId": "aa7cba8c-3b65-4478-907d-eb42ba6821c4",
+      "OldRecordingIds": [],
+      "TrackName": "You're No Good (Theo Parrish mix)",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 551386,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "357afc28-abfe-491d-ad29-53e65d63f09b",
+      "OldIds": [],
+      "ArtistId": "3bcff06f-675a-451f-9075-99e8657047e8",
+      "RecordingId": "97498e6e-a9c8-4254-80f0-dda4b81f639c",
+      "OldRecordingIds": [
+       "2af9731f-d493-40e2-abf2-21cd3c47a8e2",
+       "f8ee6b79-b8e8-4d7e-af33-cc1f17ce6900"
+      ],
+      "TrackName": "Love Cry (Joy Orbison remix)",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 293333,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "c764df59-468a-4e70-8870-d3d95046510d",
+      "OldIds": [],
+      "ArtistId": "4ba3563c-a27e-4bce-9e3e-5d6b4f1cde6d",
+      "RecordingId": "ae818249-b094-4a5d-9f13-345caad0fd42",
+      "OldRecordingIds": [],
+      "TrackName": "Optimo (Matthew Dear remix)",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 663053,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "b9519a28-fbf9-4472-80ad-285a30e0281c",
+      "OldIds": [],
+      "ArtistId": "d8915e13-d67a-4aa0-9c0b-1f126af951af",
+      "RecordingId": "adc863c8-660d-4e6e-8e61-0c89f56c42fa",
+      "OldRecordingIds": [
+       "236fed74-174d-4b5f-84a2-e83e7ce9a62b",
+       "14d8007f-ed77-4ccf-a560-6904a2d1b18d",
+       "eac14e59-6834-420b-a79e-d77fe701f7eb",
+       "bf1d592d-3291-436c-87ad-a0eeb4c4df7f"
+      ],
+      "TrackName": "Night & Day (Daphni remix)",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 458813,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "eec4a0dc-1aab-41c7-831f-3d5d048cd0d1",
+      "OldIds": [],
+      "ArtistId": "eaefd603-84c1-4db4-a72b-0cb718a0cc07",
+      "RecordingId": "20979220-1bcd-434f-8c6d-7426eabd9fa7",
+      "OldRecordingIds": [],
+      "TrackName": "Kindling for the Master (Major Swellings remix)",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": 551906,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "a259b9d5-208f-4543-b40f-ea5deba8ada0",
+      "OldIds": [],
+      "ArtistId": "aca2f168-fec7-459e-a91e-3f5cd504189b",
+      "RecordingId": "39228c4c-4f17-48b6-95ee-018d611c955f",
+      "OldRecordingIds": [
+       "0198100b-1485-4f59-a927-f92222d6c0d6"
+      ],
+      "TrackName": "Orion (The Emperor Machine remix)",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 697826,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "8292ef70-ffdb-486e-a9fd-cfa7ac5c23eb",
+      "OldIds": [],
+      "ArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "RecordingId": "81d260e3-995c-49be-b28b-6a5f82b084ec",
+      "OldRecordingIds": [
+       "ad909351-48c6-4ce1-b42f-f4e17db32b97",
+       "64045731-6287-4066-84e6-ee95b0d68dc5",
+       "cf13234a-ef68-4993-8eb2-371a947e6319",
+       "711a8d6c-dbd4-450e-9968-7d8be1768d6a",
+       "31f09f29-6bee-45a8-84bd-54c6bf168101"
+      ],
+      "TrackName": "The Fallen (Ruined by Justice)",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 233973,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "78701bdc-f2ec-4d31-bbff-b199484fb896",
+      "OldIds": [],
+      "ArtistId": "2c629b8c-d751-4131-b785-5690bb5e0fd7",
+      "RecordingId": "ad10c921-e5a9-4ecb-bb38-542d411fcce1",
+      "OldRecordingIds": [],
+      "TrackName": "Cheap & Cheerful (Sebastian remix)",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 358546,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "88cec303-8dc4-4cc5-a2be-9a55f2e215fb",
+      "OldIds": [],
+      "ArtistId": "719490ec-2962-41b9-a54e-a4cc7b65c86c",
+      "RecordingId": "64000103-9de9-4344-ae45-9da816abd4b3",
+      "OldRecordingIds": [],
+      "TrackName": "Marina Gasolina (Fake Blood remix)",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 342640,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "f9846847-3ae7-4e5d-9600-40a85d37f675",
+      "OldIds": [],
+      "ArtistId": "f1ce0a98-fed9-4337-b817-398720ff6bd8",
+      "RecordingId": "a935f48d-3b28-4a2f-aeaa-f8c99ad30de9",
+      "OldRecordingIds": [],
+      "TrackName": "What's Your Damage? (Alan Braxe & Fred Falke remix)",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 259880,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "80ccc1a1-fd9a-470e-acd2-8cd3e5bfbfda",
+      "OldIds": [],
+      "ArtistId": "1ea2c08f-323c-4207-9af1-e2fb8588f08e",
+      "RecordingId": "23cadf58-aeff-4475-a9ac-c3df8ca8bb8c",
+      "OldRecordingIds": [],
+      "TrackName": "Tomorrow (The DFA remix)",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 471933,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "a6e10c0d-30c9-4f58-87f4-b351a4b53b19",
+      "OldIds": [],
+      "ArtistId": "3d254f1e-7d18-431b-baeb-68e57695dfdb",
+      "RecordingId": "07d1d7a3-f400-4ce3-8067-c021afc04ec3",
+      "OldRecordingIds": [],
+      "TrackName": "Champagne Coast (Mike Simonetti remix)",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 445600,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "fa3a2903-6b38-4154-a102-707d8cdca39e",
+      "OldIds": [],
+      "ArtistId": "0c751690-c784-4a4f-b1e4-c1de27d47581",
+      "RecordingId": "6bd97d0e-e8c8-41de-b568-b52bc59bd61b",
+      "OldRecordingIds": [
+       "ae6a8da2-33b1-4936-889c-a99af776d431"
+      ],
+      "TrackName": "Summertime Clothes (Dam-Funk remix)",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 336173,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "bbeb690d-2a38-45fb-90df-48960b3a2aab",
+      "OldIds": [],
+      "ArtistId": "055a914d-b246-4d46-8e6a-18a4babdd266",
+      "RecordingId": "7a68f9b8-da12-490c-bebb-fbad2fe436a9",
+      "OldRecordingIds": [],
+      "TrackName": "Woozy With Cider (Jon Hopkins remix)",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": 276666,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "afe38da8-36a5-480a-88ca-039b8dd84392",
+      "OldIds": [],
+      "ArtistId": "04b3a7ac-865b-41be-88bb-a49cb8bb568b",
+      "RecordingId": "9549b05e-5470-45e0-82ab-075e84b39fbe",
+      "OldRecordingIds": [],
+      "TrackName": "Kimmi in a Rice Field (Balam Acab remix)",
+      "TrackNumber": "10",
+      "TrackPosition": 10,
+      "DurationMs": 197560,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "75b842b7-2677-47d6-b69f-3243f482de12",
+      "OldIds": [],
+      "ArtistId": "46a31d29-e073-44c8-b4de-54b31f37d0de",
+      "RecordingId": "116bd99a-0294-467f-b0ef-fffe472d7f44",
+      "OldRecordingIds": [],
+      "TrackName": "Two Dancers (II) (Oneohtrix Point Never White Knights remix)",
+      "TrackNumber": "11",
+      "TrackPosition": 11,
+      "DurationMs": 187253,
+      "MediumNumber": 2
+     }
+    ]
+   }
+  ],
+  "overview": null,
+  "artists": [
+   {
+    "artistaliases": [],
+    "artistname": "About Group",
+    "disambiguation": "Feat. Charles Hayward and Alexis Taylor",
+    "genres": [
+     "Experimental Rock",
+     "Pop"
+    ],
+    "id": "ef52c079-9d84-4409-b7c2-24902dfdec1b",
+    "images": [],
+    "links": [
+     {
+      "target": "https://www.discogs.com/artist/2163732",
+      "type": "discogs"
+     },
+     {
+      "target": "https://open.spotify.com/artist/1zZK82lYAq6HwCAEgdwVCR",
+      "type": "spotify"
+     },
+     {
+      "target": "https://www.deezer.com/artist/1195632",
+      "type": "deezer"
+     },
+     {
+      "target": "https://tidal.com/artist/3912841",
+      "type": "tidal"
+     },
+     {
+      "target": "https://open.qobuz.com/artist/577802",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://open.qobuz.com/artist/577802",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q28434552",
+      "type": "wikidata"
+     },
+     {
+      "target": "http://viaf.org/viaf/305912176",
+      "type": "viaf"
+     },
+     {
+      "target": "http://id.loc.gov/authorities/names/n2016062172",
+      "type": "loc"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0002644521",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.songkick.com/artists/3965691",
+      "type": "songkick"
+     },
+     {
+      "target": "https://catalogue.bnf.fr/ark:/12148/cb16728740q",
+      "type": "bnf"
+     },
+     {
+      "target": "https://www.muziekweb.nl/Link/M00000374565/POPULAR/",
+      "type": "muziekweb"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "About Group",
+    "status": "active",
+    "type": "Group"
+   },
+   {
+    "artistaliases": [
+     "The Animal Collective",
+     "Campfire Songs"
+    ],
+    "artistname": "Animal Collective",
+    "disambiguation": "US experimental band",
+    "genres": [
+     "Freak Folk",
+     "Neo-Psychedelia",
+     "Experimental",
+     "Psychedelic Pop",
+     "Psychedelic Folk",
+     "Avant-Folk",
+     "Avant-Garde Pop",
+     "Electronic",
+     "Noise",
+     "Avant-Garde"
+    ],
+    "id": "0c751690-c784-4a4f-b1e4-c1de27d47581",
+    "images": [],
+    "links": [
+     {
+      "target": "https://www.discogs.com/artist/207958",
+      "type": "discogs"
+     },
+     {
+      "target": "https://myspace.com/animalcollective",
+      "type": "myspace"
+     },
+     {
+      "target": "http://www.dominorecordco.com/artists/animal-collective/",
+      "type": "dominorecordco"
+     },
+     {
+      "target": "http://www.myanimalhome.net/",
+      "type": "myanimalhome"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/0c751690-c784-4a4f-b1e4-c1de27d47581",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.facebook.com/anmlcollective",
+      "type": "facebook"
+     },
+     {
+      "target": "https://www.last.fm/music/Animal+Collective",
+      "type": "last"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000919603",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UC6uxJO3pLbSpfop3ilockVg",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q547272",
+      "type": "wikidata"
+     },
+     {
+      "target": "http://muzikum.eu/en/122-6652/animal-collective/lyrics.html",
+      "type": "muzikum"
+     },
+     {
+      "target": "https://genius.com/artists/Animal-collective",
+      "type": "genius"
+     },
+     {
+      "target": "https://twitter.com/anmlcollective",
+      "type": "twitter"
+     },
+     {
+      "target": "https://www.instagram.com/anmlcollective/",
+      "type": "instagram"
+     },
+     {
+      "target": "https://imvdb.com/n/animal-collective",
+      "type": "imvdb"
+     },
+     {
+      "target": "https://open.spotify.com/artist/4kwxTgCKMipBKhSnEstNKj",
+      "type": "spotify"
+     },
+     {
+      "target": "https://itunes.apple.com/us/artist/id5664621",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.beatport.com/artist/animal-collective/26940",
+      "type": "beatport"
+     },
+     {
+      "target": "https://ra.co/dj/animalcollective",
+      "type": "ra"
+     },
+     {
+      "target": "https://soundcloud.com/anmlcollective",
+      "type": "soundcloud"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCojZ14egrlujldEkzECShwA",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.songkick.com/artists/137427",
+      "type": "songkick"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/animal-collective",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://play.google.com/store/music/artist?id=Aaggrqtw32ik45icdugnnke4kei",
+      "type": "google"
+     },
+     {
+      "target": "https://anmlcollectve.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "http://viaf.org/viaf/135227548",
+      "type": "viaf"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm2833204/",
+      "type": "imdb"
+     },
+     {
+      "target": "https://www.deezer.com/artist/6786",
+      "type": "deezer"
+     },
+     {
+      "target": "https://music.apple.com/fr/artist/5664621",
+      "type": "apple"
+     },
+     {
+      "target": "https://tidal.com/artist/3520508",
+      "type": "tidal"
+     },
+     {
+      "target": "https://us.napster.com/artist/animal-collective",
+      "type": "napster"
+     },
+     {
+      "target": "https://www.bandsintown.com/a/1638",
+      "type": "bandsintown"
+     },
+     {
+      "target": "https://music.apple.com/us/artist/5664621",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.youtube.com/channel/UC6X5Baxp63Ex9NaLZwAy7lQ",
+      "type": "youtube"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/5664621",
+      "type": "apple"
+     },
+     {
+      "target": "https://open.qobuz.com/artist/403996",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://open.qobuz.com/artist/403996",
+      "type": "qobuz"
+     }
+    ],
+    "oldids": [
+     "e4a766fa-d0b3-4ecf-8858-d65ccd3386b8"
+    ],
+    "overview": null,
+    "rating": {
+     "Count": 12,
+     "Value": 9.7
+    },
+    "sortname": "Animal Collective",
+    "status": "active",
+    "type": "Group"
+   },
+   {
+    "artistaliases": [],
+    "artistname": "Austra",
+    "disambiguation": "",
+    "genres": [
+     "Electronic",
+     "Experimental",
+     "Dark Wave",
+     "Indie Pop",
+     "Indietronica"
+    ],
+    "id": "af9e8d94-d471-4f91-82c7-250c22545162",
+    "images": [],
+    "links": [
+     {
+      "target": "https://myspace.com/austra",
+      "type": "myspace"
+     },
+     {
+      "target": "http://www.austramusic.com/",
+      "type": "austramusic"
+     },
+     {
+      "target": "https://www.discogs.com/artist/2101535",
+      "type": "discogs"
+     },
+     {
+      "target": "https://twitter.com/austratalks",
+      "type": "twitter"
+     },
+     {
+      "target": "https://www.facebook.com/austraofficial",
+      "type": "facebook"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q781201",
+      "type": "wikidata"
+     },
+     {
+      "target": "http://muzikum.eu/en/122-13435/austra/lyrics.html",
+      "type": "muzikum"
+     },
+     {
+      "target": "https://open.spotify.com/artist/1o43SzzuLoyOxqThmp7s0g",
+      "type": "spotify"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0002576168",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/austra",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://austramusic.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://austra.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "http://austramusic.tumblr.com/",
+      "type": "tumblr"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCyV01BOKpAMI_fgEO12FwCA",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.instagram.com/austra/",
+      "type": "instagram"
+     },
+     {
+      "target": "https://itunes.apple.com/artist/id409876334",
+      "type": "apple"
+     },
+     {
+      "target": "https://genius.com/artists/Austra",
+      "type": "genius"
+     },
+     {
+      "target": "https://imvdb.com/n/austra",
+      "type": "imvdb"
+     },
+     {
+      "target": "https://www.last.fm/music/Austra",
+      "type": "last"
+     },
+     {
+      "target": "https://austra.fyi/",
+      "type": "austra"
+     },
+     {
+      "target": "https://www.songkick.com/artists/3678466",
+      "type": "songkick"
+     },
+     {
+      "target": "https://www.beatport.com/artist/-/170705",
+      "type": "beatport"
+     },
+     {
+      "target": "https://bleep.com/artist/20481",
+      "type": "bleep"
+     },
+     {
+      "target": "https://boomkat.com/artists/austra",
+      "type": "boomkat"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCv4RjtQbOmNrOHzPEm4bbxA",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.deezer.com/artist/984734",
+      "type": "deezer"
+     },
+     {
+      "target": "http://viaf.org/viaf/305424993",
+      "type": "viaf"
+     },
+     {
+      "target": "http://id.loc.gov/authorities/names/no2013061833",
+      "type": "loc"
+     },
+     {
+      "target": "https://www.worldcat.org/identities/lccn-no2013061833/",
+      "type": "worldcat"
+     },
+     {
+      "target": "https://tidal.com/artist/3843287",
+      "type": "tidal"
+     },
+     {
+      "target": "https://soundcloud.com/austra_midi",
+      "type": "soundcloud"
+     },
+     {
+      "target": "https://music.apple.com/us/artist/409876334",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.apple.com/us/artist/409876334",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm10773277/",
+      "type": "imdb"
+     },
+     {
+      "target": "https://www.bandsintown.com/a/1087018",
+      "type": "bandsintown"
+     },
+     {
+      "target": "https://secondhandsongs.com/artist/52593",
+      "type": "secondhandsongs"
+     },
+     {
+      "target": "https://www.whosampled.com/Austra/",
+      "type": "whosampled"
+     },
+     {
+      "target": "https://www.setlist.fm/setlists/austra-3bd2cca0.html",
+      "type": "setlist"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/409876334",
+      "type": "apple"
+     },
+     {
+      "target": "https://play.qobuz.com/artist/552322",
+      "type": "qobuz"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 3,
+     "Value": 8.0
+    },
+    "sortname": "Austra",
+    "status": "active",
+    "type": "Group"
+   },
+   {
+    "artistaliases": [],
+    "artistname": "Blood Orange",
+    "disambiguation": "singer/songwriter Devonté Hynes",
+    "genres": [
+     "Country",
+     "Folk",
+     "Funk",
+     "Indie Pop",
+     "Post-Hardcore",
+     "Singer-Songwriter",
+     "Soul",
+     "Baroque Pop"
+    ],
+    "id": "3d254f1e-7d18-431b-baeb-68e57695dfdb",
+    "images": [],
+    "links": [
+     {
+      "target": "https://www.allmusic.com/artist/mn0002661535",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.discogs.com/artist/2372814",
+      "type": "discogs"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q2311177",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm2910622/",
+      "type": "imdb"
+     },
+     {
+      "target": "http://viaf.org/viaf/100670461",
+      "type": "viaf"
+     },
+     {
+      "target": "https://twitter.com/devhynes",
+      "type": "twitter"
+     },
+     {
+      "target": "http://bloodorangeforever.tumblr.com/",
+      "type": "tumblr"
+     },
+     {
+      "target": "https://soundcloud.com/bloodorange",
+      "type": "soundcloud"
+     },
+     {
+      "target": "https://www.facebook.com/devhynes",
+      "type": "facebook"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/blood_orange",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UC_l0ancDuglGoT-bzLkUJdg",
+      "type": "youtube"
+     },
+     {
+      "target": "http://bloodorange.nyc/",
+      "type": "bloodorange"
+     },
+     {
+      "target": "https://itunes.apple.com/artist/id440698865",
+      "type": "apple"
+     },
+     {
+      "target": "https://open.spotify.com/artist/6LEeAFiJF8OuPx747e1wxR",
+      "type": "spotify"
+     },
+     {
+      "target": "https://genius.com/artists/Blood-orange",
+      "type": "genius"
+     },
+     {
+      "target": "https://www.last.fm/music/Blood+Orange",
+      "type": "last"
+     },
+     {
+      "target": "https://imvdb.com/n/blood-orange",
+      "type": "imvdb"
+     },
+     {
+      "target": "https://www.instagram.com/devhynes/",
+      "type": "instagram"
+     },
+     {
+      "target": "https://bloodorangenyc.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://catalogue.bnf.fr/ark:/12148/cb165271634",
+      "type": "bnf"
+     },
+     {
+      "target": "https://www.deezer.com/artist/524820",
+      "type": "deezer"
+     },
+     {
+      "target": "https://www.deezer.com/artist/9575974",
+      "type": "deezer"
+     },
+     {
+      "target": "https://itunes.apple.com/us/artist/id440698865",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.youtube.com/channel/UCwItHQ6AZ1ZH4SVNUCrpSPw",
+      "type": "youtube"
+     },
+     {
+      "target": "https://music.apple.com/us/artist/440698865",
+      "type": "apple"
+     },
+     {
+      "target": "https://tidal.com/artist/3994804",
+      "type": "tidal"
+     },
+     {
+      "target": "https://music.apple.com/au/artist/440698865",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/440698865",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.beatport.com/artist/blood-orange/196921",
+      "type": "beatport"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 1,
+     "Value": 10.0
+    },
+    "sortname": "Blood Orange",
+    "status": "active",
+    "type": "Person"
+   },
+   {
+    "artistaliases": [],
+    "artistname": "Bonde do Rolê",
+    "disambiguation": "",
+    "genres": [
+     "Indietronica",
+     "Funk Carioca"
+    ],
+    "id": "719490ec-2962-41b9-a54e-a4cc7b65c86c",
+    "images": [],
+    "links": [
+     {
+      "target": "https://www.discogs.com/artist/447023",
+      "type": "discogs"
+     },
+     {
+      "target": "https://myspace.com/bondedorole",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/719490ec-2962-41b9-a54e-a4cc7b65c86c",
+      "type": "bbc"
+     },
+     {
+      "target": "https://twitter.com/bondedorole",
+      "type": "twitter"
+     },
+     {
+      "target": "https://www.facebook.com/bondedorole",
+      "type": "facebook"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000907396",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.last.fm/music/Bonde+do+Rol%C3%AA",
+      "type": "last"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q44058",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/bonde_do_role",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://open.spotify.com/artist/5hpyMM40Urjie6x8vcmvsL",
+      "type": "spotify"
+     },
+     {
+      "target": "https://tidal.com/artist/3520723",
+      "type": "tidal"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "Bonde do Rolê",
+    "status": "active",
+    "type": "Group"
+   },
+   {
+    "artistaliases": [],
+    "artistname": "Clinic",
+    "disambiguation": "UK rock band",
+    "genres": [
+     "Indie Rock",
+     "Experimental Rock",
+     "Art Rock",
+     "Post-Rock",
+     "Neo-Psychedelia",
+     "Garage Psych",
+     "Indietronica"
+    ],
+    "id": "1ea2c08f-323c-4207-9af1-e2fb8588f08e",
+    "images": [],
+    "links": [
+     {
+      "target": "http://www.clinicvoot.org/",
+      "type": "clinicvoot"
+     },
+     {
+      "target": "https://www.discogs.com/artist/42650",
+      "type": "discogs"
+     },
+     {
+      "target": "https://myspace.com/clinicvoot",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/1ea2c08f-323c-4207-9af1-e2fb8588f08e",
+      "type": "bbc"
+     },
+     {
+      "target": "https://twitter.com/clinicvoot",
+      "type": "twitter"
+     },
+     {
+      "target": "http://clinicvoot.tumblr.com/",
+      "type": "tumblr"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/clinic",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000161487",
+      "type": "allmusic"
+     },
+     {
+      "target": "http://musicmoz.org/Bands_and_Artists/C/Clinic/",
+      "type": "musicmoz"
+     },
+     {
+      "target": "https://www.facebook.com/Clinic",
+      "type": "facebook"
+     },
+     {
+      "target": "https://soundcloud.com/clinicvoot",
+      "type": "soundcloud"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm1598879/",
+      "type": "imdb"
+     },
+     {
+      "target": "https://www.last.fm/music/Clinic",
+      "type": "last"
+     },
+     {
+      "target": "http://viaf.org/viaf/154987954",
+      "type": "viaf"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q1993229",
+      "type": "wikidata"
+     },
+     {
+      "target": "http://muzikum.eu/en/122-12624/clinic/lyrics.html",
+      "type": "muzikum"
+     },
+     {
+      "target": "http://id.loc.gov/authorities/names/no2002092132",
+      "type": "loc"
+     },
+     {
+      "target": "https://www.worldcat.org/identities/lccn-no2002092132",
+      "type": "worldcat"
+     },
+     {
+      "target": "https://catalogue.bnf.fr/ark:/12148/cb14033891d",
+      "type": "bnf"
+     },
+     {
+      "target": "https://itunes.apple.com/artist/id2285248",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.songkick.com/artists/18208",
+      "type": "songkick"
+     },
+     {
+      "target": "https://www.setlist.fm/setlists/clinic-3bd64c38.html",
+      "type": "setlist"
+     },
+     {
+      "target": "https://www.deezer.com/artist/1742",
+      "type": "deezer"
+     },
+     {
+      "target": "https://tidal.com/artist/3520719",
+      "type": "tidal"
+     },
+     {
+      "target": "https://clinicband.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://music.apple.com/us/artist/2285248",
+      "type": "apple"
+     },
+     {
+      "target": "https://open.qobuz.com/artist/49965",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://open.qobuz.com/artist/49965",
+      "type": "qobuz"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "Clinic",
+    "status": "active",
+    "type": "Group"
+   },
+   {
+    "artistaliases": [
+     "4 Tet",
+     "4Tet",
+     "Fourtet",
+     "Four-Tet"
+    ],
+    "artistname": "Four Tet",
+    "disambiguation": "",
+    "genres": [
+     "Electronic",
+     "Downtempo",
+     "Idm",
+     "Folktronica",
+     "Microhouse",
+     "Indietronica",
+     "Post-Rock",
+     "Tech House",
+     "Techno",
+     "Trip Hop",
+     "Future Garage",
+     "Club",
+     "Post-Dubstep",
+     "Dance",
+     "Dubstep",
+     "Electronica",
+     "Indie Rock"
+    ],
+    "id": "3bcff06f-675a-451f-9075-99e8657047e8",
+    "images": [],
+    "links": [
+     {
+      "target": "http://www.fourtet.net/",
+      "type": "fourtet"
+     },
+     {
+      "target": "http://www.arches.uga.edu/~orngman/khebden_discog/",
+      "type": "uga"
+     },
+     {
+      "target": "https://www.discogs.com/artist/3543",
+      "type": "discogs"
+     },
+     {
+      "target": "https://myspace.com/fourtetkieranhebden",
+      "type": "myspace"
+     },
+     {
+      "target": "https://twitter.com/FourTet",
+      "type": "twitter"
+     },
+     {
+      "target": "https://soundcloud.com/four-tet",
+      "type": "soundcloud"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/3bcff06f-675a-451f-9075-99e8657047e8",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000741236",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.last.fm/music/Four+Tet",
+      "type": "last"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q959655",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://www.facebook.com/FourTetKieran",
+      "type": "facebook"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/four-tet",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://ra.co/dj/fourtet",
+      "type": "ra"
+     },
+     {
+      "target": "https://www.instagram.com/fourtetkieran/",
+      "type": "instagram"
+     },
+     {
+      "target": "https://fourtet.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://open.spotify.com/artist/7Eu1txygG6nJttLHbZdQOh",
+      "type": "spotify"
+     },
+     {
+      "target": "https://itunes.apple.com/gb/artist/id35888604",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.beatport.com/artist/-/15489",
+      "type": "beatport"
+     },
+     {
+      "target": "https://www.deezer.com/artist/1744",
+      "type": "deezer"
+     },
+     {
+      "target": "https://boomkat.com/artists/four-tet",
+      "type": "boomkat"
+     },
+     {
+      "target": "https://boomkat.com/artists/four-tet",
+      "type": "boomkat"
+     },
+     {
+      "target": "https://bleep.com/artist/356",
+      "type": "bleep"
+     },
+     {
+      "target": "https://bleep.com/artist/356",
+      "type": "bleep"
+     },
+     {
+      "target": "https://www.songkick.com/artists/306583",
+      "type": "songkick"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UC3sZYInu3YYkyIXBif83ZCg",
+      "type": "youtube"
+     },
+     {
+      "target": "http://viaf.org/viaf/276010199",
+      "type": "viaf"
+     },
+     {
+      "target": "https://catalogue.bnf.fr/ark:/12148/cb14042399r",
+      "type": "bnf"
+     },
+     {
+      "target": "https://d-nb.info/gnd/135502462",
+      "type": "d-nb"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm2032476/",
+      "type": "imdb"
+     },
+     {
+      "target": "https://www.muziekweb.nl/Link/M00000038394/POPULAR/",
+      "type": "muziekweb"
+     },
+     {
+      "target": "https://tidal.com/artist/3520717",
+      "type": "tidal"
+     },
+     {
+      "target": "https://genius.com/artists/Four-tet",
+      "type": "genius"
+     },
+     {
+      "target": "https://secondhandsongs.com/artist/52950",
+      "type": "secondhandsongs"
+     },
+     {
+      "target": "https://www.whosampled.com/Four-Tet/",
+      "type": "whosampled"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/35888604",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.beatport.com/artist/four-tet/15489",
+      "type": "beatport"
+     },
+     {
+      "target": "https://www.qobuz.com/us-en/interpreter/four-tet/388363",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.qobuz.com/us-en/interpreter/four-tet/388363",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://music.youtube.com/channel/UCd6q-S_HAePombe72bczCkA",
+      "type": "youtube"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 4,
+     "Value": 9.5
+    },
+    "sortname": "Four Tet",
+    "status": "active",
+    "type": "Person"
+   },
+   {
+    "artistaliases": [
+     "Ferdinand, Franz"
+    ],
+    "artistname": "Franz Ferdinand",
+    "disambiguation": "Scottish rock band",
+    "genres": [
+     "Indie Rock",
+     "Post-Punk Revival",
+     "Dance-Punk",
+     "Art Rock",
+     "Alternative Dance",
+     "Alternative Rock",
+     "Post-Punk",
+     "New Wave",
+     "Rock",
+     "Indietronica",
+     "Dance-Rock",
+     "Indie Pop",
+     "Britpop",
+     "Pop"
+    ],
+    "id": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+    "images": [],
+    "links": [
+     {
+      "target": "http://www.franzferdinand.co.uk/",
+      "type": "franzferdinand"
+     },
+     {
+      "target": "https://www.discogs.com/artist/170994",
+      "type": "discogs"
+     },
+     {
+      "target": "http://www.franzferdinand.net/",
+      "type": "franzferdinand"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm1661222/",
+      "type": "imdb"
+     },
+     {
+      "target": "https://myspace.com/franzferdinand",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.facebook.com/officialfranzferdinand",
+      "type": "facebook"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000172582",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.last.fm/music/Franz+Ferdinand",
+      "type": "last"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q173180",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/franz-ferdinand",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://secondhandsongs.com/artist/18999",
+      "type": "secondhandsongs"
+     },
+     {
+      "target": "http://viaf.org/viaf/168721284",
+      "type": "viaf"
+     },
+     {
+      "target": "https://twitter.com/Franz_Ferdinand",
+      "type": "twitter"
+     },
+     {
+      "target": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg",
+      "type": "wikimedia"
+     },
+     {
+      "target": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html",
+      "type": "muzikum"
+     },
+     {
+      "target": "http://rightthoughtsrightwords.tumblr.com/",
+      "type": "tumblr"
+     },
+     {
+      "target": "https://soundcloud.com/franzferdinand",
+      "type": "soundcloud"
+     },
+     {
+      "target": "http://www.worldcat.org/identities/nc-franz%20ferdinand/",
+      "type": "worldcat"
+     },
+     {
+      "target": "https://d-nb.info/gnd/6507800-7",
+      "type": "d-nb"
+     },
+     {
+      "target": "http://id.loc.gov/authorities/names/no2004019522",
+      "type": "loc"
+     },
+     {
+      "target": "https://catalogue.bnf.fr/ark:/12148/cb145855762",
+      "type": "bnf"
+     },
+     {
+      "target": "https://www.instagram.com/franz_ferdinand/",
+      "type": "instagram"
+     },
+     {
+      "target": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A",
+      "type": "spotify"
+     },
+     {
+      "target": "https://www.songkick.com/artists/323763",
+      "type": "songkick"
+     },
+     {
+      "target": "https://www.deezer.com/artist/919",
+      "type": "deezer"
+     },
+     {
+      "target": "https://franzferdinand.com/",
+      "type": "franzferdinand"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ",
+      "type": "youtube"
+     },
+     {
+      "target": "https://imvdb.com/n/franz-ferdinand",
+      "type": "imvdb"
+     },
+     {
+      "target": "https://tidal.com/artist/27439",
+      "type": "tidal"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.bandsintown.com/a/596",
+      "type": "bandsintown"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.whosampled.com/Franz-Ferdinand/",
+      "type": "whosampled"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/6596751",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/6596751",
+      "type": "apple"
+     },
+     {
+      "target": "https://itunes.apple.com/us/artist/id6596751",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.musik-sammler.de/artist/franz-ferdinand/",
+      "type": "musik-sammler"
+     },
+     {
+      "target": "https://www.junodownload.com/artists/Franz+Ferdinand/",
+      "type": "junodownload"
+     },
+     {
+      "target": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.tiktok.com/@officialfranzferdinand",
+      "type": "tiktok"
+     },
+     {
+      "target": "https://www.threads.com/@franz_ferdinand",
+      "type": "threads"
+     },
+     {
+      "target": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028",
+      "type": "jaxsta"
+     },
+     {
+      "target": "https://franzferdinand.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://www.punk-lyrics.net/band/franz-ferdinand",
+      "type": "punk-lyrics"
+     },
+     {
+      "target": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA",
+      "type": "youtube"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 16,
+     "Value": 8.8
+    },
+    "sortname": "Franz Ferdinand",
+    "status": "active",
+    "type": "Group"
+   },
+   {
+    "artistaliases": [
+     "Hotchip",
+     "ホット・チップ"
+    ],
+    "artistname": "Hot Chip",
+    "disambiguation": "",
+    "genres": [
+     "Indietronica",
+     "Alternative Dance",
+     "Electropop",
+     "Synth-Pop",
+     "Indie Rock",
+     "Deep House",
+     "Electronic",
+     "New Rave",
+     "Electronica",
+     "House",
+     "Indie Pop",
+     "Pop"
+    ],
+    "id": "d8915e13-d67a-4aa0-9c0b-1f126af951af",
+    "images": [],
+    "links": [
+     {
+      "target": "https://www.discogs.com/artist/159840",
+      "type": "discogs"
+     },
+     {
+      "target": "https://myspace.com/hotchip",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/d8915e13-d67a-4aa0-9c0b-1f126af951af",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.last.fm/music/Hot+Chip",
+      "type": "last"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000557191",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.facebook.com/hotchip",
+      "type": "facebook"
+     },
+     {
+      "target": "https://soundcloud.com/hot_chip",
+      "type": "soundcloud"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q877512",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://twitter.com/Hot_Chip",
+      "type": "twitter"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCHFDIPcCMJ7IhNalPJGjKlA",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCXDSU8YngYYpKwyXntqU83w",
+      "type": "youtube"
+     },
+     {
+      "target": "http://muzikum.eu/en/122-5698/hot-chip/lyrics.html",
+      "type": "muzikum"
+     },
+     {
+      "target": "https://itunes.apple.com/artist/id24375409",
+      "type": "apple"
+     },
+     {
+      "target": "https://open.spotify.com/artist/37uLId6Z5ZXCx19vuruvv5",
+      "type": "spotify"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/hot_chip",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://www.bandsintown.com/a/800",
+      "type": "bandsintown"
+     },
+     {
+      "target": "https://www.deezer.com/artist/4032",
+      "type": "deezer"
+     },
+     {
+      "target": "https://imvdb.com/n/hot-chip",
+      "type": "imvdb"
+     },
+     {
+      "target": "https://tidal.com/artist/9274",
+      "type": "tidal"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm2280487/",
+      "type": "imdb"
+     },
+     {
+      "target": "https://hotchip.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://www.hot-chip.co.uk/",
+      "type": "hot-chip"
+     },
+     {
+      "target": "http://viaf.org/viaf/127046410",
+      "type": "viaf"
+     },
+     {
+      "target": "http://id.loc.gov/authorities/names/no2005041818",
+      "type": "loc"
+     },
+     {
+      "target": "https://www.worldcat.org/identities/lccn-no2005041818/",
+      "type": "worldcat"
+     },
+     {
+      "target": "https://www.instagram.com/hot.chip/",
+      "type": "instagram"
+     },
+     {
+      "target": "https://www.songkick.com/artists/256535",
+      "type": "songkick"
+     },
+     {
+      "target": "https://www.setlist.fm/setlists/hot-chip-43d6a3e3.html",
+      "type": "setlist"
+     },
+     {
+      "target": "https://www.beatport.com/artist/hot-chip/16103",
+      "type": "beatport"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/24375409",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.qobuz.com/us-en/interpreter/hot-chip/42677",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://open.qobuz.com/artist/42677",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.idref.fr/15698251X",
+      "type": "idref"
+     },
+     {
+      "target": "https://www.whosampled.com/Hot-Chip",
+      "type": "whosampled"
+     },
+     {
+      "target": "https://www.tiktok.com/@hotchipofficial",
+      "type": "tiktok"
+     },
+     {
+      "target": "https://commons.wikimedia.org/wiki/File:Hot_Chip_by_Mike_Mantin.jpg",
+      "type": "wikimedia"
+     },
+     {
+      "target": "https://www.mixcloud.com/hotchipmixtape/",
+      "type": "mixcloud"
+     },
+     {
+      "target": "https://www.muziekweb.nl/Link/M00000206852/POPULAR/",
+      "type": "muziekweb"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 3,
+     "Value": 7.3
+    },
+    "sortname": "Hot Chip",
+    "status": "active",
+    "type": "Group"
+   },
+   {
+    "artistaliases": [
+     "James Yorkson"
+    ],
+    "artistname": "James Yorkston",
+    "disambiguation": "Scottish folk musician, singer-songwriter & author",
+    "genres": [
+     "Folk"
+    ],
+    "id": "6a9e9e71-916f-4ac3-b9c4-7aa520b7d97a",
+    "images": [],
+    "links": [
+     {
+      "target": "http://www.jamesyorkston.co.uk/",
+      "type": "jamesyorkston"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/6a9e9e71-916f-4ac3-b9c4-7aa520b7d97a",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.discogs.com/artist/95409",
+      "type": "discogs"
+     },
+     {
+      "target": "https://myspace.com/jamesyorkston",
+      "type": "myspace"
+     },
+     {
+      "target": "http://viaf.org/viaf/107576019",
+      "type": "viaf"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q6249792",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://www.facebook.com/jamesyorkstonathletic",
+      "type": "facebook"
+     },
+     {
+      "target": "https://twitter.com/jamesyorkston",
+      "type": "twitter"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UClVFxTJZSYpBEbpG0or9UsA",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000207354",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://catalogue.bnf.fr/ark:/12148/cb169389059",
+      "type": "bnf"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm1994276/",
+      "type": "imdb"
+     },
+     {
+      "target": "https://www.songkick.com/artists/231716",
+      "type": "songkick"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/james-yorkston",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://open.spotify.com/artist/53aQwuzlyn4vxxUs6Edlqw",
+      "type": "spotify"
+     },
+     {
+      "target": "https://jamesyorkston.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://www.deezer.com/artist/258155",
+      "type": "deezer"
+     },
+     {
+      "target": "https://d-nb.info/gnd/1012468143",
+      "type": "d-nb"
+     },
+     {
+      "target": "https://itunes.apple.com/us/artist/id29292782",
+      "type": "apple"
+     },
+     {
+      "target": "https://commons.wikimedia.org/wiki/File:James_Yorkston.jpg",
+      "type": "wikimedia"
+     },
+     {
+      "target": "https://tidal.com/artist/64577",
+      "type": "tidal"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/29292782",
+      "type": "apple"
+     }
+    ],
+    "oldids": [
+     "94199965-1e3f-4458-b724-36253f6b4000"
+    ],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "Yorkston, James",
+    "status": "active",
+    "type": "Person"
+   },
+   {
+    "artistaliases": [],
+    "artistname": "James Yorkston and the Athletes",
+    "disambiguation": "",
+    "genres": [],
+    "id": "055a914d-b246-4d46-8e6a-18a4babdd266",
+    "images": [],
+    "links": [
+     {
+      "target": "http://www.jamesyorkston.co.uk/",
+      "type": "jamesyorkston"
+     },
+     {
+      "target": "https://www.discogs.com/artist/281366",
+      "type": "discogs"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000172088",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.last.fm/music/James+Yorkston+and+The+Athletes",
+      "type": "last"
+     },
+     {
+      "target": "https://open.spotify.com/artist/20pdmWdPyYto0cFlo0fo5Z",
+      "type": "spotify"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "Yorkston, James and the Athletes",
+    "status": "active",
+    "type": "Group"
+   },
+   {
+    "artistaliases": [],
+    "artistname": "Juana Molina",
+    "disambiguation": "",
+    "genres": [
+     "Folktronica",
+     "Experimental Rock",
+     "Indie Pop",
+     "Latin",
+     "Freak Folk",
+     "Ambient Pop"
+    ],
+    "id": "eca5dd0e-edc7-4658-85f0-762e263b4acd",
+    "images": [],
+    "links": [
+     {
+      "target": "http://www.juanamolina.com/",
+      "type": "juanamolina"
+     },
+     {
+      "target": "https://myspace.com/juanamolina",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/eca5dd0e-edc7-4658-85f0-762e263b4acd",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.discogs.com/artist/187553",
+      "type": "discogs"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q460408",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://www.facebook.com/juanamolinamusic",
+      "type": "facebook"
+     },
+     {
+      "target": "https://commons.wikimedia.org/wiki/File:Juana_Molina_2014.jpg",
+      "type": "wikimedia"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/juana_molina",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000245102",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.setlist.fm/setlists/juana-molina-43d61bbf.html",
+      "type": "setlist"
+     },
+     {
+      "target": "https://www.bandsintown.com/a/5485",
+      "type": "bandsintown"
+     },
+     {
+      "target": "https://www.instagram.com/soyjuanamolina/",
+      "type": "instagram"
+     },
+     {
+      "target": "https://open.spotify.com/artist/76hliHkgP5eIbVqLT7NmQ3",
+      "type": "spotify"
+     },
+     {
+      "target": "https://juanamolina.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://www.last.fm/music/Juana+Molina",
+      "type": "last"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCi8a5R9SKICOH89nqpW7IRw",
+      "type": "youtube"
+     },
+     {
+      "target": "https://soundcloud.com/juana-molina-official",
+      "type": "soundcloud"
+     },
+     {
+      "target": "https://www.songkick.com/artists/373628",
+      "type": "songkick"
+     },
+     {
+      "target": "http://viaf.org/viaf/103140257",
+      "type": "viaf"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm0596722/",
+      "type": "imdb"
+     },
+     {
+      "target": "https://thequietus.com/articles/13896-juana-molina-interview",
+      "type": "thequietus"
+     },
+     {
+      "target": "https://imvdb.com/n/juana-molina",
+      "type": "imvdb"
+     },
+     {
+      "target": "https://www.whosampled.com/Juana-Molina/",
+      "type": "whosampled"
+     },
+     {
+      "target": "https://www.worldcat.org/search?q=au%3AMolina%2C+Juana",
+      "type": "worldcat"
+     },
+     {
+      "target": "https://www.muziekweb.nl/Link/M00000187221/POPULAR/",
+      "type": "muziekweb"
+     },
+     {
+      "target": "https://finna.fi/Search/Results?lookfor=Molina%2C+Juana&type=Author",
+      "type": "finna"
+     },
+     {
+      "target": "http://www.maniadb.com/artist/124537",
+      "type": "maniadb"
+     },
+     {
+      "target": "https://genius.com/artists/Juana-molina",
+      "type": "genius"
+     },
+     {
+      "target": "https://www.musixmatch.com/artist/Juana-Molina",
+      "type": "musixmatch"
+     },
+     {
+      "target": "https://www.audiofemme.com/interview-juana-molina/",
+      "type": "audiofemme"
+     },
+     {
+      "target": "https://reverb.com/news/interview-juana-molina",
+      "type": "reverb"
+     },
+     {
+      "target": "https://www.musik-sammler.de/artist/juana-molina/",
+      "type": "musik-sammler"
+     },
+     {
+      "target": "https://www.popmatters.com/a-different-symphony-every-day-an-interview-with-juana-molina-2495744804.html",
+      "type": "popmatters"
+     },
+     {
+      "target": "https://tapeop.com/interviews/119/juana-molina/",
+      "type": "tapeop"
+     },
+     {
+      "target": "https://sheshreds.com/issue-13-cover-feature-juana-molina/",
+      "type": "sheshreds"
+     },
+     {
+      "target": "https://daily.bandcamp.com/features/juana-molina-halo-interview",
+      "type": "bandcamp"
+     },
+     {
+      "target": "http://rock.com.ar/artistas/juana-molina",
+      "type": "com"
+     },
+     {
+      "target": "https://www.deezer.com/artist/13900",
+      "type": "deezer"
+     },
+     {
+      "target": "https://tidal.com/artist/3537926",
+      "type": "tidal"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 1,
+     "Value": 10.0
+    },
+    "sortname": "Molina, Juana",
+    "status": "active",
+    "type": "Person"
+   },
+   {
+    "artistaliases": [],
+    "artistname": "Junior Boys",
+    "disambiguation": "",
+    "genres": [
+     "Downtempo",
+     "Electronic",
+     "Electronica",
+     "Electropop"
+    ],
+    "id": "86a064f9-3ed4-4621-b29d-d05442c6b1ae",
+    "images": [],
+    "links": [
+     {
+      "target": "https://myspace.com/juniorboys",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.discogs.com/artist/144679",
+      "type": "discogs"
+     },
+     {
+      "target": "https://www.last.fm/music/Junior+Boys",
+      "type": "last"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q2631913",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://soundcloud.com/junior_boys",
+      "type": "soundcloud"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000229830",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/junior_boys",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/86a064f9-3ed4-4621-b29d-d05442c6b1ae",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm3165012/",
+      "type": "imdb"
+     },
+     {
+      "target": "http://viaf.org/viaf/130142305",
+      "type": "viaf"
+     },
+     {
+      "target": "https://twitter.com/juniorboys",
+      "type": "twitter"
+     },
+     {
+      "target": "https://www.facebook.com/pages/Junior-Boys/11804616285",
+      "type": "facebook"
+     },
+     {
+      "target": "https://www.deezer.com/artist/3763",
+      "type": "deezer"
+     },
+     {
+      "target": "https://juniorboys.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://tidal.com/artist/3519742",
+      "type": "tidal"
+     },
+     {
+      "target": "https://imvdb.com/n/junior-boys",
+      "type": "imvdb"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 2,
+     "Value": 10.0
+    },
+    "sortname": "Junior Boys",
+    "status": "active",
+    "type": "Group"
+   },
+   {
+    "artistaliases": [
+     "Liquid, Liquid"
+    ],
+    "artistname": "Liquid Liquid",
+    "disambiguation": "American no wave and dance-punk group",
+    "genres": [
+     "Dance-Punk",
+     "No Wave",
+     "Funk"
+    ],
+    "id": "4ba3563c-a27e-4bce-9e3e-5d6b4f1cde6d",
+    "images": [],
+    "links": [
+     {
+      "target": "https://www.discogs.com/artist/5454",
+      "type": "discogs"
+     },
+     {
+      "target": "http://www.liquidliquidmusic.com/",
+      "type": "liquidliquidmusic"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q3242293",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000833782",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/liquid_liquid",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://liquidliquid.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://open.spotify.com/artist/4LIRWeEa6WgyAzH1mjYAPx",
+      "type": "spotify"
+     },
+     {
+      "target": "https://www.deezer.com/artist/298959",
+      "type": "deezer"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/55100558",
+      "type": "apple"
+     },
+     {
+      "target": "https://tidal.com/artist/3521179",
+      "type": "tidal"
+     },
+     {
+      "target": "https://www.qobuz.com/us-en/interpreter/liquid-liquid/67904",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.qobuz.com/us-en/interpreter/liquid-liquid/67904",
+      "type": "qobuz"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "Liquid Liquid",
+    "status": "ended",
+    "type": "Group"
+   },
+   {
+    "artistaliases": [
+     "Mr. Twin Sister",
+     "Twin Sister"
+    ],
+    "artistname": "Mr Twin Sister",
+    "disambiguation": "Indie lo-fi group from Long Island, NY",
+    "genres": [
+     "Indie Pop",
+     "Indie Rock",
+     "Rock",
+     "Dream Pop"
+    ],
+    "id": "04b3a7ac-865b-41be-88bb-a49cb8bb568b",
+    "images": [],
+    "links": [
+     {
+      "target": "https://myspace.com/twinsisterband",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.discogs.com/artist/1788055",
+      "type": "discogs"
+     },
+     {
+      "target": "https://vimeo.com/twinsister",
+      "type": "vimeo"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q7858294",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://www.facebook.com/mrtwinsister",
+      "type": "facebook"
+     },
+     {
+      "target": "https://mrtwinsister.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "http://mrtwinsister.com/",
+      "type": "mrtwinsister"
+     },
+     {
+      "target": "https://twitter.com/twinsistermusic",
+      "type": "twitter"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0003296434",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0002432106",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/mr_twin_sister",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://www.last.fm/music/Mr%20Twin%20Sister",
+      "type": "last"
+     },
+     {
+      "target": "https://itunes.apple.com/mx/artist/id813866439",
+      "type": "apple"
+     },
+     {
+      "target": "https://open.spotify.com/artist/5ltJZgIW3OkY5WvuzX5MYz",
+      "type": "spotify"
+     },
+     {
+      "target": "https://www.deezer.com/artist/5895053",
+      "type": "deezer"
+     },
+     {
+      "target": "https://tidal.com/artist/5467726",
+      "type": "tidal"
+     }
+    ],
+    "oldids": [
+     "bb6a85d2-7ce2-4118-a0f9-8c895c298b56"
+    ],
+    "overview": null,
+    "rating": {
+     "Count": 1,
+     "Value": 10.0
+    },
+    "sortname": "Mr Twin Sister",
+    "status": "active",
+    "type": "Group"
+   },
+   {
+    "artistaliases": [
+     "SONS AND DAUGHTERS",
+     "Sons & Daughters"
+    ],
+    "artistname": "Sons and Daughters",
+    "disambiguation": "",
+    "genres": [
+     "Indie Rock"
+    ],
+    "id": "aca2f168-fec7-459e-a91e-3f5cd504189b",
+    "images": [],
+    "links": [
+     {
+      "target": "http://www.sonsanddaughtersloveyou.com/",
+      "type": "sonsanddaughtersloveyou"
+     },
+     {
+      "target": "https://www.discogs.com/artist/220657",
+      "type": "discogs"
+     },
+     {
+      "target": "https://myspace.com/sonsanddaughters",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/aca2f168-fec7-459e-a91e-3f5cd504189b",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.facebook.com/pages/Sons-Daughters/7932716134",
+      "type": "facebook"
+     },
+     {
+      "target": "https://twitter.com/SnDLoveYou",
+      "type": "twitter"
+     },
+     {
+      "target": "https://www.last.fm/music/Sons+and+Daughters",
+      "type": "last"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q2036876",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000757073",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/sons_and_daughters",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "http://www.musik-sammler.de/artist/21931",
+      "type": "musik-sammler"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm3166663/",
+      "type": "imdb"
+     },
+     {
+      "target": "http://muzikum.eu/en/122-6221/sons-and-daughters/lyrics.html",
+      "type": "muzikum"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 1,
+     "Value": 10.0
+    },
+    "sortname": "Sons and Daughters",
+    "status": "ended",
+    "type": "Group"
+   },
+   {
+    "artistaliases": [
+     "Stephan Malkmus",
+     "Stephen J. Malkmus"
+    ],
+    "artistname": "Stephen Malkmus",
+    "disambiguation": "",
+    "genres": [
+     "Folk Rock",
+     "Indie Rock",
+     "Indie Pop",
+     "Psychedelic Folk",
+     "Rock",
+     "Singer-Songwriter"
+    ],
+    "id": "eaefd603-84c1-4db4-a72b-0cb718a0cc07",
+    "images": [],
+    "links": [
+     {
+      "target": "http://musicmoz.org/Bands_and_Artists/M/Malkmus,_Stephen/",
+      "type": "musicmoz"
+     },
+     {
+      "target": "https://www.discogs.com/artist/81763",
+      "type": "discogs"
+     },
+     {
+      "target": "http://stephenmalkmus.com/",
+      "type": "stephenmalkmus"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/eaefd603-84c1-4db4-a72b-0cb718a0cc07",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm0539818/",
+      "type": "imdb"
+     },
+     {
+      "target": "https://www.last.fm/music/Stephen+Malkmus",
+      "type": "last"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000021492",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://secondhandsongs.com/artist/19782",
+      "type": "secondhandsongs"
+     },
+     {
+      "target": "http://viaf.org/viaf/68621815",
+      "type": "viaf"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q282877",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/stephen_malkmus",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://d-nb.info/gnd/13520514X",
+      "type": "d-nb"
+     },
+     {
+      "target": "http://id.loc.gov/authorities/names/no2003067688",
+      "type": "loc"
+     },
+     {
+      "target": "https://www.worldcat.org/identities/lccn-no2003067688",
+      "type": "worldcat"
+     },
+     {
+      "target": "https://catalogue.bnf.fr/ark:/12148/cb140378901",
+      "type": "bnf"
+     },
+     {
+      "target": "https://www.songkick.com/artists/152051",
+      "type": "songkick"
+     },
+     {
+      "target": "https://open.spotify.com/artist/0WISkx0PwT6lYWdPqKUJY8",
+      "type": "spotify"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "Malkmus, Stephen",
+    "status": "active",
+    "type": "Person"
+   },
+   {
+    "artistaliases": [
+     "Test-Icicles",
+     "Testicicles"
+    ],
+    "artistname": "Test Icicles",
+    "disambiguation": "",
+    "genres": [
+     "Dance-Punk",
+     "Experimental",
+     "Indie Rock",
+     "Post-Hardcore",
+     "Rock",
+     "Sasscore",
+     "New Rave"
+    ],
+    "id": "f1ce0a98-fed9-4337-b817-398720ff6bd8",
+    "images": [],
+    "links": [
+     {
+      "target": "http://www.test-icicles.com/",
+      "type": "test-icicles"
+     },
+     {
+      "target": "https://myspace.com/testicicles",
+      "type": "myspace"
+     },
+     {
+      "target": "https://en.wikipedia.org/wiki/Test_Icicles",
+      "type": "wikipedia"
+     },
+     {
+      "target": "https://www.discogs.com/artist/347124",
+      "type": "discogs"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q32543",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000205449",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/test_icicles",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://www.deezer.com/artist/572",
+      "type": "deezer"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 1,
+     "Value": 10.0
+    },
+    "sortname": "Test Icicles",
+    "status": "ended",
+    "type": "Group"
+   },
+   {
+    "artistaliases": [
+     "ザ・キルズ"
+    ],
+    "artistname": "The Kills",
+    "disambiguation": "",
+    "genres": [
+     "Rock",
+     "Indie Rock",
+     "Garage Punk",
+     "Garage Rock",
+     "Garage Rock Revival"
+    ],
+    "id": "2c629b8c-d751-4131-b785-5690bb5e0fd7",
+    "images": [],
+    "links": [
+     {
+      "target": "http://www.thekills.tv/",
+      "type": "thekills"
+     },
+     {
+      "target": "https://www.discogs.com/artist/202601",
+      "type": "discogs"
+     },
+     {
+      "target": "https://myspace.com/thekills",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/2c629b8c-d751-4131-b785-5690bb5e0fd7",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.facebook.com/TheKills",
+      "type": "facebook"
+     },
+     {
+      "target": "http://hostess.co.jp/thekills/",
+      "type": "hostess"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000099508",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCJ3Ati1rQyzfeAvr7MbTcVg",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q959681",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://www.last.fm/music/The+Kills",
+      "type": "last"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/the_kills",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://secondhandsongs.com/artist/19016",
+      "type": "secondhandsongs"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm2052772/",
+      "type": "imdb"
+     },
+     {
+      "target": "https://www.reverbnation.com/thekills",
+      "type": "reverbnation"
+     },
+     {
+      "target": "http://viaf.org/viaf/263326496",
+      "type": "viaf"
+     },
+     {
+      "target": "http://www.worldcat.org/identities/lccn-no2005032179/",
+      "type": "worldcat"
+     },
+     {
+      "target": "https://commons.wikimedia.org/wiki/File:The_Kills_London_2008.jpg",
+      "type": "wikimedia"
+     },
+     {
+      "target": "https://www.instagram.com/thekills/",
+      "type": "instagram"
+     },
+     {
+      "target": "https://www.musik-sammler.de/artist/9751/",
+      "type": "musik-sammler"
+     },
+     {
+      "target": "https://twitter.com/TheKills",
+      "type": "twitter"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UC3PZfrCBgOirrMAYDSFlFQA",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.bandsintown.com/a/2607",
+      "type": "bandsintown"
+     },
+     {
+      "target": "https://www.songkick.com/artists/236059",
+      "type": "songkick"
+     },
+     {
+      "target": "https://d-nb.info/gnd/16155519-6",
+      "type": "d-nb"
+     },
+     {
+      "target": "http://id.loc.gov/authorities/names/no2005032179",
+      "type": "loc"
+     },
+     {
+      "target": "https://catalogue.bnf.fr/ark:/12148/cb15871828h",
+      "type": "bnf"
+     },
+     {
+      "target": "https://open.spotify.com/artist/5BYuBzqmTXwUDw2rYkwExr",
+      "type": "spotify"
+     },
+     {
+      "target": "https://music.youtube.com/channel/UCWItzUtiZcsghdjdl5vDznw",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.deezer.com/artist/1068",
+      "type": "deezer"
+     },
+     {
+      "target": "https://music.apple.com/us/artist/5543013",
+      "type": "apple"
+     },
+     {
+      "target": "https://itunes.apple.com/us/artist/id5543013",
+      "type": "apple"
+     },
+     {
+      "target": "https://tidal.com/artist/27446",
+      "type": "tidal"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 4,
+     "Value": 8.0
+    },
+    "sortname": "Kills, The",
+    "status": "active",
+    "type": "Group"
+   },
+   {
+    "artistaliases": [
+     "Nearly God"
+    ],
+    "artistname": "Tricky",
+    "disambiguation": "UK trip hop producer Adrian Thaws",
+    "genres": [
+     "Trip Hop",
+     "Hip Hop",
+     "Electronic"
+    ],
+    "id": "5bf64d94-efd9-4334-96fd-e6197b0b02b8",
+    "images": [],
+    "links": [
+     {
+      "target": "https://www.discogs.com/artist/3140",
+      "type": "discogs"
+     },
+     {
+      "target": "http://www.trickysite.com/",
+      "type": "trickysite"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm0872635/",
+      "type": "imdb"
+     },
+     {
+      "target": "http://www.moon-palace.de/",
+      "type": "moon-palace"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/5bf64d94-efd9-4334-96fd-e6197b0b02b8",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000025462",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.facebook.com/TrickyOfficial",
+      "type": "facebook"
+     },
+     {
+      "target": "https://twitter.com/Knowlewestboy",
+      "type": "twitter"
+     },
+     {
+      "target": "http://viaf.org/viaf/88077933",
+      "type": "viaf"
+     },
+     {
+      "target": "https://www.last.fm/music/Tricky",
+      "type": "last"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q313627",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/tricky",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "http://muzikum.eu/en/122-6442/tricky/lyrics.html",
+      "type": "muzikum"
+     },
+     {
+      "target": "https://commons.wikimedia.org/wiki/File:Tricky_-_August_13%2C_2009.jpg",
+      "type": "wikimedia"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCQDb2c-QfGSNHOfeRiZHZ-A",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.instagram.com/trickyofficial/",
+      "type": "instagram"
+     },
+     {
+      "target": "http://viaf.org/viaf/1374145857133422922705",
+      "type": "viaf"
+     },
+     {
+      "target": "https://open.spotify.com/artist/6hhA8TKRNryM8FNzqCqdDO",
+      "type": "spotify"
+     },
+     {
+      "target": "https://www.amazon.co.uk/-/e/B000AQ0OY6",
+      "type": "amazon"
+     },
+     {
+      "target": "https://www.amazon.co.uk/-/e/B000AQ0OY6",
+      "type": "amazon"
+     },
+     {
+      "target": "https://www.whosampled.com/Tricky/",
+      "type": "whosampled"
+     },
+     {
+      "target": "https://secondhandsongs.com/artist/14550",
+      "type": "secondhandsongs"
+     },
+     {
+      "target": "https://www.bandsintown.com/a/1017801",
+      "type": "bandsintown"
+     },
+     {
+      "target": "https://www.songkick.com/artists/464613",
+      "type": "songkick"
+     },
+     {
+      "target": "https://genius.com/artists/Tricky",
+      "type": "genius"
+     },
+     {
+      "target": "https://catalogue.bnf.fr/ark:/12148/cb13974868c",
+      "type": "bnf"
+     },
+     {
+      "target": "https://d-nb.info/gnd/134929551",
+      "type": "d-nb"
+     },
+     {
+      "target": "https://itunes.apple.com/gb/artist/id254458",
+      "type": "apple"
+     },
+     {
+      "target": "https://plus.google.com/+Trickyofficial",
+      "type": "google"
+     },
+     {
+      "target": "https://www.setlist.fm/setlists/tricky-3d6dd43.html",
+      "type": "setlist"
+     },
+     {
+      "target": "https://www.musik-sammler.de/artist/tricky/",
+      "type": "musik-sammler"
+     },
+     {
+      "target": "http://id.loc.gov/authorities/names/nr97040815",
+      "type": "loc"
+     },
+     {
+      "target": "https://www.worldcat.org/identities/lccn-nr97040815",
+      "type": "worldcat"
+     },
+     {
+      "target": "https://myspace.com/trickola",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.deezer.com/artist/1541",
+      "type": "deezer"
+     },
+     {
+      "target": "https://tricky.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://tidal.com/artist/27444",
+      "type": "tidal"
+     },
+     {
+      "target": "https://soundcloud.com/trickyofficial",
+      "type": "soundcloud"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/254458",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.beatport.com/artist/tricky/24720",
+      "type": "beatport"
+     },
+     {
+      "target": "https://www.qobuz.com/us-en/interpreter/tricky/53208",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.qobuz.com/us-en/interpreter/tricky/53208",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://open.qobuz.com/artist/53208",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://open.qobuz.com/artist/53208",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://music.apple.com/fr/artist/254458",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/892533178",
+      "type": "apple"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 5,
+     "Value": 8.4
+    },
+    "sortname": "Tricky",
+    "status": "active",
+    "type": "Person"
+   },
+   {
+    "artistaliases": [
+     "مختلف الفنانين",
+     "여러 아티스트",
+     "Various Artists",
+     "Diverse Artiesten",
+     "Diverse Artister",
+     "Diverse Interpreten",
+     "Diverse kunstnere",
+     "Vários artistas",
+     "Varios artistas",
+     "Erinevad esitajad",
+     "Çeşitli sanatçılar",
+     "Różni wykonawcy",
+     "Nhiều ca sĩ",
+     "Razlièni izvajalci",
+     "Artistiaid Amrywiol",
+     "Diverse Artistar",
+     "Blandade artister",
+     "Різні виконавці",
+     "群星",
+     "รวมศิลปิน",
+     "Razni Izvođači",
+     "Artistes divers",
+     "Razni Izvođači",
+     "Razni Izvođači",
+     "Ýmsir hljóðfæraleikarar",
+     "Vari",
+     "Įvairūs atlikėjai",
+     "розныя выканаўцы",
+     "diversos artistes",
+     "Různí interpreti",
+     "Pluraj artistoj",
+     "Hainbat artista",
+     "هنرمندان مختلف",
+     "Eri esittäjiä",
+     "Multi‐interprètes",
+     "Διάφοροι Καλλιτέχνες",
+     "ヴァリアス・アーティスト",
+     "Reinelex Records",
+     "Разные артисты",
+     "אמנים שונים",
+     "Различни изпълнители",
+     "Intérpretes Diversos",
+     "Rizni vykonavtsi",
+     "Div. kunstnere",
+     "Разни изведувачи",
+     "Bypass Audio",
+     "(Karaoke) Various Artists",
+     "Wszyscy artysci",
+     "Artisti vari",
+     "Blandat",
+     "Różni",
+     "משתתפי פסטיגל",
+     "Coala.Records",
+     "Berühmtesten Opernchören",
+     "Helluva Boss",
+     "Various (not original artists)",
+     "Diverse danske artister",
+     "Various Artist - GoGo Wonderful",
+     "Hver gang vi møtes",
+     "Strictly The Best",
+     "Omnibus",
+     "DESKPOP",
+     "Verschiedene Interpreten",
+     "WiddFam",
+     "різних виконавців",
+     "Soca Gold",
+     "различных исполнителей",
+     "Icelandic Folk Music",
+     "Various Items",
+     "Mixed Artists",
+     "AAVV",
+     "Grand Theft Auto VI",
+     "KC101—Connecticut's #1 Hit Music Station",
+     "MUSIC STUDY PROJECT",
+     "Goths For Palestine",
+     "Miscellaneous",
+     "Divers",
+     "Compilation",
+     "30 Vermont Artists",
+     "Various Big Bands",
+     "Christmas Karma",
+     "KZOK 102.5FM",
+     "Various artists from CISM 89,3 FM",
+     "Amrywiol",
+     "Fitness Workout Music",
+     "The Metal Observer",
+     "Various DJ's",
+     "Blandede Kunstnere",
+     "Bassrush",
+     "WitChoirRecords",
+     "Różni artyści",
+     "Coletânea",
+     "EXIT TUNES/PONY CANYON",
+     "หลากหลายศิลปิน",
+     "Various Female Artists",
+     "Varias Artistas",
+     "Multi-interprètes",
+     "Skratch 'N Sniff",
+     "Tốp ca",
+     "Razni",
+     "Όλοι",
+     "Diverse componisten",
+     "Различные исполнители",
+     "A Pacific Northwest Tribute to Ray Charles",
+     "Woman & Home / Classic FM",
+     "Vários intérpretes",
+     "V. Artist",
+     "Insomniac Music Group",
+     "Hợp ca",
+     "[Various Artists]",
+     "Multiple Artists",
+     "Sampler",
+     "Various 80's",
+     "ヴァリアス",
+     "Multi-artistes",
+     "Assorted Artists",
+     "Bande originale",
+     "Vários Artistas",
+     "Rizni vykonavci",
+     "Iedereen",
+     "Vari Artisti",
+     "Battle of the Bits",
+     "Variés",
+     "オムニバス",
+     "Siren Cues",
+     "Time Life Music: Various Artists",
+     "Assorted Christian Artists",
+     "Hazbin Hotel",
+     "Światowe Przeboje",
+     "Danske Kunstnere",
+     "Encrypted Audio",
+     "Nhiều Nghệ Sĩ",
+     "razlichnye ispolniteli",
+     "Nhiều nghệ sĩ",
+     "Erinevad",
+     "Ferkels grosses Abenteuer",
+     "Various Composers",
+     "More artists",
+     "Diverse",
+     "Verschiedene Interpret:innen",
+     "Dominicanos Varios",
+     "Rossmann",
+     "Vários",
+     "Reggae Gold",
+     "Varios Artistas",
+     "さまざまなアーティスト",
+     "Various Artists (Rock)",
+     "Collégiale",
+     "Various Military Bands",
+     "Tốp ca nam",
+     "Verschiedene",
+     "Various",
+     "כל המשתתפים",
+     "La Historia de la Fania",
+     "Various Speakers",
+     "Varios",
+     "American Folk Blues Festival",
+     "Collectif",
+     "A.A.V.V.",
+     "אומנים שונים",
+     "Comp.",
+     "Varied",
+     "Cheapbeats",
+     "Hitradio Ö3",
+     "AA.VV.",
+     "Diversen",
+     "(various)",
+     "Artistes variés",
+     "Compilaciones",
+     "Variées",
+     "Various (original artists)",
+     "Diverse Kunstnere",
+     "Various Celtic Artists",
+     "Circus Records",
+     "Various Talented Artists",
+     "ヴァリアス・アーティスト",
+     "[различные исполнители]",
+     "War Child Records",
+     "Multi‐interprètes",
+     "versch. Künstler",
+     "Le Vrai Rap Français"
+    ],
+    "artistname": "Various Artists",
+    "disambiguation": "add compilations to this artist",
+    "genres": [],
+    "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+    "images": [],
+    "links": [
+     {
+      "target": "https://www.wikidata.org/wiki/Q3108914",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://www.discogs.com/artist/194",
+      "type": "discogs"
+     },
+     {
+      "target": "https://www.last.fm/music/Various+Artists",
+      "type": "last"
+     },
+     {
+      "target": "https://open.spotify.com/artist/0LyfQWJT6nXafLPZqxe9Of",
+      "type": "spotify"
+     },
+     {
+      "target": "https://music.amazon.com/artists/B000QJO93Y",
+      "type": "amazon"
+     }
+    ],
+    "oldids": [
+     "b27e13b9-3345-409b-bd18-9bee7bea4d31",
+     "edf19b09-6ce1-4850-9496-6cff013d78aa",
+     "9a055a9e-bd52-4c4c-a2f0-f68f8c52425d",
+     "a3075ab3-7cbe-4113-9cd0-a34f74c48cbb",
+     "3c03cd2e-1380-45fe-8cb7-3c8caedae375",
+     "0790b915-72d3-459c-9a4f-d259385e9d39",
+     "06c4fe6f-8b6f-4e1e-9612-fe4a88ecfc34",
+     "db2f1bdd-7224-44a6-8575-fa306fcf526b",
+     "74ed5e11-54a3-49b7-9f58-155e3606a2b3",
+     "097c2a71-6419-47c3-a0a5-fe051faf80d3",
+     "630e20ac-efd3-45b5-9022-ae6f265f4539",
+     "3cb6343f-ddf0-45ae-a47d-830f8b3391c0",
+     "24074c0b-9a80-4002-b29a-cb1bfef2ce4d",
+     "280d8900-4235-468d-ad26-7a7bb7c300d3",
+     "8e355254-4c8b-417b-868b-688f23ef235e",
+     "9a247ca1-e571-417c-9506-529fae747602",
+     "9626c778-5ee7-4ef0-86a2-6689f5b447dd",
+     "11cbacaf-d336-4de8-ac41-87ea24a10fe9",
+     "53188937-1113-4af3-9223-09727662fe60",
+     "0cab173f-2f9b-4dd5-a152-bc297d8f2c54",
+     "d5083ab6-2b31-4bbd-9a94-ec8694afefe7",
+     "ae05b71d-f95d-41b2-82bf-6cabcc23fa59",
+     "b05cc773-4e8e-40bc-ae12-dc88dfc2c9ec",
+     "ec42da79-0a72-480f-a678-c3d685687f2e",
+     "2d61d764-af6a-4bda-a7a2-bf233d2ef84f",
+     "28369487-c9c7-4807-97ee-fbf4a652b51c",
+     "2c49e865-9f79-4505-bd3d-1dde9178f55c",
+     "82e06622-27d8-4551-b1e4-2f13aad057fb",
+     "4f5280fb-e972-4a35-9b20-65e274ac5eea",
+     "083c0de4-a20b-456f-88f0-9e94064f99e0",
+     "fc67d87a-8e21-456b-a4e9-a71116635541",
+     "54f6287f-4efe-4de2-b3b5-3c0f3b65ed6e",
+     "f0b45824-77c9-4e1b-a998-25ddd583f985",
+     "ba6da412-f368-4f71-b5fb-0d891d532c7a",
+     "b661bf76-3942-4dda-b13f-7b3e7b420d06",
+     "9d6c4989-b8ce-4d7f-a438-61de7e7224ac",
+     "7fa5a74b-5985-4f6b-b28d-7084c08def74",
+     "08ceaf04-01bb-4571-a7b4-669adc9f3404",
+     "79e2cd50-b11f-4e9b-8ae4-922e293abf6d",
+     "dae1ca2b-6a02-423d-b88a-cc3a74292788",
+     "909d0684-eb44-4bce-af5b-22de293ac018",
+     "d2a33a08-422e-41ee-9d93-dbe8d8b0c45d",
+     "d24f5f41-1838-413b-a31a-2ef19dbc811b",
+     "931a0538-087c-49b4-a426-d35598181872",
+     "e5e572ad-314a-4507-9fc3-24abcfa91f8f",
+     "a4eaa68b-5ce2-4719-a54b-19d6a6a2cfb2",
+     "6c32b67c-a971-4845-a2c0-f6acf7460eb7",
+     "d7f45b49-c757-41c9-90a1-e2a52179bbad",
+     "6a106315-3f09-4e4d-a0dc-3828ae535d9f",
+     "12b593aa-dc12-4491-8794-5fb8daf6e7c1",
+     "f29e7564-28f1-443e-88b3-6e725eca2fad",
+     "d644387f-3f74-4796-964d-1249c5a8ac82",
+     "4e72df4a-5eee-4083-a3c3-d9004bc361fb",
+     "37986e59-2a97-4162-8e0a-003a79fc516b",
+     "eb45f386-994c-4080-aa7b-652ee9e12257",
+     "b656e1ba-d54d-4eaa-ae6c-c7dd55717fc7",
+     "fe5b7087-438f-4e7e-afaf-6d93c8c888b2",
+     "6586b15d-12a9-4996-b0b1-4c199d79cf05",
+     "764691cc-1719-4a72-aca9-d23094d1c271",
+     "d824e804-7884-479e-a3f3-05b9eec62e66",
+     "a6a7e316-8c2d-45d4-af62-aaa8927ac2ad",
+     "f43e012e-7a47-4e3e-bc07-4c5bef94d100",
+     "8fa057a8-ccfa-415e-9f43-fb02f3c8e3f8",
+     "3253a7fb-3123-477d-9ce5-528ba99c6e4a",
+     "0a81859a-6147-47b4-9cd5-6fd3ec087701",
+     "da6117f1-7cb4-449e-b5d3-1eb4ea874325",
+     "36cf067b-4099-403e-874e-bd90cf92ec45",
+     "e0e8b04c-7bc9-468a-a867-dbbaae440e58",
+     "7f086c12-28d3-409e-99e0-1c1dc8bd0520",
+     "8d0bfec0-6019-47a7-98d6-7e5848e02efc",
+     "c24d296f-a0f7-4d43-8aea-7101dae41b77",
+     "1125cbff-bb3d-411e-8d09-241371645ded",
+     "fce10259-cfe7-4101-8622-243c737a2419",
+     "a3a3c177-1de2-469a-9ebb-3e6318063ca3",
+     "2f322b3a-a46d-424b-81eb-e81127098362",
+     "7d725319-3487-4fe2-8b58-f8cce4107a5f",
+     "c4ea0712-594c-4d3a-b008-76ccbb2a2a82",
+     "692fa30a-c4d2-40a3-abed-e3b8f18e0b58",
+     "e61bde7e-128b-44f7-9307-4ec93299ffb2",
+     "dde6a17e-92d7-4250-a7e0-2fd5e41b8ed3",
+     "5ed359a3-5751-4520-a3f6-c0c57d97504e",
+     "354e2f0c-4d56-486a-8774-d467a376fc24",
+     "d372159f-552d-420a-9a33-473bedf06f2d",
+     "0677ef60-6be5-4e36-9d1e-8bb2bf85b981",
+     "190ae78c-ef03-4bd1-8c98-8f23fc366f45",
+     "6536f2ea-31e0-4281-8596-3c3965389906",
+     "11d838c0-42ac-4e0d-aad3-2735ea76db1e",
+     "4724d425-912f-458d-8b84-43d03b7248a2",
+     "c9150f2a-fae3-47df-b173-d35a2282e9d5",
+     "2667e765-9f58-47e8-803a-7b547e4ae360",
+     "d2255f75-3131-40c9-9072-847b57d1ff22",
+     "0c08a941-5c65-4a3d-b016-f53d72b01dfa",
+     "abe12c00-bb44-4553-bcdb-d8bab51adc09",
+     "ceb9f91b-0d65-4ae0-b651-85db8b017fae",
+     "a6b996ba-cc63-4110-bfcf-7eaac84bf003",
+     "5613e616-45ef-4c81-bd1d-93d34528b44e",
+     "b7c7dfd9-d735-4733-9b10-f060ac75bd6a",
+     "daf0f1b8-db8a-475e-a740-522f2595c591",
+     "3d51b528-0e77-414a-94ac-7a42b520f42d",
+     "74f44a6f-14fa-46ef-a79a-f354f459e0bf",
+     "9bf13ac9-694a-4245-8f57-6ae62344aa1d",
+     "f7675c2a-b5e3-4023-9d95-b2a097ba5ee5",
+     "8bd21e5d-3fd2-4777-80ed-ea5ff403eaaa",
+     "53efe316-3b61-4848-ba56-5dba417f2761",
+     "1fe986f4-a547-4f18-a844-79a1bc12d414",
+     "96eb30d3-b0df-4998-9388-56c7dbd47879",
+     "4b2228f5-e18b-4acc-ace7-b8db13a9306f",
+     "084773d5-7cb5-4053-8086-690677d7ae12",
+     "0b1b2b46-e50e-4693-aad8-b8e072340f38",
+     "4e9e4151-3b7d-4b05-b087-9946dbc3f546",
+     "a833bafd-ea15-4cd4-8d93-1ede38afd2c9",
+     "ebee2b53-8111-4e39-8c04-4369dfb40486",
+     "b480cee0-00aa-410b-b62b-8a179baf68fd",
+     "1d23b94d-6bca-40bb-a394-e77b4cefd899",
+     "81783a39-c73b-4635-87df-d9a78b50c299",
+     "38b3ec7f-b373-4e83-91dd-83d0a97db028",
+     "c1285d61-7c5a-4689-ad1c-8d74575e74b2",
+     "4ed1c213-4e94-4e2a-9c65-146481d1d572",
+     "dace59c4-2408-4f1a-a3f5-102794a92fd0",
+     "cf9e3513-dda2-4804-8963-6fb13a8e1003",
+     "5627accb-3923-4828-a286-7704fec8e569",
+     "ae17ca7f-078c-4779-a21c-9c8ddafb56ee",
+     "2ecc693e-9bf3-4439-a542-bc872d876be4",
+     "da65a369-0f9c-48a0-a33e-89a9af6a835f",
+     "1c263eca-3812-49de-a70d-b5f0085245db",
+     "a5dd1ae9-ed24-452e-91d2-715ccd5d60f3",
+     "046c889d-5b1c-4f54-9c7b-319a8f67e729",
+     "3172c80c-77d5-490d-a10f-5b341d66c1f4",
+     "8b17dc6d-7610-40ad-a50f-e08b9e91fbd7",
+     "63c50e81-f32d-4aa0-a20f-e9c30af11b4a",
+     "1bf34db2-8447-4ecd-9b25-57945b28ef28",
+     "c2d79ce2-698d-4bfc-a8ac-370cd81aa852",
+     "f1a0272f-b656-4ec6-b840-ada446ed8676",
+     "bbac5676-deb3-4c5c-8977-73388cab6ee9",
+     "023671ff-b1ad-4133-a4f3-aadaaadfd2e0",
+     "ca3b3ba5-9634-4137-a9d0-f925d35535ad",
+     "e9a339df-5bd4-473d-8d75-d00ce876a28f",
+     "5fd51551-690d-4363-a9fb-44cd0991b5a4",
+     "d2ba1c02-fcc8-4422-b1b8-ed60eb939280",
+     "eea6d62f-013a-487a-b329-56e711c9292e",
+     "8efc66e3-a5a0-49d1-96ed-dc15e602aa07",
+     "e7cfef75-51e3-47c4-bb5e-081e47b23512",
+     "caece824-fab6-4256-a867-8ed0eb4a7e03",
+     "b11f945e-3bad-4b6d-8a05-b88fc0c67ac9",
+     "b355f387-4708-479d-a376-7848742b4b89",
+     "b9debf9a-08d9-4917-96e0-133f23353fc2",
+     "e9563a0e-384e-4cbe-8d49-5c8d4b5079a6",
+     "548bfbb6-7e32-4913-9c18-a4a9f497ac07",
+     "40892d7c-c3b6-4d98-b95b-8ce406cb6e85",
+     "e5257d66-38f3-466a-80da-0d5413a524b9",
+     "d09e6550-56d0-4569-946e-b5d88e41d7d6",
+     "5b335798-0e1e-4e50-a94b-29d1397f3278",
+     "59077f25-16e5-468a-8387-1890685c41a1",
+     "9b4f9704-9867-4f87-b3aa-e3d7a6731b99",
+     "4d3decba-dff0-4672-b4bc-cacf26db763f",
+     "206c8b69-ca90-44e6-9d73-ffea6cd4701f",
+     "706d301c-5707-45c4-b861-5f92fd551b65",
+     "823f2472-e42d-4f51-8487-ea9584a6a3f4",
+     "d22e7b63-f245-4bb3-aa90-37fcaabc248a",
+     "1f8433d5-2379-4d84-96ac-c36652e8e5b1",
+     "c63bb47e-517c-4a36-8249-d6e36617bd71",
+     "bd9d34fa-887e-49ec-a1eb-45602a0d13da",
+     "b51e13d3-c6bd-4932-a8cc-c5eb1aa5e116",
+     "47a8680c-0f2d-47c2-8c72-52f955efabe3",
+     "841091ae-cd5f-4bcd-9f7e-07a6beb43be7",
+     "be7d92fa-f95a-44e9-a609-4a0f88442373",
+     "6f3623ee-e327-4e13-aed7-5e31176e2caf",
+     "ffd63882-753c-40fb-be9c-ce0f499d7c2e",
+     "2f5055fd-91f7-485c-b251-6d9485ba18fb",
+     "ad01a975-7564-4e1d-9961-58f88ba7e434",
+     "76ea3634-e7d9-4d1f-9d00-d2a5fe8ff21f",
+     "6352f00e-5169-4dd3-b216-30d56007f480",
+     "ea58b1ed-3027-49c0-aedc-c88d05083c67",
+     "6fef2261-87bd-4824-9e9b-12f33b4656e1",
+     "2555f468-dfe3-48c7-b27f-fcd123effb5c",
+     "d02287fe-8a8e-4bcb-b6c1-01de0f9bf4e4",
+     "052a06ae-4775-466e-bb9a-52467c8b9eb2",
+     "a887ee8c-7f88-48f4-8968-b716299d0628",
+     "6d00b16a-8620-42ce-a331-dd9a8cbf3c53",
+     "94c477be-930a-4467-bc07-ca245a4488fd",
+     "228838e8-b69d-42c0-a783-383630914104",
+     "0cb5de0a-ab1c-44c7-ba54-040eef74b163",
+     "989b75c1-d6fd-426b-a1a9-32c49dea761f",
+     "82984875-0341-4dd5-a4e7-4dd4b4ccdccd",
+     "a01d8fb6-41ed-4c77-8f5f-9e9fac525cd3",
+     "6768bbb8-3c20-499f-b19d-5533cabedcc5",
+     "2224d362-0424-44aa-a3bb-03211dac4c96",
+     "4d3ef009-6e7d-49e1-aed5-f9226116d9bf",
+     "50682e46-7097-476c-aca4-812bf0d58d16",
+     "9cfc6897-b34a-45a7-b78e-ff627631a1da",
+     "56fe72ac-85b2-40e1-9171-90435ebd0424",
+     "17190b17-7e64-43ae-aa9e-e319a18fb1b9",
+     "77831e15-a178-4d63-8199-6af1a277af68",
+     "7a96113d-d419-4854-970d-cd2552336cb1",
+     "ea3e6712-c68b-4bca-9154-983e76ec5dc3",
+     "e5ef9a77-9d04-42f9-a28f-e49ac0b1984c",
+     "7e196ffb-e85a-4b97-b259-b2ff54cb46b1",
+     "f52f489d-675a-432c-9fe0-42a5d9ee502b",
+     "c9c32f88-3126-40e8-afee-6e43d10a3663",
+     "bf16d505-28f4-451d-af34-b02c8e4b0a8e",
+     "6976a740-c3d8-42f5-8d46-34815a0a2c38",
+     "e7d1bab5-2c4f-4c4c-a02b-bbe50a16318d",
+     "1a301530-f13a-429c-a878-4e9a911fe987",
+     "022ddcda-0a86-4cec-a8de-f3d4efe435d6",
+     "a18685fb-2792-4bae-a319-119c31d1f068",
+     "7e9b5ee1-dcae-4b6e-bc0e-536aedc4aea1",
+     "e0c1d5fd-9df5-46f0-9008-54740fe8fc13",
+     "5093fc1b-ccf3-4673-9094-46d060fc320c",
+     "b431b9cf-500c-4029-b63e-df711127580b",
+     "7011e870-fdca-4fa5-bcb9-104b1251cf5c",
+     "09848e75-117f-45a4-8165-5e3d37a10cdc",
+     "77cab93d-fa2b-4f6d-bc98-1226e47f0849",
+     "6912e871-118f-42e0-88ee-e35b4db4a362",
+     "aecf32a1-5342-4474-95e0-cab858307252",
+     "0f3db8d9-6142-4a49-a20e-f233e8b9fa9c",
+     "880ae6b7-5087-493a-b9fb-eda8fbb21532",
+     "9baeedbd-3463-4f20-a68d-3f09acdeea71",
+     "97b4e668-6bbd-4b85-b5f2-f0c976eda639",
+     "cb97874e-275d-4cf2-8321-f0be25760f09",
+     "77159a2d-de62-4570-811f-81afae916cf3",
+     "13c38add-7f7d-479c-bce5-895185bdf79d",
+     "2634c89b-17c0-4eff-a32b-ac9e90cef885",
+     "bf8ac6ac-febe-4cde-a6e0-642ac95449f5",
+     "88952a93-3c8d-4fec-884c-c7182c49b363",
+     "9b098e71-bc90-4ea6-91a7-f037a54e3a25",
+     "c2e3c75c-0739-4722-a110-ba36829c6f92",
+     "8d764342-4446-45ea-b1c9-e44fe4c964db",
+     "45404354-ed64-42e9-b4e8-6e7535acfa16",
+     "d01e6b60-95fd-4df6-822d-3b2f4861f578",
+     "4237ee08-0992-4592-9ad6-a03f4e00b4f8",
+     "7d9291e1-28e4-4abd-8d23-75a15272029e",
+     "1eaf8c8c-f85f-49ce-b36b-28a2f0b059f0",
+     "45f2af94-f5a1-4078-a345-655c44509475",
+     "1db15425-88ab-4c0e-a273-2e10828a1aef",
+     "8ecbaf81-b766-4606-b6ab-9046b46280ed",
+     "1a3c3a99-7d9f-48c6-b571-a324ebb0d3c5",
+     "73561ef5-3bfc-4371-b70a-1b025e493219",
+     "8e02bdd1-aa7b-4c03-93c9-db4be69661fc",
+     "2c66220f-eed9-4f08-a527-066b4203acbd",
+     "0ee30ae7-c63c-4e96-8984-25d6e7dd5de1",
+     "07822781-9977-4c9c-83d4-3b3d1f4ca4c4",
+     "d78452bb-5e32-401e-a22c-6b3a0860e333",
+     "4fddc9d3-64c1-4880-a074-16686aca2652",
+     "1f034275-a260-4f82-8fd3-354a6011c4fd",
+     "5ec6c7d1-25c6-4688-8035-8b0788a3f12e",
+     "aeddbd78-5b78-4062-854b-3728897a3105",
+     "c1afd35e-d0c8-438d-86cf-92e9a524e7c6",
+     "41b96bfa-fcdc-44d1-b0cd-a57be7fbfa46",
+     "fbbed106-ca4b-4299-9e2a-14bc23cf628d",
+     "ece697bf-a5b5-47ca-a5f8-87b7005f2e7c",
+     "51614e8d-95df-448d-95cf-4180ba04e7b8",
+     "660d9693-d10f-4d4b-9fd5-79813872b3e9",
+     "eca5fbf7-4877-49aa-992c-3cc96f78723f",
+     "c4b4fb5e-586d-4f8f-b93e-ed61a373cd63",
+     "6b9d463a-ee41-4646-8dcb-5ec620b19418",
+     "8c62d25b-4bdd-4b5f-b478-55e486e28b08",
+     "cf7155df-618f-4e1a-a8bc-c555da98ead4",
+     "84bad6c5-cdef-4706-a093-a58c61ba4b90",
+     "be381ceb-95db-4b73-985f-16bcf1a2dc78",
+     "a221316b-ee89-44f9-b50d-38ef366c2120",
+     "77b53dc0-5a0c-4ca4-b820-2927383a50b4",
+     "05042e00-0ee2-484d-b81e-e4008fef881d",
+     "dd7ff1d6-9075-44e2-bac1-91f672e8eca8",
+     "46aed986-155a-4831-96a1-353bdc146bda",
+     "7a118e32-2579-44bf-b789-1a7b4d2cd2d9",
+     "3da2dedc-c90d-426e-85cb-d0ded5c4e7a6",
+     "73b9175a-91e7-45b4-9f57-26d782d1351e",
+     "ef6101f8-b7db-4f14-919b-de2494aa7f5e",
+     "33e05f9e-9e45-4416-b807-f2e7f9ad8c16",
+     "ba2e37e6-e2b8-4ea0-ae20-05a2128d3f28",
+     "be980f80-8217-47b9-af08-0407f05108a4",
+     "2eabea35-121e-4c49-81e4-7d681624e97d",
+     "69387959-1864-4c32-ae8b-eb1f11de182a"
+    ],
+    "overview": null,
+    "rating": {
+     "Count": 34,
+     "Value": 8.1
+    },
+    "sortname": "Various Artists",
+    "status": "active",
+    "type": "Other"
+   },
+   {
+    "artistaliases": [],
+    "artistname": "Wild Beasts",
+    "disambiguation": "UK indie rock band",
+    "genres": [
+     "Indie Pop",
+     "Indie Rock",
+     "Rock",
+     "Synth-Pop",
+     "Dream Pop",
+     "Art Pop",
+     "Progressive Pop",
+     "Cabaret"
+    ],
+    "id": "46a31d29-e073-44c8-b4de-54b31f37d0de",
+    "images": [],
+    "links": [
+     {
+      "target": "http://wild-beasts.co.uk/",
+      "type": "wild-beasts"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/46a31d29-e073-44c8-b4de-54b31f37d0de",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCD3I3jfMMD8xvFEkmAK3DmQ",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.discogs.com/artist/679225",
+      "type": "discogs"
+     },
+     {
+      "target": "https://www.facebook.com/wildbeasts",
+      "type": "facebook"
+     },
+     {
+      "target": "https://twitter.com/WILDBEASTS",
+      "type": "twitter"
+     },
+     {
+      "target": "https://www.last.fm/music/Wild+Beasts",
+      "type": "last"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q1513716",
+      "type": "wikidata"
+     },
+     {
+      "target": "http://simplebeautifultruth.tumblr.com/",
+      "type": "tumblr"
+     },
+     {
+      "target": "http://muzikum.eu/en/122-15064/wild-beasts/lyrics.html",
+      "type": "muzikum"
+     },
+     {
+      "target": "https://myspace.com/wildbeasts",
+      "type": "myspace"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/wild_beasts",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0001016169",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.beatport.com/artist/wild-beasts/147822",
+      "type": "beatport"
+     },
+     {
+      "target": "https://itunes.apple.com/gb/artist/id202810881",
+      "type": "apple"
+     },
+     {
+      "target": "https://play.google.com/store/music/artist?id=A5w7tugi5kxfa5qp4n4rhz6xlee",
+      "type": "google"
+     },
+     {
+      "target": "https://open.spotify.com/artist/4zrFO6P7G6EZry0pfxMfKT",
+      "type": "spotify"
+     },
+     {
+      "target": "https://www.deezer.com/artist/298954",
+      "type": "deezer"
+     },
+     {
+      "target": "https://tidal.com/artist/3537942",
+      "type": "tidal"
+     },
+     {
+      "target": "https://www.qobuz.com/us-en/interpreter/-/593092",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://www.qobuz.com/us-en/interpreter/-/593092",
+      "type": "qobuz"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 1,
+     "Value": 10.0
+    },
+    "sortname": "Wild Beasts",
+    "status": "ended",
+    "type": "Group"
+   }
+  ],
+  "releasestatuses": [
+   "Official"
+  ]
+ }
+]

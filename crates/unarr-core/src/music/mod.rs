@@ -3,11 +3,16 @@
 //! twin of [`crate::tv`] and [`crate::movies`], three levels deep.
 
 pub mod commands;
+pub mod countries;
 pub mod decision;
 pub mod defaults;
 pub mod downloads;
+pub mod fingerprint;
+pub mod identification;
+pub mod metadata;
 pub mod parser;
 pub mod quality;
 pub mod request;
 pub mod search;
 pub mod store;
+pub mod tags;

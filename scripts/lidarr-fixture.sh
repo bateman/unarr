@@ -143,7 +143,7 @@ start_mock() {
     fi
     # The mock is also the HTTP proxy the library's request list turns on
     # from the first request: it answers for api.lidarr.audio, the Servarr
-    # services and the cover image hosts from tests/fixtures/metadata, inside TLS tunnels
+    # services, the cover image hosts and AcoustID from tests/fixtures/metadata, inside TLS tunnels
     # under this certificate. RECORD_METADATA=1 lets it fetch an answer it
     # does not have from the real host, once, and keep it.
     local cert="$CACHE/mock-tls.crt" key="$CACHE/mock-tls.key" record=()
@@ -151,7 +151,7 @@ start_mock() {
     # an older script never lacks a host added since. The original trusts
     # it alone (SSL_CERT_FILE, start_lidarr below).
     openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=unarr-mock" \
-        -addext "subjectAltName=DNS:api.lidarr.audio,DNS:lidarr.servarr.com,DNS:imagecache.lidarr.audio,DNS:images.lidarr.audio,DNS:coverartarchive.org,DNS:assets.fanart.tv" \
+        -addext "subjectAltName=DNS:api.lidarr.audio,DNS:api.acoustid.org,DNS:lidarr.servarr.com,DNS:imagecache.lidarr.audio,DNS:images.lidarr.audio,DNS:coverartarchive.org,DNS:assets.fanart.tv" \
         -keyout "$key" -out "$cert" 2>/dev/null || die "openssl could not make the mock's certificate"
     [ "${RECORD_METADATA:-0}" = 1 ] && record=(--record-metadata) && log "metadata fixtures missing from tests/fixtures/metadata are fetched from the real hosts"
     python3 -I "$REPO/scripts/mock-servarr.py" --listen "127.0.0.1:$MOCK_PORT" --fixtures "$REPO/tests/fixtures" --log "$logfile" --downloads "$DOWNLOADS_DIR" \

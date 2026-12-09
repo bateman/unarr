@@ -476,7 +476,7 @@ were settled by the maintainer on 8 December 2026.
 - **The pin**: 3.1.6.5079, the latest stable and what the NAS runs.
 - **The branch flavor** `lidarr`, already in `CLAUDE.md`. Branches:
   `lidarr/phase-6a-readonly`, `lidarr/phase-6b-acquisition`,
-  `lidarr/phase-6c-import-identify`, `lidarr/phase-6d-library`.
+  `lidarr/phase-6c-import-identification`, `lidarr/phase-6d-library`.
 
 ### 1. How far identification goes
 
@@ -874,3 +874,51 @@ Not done otherwise:
 Fixed on the way, shared with the others: none of Sonarr's or Radarr's
 goldens was recorded again. The root folder and mount health checks read
 Lidarr's artists (they read Sonarr's series before).
+
+## Status of 6c, December 2026 (first half)
+
+Branch `lidarr/phase-6c-import-identification`. Cut after the first half,
+as this document foresees: points 1 to 4 (tags, fingerprints, metadata
+read, identification) came to some 18 thousand lines with their tests and
+vectors, more than 6b whole. Points 5 to 8 are left to a second branch.
+
+| Exit criterion | Status |
+|----------------|--------|
+| A completed download of the clips ends as named track files, identified with and without tags, with history, hub and notifications equal to the oracle | No: the import pipeline, rename and notifications are the second half. |
+| The identification vectors pass | Yes, on recorded metadata. 4 of the original's 7 cases give the release they name; in 3 the server's data has moved since they were written (two exact ties, one new release), and the tests state what the original's rules pick and why. The six unit fixtures pass (71 tests), and `MunkresFixture` (11). |
+
+What the first half delivered:
+
+1. **Tags** (`music::tags`): MP3, FLAC, WMA, WavPack and M4A, the formats
+   of the maintainer's 4,726 files. The clips of decision 12
+   (`tests/fixtures/music`, `make music-clips`) read field for field as
+   the original reads them (15 of 15, recorded from `manualimport`).
+   `trackfile/{id}` reads its `audioTags` from the file, as the original.
+2. **Fingerprints** (`music::fingerprint`): `fpcalc` (`--fpcalc`,
+   `upstream/fpcalc.pin`), the AcoustID lookup with the original's
+   vectors, `FpcalcCheck`. Both mocks answer AcoustID by fingerprint.
+3. **Metadata read** (`music::metadata`): `album/{id}`, the album search
+   and `search/fingerprint`, with `album/{id}` and `search/fingerprint`
+   recorded through the original.
+4. **Identification** (`music::identification`): grouping, candidates,
+   distance, Munkres, the service, and `AggregateFilenameInfo`.
+
+Found on the way, for this document's map:
+
+- The original's tarball ships a static `fpcalc` in its install folder:
+  the oracle fingerprints with it. The NAS's image has its own 1.6.0.
+- The metadata server is asked only by a root folder scan that adds
+  artists (`RescanFolders`, `AddNewArtists`), never by a download or a
+  manual import.
+- With fingerprints, the original identifies the untagged clips to their
+  tracks but rejects them (album match 40.2 % against 80 %): six-second
+  clips are far from the tracks' lengths, and untagged files name no
+  artist or album. The second half's exit criterion "without tags" is to
+  be read against that.
+- The album search (`search?type=album`) answered 500 from the real
+  server for the query tried; it is not recorded.
+
+Left to the second half: points 5 to 8 (the import pipeline, manual
+import, disk scan and watching, rename, notifications, the `retag`
+preview), the Rust mock's `search/fingerprint` by body, and the
+measurements at work of the import.

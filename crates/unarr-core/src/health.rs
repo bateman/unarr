@@ -263,6 +263,7 @@ fn checks(set: CheckSet) -> Vec<(&'static str, Condition, Check)> {
             }
             if set == CheckSet::All {
                 out.extend([
+                    ("FpcalcCheck", Always, check!(fpcalc)),
                     ("RootFolderCheck", Always, check!(root_folder)),
                     (
                         "MovieCollectionRootFolderCheck",
@@ -466,6 +467,8 @@ fn runs_for(personality: crate::Personality, source: &str) -> bool {
                 | "DownloadClientStatusCheck"
                 | "NotificationStatusCheck"
         ),
+        // Fingerprinting is Lidarr's alone.
+        _ if source == "FpcalcCheck" => personality == crate::Personality::Lidarr,
         // The definitions are Prowlarr's alone.
         _ if matches!(source, "IndexerNoDefinitionCheck" | "OutdatedDefinitionCheck") => false,
         // Import lists are Radarr's with a later milestone.
@@ -1728,6 +1731,24 @@ fn back_off_verdict(
         format!("{some_text}{}", names(backed_off.into_iter())),
         fragment,
     )
+}
+
+/// Lidarr's `FpcalcCheck`: `fpcalc` found and recent enough, unless
+/// fingerprinting is off.
+async fn fpcalc(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
+    const SOURCE: &str = "FpcalcCheck";
+    use crate::music::fingerprint;
+    let setting = ctx
+        .db
+        .call(|conn| fingerprint::AllowFingerprinting::load(conn))
+        .await?;
+    let found = fingerprint::detected();
+    Ok(match fingerprint::health_message(setting, found.as_ref()) {
+        None => HealthCheck::ok(SOURCE),
+        Some((message, fragment)) => {
+            HealthCheck::new(SOURCE, HealthType::Warning, message.to_string(), fragment)
+        }
+    })
 }
 
 /// `ApiKeyValidationCheck`.

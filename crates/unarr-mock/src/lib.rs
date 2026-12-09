@@ -11,6 +11,7 @@
 //! (see [`capture`]); the metadata hosts answer under `/<host>/` (see
 //! [`metadata`]).
 
+pub mod acoustid;
 pub mod capture;
 pub mod clients;
 pub mod metadata;
@@ -389,6 +390,9 @@ async fn handle(
             break 'route indexer_any_key(&shared, &kind, &query).into();
         }
         if let Some(reply) = trackers::handle(&shared.fixtures, &method, &path, &query, &headers, &body) {
+            break 'route reply;
+        }
+        if let Some(reply) = acoustid::handle(&shared.fixtures, &method, &path, &headers, &body) {
             break 'route reply;
         }
         if let Some(reply) = metadata::handle(&shared.fixtures, &path, uri.query().unwrap_or("")) {

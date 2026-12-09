@@ -22,6 +22,8 @@ pub const HOSTS: &[&str] = &[
     "api.radarr.video",
     "radarr.servarr.com",
     "image.tmdb.org",
+    // Lidarr's metadata server, for what identification reads.
+    "api.lidarr.audio",
 ];
 
 /// The hosts that serve images, answered with a stand-in.

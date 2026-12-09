@@ -71,6 +71,11 @@ struct Args {
     #[arg(long, env = "UNARR_FFPROBE")]
     ffprobe: Option<PathBuf>,
 
+    /// The fpcalc binary for Lidarr's audio fingerprints; `fpcalc` on the
+    /// PATH when unset.
+    #[arg(long, env = "UNARR_FPCALC")]
+    fpcalc: Option<PathBuf>,
+
     #[command(subcommand)]
     command: Option<Command>,
 }
@@ -1095,6 +1100,7 @@ fn main() -> anyhow::Result<()> {
         .map(|name| parse_personality(name))
         .collect::<anyhow::Result<_>>()?;
     unarr_core::mediafiles::mediainfo::set_ffprobe_path(args.ffprobe.clone());
+    unarr_core::music::fingerprint::set_fpcalc_path(args.fpcalc.clone());
     match unarr_core::mediafiles::mediainfo::ffprobe_version() {
         Some(v) => tracing::info!(ffprobe = %v, "media info enabled"),
         None => tracing::warn!(

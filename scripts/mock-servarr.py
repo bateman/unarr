@@ -221,9 +221,10 @@ METADATA_HOSTS = (
     # the definitions of its data folder, the fixture's pinned copy.
     "prowlarr.servarr.com",
     # Lidarr's: its metadata server, the Servarr services and the cover
-    # image hosts its metadata answers name. AcoustID (api.acoustid.org)
-    # is refused until milestone 6c gives it hand-made answers.
+    # image hosts its metadata answers name, and AcoustID, answered by
+    # fingerprint from hand-made answers (see `acoustid` below).
     "api.lidarr.audio",
+    "api.acoustid.org",
     "lidarr.servarr.com",
     "imagecache.lidarr.audio",
     "images.lidarr.audio",
@@ -721,8 +722,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         q = dict(urllib.parse.parse_qsl(parsed.query, keep_blank_values=True))
         path = parsed.path
         host, _, rest = path[1:].partition("/")
+        if host == "api.acoustid.org":
+            return self.acoustid(body)
         if host in METADATA_HOSTS:
-            return self.metadata(host, "/" + rest, parsed.query)
+            return self.metadata(host, "/" + rest, parsed.query, body if self.command == "POST" else None)
         if host in tracker_hosts():
             return self.tracker(host, "/" + rest, parsed.query, body)
         if host in INDEXER_HOSTS:
@@ -1342,7 +1345,40 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     # --- Metadata upstreams
 
-    def metadata(self, host: str, path: str, query: str) -> None:
+    def acoustid(self, body: bytes) -> None:
+        """AcoustID's lookup (Lidarr's FingerprintingService): a form, gzip
+        compressed, of `fingerprint.<i>` and `duration.<i>`. Each
+        fingerprint is answered from tests/fixtures/metadata/api.acoustid.org/
+        fingerprints.json, hand-made in AcoustID's shape (decision 12 of
+        docs/phase-6-lidarr.md: AcoustID knows no generated tone); an
+        unknown one gets no result. The form is logged whole, so that a
+        clip's fingerprint can be read from a recording."""
+        if self.headers.get("Content-Encoding", "").lower() == "gzip":
+            import gzip
+
+            body = gzip.decompress(body)
+        form = dict(urllib.parse.parse_qsl(body.decode("utf-8", "replace"), keep_blank_values=True))
+        log(f"acoustid lookup: {json.dumps(form)}")
+        if self.logfile:
+            with self.logfile.open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"acoustidForm": form}, ensure_ascii=False) + "\n")
+        stored = self.fixtures / "metadata" / "api.acoustid.org" / "fingerprints.json"
+        known = json.loads(stored.read_text(encoding="utf-8")) if stored.exists() else {}
+        answers = []
+        i = 0
+        while f"fingerprint.{i}" in form:
+            if f"duration.{i}" not in form:
+                return self.json(
+                    {"error": {"code": 2, "message": f'missing required parameter "duration.{i}"'}, "status": "error"},
+                    "acoustid error",
+                )
+            entry = known.get(form[f"fingerprint.{i}"])
+            results = [] if entry is None else [entry]
+            answers.append({"index": i, "results": results})
+            i += 1
+        return self.json({"fingerprints": answers, "status": "ok"}, f"acoustid {i} fingerprints")
+
+    def metadata(self, host: str, path: str, query: str, body: bytes | None = None) -> None:
         if host in ARTWORK_HOSTS:
             name = artwork_file(path)
             image = self.fixtures / "metadata" / "artwork" / name
@@ -1357,19 +1393,25 @@ class Handler(http.server.BaseHTTPRequestHandler):
         # runtime in the query: one recording answers every version, so a
         # bump records from the new original with what the old one recorded.
         name = metadata_name(path, "" if host in SERVICES_HOSTS else query)
+        if body is not None:
+            # A POST (Lidarr's `search/fingerprint`): named by its body.
+            name = metadata_name(path, body.decode("utf-8", "replace"))
         stored = self.fixtures / "metadata" / host / f"{name}.json"
         status_file = stored.with_suffix(".status")
         if not stored.is_file() and Handler.record_metadata and host not in NEVER_RECORDED:
-            self.fetch_upstream(host, path, query, stored)
+            self.fetch_upstream(host, path, query, stored, body)
         if not stored.is_file():
             return self.json({"message": "NotFound", "description": f"no fixture {host}/{name}.json"}, f"{host}/{name} (missing)", 404)
         status = int(status_file.read_text()) if status_file.is_file() else 200
         self.reply(status, stored.read_bytes(), "application/json; charset=utf-8", f"{host}/{name}")
 
-    def fetch_upstream(self, host: str, path: str, query: str, stored: Path) -> None:
+    def fetch_upstream(self, host: str, path: str, query: str, stored: Path, body: bytes | None = None) -> None:
         """Ask the real host once and keep the answer as the fixture."""
         url = f"https://{host}{path}" + (f"?{query}" if query else "")
-        request = urllib.request.Request(url, headers={"User-Agent": self.headers.get("User-Agent", ""), "Accept": "application/json"})
+        headers = {"User-Agent": self.headers.get("User-Agent", ""), "Accept": "application/json"}
+        if body is not None:
+            headers["Content-Type"] = self.headers.get("Content-Type", "application/json")
+        request = urllib.request.Request(url, data=body, headers=headers)
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
                 status, body = response.status, response.read()
