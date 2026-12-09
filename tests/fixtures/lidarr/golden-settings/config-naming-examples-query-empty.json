@@ -3,7 +3,7 @@
     "multiDiscTrackExample": "",
     "singleTrackExample": ""
   },
-  "recordedAt": "2026-12-09T07:43:07Z",
+  "recordedAt": "2026-12-09T09:30:30Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/config/naming/examples?renameTracks=true&standardTrackFormat=&multiDiscTrackFormat=&artistFolderFormat=&id=1"

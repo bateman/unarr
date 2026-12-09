@@ -362,7 +362,7 @@
     "name": "Hi-Fi only",
     "upgradeAllowed": true
   },
-  "recordedAt": "2026-12-09T07:43:09Z",
+  "recordedAt": "2026-12-09T09:30:32Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/qualityprofile/4"

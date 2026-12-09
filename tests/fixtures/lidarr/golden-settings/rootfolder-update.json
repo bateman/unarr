@@ -6,13 +6,13 @@
     "defaultNewItemMonitorOption": "none",
     "defaultQualityProfileId": 2,
     "defaultTags": [],
-    "freeSpace": 61458071552,
+    "freeSpace": 50590232576,
     "id": 2,
     "name": "Library Renamed",
     "path": "/downloads/library",
     "totalSpace": 270553174016
   },
-  "recordedAt": "2026-12-09T07:43:08Z",
+  "recordedAt": "2026-12-09T09:30:31Z",
   "request": {
     "body": "bodies/rootfolder-update.json",
     "method": "PUT",

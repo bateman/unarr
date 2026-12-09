@@ -74,7 +74,7 @@
       "severity": "error"
     }
   ],
-  "recordedAt": "2026-12-09T07:43:07Z",
+  "recordedAt": "2026-12-09T09:30:30Z",
   "request": {
     "body": "bodies/config-naming-put-empty.json",
     "method": "PUT",

@@ -719,7 +719,7 @@
       "severity": "error"
     }
   ],
-  "recordedAt": "2026-12-09T07:43:09Z",
+  "recordedAt": "2026-12-09T09:30:32Z",
   "request": {
     "body": "bodies/qualityprofile-create-nothing-allowed.json",
     "method": "POST",

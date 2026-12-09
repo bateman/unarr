@@ -57,7 +57,7 @@
     "name": "Kodi (XBMC) / Emby",
     "tags": []
   },
-  "recordedAt": "2026-12-09T07:43:10Z",
+  "recordedAt": "2026-12-09T09:30:35Z",
   "request": {
     "body": "bodies/metadata-update-kodi.json",
     "method": "PUT",

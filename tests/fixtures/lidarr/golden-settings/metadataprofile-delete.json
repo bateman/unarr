@@ -1,6 +1,6 @@
 {
   "body": null,
-  "recordedAt": "2026-12-09T07:43:10Z",
+  "recordedAt": "2026-12-09T09:30:32Z",
   "request": {
     "method": "DELETE",
     "path": "/api/v1/metadataprofile/3"

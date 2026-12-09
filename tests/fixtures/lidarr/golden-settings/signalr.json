@@ -11,7 +11,7 @@
     ]
   },
   {
-    "after": "config-mediamanagement-restore",
+    "after": "config-mediamanagement-put",
     "messages": [
       {
         "body": {
@@ -78,7 +78,7 @@
             "defaultNewItemMonitorOption": "none",
             "defaultQualityProfileId": 1,
             "defaultTags": [],
-            "freeSpace": 61454925824,
+            "freeSpace": 50589581312,
             "id": 2,
             "name": "Library",
             "path": "/downloads/library",
@@ -90,7 +90,7 @@
     ]
   },
   {
-    "after": "rootfolder-create-empty",
+    "after": "rootfolder-create-no-name",
     "messages": [
       {
         "body": {
@@ -113,17 +113,17 @@
               "updateScheduledTask": true
             },
             "commandName": "Rescan Folders",
-            "duration": "00:00:00.1142185",
-            "ended": "2026-12-09T07:43:08Z",
+            "duration": "00:00:00.1049987",
+            "ended": "2026-12-09T09:30:30Z",
             "id": 522739,
             "message": "Importing 0 tracks",
             "name": "RescanFolders",
             "priority": "normal",
-            "queued": "2026-12-09T07:43:08Z",
+            "queued": "2026-12-09T09:30:30Z",
             "result": "successful",
             "sendUpdatesToClient": true,
-            "started": "2026-12-09T07:43:08Z",
-            "stateChangeTime": "2026-12-09T07:43:08Z",
+            "started": "2026-12-09T09:30:30Z",
+            "stateChangeTime": "2026-12-09T09:30:30Z",
             "status": "completed",
             "trigger": "unspecified",
             "updateScheduledTask": true
@@ -152,7 +152,7 @@
             "defaultNewItemMonitorOption": "none",
             "defaultQualityProfileId": 2,
             "defaultTags": [],
-            "freeSpace": 61458071552,
+            "freeSpace": 50590232576,
             "id": 2,
             "name": "Library Renamed",
             "path": "/downloads/library",
@@ -364,76 +364,6 @@
     "messages": [
       {
         "body": {
-          "action": "updated",
-          "resource": {
-            "body": {
-              "definitionId": 1,
-              "isExclusive": false,
-              "isLongRunning": false,
-              "isTypeExclusive": true,
-              "name": "ImportListSync",
-              "requiresDiskAccess": false,
-              "sendUpdatesToClient": true,
-              "suppressMessages": false,
-              "trigger": "unspecified",
-              "updateScheduledTask": false
-            },
-            "commandName": "Import List Sync",
-            "duration": "00:00:00.0160579",
-            "ended": "2026-12-09T07:43:10Z",
-            "id": 522740,
-            "message": "No list items to process",
-            "name": "ImportListSync",
-            "priority": "normal",
-            "queued": "2026-12-09T07:43:10Z",
-            "result": "successful",
-            "sendUpdatesToClient": true,
-            "started": "2026-12-09T07:43:10Z",
-            "stateChangeTime": "2026-12-09T07:43:10Z",
-            "status": "completed",
-            "trigger": "unspecified",
-            "updateScheduledTask": false
-          }
-        },
-        "name": "command"
-      },
-      {
-        "body": {
-          "action": "updated",
-          "resource": {
-            "body": {
-              "definitionId": 1,
-              "isExclusive": false,
-              "isLongRunning": false,
-              "isTypeExclusive": true,
-              "name": "ImportListSync",
-              "requiresDiskAccess": false,
-              "sendUpdatesToClient": true,
-              "suppressMessages": false,
-              "trigger": "unspecified",
-              "updateScheduledTask": false
-            },
-            "commandName": "Import List Sync",
-            "duration": "00:00:00.0058535",
-            "ended": "2026-12-09T07:43:10Z",
-            "id": 522741,
-            "message": "No list items to process",
-            "name": "ImportListSync",
-            "priority": "normal",
-            "queued": "2026-12-09T07:43:10Z",
-            "result": "successful",
-            "sendUpdatesToClient": true,
-            "started": "2026-12-09T07:43:10Z",
-            "stateChangeTime": "2026-12-09T07:43:10Z",
-            "status": "completed",
-            "trigger": "unspecified",
-            "updateScheduledTask": false
-          }
-        },
-        "name": "command"
-      },
-      {
-        "body": {
           "action": "deleted",
           "resource": {
             "enableAutomaticAdd": false,
@@ -450,6 +380,82 @@
           }
         },
         "name": "importlist"
+      },
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "body": {
+              "definitionId": 1,
+              "isExclusive": false,
+              "isLongRunning": false,
+              "isTypeExclusive": true,
+              "name": "ImportListSync",
+              "requiresDiskAccess": false,
+              "sendUpdatesToClient": true,
+              "suppressMessages": false,
+              "trigger": "unspecified",
+              "updateScheduledTask": false
+            },
+            "commandName": "Import List Sync",
+            "duration": "00:00:00.0134336",
+            "ended": "2026-12-09T09:30:32Z",
+            "id": 522740,
+            "message": "No list items to process",
+            "name": "ImportListSync",
+            "priority": "normal",
+            "queued": "2026-12-09T09:30:32Z",
+            "result": "successful",
+            "sendUpdatesToClient": true,
+            "started": "2026-12-09T09:30:32Z",
+            "stateChangeTime": "2026-12-09T09:30:32Z",
+            "status": "completed",
+            "trigger": "unspecified",
+            "updateScheduledTask": false
+          }
+        },
+        "name": "command"
+      },
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "body": {
+              "definitionId": 1,
+              "isExclusive": false,
+              "isLongRunning": false,
+              "isTypeExclusive": true,
+              "name": "ImportListSync",
+              "requiresDiskAccess": false,
+              "sendUpdatesToClient": true,
+              "suppressMessages": false,
+              "trigger": "unspecified",
+              "updateScheduledTask": false
+            },
+            "commandName": "Import List Sync",
+            "duration": "00:00:00.0060022",
+            "ended": "2026-12-09T09:30:32Z",
+            "id": 522741,
+            "message": "No list items to process",
+            "name": "ImportListSync",
+            "priority": "normal",
+            "queued": "2026-12-09T09:30:32Z",
+            "result": "successful",
+            "sendUpdatesToClient": true,
+            "started": "2026-12-09T09:30:32Z",
+            "stateChangeTime": "2026-12-09T09:30:32Z",
+            "status": "completed",
+            "trigger": "unspecified",
+            "updateScheduledTask": false
+          }
+        },
+        "name": "command"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
       }
     ]
   },

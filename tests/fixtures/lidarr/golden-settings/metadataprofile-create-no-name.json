@@ -13,7 +13,7 @@
       "severity": "error"
     }
   ],
-  "recordedAt": "2026-12-09T07:43:10Z",
+  "recordedAt": "2026-12-09T09:30:32Z",
   "request": {
     "body": "bodies/metadataprofile-create-no-name.json",
     "method": "POST",
