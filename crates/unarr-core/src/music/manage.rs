@@ -302,6 +302,23 @@ pub struct Deleted {
     pub folders: Vec<String>,
     /// The files of an album deleted with its files.
     pub files: Vec<String>,
+    /// For each album deleted with its files: its artist's folder and the
+    /// folder of its first file, for `DeleteEmptyFolders`.
+    pub album_folders: Vec<(String, Option<String>)>,
+    /// The artists left after the deletion, whose folders an artist's
+    /// deletion must not take with it.
+    pub remaining_paths: Vec<String>,
+}
+
+impl Deleted {
+    /// The artists left, once the rows are gone.
+    pub fn note_remaining(&mut self, conn: &Connection) -> anyhow::Result<()> {
+        self.remaining_paths = super::store::all_artist_paths(conn)?
+            .into_iter()
+            .map(|(_, p)| p)
+            .collect();
+        Ok(())
+    }
 }
 
 fn add_exclusion(conn: &Connection, foreign_id: &str, name: &str) -> anyhow::Result<()> {
@@ -369,17 +386,18 @@ pub fn delete_album(
     add_exclusion_too: bool,
     deleted: &mut Deleted,
 ) -> anyhow::Result<Option<i64>> {
-    let row: Option<(String, String, String, i64)> = conn
+    let row: Option<(String, String, String, i64, String)> = conn
         .query_row(
-            "SELECT b.foreign_album_id, b.title, coalesce(m.name, ''), coalesce(a.id, 0) FROM albums b
+            "SELECT b.foreign_album_id, b.title, coalesce(m.name, ''), coalesce(a.id, 0), coalesce(a.path, '')
+               FROM albums b
                LEFT JOIN artist_metadata m ON m.id = b.artist_metadata_id
                LEFT JOIN artists a ON a.artist_metadata_id = b.artist_metadata_id
               WHERE b.id = ?1",
             [album_id],
-            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
         )
         .optional()?;
-    let Some((foreign_id, title, artist_name, artist_id)) = row else {
+    let Some((foreign_id, title, artist_name, artist_id, artist_path)) = row else {
         return Ok(None);
     };
     let files: Vec<String> = conn
@@ -387,17 +405,17 @@ pub fn delete_album(
         .query_map([album_id], |r| r.get(0))?
         .collect::<Result<_, _>>()?;
     conn.execute("DELETE FROM track_files WHERE album_id = ?1", [album_id])?;
-    conn.execute(
-        "UPDATE tracks SET track_file_id = 0 WHERE album_release_id IN
-            (SELECT id FROM album_releases WHERE album_id = ?1)",
-        [album_id],
-    )?;
     super::refresh::delete_album_rows(conn, album_id)?;
     if add_exclusion_too {
         add_exclusion(conn, &foreign_id, &format!("{artist_name} - {title}"))?;
     }
     deleted.album_ids.push(album_id);
     if delete_files {
+        let album_folder = files
+            .first()
+            .and_then(|f| crate::mediafiles::parent_path(f))
+            .map(String::from);
+        deleted.album_folders.push((artist_path, album_folder));
         deleted.files.extend(files);
     }
     Ok(Some(artist_id))
@@ -405,12 +423,25 @@ pub fn delete_album(
 
 /// The files of a deletion removed from disk, through the recycling bin:
 /// `MediaFileDeletionService` on `ArtistsDeletedEvent` (the artist's
-/// folder) and `AlbumDeletedEvent` (each file).
+/// folder, unless another artist lives at or in it: then no folder at all
+/// goes, as the original stops there) and `AlbumDeletedEvent` (each file,
+/// flat in the bin, then the empty folders when `DeleteEmptyFolders`).
 pub fn remove_deleted_files(config: &MediaManagementConfig, deleted: &Deleted) {
-    for folder in &deleted.folders {
+    use crate::mediafiles::{is_parent_path, path_equals, transfer};
+    'artists: for folder in &deleted.folders {
+        for other in &deleted.remaining_paths {
+            if is_parent_path(folder, other) {
+                tracing::error!("Artist path: '{folder}' is a parent of another artist, not deleting files.");
+                break 'artists;
+            }
+            if path_equals(folder, other) {
+                tracing::error!("Artist path: '{folder}' is the same as another artist, not deleting files.");
+                break 'artists;
+            }
+        }
         let path = std::path::Path::new(folder);
         if path.is_dir() {
-            if let Err(e) = crate::mediafiles::transfer::recycle_folder(config, path) {
+            if let Err(e) = transfer::recycle_folder(config, path) {
                 tracing::warn!("Unable to delete the folder of the artist {folder}: {e}");
             }
         }
@@ -418,14 +449,21 @@ pub fn remove_deleted_files(config: &MediaManagementConfig, deleted: &Deleted) {
     for file in &deleted.files {
         let path = std::path::Path::new(file);
         if path.is_file() {
-            let subfolder = path
-                .parent()
-                .and_then(|p| p.parent())
-                .and_then(|p| p.file_name())
-                .map(|n| n.to_string_lossy().into_owned())
-                .unwrap_or_default();
-            if let Err(e) = crate::mediafiles::transfer::recycle_file(config, path, &subfolder) {
+            if let Err(e) = transfer::recycle_file(config, path, "") {
                 tracing::warn!("Unable to delete the file {file}: {e}");
+            }
+        }
+    }
+    if config.delete_empty_folders {
+        for (artist, album) in &deleted.album_folders {
+            let artist_path = std::path::Path::new(artist);
+            if artist_path.is_dir() && transfer::files_under(artist_path).is_empty() {
+                let _ = std::fs::remove_dir_all(artist_path);
+            } else if let Some(album) = album {
+                let album_path = std::path::Path::new(album);
+                if album_path.is_dir() && transfer::files_under(album_path).is_empty() {
+                    transfer::remove_empty_subfolders(album_path);
+                }
             }
         }
     }
@@ -440,4 +478,37 @@ pub fn set_albums_monitored(conn: &Connection, album_ids: &[i64], monitored: boo
         )?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_artist_folder_holding_another_artist_stays() {
+        let root = std::env::temp_dir().join(format!("unarr-manage-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let a = root.join("music/A");
+        std::fs::create_dir_all(a.join("B")).unwrap();
+        std::fs::write(a.join("B/track.flac"), b"x").unwrap();
+        let config = MediaManagementConfig::default();
+        let text = |p: &std::path::Path| p.to_string_lossy().into_owned();
+        // B lives in A: A's deletion takes nothing.
+        let mut deleted = Deleted {
+            folders: vec![text(&a)],
+            remaining_paths: vec![text(&a.join("B"))],
+            ..Default::default()
+        };
+        remove_deleted_files(&config, &deleted);
+        assert!(a.join("B/track.flac").is_file());
+        // At the same path: nothing either.
+        deleted.remaining_paths = vec![text(&a)];
+        remove_deleted_files(&config, &deleted);
+        assert!(a.join("B/track.flac").is_file());
+        // Alone: the folder goes (no recycle bin: deleted).
+        deleted.remaining_paths = vec![text(&root.join("music/C"))];
+        remove_deleted_files(&config, &deleted);
+        assert!(!a.exists());
+        let _ = std::fs::remove_dir_all(&root);
+    }
 }

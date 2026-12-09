@@ -832,48 +832,67 @@ impl Id3v1 {
     }
 }
 
-/// The parts of an MPEG file: its ID3v2 tag, the audio, its ID3v1 tag.
-struct MpegFile<'a> {
-    id3v2: Option<&'a [u8]>,
-    audio: &'a [u8],
-    id3v1: Option<&'a [u8]>,
+/// The tags of an MPEG file, read from its two ends: its ID3v2 tag (the
+/// first `start` bytes) and its ID3v1 one (the last `end_len` bytes); the
+/// audio between them is not read.
+struct MpegTags {
+    id3v2: Option<Vec<u8>>,
+    id3v1: Option<Vec<u8>>,
+    start: u64,
+    end_len: u64,
 }
 
-fn split_mpeg(file: &[u8]) -> TagResult<MpegFile<'_>> {
-    let mut start = 0;
+fn read_mpeg(path: &Path) -> TagResult<MpegTags> {
+    use std::io::{Read, Seek, SeekFrom};
+    let mut file = std::fs::File::open(path)?;
+    let len = file.metadata()?.len();
+    let mut read_at = |at: u64, n: u64| -> std::io::Result<Vec<u8>> {
+        let n = n.min(len.saturating_sub(at));
+        let mut buf = vec![0u8; n as usize];
+        file.seek(SeekFrom::Start(at))?;
+        file.read_exact(&mut buf)?;
+        Ok(buf)
+    };
+    let head = read_at(0, 10)?;
+    let mut start = 0u64;
     let mut id3v2 = None;
-    if file.starts_with(b"ID3") {
-        if file.len() < 10 {
+    if head.starts_with(b"ID3") {
+        if head.len() < 10 {
             return unsupported("a truncated ID3v2 tag");
         }
-        let size = 10 + syncsafe(&file[6..10]) as usize;
-        if size > file.len() {
+        let size = 10 + syncsafe(&head[6..10]) as u64;
+        if size > len {
             return Err(TagError::Corrupt("Does not contain enough tag data.".into()));
         }
-        id3v2 = Some(&file[..size]);
+        id3v2 = Some(read_at(0, size)?);
         start = size;
-        if file[start..].starts_with(b"ID3") || file[start..].starts_with(super::ape::IDENTIFIER) {
+        let next = read_at(start, 8)?;
+        if next.starts_with(b"ID3") || next.starts_with(super::ape::IDENTIFIER) {
             return unsupported("more than one tag at the start");
         }
-    } else if file.starts_with(super::ape::IDENTIFIER) {
+    } else if head.starts_with(&super::ape::IDENTIFIER[..head.len().min(8)]) && head.len() >= 8 {
         return unsupported("an APE tag at the start");
     }
-    let mut end = file.len();
+    let mut end = len;
     let mut id3v1 = None;
-    if end >= start + 128 && &file[end - 128..end - 125] == b"TAG" {
-        id3v1 = Some(&file[end - 128..end]);
-        end -= 128;
+    if end >= start + 128 {
+        let t = read_at(end - 128, 128)?;
+        if &t[..3] == b"TAG" {
+            id3v1 = Some(t);
+            end -= 128;
+        }
     }
-    if end >= start + 32 && &file[end - 32..end - 24] == super::ape::IDENTIFIER {
+    if end >= start + 32 && read_at(end - 32, 8)? == super::ape::IDENTIFIER {
         return unsupported("an APE tag at the end");
     }
-    if end >= start + 10 && &file[end - 10..end - 7] == b"3DI" {
+    if end >= start + 10 && read_at(end - 10, 3)? == b"3DI" {
         return unsupported("an ID3v2 tag at the end");
     }
-    Ok(MpegFile {
+    Ok(MpegTags {
         id3v2,
-        audio: &file[start..end],
         id3v1,
+        start,
+        end_len: len - end,
     })
 }
 
@@ -884,15 +903,14 @@ pub(super) fn write_mpeg(
     picture: Option<Picture>,
     scrub: bool,
 ) -> TagResult<()> {
-    let file = std::fs::read(path)?;
-    let parts = split_mpeg(&file)?;
+    let parts = read_mpeg(path)?;
     // `ReadEnd`: the ID3v1 tag made first, from the ID3v2 tag, then an
     // ID3v2 tag made if there is none (from the ID3v1 tag: only a scrubbed
     // file, whose ID3v1 tag is empty, gets here).
     let (mut v2, mut v1) = if scrub {
         (Id3v2::new(), Id3v1::new())
     } else {
-        match (parts.id3v2, parts.id3v1) {
+        match (parts.id3v2.as_deref(), parts.id3v1.as_deref()) {
             (Some(v2), Some(v1)) => (Id3v2::parse(v2)?, Id3v1::parse(v1)),
             (Some(v2), None) => {
                 let mut v2 = Id3v2::parse(v2)?;
@@ -904,10 +922,7 @@ pub(super) fn write_mpeg(
         }
     };
     apply(&mut v2, &mut v1, tag, picture);
-    let mut out = v2.render();
-    out.extend_from_slice(parts.audio);
-    out.extend(v1.render());
-    super::write::replace_whole(path, &out)
+    super::write::rewrite(path, &v2.render(), parts.start, &v1.render(), parts.end_len)
 }
 
 fn strs(v: &[String]) -> Vec<&str> {

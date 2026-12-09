@@ -416,39 +416,60 @@ const PICTURE: u8 = 6;
 /// TagLib does not handle kept, then the comment, the pictures and the
 /// padding left, or 4 KiB of it when the blocks outgrow their room.
 fn write_flac(path: &Path, tag: &AudioTag, picture: Option<Picture>, scrub: bool) -> TagResult<()> {
-    let file = std::fs::read(path)?;
-    if file.starts_with(b"ID3") || file.starts_with(super::ape::IDENTIFIER) {
+    use std::io::{Read, Seek, SeekFrom};
+    let mut file = std::fs::File::open(path)?;
+    let file_len = file.metadata()?.len();
+    let mut magic = [0u8; 4];
+    if file.read_exact(&mut magic).is_err() {
+        return corrupt("FLAC stream not found at starting position.");
+    }
+    if magic[..3] == *b"ID3" || magic == super::ape::IDENTIFIER[..4] {
         return Err(TagError::Unsupported(
             "FLAC with a leading ID3v2 or APE tag".into(),
         ));
     }
-    let Some(found) = file.windows(4).position(|w| w == b"fLaC") else {
-        return corrupt("FLAC stream not found at starting position.");
-    };
-    let start = found + 4;
+    if &magic != b"fLaC" {
+        return Err(TagError::Unsupported(
+            "a FLAC stream that does not start the file".into(),
+        ));
+    }
+    // The metadata blocks only, the audio after them left on disk; the
+    // padding's zeros are not read.
+    let start = 4u64;
     let mut pos = start;
     let mut blocks = Vec::new();
     loop {
-        let Some(h) = file.get(pos..pos + BLOCK_HEADER) else {
+        let mut h = [0u8; BLOCK_HEADER];
+        file.seek(SeekFrom::Start(pos))?;
+        if file.read_exact(&mut h).is_err() {
             return corrupt("Block header could not be read.");
-        };
+        }
         let last = h[0] & 0x80 != 0;
         let kind = h[0] & 0x7f;
-        let len = u32::from_be_bytes([0, h[1], h[2], h[3]]) as usize;
-        let Some(data) = file.get(pos + BLOCK_HEADER..pos + BLOCK_HEADER + len) else {
+        let len = u32::from_be_bytes([0, h[1], h[2], h[3]]) as u64;
+        if pos + BLOCK_HEADER as u64 + len > file_len {
             return corrupt("Block data could not be read.");
+        }
+        let data = if kind == PADDING {
+            Vec::new()
+        } else {
+            let mut data = vec![0u8; len as usize];
+            file.read_exact(&mut data)?;
+            data
         };
-        blocks.push(Block {
-            kind,
-            data: data.to_vec(),
-        });
-        pos += BLOCK_HEADER + len;
+        blocks.push(Block { kind, data });
+        pos += BLOCK_HEADER as u64 + len;
         if last {
             break;
         }
     }
     let end = pos;
-    if has_end_tag(&file[end..]) {
+    let tail_len = (file_len - end).min(128) as usize;
+    let mut tail = vec![0u8; tail_len];
+    file.seek(SeekFrom::Start(file_len - tail_len as u64))?;
+    file.read_exact(&mut tail)?;
+    drop(file);
+    if has_end_tag(&tail) {
         return Err(TagError::Unsupported(
             "FLAC with a trailing ID3v1 or APE tag".into(),
         ));
@@ -509,7 +530,7 @@ fn write_flac(path: &Path, tag: &AudioTag, picture: Option<Picture>, scrub: bool
             data: vec![0; padding],
         });
     }
-    let mut metadata = Vec::with_capacity(length + BLOCK_HEADER + padding);
+    let mut metadata = b"fLaC".to_vec();
     let count = new_blocks.len();
     for (i, b) in new_blocks.iter().enumerate() {
         let len = b.data.len() as u32;
@@ -521,7 +542,7 @@ fn write_flac(path: &Path, tag: &AudioTag, picture: Option<Picture>, scrub: bool
         metadata.extend_from_slice(&len.to_be_bytes()[1..]);
         metadata.extend_from_slice(&b.data);
     }
-    replace_range(path, &file, start, end, &metadata, false)
+    rewrite(path, &metadata, end, &[], 0)
 }
 
 /// Whether the bytes after the stream end with an ID3v1 or APE tag.
@@ -531,35 +552,24 @@ fn has_end_tag(tail: &[u8]) -> bool {
         || (n >= 32 && &tail[n - 32..n - 24] == super::ape::IDENTIFIER)
 }
 
-/// The whole file rewritten, in place when only bytes change, else
-/// through a file beside it renamed over it.
-pub(super) fn replace_whole(path: &Path, new: &[u8]) -> TagResult<()> {
-    let old_len = std::fs::metadata(path)?.len() as usize;
-    if old_len == new.len() {
+/// `File.Insert`, at both ends: the first `old_head` bytes become `head`
+/// and the last `old_tail` bytes `tail`, what lies between them kept. In
+/// place when the head keeps its length (the tail rewritten or appended);
+/// else the file is written anew beside itself, the middle streamed from
+/// the old one, and renamed over it with the old one's mode and owner.
+pub(super) fn rewrite(path: &Path, head: &[u8], old_head: u64, tail: &[u8], old_tail: u64) -> TagResult<()> {
+    use std::io::{Read, Seek, SeekFrom};
+    let len = std::fs::metadata(path)?.len();
+    let middle = len
+        .checked_sub(old_head + old_tail)
+        .ok_or_else(|| TagError::Corrupt("tags larger than the file".into()))?;
+    if head.len() as u64 == old_head && (tail.len() as u64 == old_tail || old_tail == 0) {
         let mut f = std::fs::OpenOptions::new().write(true).open(path)?;
-        f.write_all(new)?;
-        f.flush()?;
-        return Ok(());
-    }
-    replace_range(path, new, 0, new.len(), new, true)
-}
-
-/// `File.Insert(data, start, replace)`: in place when the length holds,
-/// else through a file beside it renamed over it.
-fn replace_range(
-    path: &Path,
-    file: &[u8],
-    start: usize,
-    end: usize,
-    data: &[u8],
-    whole: bool,
-) -> TagResult<()> {
-    if !whole && data.len() == end - start {
-        let mut f = std::fs::OpenOptions::new().write(true).open(path)?;
-        use std::io::{Seek, SeekFrom};
-        f.seek(SeekFrom::Start(start as u64))?;
-        f.write_all(data)?;
-        f.flush()?;
+        f.write_all(head)?;
+        f.seek(SeekFrom::Start(old_head + middle))?;
+        f.write_all(tail)?;
+        f.set_len(old_head + middle + tail.len() as u64)?;
+        f.sync_all()?;
         return Ok(());
     }
     let name = path
@@ -568,17 +578,25 @@ fn replace_range(
         .unwrap_or_default();
     let temp = path.with_file_name(format!(".{name}.unarr-tags"));
     let written = (|| -> std::io::Result<()> {
-        let mut f = std::fs::File::create(&temp)?;
-        if whole {
-            f.write_all(data)?;
-        } else {
-            f.write_all(&file[..start])?;
-            f.write_all(data)?;
-            f.write_all(&file[end..])?;
+        let mut source = std::fs::File::open(path)?;
+        let meta = source.metadata()?;
+        let mut out = std::fs::File::create(&temp)?;
+        out.write_all(head)?;
+        source.seek(SeekFrom::Start(old_head))?;
+        let copied = std::io::copy(&mut (&mut source).take(middle), &mut out)?;
+        if copied != middle {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::UnexpectedEof,
+                "the file shrank while its tags were written",
+            ));
         }
-        f.sync_all()?;
-        if let Ok(meta) = std::fs::metadata(path) {
-            let _ = std::fs::set_permissions(&temp, meta.permissions());
+        out.write_all(tail)?;
+        out.sync_all()?;
+        let _ = std::fs::set_permissions(&temp, meta.permissions());
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::MetadataExt;
+            let _ = std::os::unix::fs::fchown(&out, Some(meta.uid()), Some(meta.gid()));
         }
         std::fs::rename(&temp, path)
     })();
@@ -611,5 +629,64 @@ mod tests {
         f.set("H", &["1"]);
         let keys: Vec<&str> = f.entries.iter().flatten().map(|(k, _)| k.as_str()).collect();
         assert_eq!(keys, ["H", "F", "C", "E", "G"]);
+    }
+
+    /// An ID3v2 tag around `frames`, then a few bytes of "audio".
+    fn mp3(version: u8, frames: &[u8]) -> Vec<u8> {
+        let size = frames.len() as u32;
+        let mut out = vec![b'I', b'D', b'3', version, 0, 0];
+        out.extend([
+            (size >> 21) as u8 & 0x7f,
+            (size >> 14) as u8 & 0x7f,
+            (size >> 7) as u8 & 0x7f,
+            size as u8 & 0x7f,
+        ]);
+        out.extend_from_slice(frames);
+        out.extend_from_slice(&[0xff, 0xfb, 0x90, 0xc0, 1, 2, 3, 4]);
+        out
+    }
+
+    fn frame(id: &[u8; 4], body: &[u8], size: u32) -> Vec<u8> {
+        let mut out = id.to_vec();
+        out.extend([
+            (size >> 21) as u8 & 0x7f,
+            (size >> 14) as u8 & 0x7f,
+            (size >> 7) as u8 & 0x7f,
+            size as u8 & 0x7f,
+        ]);
+        out.extend([0, 0]);
+        out.extend_from_slice(body);
+        out
+    }
+
+    #[test]
+    fn what_cannot_be_written_as_the_original_does_is_left_as_it_is() {
+        let tit2 = frame(b"TIT2", b"\x03Title", 6);
+        let mut comm = tit2.clone();
+        comm.extend(frame(b"COMM", b"\x03eng\x00A comment", 15));
+        let mut past_end = tit2.clone();
+        past_end.extend(frame(b"TALB", b"\x03Album", 400));
+        let mut flac = b"fLaC".to_vec();
+        flac.extend([0x80, 0, 0, 34]);
+        flac.extend([0u8; 10]);
+        let cases: Vec<(&str, &str, Vec<u8>)> = vec![
+            ("a COMM frame", "comm.mp3", mp3(4, &comm)),
+            ("an ID3v2.2 tag", "v22.mp3", mp3(2, b"TT2\x00\x00\x06\x00Title")),
+            ("a frame past its tag", "past.mp3", mp3(4, &past_end)),
+            ("a truncated FLAC block", "short.flac", flac),
+        ];
+        let dir = std::env::temp_dir().join(format!("unarr-write-refused-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let tag = AudioTag {
+            title: Some("New".into()),
+            ..Default::default()
+        };
+        for (why, name, bytes) in cases {
+            let path = dir.join(name);
+            std::fs::write(&path, &bytes).unwrap();
+            assert!(write(&path, &tag, None, false).is_err(), "{why}: written");
+            assert_eq!(std::fs::read(&path).unwrap(), bytes, "{why}: the file changed");
+        }
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

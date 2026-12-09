@@ -967,8 +967,11 @@ pub async fn artist_delete(
     let deleted = state
         .db()
         .call(move |conn| {
+            let tx = conn.unchecked_transaction()?;
             let mut deleted = Deleted::default();
-            let found = manage::delete_artist(conn, id, delete_files, exclusion, &mut deleted)?;
+            let found = manage::delete_artist(&tx, id, delete_files, exclusion, &mut deleted)?;
+            deleted.note_remaining(&tx)?;
+            tx.commit()?;
             Ok(found.then_some(deleted))
         })
         .await?;
@@ -1135,10 +1138,13 @@ pub async fn artist_editor_delete(
     let deleted = state
         .db()
         .call(move |conn| {
+            let tx = conn.unchecked_transaction()?;
             let mut deleted = Deleted::default();
             for id in ids {
-                manage::delete_artist(conn, id, delete_files, exclusion, &mut deleted)?;
+                manage::delete_artist(&tx, id, delete_files, exclusion, &mut deleted)?;
             }
+            deleted.note_remaining(&tx)?;
+            tx.commit()?;
             Ok(deleted)
         })
         .await?;
@@ -1331,8 +1337,10 @@ pub async fn album_delete(
     let outcome = state
         .db()
         .call(move |conn| {
+            let tx = conn.unchecked_transaction()?;
             let mut deleted = Deleted::default();
-            let artist = manage::delete_album(conn, id, delete_files, exclusion, &mut deleted)?;
+            let artist = manage::delete_album(&tx, id, delete_files, exclusion, &mut deleted)?;
+            tx.commit()?;
             Ok(artist.map(|a| (a, deleted)))
         })
         .await?;

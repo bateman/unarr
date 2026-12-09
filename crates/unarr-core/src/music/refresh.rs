@@ -737,7 +737,13 @@ pub async fn refresh_album(
         });
         if !named && should_delete(env.db).await? {
             tracing::warn!("Album {} not found in metadata and is being deleted", local.title);
-            env.db.call(move |conn| delete_album_rows(conn, album_id)).await?;
+            env.db
+                .call(move |conn| {
+                    let tx = conn.unchecked_transaction()?;
+                    delete_album_rows(&tx, album_id)?;
+                    Ok(tx.commit()?)
+                })
+                .await?;
             events.push(LibraryEvent::AlbumDeleted(album_id));
             return Ok(false);
         }
@@ -750,7 +756,13 @@ pub async fn refresh_album(
     let Some(info) = info else {
         if should_delete(env.db).await? {
             tracing::warn!("Album {} not found in metadata and is being deleted", local.title);
-            env.db.call(move |conn| delete_album_rows(conn, album_id)).await?;
+            env.db
+                .call(move |conn| {
+                    let tx = conn.unchecked_transaction()?;
+                    delete_album_rows(&tx, album_id)?;
+                    Ok(tx.commit()?)
+                })
+                .await?;
             events.push(LibraryEvent::AlbumDeleted(album_id));
         } else {
             tracing::error!(
@@ -972,7 +984,11 @@ pub async fn refresh_artist(
         if files == 0 {
             tracing::warn!("Artist {} not found in metadata and is being deleted", local.name);
             env.db
-                .call(move |conn| delete_artist_rows(conn, artist_id))
+                .call(move |conn| {
+                    let tx = conn.unchecked_transaction()?;
+                    delete_artist_rows(&tx, artist_id)?;
+                    Ok(tx.commit()?)
+                })
                 .await?;
             events.push(LibraryEvent::ArtistDeleted(artist_id));
         }
