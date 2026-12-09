@@ -672,6 +672,53 @@ fn settings_mode(name: &str) -> Mode {
     }
 }
 
+/// Every `images` list sorted by cover type.
+fn sort_images(v: &mut Value) {
+    match v {
+        Value::Object(map) => {
+            for (k, child) in map.iter_mut() {
+                if k == "images" {
+                    if let Value::Array(items) = child {
+                        items.sort_by_key(|i| i["coverType"].as_str().unwrap_or("").to_string());
+                    }
+                }
+                sort_images(child);
+            }
+        }
+        Value::Array(items) => items.iter_mut().for_each(sort_images),
+        _ => {}
+    }
+}
+
+/// How a library golden compares.
+fn library_mode(name: &str) -> Mode {
+    match name {
+        n if n.ends_with("-missing") || n.ends_with("-unknown") && !n.starts_with("artist-lookup") => {
+            Mode::Exact(&["description"])
+        }
+        // The command's clocks, and how far it got when it was answered.
+        n if n.starts_with("command") => Mode::Exact(&[
+            "queued",
+            "started",
+            "ended",
+            "duration",
+            "stateChangeTime",
+            "lastExecutionTime",
+            "id",
+            "status",
+        ]),
+        // When the rows were written, and the covers' clocks.
+        _ => Mode::Exact(&["added", "lastInfoSync", "url"]),
+    }
+}
+
+/// Milestone 6d's library: lookups, refreshes, adds, edits and deletions,
+/// recorded from the real Lidarr (`tests/fixtures/lidarr/golden-library`).
+#[tokio::test]
+async fn lidarr_library_goldens_match() {
+    replay_music_goldens("golden-library", None).await;
+}
+
 /// The providers `golden-settings/setup.sh` puts in the copy, of classes
 /// the original no longer has: the replay inserts them as the recording
 /// did, and the start removes them.
@@ -705,6 +752,8 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
     let mappings: Vec<(String, &str)> = vec![
         (downloads.to_string_lossy().into_owned(), "/downloads"),
         (music.to_string_lossy().into_owned(), "/music"),
+        // The data folder, which the recorder writes as `/config`.
+        (root.join("appdata").to_string_lossy().into_owned(), "/config"),
     ];
     // The stand-in is process-wide: only the set that fingerprints sets
     // it, so that the sets can run side by side.
@@ -801,8 +850,18 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
             )
             .await
             .expect("commands finish within a minute");
-            tokio::time::sleep(std::time::Duration::from_millis(300)).await;
-            heard(&mut hub, &mut stretches);
+            // The hub's relay runs behind the commands: wait until it has
+            // been quiet for a while, so that what a command raised falls
+            // in the stretch it belongs to.
+            for _ in 0..20 {
+                tokio::time::sleep(std::time::Duration::from_millis(300)).await;
+                let before: usize = stretches.iter().map(|s| s.len()).sum();
+                heard(&mut hub, &mut stretches);
+                let after: usize = stretches.iter().map(|s| s.len()).sum();
+                if before == after {
+                    break;
+                }
+            }
             stretches.push(Default::default());
             continue;
         }
@@ -879,12 +938,19 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
             ));
             continue;
         }
-        let mode = if set == "golden-settings" {
-            settings_mode(&g.name)
-        } else {
-            import_mode(&g.name)
+        let mode = match set {
+            "golden-settings" => settings_mode(&g.name),
+            "golden-library" => library_mode(&g.name),
+            _ => import_mode(&g.name),
         };
-        let problems = compare(mode, &g.body, &body);
+        let (mut want, mut body) = (g.body.clone(), body);
+        if set == "golden-library" {
+            // The covers a folder holds come in the folder's order, the
+            // file system's.
+            sort_images(&mut want);
+            sort_images(&mut body);
+        }
+        let problems = compare(mode, &want, &body);
         if !problems.is_empty() {
             failures.push(format!(
                 "{} ({} {}):\n    {}",

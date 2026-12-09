@@ -29,6 +29,7 @@ use crate::search::{SearchService, Trigger};
 use crate::store;
 
 mod movie_library;
+mod music_library;
 #[cfg(test)]
 mod panic_tests;
 #[cfg(test)]
@@ -1421,6 +1422,10 @@ impl Runtime {
             | CommandBody::ManualImportTracks { .. }
             | CommandBody::RescanFolders { .. }
             | CommandBody::RenameTrackFiles { .. }
+            | CommandBody::RefreshArtist { .. }
+            | CommandBody::RefreshAlbum { .. }
+            | CommandBody::MoveArtist { .. }
+            | CommandBody::BulkMoveArtist { .. }
             | CommandBody::RenameMovieFolder { .. }
             | CommandBody::MoviesSearch { .. }
             | CommandBody::MissingMoviesSearch { .. }
@@ -1544,6 +1549,44 @@ impl Runtime {
                         .await?;
                 self.emit_music_import_events(side, events).await;
                 progress(message);
+                // `ArtistScannedHandler`: what an add asked for.
+                if let Some(ids) = artist_ids {
+                    self.after_artist_scanned(ids).await?;
+                }
+                return Ok(());
+            }
+            CommandBody::RefreshArtist {
+                artist_ids,
+                is_new_artist,
+            } => {
+                self.refresh_artists(id, artist_ids, *is_new_artist, trigger)
+                    .await?;
+                return Ok(());
+            }
+            CommandBody::RefreshAlbum {
+                album_id,
+                is_new_album,
+            } => {
+                self.refresh_album_command(id, *album_id, *is_new_album).await?;
+                return Ok(());
+            }
+            CommandBody::MoveArtist {
+                artist_id,
+                source_path,
+                destination_path,
+                move_files,
+            } => {
+                self.move_artist(id, *artist_id, source_path, destination_path, *move_files, None)
+                    .await?;
+                return Ok(());
+            }
+            CommandBody::BulkMoveArtist {
+                destination_root_folder,
+                artists,
+                move_files,
+            } => {
+                self.bulk_move_artists(id, destination_root_folder, artists, *move_files)
+                    .await?;
                 return Ok(());
             }
             CommandBody::RenameTrackFiles { artist_id, files } => {

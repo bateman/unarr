@@ -692,7 +692,9 @@ pub fn delete_metadata_profile(conn: &Connection, id: i64) -> anyhow::Result<()>
 }
 
 pub fn get_import_list_exclusion(conn: &Connection, id: i64) -> anyhow::Result<Option<ImportListExclusion>> {
-    Ok(list_import_list_exclusions(conn)?.into_iter().find(|e| e.id == id))
+    Ok(list_import_list_exclusions(conn)?
+        .into_iter()
+        .find(|e| e.id == id))
 }
 
 /// An exclusion written under its id, new or not.

@@ -1,0 +1,449 @@
+//! Lidarr's commands about the library itself: `RefreshArtist`,
+//! `RefreshAlbum`, `MoveArtist` and `BulkMoveArtist`, and what follows a
+//! refresh (the covers, the rescan, the actions after an artist was
+//! added).
+
+use super::{CommandBody, CommandPriority, CommandTrigger, Event, Runtime};
+use crate::music::import::events::MusicImportEvent;
+use crate::music::metadata::LidarrMetadata;
+use crate::music::refresh::{self, LibraryEvent, RefreshEnv};
+use crate::search::Trigger;
+
+impl Runtime {
+    /// The metadata server's client: `MetadataSource`, else the official
+    /// server, through the runtime's upstreams.
+    pub async fn lidarr_metadata(&self) -> LidarrMetadata {
+        let source = self
+            .db
+            .call(|conn| crate::store::config::config(conn, "metadatasource"))
+            .await
+            .ok()
+            .flatten();
+        let augment = self.augment();
+        LidarrMetadata::new(
+            augment.client().clone(),
+            augment.upstreams().clone(),
+            source.as_deref(),
+        )
+    }
+
+    /// An event of the library, for the hub.
+    pub fn emit_music(&self, e: MusicImportEvent) {
+        self.emit(Event::MusicImport(Box::new(e)));
+    }
+
+    /// The hub and the covers of what a refresh changed.
+    pub(super) async fn emit_library_events(&self, events: Vec<LibraryEvent>) {
+        for e in events {
+            let music = match e {
+                LibraryEvent::ArtistUpdated(artist_id) => MusicImportEvent::ArtistUpdated { artist_id },
+                LibraryEvent::AlbumUpdated(album_id) => {
+                    self.ensure_album_covers(album_id).await;
+                    MusicImportEvent::AlbumUpdated { album_id }
+                }
+                LibraryEvent::AlbumDeleted(album_id) => MusicImportEvent::AlbumDeleted { album_id },
+                LibraryEvent::ArtistDeleted(artist_id) => MusicImportEvent::ArtistDeleted { artist_id },
+                LibraryEvent::ArtistRefreshed(artist_id, images) => {
+                    // `MediaCoverService.HandleAsync(ArtistRefreshCompleteEvent)`.
+                    if self.ensure_artist_covers(artist_id, &images).await {
+                        MusicImportEvent::ArtistUpdated { artist_id }
+                    } else {
+                        continue;
+                    }
+                }
+            };
+            self.emit(Event::MusicImport(Box::new(music)));
+        }
+    }
+
+    fn cover_images(images: &serde_json::Value) -> Vec<crate::model::Image> {
+        images
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|i| {
+                Some(crate::model::Image {
+                    cover_type: i["coverType"].as_str()?.to_lowercase(),
+                    remote_url: i["remoteUrl"].as_str().map(str::to_string),
+                    url: None,
+                })
+            })
+            .collect()
+    }
+
+    /// `EnsureArtistCovers`: `MediaCover/{artistId}/`. Whether a file was
+    /// downloaded.
+    async fn ensure_artist_covers(&self, artist_id: i64, images: &serde_json::Value) -> bool {
+        let Some(root) = self.media_cover_dir.read().map(|d| d.clone()).ok().flatten() else {
+            return false;
+        };
+        let Ok(Some(artist)) = self
+            .db
+            .call(move |conn| crate::music::store::get_artist(conn, artist_id))
+            .await
+        else {
+            return false;
+        };
+        let images = Self::cover_images(images);
+        crate::tv::covers::ensure_covers_of(&root, &self.augment(), artist_id, &artist.metadata.name, &images)
+            .await
+    }
+
+    /// `EnsureAlbumCovers`: `MediaCover/Albums/{albumId}/`, the cover
+    /// alone.
+    async fn ensure_album_covers(&self, album_id: i64) {
+        let Some(root) = self.media_cover_dir.read().map(|d| d.clone()).ok().flatten() else {
+            return;
+        };
+        let Ok(Some(album)) = self
+            .db
+            .call(move |conn| crate::music::store::get_album(conn, album_id))
+            .await
+        else {
+            return;
+        };
+        let images: Vec<_> = Self::cover_images(&album.images)
+            .into_iter()
+            .filter(|i| i.cover_type == "cover")
+            .collect();
+        crate::tv::covers::ensure_covers_of(
+            &root.join("Albums"),
+            &self.augment(),
+            album_id,
+            &album.title,
+            &images,
+        )
+        .await;
+    }
+
+    /// `RefreshArtistService.Execute`: the artists named (their albums all
+    /// refreshed), or every artist that is due; then the rescan.
+    pub(super) async fn refresh_artists(
+        &self,
+        id: i64,
+        artist_ids: &[i64],
+        is_new: bool,
+        trigger: Trigger,
+    ) -> anyhow::Result<()> {
+        let metadata = self.lidarr_metadata().await;
+        let progress = |message: String| self.progress(id, message);
+        let env = RefreshEnv {
+            db: &self.db,
+            metadata: &metadata,
+            now: self.now(),
+            progress: &progress,
+        };
+        let manual = trigger.user_invoked;
+        let (ids, force) = if artist_ids.is_empty() {
+            let now = self.now();
+            let all: Vec<(i64, bool)> = self
+                .db
+                .call(move |conn| {
+                    let ids: Vec<i64> = conn
+                        .prepare("SELECT id FROM artists ORDER BY id")?
+                        .query_map([], |r| r.get(0))?
+                        .collect::<Result<_, _>>()?;
+                    ids.into_iter()
+                        .map(|i| Ok((i, refresh::artist_should_refresh(conn, i, now)?)))
+                        .collect()
+                })
+                .await?;
+            let due: Vec<i64> = all
+                .into_iter()
+                .filter(|(_, due)| *due || manual)
+                .map(|(i, _)| i)
+                .collect();
+            (due, manual)
+        } else {
+            (artist_ids.to_vec(), true)
+        };
+        let mut updated = false;
+        for artist_id in &ids {
+            let mut events = Vec::new();
+            match refresh::refresh_artist(&env, *artist_id, force, &mut events).await {
+                Ok(changed) => updated |= changed,
+                Err(e) => tracing::error!("Couldn't refresh info for Artist {artist_id}: {e:#}"),
+            }
+            self.emit_library_events(events).await;
+        }
+        // `RescanArtists`.
+        let paths: Vec<String> = {
+            let ids = ids.clone();
+            self.db
+                .call(move |conn| {
+                    let mut out = Vec::new();
+                    for i in ids {
+                        if let Some(a) = crate::music::store::get_artist(conn, i)? {
+                            out.push(a.path);
+                        }
+                    }
+                    Ok(out)
+                })
+                .await?
+        };
+        let rescan_after = self
+            .db
+            .call(|conn| crate::store::config::config(conn, "rescanafterrefresh"))
+            .await?
+            .unwrap_or_default()
+            .to_ascii_lowercase();
+        let (should_rescan, filter, folders) = if is_new {
+            (true, "matched", Some(paths))
+        } else if rescan_after == "never" {
+            (false, "matched", None)
+        } else if rescan_after == "aftermanual" && !manual {
+            (false, "matched", None)
+        } else if !updated && !manual {
+            (false, "matched", None)
+        } else if !updated {
+            (true, "known", None)
+        } else {
+            (true, "matched", None)
+        };
+        if should_rescan {
+            let folders = match folders {
+                Some(f) => Some(f),
+                None => Some(
+                    self.db
+                        .call(|conn| {
+                            Ok(crate::store::catalog::list_root_folders(conn)?
+                                .into_iter()
+                                .map(|r| r.path)
+                                .collect::<Vec<_>>())
+                        })
+                        .await?,
+                ),
+            };
+            self.queue
+                .push(
+                    CommandBody::RescanFolders {
+                        folders,
+                        filter: filter.into(),
+                        add_new_artists: false,
+                        artist_ids: Some(ids),
+                    },
+                    CommandPriority::Normal,
+                    CommandTrigger::Unspecified,
+                    self.now(),
+                )
+                .await?;
+        }
+        Ok(())
+    }
+
+    /// `RefreshAlbumService.Execute(RefreshAlbumCommand)`.
+    pub(super) async fn refresh_album_command(
+        &self,
+        id: i64,
+        album_id: Option<i64>,
+        is_new: bool,
+    ) -> anyhow::Result<()> {
+        let Some(album_id) = album_id else {
+            return Ok(());
+        };
+        let metadata = self.lidarr_metadata().await;
+        let progress = |message: String| self.progress(id, message);
+        let env = RefreshEnv {
+            db: &self.db,
+            metadata: &metadata,
+            now: self.now(),
+            progress: &progress,
+        };
+        let artist = self
+            .db
+            .call(move |conn| Ok(crate::music::store::get_album(conn, album_id)?.map(|a| a.artist_id)))
+            .await?
+            .ok_or_else(|| anyhow::anyhow!("Album with ID {album_id} does not exist"))?;
+        let mut events = Vec::new();
+        let updated = refresh::refresh_album(&env, album_id, None, &mut events).await?;
+        if updated && artist > 0 {
+            events.push(LibraryEvent::ArtistUpdated(artist));
+        }
+        self.emit_library_events(events).await;
+        if is_new && artist > 0 {
+            let path = self
+                .db
+                .call(move |conn| Ok(crate::music::store::get_artist(conn, artist)?.map(|a| a.path)))
+                .await?;
+            self.queue
+                .push(
+                    CommandBody::RescanFolders {
+                        folders: path.map(|p| vec![p]),
+                        filter: "matched".into(),
+                        add_new_artists: false,
+                        artist_ids: None,
+                    },
+                    CommandPriority::Normal,
+                    CommandTrigger::Unspecified,
+                    self.now(),
+                )
+                .await?;
+        }
+        Ok(())
+    }
+
+    /// `MoveArtistService.MoveSingleArtist`: the folder moved when asked,
+    /// the files' rows following it (`ArtistMovedEvent`); the path put
+    /// back when the move fails.
+    pub(super) async fn move_artist(
+        &self,
+        id: i64,
+        artist_id: i64,
+        source: &str,
+        destination: &str,
+        move_files: bool,
+        position: Option<(usize, usize)>,
+    ) -> anyhow::Result<()> {
+        let name = self
+            .db
+            .call(move |conn| Ok(crate::music::store::get_artist(conn, artist_id)?.map(|a| a.metadata.name)))
+            .await?
+            .ok_or_else(|| anyhow::anyhow!("Artist with ID {artist_id} does not exist"))?;
+        if !std::path::Path::new(source).is_dir() {
+            tracing::debug!("Folder '{source}' for '{name}' does not exist, not moving.");
+            return Ok(());
+        }
+        if move_files {
+            match position {
+                Some((i, n)) => self.progress(
+                    id,
+                    format!("Moving {name} from '{source}' to '{destination}' ({}/{n})", i + 1),
+                ),
+                None => self.progress(id, format!("Moving {name} from '{source}' to '{destination}'")),
+            }
+            if crate::mediafiles::path_equals(source, destination) {
+                self.progress(
+                    id,
+                    format!("{name} is already in the specified location '{destination}'."),
+                );
+                return Ok(());
+            }
+        }
+        let outcome: anyhow::Result<()> = if move_files {
+            let (src, dst) = (
+                std::path::PathBuf::from(source),
+                std::path::PathBuf::from(destination),
+            );
+            tokio::task::spawn_blocking(move || -> anyhow::Result<()> {
+                if let Some(parent) = dst.parent() {
+                    std::fs::create_dir_all(parent)?;
+                }
+                crate::mediafiles::transfer::move_folder(&src, &dst)?;
+                Ok(())
+            })
+            .await?
+        } else {
+            Ok(())
+        };
+        match outcome {
+            Ok(()) => {
+                if move_files {
+                    self.progress(id, format!("{name} moved successfully to {destination}"));
+                }
+                // `MediaFileService.HandleAsync(ArtistMovedEvent)`.
+                let (from, to) = (
+                    source.trim_end_matches('/').to_string(),
+                    destination.trim_end_matches('/').to_string(),
+                );
+                self.db
+                    .call(move |conn| {
+                        conn.execute(
+                            "UPDATE track_files SET path = ?2 || substr(path, length(?1) + 1)
+                              WHERE substr(path, 1, length(?1) + 1) = ?1 || '/'",
+                            rusqlite::params![from, to],
+                        )?;
+                        Ok(())
+                    })
+                    .await?;
+            }
+            Err(e) => {
+                tracing::error!(error = %e, "Unable to move artist from '{source}' to '{destination}'. Try moving files manually");
+                let source = source.to_string();
+                self.db
+                    .call(move |conn| {
+                        conn.execute(
+                            "UPDATE artists SET path = ?2 WHERE id = ?1",
+                            rusqlite::params![artist_id, source],
+                        )?;
+                        Ok(())
+                    })
+                    .await?;
+                self.emit(Event::MusicImport(Box::new(MusicImportEvent::ArtistUpdated {
+                    artist_id,
+                })));
+            }
+        }
+        Ok(())
+    }
+
+    /// `Execute(BulkMoveArtistCommand)`: each artist to the folder the
+    /// naming gives it under the root folder.
+    pub(super) async fn bulk_move_artists(
+        &self,
+        id: i64,
+        root: &str,
+        artists: &[(i64, String)],
+        move_files: bool,
+    ) -> anyhow::Result<()> {
+        self.progress(id, format!("Moving {} artist to '{root}'", artists.len()));
+        for (index, (artist_id, source)) in artists.iter().enumerate() {
+            let artist_id = *artist_id;
+            let folder = self
+                .db
+                .call(move |conn| {
+                    let a = crate::music::store::get_artist(conn, artist_id)?
+                        .ok_or_else(|| anyhow::anyhow!("Artist with ID {artist_id} does not exist"))?;
+                    let naming = crate::music::store::naming(conn)?;
+                    Ok(crate::music::naming::artist_folder(
+                        &a.metadata.name,
+                        a.metadata.genres.get(0).and_then(|g| g.as_str()),
+                        &a.metadata.foreign_artist_id,
+                        a.metadata.disambiguation.as_deref(),
+                        &naming,
+                    ))
+                })
+                .await?;
+            let destination = format!("{}/{folder}", root.trim_end_matches('/'));
+            self.move_artist(
+                id,
+                artist_id,
+                source,
+                &destination,
+                move_files,
+                Some((index, artists.len())),
+            )
+            .await?;
+        }
+        Ok(())
+    }
+
+    /// `ArtistScannedHandler`: an artist just added, scanned, gets the
+    /// monitoring its add asked for, its search when asked, and loses its
+    /// add options.
+    pub(super) async fn after_artist_scanned(&self, artist_ids: &[i64]) -> anyhow::Result<()> {
+        for &artist_id in artist_ids {
+            let now = self.now();
+            let search = self
+                .db
+                .call(move |conn| crate::music::manage::apply_add_options(conn, artist_id, now))
+                .await?;
+            let Some(search) = search else { continue };
+            self.emit(Event::MusicImport(Box::new(MusicImportEvent::ArtistUpdated {
+                artist_id,
+            })));
+            if search {
+                self.queue
+                    .push(
+                        CommandBody::MissingAlbumSearch {
+                            artist_id: Some(artist_id),
+                        },
+                        CommandPriority::Normal,
+                        CommandTrigger::Unspecified,
+                        self.now(),
+                    )
+                    .await?;
+            }
+        }
+        Ok(())
+    }
+}

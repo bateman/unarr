@@ -95,6 +95,22 @@ pub enum MusicImportEvent {
         artist_id: i64,
         previous_path: String,
     },
+    /// `ArtistUpdatedEvent` (a refresh, an edit, a move).
+    ArtistUpdated {
+        artist_id: i64,
+    },
+    /// `AlbumUpdatedEvent`.
+    AlbumUpdated {
+        album_id: i64,
+    },
+    /// `AlbumDeletedEvent`.
+    AlbumDeleted {
+        album_id: i64,
+    },
+    /// `ArtistsDeletedEvent`, one artist.
+    ArtistDeleted {
+        artist_id: i64,
+    },
     /// `ArtistRenamedEvent`: the files of an artist renamed.
     ArtistRenamed {
         artist_id: i64,

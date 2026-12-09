@@ -168,7 +168,10 @@ pub async fn delay_profile(State(state): State<AppState>, Path(id): Path<i64>) -
     )?))
 }
 
-fn release_profile_resource(personality: unarr_core::Personality, r: &unarr_core::model::ReleaseProfile) -> Value {
+fn release_profile_resource(
+    personality: unarr_core::Personality,
+    r: &unarr_core::model::ReleaseProfile,
+) -> Value {
     let mut out = json!({
         "id": r.id,
         "name": r.name,

@@ -218,7 +218,10 @@ fn to_model(
         let text = |name: &str, default: &str| json!(lower_first(body[name].as_str().unwrap_or(default)));
         attributes.insert("enableAutomaticAdd".into(), flag("enableAutomaticAdd", false));
         attributes.insert("shouldMonitor".into(), text("shouldMonitor", "none"));
-        attributes.insert("shouldMonitorExisting".into(), flag("shouldMonitorExisting", false));
+        attributes.insert(
+            "shouldMonitorExisting".into(),
+            flag("shouldMonitorExisting", false),
+        );
         attributes.insert("shouldSearch".into(), flag("shouldSearch", false));
         attributes.insert(
             "rootFolderPath".into(),

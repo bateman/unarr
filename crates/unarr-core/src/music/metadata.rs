@@ -405,6 +405,60 @@ impl LidarrMetadata {
             })
     }
 
+    /// `GetArtistInfo`'s and `GetAlbumInfo`'s request: `{route}/{id}`,
+    /// the server's JSON with its keys lowered. `Ok(None)` when the server
+    /// does not know the id (404), the original's `*NotFoundException`.
+    pub async fn entity(&self, route: &str, id: &str) -> Result<Option<Value>, MetadataError> {
+        let url = self.upstreams.url(&format!("{}{route}/{id}", self.base));
+        let (status, body) = self.send(self.client.get(url)).await?;
+        match status.as_u16() {
+            200..=299 => Ok(Some(lower_keys(body))),
+            404 => Ok(None),
+            400 => Err(MetadataError::Unavailable(format!("BadRequest: {id}"))),
+            503 => Err(MetadataError::Unavailable(
+                "Unable to communicate with LidarrAPI. Service temporarily unavailable (503).".into(),
+            )),
+            s => Err(MetadataError::Unavailable(format!("HTTP {s}"))),
+        }
+    }
+
+    /// `search?type={kind}&query={term}` (with `artist` and `includeTracks`
+    /// for albums): the server's list, keys lowered.
+    pub async fn search(
+        &self,
+        kind: &str,
+        term: &str,
+        artist: Option<&str>,
+    ) -> Result<Vec<Value>, MetadataError> {
+        let url = self.upstreams.url(&format!("{}search", self.base));
+        let mut query = vec![
+            ("type", kind.to_string()),
+            ("query", term.to_lowercase().trim().to_string()),
+        ];
+        if let Some(artist) = artist {
+            query.push(("artist", artist.to_lowercase().trim().to_string()));
+            query.push(("includeTracks", "1".to_string()));
+        }
+        let what = format!("Search for '{term}'");
+        let (status, body) = self.send(self.client.get(url).query(&query)).await?;
+        if status.as_u16() == 503 {
+            return Err(MetadataError::Unavailable(format!(
+                "{what} failed. LidarrAPI Temporarily Unavailable (503)"
+            )));
+        }
+        if !status.is_success() {
+            return Err(MetadataError::Unavailable(format!(
+                "{what} failed. Unable to communicate with LidarrAPI. HTTP {status}"
+            )));
+        }
+        match lower_keys(body) {
+            Value::Array(items) => Ok(items),
+            _ => Err(MetadataError::Unavailable(format!(
+                "{what} failed. Invalid response received from LidarrAPI."
+            ))),
+        }
+    }
+
     /// `SearchForNewAlbum(title, artist)`'s request (not the `mbid:` form,
     /// which is [`LidarrMetadata::album`]).
     pub async fn search_albums(

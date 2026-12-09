@@ -506,7 +506,11 @@ pub fn artist_folder(
         h.value("{Artist Disambiguation}", d.to_string());
     }
     let mut components = Vec::new();
-    for part in naming.artist_folder_format.split(['\\', '/']).filter(|p| !p.is_empty()) {
+    for part in naming
+        .artist_folder_format
+        .split(['\\', '/'])
+        .filter(|p| !p.is_empty())
+    {
         let mut component = replace_tokens_by(part, &h, &clean, false);
         component = cleanup_re()
             .replace_all(&component, |c: &fancy_regex::Captures<str>| {
@@ -515,7 +519,9 @@ pub fn artist_folder(
             .into_owned();
         component = component.trim_matches([' ', '.']).to_string();
         component = reserved_device_re()
-            .replace_all(&component, |c: &fancy_regex::Captures<str>| c[0].replace('.', "_"))
+            .replace_all(&component, |c: &fancy_regex::Captures<str>| {
+                c[0].replace('.', "_")
+            })
             .into_owned();
         component = component.replace("{ellipsis}", "...");
         if !component.trim().is_empty() {

@@ -14,6 +14,7 @@ pub mod config_writes;
 pub mod feed;
 pub mod import;
 pub mod library;
+pub mod library_writes;
 pub mod queue;
 pub mod release;
 pub mod resources;
@@ -152,7 +153,10 @@ pub fn api_router() -> Router<AppState> {
             get(shared_config::download_client).put(crate::routes::settings_writes::download_client),
         )
         .route("/config/indexer", get(config::indexer))
-        .route("/config/indexer/{id}", get(config::indexer).put(config_writes::indexer))
+        .route(
+            "/config/indexer/{id}",
+            get(config::indexer).put(config_writes::indexer),
+        )
         .route("/config/mediamanagement", get(config::media_management))
         .route(
             "/config/mediamanagement/{id}",
@@ -165,8 +169,14 @@ pub fn api_router() -> Router<AppState> {
         )
         .route("/config/naming", get(config::naming))
         .route("/config/naming/examples", get(config_writes::naming_examples))
-        .route("/config/naming/{id}", get(config::naming).put(config_writes::naming))
-        .route("/tag", get(shared_catalog::tags).post(crate::routes::settings_writes::tag_create))
+        .route(
+            "/config/naming/{id}",
+            get(config::naming).put(config_writes::naming),
+        )
+        .route(
+            "/tag",
+            get(shared_catalog::tags).post(crate::routes::settings_writes::tag_create),
+        )
         .route("/tag/detail", get(catalog::tag_details))
         .route("/tag/detail/{id}", get(catalog::tag_detail))
         .route(
@@ -235,7 +245,8 @@ pub fn api_router() -> Router<AppState> {
         )
         .route(
             "/releaseprofile",
-            get(shared_providers::release_profiles).post(crate::routes::settings_writes::release_profile_create),
+            get(shared_providers::release_profiles)
+                .post(crate::routes::settings_writes::release_profile_create),
         )
         .route(
             "/releaseprofile/{id}",
@@ -313,10 +324,36 @@ pub fn api_router() -> Router<AppState> {
             "/filesystem/mediafiles",
             get(crate::routes::series_writes::filesystem_media_files),
         )
-        .route("/artist", get(library::artists))
-        .route("/artist/{id}", get(library::artist))
-        .route("/album", get(library::albums))
-        .route("/album/{id}", get(library::album))
+        .route(
+            "/artist",
+            get(library::artists).post(library_writes::artist_create),
+        )
+        .route("/artist/lookup", get(library_writes::artist_lookup))
+        .route(
+            "/artist/editor",
+            put(library_writes::artist_editor).delete(library_writes::artist_editor_delete),
+        )
+        .route(
+            "/artist/{id}",
+            get(library::artist)
+                .put(library_writes::artist_update)
+                .delete(library_writes::artist_delete),
+        )
+        .route("/album", get(library::albums).post(library_writes::album_create))
+        .route("/album/lookup", get(library_writes::album_lookup))
+        .route("/album/monitor", put(library_writes::album_monitor))
+        .route(
+            "/album/{id}",
+            get(library::album)
+                .put(library_writes::album_update)
+                .delete(library_writes::album_delete),
+        )
+        // No `GET`: the original answers 404 for any other method.
+        .route(
+            "/albumstudio",
+            post(library_writes::album_studio).fallback(crate::routes::unknown_api_route),
+        )
+        .route("/search", get(library_writes::search))
         .route("/track", get(library::tracks))
         .route("/track/{id}", get(library::track))
         .route("/trackfile", get(library::track_files))
@@ -420,14 +457,18 @@ pub fn api_router() -> Router<AppState> {
         )
         .route("/importlist/schema", get(shared_providers::import_list_schema))
         .route("/importlist/test", post(crate::routes::importlist_writes::test))
-        .route("/importlist/testall", post(crate::routes::importlist_writes::test_all))
+        .route(
+            "/importlist/testall",
+            post(crate::routes::importlist_writes::test_all),
+        )
         .route(
             "/importlist/action/{name}",
             post(crate::routes::importlist_writes::action),
         )
         .route(
             "/importlist/bulk",
-            put(crate::routes::importlist_writes::bulk_update).delete(crate::routes::importlist_writes::bulk_delete),
+            put(crate::routes::importlist_writes::bulk_update)
+                .delete(crate::routes::importlist_writes::bulk_delete),
         )
         .route(
             "/importlist/{id}",

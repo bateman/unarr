@@ -58,12 +58,16 @@ fn new_item_monitor_id(name: &str) -> i64 {
 fn unusable_path(path: &str) -> Option<ApiError> {
     if path.trim().is_empty() {
         return Some(ApiError::ServerException {
-            message: "The string can't be left empty, null or consist of only whitespaces. (Parameter 'path')".into(),
+            message:
+                "The string can't be left empty, null or consist of only whitespaces. (Parameter 'path')"
+                    .into(),
             exception: "System.ArgumentException".into(),
         });
     }
     (!path.starts_with('/')).then(|| ApiError::ServerException {
-        message: format!("value [{path}]  is not a valid *nix path. paths must start with / (Parameter 'path')"),
+        message: format!(
+            "value [{path}]  is not a valid *nix path. paths must start with / (Parameter 'path')"
+        ),
         exception: "System.ArgumentException".into(),
     })
 }
@@ -71,7 +75,11 @@ fn unusable_path(path: &str) -> Option<ApiError> {
 /// `RootFolderController`'s rules, every failure: the path's (the first
 /// that fails), the name, the two profiles, then on a creation the path
 /// as a root folder already.
-async fn root_folder_failures(state: &AppState, body: &Value, creating: bool) -> ApiResult<Vec<ValidationFailure>> {
+async fn root_folder_failures(
+    state: &AppState,
+    body: &Value,
+    creating: bool,
+) -> ApiResult<Vec<ValidationFailure>> {
     let path = text(body, "path");
     if let Some(e) = unusable_path(&path) {
         return Err(e);
@@ -119,7 +127,10 @@ async fn root_folder_failures(state: &AppState, body: &Value, creating: bool) ->
         f.placeholders.push(("relationship".into(), json!(relationship)));
         failures.push(f);
     } else if !folder.is_dir() {
-        failures.push(with("PathExistsValidator", format!("Path '{path}' does not exist")));
+        failures.push(with(
+            "PathExistsValidator",
+            format!("Path '{path}' does not exist"),
+        ));
     } else if let Some((relationship, system)) = unarr_core::mediafiles::system_folder_of(&path) {
         let mut f = with(
             "SystemFolderValidator",
@@ -163,7 +174,11 @@ async fn root_folder_failures(state: &AppState, body: &Value, creating: bool) ->
             failures.push(rule(property, code, message, json!(id)));
         }
     }
-    if creating && roots.iter().any(|r| unarr_core::mediafiles::path_equals(&r.path, &path)) {
+    if creating
+        && roots
+            .iter()
+            .any(|r| unarr_core::mediafiles::path_equals(&r.path, &path))
+    {
         failures.push(with(
             "RootFolderValidator",
             format!("Path '{path}' is already configured as a root folder"),
@@ -192,7 +207,10 @@ fn root_folder_values(body: &Value) -> (String, i64, i64, i64, i64, String) {
 
 /// `POST /rootfolder`: the folder, then a scan of it (`RescanFolders`
 /// with no filter, artists added as found).
-pub async fn root_folder_create(State(state): State<AppState>, Json(body): Json<Value>) -> ApiResult<Response> {
+pub async fn root_folder_create(
+    State(state): State<AppState>,
+    Json(body): Json<Value>,
+) -> ApiResult<Response> {
     object(&body)?;
     check(root_folder_failures(&state, &body, true).await?)?;
     let path = text(&body, "path");
@@ -221,7 +239,12 @@ pub async fn root_folder_create(State(state): State<AppState>, Json(body): Json<
         };
         runtime
             .queue()
-            .push(body, CommandPriority::Normal, CommandTrigger::Unspecified, state.now())
+            .push(
+                body,
+                CommandPriority::Normal,
+                CommandTrigger::Unspecified,
+                state.now(),
+            )
             .await?;
     }
     state.check_health_after(unarr_core::health::CheckSet::RootFolders);
@@ -243,10 +266,16 @@ pub async fn root_folder_update(
     let path = text(&body, "path");
     let stored = state
         .db()
-        .call(move |conn| Ok(store::catalog::list_root_folders(conn)?.into_iter().find(|r| r.id == id)))
+        .call(move |conn| {
+            Ok(store::catalog::list_root_folders(conn)?
+                .into_iter()
+                .find(|r| r.id == id))
+        })
         .await?;
     let Some(stored) = stored else {
-        return Err(ApiError::ModelNotFound(format!("RootFolder with ID {id} does not exist")));
+        return Err(ApiError::ModelNotFound(format!(
+            "RootFolder with ID {id} does not exist"
+        )));
     };
     if stored.path != path {
         return Err(ApiError::BadRequest("Cannot edit root folder path".into()));
@@ -278,7 +307,9 @@ pub async fn root_folder_delete(State(state): State<AppState>, Path(id): Path<i6
         .call(move |conn| store::catalog::delete_row(conn, "root_folders", id))
         .await?;
     if !deleted {
-        return Err(ApiError::ModelNotFound(format!("RootFolder with ID {id} does not exist")));
+        return Err(ApiError::ModelNotFound(format!(
+            "RootFolder with ID {id} does not exist"
+        )));
     }
     state
         .hub()
@@ -310,7 +341,12 @@ fn metadata_profile_failures(body: &Value) -> Vec<ValidationFailure> {
     let mut failures = Vec::new();
     let name = text(body, "name");
     if name == "None" {
-        let mut f = rule("Name", "NotEqualValidator", "'None' is a reserved profile name", json!(name));
+        let mut f = rule(
+            "Name",
+            "NotEqualValidator",
+            "'None' is a reserved profile name",
+            json!(name),
+        );
         f.placeholders = vec![
             ("comparisonProperty".into(), json!("")),
             ("comparisonValue".into(), json!("None")),
@@ -365,7 +401,10 @@ fn metadata_profile_from(body: &Value, id: i64) -> music::MetadataProfile {
     }
 }
 
-pub async fn metadata_profile_create(State(state): State<AppState>, Json(body): Json<Value>) -> ApiResult<Response> {
+pub async fn metadata_profile_create(
+    State(state): State<AppState>,
+    Json(body): Json<Value>,
+) -> ApiResult<Response> {
     object(&body)?;
     check(metadata_profile_failures(&body))?;
     let profile = metadata_profile_from(&body, 0);
@@ -399,7 +438,9 @@ fn conflict(e: anyhow::Error) -> ApiError {
             "import_list_exclusions.foreign_id" => "ImportListExclusions.ForeignId".to_string(),
             other => other.to_string(),
         };
-        return crate::error::database_conflict(&format!("constraint failed\nUNIQUE constraint failed: {column}"));
+        return crate::error::database_conflict(&format!(
+            "constraint failed\nUNIQUE constraint failed: {column}"
+        ));
     }
     ApiError::Internal(e)
 }
@@ -424,7 +465,9 @@ pub async fn metadata_profile_update(
         .await
         .map_err(conflict)?;
     if !exists {
-        return Err(ApiError::ModelNotFound(format!("MetadataProfile with ID {id} does not exist")));
+        return Err(ApiError::ModelNotFound(format!(
+            "MetadataProfile with ID {id} does not exist"
+        )));
     }
     let Json(out) = catalog::metadata_profile_one(State(state.clone()), Path(id)).await?;
     Ok(accepted(out))
@@ -432,7 +475,10 @@ pub async fn metadata_profile_update(
 
 /// `MetadataProfileService.Delete`: not the "None" profile, nor one an
 /// artist, an import list or a root folder uses.
-pub async fn metadata_profile_delete(State(state): State<AppState>, Path(id): Path<i64>) -> ApiResult<Response> {
+pub async fn metadata_profile_delete(
+    State(state): State<AppState>,
+    Path(id): Path<i64>,
+) -> ApiResult<Response> {
     let outcome = state
         .db()
         .call(move |conn| {
@@ -457,7 +503,9 @@ pub async fn metadata_profile_delete(State(state): State<AppState>, Path(id): Pa
         .await?;
     match outcome {
         Ok(()) => Ok(StatusCode::OK.into_response()),
-        Err(None) => Err(ApiError::ModelNotFound(format!("MetadataProfile with ID {id} does not exist"))),
+        Err(None) => Err(ApiError::ModelNotFound(format!(
+            "MetadataProfile with ID {id} does not exist"
+        ))),
         Err(Some(name)) => Err(ApiError::ClientException {
             message: format!("Metadata profile [{name}] is in use."),
             exception: "NzbDrone.Core.Profiles.Metadata.MetadataProfileInUseException".into(),
@@ -467,7 +515,11 @@ pub async fn metadata_profile_delete(State(state): State<AppState>, Path(id): Pa
 
 // --- import list exclusions
 
-async fn exclusion_failures(state: &AppState, body: &Value, own_id: i64) -> ApiResult<Vec<ValidationFailure>> {
+async fn exclusion_failures(
+    state: &AppState,
+    body: &Value,
+    own_id: i64,
+) -> ApiResult<Vec<ValidationFailure>> {
     let mut failures = Vec::new();
     let foreign = text(body, "foreignId");
     if foreign.trim().is_empty() {
@@ -548,14 +600,23 @@ pub async fn exclusion_delete(State(state): State<AppState>, Path(id): Path<i64>
 // --- delay profiles
 
 /// `DelayProfileController`'s rules.
-async fn delay_profile_failures(state: &AppState, body: &Value, id: i64) -> ApiResult<Vec<ValidationFailure>> {
+async fn delay_profile_failures(
+    state: &AppState,
+    body: &Value,
+    id: i64,
+) -> ApiResult<Vec<ValidationFailure>> {
     let mut failures = Vec::new();
     let tags = ints(body, "tags");
     if id != 1 && tags.is_empty() {
         failures.push(ValidationFailure::not_empty("Tags", json!(tags)));
     }
     if id == 1 && !tags.is_empty() {
-        failures.push(rule("Tags", "EmptyCollectionValidator", "'Tags' must be empty.", json!(tags)));
+        failures.push(rule(
+            "Tags",
+            "EmptyCollectionValidator",
+            "'Tags' must be empty.",
+            json!(tags),
+        ));
     }
     let wanted = tags.clone();
     let taken = state
@@ -643,7 +704,10 @@ fn write_delay_profile(conn: &rusqlite::Connection, id: i64, order: i64, body: &
 }
 
 /// `DelayProfileService.Add`: the new profile's order is the count.
-pub async fn delay_profile_create(State(state): State<AppState>, Json(body): Json<Value>) -> ApiResult<Response> {
+pub async fn delay_profile_create(
+    State(state): State<AppState>,
+    Json(body): Json<Value>,
+) -> ApiResult<Response> {
     object(&body)?;
     check(delay_profile_failures(&state, &body, 0).await?)?;
     let b = body.clone();
@@ -687,7 +751,9 @@ pub async fn delay_profile_update(
         })
         .await?;
     if !found {
-        return Err(ApiError::ModelNotFound(format!("DelayProfile with ID {id} does not exist")));
+        return Err(ApiError::ModelNotFound(format!(
+            "DelayProfile with ID {id} does not exist"
+        )));
     }
     let Json(out) = catalog::delay_profile(State(state.clone()), Path(id)).await?;
     Ok(accepted(out))
@@ -701,7 +767,10 @@ fn orders(conn: &rusqlite::Connection) -> anyhow::Result<Vec<(i64, i64)>> {
 
 fn set_orders(conn: &rusqlite::Connection, all: &[(i64, i64)]) -> anyhow::Result<()> {
     for (id, order) in all {
-        conn.execute("UPDATE delay_profiles SET sort_order = ?2 WHERE id = ?1", [id, order])?;
+        conn.execute(
+            "UPDATE delay_profiles SET sort_order = ?2 WHERE id = ?1",
+            [id, order],
+        )?;
     }
     Ok(())
 }
@@ -710,7 +779,9 @@ fn set_orders(conn: &rusqlite::Connection, all: &[(i64, i64)]) -> anyhow::Result
 /// numbered again.
 pub async fn delay_profile_delete(State(state): State<AppState>, Path(id): Path<i64>) -> ApiResult<Response> {
     if id == 1 {
-        return Err(ApiError::MethodNotAllowed("Cannot delete global delay profile".into()));
+        return Err(ApiError::MethodNotAllowed(
+            "Cannot delete global delay profile".into(),
+        ));
     }
     state
         .db()

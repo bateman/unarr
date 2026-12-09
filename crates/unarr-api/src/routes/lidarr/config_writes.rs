@@ -237,7 +237,8 @@ fn naming_failures(body: &Value) -> Vec<ValidationFailure> {
             failures.push(ValidationFailure::not_empty(property, json!(format)));
         }
         failures.extend(illegal_characters(property, &format));
-        let valid = (matches(&TRACK_TITLE, &format) && matches(&TRACK, &format)) || matches(&ORIGINAL_TOKEN, &format);
+        let valid =
+            (matches(&TRACK_TITLE, &format) && matches(&TRACK, &format)) || matches(&ORIGINAL_TOKEN, &format);
         if !valid {
             failures.push(rule(
                 property,
@@ -374,7 +375,10 @@ pub async fn naming_examples(
 }
 
 /// `PUT /config/metadataprovider/{id}`.
-pub async fn metadata_provider(State(state): State<AppState>, Json(body): Json<Value>) -> ApiResult<Response> {
+pub async fn metadata_provider(
+    State(state): State<AppState>,
+    Json(body): Json<Value>,
+) -> ApiResult<Response> {
     object(&body)?;
     let source = text(&body, "metadataSource");
     if !source.trim().is_empty() {
