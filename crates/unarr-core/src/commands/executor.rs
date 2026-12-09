@@ -1609,6 +1609,35 @@ impl Runtime {
             }
             // Decision 7 of phase 6: the lists are kept, never read.
             CommandBody::ImportListSync { .. } => return Ok(()),
+            CommandBody::Backup { kind } => {
+                let context = self.backup.read().recover().clone();
+                let Some(context) = context else {
+                    tracing::debug!("no app data directory set, nothing to back up");
+                    return Ok(());
+                };
+                progress("Starting Backup".into());
+                let path = crate::backup::create(&self.db, &context, *kind, now).await?;
+                tracing::debug!(path = %path.display(), "backup written");
+                progress("Backup zip created".into());
+                return Ok(());
+            }
+            CommandBody::CleanUpRecycleBin => {
+                let config = self
+                    .db
+                    .call(|conn| crate::store::config::MediaManagementConfig::load(conn))
+                    .await?;
+                tokio::task::spawn_blocking(move || {
+                    crate::mediafiles::transfer::clean_up_recycle_bin(&config, now)
+                })
+                .await?;
+                return Ok(());
+            }
+            CommandBody::Housekeeping => {
+                self.db
+                    .call(move |conn| Ok(crate::music::housekeeping::run(conn, now)))
+                    .await?;
+                return Ok(());
+            }
             CommandBody::ClearBlocklist
             | CommandBody::ClearLog
             | CommandBody::DeleteLogFiles

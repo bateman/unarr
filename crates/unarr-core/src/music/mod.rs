@@ -8,6 +8,7 @@ pub mod decision;
 pub mod defaults;
 pub mod downloads;
 pub mod fingerprint;
+pub mod housekeeping;
 pub mod identification;
 pub mod import;
 pub mod manage;

@@ -914,6 +914,9 @@ impl CommandBody {
                     | CommandBody::MoveArtist { .. }
                     | CommandBody::BulkMoveArtist { .. }
                     | CommandBody::ImportListSync { .. }
+                    | CommandBody::Backup { .. }
+                    | CommandBody::CleanUpRecycleBin
+                    | CommandBody::Housekeeping
                     | CommandBody::ClearBlocklist
                     | CommandBody::ClearLog
                     | CommandBody::DeleteLogFiles

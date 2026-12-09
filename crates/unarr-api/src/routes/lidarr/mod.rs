@@ -122,6 +122,11 @@ pub fn api_router() -> Router<AppState> {
         .route("/system/backup", get(backup::list))
         .route("/system/backup/{id}", delete(backup::delete))
         .route(
+            "/system/backup/restore/upload",
+            post(backup::restore_upload).layer(axum::extract::DefaultBodyLimit::max(backup::UPLOAD_LIMIT)),
+        )
+        .route("/system/backup/restore/{id}", post(backup::restore))
+        .route(
             "/command",
             get(crate::routes::command::list).post(crate::routes::command::start),
         )
