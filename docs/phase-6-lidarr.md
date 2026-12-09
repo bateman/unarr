@@ -1231,7 +1231,9 @@ What it does, as the original:
   an audio one, and paths with no extension that are no folder are
   ignored; so is what Lidarr reported changing itself
   (`ReportFileSystemChangeBeginning`), with the folders above it and the
-  folder it is in. Unarr reports where the original does: the import's
+  folder it is in. The paths reported are kept only while a root
+  folder's watcher is alive, so that none piles up once watching
+  stopped or failed. Unarr reports where the original does: the import's
   and the rename's folders and files (`TrackFileMovingService`), each
   file before its tags are written (`AudioTagService`), and both folders
   of an artist moved (`MoveArtistService`). The paths are compared as
@@ -1248,7 +1250,11 @@ What it does, as the original:
   command.
 - **Errors**: an inotify queue overflow is a warning (`The file system
   watcher experienced an internal buffer overflow for: <root>`) and
-  queues the scan of that root folder. A root folder that cannot be
+  queues the scan of that root folder. Two differences, on purpose: the
+  root folder is scanned even when Lidarr reported a change under it in
+  the same window (the original's ignore rules then drop it, and the
+  changes lost go unscanned), and the tree is walked again for watches,
+  so that a folder whose creation was lost is watched. A root folder that cannot be
   watched is `Error watching path: <root>`; a subfolder whose watch
   cannot be added (`max_user_watches` reached: `The configured user limit
   (N) on the number of inotify watches has been reached, ...`, as .NET
@@ -1266,7 +1272,8 @@ no CPU and no wake-up. Each watch costs the kernel about 1 KB.
 
 Tests: unit tests of the path cleaning, the ignore rules, the mapping to
 root folders and the debounce (paused clock), and of the watcher on a
-temporary folder (`music::watch`); `tests/lidarr_watch.rs` runs the
+temporary folder (`music::watch`): folders made, moved and filled after
+the start, an overflow; `tests/lidarr_watch.rs` runs the
 fixture with a temporary root folder: a manual import by Unarr queues no
 scan, a file removed and a file added from outside each queue one
 `RescanFolders` of the root folder, with the hub messages above and no

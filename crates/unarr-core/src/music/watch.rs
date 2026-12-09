@@ -74,9 +74,10 @@ pub fn should_ignore_change(clean_path: &str, ignored: &[String], is_dir: &dyn F
     }
     // The original compares the strings, without the disk: a parent of a
     // path reported, or the folder of one, is ignored with it.
-    ignored.iter().any(|i| {
-        i == &cleaned || i.starts_with(&format!("{cleaned}/")) || directory_name(i) == Some(cleaned.as_str())
-    })
+    let below = format!("{cleaned}/");
+    ignored
+        .iter()
+        .any(|i| i == &cleaned || i.starts_with(&below) || directory_name(i) == Some(cleaned.as_str()))
 }
 
 /// `ScanPending`'s choice: the root folders of the changes not ignored,
@@ -103,15 +104,18 @@ pub fn folders_to_scan(
 
 /// `ReportFileSystemChangeBeginning`: what the import, the rename, the
 /// tag writing and the artist moves call before they touch the library.
-/// Held by them and by the watcher; a reporter not tied to a watcher, or
-/// tied to one that watches nothing, keeps nothing.
+/// Held by them and by the watcher. The paths are kept only while at
+/// least one root folder's watcher is alive (starting or watching): with
+/// none, nothing would ever take them, so a reporter not tied to a
+/// watcher, or whose watchers all ended (the setting off, a watch that
+/// failed, a panic), keeps nothing.
 #[derive(Clone, Default)]
 pub struct ChangeReporter(Arc<ReporterInner>);
 
 #[derive(Default)]
 struct ReporterInner {
-    /// Whether the setting is on: the paths are kept only then.
-    active: AtomicBool,
+    /// The root folders' watchers alive.
+    live: std::sync::atomic::AtomicUsize,
     /// `_tempIgnoredPaths`.
     paths: Mutex<HashMap<String, u32>>,
 }
@@ -119,17 +123,19 @@ struct ReporterInner {
 impl std::fmt::Debug for ChangeReporter {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("ChangeReporter")
-            .field("active", &self.0.active.load(Ordering::Relaxed))
+            .field("live", &self.0.live.load(Ordering::Relaxed))
             .finish()
     }
 }
 
 impl ChangeReporter {
     pub fn report<S: AsRef<str>>(&self, paths: &[S]) {
-        if !self.0.active.load(Ordering::SeqCst) {
+        // Under the lock, so that a path cannot land after the last
+        // watcher cleared them.
+        let mut kept = self.0.paths.lock().recover();
+        if self.0.live.load(Ordering::SeqCst) == 0 {
             return;
         }
-        let mut kept = self.0.paths.lock().recover();
         for path in paths.iter().map(AsRef::as_ref).filter(|p| !p.trim().is_empty()) {
             tracing::trace!(target: LOGGER, "reporting start of change to {path}");
             *kept.entry(clean_file_path_basic(path)).or_insert(0) += 1;
@@ -143,10 +149,16 @@ impl ChangeReporter {
             .collect()
     }
 
-    fn set_active(&self, on: bool) {
-        self.0.active.store(on, Ordering::SeqCst);
-        if !on {
-            self.0.paths.lock().recover().clear();
+    /// A root folder's watcher started.
+    fn watcher_started(&self) {
+        self.0.live.fetch_add(1, Ordering::SeqCst);
+    }
+
+    /// A root folder's watcher ended; with the last one, the paths go.
+    fn watcher_ended(&self) {
+        let mut kept = self.0.paths.lock().recover();
+        if self.0.live.fetch_sub(1, Ordering::SeqCst) == 1 {
+            kept.clear();
         }
     }
 }
@@ -213,10 +225,13 @@ struct Ended {
 
 impl Drop for Ended {
     fn drop(&mut self) {
-        let mut watchers = self.service.watchers.lock().recover();
-        if watchers.get(&self.root).is_some_and(|w| w.id == self.id) {
-            watchers.remove(&self.root);
+        {
+            let mut watchers = self.service.watchers.lock().recover();
+            if watchers.get(&self.root).is_some_and(|w| w.id == self.id) {
+                watchers.remove(&self.root);
+            }
         }
+        self.service.reporter.watcher_ended();
     }
 }
 
@@ -235,6 +250,9 @@ pub struct RootFolderWatcher {
     next_watch: std::sync::atomic::AtomicU64,
     /// `_changedPaths`: each path with the root folder it fell in.
     changed: Mutex<HashMap<String, String>>,
+    /// Root folders whose events overflowed since the last scan: scanned
+    /// whatever was reported meanwhile.
+    overflowed: Mutex<Vec<String>>,
     debounce: Debouncer,
     /// How many scans the changes queued.
     scans: std::sync::atomic::AtomicUsize,
@@ -252,6 +270,7 @@ impl RootFolderWatcher {
             watchers: Mutex::new(HashMap::new()),
             next_watch: std::sync::atomic::AtomicU64::new(1),
             changed: Mutex::new(HashMap::new()),
+            overflowed: Mutex::new(Vec::new()),
             debounce: Debouncer::new(DEBOUNCE),
             scans: std::sync::atomic::AtomicUsize::new(0),
             me: me.clone(),
@@ -332,7 +351,6 @@ impl RootFolderWatcher {
 
     fn set_watch(&self, on: bool) {
         self.watch_for_changes.store(on, Ordering::SeqCst);
-        self.reporter.set_active(on);
     }
 
     /// `Handle(ConfigSavedEvent)`: started or stopped when the setting
@@ -378,14 +396,17 @@ impl RootFolderWatcher {
         let id = self.next_watch.fetch_add(1, Ordering::SeqCst);
         let root = path.to_string();
         // The task removes its own entry however it ends (a panic or an
-        // abort included); it takes the lock after this insert, and leaves
-        // a later watcher of the same folder alone.
+        // abort included, even before it first ran: the guard is moved in,
+        // and dropped with the future); it takes the lock after this
+        // insert, and leaves a later watcher of the same folder alone.
+        self.reporter.watcher_started();
+        let ended = Ended {
+            service: me.clone(),
+            root: root.clone(),
+            id,
+        };
         let task = crate::panics::spawn_logged("root folder watcher", async move {
-            let _ended = Ended {
-                service: me.clone(),
-                root: root.clone(),
-                id,
-            };
+            let _ended = ended;
             me.clone().watch(root, id).await;
         });
         watchers.insert(
@@ -426,7 +447,10 @@ impl RootFolderWatcher {
         self.debounce.execute();
     }
 
-    /// `Watcher_Error` with an `InternalBufferOverflowException`.
+    /// `Watcher_Error` with an `InternalBufferOverflowException`. Unlike
+    /// the original, whose root folder entry the paths Lidarr reported
+    /// meanwhile can hide, the root folder is scanned whatever was
+    /// reported: the changes lost are not known.
     fn overflowed(&self, root: &str) {
         tracing::warn!(
             target: LOGGER,
@@ -434,7 +458,13 @@ impl RootFolderWatcher {
             exception_type = "System.IO.InternalBufferOverflowException",
             "The file system watcher experienced an internal buffer overflow for: {root}"
         );
-        self.changed(root.to_string(), root);
+        {
+            let mut overflowed = self.overflowed.lock().recover();
+            if !overflowed.iter().any(|r| r == root) {
+                overflowed.push(root.to_string());
+            }
+        }
+        self.debounce.execute();
     }
 
     /// `ScanPending`.
@@ -444,7 +474,12 @@ impl RootFolderWatcher {
             .collect();
         let ignored = self.reporter.take();
         let is_dir = |p: &str| std::path::Path::new(p).is_dir();
-        let folders = folders_to_scan(&changes, &ignored, &is_dir);
+        let mut folders = folders_to_scan(&changes, &ignored, &is_dir);
+        for root in std::mem::take(&mut *self.overflowed.lock().recover()) {
+            if !folders.contains(&root) {
+                folders.push(root);
+            }
+        }
         if folders.is_empty() {
             return;
         }
@@ -670,9 +705,11 @@ mod linux {
                 Ok(Ok(events)) => events,
             };
             let mut new_dirs = Vec::new();
+            let mut overflowed = false;
             for event in events {
                 if event.mask.contains(EventMask::Q_OVERFLOW) {
                     service.overflowed(&root);
+                    overflowed = true;
                     continue;
                 }
                 let wd = event.wd.get_watch_descriptor_id();
@@ -696,11 +733,34 @@ mod linux {
                 }
                 service.changed(full.to_string_lossy().into_owned(), &root);
             }
-            for dir in new_dirs {
-                if let Err((e, path)) = tree.add(&dir, false) {
+            if new_dirs.is_empty() && !overflowed {
+                continue;
+            }
+            // New folders get their watches off the runtime's threads: a
+            // folder moved in can be a whole artist. After an overflow the
+            // whole tree is walked again, for the folders whose creation
+            // was lost (a folder already watched keeps its descriptor).
+            if overflowed {
+                new_dirs = vec![PathBuf::from(&root)];
+            }
+            let added = tokio::task::spawn_blocking(move || {
+                let mut failed = None;
+                for dir in new_dirs {
+                    if let Err(e) = tree.add(&dir, false) {
+                        failed = Some(e);
+                        break;
+                    }
+                }
+                (tree, failed)
+            })
+            .await;
+            match added {
+                Ok((back, None)) => tree = back,
+                Ok((_, Some((e, path)))) => {
                     report_error(&root, &e, &path, false);
                     return;
                 }
+                Err(_) => return,
             }
         }
     }

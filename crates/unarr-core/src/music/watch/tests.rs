@@ -98,17 +98,27 @@ fn the_changes_map_to_their_root_folders_once_each() {
 }
 
 #[test]
-fn a_reporter_keeps_paths_only_while_watching_is_on() {
+fn a_reporter_keeps_paths_only_while_a_watcher_is_alive() {
     let reporter = ChangeReporter::default();
     reporter.report(&["/music/A/01.flac"]);
-    assert!(reporter.take().is_empty());
-    reporter.set_active(true);
+    assert!(reporter.take().is_empty(), "no watcher: nothing kept");
+    reporter.watcher_started();
+    reporter.watcher_started();
     reporter.report(&["/music/A/01.flac/", "", "  ", "/music/A/01.flac"]);
     assert_eq!(reporter.take(), vec!["/music/A/01.flac".to_string()]);
     assert!(reporter.take().is_empty(), "taken once");
     reporter.report(&["/music/A"]);
-    reporter.set_active(false);
-    assert!(reporter.take().is_empty(), "forgotten when turned off");
+    reporter.watcher_ended();
+    assert_eq!(
+        reporter.take(),
+        vec!["/music/A".to_string()],
+        "one watcher still alive"
+    );
+    reporter.report(&["/music/B"]);
+    reporter.watcher_ended();
+    assert!(reporter.take().is_empty(), "forgotten with the last watcher");
+    reporter.report(&["/music/C"]);
+    assert!(reporter.take().is_empty());
 }
 
 #[tokio::test(start_paused = true)]
@@ -301,6 +311,59 @@ async fn a_root_folder_that_cannot_be_watched_is_logged_and_left() {
     })
     .await;
     assert!(watcher.watching().is_empty());
+    // The setting is on but nothing watches: what Lidarr reports is not
+    // kept, since no scan would ever take it.
+    watcher.reporter().report(&["/music/A/01.flac"]);
+    assert!(watcher.reporter.take().is_empty());
+}
+
+#[cfg(target_os = "linux")]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn folders_made_moved_and_filled_after_the_start_are_watched() {
+    let tmp = std::env::temp_dir().join(format!("unarr-watch-{}-tree", std::process::id()));
+    let _ = std::fs::remove_dir_all(&tmp);
+    std::fs::create_dir_all(tmp.join("A")).unwrap();
+    let (watcher, _queue) = watcher_on(&tmp, true).await;
+    watcher.application_started().await;
+    let root = tmp.to_string_lossy().into_owned();
+    until("the watches", || watcher.watching() == vec![root.clone()]).await;
+    // Each step waits for its scan, so that the watches the step before
+    // added are in place.
+    std::fs::create_dir_all(tmp.join("A/New/CD1")).unwrap();
+    until("a new folder and its disc folder", || watcher.scans_queued() == 1).await;
+    std::fs::write(tmp.join("A/New/CD1/x.flac"), b"fLaC").unwrap();
+    until("a file in the new disc folder", || watcher.scans_queued() == 2).await;
+    std::fs::rename(tmp.join("A/New"), tmp.join("A/Renamed")).unwrap();
+    until("the folder renamed", || watcher.scans_queued() == 3).await;
+    std::fs::write(tmp.join("A/Renamed/CD1/y.flac"), b"fLaC").unwrap();
+    until("a file in the renamed folder", || watcher.scans_queued() == 4).await;
+    let _ = std::fs::remove_dir_all(&tmp);
+}
+
+#[cfg(target_os = "linux")]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn an_overflow_scans_its_root_folder_whatever_was_reported() {
+    let tmp = std::env::temp_dir().join(format!("unarr-watch-{}-overflow", std::process::id()));
+    let _ = std::fs::remove_dir_all(&tmp);
+    std::fs::create_dir_all(tmp.join("A")).unwrap();
+    let (watcher, queue) = watcher_on(&tmp, true).await;
+    watcher.application_started().await;
+    let root = tmp.to_string_lossy().into_owned();
+    until("the watches", || watcher.watching() == vec![root.clone()]).await;
+    // Lidarr reported a change under the root folder in the same window,
+    // which hides the root folder's own entry from the ignore rules.
+    watcher
+        .reporter()
+        .report(&[tmp.join("A/01.flac").to_string_lossy().as_ref()]);
+    watcher.overflowed(&root);
+    until("the scan", || watcher.scans_queued() == 1).await;
+    match &rescans(&queue)[..] {
+        [CommandBody::RescanFolders { folders, .. }] => {
+            assert_eq!(folders.as_deref(), Some(&[root][..]))
+        }
+        other => panic!("{other:?}"),
+    }
+    let _ = std::fs::remove_dir_all(&tmp);
 }
 
 #[cfg(target_os = "linux")]

@@ -57,7 +57,7 @@ cbc = { version = "0.1", features = ["alloc"] }
 # .NET's `FileSystemWatcher` uses on Linux. `notify` is CC0-1.0, which
 # deny.toml does not allow; this crate is ISC.
 [target.'cfg(target_os = "linux")'.dependencies]
-inotify = { version = "0.11", default-features = false, features = ["stream"] }
+inotify = { version = "0.11", default-features = false }
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros", "test-util"] }
