@@ -18,7 +18,10 @@ fn target(kind: FileDateType, movie: &Movie) -> Option<DateTime<Utc>> {
         FileDateType::Release => movie.metadata.physical_release.or(movie.metadata.digital_release),
         FileDateType::Cinemas => movie.metadata.in_cinemas,
         // The air dates are Sonarr's values of the setting.
-        FileDateType::None | FileDateType::LocalAirDate | FileDateType::UtcAirDate => None,
+        FileDateType::None
+        | FileDateType::LocalAirDate
+        | FileDateType::UtcAirDate
+        | FileDateType::AlbumReleaseDate => None,
     }
 }
 

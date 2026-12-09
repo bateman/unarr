@@ -451,6 +451,17 @@ both sides paced by its rate limit. A single run, not repeated.
 Lidarr's `/queue` at work (milestone 6b, the section "Lidarr at work"
 below): 5 ms against 4 on the fixture, six items, a single run by hand.
 
+Lidarr's requests while `Housekeeping` runs on a library of the
+maintainer's size (milestone 6d, the section "Lidarr's homelab clients
+and housekeeping" below): the slowest waits 0.09 to 0.16 s, against 0.008
+to 0.12 for the original, whose pool of connections reads on while its
+housekeepers delete; Unarr's single database thread runs them in turn.
+Its `VACUUM`, up to 0.9 s of waiting before, no longer holds the
+reads. A write still waits for it, as on the original (up to 1.04 s
+against 1.33 on the whole backup), and Unarr's reads queued behind that
+write wait with it (up to 0.79 s; the original's go on). Three runs by
+hand on each library.
+
 On the real library, in the `6d6c2d3` run (#87, the decisions of a
 Sonarr batch sharing their series and episodes), no route is slower than
 the original's, at p50 or at the maximum. Radarr's `/movie`, slower in
@@ -1032,6 +1043,91 @@ replay, whose 100 s are mostly its pauses. Memory from
 Not measured: a run repeated, a library larger than the fixture, the
 settings writes (`golden-settings`), each of which is a single request.
 
+### Lidarr's homelab clients and housekeeping (milestone 6d, second half)
+
+Measured by hand on 2026-12-09 in the cloud session: the original
+3.1.6.5079 by `scripts/lidarr-fixture.sh shell`, then Unarr's release
+build at `9824802` (`lidarr/phase-6d-homelab`) with
+`--personalities lidarr`, `UNARR_METADATA_UPSTREAM` and the original's own
+`fpcalc`, each on the fixture in the tree with `scripts/mock-servarr.py`
+on 18989 and `/music` and `/downloads` emptied. On each side the process
+idled two minutes, then the requests of `golden-clients` were replayed
+(`scripts/record-golden.py`): what Unpackerr, its import hook,
+`check-downloads` and Cleanuparr ask, a grab and its import refused then
+imported by hand, a stalled download removed and searched again, `parse`,
+Mark as failed, the track file editor. Both answered every request with
+the same status (re-run after the hook's requests were put in its own
+order). CPU is the process's user and system time over the
+replay, whose 67 s are mostly its pauses. Memory from
+`/proc/<pid>/smaps_rollup`, in MiB:
+
+| | Lidarr 3.1.6 | Unarr |
+|---|--:|--:|
+| Idle, after two minutes: RSS / anonymous | 256 / 120 | 39 / 15 |
+| After the replay: RSS / anonymous | 435 / 272 | 82 / 51 |
+| CPU over the replay, s | 6.71 | 0.30 |
+
+| Command, seconds as the command reports them | Lidarr 3.1.6 | Unarr |
+|---|--:|--:|
+| `RefreshMonitoredDownloads`, the untagged clips refused | 0.032 | 0.004 |
+| `ManualImport` of the hook, four files imported | 0.176 | 0.009 |
+| `AlbumSearch` of Cleanuparr, the fixture's indexers unreachable | 0.358 | 0.210 |
+
+Housekeeping on a library of the maintainer's size: the Lidarr fixture
+grown 80 times (`scripts/scale-fixture.py --app lidarr --factor 80`: 720
+artists, 2,880 albums, 255,920 tracks, 24,880 files, 50,000 history rows;
+210 MB for the original, 190 MB once Unarr imported it, against the
+backup's 284 MB and 251,915 tracks). A `Housekeeping` command posted, and
+`GET /api/v1/tag` asked every 50 ms while it ran; the slowest of those
+answers is what a request waits behind the command:
+
+| Grown fixture (255,920 tracks) | Lidarr 3.1.6 | Unarr before | Unarr after |
+|---|--:|--:|--:|
+| `Housekeeping`, s | 1.12 | 0.89 | 0.96 to 1.08 |
+| The slowest request meanwhile, s | 0.009 | 0.865 | 0.094 to 0.152 |
+
+The maintainer's whole backup, anonymised (`.cache/lidarr/full`, 251,915
+tracks; 295 MB for the original, 276 MB once Unarr imported it), three
+runs each, after the fix; Unarr's `VACUUM` alone on it, what every request
+waited behind before, takes 0.87 to 0.92 s:
+
+| Whole backup | Lidarr 3.1.6 | Unarr after |
+|---|--:|--:|
+| `Housekeeping`, s | 1.22 to 1.36 | 1.22 to 1.28 |
+| The slowest request meanwhile, s | 0.008 to 0.120 | 0.129 to 0.162 |
+
+The same, with writes in the mix: besides the `GET /api/v1/tag` every
+50 ms, a tag created and deleted every 50 ms (`POST` then `DELETE
+/api/v1/tag`); three runs of the original, five of Unarr over two starts:
+
+| Whole backup, reads and writes | Lidarr 3.1.6 | Unarr after |
+|---|--:|--:|
+| `Housekeeping`, s | 1.13 to 1.37 | 0.99 to 1.15 |
+| The slowest write meanwhile, s | 1.23 to 1.33 | 0.64 to 1.04 |
+| The slowest read meanwhile, s | 0.004 to 0.134 | 0.58 to 0.79 |
+
+A write waits for the `VACUUM` on both, which holds SQLite's write lock
+for its whole run: on the original, for the whole housekeeping. Unarr's
+waits on its database thread (the busy timeout is 60 s, as long as a
+`VACUUM` may last on a NAS; before, 5 s, and a transaction that had read
+first failed at once), so the reads queued behind that write wait with
+it; the original's reads go on through its pool of connections. One
+first run on Unarr, not repeated in the five others, lasted 11.8 s, its
+slowest read 7.2 s and its slowest write 11.7 s; it is left out above.
+
+Unarr's `VACUUM` ran on its one database thread, so every request queued
+behind it; the original's reads go on through its pool of connections. It now runs on a connection of its own, and in WAL
+mode the reads go on (`Db::vacuum_aside`) unless a write comes, as
+above; what is left otherwise is the housekeepers' own deletes. On the
+NAS's Cortex-A72 both columns are some times longer.
+
+Idle memory of one process (`unarrd`), three minutes after start, on the
+fixtures in the tree: `--personalities sonarr,radarr,prowlarr,lidarr`
+69 / 37 MiB (RSS / anonymous; 74 / 42 at 6a).
+
+Not measured: a run repeated, and the clients' replay on the scaled
+library.
+
 ### Memory peaks of a sync and a search
 
 `make memory-peak` (#87): one `unarrd` with the three personalities
@@ -1215,6 +1311,8 @@ idle CPU of each side.
 
 | Date | Library | Unarr | Runs | Originals: idle RSS / CPU | Unarr: idle RSS / CPU | Note |
 |---|---|---|--:|--:|--:|---|
+| 2026-12-09 | Lidarr fixture, the fixture grown 80 times, the whole backup | `9824802` | 1 | 258 MiB / not measured | 38 MiB alone, 69 MiB with the four personalities / not measured | milestone 6d, second half, by hand: the homelab clients' replay, 6.43 s of CPU against 0.28, every command faster; housekeeping on the backup no longer holds the API (up to 0.9 s before, 0.16 at most after; the original 0.12) (section "Lidarr's homelab clients and housekeeping") |
+| 2026-12-09 | Lidarr fixture, the whole backup | `849f751` | 1 | 256 MiB / not measured | 39 MiB / not measured | milestone 6d, second half, after the review, by hand: the clients' replay again with the hook in its own order (6.71 s of CPU against 0.30, its `ManualImport` 0.176 s against 0.009); housekeeping with writes in the mix: a write waits for the `VACUUM` on both (1.33 s at most against 1.04), Unarr's reads behind it up to 0.79 s (the original's 0.13) (section "Lidarr's homelab clients and housekeeping") |
 | 2026-12-09 | Lidarr fixture | `f828a71` | 1 | 262 MiB / not measured | 35 MiB / not measured | milestone 6d, first half, by hand: the library and retag replay, 13.4 s of CPU against 0.95, every command faster (section "Lidarr's library at work") |
 | 2026-12-09 | Lidarr fixture | `398b693` | 1 | 255 MiB / not measured | 37 MiB / not measured | milestone 6c, second half, by hand: the import replay, 7.47 s of CPU against 0.34, every command faster (section "Lidarr's import at work") |
 | 2026-12-08 | Lidarr fixture | `32a2a4c` | 1 | 268 MiB / not measured | 37 MiB / not measured | milestone 6c, first half, by hand: `trackfile/{id}` reads tags on both sides, 3.7 ms against 0.95 at the median (section "Lidarr's tag reading") |

@@ -1,0 +1,9 @@
+{
+  "body": [],
+  "recordedAt": "2026-12-09T17:03:52Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history/since?date=2026-12-01T00:00:00Z&eventType=4"
+  },
+  "status": 200
+}

@@ -1,0 +1,539 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 5,
+    "records": [
+      {
+        "albumIds": [
+          1344
+        ],
+        "artist": {
+          "added": "2026-03-07T15:31:54Z",
+          "artistName": "Franz Ferdinand",
+          "artistType": "Group",
+          "cleanName": "franzferdinand",
+          "disambiguation": "Scottish rock band",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+          "genres": [
+            "Indie Rock",
+            "Post-Punk Revival",
+            "Dance-Punk",
+            "Art Rock",
+            "Alternative Dance",
+            "Alternative Rock",
+            "Post-Punk",
+            "New Wave",
+            "Rock",
+            "Indietronica",
+            "Dance-Rock",
+            "Indie Pop",
+            "Britpop",
+            "Pop"
+          ],
+          "id": 27,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "franzferdinand",
+              "url": "http://www.franzferdinand.co.uk/"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/170994"
+            },
+            {
+              "name": "franzferdinand",
+              "url": "http://www.franzferdinand.net/"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm1661222/"
+            },
+            {
+              "name": "myspace",
+              "url": "https://myspace.com/franzferdinand"
+            },
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/officialfranzferdinand"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000172582"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Franz+Ferdinand"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q173180"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+            },
+            {
+              "name": "secondhandsongs",
+              "url": "https://secondhandsongs.com/artist/18999"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/168721284"
+            },
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/Franz_Ferdinand"
+            },
+            {
+              "name": "wikimedia",
+              "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+            },
+            {
+              "name": "muzikum",
+              "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+            },
+            {
+              "name": "tumblr",
+              "url": "http://rightthoughtsrightwords.tumblr.com/"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/franzferdinand"
+            },
+            {
+              "name": "worldcat",
+              "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+            },
+            {
+              "name": "d-nb",
+              "url": "https://d-nb.info/gnd/6507800-7"
+            },
+            {
+              "name": "loc",
+              "url": "http://id.loc.gov/authorities/names/no2004019522"
+            },
+            {
+              "name": "bnf",
+              "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/franz_ferdinand/"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/323763"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/919"
+            },
+            {
+              "name": "franzferdinand",
+              "url": "https://franzferdinand.com/"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/franz-ferdinand"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/27439"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/596"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Franz-Ferdinand/"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/6596751"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/6596751"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id6596751"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+            },
+            {
+              "name": "junodownload",
+              "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+            },
+            {
+              "name": "tiktok",
+              "url": "https://www.tiktok.com/@officialfranzferdinand"
+            },
+            {
+              "name": "threads",
+              "url": "https://www.threads.com/@franz_ferdinand"
+            },
+            {
+              "name": "jaxsta",
+              "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+            },
+            {
+              "name": "bandcamp",
+              "url": "https://franzferdinand.bandcamp.com/"
+            },
+            {
+              "name": "punk-lyrics",
+              "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Franz Ferdinand",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 8.8,
+            "votes": 16
+          },
+          "sortName": "franz ferdinand",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 27,
+        "customFormats": [],
+        "date": "2026-12-09T17:04:31Z",
+        "id": 11,
+        "indexer": "Pushed",
+        "message": "Manually marked as failed",
+        "protocol": "TorrentDownloadProtocol",
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "sourceTitle": "Franz Ferdinand - Remixes (2006) [FLAC]"
+      },
+      {
+        "albumIds": [
+          1344
+        ],
+        "artist": {
+          "added": "2026-03-07T15:31:54Z",
+          "artistName": "Franz Ferdinand",
+          "artistType": "Group",
+          "cleanName": "franzferdinand",
+          "disambiguation": "Scottish rock band",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+          "genres": [
+            "Indie Rock",
+            "Post-Punk Revival",
+            "Dance-Punk",
+            "Art Rock",
+            "Alternative Dance",
+            "Alternative Rock",
+            "Post-Punk",
+            "New Wave",
+            "Rock",
+            "Indietronica",
+            "Dance-Rock",
+            "Indie Pop",
+            "Britpop",
+            "Pop"
+          ],
+          "id": 27,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "franzferdinand",
+              "url": "http://www.franzferdinand.co.uk/"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/170994"
+            },
+            {
+              "name": "franzferdinand",
+              "url": "http://www.franzferdinand.net/"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm1661222/"
+            },
+            {
+              "name": "myspace",
+              "url": "https://myspace.com/franzferdinand"
+            },
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/officialfranzferdinand"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000172582"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Franz+Ferdinand"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q173180"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+            },
+            {
+              "name": "secondhandsongs",
+              "url": "https://secondhandsongs.com/artist/18999"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/168721284"
+            },
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/Franz_Ferdinand"
+            },
+            {
+              "name": "wikimedia",
+              "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+            },
+            {
+              "name": "muzikum",
+              "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+            },
+            {
+              "name": "tumblr",
+              "url": "http://rightthoughtsrightwords.tumblr.com/"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/franzferdinand"
+            },
+            {
+              "name": "worldcat",
+              "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+            },
+            {
+              "name": "d-nb",
+              "url": "https://d-nb.info/gnd/6507800-7"
+            },
+            {
+              "name": "loc",
+              "url": "http://id.loc.gov/authorities/names/no2004019522"
+            },
+            {
+              "name": "bnf",
+              "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/franz_ferdinand/"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/323763"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/919"
+            },
+            {
+              "name": "franzferdinand",
+              "url": "https://franzferdinand.com/"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/franz-ferdinand"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/27439"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/596"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Franz-Ferdinand/"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/6596751"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/6596751"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id6596751"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+            },
+            {
+              "name": "junodownload",
+              "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+            },
+            {
+              "name": "tiktok",
+              "url": "https://www.tiktok.com/@officialfranzferdinand"
+            },
+            {
+              "name": "threads",
+              "url": "https://www.threads.com/@franz_ferdinand"
+            },
+            {
+              "name": "jaxsta",
+              "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+            },
+            {
+              "name": "bandcamp",
+              "url": "https://franzferdinand.bandcamp.com/"
+            },
+            {
+              "name": "punk-lyrics",
+              "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Franz Ferdinand",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 8.8,
+            "votes": 16
+          },
+          "sortName": "franz ferdinand",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 27,
+        "customFormats": [],
+        "date": "2026-04-12T10:00:07Z",
+        "id": 1,
+        "indexer": "Indexer",
+        "message": "redacted",
+        "protocol": "UsenetDownloadProtocol",
+        "quality": {
+          "quality": {
+            "id": 21,
+            "name": "FLAC 24bit"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "sourceTitle": "Franz.Ferdinand-Some.Remixes.of.Hooked.2025.WEB.FLAC.24bit-44.1kHz.Ep-BLOOM"
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 2
+  },
+  "recordedAt": "2026-12-09T17:04:41Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/blocklist?page=1&pageSize=5&sortKey=date&sortDirection=descending"
+  },
+  "status": 200
+}

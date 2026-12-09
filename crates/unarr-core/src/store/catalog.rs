@@ -56,6 +56,24 @@ pub fn reset_quality_definitions(
     if personality == crate::Personality::Radarr {
         return reset_movie_quality_definitions(conn, reset_titles);
     }
+    if personality == crate::Personality::Lidarr {
+        for d in crate::music::defaults::quality_definitions()? {
+            conn.execute(
+                "UPDATE quality_definitions SET min_size = ?2, max_size = ?3, preferred_size = ?4,
+                    title = CASE WHEN ?5 THEN ?6 ELSE title END
+                 WHERE quality_id = ?1",
+                params![
+                    d.quality_id,
+                    d.min_size,
+                    d.max_size,
+                    d.preferred_size,
+                    reset_titles,
+                    d.title
+                ],
+            )?;
+        }
+        return Ok(());
+    }
     for default in crate::quality::SONARR_QUALITIES {
         conn.execute(
             "UPDATE quality_definitions SET min_size = ?2, max_size = ?3, preferred_size = ?4,

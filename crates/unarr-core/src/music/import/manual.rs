@@ -367,14 +367,27 @@ pub fn update_items(env: &DecisionEnv, items: &[UpdateItem]) -> Vec<ManualItem> 
 
 /// `Execute(ManualImportCommand)`: the files as the user assigned them,
 /// album by album; the downloads they came from marked imported when all
-/// their files are in. Returns the results, the events and the message.
+/// their files are in. Returns the results, the events and the message,
+/// and the failure that stopped it, if one did.
+///
+/// A group whose `downloadId` names a download no longer tracked (removed
+/// from the queue meanwhile, as Unpackerr's hook script does before it
+/// imports) stops the command there, before its files are imported: the
+/// original dereferences the tracked download it did not find
+/// (`ManualImportService.Execute`) and the command fails with a
+/// `NullReferenceException`. What earlier groups imported stays.
 pub fn execute(
     env: &DecisionEnv,
     downloads: &Arc<MusicDownloads>,
     files: &[ManualImportFile],
     mode: ImportMode,
     replace_existing: bool,
-) -> (Vec<TrackImportResult>, Vec<MusicImportEvent>, String) {
+) -> (
+    Vec<TrackImportResult>,
+    Vec<MusicImportEvent>,
+    String,
+    Option<String>,
+) {
     let db = &env.db;
     let library = DbLibrary::new(db.clone());
     let mut imported: Vec<TrackImportResult> = Vec::new();
@@ -453,6 +466,18 @@ pub fn execute(
             .filter_map(|f| f.download_id.clone())
             .find(|d| !d.trim().is_empty());
         let tracked = download_id.as_deref().and_then(|d| downloads.tracked(d));
+        if download_id.is_some() && tracked.is_none() {
+            let message = format!("Manually imported {} files", imported.len());
+            return (
+                imported,
+                events,
+                message,
+                Some(
+                    "System.NullReferenceException: Object reference not set to an instance of an object."
+                        .into(),
+                ),
+            );
+        }
         let (results, ev) = approve::import(
             env,
             decisions,
@@ -523,7 +548,7 @@ pub fn execute(
             downloads.update_tracked(t);
         }
     }
-    (imported, events, message)
+    (imported, events, message, None)
 }
 
 #[cfg(test)]

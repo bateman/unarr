@@ -15,6 +15,7 @@ pub mod approve;
 pub mod completed;
 pub mod decide;
 pub mod events;
+pub mod filedate;
 pub mod library;
 pub mod local;
 pub mod manual;

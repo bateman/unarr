@@ -275,15 +275,27 @@ SONARR_APP_PORT="${SONARR_APP_PORT:-8989}"
 RADARR_APP_PORT="${RADARR_APP_PORT:-7878}"
 SONARR_CACHE="${SONARR_CACHE:-$REPO/.cache/sonarr}"
 RADARR_CACHE="${RADARR_CACHE:-$REPO/.cache/radarr}"
+# GOLDEN_LIDARR=1 (milestone 6d): the real Lidarr instead, on a copy of its
+# own fixture, as `lidarr.test` (for Prowlarr's sync into Lidarr, recorded
+# into tests/fixtures/lidarr/golden-prowlarr-sync); Sonarr and Radarr are
+# not started, and the set's setup leaves their applications disabled.
+# Lidarr's own requests to Prowlarr (an indexer's test on save) are kept
+# among the exchanges.
+LIDARR_APP_PORT="${LIDARR_APP_PORT:-8686}"
+LIDARR_CACHE="${LIDARR_CACHE:-$REPO/.cache/lidarr}"
 MOCK_APPS=()
 APP_PIDS=()
-if [ "${GOLDEN_APPS:-0}" = 1 ]; then
+if [ "${GOLDEN_LIDARR:-0}" = 1 ]; then
+    [ "${GOLDEN_APPS:-0}" = 1 ] && die "GOLDEN_APPS=1 and GOLDEN_LIDARR=1 are two recordings; pick one"
+    MOCK_APPS=(--forward "lidarr.test=127.0.0.1:$LIDARR_APP_PORT" --forward "prowlarr.test=127.0.0.1:$PROWLARR_PORT")
+elif [ "${GOLDEN_APPS:-0}" = 1 ]; then
     MOCK_APPS=(--forward "sonarr.test=127.0.0.1:$SONARR_APP_PORT" --forward "radarr.test=127.0.0.1:$RADARR_APP_PORT"
         --forward "prowlarr.test=127.0.0.1:$PROWLARR_PORT" --forward-quiet prowlarr.test --lidarr lidarr.test)
 fi
 
 start_app() {
-    local name="$1" binary="$2" port="$3" data="$CACHE/golden-$1"
+    local name="$1" binary="$2" port="$3" data="$CACHE/golden-$1" api="/api/v3"
+    [ "$name" = lidarr ] && api="/api/v1"
     [ -x "$binary" ] || die "no $binary: run 'make ui' (without UNARR_NO_ORIGINAL) first"
     rm -rf "$data"
     mkdir -p "$data"
@@ -297,7 +309,7 @@ start_app() {
         "$binary" -nobrowser -data="$data" >"$data/$name.stdout.log" 2>&1 &
     APP_PIDS+=($!)
     for _ in $(seq 1 120); do
-        if curl -fsS -o /dev/null -H "X-Api-Key: $API_KEY" "http://127.0.0.1:$port/api/v3/system/status" 2>/dev/null; then
+        if curl -fsS -o /dev/null -H "X-Api-Key: $API_KEY" "http://127.0.0.1:$port$api/system/status" 2>/dev/null; then
             log "$name is up"
             return
         fi
@@ -382,6 +394,9 @@ cmd_golden() {
     if [ "${GOLDEN_APPS:-0}" = 1 ]; then
         start_app sonarr "$SONARR_CACHE/Sonarr/Sonarr" "$SONARR_APP_PORT"
         start_app radarr "$RADARR_CACHE/Radarr/Radarr" "$RADARR_APP_PORT"
+    fi
+    if [ "${GOLDEN_LIDARR:-0}" = 1 ]; then
+        start_app lidarr "$LIDARR_CACHE/Lidarr/Lidarr" "$LIDARR_APP_PORT"
     fi
     start_on_fixture_copy
     local requests="${GOLDEN_REQUESTS:-$GOLDEN_DIR/requests.txt}" out="${GOLDEN_OUT:-$GOLDEN_DIR}"

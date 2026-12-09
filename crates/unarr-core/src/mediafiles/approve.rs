@@ -257,8 +257,12 @@ pub fn change_file_date(
     };
     let current = transfer::last_write_time(Path::new(path));
     let target: Option<DateTime<Utc>> = match config.file_date {
-        // The movie dates are Radarr's values of the setting.
-        FileDateType::None | FileDateType::Cinemas | FileDateType::Release => None,
+        // The movie dates are Radarr's values of the setting, the album
+        // date Lidarr's.
+        FileDateType::None
+        | FileDateType::Cinemas
+        | FileDateType::Release
+        | FileDateType::AlbumReleaseDate => None,
         // The original keeps the fraction of a second the file's date had
         // (recorded on Sonarr 4.0.20: a file dated `…:00.250` is dated
         // `22:00:00.250` after the scan), which the local date does not.

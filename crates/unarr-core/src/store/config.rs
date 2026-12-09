@@ -184,6 +184,8 @@ pub enum FileDateType {
     Cinemas,
     /// Radarr's `Release`.
     Release,
+    /// Lidarr's `AlbumReleaseDate`.
+    AlbumReleaseDate,
 }
 
 /// `RescanAfterRefreshType`.
@@ -276,6 +278,7 @@ impl MediaManagementConfig {
                 Some("utcairdate") => FileDateType::UtcAirDate,
                 Some("cinemas") => FileDateType::Cinemas,
                 Some("release") => FileDateType::Release,
+                Some("albumreleasedate") => FileDateType::AlbumReleaseDate,
                 _ => FileDateType::None,
             },
             rescan_after_refresh: match text("RescanAfterRefresh")?

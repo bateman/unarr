@@ -15,11 +15,13 @@ pub mod feed;
 pub mod import;
 pub mod library;
 pub mod library_writes;
+pub mod parse;
 pub mod queue;
 pub mod release;
 pub mod resources;
 pub mod system;
 
+use axum::handler::Handler;
 use axum::middleware::map_response;
 use axum::response::{IntoResponse, Response};
 use axum::routing::{delete, get, post, put};
@@ -142,13 +144,18 @@ pub fn api_router() -> Router<AppState> {
         .route("/log/file/{filename}", get(backup::log_file))
         .route("/update", get(shared_system::update))
         .route("/localization", get(localization))
+        // Lidarr's host and naming actions have no `[Produces]`: their JSON
+        // is also written as `text/json`, as Sonarr's (issue #62).
         .route(
             "/config/host",
-            get(shared_config::host).layer(map_response(through_mvc)),
+            get(shared_config::host.layer(map_response(crate::http::formatter_chooses)))
+                .layer(map_response(through_mvc)),
         )
         .route(
             "/config/host/{id}",
-            get(shared_config::host).put(crate::routes::settings_writes::host),
+            get(shared_config::host).put(
+                crate::routes::settings_writes::host.layer(map_response(crate::http::formatter_chooses)),
+            ),
         )
         .route("/config/ui", get(config::ui))
         .route("/config/ui/{id}", get(config::ui).put(config_writes::ui))
@@ -172,11 +179,18 @@ pub fn api_router() -> Router<AppState> {
             "/config/metadataprovider/{id}",
             get(config::metadata_provider).put(config_writes::metadata_provider),
         )
-        .route("/config/naming", get(config::naming))
-        .route("/config/naming/examples", get(config_writes::naming_examples))
+        .route(
+            "/config/naming",
+            get(config::naming.layer(map_response(crate::http::formatter_chooses))),
+        )
+        .route(
+            "/config/naming/examples",
+            get(config_writes::naming_examples.layer(map_response(crate::http::formatter_chooses))),
+        )
         .route(
             "/config/naming/{id}",
-            get(config::naming).put(config_writes::naming),
+            get(config::naming)
+                .put(config_writes::naming.layer(map_response(crate::http::formatter_chooses))),
         )
         .route(
             "/tag",
@@ -238,6 +252,7 @@ pub fn api_router() -> Router<AppState> {
             "/delayprofile",
             get(catalog::delay_profiles).post(catalog_writes::delay_profile_create),
         )
+        .route("/delayprofile/schema", get(catalog::delay_profile_schema))
         .route(
             "/delayprofile/reorder/{id}",
             put(catalog_writes::delay_profile_reorder),
@@ -363,9 +378,12 @@ pub fn api_router() -> Router<AppState> {
         .route("/track/{id}", get(library::track))
         .route("/trackfile", get(library::track_files))
         .route("/trackfile/bulk", delete(library_writes::track_file_bulk_delete))
+        .route("/trackfile/editor", put(library_writes::track_file_editor))
         .route(
             "/trackfile/{id}",
-            get(library::track_file).delete(library_writes::track_file_delete),
+            get(library::track_file)
+                .put(library_writes::track_file_update)
+                .delete(library_writes::track_file_delete),
         )
         .route("/wanted/missing", get(library::missing))
         .route("/wanted/cutoff", get(library::cutoff))
@@ -373,6 +391,8 @@ pub fn api_router() -> Router<AppState> {
         .route("/history", get(activity::history))
         .route("/history/since", get(activity::history_since))
         .route("/history/artist", get(activity::history_artist))
+        .route("/history/failed/{id}", post(activity::history_mark_failed))
+        .route("/parse", get(parse::parse))
         .route("/blocklist", get(activity::blocklist))
         .route(
             "/blocklist/bulk",
@@ -386,6 +406,8 @@ pub fn api_router() -> Router<AppState> {
         .route("/queue/status", get(queue::status))
         .route("/queue/details", get(queue::details))
         .route("/queue/bulk", delete(queue::remove_many))
+        .route("/queue/grab/bulk", post(queue::grab_many))
+        .route("/queue/grab/{id}", post(queue::grab))
         .route("/queue/{id}", delete(queue::remove))
         .route("/mediacover/artist/{id}/{filename}", get(catalog::artist_cover))
         .route("/mediacover/album/{id}/{filename}", get(catalog::album_cover));

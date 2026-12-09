@@ -1,0 +1,103 @@
+{
+  "body": [
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "qBittorrent",
+        "indexer": "Pushed",
+        "message": "Manually marked as failed",
+        "releaseGroup": "FLAC",
+        "size": "768000"
+      },
+      "date": "2026-12-09T17:04:31Z",
+      "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+      "eventType": "downloadFailed",
+      "id": 764,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Franz Ferdinand - Remixes (2006) [FLAC]",
+      "trackId": 0
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "indexer": "Indexer",
+        "message": "Manually marked as failed",
+        "releaseGroup": "AUD",
+        "size": "275947386"
+      },
+      "date": "2026-12-09T17:04:41Z",
+      "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+      "eventType": "downloadFailed",
+      "id": 765,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Royal Blood-Dead Company-16BIT-WEB-FLAC-2026-ENViED-AUD",
+      "trackId": 0
+    },
+    {
+      "albumId": 471,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "qBittorrent",
+        "indexer": "Pushed",
+        "message": "Manually marked as failed",
+        "releaseGroup": "FLAC",
+        "size": "300000000"
+      },
+      "date": "2026-12-09T17:04:41Z",
+      "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+      "eventType": "downloadFailed",
+      "id": 766,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Franz Ferdinand - Always Ascending (2018) [FLAC]",
+      "trackId": 0
+    }
+  ],
+  "recordedAt": "2026-12-09T17:04:51Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history/since?date=2026-12-01T00:00:00Z&eventType=4"
+  },
+  "status": 200
+}

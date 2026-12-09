@@ -519,3 +519,20 @@ pub async fn album_cover(
         .join(id.to_string());
     cover(&state, folder, &filename).await
 }
+
+/// `GET /delayprofile/schema`: `DelayProfileService.GetDefaultProfile()`,
+/// a new profile with the two standard protocols allowed and no delay
+/// (the "Add" form of Settings > Profiles > Delay Profiles).
+pub async fn delay_profile_schema() -> axum::Json<serde_json::Value> {
+    axum::Json(serde_json::json!({
+        "items": [
+            {"name": "Usenet", "protocol": "UsenetDownloadProtocol", "allowed": true, "delay": 0},
+            {"name": "Torrent", "protocol": "TorrentDownloadProtocol", "allowed": true, "delay": 0},
+        ],
+        "bypassIfHighestQuality": false,
+        "bypassIfAboveCustomFormatScore": false,
+        "minimumCustomFormatScore": 0,
+        "order": 0,
+        "tags": [],
+    }))
+}

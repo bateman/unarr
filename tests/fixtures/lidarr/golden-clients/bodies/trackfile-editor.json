@@ -1,0 +1,19 @@
+{
+  "trackFileIds": [
+    219,
+    655
+  ],
+  "quality": {
+    "quality": {
+      "id": 3,
+      "name": "MP3-256"
+    },
+    "revision": {
+      "version": 2,
+      "real": 0,
+      "isRepack": false
+    }
+  },
+  "sceneName": "Franz.Ferdinand.Some.Release.MP3.256-GRP",
+  "releaseGroup": "GRP"
+}

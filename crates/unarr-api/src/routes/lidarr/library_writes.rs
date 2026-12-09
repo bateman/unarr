@@ -914,6 +914,20 @@ pub async fn artist_update(
         })
         .await?;
     music_event(&state, MusicImportEvent::ArtistUpdated { artist_id: id });
+    // `ArtistEditedService`: a new metadata profile changes which albums
+    // the artist has, so it is refreshed (the editor's bulk update
+    // publishes no such event).
+    if body["metadataProfileId"].as_i64().unwrap_or(0) != existing.metadata_profile_id {
+        push(
+            &state,
+            CommandBody::RefreshArtist {
+                artist_ids: vec![id],
+                is_new_artist: false,
+            },
+            CommandTrigger::Unspecified,
+        )
+        .await?;
+    }
     let Json(out) = super::library::artist(State(state.clone()), Path(id)).await?;
     state
         .hub()
@@ -953,6 +967,31 @@ fn emit_deleted(state: &AppState, deleted: &Deleted) {
     state.check_health_after(unarr_core::health::CheckSet::RootFolders);
 }
 
+/// The artists as they were before a deletion, for its notifications.
+async fn artists_before(state: &AppState, ids: Vec<i64>) -> Vec<Artist> {
+    state
+        .db()
+        .call(move |conn| {
+            let mut out = Vec::new();
+            for id in ids {
+                out.extend(store::get_artist(conn, id)?);
+            }
+            Ok(out)
+        })
+        .await
+        .unwrap_or_default()
+}
+
+/// `NotificationService.Handle(ArtistsDeletedEvent)`.
+async fn notify_artists_deleted(state: &AppState, artists: &[Artist], delete_files: bool) {
+    let Ok(runtime) = state.commands() else { return };
+    if let Some(notifier) = runtime.music_notifier() {
+        for a in artists {
+            notifier.on_artist_delete(a, delete_files, state.now()).await;
+        }
+    }
+}
+
 /// `DELETE /artist/{id}?deleteFiles=&addImportListExclusion=`.
 pub async fn artist_delete(
     State(state): State<AppState>,
@@ -964,6 +1003,7 @@ pub async fn artist_delete(
         p.bool("deleteFiles", false),
         p.bool("addImportListExclusion", false),
     );
+    let before = artists_before(&state, vec![id]).await;
     let deleted = state
         .db()
         .call(move |conn| {
@@ -981,6 +1021,7 @@ pub async fn artist_delete(
         )));
     };
     after_deletion(&state, deleted).await;
+    notify_artists_deleted(&state, &before, delete_files).await;
     Ok(StatusCode::OK.into_response())
 }
 
@@ -1135,6 +1176,7 @@ pub async fn artist_editor_delete(
     let ids = ints(&body["artistIds"]);
     let delete_files = body["deleteFiles"].as_bool().unwrap_or(false);
     let exclusion = body["addImportListExclusion"].as_bool().unwrap_or(false);
+    let before = artists_before(&state, ids.clone()).await;
     let deleted = state
         .db()
         .call(move |conn| {
@@ -1149,6 +1191,7 @@ pub async fn artist_editor_delete(
         })
         .await?;
     after_deletion(&state, deleted).await;
+    notify_artists_deleted(&state, &before, delete_files).await;
     Ok(Json(json!({})).into_response())
 }
 
@@ -1240,51 +1283,101 @@ pub async fn album_update(
 ) -> ApiResult<Response> {
     let id = body["id"].as_i64().filter(|i| *i > 0).unwrap_or(id);
     let b = body.clone();
-    let found = state
-        .db()
-        .call(move |conn| {
-            let Some(album) = store::get_album(conn, id)? else {
-                return Ok(None);
-            };
-            conn.execute(
-                "UPDATE albums SET monitored = ?2, any_release_ok = ?3, profile_id = coalesce(?4, profile_id)
-                  WHERE id = ?1",
-                rusqlite::params![
-                    id,
-                    b["monitored"].as_bool().unwrap_or(false),
-                    b["anyReleaseOk"].as_bool().unwrap_or(false),
-                    b["profileId"].as_i64(),
-                ],
-            )?;
-            // `AlbumService.UpdateAlbum`: the release the resource marks
-            // monitored becomes the album's.
-            let monitored: Vec<i64> = b["releases"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .filter(|r| r["monitored"].as_bool() == Some(true))
-                .filter_map(|r| r["id"].as_i64())
-                .collect();
-            if monitored.len() == 1 {
-                conn.execute(
-                    "UPDATE album_releases SET monitored = (id = ?2) WHERE album_id = ?1",
-                    rusqlite::params![id, monitored[0]],
-                )?;
-            }
-            Ok(Some(album.artist_id))
-        })
-        .await?;
-    let Some(artist_id) = found else {
+    let found = state.db().call(move |conn| save_album_edit(conn, id, &b)).await?;
+    let Some((artist_id, rescan)) = found else {
         return Err(ApiError::ModelNotFound(format!(
             "Album with ID {id} does not exist"
         )));
     };
+    if let Some(path) = rescan {
+        push(
+            &state,
+            CommandBody::RescanFolders {
+                folders: Some(vec![path]),
+                filter: "matched".into(),
+                add_new_artists: false,
+                artist_ids: None,
+            },
+            CommandTrigger::Unspecified,
+        )
+        .await?;
+    }
     music_event(&state, MusicImportEvent::AlbumUpdated { album_id: id });
     if artist_id > 0 {
         music_event(&state, MusicImportEvent::ArtistUpdated { artist_id });
     }
     let Json(out) = super::library::album(State(state.clone()), Path(id)).await?;
     Ok(accepted(out))
+}
+
+/// What `PUT /album/{id}` saves, and the rematch `AlbumEditedService`
+/// makes of it: the album's artist, and the artist's folder to rescan when
+/// the tracks were unlinked. `None` when the album does not exist.
+fn save_album_edit(
+    conn: &rusqlite::Connection,
+    id: i64,
+    b: &Value,
+) -> anyhow::Result<Option<(i64, Option<String>)>> {
+    let Some(album) = store::get_album(conn, id)? else {
+        return Ok(None);
+    };
+    let old_monitored: std::collections::BTreeSet<i64> = conn
+        .prepare("SELECT id FROM album_releases WHERE album_id = ?1 AND monitored = 1")?
+        .query_map([id], |r| r.get(0))?
+        .collect::<Result<_, _>>()?;
+    let old_any_release_ok: bool =
+        conn.query_row("SELECT any_release_ok FROM albums WHERE id = ?1", [id], |r| {
+            r.get(0)
+        })?;
+    conn.execute(
+        "UPDATE albums SET monitored = ?2, any_release_ok = ?3, profile_id = coalesce(?4, profile_id)
+          WHERE id = ?1",
+        rusqlite::params![
+            id,
+            b["monitored"].as_bool().unwrap_or(false),
+            b["anyReleaseOk"].as_bool().unwrap_or(false),
+            b["profileId"].as_i64(),
+        ],
+    )?;
+    // `AlbumService.UpdateAlbum`: the release the resource marks
+    // monitored becomes the album's.
+    let monitored: Vec<i64> = b["releases"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|r| r["monitored"].as_bool() == Some(true))
+        .filter_map(|r| r["id"].as_i64())
+        .collect();
+    if monitored.len() == 1 {
+        conn.execute(
+            "UPDATE album_releases SET monitored = (id = ?2) WHERE album_id = ?1",
+            rusqlite::params![id, monitored[0]],
+        )?;
+    }
+    // `AlbumEditedService`: another monitored release, or any
+    // release allowed where it was not, unlinks the album's track
+    // files and rescans the artist's folder to match them again.
+    // Only when the resource lists its releases, as the original
+    // needs them loaded on both sides. Its `GetTracksByAlbum` reads
+    // the tracks of the monitored release before the controller
+    // saves the new choice: those of the release monitored until
+    // now. The other releases' links stay.
+    let new_monitored: std::collections::BTreeSet<i64> = monitored.iter().copied().collect();
+    let any_release_ok = b["anyReleaseOk"].as_bool().unwrap_or(false);
+    let rematch = b["releases"].is_array()
+        && (new_monitored != old_monitored || (!old_any_release_ok && any_release_ok));
+    if rematch {
+        let mut unlink = conn.prepare("UPDATE tracks SET track_file_id = 0 WHERE album_release_id = ?1")?;
+        for release in &old_monitored {
+            unlink.execute([release])?;
+        }
+    }
+    let path = rematch
+        .then(|| store::get_artist(conn, album.artist_id))
+        .transpose()?
+        .flatten()
+        .map(|a| a.path);
+    Ok(Some((album.artist_id, path)))
 }
 
 /// `PUT /album/monitor`: the albums named (un)monitored; the albums as
@@ -1334,6 +1427,15 @@ pub async fn album_delete(
         p.bool("deleteFiles", false),
         p.bool("addImportListExclusion", false),
     );
+    let album_before = state
+        .db()
+        .call(move |conn| {
+            let Some(album) = store::get_album(conn, id)? else {
+                return Ok(None);
+            };
+            Ok(store::get_artist(conn, album.artist_id)?.map(|a| (album, a)))
+        })
+        .await?;
     let outcome = state
         .db()
         .call(move |conn| {
@@ -1350,6 +1452,14 @@ pub async fn album_delete(
         )));
     };
     after_deletion(&state, deleted).await;
+    // `NotificationService.Handle(AlbumDeletedEvent)`.
+    if let (Some((album, artist)), Ok(runtime)) = (album_before, state.commands()) {
+        if let Some(notifier) = runtime.music_notifier() {
+            notifier
+                .on_album_delete(&album, &artist, delete_files, state.now())
+                .await;
+        }
+    }
     if artist_id > 0 {
         music_event(&state, MusicImportEvent::ArtistUpdated { artist_id });
     }
@@ -1489,6 +1599,133 @@ pub async fn track_file_bulk_delete(
     Ok(Json(json!({})).into_response())
 }
 
+/// The quality a track file editor sends, as `track_files.quality`
+/// stores it: the quality's id and the revision.
+fn stored_quality(q: &Value) -> Option<Value> {
+    let id = q.get("quality")?.get("id")?.as_i64()?;
+    let r = q.get("revision").cloned().unwrap_or(Value::Null);
+    Some(json!({
+        "quality": id,
+        "revision": {
+            "version": r.get("version").and_then(Value::as_i64).unwrap_or(1),
+            "real": r.get("real").and_then(Value::as_i64).unwrap_or(0),
+            "isRepack": r.get("isRepack").and_then(Value::as_bool).unwrap_or(false),
+        },
+    }))
+}
+
+/// One file's edit: the quality, the release group when sent. The scene
+/// name is never taken: Lidarr's `SceneChecker.IsSceneTitle` needs a
+/// release group `ParseMusicTitle` never sets, so it is always false.
+fn edit_track_file(
+    conn: &rusqlite::Connection,
+    id: i64,
+    quality: Option<&Value>,
+    release_group: Option<&str>,
+) -> anyhow::Result<()> {
+    if let Some(q) = quality {
+        conn.execute(
+            "UPDATE track_files SET quality = ?2 WHERE id = ?1",
+            rusqlite::params![id, q.to_string()],
+        )?;
+    }
+    if let Some(g) = release_group {
+        conn.execute(
+            "UPDATE track_files SET release_group = ?2 WHERE id = ?1",
+            rusqlite::params![id, g],
+        )?;
+    }
+    Ok(())
+}
+
+/// `PUT /trackfile/{id}` (and `PUT /trackfile` with the id in the body):
+/// `SetQuality(resource)`, the quality always replaced, answered 202
+/// with the file as `GET /trackfile/{id}` shows it.
+pub async fn track_file_update(
+    State(state): State<AppState>,
+    Path(id): Path<i64>,
+    Json(body): Json<Value>,
+) -> ApiResult<Response> {
+    let quality = body.get("quality").and_then(stored_quality);
+    let group = body
+        .get("releaseGroup")
+        .and_then(Value::as_str)
+        .map(str::to_string);
+    let found = state
+        .db()
+        .call(move |conn| {
+            if store::get_track_file(conn, id)?.is_none() {
+                return Ok(false);
+            }
+            // `trackFile.Quality = resource.Quality`: a missing one is null.
+            let quality = quality.unwrap_or(Value::Null);
+            edit_track_file(conn, id, Some(&quality), group.as_deref())?;
+            Ok(true)
+        })
+        .await?;
+    if !found {
+        return Err(ApiError::ModelNotFound(format!(
+            "TrackFile with ID {id} does not exist"
+        )));
+    }
+    let Json(resource) = super::library::track_file(State(state), Path(id)).await?;
+    Ok(accepted(resource))
+}
+
+/// `PUT /trackfile/editor`: `{trackFileIds, quality, sceneName,
+/// releaseGroup}` applied to each file found, answered 202 with the files
+/// as resources, in the first file's artist's context.
+pub async fn track_file_editor(
+    State(state): State<AppState>,
+    Json(body): Json<Value>,
+) -> ApiResult<Response> {
+    let ids: Vec<i64> = body
+        .get("trackFileIds")
+        .and_then(Value::as_array)
+        .map(|a| a.iter().filter_map(Value::as_i64).collect())
+        .unwrap_or_default();
+    let quality = body.get("quality").and_then(stored_quality);
+    let group = body
+        .get("releaseGroup")
+        .and_then(Value::as_str)
+        .map(str::to_string);
+    let (files, artists, profiles) = state
+        .db()
+        .call(move |conn| {
+            // `MediaFileService.Get(ids)` fails the whole request when one
+            // is missing, before anything is written.
+            let mut found = 0;
+            for id in &ids {
+                found += usize::from(store::get_track_file(conn, *id)?.is_some());
+            }
+            if found != ids.len() {
+                anyhow::bail!("Expected query to return {} rows but returned {found}", ids.len());
+            }
+            let tx = conn.transaction()?;
+            let mut files = Vec::new();
+            for id in &ids {
+                edit_track_file(&tx, *id, quality.as_ref(), group.as_deref())?;
+                files.extend(store::get_track_file(&tx, *id)?);
+            }
+            tx.commit()?;
+            let album_ids: Vec<i64> = files.iter().map(|f| f.album_id).collect();
+            let artists = super::library::album_artists(conn, &album_ids)?;
+            let profiles = unarr_core::store::catalog::list_quality_profiles(conn)?;
+            Ok((files, artists, profiles))
+        })
+        .await?;
+    let artist = files.first().and_then(|f| artists.get(&f.album_id)).copied();
+    let out: Vec<Value> = files
+        .iter()
+        .map(|f| {
+            let context = artist
+                .map(|(aid, profile)| (aid, super::library::below_cutoff(&profiles, profile, &f.quality)));
+            res::track_file_resource(f, context)
+        })
+        .collect();
+    Ok(accepted(Value::Array(out)))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1501,5 +1738,75 @@ mod tests {
         );
         assert_eq!(mbid_query("lidarr:not-an-id"), Some(None));
         assert_eq!(mbid_query("the la's"), None);
+    }
+    /// The fixture's library, in memory.
+    fn fixture_db() -> unarr_core::Db {
+        let db = unarr_core::Db::open_in_memory_for(unarr_core::Personality::Lidarr).unwrap();
+        let fixture =
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/lidarr/lidarr.db");
+        unarr_import::lidarr::import(&fixture, &db).unwrap();
+        db
+    }
+
+    /// `AlbumEditedService`: monitoring another release unlinks the tracks
+    /// of the release monitored until then, and only those, and asks for
+    /// the artist's folder to be rescanned.
+    #[test]
+    fn an_album_edit_unlinks_only_the_release_monitored_until_then() {
+        let db = fixture_db();
+        db.call_blocking(|conn| {
+            // An album with three releases or more, its tracks on every
+            // release linked to a file.
+            let album: i64 = conn.query_row(
+                "SELECT album_id FROM album_releases GROUP BY album_id HAVING COUNT(*) >= 3 ORDER BY album_id LIMIT 1",
+                [],
+                |r| r.get(0),
+            )?;
+            let releases: Vec<i64> = conn
+                .prepare("SELECT id FROM album_releases WHERE album_id = ?1 ORDER BY id")?
+                .query_map([album], |r| r.get(0))?
+                .collect::<Result<_, _>>()?;
+            let (old, new, other) = (releases[0], releases[1], releases[2]);
+            conn.execute("UPDATE album_releases SET monitored = (id = ?1) WHERE album_id = ?2", [old, album])?;
+            conn.execute(
+                "INSERT INTO track_files (album_id, path, size, date_added, modified, quality)
+                 VALUES (?1, '/music/linked.flac', 1, '2024-01-01T00:00:00Z', '2024-01-01T00:00:00Z', '{}')",
+                [album],
+            )?;
+            let file = conn.last_insert_rowid();
+            conn.execute(
+                "UPDATE tracks SET track_file_id = ?1
+                  WHERE album_release_id IN (SELECT id FROM album_releases WHERE album_id = ?2)",
+                [file, album],
+            )?;
+            let linked = |release: i64| -> rusqlite::Result<i64> {
+                conn.query_row(
+                    "SELECT COUNT(*) FROM tracks WHERE album_release_id = ?1 AND track_file_id != 0",
+                    [release],
+                    |r| r.get(0),
+                )
+            };
+            let (old_linked, new_linked, other_linked) = (linked(old)?, linked(new)?, linked(other)?);
+            assert!(old_linked > 0 && new_linked > 0 && other_linked > 0);
+
+            let body = serde_json::json!({
+                "id": album,
+                "monitored": true,
+                "anyReleaseOk": false,
+                "releases": releases.iter().map(|r| serde_json::json!({"id": r, "monitored": *r == new})).collect::<Vec<_>>(),
+            });
+            let (_, rescan) = save_album_edit(conn, album, &body)?.unwrap();
+            assert!(rescan.is_some(), "the artist's folder is rescanned");
+            assert_eq!(linked(old)?, 0, "the release monitored until then is unlinked");
+            assert_eq!(linked(new)?, new_linked, "the release monitored now keeps its links");
+            assert_eq!(linked(other)?, other_linked, "a release never monitored keeps its links");
+
+            // The same release again: nothing changes, nothing is rescanned.
+            let (_, rescan) = save_album_edit(conn, album, &body)?.unwrap();
+            assert!(rescan.is_none());
+            assert_eq!(linked(new)?, new_linked);
+            Ok(())
+        })
+        .unwrap();
     }
 }

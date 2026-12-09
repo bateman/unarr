@@ -1,0 +1,36 @@
+{
+  "body": {
+    "body": {
+      "clientUserAgent": "Python-urllib/3.13",
+      "completionMessage": "Completed",
+      "forceSync": false,
+      "isExclusive": false,
+      "isTypeExclusive": false,
+      "name": "ApplicationIndexerSync",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "clientUserAgent": "Python-urllib/3.13",
+    "commandName": "Application Indexer Sync",
+    "id": 62330,
+    "name": "ApplicationIndexerSync",
+    "priority": "normal",
+    "queued": "2026-12-09T14:31:59Z",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-09T14:31:59Z",
+    "stateChangeTime": "2026-12-09T14:31:59Z",
+    "status": "started",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-09T14:31:59Z",
+  "request": {
+    "body": "bodies/sync.json",
+    "method": "POST",
+    "path": "/api/v1/command"
+  },
+  "status": 201
+}

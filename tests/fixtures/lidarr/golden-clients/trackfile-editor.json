@@ -1,0 +1,75 @@
+{
+  "body": [
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:59Z",
+      "id": 219,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 01 - Jacqueline.mp3",
+      "quality": {
+        "quality": {
+          "id": 3,
+          "name": "MP3-256"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 2
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 20,
+      "releaseGroup": "GRP",
+      "size": 9260898
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:00Z",
+      "id": 655,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 02 - Tell Her Tonight.mp3",
+      "quality": {
+        "quality": {
+          "id": 3,
+          "name": "MP3-256"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 2
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 20,
+      "releaseGroup": "GRP",
+      "size": 5602722
+    }
+  ],
+  "recordedAt": "2026-12-09T17:04:51Z",
+  "request": {
+    "body": "bodies/trackfile-editor.json",
+    "method": "PUT",
+    "path": "/api/v1/trackfile/editor"
+  },
+  "status": 202
+}

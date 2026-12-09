@@ -1,0 +1,39 @@
+{
+  "body": {
+    "body": {
+      "albumIds": [
+        1344
+      ],
+      "isExclusive": false,
+      "isLongRunning": false,
+      "isTypeExclusive": false,
+      "name": "AlbumSearch",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Album Search",
+    "duration": "00:00:00.4705445",
+    "ended": "2026-12-09T17:04:31Z",
+    "id": 522748,
+    "message": "Album search completed. 0 reports downloaded.",
+    "name": "AlbumSearch",
+    "priority": "normal",
+    "queued": "2026-12-09T17:04:31Z",
+    "result": "successful",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-09T17:04:31Z",
+    "stateChangeTime": "2026-12-09T17:04:31Z",
+    "status": "completed",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-09T17:04:41Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/command/522748"
+  },
+  "status": 200
+}

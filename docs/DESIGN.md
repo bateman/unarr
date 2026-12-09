@@ -3654,3 +3654,33 @@ could not settle it. What changed, and what was decided on the way:
   reprocessing `POST /manualimport`; possibly also extras (lyrics, other
   files), root folder watching, `DownloadedAlbumsScan` and the metadata
   server in scans that add artists (`AddNewArtists`).
+
+## 32. Decisions taken in phase 6d (second half)
+
+- **The clients' requests come from their sources.** Unpackerr (1.1.0,
+  golift.io/starr 1.4.1) and Cleanuparr (its main of 30 November 2026)
+  are not run here; each request is written as the client's code builds
+  it, its query keys in that code's order (Go's sorted ones for starr),
+  and recorded against the real Lidarr (`golden-clients`). The import
+  hook's and `check-downloads`' come from decision 10's table, which was
+  read from the homelab repository. No homelab data enters the tree.
+- **The original's failures are kept where a client meets them.** A
+  `ManualImport` whose `downloadId` names a download no longer tracked
+  fails before importing, as the original's `NullReferenceException`
+  does; a failure marked from the history sends no `OnDownloadFailure`
+  and records a failed delivery, as the original's handler fails on the
+  missing tracked download. A client that works against the original
+  works the same against Unarr, and one that does not fails the same way.
+- **`VACUUM` off the database thread** (`Db::vacuum_aside`), Lidarr's
+  housekeeping only: a connection of its own, its writes waiting on the
+  lock (60 s), the thread's reads going on in WAL mode. Sonarr's, Radarr's
+  and Prowlarr's housekeeping are left as they are: their libraries are
+  smaller, and a change to them is measured with them.
+- **Held releases are read back from what Unarr stores**: the release
+  and the albums it was kept for; its quality is the title parsed again,
+  which is what the original stored from the same title.
+- **A static `fpcalc` for ARM64 is built, not bundled** (decision 2
+  unchanged): `make fpcalc-arm64` cross-compiles chromaprint 1.6.0 and
+  FFmpeg 8.0, configured as chromaprint's own release, with zig's musl;
+  the pin keeps its SHA-256, which the `fpcalc` workflow checks on a
+  fresh runner, so the recipe is shown to rebuild the same bytes.

@@ -487,3 +487,25 @@ pub async fn blocklist(State(state): State<AppState>, uri: Uri) -> ApiResult<Jso
     }
     Ok(Json(out))
 }
+
+/// `POST /history/failed/{id}`: the history's "Mark as failed"
+/// (`FailedDownloadService.MarkAsFailed(historyId)`), answered `{}`.
+pub async fn history_mark_failed(
+    State(state): State<AppState>,
+    axum::extract::Path(id): axum::extract::Path<i64>,
+) -> ApiResult<Json<Value>> {
+    let failed = unarr_core::music::downloads::failed::mark_history_as_failed(
+        state.music_downloads(),
+        id,
+        false,
+        state.now(),
+    )
+    .await?;
+    if failed.is_none() {
+        return Err(ApiError::ModelNotFound(format!(
+            "EntityHistory with ID {id} does not exist"
+        )));
+    }
+    super::queue::broadcast_queue(&state);
+    Ok(Json(json!({})))
+}

@@ -1,0 +1,39 @@
+{
+  "body": {
+    "appData": "/config",
+    "appName": "Lidarr",
+    "authentication": "forms",
+    "branch": "master",
+    "buildTime": "2026-09-14T15:55:45Z",
+    "databaseType": "sqLite",
+    "databaseVersion": "3.53.4",
+    "instanceName": "Lidarr",
+    "isAdmin": false,
+    "isContainerized": false,
+    "isDebug": false,
+    "isDocker": false,
+    "isLinux": true,
+    "isNetCore": true,
+    "isOsx": false,
+    "isProduction": true,
+    "isUserInteractive": true,
+    "isWindows": false,
+    "migrationVersion": 81,
+    "mode": "console",
+    "osName": "ubuntu",
+    "osVersion": "24.04",
+    "packageUpdateMechanism": "builtIn",
+    "runtimeName": "netcore",
+    "runtimeVersion": "8.0.27",
+    "startTime": "2026-12-09T17:03:41Z",
+    "startupPath": "/home/user/unarr/.cache/lidarr/Lidarr",
+    "urlBase": "",
+    "version": "3.1.6.5079"
+  },
+  "recordedAt": "2026-12-09T17:03:52Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/system/status"
+  },
+  "status": 200
+}

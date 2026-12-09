@@ -1,0 +1,4402 @@
+{
+  "body": [
+    {
+      "added": "2026-03-07T15:30:23Z",
+      "artistName": "Course of Nature",
+      "artistType": "Group",
+      "cleanName": "coursenature",
+      "disambiguation": "",
+      "discogsId": 0,
+      "ended": true,
+      "foreignArtistId": "cef7cb41-f001-45e7-9e07-335a78232c05",
+      "genres": [
+        "Alternative Rock"
+      ],
+      "id": 16,
+      "images": [],
+      "lastAlbum": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:30:23Z",
+          "artistName": "Course of Nature",
+          "artistType": "Group",
+          "cleanName": "coursenature",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "foreignArtistId": "cef7cb41-f001-45e7-9e07-335a78232c05",
+          "genres": [
+            "Alternative Rock"
+          ],
+          "id": 16,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Course_of_Nature"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/course_of_nature"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000782815"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/1072899"
+            },
+            {
+              "name": "google",
+              "url": "https://play.google.com/store/music/artist?id=Awmfudstufp3w3cerlgr5d44a2e"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id150750"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "path": "/music/Course of Nature",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 8.0,
+            "votes": 1
+          },
+          "sortName": "course nature",
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 16,
+        "disambiguation": "",
+        "duration": 2280000,
+        "foreignAlbumId": "a346b399-01ac-32cc-b12a-dc53bbef0efa",
+        "genres": [
+          "Alternative Rock"
+        ],
+        "id": 398,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/6ebd11e9-af72-4088-9c0c-cc7dc4dc13eb/46332937432-1200.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Damaged_(Course_of_Nature_album)"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q651994"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 2,
+        "ratings": {
+          "value": 8.0,
+          "votes": 1
+        },
+        "releaseDate": "2008-01-29T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 398,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2280000,
+            "foreignReleaseId": "6ebd11e9-af72-4088-9c0c-cc7dc4dc13eb",
+            "format": "CD",
+            "id": 4940,
+            "label": [
+              "Silent Majority Group"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Damaged",
+            "trackCount": 10
+          }
+        ],
+        "secondaryTypes": [],
+        "title": "Damaged"
+      },
+      "links": [
+        {
+          "name": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Course_of_Nature"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/artist/course_of_nature"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/artist/mn0000782815"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/artist/1072899"
+        },
+        {
+          "name": "google",
+          "url": "https://play.google.com/store/music/artist?id=Awmfudstufp3w3cerlgr5d44a2e"
+        },
+        {
+          "name": "apple",
+          "url": "https://itunes.apple.com/us/artist/id150750"
+        }
+      ],
+      "metadataProfileId": 1,
+      "monitorNewItems": "all",
+      "monitored": false,
+      "nextAlbum": null,
+      "path": "/music/Course of Nature",
+      "qualityProfileId": 2,
+      "ratings": {
+        "value": 8.0,
+        "votes": 1
+      },
+      "rootFolderPath": "/music",
+      "sortName": "course nature",
+      "statistics": {
+        "albumCount": 2,
+        "percentOfTracks": 50.0,
+        "sizeOnDisk": 100391550,
+        "totalTrackCount": 20,
+        "trackCount": 20,
+        "trackFileCount": 10
+      },
+      "status": "ended",
+      "tadbId": 0,
+      "tags": []
+    },
+    {
+      "added": "2026-03-07T15:31:54Z",
+      "artistName": "Franz Ferdinand",
+      "artistType": "Group",
+      "cleanName": "franzferdinand",
+      "disambiguation": "Scottish rock band",
+      "discogsId": 0,
+      "ended": false,
+      "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+      "genres": [
+        "Indie Rock",
+        "Post-Punk Revival",
+        "Dance-Punk",
+        "Art Rock",
+        "Alternative Dance",
+        "Alternative Rock",
+        "Post-Punk",
+        "New Wave",
+        "Rock",
+        "Indietronica",
+        "Dance-Rock",
+        "Indie Pop",
+        "Britpop",
+        "Pop"
+      ],
+      "id": 27,
+      "images": [],
+      "lastAlbum": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:31:54Z",
+          "artistName": "Franz Ferdinand",
+          "artistType": "Group",
+          "cleanName": "franzferdinand",
+          "disambiguation": "Scottish rock band",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+          "genres": [
+            "Indie Rock",
+            "Post-Punk Revival",
+            "Dance-Punk",
+            "Art Rock",
+            "Alternative Dance",
+            "Alternative Rock",
+            "Post-Punk",
+            "New Wave",
+            "Rock",
+            "Indietronica",
+            "Dance-Rock",
+            "Indie Pop",
+            "Britpop",
+            "Pop"
+          ],
+          "id": 27,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "franzferdinand",
+              "url": "http://www.franzferdinand.co.uk/"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/170994"
+            },
+            {
+              "name": "franzferdinand",
+              "url": "http://www.franzferdinand.net/"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm1661222/"
+            },
+            {
+              "name": "myspace",
+              "url": "https://myspace.com/franzferdinand"
+            },
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/officialfranzferdinand"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000172582"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Franz+Ferdinand"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q173180"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+            },
+            {
+              "name": "secondhandsongs",
+              "url": "https://secondhandsongs.com/artist/18999"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/168721284"
+            },
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/Franz_Ferdinand"
+            },
+            {
+              "name": "wikimedia",
+              "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+            },
+            {
+              "name": "muzikum",
+              "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+            },
+            {
+              "name": "tumblr",
+              "url": "http://rightthoughtsrightwords.tumblr.com/"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/franzferdinand"
+            },
+            {
+              "name": "worldcat",
+              "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+            },
+            {
+              "name": "d-nb",
+              "url": "https://d-nb.info/gnd/6507800-7"
+            },
+            {
+              "name": "loc",
+              "url": "http://id.loc.gov/authorities/names/no2004019522"
+            },
+            {
+              "name": "bnf",
+              "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/franz_ferdinand/"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/323763"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/919"
+            },
+            {
+              "name": "franzferdinand",
+              "url": "https://franzferdinand.com/"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/franz-ferdinand"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/27439"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/596"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Franz-Ferdinand/"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/6596751"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/6596751"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id6596751"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+            },
+            {
+              "name": "junodownload",
+              "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+            },
+            {
+              "name": "tiktok",
+              "url": "https://www.tiktok.com/@officialfranzferdinand"
+            },
+            {
+              "name": "threads",
+              "url": "https://www.threads.com/@franz_ferdinand"
+            },
+            {
+              "name": "jaxsta",
+              "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+            },
+            {
+              "name": "bandcamp",
+              "url": "https://franzferdinand.bandcamp.com/"
+            },
+            {
+              "name": "punk-lyrics",
+              "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Franz Ferdinand",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 8.8,
+            "votes": 16
+          },
+          "sortName": "franz ferdinand",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 27,
+        "disambiguation": "",
+        "duration": 0,
+        "foreignAlbumId": "e80d247a-57a4-4a1a-a1ce-d7e3503d8505",
+        "genres": [
+          "Alternative Rock",
+          "Indie Rock",
+          "Rock"
+        ],
+        "id": 1345,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/68d6051d-83f9-4ff1-99cc-47b558021f44/38288269248-1200.jpg"
+          }
+        ],
+        "lastSearchTime": "2026-04-12T09:12:36Z",
+        "links": [],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "Franz Ferdinand",
+            "mediumNumber": 1
+          },
+          {
+            "mediumFormat": "CD",
+            "mediumName": "You Could Have It So Much Better",
+            "mediumNumber": 2
+          },
+          {
+            "mediumFormat": "CD",
+            "mediumName": "Tonight",
+            "mediumNumber": 3
+          },
+          {
+            "mediumFormat": "CD",
+            "mediumName": "Right Thoughts, Right Words, Right Action",
+            "mediumNumber": 4
+          },
+          {
+            "mediumFormat": "CD",
+            "mediumName": "Always Ascending",
+            "mediumNumber": 5
+          }
+        ],
+        "mediumCount": 5,
+        "monitored": true,
+        "overview": "",
+        "profileId": 2,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "2022-11-18T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 1345,
+            "country": [
+              "Japan"
+            ],
+            "disambiguation": "",
+            "duration": 0,
+            "foreignReleaseId": "68d6051d-83f9-4ff1-99cc-47b558021f44",
+            "format": "5xCD",
+            "id": 13523,
+            "label": [
+              "Beat Records",
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "Franz Ferdinand",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "You Could Have It So Much Better",
+                "mediumNumber": 2
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "Tonight",
+                "mediumNumber": 3
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "Right Thoughts, Right Words, Right Action",
+                "mediumNumber": 4
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "Always Ascending",
+                "mediumNumber": 5
+              }
+            ],
+            "mediumCount": 5,
+            "monitored": true,
+            "status": "Official",
+            "title": "Albums (2004 - 2018)",
+            "trackCount": 68
+          }
+        ],
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "title": "Albums (2004 - 2018)"
+      },
+      "links": [
+        {
+          "name": "franzferdinand",
+          "url": "http://www.franzferdinand.co.uk/"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/artist/170994"
+        },
+        {
+          "name": "franzferdinand",
+          "url": "http://www.franzferdinand.net/"
+        },
+        {
+          "name": "imdb",
+          "url": "https://www.imdb.com/name/nm1661222/"
+        },
+        {
+          "name": "myspace",
+          "url": "https://myspace.com/franzferdinand"
+        },
+        {
+          "name": "facebook",
+          "url": "https://www.facebook.com/officialfranzferdinand"
+        },
+        {
+          "name": "youtube",
+          "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+        },
+        {
+          "name": "bbc",
+          "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/artist/mn0000172582"
+        },
+        {
+          "name": "last",
+          "url": "https://www.last.fm/music/Franz+Ferdinand"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q173180"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+        },
+        {
+          "name": "secondhandsongs",
+          "url": "https://secondhandsongs.com/artist/18999"
+        },
+        {
+          "name": "viaf",
+          "url": "http://viaf.org/viaf/168721284"
+        },
+        {
+          "name": "twitter",
+          "url": "https://twitter.com/Franz_Ferdinand"
+        },
+        {
+          "name": "wikimedia",
+          "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+        },
+        {
+          "name": "muzikum",
+          "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+        },
+        {
+          "name": "tumblr",
+          "url": "http://rightthoughtsrightwords.tumblr.com/"
+        },
+        {
+          "name": "soundcloud",
+          "url": "https://soundcloud.com/franzferdinand"
+        },
+        {
+          "name": "worldcat",
+          "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+        },
+        {
+          "name": "d-nb",
+          "url": "https://d-nb.info/gnd/6507800-7"
+        },
+        {
+          "name": "loc",
+          "url": "http://id.loc.gov/authorities/names/no2004019522"
+        },
+        {
+          "name": "bnf",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+        },
+        {
+          "name": "instagram",
+          "url": "https://www.instagram.com/franz_ferdinand/"
+        },
+        {
+          "name": "spotify",
+          "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+        },
+        {
+          "name": "songkick",
+          "url": "https://www.songkick.com/artists/323763"
+        },
+        {
+          "name": "deezer",
+          "url": "https://www.deezer.com/artist/919"
+        },
+        {
+          "name": "franzferdinand",
+          "url": "https://franzferdinand.com/"
+        },
+        {
+          "name": "youtube",
+          "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+        },
+        {
+          "name": "imvdb",
+          "url": "https://imvdb.com/n/franz-ferdinand"
+        },
+        {
+          "name": "tidal",
+          "url": "https://tidal.com/artist/27439"
+        },
+        {
+          "name": "youtube",
+          "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+        },
+        {
+          "name": "bandsintown",
+          "url": "https://www.bandsintown.com/a/596"
+        },
+        {
+          "name": "youtube",
+          "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+        },
+        {
+          "name": "whosampled",
+          "url": "https://www.whosampled.com/Franz-Ferdinand/"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/gb/artist/6596751"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/gb/artist/6596751"
+        },
+        {
+          "name": "apple",
+          "url": "https://itunes.apple.com/us/artist/id6596751"
+        },
+        {
+          "name": "musik-sammler",
+          "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+        },
+        {
+          "name": "junodownload",
+          "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+        },
+        {
+          "name": "tiktok",
+          "url": "https://www.tiktok.com/@officialfranzferdinand"
+        },
+        {
+          "name": "threads",
+          "url": "https://www.threads.com/@franz_ferdinand"
+        },
+        {
+          "name": "jaxsta",
+          "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+        },
+        {
+          "name": "bandcamp",
+          "url": "https://franzferdinand.bandcamp.com/"
+        },
+        {
+          "name": "punk-lyrics",
+          "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+        },
+        {
+          "name": "youtube",
+          "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+        }
+      ],
+      "metadataProfileId": 1,
+      "monitorNewItems": "all",
+      "monitored": true,
+      "nextAlbum": null,
+      "path": "/music/Franz Ferdinand",
+      "qualityProfileId": 2,
+      "ratings": {
+        "value": 8.8,
+        "votes": 16
+      },
+      "rootFolderPath": "/music",
+      "sortName": "franz ferdinand",
+      "statistics": {
+        "albumCount": 11,
+        "percentOfTracks": 28.88888888888889,
+        "sizeOnDisk": 2872478846,
+        "totalTrackCount": 238,
+        "trackCount": 225,
+        "trackFileCount": 65
+      },
+      "status": "continuing",
+      "tadbId": 0,
+      "tags": []
+    },
+    {
+      "added": "2026-03-07T15:33:12Z",
+      "artistName": "Julian Plenti",
+      "artistType": "Person",
+      "cleanName": "julianplenti",
+      "disambiguation": "",
+      "discogsId": 0,
+      "ended": false,
+      "foreignArtistId": "b786b1c2-be35-497e-8d0f-089265f177da",
+      "genres": [
+        "Indie Rock"
+      ],
+      "id": 39,
+      "images": [],
+      "lastAlbum": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:33:12Z",
+          "artistName": "Julian Plenti",
+          "artistType": "Person",
+          "cleanName": "julianplenti",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "b786b1c2-be35-497e-8d0f-089265f177da",
+          "genres": [
+            "Indie Rock"
+          ],
+          "id": 39,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "julianplenti",
+              "url": "http://julianplenti.com/"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/493046"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q1986211"
+            },
+            {
+              "name": "wikimedia",
+              "url": "https://commons.wikimedia.org/wiki/File:Paul_Banks_(2009).jpg"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/3632933"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/261220"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/4RlEYUI2Q5gKfDn1VwKQpK"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "overview": "Paul Julian Banks is a British-American musician, singer, songwriter, and DJ. Noted for his baritone singing voice, he is best known as the lead vocalist, rhythm guitarist, and studio bassist of the American rock band Interpol. He released a solo album called Julian Plenti is... Skyscraper in 2009 under the name Julian Plenti, though his solo material is now recorded under his real name.",
+          "path": "/music/Julian Plenti",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 0,
+            "votes": 0
+          },
+          "sortName": "julian plenti",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 39,
+        "disambiguation": "",
+        "duration": 2246049,
+        "foreignAlbumId": "3d4a008d-6e47-45bb-aacf-926159da1003",
+        "genres": [
+          "Indie Rock",
+          "Electronic",
+          "Pop",
+          "Rock"
+        ],
+        "id": 122,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/4a78bc5a-0e8e-4b1b-aa2b-924fe33c1dd9/7843490453-1200.jpg"
+          },
+          {
+            "coverType": "disc",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/4a78bc5a-0e8e-4b1b-aa2b-924fe33c1dd9/7843828653-1200.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/reviews/8n3n"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/172934"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q3189099"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "2009-08-03T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 122,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 2246051,
+            "foreignReleaseId": "0dc5c78e-2fa9-4102-a73b-d396ab4ab715",
+            "format": "Digital Media",
+            "id": 1476,
+            "label": [
+              "Matador"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Julian Plenti Is... Skyscraper",
+            "trackCount": 11
+          },
+          {
+            "albumId": 122,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2246049,
+            "foreignReleaseId": "79efd340-1a1d-4c8f-816b-b4de63140619",
+            "format": "CD",
+            "id": 1477,
+            "label": [
+              "Matador"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Promotion",
+            "title": "Julian Plenti Is... Skyscraper",
+            "trackCount": 11
+          },
+          {
+            "albumId": 122,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2246049,
+            "foreignReleaseId": "b4eff532-ffac-410f-8999-90dff7337ad9",
+            "format": "12\" Vinyl",
+            "id": 1478,
+            "label": [
+              "Matador"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Julian Plenti Is... Skyscraper",
+            "trackCount": 11
+          },
+          {
+            "albumId": 122,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2246049,
+            "foreignReleaseId": "4a78bc5a-0e8e-4b1b-aa2b-924fe33c1dd9",
+            "format": "CD",
+            "id": 1479,
+            "label": [
+              "Matador"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Julian Plenti Is... Skyscraper",
+            "trackCount": 11
+          },
+          {
+            "albumId": 122,
+            "country": [],
+            "disambiguation": "",
+            "duration": 2474000,
+            "foreignReleaseId": "b33aa898-cf34-4eb4-ab62-27185b79430c",
+            "format": "Digital Media",
+            "id": 14482,
+            "label": [
+              "Matador"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Julian Plenti Is... Skyscraper",
+            "trackCount": 12
+          }
+        ],
+        "secondaryTypes": [],
+        "title": "Julian Plenti Is... Skyscraper"
+      },
+      "links": [
+        {
+          "name": "julianplenti",
+          "url": "http://julianplenti.com/"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/artist/493046"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1986211"
+        },
+        {
+          "name": "wikimedia",
+          "url": "https://commons.wikimedia.org/wiki/File:Paul_Banks_(2009).jpg"
+        },
+        {
+          "name": "tidal",
+          "url": "https://tidal.com/artist/3632933"
+        },
+        {
+          "name": "deezer",
+          "url": "https://www.deezer.com/artist/261220"
+        },
+        {
+          "name": "spotify",
+          "url": "https://open.spotify.com/artist/4RlEYUI2Q5gKfDn1VwKQpK"
+        }
+      ],
+      "metadataProfileId": 1,
+      "monitorNewItems": "all",
+      "monitored": false,
+      "nextAlbum": null,
+      "overview": "Paul Julian Banks is a British-American musician, singer, songwriter, and DJ. Noted for his baritone singing voice, he is best known as the lead vocalist, rhythm guitarist, and studio bassist of the American rock band Interpol. He released a solo album called Julian Plenti is... Skyscraper in 2009 under the name Julian Plenti, though his solo material is now recorded under his real name.",
+      "path": "/music/Julian Plenti",
+      "qualityProfileId": 2,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "rootFolderPath": "/music",
+      "sortName": "julian plenti",
+      "statistics": {
+        "albumCount": 2,
+        "percentOfTracks": 50.0,
+        "sizeOnDisk": 58094488,
+        "totalTrackCount": 22,
+        "trackCount": 22,
+        "trackFileCount": 11
+      },
+      "status": "continuing",
+      "tadbId": 0,
+      "tags": []
+    },
+    {
+      "added": "2026-03-07T15:35:38Z",
+      "artistName": "Nothing But Thieves",
+      "artistType": "Group",
+      "cleanName": "nothingbutthieves",
+      "disambiguation": "English rock band",
+      "discogsId": 0,
+      "ended": false,
+      "foreignArtistId": "7e2e4e3a-4e85-4d5a-b78e-5e4afd467a3e",
+      "genres": [
+        "Alternative Rock",
+        "Rock",
+        "Pop Rock",
+        "Art Rock",
+        "Hard Rock",
+        "Indie Rock"
+      ],
+      "id": 51,
+      "images": [],
+      "lastAlbum": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:35:38Z",
+          "artistName": "Nothing But Thieves",
+          "artistType": "Group",
+          "cleanName": "nothingbutthieves",
+          "disambiguation": "English rock band",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "7e2e4e3a-4e85-4d5a-b78e-5e4afd467a3e",
+          "genres": [
+            "Alternative Rock",
+            "Rock",
+            "Pop Rock",
+            "Art Rock",
+            "Hard Rock",
+            "Indie Rock"
+          ],
+          "id": 51,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/NothingButThieves"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/nothingbutthieves"
+            },
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/NBThieves"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/4234599"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/NothingButThieves/"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCLALxXQK2MzgTbF37FCTOSA"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0003267167"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/1kDGbuxWknIKx4FlgWxiSp"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Nothing+But+Thieves"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q20684996"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/7e2e4e3a-4e85-4d5a-b78e-5e4afd467a3e"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/4441173"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/1460592"
+            },
+            {
+              "name": "google",
+              "url": "https://play.google.com/store/music/artist?id=Ayrium47terk4yg6fik6z5xceje"
+            },
+            {
+              "name": "genius",
+              "url": "https://genius.com/artists/Nothing-but-thieves"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/2210161"
+            },
+            {
+              "name": "7digital",
+              "url": "https://www.7digital.com/artist/nothing-but-thieves"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm7914811/"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/nothing-but-thieves"
+            },
+            {
+              "name": "purevolume",
+              "url": "http://www.purevolume.com/NothingButThieves"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/nothing-but-thieves/"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Nothing-but-Thieves/"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/nothing_but_thieves"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/18145541706696600718"
+            },
+            {
+              "name": "spirit-of-rock",
+              "url": "http://www.spirit-of-rock.com/groupe-groupe-Nothing_But_Thieves-l-en.html"
+            },
+            {
+              "name": "livefans",
+              "url": "https://www.livefans.jp/artists/58249"
+            },
+            {
+              "name": "musixmatch",
+              "url": "https://www.musixmatch.com/artist/Nothing-but-Thieves"
+            },
+            {
+              "name": "napster",
+              "url": "https://us.napster.com/artist/nothing-but-thieves"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/nothing-but-thieves-2bd88822.html"
+            },
+            {
+              "name": "amazon",
+              "url": "https://music.amazon.com/artists/B0080JVO3U"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/5164477"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/524830875"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/524830875"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCAZtC3nKx-BGomyQz0Vhh3Q"
+            },
+            {
+              "name": "nbthieves",
+              "url": "https://www.nbthieves.com/"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UChT-gK2vEdLZcVu6Z1nXcIA"
+            },
+            {
+              "name": "45cat",
+              "url": "https://www.45cat.com/artist/nothing-but-thieves"
+            },
+            {
+              "name": "cdjapan",
+              "url": "https://www.cdjapan.co.jp/person/700731330"
+            },
+            {
+              "name": "mora",
+              "url": "https://mora.jp/artist/470586/all"
+            },
+            {
+              "name": "muziekweb",
+              "url": "https://www.muziekweb.nl/Link/M00000466968/POPULAR/"
+            },
+            {
+              "name": "secondhandsongs",
+              "url": "https://secondhandsongs.com/artist/188298"
+            },
+            {
+              "name": "loc",
+              "url": "http://id.loc.gov/authorities/names/n2017016485"
+            },
+            {
+              "name": "worldcat",
+              "url": "https://www.worldcat.org/identities/lccn-n2017016485/"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id524830875"
+            },
+            {
+              "name": "tiktok",
+              "url": "https://www.tiktok.com/@nbthieves"
+            },
+            {
+              "name": "threads",
+              "url": "https://www.threads.com/@nothingbutthieves"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1841735"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1841735"
+            },
+            {
+              "name": "beatport",
+              "url": "https://www.beatport.com/artist/nothing-but-thieves/440208"
+            },
+            {
+              "name": "co",
+              "url": "https://music.bugs.co.kr/artist/80198626"
+            },
+            {
+              "name": "co",
+              "url": "https://music.bugs.co.kr/artist/80198626"
+            },
+            {
+              "name": "maniadb",
+              "url": "http://www.maniadb.com/artist/423510"
+            },
+            {
+              "name": "melon",
+              "url": "https://www.melon.com/artist/detail.htm?artistId=779064"
+            },
+            {
+              "name": "melon",
+              "url": "https://www.melon.com/artist/detail.htm?artistId=779064"
+            },
+            {
+              "name": "muzikum",
+              "url": "https://muzikum.eu/en/nothing-but-thieves/lyrics"
+            },
+            {
+              "name": "ototoy",
+              "url": "https://ototoy.jp/_/default/a/711780"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/nothing-but-thieves/1841735"
+            },
+            {
+              "name": "traxsource",
+              "url": "https://www.traxsource.com/artist/752131"
+            },
+            {
+              "name": "line",
+              "url": "https://music.line.me/webapp/artist/mi0000000000994a07"
+            },
+            {
+              "name": "naver",
+              "url": "https://vibe.naver.com/artist/342169"
+            },
+            {
+              "name": "naver",
+              "url": "https://vibe.naver.com/artist/342169"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/mx/artist/524830875"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Nothing But Thieves",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 10.0,
+            "votes": 3
+          },
+          "sortName": "nothing but thieves",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 51,
+        "disambiguation": "",
+        "duration": 2634000,
+        "foreignAlbumId": "ea6b57e7-74ec-438a-8947-a1650fd4bd36",
+        "genres": [],
+        "id": 1607,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/7bd2b399-96b1-4955-a990-e7b85be63819/45306643337-1200.jpg"
+          }
+        ],
+        "lastSearchTime": "2026-09-26T15:22:52Z",
+        "links": [
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0004820570"
+          },
+          {
+            "name": "genius",
+            "url": "https://genius.com/albums/Nothing-but-thieves/Stray-dogs"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/release/album/nothing-but-thieves/stray-dogs/"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "Digital Media",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 2,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "2026-09-25T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 1607,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 2634000,
+            "foreignReleaseId": "7bd2b399-96b1-4955-a990-e7b85be63819",
+            "format": "Digital Media",
+            "id": 14189,
+            "label": [
+              "Sony Music UK"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Stray Dogs",
+            "trackCount": 12
+          },
+          {
+            "albumId": 1607,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 2634000,
+            "foreignReleaseId": "dc27ea99-a28a-4eee-834e-04e39d70c337",
+            "format": "CD",
+            "id": 14759,
+            "label": [
+              "Sony Music UK"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Stray Dogs",
+            "trackCount": 12
+          }
+        ],
+        "secondaryTypes": [],
+        "title": "Stray Dogs"
+      },
+      "links": [
+        {
+          "name": "facebook",
+          "url": "https://www.facebook.com/NothingButThieves"
+        },
+        {
+          "name": "soundcloud",
+          "url": "https://soundcloud.com/nothingbutthieves"
+        },
+        {
+          "name": "twitter",
+          "url": "https://twitter.com/NBThieves"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/artist/4234599"
+        },
+        {
+          "name": "instagram",
+          "url": "https://www.instagram.com/NothingButThieves/"
+        },
+        {
+          "name": "youtube",
+          "url": "https://www.youtube.com/channel/UCLALxXQK2MzgTbF37FCTOSA"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/artist/mn0003267167"
+        },
+        {
+          "name": "spotify",
+          "url": "https://open.spotify.com/artist/1kDGbuxWknIKx4FlgWxiSp"
+        },
+        {
+          "name": "last",
+          "url": "https://www.last.fm/music/Nothing+But+Thieves"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q20684996"
+        },
+        {
+          "name": "bbc",
+          "url": "https://www.bbc.co.uk/music/artists/7e2e4e3a-4e85-4d5a-b78e-5e4afd467a3e"
+        },
+        {
+          "name": "songkick",
+          "url": "https://www.songkick.com/artists/4441173"
+        },
+        {
+          "name": "bandsintown",
+          "url": "https://www.bandsintown.com/a/1460592"
+        },
+        {
+          "name": "google",
+          "url": "https://play.google.com/store/music/artist?id=Ayrium47terk4yg6fik6z5xceje"
+        },
+        {
+          "name": "genius",
+          "url": "https://genius.com/artists/Nothing-but-thieves"
+        },
+        {
+          "name": "deezer",
+          "url": "https://www.deezer.com/artist/2210161"
+        },
+        {
+          "name": "7digital",
+          "url": "https://www.7digital.com/artist/nothing-but-thieves"
+        },
+        {
+          "name": "imdb",
+          "url": "https://www.imdb.com/name/nm7914811/"
+        },
+        {
+          "name": "imvdb",
+          "url": "https://imvdb.com/n/nothing-but-thieves"
+        },
+        {
+          "name": "purevolume",
+          "url": "http://www.purevolume.com/NothingButThieves"
+        },
+        {
+          "name": "musik-sammler",
+          "url": "https://www.musik-sammler.de/artist/nothing-but-thieves/"
+        },
+        {
+          "name": "whosampled",
+          "url": "https://www.whosampled.com/Nothing-but-Thieves/"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/artist/nothing_but_thieves"
+        },
+        {
+          "name": "viaf",
+          "url": "http://viaf.org/viaf/18145541706696600718"
+        },
+        {
+          "name": "spirit-of-rock",
+          "url": "http://www.spirit-of-rock.com/groupe-groupe-Nothing_But_Thieves-l-en.html"
+        },
+        {
+          "name": "livefans",
+          "url": "https://www.livefans.jp/artists/58249"
+        },
+        {
+          "name": "musixmatch",
+          "url": "https://www.musixmatch.com/artist/Nothing-but-Thieves"
+        },
+        {
+          "name": "napster",
+          "url": "https://us.napster.com/artist/nothing-but-thieves"
+        },
+        {
+          "name": "setlist",
+          "url": "https://www.setlist.fm/setlists/nothing-but-thieves-2bd88822.html"
+        },
+        {
+          "name": "amazon",
+          "url": "https://music.amazon.com/artists/B0080JVO3U"
+        },
+        {
+          "name": "tidal",
+          "url": "https://tidal.com/artist/5164477"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/gb/artist/524830875"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/gb/artist/524830875"
+        },
+        {
+          "name": "youtube",
+          "url": "https://www.youtube.com/channel/UCAZtC3nKx-BGomyQz0Vhh3Q"
+        },
+        {
+          "name": "nbthieves",
+          "url": "https://www.nbthieves.com/"
+        },
+        {
+          "name": "youtube",
+          "url": "https://music.youtube.com/channel/UChT-gK2vEdLZcVu6Z1nXcIA"
+        },
+        {
+          "name": "45cat",
+          "url": "https://www.45cat.com/artist/nothing-but-thieves"
+        },
+        {
+          "name": "cdjapan",
+          "url": "https://www.cdjapan.co.jp/person/700731330"
+        },
+        {
+          "name": "mora",
+          "url": "https://mora.jp/artist/470586/all"
+        },
+        {
+          "name": "muziekweb",
+          "url": "https://www.muziekweb.nl/Link/M00000466968/POPULAR/"
+        },
+        {
+          "name": "secondhandsongs",
+          "url": "https://secondhandsongs.com/artist/188298"
+        },
+        {
+          "name": "loc",
+          "url": "http://id.loc.gov/authorities/names/n2017016485"
+        },
+        {
+          "name": "worldcat",
+          "url": "https://www.worldcat.org/identities/lccn-n2017016485/"
+        },
+        {
+          "name": "apple",
+          "url": "https://itunes.apple.com/us/artist/id524830875"
+        },
+        {
+          "name": "tiktok",
+          "url": "https://www.tiktok.com/@nbthieves"
+        },
+        {
+          "name": "threads",
+          "url": "https://www.threads.com/@nothingbutthieves"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://open.qobuz.com/artist/1841735"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://open.qobuz.com/artist/1841735"
+        },
+        {
+          "name": "beatport",
+          "url": "https://www.beatport.com/artist/nothing-but-thieves/440208"
+        },
+        {
+          "name": "co",
+          "url": "https://music.bugs.co.kr/artist/80198626"
+        },
+        {
+          "name": "co",
+          "url": "https://music.bugs.co.kr/artist/80198626"
+        },
+        {
+          "name": "maniadb",
+          "url": "http://www.maniadb.com/artist/423510"
+        },
+        {
+          "name": "melon",
+          "url": "https://www.melon.com/artist/detail.htm?artistId=779064"
+        },
+        {
+          "name": "melon",
+          "url": "https://www.melon.com/artist/detail.htm?artistId=779064"
+        },
+        {
+          "name": "muzikum",
+          "url": "https://muzikum.eu/en/nothing-but-thieves/lyrics"
+        },
+        {
+          "name": "ototoy",
+          "url": "https://ototoy.jp/_/default/a/711780"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://www.qobuz.com/gb-en/interpreter/nothing-but-thieves/1841735"
+        },
+        {
+          "name": "traxsource",
+          "url": "https://www.traxsource.com/artist/752131"
+        },
+        {
+          "name": "line",
+          "url": "https://music.line.me/webapp/artist/mi0000000000994a07"
+        },
+        {
+          "name": "naver",
+          "url": "https://vibe.naver.com/artist/342169"
+        },
+        {
+          "name": "naver",
+          "url": "https://vibe.naver.com/artist/342169"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/mx/artist/524830875"
+        }
+      ],
+      "metadataProfileId": 1,
+      "monitorNewItems": "all",
+      "monitored": true,
+      "nextAlbum": null,
+      "path": "/music/Nothing But Thieves",
+      "qualityProfileId": 2,
+      "ratings": {
+        "value": 10.0,
+        "votes": 3
+      },
+      "rootFolderPath": "/music",
+      "sortName": "nothing but thieves",
+      "statistics": {
+        "albumCount": 5,
+        "percentOfTracks": 100,
+        "sizeOnDisk": 2187045980,
+        "totalTrackCount": 70,
+        "trackCount": 70,
+        "trackFileCount": 70
+      },
+      "status": "continuing",
+      "tadbId": 0,
+      "tags": []
+    },
+    {
+      "added": "2026-03-07T15:37:19Z",
+      "artistName": "Porno for Pyros",
+      "artistType": "Group",
+      "cleanName": "pornoforpyros",
+      "disambiguation": "",
+      "discogsId": 0,
+      "ended": true,
+      "foreignArtistId": "211ee5ca-67e3-4845-8313-6e6cbab95b1b",
+      "genres": [],
+      "id": 56,
+      "images": [],
+      "lastAlbum": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:37:19Z",
+          "artistName": "Porno for Pyros",
+          "artistType": "Group",
+          "cleanName": "pornoforpyros",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "foreignArtistId": "211ee5ca-67e3-4845-8313-6e6cbab95b1b",
+          "genres": [],
+          "id": 56,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/252152"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q932429"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000355208"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/porno_for_pyros"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/58etTNn7xmsQZhjnfjpAXL"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/175963"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/13897"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/266682"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "path": "/music/Porno for Pyros",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 8.0,
+            "votes": 1
+          },
+          "sortName": "porno for pyros",
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 56,
+        "disambiguation": "",
+        "duration": 2316000,
+        "foreignAlbumId": "0ef41724-84e2-4418-bf6e-d85ab6b0dc19",
+        "genres": [],
+        "id": 1608,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/8252d38c-8d61-49dd-9e9c-3d9f231df8b1/40465792989-1200.jpg"
+          }
+        ],
+        "links": [],
+        "media": [
+          {
+            "mediumFormat": "Vinyl",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 2,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "2024-10-25T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 1608,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2316000,
+            "foreignReleaseId": "8252d38c-8d61-49dd-9e9c-3d9f231df8b1",
+            "format": "Vinyl",
+            "id": 14300,
+            "label": [
+              "Rhino Vinyl"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Pyrotechnics: Porno for Pyros' Latest & Greatest",
+            "trackCount": 10
+          },
+          {
+            "albumId": 1608,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 2323000,
+            "foreignReleaseId": "5bda0e87-5c4f-4671-8e85-e5bd8fe5f765",
+            "format": "Digital Media",
+            "id": 14301,
+            "label": [
+              "Rhino",
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Pyrotechnics: Porno For Pyros' Latest & Greatest",
+            "trackCount": 10
+          }
+        ],
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "title": "Pyrotechnics: Porno for Pyros' Latest & Greatest"
+      },
+      "links": [
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/artist/252152"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q932429"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/artist/mn0000355208"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/artist/porno_for_pyros"
+        },
+        {
+          "name": "spotify",
+          "url": "https://open.spotify.com/artist/58etTNn7xmsQZhjnfjpAXL"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/gb/artist/175963"
+        },
+        {
+          "name": "tidal",
+          "url": "https://tidal.com/artist/13897"
+        },
+        {
+          "name": "deezer",
+          "url": "https://www.deezer.com/artist/266682"
+        }
+      ],
+      "metadataProfileId": 1,
+      "monitorNewItems": "all",
+      "monitored": false,
+      "nextAlbum": null,
+      "path": "/music/Porno for Pyros",
+      "qualityProfileId": 2,
+      "ratings": {
+        "value": 8.0,
+        "votes": 1
+      },
+      "rootFolderPath": "/music",
+      "sortName": "porno for pyros",
+      "statistics": {
+        "albumCount": 3,
+        "percentOfTracks": 32.25806451612903,
+        "sizeOnDisk": 45746372,
+        "totalTrackCount": 31,
+        "trackCount": 31,
+        "trackFileCount": 10
+      },
+      "status": "ended",
+      "tadbId": 0,
+      "tags": []
+    },
+    {
+      "added": "2026-03-07T15:38:23Z",
+      "artistName": "Royal Blood",
+      "artistType": "Group",
+      "cleanName": "royalblood",
+      "disambiguation": "Brighton UK two piece rock band",
+      "discogsId": 0,
+      "ended": false,
+      "foreignArtistId": "aa62b28e-b6d4-4086-91d4-e5fac1ed56f3",
+      "genres": [
+        "Hard Rock",
+        "Alternative Rock",
+        "Blues Rock",
+        "Garage Rock",
+        "Indie Rock",
+        "Punk Blues"
+      ],
+      "id": 65,
+      "images": [],
+      "lastAlbum": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:38:23Z",
+          "artistName": "Royal Blood",
+          "artistType": "Group",
+          "cleanName": "royalblood",
+          "disambiguation": "Brighton UK two piece rock band",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "aa62b28e-b6d4-4086-91d4-e5fac1ed56f3",
+          "genres": [
+            "Hard Rock",
+            "Alternative Rock",
+            "Blues Rock",
+            "Garage Rock",
+            "Indie Rock",
+            "Punk Blues"
+          ],
+          "id": 65,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/royalblooduk"
+            },
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/RoyalBloodUK"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCNkhZlHm1ccjIcDyt7W1Opg"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/3605179"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0003205165"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q16632343"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/royalblooduk"
+            },
+            {
+              "name": "wikimedia",
+              "url": "https://commons.wikimedia.org/wiki/File:Royalblood.jpg"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/2S5hlvw4CMtMGswFtfdK15"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/royal_blood_f2"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/aa62b28e-b6d4-4086-91d4-e5fac1ed56f3"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/1182086"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm6499930/"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/royal-blood"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Royal+Blood"
+            },
+            {
+              "name": "google",
+              "url": "https://play.google.com/store/music/artist?id=Awkngf7gvx34tath4pqhnh7rp2i"
+            },
+            {
+              "name": "genius",
+              "url": "https://genius.com/artists/Royal-blood"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/royal-blood-3da6d03.html"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/gb/artist/id809772445"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/1421389"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/1035806"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/311469592"
+            },
+            {
+              "name": "bnf",
+              "url": "https://catalogue.bnf.fr/ark:/12148/cb16940675x"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/royalblooduk/"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id809772445"
+            },
+            {
+              "name": "amazon",
+              "url": "https://music.amazon.com/artists/B00461EN1G"
+            },
+            {
+              "name": "livefans",
+              "url": "https://www.livefans.jp/artists/49823"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/royal-blood/"
+            },
+            {
+              "name": "musixmatch",
+              "url": "https://www.musixmatch.com/artist/Royal-Blood-3"
+            },
+            {
+              "name": "napster",
+              "url": "https://us.napster.com/artist/royal-blood-uk"
+            },
+            {
+              "name": "spirit-of-metal",
+              "url": "https://www.spirit-of-metal.com/en/band/Royal_Blood_(USA-2)"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Royal-Blood/"
+            },
+            {
+              "name": "junodownload",
+              "url": "https://www.junodownload.com/artists/Royal+Blood/releases/"
+            },
+            {
+              "name": "beatport",
+              "url": "https://www.beatport.com/artist/royal-blood/297321"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/4351582"
+            },
+            {
+              "name": "7digital",
+              "url": "https://uk.7digital.com/artist/royal-blood"
+            },
+            {
+              "name": "royalbloodband",
+              "url": "https://www.royalbloodband.com/"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/5506393"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/809772445"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/809772445"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/us/artist/809772445"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/us/artist/809772445"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCcGxQntsBYoh5ui9wn9Baig"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/royal-blood/1349077"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/gb-en/interpreter/royal-blood/1349077"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/2UeU64aHHwdmnnL2KKbDi5"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/1136614976"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/7094352"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/3162796"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/3162796"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1349077"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/1349077"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Royal Blood",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 10.0,
+            "votes": 1
+          },
+          "sortName": "royal blood",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 65,
+        "disambiguation": "",
+        "duration": 1957000,
+        "foreignAlbumId": "aa5ed3b0-de76-47cb-b54b-b62163549503",
+        "genres": [],
+        "id": 1778,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/88a7b88f-4281-4ce8-9a78-6d8d83802e88/46706805798-1200.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q141255747"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0004869570"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/4398442"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "Digital Media",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 2,
+        "ratings": {
+          "value": 8.0,
+          "votes": 1
+        },
+        "releaseDate": "2026-11-06T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 1778,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 1957000,
+            "foreignReleaseId": "643ea5c7-7460-4973-b82d-a64d5da23cf0",
+            "format": "Digital Media",
+            "id": 14454,
+            "label": [
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Dead Company",
+            "trackCount": 10
+          },
+          {
+            "albumId": 1778,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "deluxe",
+            "duration": 2367000,
+            "foreignReleaseId": "3e16dfd0-938d-48b8-ae0b-c1514d7bb653",
+            "format": "Digital Media",
+            "id": 14787,
+            "label": [
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Dead Company",
+            "trackCount": 12
+          },
+          {
+            "albumId": 1778,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 1964000,
+            "foreignReleaseId": "8d5fa017-7e0c-4ae6-80eb-40a5fcb18746",
+            "format": "CD",
+            "id": 14808,
+            "label": [
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Dead Company",
+            "trackCount": 10
+          },
+          {
+            "albumId": 1778,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 1963753,
+            "foreignReleaseId": "88a7b88f-4281-4ce8-9a78-6d8d83802e88",
+            "format": "Digital Media",
+            "id": 14825,
+            "label": [
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Dead Company",
+            "trackCount": 10
+          }
+        ],
+        "secondaryTypes": [],
+        "title": "Dead Company"
+      },
+      "links": [
+        {
+          "name": "twitter",
+          "url": "https://twitter.com/royalblooduk"
+        },
+        {
+          "name": "facebook",
+          "url": "https://www.facebook.com/RoyalBloodUK"
+        },
+        {
+          "name": "youtube",
+          "url": "https://www.youtube.com/channel/UCNkhZlHm1ccjIcDyt7W1Opg"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/artist/3605179"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/artist/mn0003205165"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q16632343"
+        },
+        {
+          "name": "soundcloud",
+          "url": "https://soundcloud.com/royalblooduk"
+        },
+        {
+          "name": "wikimedia",
+          "url": "https://commons.wikimedia.org/wiki/File:Royalblood.jpg"
+        },
+        {
+          "name": "spotify",
+          "url": "https://open.spotify.com/artist/2S5hlvw4CMtMGswFtfdK15"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/artist/royal_blood_f2"
+        },
+        {
+          "name": "bbc",
+          "url": "https://www.bbc.co.uk/music/artists/aa62b28e-b6d4-4086-91d4-e5fac1ed56f3"
+        },
+        {
+          "name": "bandsintown",
+          "url": "https://www.bandsintown.com/a/1182086"
+        },
+        {
+          "name": "imdb",
+          "url": "https://www.imdb.com/name/nm6499930/"
+        },
+        {
+          "name": "imvdb",
+          "url": "https://imvdb.com/n/royal-blood"
+        },
+        {
+          "name": "last",
+          "url": "https://www.last.fm/music/Royal+Blood"
+        },
+        {
+          "name": "google",
+          "url": "https://play.google.com/store/music/artist?id=Awkngf7gvx34tath4pqhnh7rp2i"
+        },
+        {
+          "name": "genius",
+          "url": "https://genius.com/artists/Royal-blood"
+        },
+        {
+          "name": "setlist",
+          "url": "https://www.setlist.fm/setlists/royal-blood-3da6d03.html"
+        },
+        {
+          "name": "apple",
+          "url": "https://itunes.apple.com/gb/artist/id809772445"
+        },
+        {
+          "name": "songkick",
+          "url": "https://www.songkick.com/artists/1421389"
+        },
+        {
+          "name": "deezer",
+          "url": "https://www.deezer.com/artist/1035806"
+        },
+        {
+          "name": "viaf",
+          "url": "http://viaf.org/viaf/311469592"
+        },
+        {
+          "name": "bnf",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb16940675x"
+        },
+        {
+          "name": "instagram",
+          "url": "https://www.instagram.com/royalblooduk/"
+        },
+        {
+          "name": "apple",
+          "url": "https://itunes.apple.com/us/artist/id809772445"
+        },
+        {
+          "name": "amazon",
+          "url": "https://music.amazon.com/artists/B00461EN1G"
+        },
+        {
+          "name": "livefans",
+          "url": "https://www.livefans.jp/artists/49823"
+        },
+        {
+          "name": "musik-sammler",
+          "url": "https://www.musik-sammler.de/artist/royal-blood/"
+        },
+        {
+          "name": "musixmatch",
+          "url": "https://www.musixmatch.com/artist/Royal-Blood-3"
+        },
+        {
+          "name": "napster",
+          "url": "https://us.napster.com/artist/royal-blood-uk"
+        },
+        {
+          "name": "spirit-of-metal",
+          "url": "https://www.spirit-of-metal.com/en/band/Royal_Blood_(USA-2)"
+        },
+        {
+          "name": "whosampled",
+          "url": "https://www.whosampled.com/Royal-Blood/"
+        },
+        {
+          "name": "junodownload",
+          "url": "https://www.junodownload.com/artists/Royal+Blood/releases/"
+        },
+        {
+          "name": "beatport",
+          "url": "https://www.beatport.com/artist/royal-blood/297321"
+        },
+        {
+          "name": "tidal",
+          "url": "https://tidal.com/artist/4351582"
+        },
+        {
+          "name": "7digital",
+          "url": "https://uk.7digital.com/artist/royal-blood"
+        },
+        {
+          "name": "royalbloodband",
+          "url": "https://www.royalbloodband.com/"
+        },
+        {
+          "name": "deezer",
+          "url": "https://www.deezer.com/artist/5506393"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/gb/artist/809772445"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/gb/artist/809772445"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/us/artist/809772445"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/us/artist/809772445"
+        },
+        {
+          "name": "youtube",
+          "url": "https://music.youtube.com/channel/UCcGxQntsBYoh5ui9wn9Baig"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://www.qobuz.com/gb-en/interpreter/royal-blood/1349077"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://www.qobuz.com/gb-en/interpreter/royal-blood/1349077"
+        },
+        {
+          "name": "spotify",
+          "url": "https://open.spotify.com/artist/2UeU64aHHwdmnnL2KKbDi5"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/gb/artist/1136614976"
+        },
+        {
+          "name": "tidal",
+          "url": "https://tidal.com/artist/7094352"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://open.qobuz.com/artist/3162796"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://open.qobuz.com/artist/3162796"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://open.qobuz.com/artist/1349077"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://open.qobuz.com/artist/1349077"
+        }
+      ],
+      "metadataProfileId": 1,
+      "monitorNewItems": "all",
+      "monitored": true,
+      "nextAlbum": null,
+      "path": "/music/Royal Blood",
+      "qualityProfileId": 2,
+      "ratings": {
+        "value": 10.0,
+        "votes": 1
+      },
+      "rootFolderPath": "/music",
+      "sortName": "royal blood",
+      "statistics": {
+        "albumCount": 5,
+        "percentOfTracks": 100,
+        "sizeOnDisk": 590576895,
+        "totalTrackCount": 51,
+        "trackCount": 51,
+        "trackFileCount": 51
+      },
+      "status": "continuing",
+      "tadbId": 0,
+      "tags": []
+    },
+    {
+      "added": "2026-03-07T15:41:04Z",
+      "artistName": "The Glove",
+      "artistType": "Group",
+      "cleanName": "theglove",
+      "disambiguation": "",
+      "discogsId": 0,
+      "ended": true,
+      "foreignArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+      "genres": [
+        "New Wave",
+        "Rock",
+        "Synth-Pop",
+        "Electronic"
+      ],
+      "id": 82,
+      "images": [],
+      "lastAlbum": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:41:04Z",
+          "artistName": "The Glove",
+          "artistType": "Group",
+          "cleanName": "theglove",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "foreignArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+          "genres": [
+            "New Wave",
+            "Rock",
+            "Synth-Pop",
+            "Electronic"
+          ],
+          "id": 82,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Glove"
+            },
+            {
+              "name": "myspace",
+              "url": "https://myspace.com/thegl0ve"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/136501"
+            },
+            {
+              "name": "theglove",
+              "url": "http://www.theglove.de/"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q182815"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/the_glove"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/The Glove",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 9.3,
+            "votes": 3
+          },
+          "sortName": "glove",
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 82,
+        "disambiguation": "",
+        "duration": 7447557,
+        "foreignAlbumId": "6e111039-2375-33a1-8625-f63d2b293bf0",
+        "genres": [
+          "New Wave",
+          "Electronic",
+          "Rock",
+          "Synth-Pop",
+          "Post-Punk",
+          "Psychedelic Rock"
+        ],
+        "id": 271,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/5758bc88-ee7c-4ba9-9882-da5b6fa80610/46537672686-1200.jpg"
+          },
+          {
+            "coverType": "disc",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/660d4dbb-fe1a-4947-82cf-29f836ac94a5/18654006375-1200.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/32291"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q509867"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          },
+          {
+            "mediumFormat": "CD",
+            "mediumName": "Rarities 1983",
+            "mediumNumber": 2
+          }
+        ],
+        "mediumCount": 2,
+        "monitored": true,
+        "overview": "",
+        "profileId": 0,
+        "ratings": {
+          "value": 8.5,
+          "votes": 4
+        },
+        "releaseDate": "1983-08-23T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 271,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "Record Store Day 2013 - 3500 copies",
+            "duration": 2590000,
+            "foreignReleaseId": "122265ea-80a9-41f0-946c-aee286d252bc",
+            "format": "12\" Vinyl",
+            "id": 3414,
+            "label": [
+              "Rhino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 10
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2591000,
+            "foreignReleaseId": "5758bc88-ee7c-4ba9-9882-da5b6fa80610",
+            "format": "12\" Vinyl",
+            "id": 3415,
+            "label": [
+              "Wonderland"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 10
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "Germany"
+            ],
+            "disambiguation": "",
+            "duration": 3517996,
+            "foreignReleaseId": "32be103e-c6bd-37fc-8c2a-456312b65559",
+            "format": "CD",
+            "id": 3416,
+            "label": [
+              "Metronome"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 13
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2562000,
+            "foreignReleaseId": "d12a9ffa-db5e-45c4-bbaf-b4d559f61289",
+            "format": "Cassette",
+            "id": 3417,
+            "label": [
+              "Rough Trade"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Cassette",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Promotion",
+            "title": "Blue Sunshine",
+            "trackCount": 10
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "blue vinyl",
+            "duration": 2590000,
+            "foreignReleaseId": "009ac136-c79b-4736-8c86-d2774cfe3175",
+            "format": "12\" Vinyl",
+            "id": 3418,
+            "label": [
+              "Rough Trade America"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 10
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 3524128,
+            "foreignReleaseId": "660d4dbb-fe1a-4947-82cf-29f836ac94a5",
+            "format": "CD",
+            "id": 3419,
+            "label": [
+              "Rough Trade"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 13
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "Deluxe Edition",
+            "duration": 7447557,
+            "foreignReleaseId": "fa9ff36d-0c94-34d5-a128-09510042c50c",
+            "format": "2xCD",
+            "id": 3420,
+            "label": [
+              "Rhino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "Rarities 1983",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": true,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 31
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 3517996,
+            "foreignReleaseId": "f57f9f3c-7d9f-494a-9717-137076fa8d7e",
+            "format": "CD",
+            "id": 3421,
+            "label": [
+              "Polydor"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 13
+          },
+          {
+            "albumId": 271,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "Deluxe Edition",
+            "duration": 7447557,
+            "foreignReleaseId": "06981351-86dc-44ad-9781-57e060653528",
+            "format": "2xCD",
+            "id": 3422,
+            "label": [
+              "Polydor"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "Rarities 1983",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 31
+          },
+          {
+            "albumId": 271,
+            "country": [],
+            "disambiguation": "",
+            "duration": 3801199,
+            "foreignReleaseId": "676df57f-0188-44c4-8c84-15919a9433f2",
+            "format": "CD",
+            "id": 3423,
+            "label": [
+              "Rhino",
+              "Wonderland"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Blue Sunshine",
+            "trackCount": 15
+          }
+        ],
+        "secondaryTypes": [],
+        "title": "Blue Sunshine"
+      },
+      "links": [
+        {
+          "name": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Glove"
+        },
+        {
+          "name": "myspace",
+          "url": "https://myspace.com/thegl0ve"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/artist/136501"
+        },
+        {
+          "name": "theglove",
+          "url": "http://www.theglove.de/"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q182815"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/artist/the_glove"
+        }
+      ],
+      "metadataProfileId": 1,
+      "monitorNewItems": "all",
+      "monitored": true,
+      "nextAlbum": null,
+      "path": "/music/The Glove",
+      "qualityProfileId": 2,
+      "ratings": {
+        "value": 9.3,
+        "votes": 3
+      },
+      "rootFolderPath": "/music",
+      "sortName": "glove",
+      "statistics": {
+        "albumCount": 1,
+        "percentOfTracks": 51.61290322580645,
+        "sizeOnDisk": 156199983,
+        "totalTrackCount": 31,
+        "trackCount": 31,
+        "trackFileCount": 16
+      },
+      "status": "ended",
+      "tadbId": 0,
+      "tags": []
+    },
+    {
+      "added": "2026-03-07T15:43:00Z",
+      "artistName": "Wet Leg",
+      "artistType": "Group",
+      "cleanName": "wetleg",
+      "disambiguation": "UK indie rock band",
+      "discogsId": 0,
+      "ended": false,
+      "foreignArtistId": "90744b3e-363a-458e-8da1-e3e392a489c4",
+      "genres": [
+        "Indie Rock",
+        "Indie Pop",
+        "Post-Punk Revival",
+        "Post-Punk",
+        "Rock"
+      ],
+      "id": 92,
+      "images": [],
+      "lastAlbum": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:43:00Z",
+          "artistName": "Wet Leg",
+          "artistType": "Group",
+          "cleanName": "wetleg",
+          "disambiguation": "UK indie rock band",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "90744b3e-363a-458e-8da1-e3e392a489c4",
+          "genres": [
+            "Indie Rock",
+            "Indie Pop",
+            "Post-Punk Revival",
+            "Post-Punk",
+            "Rock"
+          ],
+          "id": 92,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/2TwOrUcYnAlIiKmVQkkoSZ"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/134334152"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/gb/artist/id1569685293"
+            },
+            {
+              "name": "wetlegband",
+              "url": "https://wetlegband.com/"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCIuyI9I_DlDwxykE7Kt7h2g"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/wetlegband/"
+            },
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/wetlegband"
+            },
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/wetlegit"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Wet+Leg"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q107475751"
+            },
+            {
+              "name": "genius",
+              "url": "https://genius.com/artists/Wet-leg"
+            },
+            {
+              "name": "tiktok",
+              "url": "https://www.tiktok.com/@wetlegband"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/9611545"
+            },
+            {
+              "name": "bandcamp",
+              "url": "https://wetleg.bandcamp.com/"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/10152204"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0004130712"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/wet-leg"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/1569685293"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/wet-leg/"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/25399116"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Wet-Leg/"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCg0BnE20idPqC9GxPqrlPfQ"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://play.qobuz.com/artist/9588540"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/wetleg"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Wet Leg",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 8.7,
+            "votes": 3
+          },
+          "sortName": "wet leg",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 92,
+        "disambiguation": "",
+        "duration": 2311088,
+        "foreignAlbumId": "660fd111-0d68-4d0e-8b83-ff5ca450bfa3",
+        "genres": [
+          "Indie Rock",
+          "Rock",
+          "Pop",
+          "Indie Pop",
+          "Post-Punk Revival",
+          "Garage Rock Revival",
+          "Dance-Punk Revival"
+        ],
+        "id": 310,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/9509d2d8-986f-4b67-8b2e-4768fa4cbef7/41600035446-1200.jpg"
+          },
+          {
+            "coverType": "disc",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/64d54545-1e3d-462e-ac21-f37d96cb0965/45945882984-1200.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0004506759"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/release/album/wet-leg/moisturizer/"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q134722066"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/3904924"
+          },
+          {
+            "name": "offiziellecharts",
+            "url": "https://www.offiziellecharts.de/charts/album-details-549877"
+          },
+          {
+            "name": "laut",
+            "url": "https://laut.de/Wet-Leg/Alben/Moisturizer-125519"
+          },
+          {
+            "name": "plattentests",
+            "url": "https://www.plattentests.de/rezi.php?show=20955"
+          },
+          {
+            "name": "musikexpress",
+            "url": "https://www.musikexpress.de/reviews/wet-leg-moisturizer/"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Wet+Leg/moisturizer"
+          },
+          {
+            "name": "pitchfork",
+            "url": "https://pitchfork.com/reviews/albums/wet-leg-moisturizer/"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 0,
+        "ratings": {
+          "value": 7.1,
+          "votes": 9
+        },
+        "releaseDate": "2025-07-11T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 310,
+            "country": [
+              "United Kingdom",
+              "United States",
+              "Europe"
+            ],
+            "disambiguation": "",
+            "duration": 2311088,
+            "foreignReleaseId": "64d54545-1e3d-462e-ac21-f37d96cb0965",
+            "format": "CD",
+            "id": 3967,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "moisturizer",
+            "trackCount": 12
+          },
+          {
+            "albumId": 310,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 2307976,
+            "foreignReleaseId": "9509d2d8-986f-4b67-8b2e-4768fa4cbef7",
+            "format": "Digital Media",
+            "id": 3968,
+            "label": [
+              "Domino",
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "moisturizer",
+            "trackCount": 12
+          },
+          {
+            "albumId": 310,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "goblin edition",
+            "duration": 3339000,
+            "foreignReleaseId": "8072cd29-edbc-45b6-b41c-ba605cee7985",
+            "format": "Digital Media",
+            "id": 3969,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "moisturizer",
+            "trackCount": 18
+          },
+          {
+            "albumId": 310,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "limited edition, coke bottle green vinyl",
+            "duration": 2305000,
+            "foreignReleaseId": "0db4d464-a629-4f53-83c4-43209f9c7a4e",
+            "format": "12\" Vinyl",
+            "id": 3970,
+            "label": [
+              "Domino",
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "moisturizer",
+            "trackCount": 12
+          },
+          {
+            "albumId": 310,
+            "country": [],
+            "disambiguation": "deluxe edition",
+            "duration": 3973976,
+            "foreignReleaseId": "2ade2e29-7726-4b05-a79f-40325056156e",
+            "format": "2xDigital Media",
+            "id": 14205,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "moisturizer",
+            "trackCount": 22
+          },
+          {
+            "albumId": 310,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "deluxe",
+            "duration": 3984098,
+            "foreignReleaseId": "f1a82032-8d39-4a68-be58-4735396d3c4d",
+            "format": "CD",
+            "id": 14405,
+            "label": [
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "moisturizer",
+            "trackCount": 22
+          },
+          {
+            "albumId": 310,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "limited edition, coke bottle splatter vinyl",
+            "duration": 4613000,
+            "foreignReleaseId": "0b1973e1-fd22-48a8-9556-b0da20bb78b2",
+            "format": "12\" Vinyl, Download Card",
+            "id": 14406,
+            "label": [
+              "Domino",
+              "Domino"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "Download Card",
+                "mediumName": "",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "moisturizer",
+            "trackCount": 24
+          }
+        ],
+        "secondaryTypes": [],
+        "title": "moisturizer"
+      },
+      "links": [
+        {
+          "name": "spotify",
+          "url": "https://open.spotify.com/artist/2TwOrUcYnAlIiKmVQkkoSZ"
+        },
+        {
+          "name": "deezer",
+          "url": "https://www.deezer.com/artist/134334152"
+        },
+        {
+          "name": "apple",
+          "url": "https://itunes.apple.com/gb/artist/id1569685293"
+        },
+        {
+          "name": "wetlegband",
+          "url": "https://wetlegband.com/"
+        },
+        {
+          "name": "youtube",
+          "url": "https://www.youtube.com/channel/UCIuyI9I_DlDwxykE7Kt7h2g"
+        },
+        {
+          "name": "instagram",
+          "url": "https://www.instagram.com/wetlegband/"
+        },
+        {
+          "name": "twitter",
+          "url": "https://twitter.com/wetlegband"
+        },
+        {
+          "name": "facebook",
+          "url": "https://www.facebook.com/wetlegit"
+        },
+        {
+          "name": "last",
+          "url": "https://www.last.fm/music/Wet+Leg"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q107475751"
+        },
+        {
+          "name": "genius",
+          "url": "https://genius.com/artists/Wet-leg"
+        },
+        {
+          "name": "tiktok",
+          "url": "https://www.tiktok.com/@wetlegband"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/artist/9611545"
+        },
+        {
+          "name": "bandcamp",
+          "url": "https://wetleg.bandcamp.com/"
+        },
+        {
+          "name": "songkick",
+          "url": "https://www.songkick.com/artists/10152204"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/artist/mn0004130712"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/artist/wet-leg"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/gb/artist/1569685293"
+        },
+        {
+          "name": "musik-sammler",
+          "url": "https://www.musik-sammler.de/artist/wet-leg/"
+        },
+        {
+          "name": "tidal",
+          "url": "https://tidal.com/artist/25399116"
+        },
+        {
+          "name": "whosampled",
+          "url": "https://www.whosampled.com/Wet-Leg/"
+        },
+        {
+          "name": "youtube",
+          "url": "https://music.youtube.com/channel/UCg0BnE20idPqC9GxPqrlPfQ"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://play.qobuz.com/artist/9588540"
+        },
+        {
+          "name": "soundcloud",
+          "url": "https://soundcloud.com/wetleg"
+        }
+      ],
+      "metadataProfileId": 1,
+      "monitorNewItems": "all",
+      "monitored": true,
+      "nextAlbum": null,
+      "path": "/music/Wet Leg",
+      "qualityProfileId": 2,
+      "ratings": {
+        "value": 8.7,
+        "votes": 3
+      },
+      "rootFolderPath": "/music",
+      "sortName": "wet leg",
+      "statistics": {
+        "albumCount": 2,
+        "percentOfTracks": 100,
+        "sizeOnDisk": 560587299,
+        "totalTrackCount": 24,
+        "trackCount": 24,
+        "trackFileCount": 24
+      },
+      "status": "continuing",
+      "tadbId": 0,
+      "tags": []
+    },
+    {
+      "added": "2026-09-16T19:02:04Z",
+      "artistName": "Fontaines D.C.",
+      "artistType": "Group",
+      "cleanName": "fontainesdc",
+      "disambiguation": "",
+      "discogsId": 0,
+      "ended": false,
+      "foreignArtistId": "fd87acc7-e0a0-4a45-bc2a-d2ab5c10be68",
+      "genres": [
+        "Post-Punk",
+        "Indie Rock",
+        "Rock",
+        "Gothic Rock"
+      ],
+      "id": 96,
+      "images": [],
+      "lastAlbum": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-09-16T19:02:04Z",
+          "artistName": "Fontaines D.C.",
+          "artistType": "Group",
+          "cleanName": "fontainesdc",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": false,
+          "foreignArtistId": "fd87acc7-e0a0-4a45-bc2a-d2ab5c10be68",
+          "genres": [
+            "Post-Punk",
+            "Indie Rock",
+            "Rock",
+            "Gothic Rock"
+          ],
+          "id": 96,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/fontainesband"
+            },
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/fontainesdublin"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/fontainesband/"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/fontainesdublin"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCVtO4Hc3qiKScQBad51RAIQ"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/3SXwqSqAoBz9WCI9PDQzY6"
+            },
+            {
+              "name": "bandcamp",
+              "url": "https://fontainesdc.bandcamp.com/"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/9231359"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm10659299/"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/6322880"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q65056403"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0003768677"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id1341828470"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Fontaines+D.C."
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/14175163"
+            },
+            {
+              "name": "fontainesdc",
+              "url": "https://fontainesdc.com/"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/9484963"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/8296081"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/fontaines-d_c"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UC0nEcTGDKDsdF4KcCh3-NUQ"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/us-en/interpreter/fontainesdc-10003534225/3534225"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/us-en/interpreter/fontainesdc-10003534225/3534225"
+            },
+            {
+              "name": "amazon",
+              "url": "https://music.amazon.com/artists/B079DY61KC"
+            },
+            {
+              "name": "genius",
+              "url": "https://genius.com/artists/Fontaines-dc"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/us/artist/1341828470"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/us/artist/1341828470"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/ie/artist/1341828470"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/ie/artist/1341828470"
+            },
+            {
+              "name": "cdjapan",
+              "url": "https://www.cdjapan.co.jp/person/700829682"
+            },
+            {
+              "name": "mora",
+              "url": "https://mora.jp/artist/1455960/all"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/fontaines-d-c/"
+            },
+            {
+              "name": "musixmatch",
+              "url": "https://www.musixmatch.com/artist/FONTAINES-D-C"
+            },
+            {
+              "name": "muziekweb",
+              "url": "https://www.muziekweb.nl/Link/M00000538805/POPULAR/"
+            },
+            {
+              "name": "muzikum",
+              "url": "https://muzikum.eu/en/fontaines-dc/lyrics"
+            },
+            {
+              "name": "secondhandsongs",
+              "url": "https://secondhandsongs.com/artist/183595"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/fontaines-dc-2bcac0f6.html"
+            },
+            {
+              "name": "ticketmaster",
+              "url": "https://www.ticketmaster.com/artist/2557986"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Fontaines-D.C./"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/au/artist/1341828470"
+            },
+            {
+              "name": "beatport",
+              "url": "https://www.beatport.com/artist/fontaines-dc/949796"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/in/artist/1341828470"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/se/artist/1341828470"
+            },
+            {
+              "name": "concertspunk",
+              "url": "https://concertspunk.fr/band/fontaines-d-c-0072133"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/3534225"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/3534225"
+            },
+            {
+              "name": "7digital",
+              "url": "https://us.7digital.com/artist/fontaines-dc-4179538"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/fontaines-dc"
+            },
+            {
+              "name": "livefans",
+              "url": "https://www.livefans.jp/artists/140199"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Fontaines D.C",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 0,
+            "votes": 0
+          },
+          "sortName": "fontaines d c",
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 96,
+        "disambiguation": "",
+        "duration": 2637722,
+        "foreignAlbumId": "8897af6d-f344-4ad4-af70-83cb425d8397",
+        "genres": [
+          "Alternative Rock",
+          "Dark Wave",
+          "Gothic Rock",
+          "Rock",
+          "Dream Pop"
+        ],
+        "id": 1820,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/7a6c7a72-895a-44d0-86af-37c6ace88fd3/46649467389-1200.jpg"
+          },
+          {
+            "coverType": "disc",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/7a6c7a72-895a-44d0-86af-37c6ace88fd3/46649469396-1200.jpg"
+          }
+        ],
+        "lastSearchTime": "2026-10-16T19:21:55Z",
+        "links": [
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/release/album/fontaines-d_c/dopamine-chamber/"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0004868007"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/4371882"
+          },
+          {
+            "name": "genius",
+            "url": "https://genius.com/albums/Fontaines-dc/Dopamine-chamber"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q141141499"
+          },
+          {
+            "name": "polityka",
+            "url": "https://www.polityka.pl/tygodnikpolityka/kultura/muzyka/2360197,1,recenzja-plyty-fontaines-dc-dopamine-chamber.read"
+          },
+          {
+            "name": "offiziellecharts",
+            "url": "https://www.offiziellecharts.de/charts/album-details-573055"
+          },
+          {
+            "name": "plattentests",
+            "url": "https://www.plattentests.de/rezi.php?show=21893"
+          },
+          {
+            "name": "rollingstone",
+            "url": "https://www.rollingstone.de/reviews/fontaines-dc-dopamine-chamber-review/"
+          },
+          {
+            "name": "laut",
+            "url": "https://laut.de/Fontaines-D.C./Alben/Dopamine-Chamber-127566"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "Digital Media",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 2,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "2026-10-16T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 1820,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 2637722,
+            "foreignReleaseId": "532d9b99-48a8-45af-8552-5f697fe5e8dd",
+            "format": "Digital Media",
+            "id": 14599,
+            "label": [
+              "XL Recordings"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Dopamine Chamber",
+            "trackCount": 11
+          },
+          {
+            "albumId": 1820,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2640797,
+            "foreignReleaseId": "a60c6b8c-0e92-413f-8eef-fcd9c0976db8",
+            "format": "CD",
+            "id": 14732,
+            "label": [
+              "XL Recordings"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Dopamine Chamber",
+            "trackCount": 11
+          },
+          {
+            "albumId": 1820,
+            "country": [],
+            "disambiguation": "24-Bit/96 kHz",
+            "duration": 2632000,
+            "foreignReleaseId": "843f8feb-aed0-4e76-87c9-5fa0f2053796",
+            "format": "Digital Media",
+            "id": 14733,
+            "label": [
+              "XL Recordings"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Dopamine Chamber",
+            "trackCount": 11
+          },
+          {
+            "albumId": 1820,
+            "country": [
+              "Europe"
+            ],
+            "disambiguation": "",
+            "duration": 2637722,
+            "foreignReleaseId": "08672577-7f03-4516-84d7-d8a6037f7b2c",
+            "format": "CD",
+            "id": 14789,
+            "label": [
+              "XL Recordings"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Dopamine Chamber",
+            "trackCount": 11
+          },
+          {
+            "albumId": 1820,
+            "country": [],
+            "disambiguation": "Limited Edition, Blue Marble",
+            "duration": 2637722,
+            "foreignReleaseId": "7a6c7a72-895a-44d0-86af-37c6ace88fd3",
+            "format": "12\" Vinyl",
+            "id": 14790,
+            "label": [
+              "XL Recordings",
+              "XL Recordings"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Dopamine Chamber",
+            "trackCount": 11
+          },
+          {
+            "albumId": 1820,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "HMV Alt. Artwork",
+            "duration": 2640797,
+            "foreignReleaseId": "6be50be8-431c-4415-b635-1277854d9a5f",
+            "format": "CD",
+            "id": 14811,
+            "label": [
+              "XL Recordings"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Dopamine Chamber",
+            "trackCount": 11
+          }
+        ],
+        "secondaryTypes": [],
+        "title": "Dopamine Chamber"
+      },
+      "links": [
+        {
+          "name": "facebook",
+          "url": "https://www.facebook.com/fontainesband"
+        },
+        {
+          "name": "twitter",
+          "url": "https://twitter.com/fontainesdublin"
+        },
+        {
+          "name": "instagram",
+          "url": "https://www.instagram.com/fontainesband/"
+        },
+        {
+          "name": "soundcloud",
+          "url": "https://soundcloud.com/fontainesdublin"
+        },
+        {
+          "name": "youtube",
+          "url": "https://www.youtube.com/channel/UCVtO4Hc3qiKScQBad51RAIQ"
+        },
+        {
+          "name": "spotify",
+          "url": "https://open.spotify.com/artist/3SXwqSqAoBz9WCI9PDQzY6"
+        },
+        {
+          "name": "bandcamp",
+          "url": "https://fontainesdc.bandcamp.com/"
+        },
+        {
+          "name": "songkick",
+          "url": "https://www.songkick.com/artists/9231359"
+        },
+        {
+          "name": "imdb",
+          "url": "https://www.imdb.com/name/nm10659299/"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/artist/6322880"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q65056403"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/artist/mn0003768677"
+        },
+        {
+          "name": "apple",
+          "url": "https://itunes.apple.com/us/artist/id1341828470"
+        },
+        {
+          "name": "last",
+          "url": "https://www.last.fm/music/Fontaines+D.C."
+        },
+        {
+          "name": "deezer",
+          "url": "https://www.deezer.com/artist/14175163"
+        },
+        {
+          "name": "fontainesdc",
+          "url": "https://fontainesdc.com/"
+        },
+        {
+          "name": "tidal",
+          "url": "https://tidal.com/artist/9484963"
+        },
+        {
+          "name": "bandsintown",
+          "url": "https://www.bandsintown.com/a/8296081"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/artist/fontaines-d_c"
+        },
+        {
+          "name": "youtube",
+          "url": "https://music.youtube.com/channel/UC0nEcTGDKDsdF4KcCh3-NUQ"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://www.qobuz.com/us-en/interpreter/fontainesdc-10003534225/3534225"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://www.qobuz.com/us-en/interpreter/fontainesdc-10003534225/3534225"
+        },
+        {
+          "name": "amazon",
+          "url": "https://music.amazon.com/artists/B079DY61KC"
+        },
+        {
+          "name": "genius",
+          "url": "https://genius.com/artists/Fontaines-dc"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/us/artist/1341828470"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/us/artist/1341828470"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/ie/artist/1341828470"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/ie/artist/1341828470"
+        },
+        {
+          "name": "cdjapan",
+          "url": "https://www.cdjapan.co.jp/person/700829682"
+        },
+        {
+          "name": "mora",
+          "url": "https://mora.jp/artist/1455960/all"
+        },
+        {
+          "name": "musik-sammler",
+          "url": "https://www.musik-sammler.de/artist/fontaines-d-c/"
+        },
+        {
+          "name": "musixmatch",
+          "url": "https://www.musixmatch.com/artist/FONTAINES-D-C"
+        },
+        {
+          "name": "muziekweb",
+          "url": "https://www.muziekweb.nl/Link/M00000538805/POPULAR/"
+        },
+        {
+          "name": "muzikum",
+          "url": "https://muzikum.eu/en/fontaines-dc/lyrics"
+        },
+        {
+          "name": "secondhandsongs",
+          "url": "https://secondhandsongs.com/artist/183595"
+        },
+        {
+          "name": "setlist",
+          "url": "https://www.setlist.fm/setlists/fontaines-dc-2bcac0f6.html"
+        },
+        {
+          "name": "ticketmaster",
+          "url": "https://www.ticketmaster.com/artist/2557986"
+        },
+        {
+          "name": "whosampled",
+          "url": "https://www.whosampled.com/Fontaines-D.C./"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/au/artist/1341828470"
+        },
+        {
+          "name": "beatport",
+          "url": "https://www.beatport.com/artist/fontaines-dc/949796"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/in/artist/1341828470"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/se/artist/1341828470"
+        },
+        {
+          "name": "concertspunk",
+          "url": "https://concertspunk.fr/band/fontaines-d-c-0072133"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://open.qobuz.com/artist/3534225"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://open.qobuz.com/artist/3534225"
+        },
+        {
+          "name": "7digital",
+          "url": "https://us.7digital.com/artist/fontaines-dc-4179538"
+        },
+        {
+          "name": "imvdb",
+          "url": "https://imvdb.com/n/fontaines-dc"
+        },
+        {
+          "name": "livefans",
+          "url": "https://www.livefans.jp/artists/140199"
+        }
+      ],
+      "metadataProfileId": 1,
+      "monitorNewItems": "all",
+      "monitored": true,
+      "nextAlbum": null,
+      "path": "/music/Fontaines D.C",
+      "qualityProfileId": 2,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "rootFolderPath": "/music",
+      "sortName": "fontaines d c",
+      "statistics": {
+        "albumCount": 5,
+        "percentOfTracks": 100,
+        "sizeOnDisk": 3635321841,
+        "totalTrackCount": 54,
+        "trackCount": 54,
+        "trackFileCount": 54
+      },
+      "status": "continuing",
+      "tadbId": 0,
+      "tags": []
+    }
+  ],
+  "recordedAt": "2026-12-09T17:03:52Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/artist"
+  },
+  "status": 200
+}

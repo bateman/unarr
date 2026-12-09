@@ -1,0 +1,36 @@
+# Milestone 6d, second half: releases a delay profile holds back, listed in
+# the queue as the original lists them (`PendingReleaseService.GetPendingQueue`),
+# grabbed from it and removed from it with a blocklist entry, recorded from
+# the real Lidarr on the fixture and replayed by tests/contract_lidarr.rs:
+# `make golden-lidarr-pending`.
+#
+# Format as ../golden/requests.txt. The default delay profile waits ten
+# days (14,400 minutes) for both protocols and is not bypassed for the
+# highest quality, so the pushed releases, published on 5 December, are
+# held until the 15th.
+
+downloadclient-create-qbittorrent POST /api/v1/downloadclient bodies/downloadclient-create-qbittorrent.json
+downloadclient-disable-others PUT /api/v1/downloadclient/bulk bodies/downloadclient-disable-others.json
+delayprofile-hold PUT /api/v1/delayprofile/1 bodies/delayprofile-hold.json
+
+# Two releases held: Remixes (album 1344) and Always Ascending (471).
+push-remixes POST /api/v1/release/push bodies/import-push-tagged.json
+push-ascending POST /api/v1/release/push bodies/untagged-push.json
+sleep 4
+pending-queue GET /api/v1/queue?page=1&pageSize=20&sortKey=timeleft&sortDirection=ascending&includeUnknownArtistItems=true&includeArtist=true&includeAlbum=true
+pending-queue-plain GET /api/v1/queue?page=1&pageSize=20&sortKey=timeleft&sortDirection=ascending
+pending-status GET /api/v1/queue/status
+pending-details-remixes GET /api/v1/queue/details?albumIds=1344
+pending-details-ascending GET /api/v1/queue/details?albumIds=471
+pending-details-artist GET /api/v1/queue/details?artistId=27&includeArtist=true
+
+# Remixes grabbed from the queue, Always Ascending removed with a
+# blocklist entry, a grab of what is not there.
+pending-grab POST /api/v1/queue/grab/{id:pending-details-remixes}
+pending-grab-missing POST /api/v1/queue/grab/123456
+sleep 8
+pending-remove DELETE /api/v1/queue/{id:pending-details-ascending}?removeFromClient=true&blocklist=true&skipRedownload=false
+pending-queue-after GET /api/v1/queue?page=1&pageSize=20&sortKey=timeleft&sortDirection=ascending&includeUnknownArtistItems=true
+pending-status-after GET /api/v1/queue/status
+pending-blocklist GET /api/v1/blocklist?page=1&pageSize=5&sortKey=date&sortDirection=descending
+pending-history GET /api/v1/history?page=1&pageSize=5&sortKey=date&sortDirection=descending

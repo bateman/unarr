@@ -1,0 +1,79 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 20,
+    "records": [
+      {
+        "added": "2026-12-09T14:59:34Z",
+        "albumId": 471,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "downloadClientHasPostImportCategory": false,
+        "downloadForced": false,
+        "estimatedCompletionTime": "2026-12-15T13:50:00Z",
+        "id": 288573054,
+        "indexer": "Pushed",
+        "protocol": "TorrentDownloadProtocol",
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "size": 300000000,
+        "sizeleft": 300000000,
+        "status": "delay",
+        "timeleft": "5.22:50:21.8553460",
+        "title": "Franz Ferdinand - Always Ascending (2018) [FLAC]",
+        "trackFileCount": 11,
+        "trackHasFileCount": 0
+      },
+      {
+        "added": "2026-12-09T14:59:33Z",
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "downloadClientHasPostImportCategory": false,
+        "downloadForced": false,
+        "estimatedCompletionTime": "2026-12-15T13:50:00Z",
+        "id": 2038281772,
+        "indexer": "Pushed",
+        "protocol": "TorrentDownloadProtocol",
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "size": 120000000,
+        "sizeleft": 120000000,
+        "status": "delay",
+        "timeleft": "5.22:50:21.8561920",
+        "title": "Franz Ferdinand - Remixes (2006) [FLAC]",
+        "trackFileCount": 4,
+        "trackHasFileCount": 0
+      }
+    ],
+    "sortDirection": "ascending",
+    "sortKey": "timeleft",
+    "totalRecords": 2
+  },
+  "recordedAt": "2026-12-09T14:59:38Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/queue?page=1&pageSize=20&sortKey=timeleft&sortDirection=ascending"
+  },
+  "status": 200
+}

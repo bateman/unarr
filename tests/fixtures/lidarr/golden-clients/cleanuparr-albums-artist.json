@@ -1,0 +1,6426 @@
+{
+  "body": [
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "2026-03-07T15:31:54Z",
+        "artistName": "Franz Ferdinand",
+        "artistType": "Group",
+        "cleanName": "franzferdinand",
+        "disambiguation": "Scottish rock band",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+        "genres": [
+          "Indie Rock",
+          "Post-Punk Revival",
+          "Dance-Punk",
+          "Art Rock",
+          "Alternative Dance",
+          "Alternative Rock",
+          "Post-Punk",
+          "New Wave",
+          "Rock",
+          "Indietronica",
+          "Dance-Rock",
+          "Indie Pop",
+          "Britpop",
+          "Pop"
+        ],
+        "id": 27,
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.co.uk/"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/170994"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.net/"
+          },
+          {
+            "name": "imdb",
+            "url": "https://www.imdb.com/name/nm1661222/"
+          },
+          {
+            "name": "myspace",
+            "url": "https://myspace.com/franzferdinand"
+          },
+          {
+            "name": "facebook",
+            "url": "https://www.facebook.com/officialfranzferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000172582"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Franz+Ferdinand"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q173180"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+          },
+          {
+            "name": "secondhandsongs",
+            "url": "https://secondhandsongs.com/artist/18999"
+          },
+          {
+            "name": "viaf",
+            "url": "http://viaf.org/viaf/168721284"
+          },
+          {
+            "name": "twitter",
+            "url": "https://twitter.com/Franz_Ferdinand"
+          },
+          {
+            "name": "wikimedia",
+            "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+          },
+          {
+            "name": "muzikum",
+            "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+          },
+          {
+            "name": "tumblr",
+            "url": "http://rightthoughtsrightwords.tumblr.com/"
+          },
+          {
+            "name": "soundcloud",
+            "url": "https://soundcloud.com/franzferdinand"
+          },
+          {
+            "name": "worldcat",
+            "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+          },
+          {
+            "name": "d-nb",
+            "url": "https://d-nb.info/gnd/6507800-7"
+          },
+          {
+            "name": "loc",
+            "url": "http://id.loc.gov/authorities/names/no2004019522"
+          },
+          {
+            "name": "bnf",
+            "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+          },
+          {
+            "name": "instagram",
+            "url": "https://www.instagram.com/franz_ferdinand/"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/323763"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/919"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "https://franzferdinand.com/"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+          },
+          {
+            "name": "imvdb",
+            "url": "https://imvdb.com/n/franz-ferdinand"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/27439"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+          },
+          {
+            "name": "bandsintown",
+            "url": "https://www.bandsintown.com/a/596"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          },
+          {
+            "name": "whosampled",
+            "url": "https://www.whosampled.com/Franz-Ferdinand/"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://itunes.apple.com/us/artist/id6596751"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+          },
+          {
+            "name": "junodownload",
+            "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "tiktok",
+            "url": "https://www.tiktok.com/@officialfranzferdinand"
+          },
+          {
+            "name": "threads",
+            "url": "https://www.threads.com/@franz_ferdinand"
+          },
+          {
+            "name": "jaxsta",
+            "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+          },
+          {
+            "name": "bandcamp",
+            "url": "https://franzferdinand.bandcamp.com/"
+          },
+          {
+            "name": "punk-lyrics",
+            "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          }
+        ],
+        "metadataProfileId": 1,
+        "monitorNewItems": "all",
+        "monitored": true,
+        "nextAlbum": null,
+        "path": "/music/Franz Ferdinand",
+        "qualityProfileId": 2,
+        "ratings": {
+          "value": 8.8,
+          "votes": 16
+        },
+        "sortName": "franz ferdinand",
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 27,
+      "disambiguation": "",
+      "duration": 2329928,
+      "foreignAlbumId": "c145ca26-2556-3780-828f-82729de51f7b",
+      "genres": [
+        "Indie Rock",
+        "New Wave",
+        "Post-Punk Revival",
+        "Art Rock",
+        "Alternative Punk",
+        "Dance-Punk",
+        "Rock",
+        "Dance-Punk Revival"
+      ],
+      "id": 95,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/c70124b2-ac47-4589-8141-cc791f808c8f/33786493235-1200.jpg",
+          "url": "/MediaCover/Albums/95/cover.jpg"
+        },
+        {
+          "coverType": "disc",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/fe44f756-6566-4bd9-be62-3601ea3a11c1/3783751230-1200.jpg",
+          "url": "/MediaCover/Albums/95/disc.jpg"
+        }
+      ],
+      "links": [
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/master/4334"
+        },
+        {
+          "name": "bbc",
+          "url": "https://www.bbc.co.uk/music/reviews/bx8c"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/album/mw0000328922"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q829973"
+        },
+        {
+          "name": "musik-sammler",
+          "url": "http://www.musik-sammler.de/album/52011"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/release/album/franz_ferdinand/franz_ferdinand/"
+        },
+        {
+          "name": "pitchfork",
+          "url": "https://pitchfork.com/reviews/albums/3279-franz-ferdinand/"
+        },
+        {
+          "name": "indielondon",
+          "url": "https://www.indielondon.co.uk/music/cd_franz_ferdinand.html"
+        },
+        {
+          "name": "last",
+          "url": "https://www.last.fm/music/Franz+Ferdinand/Franz+Ferdinand"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "CD",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": true,
+      "overview": "",
+      "profileId": 0,
+      "ratings": {
+        "value": 8.0,
+        "votes": 15
+      },
+      "releaseDate": "2004-02-09T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 95,
+          "country": [
+            "Australia"
+          ],
+          "disambiguation": "",
+          "duration": 2329141,
+          "foreignReleaseId": "18b05274-94b1-4fef-ad18-619ff64fadae",
+          "format": "CD",
+          "id": 1174,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 11
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 2328996,
+          "foreignReleaseId": "b4c35548-1154-3d76-bafd-193d04b3565a",
+          "format": "12\" Vinyl",
+          "id": 1175,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 11
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "Argentina"
+          ],
+          "disambiguation": "",
+          "duration": 2328996,
+          "foreignReleaseId": "fa7fb4da-df64-3a60-ba50-65f0e5dde8b9",
+          "format": "CD",
+          "id": 1176,
+          "label": [
+            "Epic"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 11
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "Australia"
+          ],
+          "disambiguation": "",
+          "duration": 2855502,
+          "foreignReleaseId": "aec39d79-bfc3-33be-983e-c5128eb2988b",
+          "format": "2xCD",
+          "id": 1177,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 2
+            }
+          ],
+          "mediumCount": 2,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 14
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "Canada"
+          ],
+          "disambiguation": "",
+          "duration": 2329928,
+          "foreignReleaseId": "d556f1fb-7da4-4a5e-ba08-eb588437ccd1",
+          "format": "CD",
+          "id": 1178,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 11
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 2329928,
+          "foreignReleaseId": "44e33d26-df72-4ad5-8c94-d3c3dcb0068b",
+          "format": "CD",
+          "id": 1179,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 11
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 3070782,
+          "foreignReleaseId": "7a9b1d4a-aa96-41b6-abbc-712dbabb0b70",
+          "format": "CD",
+          "id": 1180,
+          "label": [],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 15
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 4556925,
+          "foreignReleaseId": "41b38432-97a4-3a91-9d33-059caf547f37",
+          "format": "2xCD",
+          "id": 1181,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "Live at the Paradiso, Amsterdam",
+              "mediumNumber": 2
+            }
+          ],
+          "mediumCount": 2,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 21
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 2328996,
+          "foreignReleaseId": "73b4d7d1-5dc0-4e8f-a641-f0596e72ca20",
+          "format": "CD",
+          "id": 1182,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 11
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "Argentina",
+            "Belize",
+            "Bolivia",
+            "Brazil",
+            "Brunei",
+            "Cambodia",
+            "Canada",
+            "Chile",
+            "China",
+            "Colombia",
+            "Costa Rica",
+            "Ecuador",
+            "El Salvador",
+            "Guatemala",
+            "Honduras",
+            "Hong Kong",
+            "India",
+            "Indonesia",
+            "Japan",
+            "South Korea",
+            "Laos",
+            "Malaysia",
+            "Mexico",
+            "Nicaragua",
+            "Panama",
+            "Paraguay",
+            "Peru",
+            "Philippines",
+            "Singapore",
+            "South Africa",
+            "Taiwan",
+            "Thailand",
+            "United States",
+            "Uruguay",
+            "Venezuela",
+            "Vietnam"
+          ],
+          "disambiguation": "special edition version",
+          "duration": 3281000,
+          "foreignReleaseId": "6b8007e5-d85a-4044-af2c-117d94b9d001",
+          "format": "2xDigital Media",
+          "id": 1183,
+          "label": [
+            "Epic"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 2
+            }
+          ],
+          "mediumCount": 2,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 16
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "Europe"
+          ],
+          "disambiguation": "",
+          "duration": 2329928,
+          "foreignReleaseId": "481aff8d-f202-454f-8527-20697fa04835",
+          "format": "CD",
+          "id": 1184,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 11
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "Canada"
+          ],
+          "disambiguation": "",
+          "duration": 3280000,
+          "foreignReleaseId": "7ecadcd6-c895-49eb-9e58-228bcdde7a12",
+          "format": "2xCD",
+          "id": 1185,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 2
+            }
+          ],
+          "mediumCount": 2,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 16
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "Australia"
+          ],
+          "disambiguation": "",
+          "duration": 2329141,
+          "foreignReleaseId": "6f69c948-62d2-431c-a081-44eb7540127e",
+          "format": "CD",
+          "id": 1186,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 11
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 3070782,
+          "foreignReleaseId": "8aae5a78-c255-4922-8b12-50fdf79106e5",
+          "format": "CD",
+          "id": 1187,
+          "label": [
+            "Epic Records International"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 15
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 4557857,
+          "foreignReleaseId": "1755aa40-6c51-4b27-82bd-bb3bb54f33f7",
+          "format": "2xCD",
+          "id": 1188,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "Live at the Paradiso, Amsterdam",
+              "mediumNumber": 2
+            }
+          ],
+          "mediumCount": 2,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 21
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "France",
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 2329928,
+          "foreignReleaseId": "fe44f756-6566-4bd9-be62-3601ea3a11c1",
+          "format": "CD",
+          "id": 1189,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 11
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "",
+          "duration": 2329928,
+          "foreignReleaseId": "c70124b2-ac47-4589-8141-cc791f808c8f",
+          "format": "Digital Media",
+          "id": 1190,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 11
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 2329928,
+          "foreignReleaseId": "918a750a-4308-3aab-88ef-9384608d43f4",
+          "format": "CD",
+          "id": 1191,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 11
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 3280000,
+          "foreignReleaseId": "b434a801-3c05-46e2-8d43-6a56b77f56c6",
+          "format": "2xCD",
+          "id": 1192,
+          "label": [
+            "Epic",
+            "Epic"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 2
+            }
+          ],
+          "mediumCount": 2,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 16
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 2328996,
+          "foreignReleaseId": "462210cb-c90c-38f9-8fcf-1a04d7c86729",
+          "format": "CD",
+          "id": 1193,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 11
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "Europe"
+          ],
+          "disambiguation": "",
+          "duration": 3285699,
+          "foreignReleaseId": "002b9cc5-d66f-4d78-bf44-6550401ebff5",
+          "format": "2xCD",
+          "id": 1194,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 2
+            }
+          ],
+          "mediumCount": 2,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 16
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "Brazil"
+          ],
+          "disambiguation": "",
+          "duration": 2329928,
+          "foreignReleaseId": "7b68d780-c039-4a43-bbaa-aa1b7d25add1",
+          "format": "CD",
+          "id": 1195,
+          "label": [
+            "Sony Music"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 11
+        },
+        {
+          "albumId": 95,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 2328996,
+          "foreignReleaseId": "af6691d1-12b2-4238-8380-682daa2754e3",
+          "format": "12\" Vinyl",
+          "id": 14456,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Franz Ferdinand",
+          "trackCount": 11
+        }
+      ],
+      "secondaryTypes": [],
+      "statistics": {
+        "percentOfTracks": 100,
+        "sizeOnDisk": 94299637,
+        "totalTrackCount": 11,
+        "trackCount": 11,
+        "trackFileCount": 11
+      },
+      "title": "Franz Ferdinand"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "2026-03-07T15:31:54Z",
+        "artistName": "Franz Ferdinand",
+        "artistType": "Group",
+        "cleanName": "franzferdinand",
+        "disambiguation": "Scottish rock band",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+        "genres": [
+          "Indie Rock",
+          "Post-Punk Revival",
+          "Dance-Punk",
+          "Art Rock",
+          "Alternative Dance",
+          "Alternative Rock",
+          "Post-Punk",
+          "New Wave",
+          "Rock",
+          "Indietronica",
+          "Dance-Rock",
+          "Indie Pop",
+          "Britpop",
+          "Pop"
+        ],
+        "id": 27,
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.co.uk/"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/170994"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.net/"
+          },
+          {
+            "name": "imdb",
+            "url": "https://www.imdb.com/name/nm1661222/"
+          },
+          {
+            "name": "myspace",
+            "url": "https://myspace.com/franzferdinand"
+          },
+          {
+            "name": "facebook",
+            "url": "https://www.facebook.com/officialfranzferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000172582"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Franz+Ferdinand"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q173180"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+          },
+          {
+            "name": "secondhandsongs",
+            "url": "https://secondhandsongs.com/artist/18999"
+          },
+          {
+            "name": "viaf",
+            "url": "http://viaf.org/viaf/168721284"
+          },
+          {
+            "name": "twitter",
+            "url": "https://twitter.com/Franz_Ferdinand"
+          },
+          {
+            "name": "wikimedia",
+            "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+          },
+          {
+            "name": "muzikum",
+            "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+          },
+          {
+            "name": "tumblr",
+            "url": "http://rightthoughtsrightwords.tumblr.com/"
+          },
+          {
+            "name": "soundcloud",
+            "url": "https://soundcloud.com/franzferdinand"
+          },
+          {
+            "name": "worldcat",
+            "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+          },
+          {
+            "name": "d-nb",
+            "url": "https://d-nb.info/gnd/6507800-7"
+          },
+          {
+            "name": "loc",
+            "url": "http://id.loc.gov/authorities/names/no2004019522"
+          },
+          {
+            "name": "bnf",
+            "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+          },
+          {
+            "name": "instagram",
+            "url": "https://www.instagram.com/franz_ferdinand/"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/323763"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/919"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "https://franzferdinand.com/"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+          },
+          {
+            "name": "imvdb",
+            "url": "https://imvdb.com/n/franz-ferdinand"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/27439"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+          },
+          {
+            "name": "bandsintown",
+            "url": "https://www.bandsintown.com/a/596"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          },
+          {
+            "name": "whosampled",
+            "url": "https://www.whosampled.com/Franz-Ferdinand/"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://itunes.apple.com/us/artist/id6596751"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+          },
+          {
+            "name": "junodownload",
+            "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "tiktok",
+            "url": "https://www.tiktok.com/@officialfranzferdinand"
+          },
+          {
+            "name": "threads",
+            "url": "https://www.threads.com/@franz_ferdinand"
+          },
+          {
+            "name": "jaxsta",
+            "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+          },
+          {
+            "name": "bandcamp",
+            "url": "https://franzferdinand.bandcamp.com/"
+          },
+          {
+            "name": "punk-lyrics",
+            "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          }
+        ],
+        "metadataProfileId": 1,
+        "monitorNewItems": "all",
+        "monitored": true,
+        "nextAlbum": null,
+        "path": "/music/Franz Ferdinand",
+        "qualityProfileId": 2,
+        "ratings": {
+          "value": 8.8,
+          "votes": 16
+        },
+        "sortName": "franz ferdinand",
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 27,
+      "disambiguation": "",
+      "duration": 4170313,
+      "foreignAlbumId": "9ede8e88-d04d-4cf2-844e-b19d05a09851",
+      "genres": [
+        "Rock",
+        "Alternative Rock",
+        "Indie Pop",
+        "Indie Rock",
+        "Pop"
+      ],
+      "id": 96,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/22b79fac-314a-4597-a1ba-64ece3d50857/31125757126-1200.jpg",
+          "url": "/MediaCover/Albums/96/cover.jpg"
+        }
+      ],
+      "links": [
+        {
+          "name": "plattentests",
+          "url": "https://www.plattentests.de/rezi.php?show=18367"
+        },
+        {
+          "name": "laut",
+          "url": "https://www.laut.de/Franz-Ferdinand/Alben/Hits-To-The-Head-117935"
+        },
+        {
+          "name": "offiziellecharts",
+          "url": "https://www.offiziellecharts.de/charts/album-details-488340"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/master/2544868"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/release/comp/franz-ferdinand/hits-to-the-head/"
+        },
+        {
+          "name": "musik-sammler",
+          "url": "https://www.musik-sammler.de/album/1006899/"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "CD",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": false,
+      "overview": "",
+      "profileId": 0,
+      "ratings": {
+        "value": 6.0,
+        "votes": 1
+      },
+      "releaseDate": "2022-03-11T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 96,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "",
+          "duration": 4170246,
+          "foreignReleaseId": "22b79fac-314a-4597-a1ba-64ece3d50857",
+          "format": "Digital Media",
+          "id": 1196,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Hits to the Head",
+          "trackCount": 20
+        },
+        {
+          "albumId": 96,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "",
+          "duration": 4170313,
+          "foreignReleaseId": "2ff4e98d-9550-4cd9-865e-8423ddef85cb",
+          "format": "CD",
+          "id": 1197,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Hits to the Head",
+          "trackCount": 20
+        },
+        {
+          "albumId": 96,
+          "country": [
+            "Europe"
+          ],
+          "disambiguation": "",
+          "duration": 4170313,
+          "foreignReleaseId": "8cf4ccc7-3823-428f-be83-2626db2d2549",
+          "format": "CD",
+          "id": 1198,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Hits to the Head",
+          "trackCount": 20
+        },
+        {
+          "albumId": 96,
+          "country": [],
+          "disambiguation": "",
+          "duration": 4156930,
+          "foreignReleaseId": "3c6b6065-5649-4e2b-9089-f7bc7234c095",
+          "format": "Digital Media",
+          "id": 1199,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Hits to the Head",
+          "trackCount": 20
+        },
+        {
+          "albumId": 96,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "Spotify exclusive green vinyl",
+          "duration": 0,
+          "foreignReleaseId": "ce1014df-c5f4-4db3-b682-c5fa84c2ec7c",
+          "format": "2x12\" Vinyl",
+          "id": 1200,
+          "label": [
+            "Domino",
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 2
+            }
+          ],
+          "mediumCount": 2,
+          "monitored": false,
+          "status": "Official",
+          "title": "Hits to the Head",
+          "trackCount": 20
+        }
+      ],
+      "secondaryTypes": [
+        "Compilation"
+      ],
+      "statistics": {
+        "percentOfTracks": 100,
+        "sizeOnDisk": 1575776599,
+        "totalTrackCount": 20,
+        "trackCount": 20,
+        "trackFileCount": 20
+      },
+      "title": "Hits to the Head"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "2026-03-07T15:31:54Z",
+        "artistName": "Franz Ferdinand",
+        "artistType": "Group",
+        "cleanName": "franzferdinand",
+        "disambiguation": "Scottish rock band",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+        "genres": [
+          "Indie Rock",
+          "Post-Punk Revival",
+          "Dance-Punk",
+          "Art Rock",
+          "Alternative Dance",
+          "Alternative Rock",
+          "Post-Punk",
+          "New Wave",
+          "Rock",
+          "Indietronica",
+          "Dance-Rock",
+          "Indie Pop",
+          "Britpop",
+          "Pop"
+        ],
+        "id": 27,
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.co.uk/"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/170994"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.net/"
+          },
+          {
+            "name": "imdb",
+            "url": "https://www.imdb.com/name/nm1661222/"
+          },
+          {
+            "name": "myspace",
+            "url": "https://myspace.com/franzferdinand"
+          },
+          {
+            "name": "facebook",
+            "url": "https://www.facebook.com/officialfranzferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000172582"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Franz+Ferdinand"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q173180"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+          },
+          {
+            "name": "secondhandsongs",
+            "url": "https://secondhandsongs.com/artist/18999"
+          },
+          {
+            "name": "viaf",
+            "url": "http://viaf.org/viaf/168721284"
+          },
+          {
+            "name": "twitter",
+            "url": "https://twitter.com/Franz_Ferdinand"
+          },
+          {
+            "name": "wikimedia",
+            "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+          },
+          {
+            "name": "muzikum",
+            "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+          },
+          {
+            "name": "tumblr",
+            "url": "http://rightthoughtsrightwords.tumblr.com/"
+          },
+          {
+            "name": "soundcloud",
+            "url": "https://soundcloud.com/franzferdinand"
+          },
+          {
+            "name": "worldcat",
+            "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+          },
+          {
+            "name": "d-nb",
+            "url": "https://d-nb.info/gnd/6507800-7"
+          },
+          {
+            "name": "loc",
+            "url": "http://id.loc.gov/authorities/names/no2004019522"
+          },
+          {
+            "name": "bnf",
+            "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+          },
+          {
+            "name": "instagram",
+            "url": "https://www.instagram.com/franz_ferdinand/"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/323763"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/919"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "https://franzferdinand.com/"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+          },
+          {
+            "name": "imvdb",
+            "url": "https://imvdb.com/n/franz-ferdinand"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/27439"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+          },
+          {
+            "name": "bandsintown",
+            "url": "https://www.bandsintown.com/a/596"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          },
+          {
+            "name": "whosampled",
+            "url": "https://www.whosampled.com/Franz-Ferdinand/"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://itunes.apple.com/us/artist/id6596751"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+          },
+          {
+            "name": "junodownload",
+            "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "tiktok",
+            "url": "https://www.tiktok.com/@officialfranzferdinand"
+          },
+          {
+            "name": "threads",
+            "url": "https://www.threads.com/@franz_ferdinand"
+          },
+          {
+            "name": "jaxsta",
+            "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+          },
+          {
+            "name": "bandcamp",
+            "url": "https://franzferdinand.bandcamp.com/"
+          },
+          {
+            "name": "punk-lyrics",
+            "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          }
+        ],
+        "metadataProfileId": 1,
+        "monitorNewItems": "all",
+        "monitored": true,
+        "nextAlbum": null,
+        "path": "/music/Franz Ferdinand",
+        "qualityProfileId": 2,
+        "ratings": {
+          "value": 8.8,
+          "votes": 16
+        },
+        "sortName": "franz ferdinand",
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 27,
+      "disambiguation": "",
+      "duration": 4932000,
+      "foreignAlbumId": "d6294f6e-6ec3-4e17-9381-9377598f2eb7",
+      "genres": [
+        "Indie Rock",
+        "Dance-Punk",
+        "Post-Punk Revival",
+        "Rock"
+      ],
+      "id": 97,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/9ff8b51b-910a-45a0-a1b3-082d1b8453cd/12342198591-1200.jpg",
+          "url": "/MediaCover/Albums/97/cover.jpg"
+        },
+        {
+          "coverType": "disc",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/d06987c1-130a-4fb2-bb2c-8956a697fbd5/35826927208-1200.jpg",
+          "url": "/MediaCover/Albums/97/disc.jpg"
+        }
+      ],
+      "links": [
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/master/589452"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/album/mw0002553571"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q13400653"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/release/album/franz_ferdinand/right_thoughts__right_words__right_action/"
+        },
+        {
+          "name": "musik-sammler",
+          "url": "https://www.musik-sammler.de/album/632161/"
+        },
+        {
+          "name": "last",
+          "url": "https://www.last.fm/music/Franz+Ferdinand/Right+Thoughts,+Right+Words,+Right+Action"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "Digital Media",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": false,
+      "overview": "",
+      "profileId": 0,
+      "ratings": {
+        "value": 8.8,
+        "votes": 5
+      },
+      "releaseDate": "2013-08-21T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 97,
+          "country": [],
+          "disambiguation": "deluxe edition, 24 Bit – 44.10 kHz",
+          "duration": 4938318,
+          "foreignReleaseId": "23874e4a-7dbc-4900-9085-a17c33488475",
+          "format": "Digital Media",
+          "id": 1201,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Right Thoughts, Right Words, Right Action",
+          "trackCount": 23
+        },
+        {
+          "albumId": 97,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 2109024,
+          "foreignReleaseId": "a2f8b19f-0f6b-4b9a-a155-e99ff9f768ff",
+          "format": "CD",
+          "id": 1202,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Right Thoughts, Right Words, Right Action",
+          "trackCount": 10
+        },
+        {
+          "albumId": 97,
+          "country": [
+            "Europe"
+          ],
+          "disambiguation": "",
+          "duration": 2109024,
+          "foreignReleaseId": "804542bc-7656-4d11-be3e-2c5350ed593d",
+          "format": "12\" Vinyl",
+          "id": 1203,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Right Thoughts, Right Words, Right Action",
+          "trackCount": 10
+        },
+        {
+          "albumId": 97,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 5901000,
+          "foreignReleaseId": "ce167ba1-4507-4bc9-83b5-2b840664b378",
+          "format": "2xCD",
+          "id": 1204,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "Right Thoughts, Right Words, Right Action",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "Right Notes, Right Words, Wrong Order",
+              "mediumNumber": 2
+            }
+          ],
+          "mediumCount": 2,
+          "monitored": false,
+          "status": "Official",
+          "title": "Right Thoughts, Right Words, Right Action",
+          "trackCount": 28
+        },
+        {
+          "albumId": 97,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "Passport Edition",
+          "duration": 11242842,
+          "foreignReleaseId": "9e8d33c0-92e0-4da0-a411-da994aa8ec19",
+          "format": "3x12\" Vinyl, 2xCD, 2x7\" Vinyl",
+          "id": 1205,
+          "label": [
+            "Domino",
+            "Domino",
+            "Domino",
+            "Domino",
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "Right Thoughts, Right Words, Right Action",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "Right Notes, Right Words, Wrong Order",
+              "mediumNumber": 2
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "Right Thoughts, Right Words, Right Action",
+              "mediumNumber": 3
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "Right Notes, Right Words, Wrong Order",
+              "mediumNumber": 4
+            },
+            {
+              "mediumFormat": "7\" Vinyl",
+              "mediumName": "Right Action",
+              "mediumNumber": 5
+            },
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "Evil Eye (Todd Terje extended mix)",
+              "mediumNumber": 6
+            },
+            {
+              "mediumFormat": "7\" Vinyl",
+              "mediumName": "Outsiders/Tell Her Tonight (Recorded live at Konk Studios)",
+              "mediumNumber": 7
+            }
+          ],
+          "mediumCount": 7,
+          "monitored": false,
+          "status": "Official",
+          "title": "Right Thoughts, Right Words, Right Action",
+          "trackCount": 52
+        },
+        {
+          "albumId": 97,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "deluxe edition",
+          "duration": 4932000,
+          "foreignReleaseId": "9ff8b51b-910a-45a0-a1b3-082d1b8453cd",
+          "format": "Digital Media",
+          "id": 1206,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Right Thoughts, Right Words, Right Action",
+          "trackCount": 23
+        },
+        {
+          "albumId": 97,
+          "country": [
+            "France"
+          ],
+          "disambiguation": "",
+          "duration": 2104000,
+          "foreignReleaseId": "4b6736d8-2123-4cbf-b6f2-fb7d79b30745",
+          "format": "Digital Media",
+          "id": 1207,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Right Thoughts, Right Words, Right Action",
+          "trackCount": 10
+        },
+        {
+          "albumId": 97,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 3069318,
+          "foreignReleaseId": "70eca181-d494-4e2e-ab88-93538754e7f5",
+          "format": "CD",
+          "id": 1208,
+          "label": [
+            "Domino",
+            "Hostess Entertainment Unlimited"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Right Thoughts, Right Words, Right Action",
+          "trackCount": 15
+        },
+        {
+          "albumId": 97,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "deluxe edition",
+          "duration": 4940074,
+          "foreignReleaseId": "d06987c1-130a-4fb2-bb2c-8956a697fbd5",
+          "format": "2xCD",
+          "id": 1209,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "Right Notes, Right Words, Wrong Order",
+              "mediumNumber": 2
+            }
+          ],
+          "mediumCount": 2,
+          "monitored": false,
+          "status": "Official",
+          "title": "Right Thoughts, Right Words, Right Action",
+          "trackCount": 23
+        },
+        {
+          "albumId": 97,
+          "country": [
+            "South Africa"
+          ],
+          "disambiguation": "",
+          "duration": 2109024,
+          "foreignReleaseId": "6449b85b-4a39-4ecf-8d27-5ff6038958cd",
+          "format": "CD",
+          "id": 1210,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Right Thoughts, Right Words, Right Action",
+          "trackCount": 10
+        },
+        {
+          "albumId": 97,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 2109024,
+          "foreignReleaseId": "86b660ab-5c88-43bb-9353-202d376a1abb",
+          "format": "CD",
+          "id": 1211,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Right Thoughts, Right Words, Right Action",
+          "trackCount": 10
+        }
+      ],
+      "secondaryTypes": [],
+      "statistics": {
+        "percentOfTracks": 100,
+        "sizeOnDisk": 452279918,
+        "totalTrackCount": 23,
+        "trackCount": 10,
+        "trackFileCount": 10
+      },
+      "title": "Right Thoughts, Right Words, Right Action"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "2026-03-07T15:31:54Z",
+        "artistName": "Franz Ferdinand",
+        "artistType": "Group",
+        "cleanName": "franzferdinand",
+        "disambiguation": "Scottish rock band",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+        "genres": [
+          "Indie Rock",
+          "Post-Punk Revival",
+          "Dance-Punk",
+          "Art Rock",
+          "Alternative Dance",
+          "Alternative Rock",
+          "Post-Punk",
+          "New Wave",
+          "Rock",
+          "Indietronica",
+          "Dance-Rock",
+          "Indie Pop",
+          "Britpop",
+          "Pop"
+        ],
+        "id": 27,
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.co.uk/"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/170994"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.net/"
+          },
+          {
+            "name": "imdb",
+            "url": "https://www.imdb.com/name/nm1661222/"
+          },
+          {
+            "name": "myspace",
+            "url": "https://myspace.com/franzferdinand"
+          },
+          {
+            "name": "facebook",
+            "url": "https://www.facebook.com/officialfranzferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000172582"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Franz+Ferdinand"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q173180"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+          },
+          {
+            "name": "secondhandsongs",
+            "url": "https://secondhandsongs.com/artist/18999"
+          },
+          {
+            "name": "viaf",
+            "url": "http://viaf.org/viaf/168721284"
+          },
+          {
+            "name": "twitter",
+            "url": "https://twitter.com/Franz_Ferdinand"
+          },
+          {
+            "name": "wikimedia",
+            "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+          },
+          {
+            "name": "muzikum",
+            "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+          },
+          {
+            "name": "tumblr",
+            "url": "http://rightthoughtsrightwords.tumblr.com/"
+          },
+          {
+            "name": "soundcloud",
+            "url": "https://soundcloud.com/franzferdinand"
+          },
+          {
+            "name": "worldcat",
+            "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+          },
+          {
+            "name": "d-nb",
+            "url": "https://d-nb.info/gnd/6507800-7"
+          },
+          {
+            "name": "loc",
+            "url": "http://id.loc.gov/authorities/names/no2004019522"
+          },
+          {
+            "name": "bnf",
+            "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+          },
+          {
+            "name": "instagram",
+            "url": "https://www.instagram.com/franz_ferdinand/"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/323763"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/919"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "https://franzferdinand.com/"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+          },
+          {
+            "name": "imvdb",
+            "url": "https://imvdb.com/n/franz-ferdinand"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/27439"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+          },
+          {
+            "name": "bandsintown",
+            "url": "https://www.bandsintown.com/a/596"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          },
+          {
+            "name": "whosampled",
+            "url": "https://www.whosampled.com/Franz-Ferdinand/"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://itunes.apple.com/us/artist/id6596751"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+          },
+          {
+            "name": "junodownload",
+            "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "tiktok",
+            "url": "https://www.tiktok.com/@officialfranzferdinand"
+          },
+          {
+            "name": "threads",
+            "url": "https://www.threads.com/@franz_ferdinand"
+          },
+          {
+            "name": "jaxsta",
+            "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+          },
+          {
+            "name": "bandcamp",
+            "url": "https://franzferdinand.bandcamp.com/"
+          },
+          {
+            "name": "punk-lyrics",
+            "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          }
+        ],
+        "metadataProfileId": 1,
+        "monitorNewItems": "all",
+        "monitored": true,
+        "nextAlbum": null,
+        "path": "/music/Franz Ferdinand",
+        "qualityProfileId": 2,
+        "ratings": {
+          "value": 8.8,
+          "votes": 16
+        },
+        "sortName": "franz ferdinand",
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 27,
+      "disambiguation": "",
+      "duration": 2123091,
+      "foreignAlbumId": "f684cb43-eb20-457a-a832-39bcc7d7ffb3",
+      "genres": [
+        "Rock",
+        "Indie Rock"
+      ],
+      "id": 98,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/1fa6d858-cdcc-4777-b7bf-23e356f44516/39853013268-1200.jpg",
+          "url": "/MediaCover/Albums/98/cover.jpg"
+        }
+      ],
+      "links": [
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/release/album/franz-ferdinand/the-human-fear/"
+        },
+        {
+          "name": "hs",
+          "url": "https://www.hs.fi/kulttuuri/art-2000010952258.html"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q131320545"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/master/3712776"
+        },
+        {
+          "name": "offiziellecharts",
+          "url": "https://www.offiziellecharts.de/charts/album-details-540849"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/album/mw0004374644"
+        },
+        {
+          "name": "laut",
+          "url": "https://laut.de/Franz-Ferdinand/Alben/The-Human-Fear-124665"
+        },
+        {
+          "name": "plattentests",
+          "url": "https://www.plattentests.de/rezi.php?show=20558"
+        },
+        {
+          "name": "last",
+          "url": "https://www.last.fm/music/Franz+Ferdinand/The+Human+Fear"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "CD",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": false,
+      "overview": "",
+      "profileId": 0,
+      "ratings": {
+        "value": 7.3,
+        "votes": 3
+      },
+      "releaseDate": "2025-01-08T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 98,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "",
+          "duration": 2115693,
+          "foreignReleaseId": "1fa6d858-cdcc-4777-b7bf-23e356f44516",
+          "format": "Digital Media",
+          "id": 1212,
+          "label": [
+            "Domino",
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "The Human Fear",
+          "trackCount": 11
+        },
+        {
+          "albumId": 98,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 2123091,
+          "foreignReleaseId": "87750cf5-d24f-4fb3-a40a-b9b0c61ef353",
+          "format": "CD",
+          "id": 1213,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "The Human Fear",
+          "trackCount": 11
+        },
+        {
+          "albumId": 98,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "UK limited edition",
+          "duration": 2123091,
+          "foreignReleaseId": "9f71449d-5717-4b32-87a8-8c75e98d5020",
+          "format": "CD",
+          "id": 1214,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "The Human Fear",
+          "trackCount": 11
+        },
+        {
+          "albumId": 98,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "",
+          "duration": 2123091,
+          "foreignReleaseId": "8260be11-39f7-4748-b622-1bd542fb273e",
+          "format": "2x12\" Vinyl",
+          "id": 1215,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 2
+            }
+          ],
+          "mediumCount": 2,
+          "monitored": false,
+          "status": "Official",
+          "title": "The Human Fear",
+          "trackCount": 27
+        },
+        {
+          "albumId": 98,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 2336104,
+          "foreignReleaseId": "c129c1eb-0a84-47b4-9abd-67733f273031",
+          "format": "CD",
+          "id": 13849,
+          "label": [
+            "Beat Records",
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "The Human Fear",
+          "trackCount": 12
+        }
+      ],
+      "secondaryTypes": [],
+      "statistics": {
+        "percentOfTracks": 100,
+        "sizeOnDisk": 450614179,
+        "totalTrackCount": 11,
+        "trackCount": 11,
+        "trackFileCount": 11
+      },
+      "title": "The Human Fear"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "2026-03-07T15:31:54Z",
+        "artistName": "Franz Ferdinand",
+        "artistType": "Group",
+        "cleanName": "franzferdinand",
+        "disambiguation": "Scottish rock band",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+        "genres": [
+          "Indie Rock",
+          "Post-Punk Revival",
+          "Dance-Punk",
+          "Art Rock",
+          "Alternative Dance",
+          "Alternative Rock",
+          "Post-Punk",
+          "New Wave",
+          "Rock",
+          "Indietronica",
+          "Dance-Rock",
+          "Indie Pop",
+          "Britpop",
+          "Pop"
+        ],
+        "id": 27,
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.co.uk/"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/170994"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.net/"
+          },
+          {
+            "name": "imdb",
+            "url": "https://www.imdb.com/name/nm1661222/"
+          },
+          {
+            "name": "myspace",
+            "url": "https://myspace.com/franzferdinand"
+          },
+          {
+            "name": "facebook",
+            "url": "https://www.facebook.com/officialfranzferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000172582"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Franz+Ferdinand"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q173180"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+          },
+          {
+            "name": "secondhandsongs",
+            "url": "https://secondhandsongs.com/artist/18999"
+          },
+          {
+            "name": "viaf",
+            "url": "http://viaf.org/viaf/168721284"
+          },
+          {
+            "name": "twitter",
+            "url": "https://twitter.com/Franz_Ferdinand"
+          },
+          {
+            "name": "wikimedia",
+            "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+          },
+          {
+            "name": "muzikum",
+            "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+          },
+          {
+            "name": "tumblr",
+            "url": "http://rightthoughtsrightwords.tumblr.com/"
+          },
+          {
+            "name": "soundcloud",
+            "url": "https://soundcloud.com/franzferdinand"
+          },
+          {
+            "name": "worldcat",
+            "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+          },
+          {
+            "name": "d-nb",
+            "url": "https://d-nb.info/gnd/6507800-7"
+          },
+          {
+            "name": "loc",
+            "url": "http://id.loc.gov/authorities/names/no2004019522"
+          },
+          {
+            "name": "bnf",
+            "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+          },
+          {
+            "name": "instagram",
+            "url": "https://www.instagram.com/franz_ferdinand/"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/323763"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/919"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "https://franzferdinand.com/"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+          },
+          {
+            "name": "imvdb",
+            "url": "https://imvdb.com/n/franz-ferdinand"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/27439"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+          },
+          {
+            "name": "bandsintown",
+            "url": "https://www.bandsintown.com/a/596"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          },
+          {
+            "name": "whosampled",
+            "url": "https://www.whosampled.com/Franz-Ferdinand/"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://itunes.apple.com/us/artist/id6596751"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+          },
+          {
+            "name": "junodownload",
+            "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "tiktok",
+            "url": "https://www.tiktok.com/@officialfranzferdinand"
+          },
+          {
+            "name": "threads",
+            "url": "https://www.threads.com/@franz_ferdinand"
+          },
+          {
+            "name": "jaxsta",
+            "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+          },
+          {
+            "name": "bandcamp",
+            "url": "https://franzferdinand.bandcamp.com/"
+          },
+          {
+            "name": "punk-lyrics",
+            "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          }
+        ],
+        "metadataProfileId": 1,
+        "monitorNewItems": "all",
+        "monitored": true,
+        "nextAlbum": null,
+        "path": "/music/Franz Ferdinand",
+        "qualityProfileId": 2,
+        "ratings": {
+          "value": 8.8,
+          "votes": 16
+        },
+        "sortName": "franz ferdinand",
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 27,
+      "disambiguation": "",
+      "duration": 2476795,
+      "foreignAlbumId": "d0645c49-21a6-3f40-9df7-5f7e0a7188ed",
+      "genres": [
+        "Rock",
+        "Indie Rock",
+        "Alternative Dance",
+        "Dance-Punk",
+        "Post-Punk Revival",
+        "Garage Rock Revival"
+      ],
+      "id": 99,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/9994f7b6-0ef6-42fa-b813-339fdd2c90b8/26526317612-1200.jpg",
+          "url": "/MediaCover/Albums/99/cover.jpg"
+        },
+        {
+          "coverType": "disc",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/1f9e56d6-14b4-4f5c-9f43-ddd32b686c44/43196586919-1200.jpg",
+          "url": "/MediaCover/Albums/99/disc.jpg"
+        }
+      ],
+      "links": [
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/master/11510"
+        },
+        {
+          "name": "bbc",
+          "url": "https://www.bbc.co.uk/music/reviews/jw54"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/album/mw0000405455"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1139485"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/release/album/franz_ferdinand/you_could_have_it_so_much_better/"
+        },
+        {
+          "name": "pitchfork",
+          "url": "https://pitchfork.com/reviews/albums/3280-you-could-have-it-so-much-better-with-franz-ferdinand/"
+        },
+        {
+          "name": "indielondon",
+          "url": "https://www.indielondon.co.uk/music/cd_franz_ferdinand_ucould_haveit.html"
+        },
+        {
+          "name": "musik-sammler",
+          "url": "https://www.musik-sammler.de/album/52024/"
+        },
+        {
+          "name": "last",
+          "url": "https://www.last.fm/music/Franz+Ferdinand/You+Could+Have+It+So+Much+Better"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "CD",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": false,
+      "overview": "",
+      "profileId": 0,
+      "ratings": {
+        "value": 8.5,
+        "votes": 11
+      },
+      "releaseDate": "2005-09-15T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 99,
+          "country": [
+            "Europe"
+          ],
+          "disambiguation": "",
+          "duration": 2476795,
+          "foreignReleaseId": "3e22c870-8aea-4f5a-8ecc-348df4f39165",
+          "format": "CD",
+          "id": 1216,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Promotion",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "Australia"
+          ],
+          "disambiguation": "",
+          "duration": 2476795,
+          "foreignReleaseId": "946e33a5-b622-4727-83cc-a4d680c74e35",
+          "format": "CD",
+          "id": 1217,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "Argentina",
+            "Australia",
+            "Belize",
+            "Bolivia",
+            "Brazil",
+            "Brunei",
+            "Cambodia",
+            "Canada",
+            "Chile",
+            "China",
+            "Colombia",
+            "Costa Rica",
+            "Ecuador",
+            "El Salvador",
+            "Guatemala",
+            "Honduras",
+            "Hong Kong",
+            "India",
+            "Indonesia",
+            "Japan",
+            "South Korea",
+            "Laos",
+            "Malaysia",
+            "Mexico",
+            "New Zealand",
+            "Nicaragua",
+            "Panama",
+            "Paraguay",
+            "Peru",
+            "Philippines",
+            "Singapore",
+            "South Africa",
+            "Taiwan",
+            "Thailand",
+            "United States",
+            "Uruguay",
+            "Venezuela",
+            "Vietnam"
+          ],
+          "disambiguation": "",
+          "duration": 2476216,
+          "foreignReleaseId": "9994f7b6-0ef6-42fa-b813-339fdd2c90b8",
+          "format": "Digital Media",
+          "id": 1218,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "Australia"
+          ],
+          "disambiguation": "",
+          "duration": 2476795,
+          "foreignReleaseId": "97da6bf7-5bcc-486b-8167-a86729011e33",
+          "format": "DualDisc (CD side)",
+          "id": 1219,
+          "label": [
+            "Domino",
+            "Sony BMG Music Entertainment Australia"
+          ],
+          "media": [
+            {
+              "mediumFormat": "DualDisc (CD side)",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 2476795,
+          "foreignReleaseId": "87e879fe-2d9f-4aca-862b-df109bd69e43",
+          "format": "DualDisc",
+          "id": 1220,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "DualDisc",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 2841501,
+          "foreignReleaseId": "f395a1b8-1a0b-4128-bd66-92bfb4233e6b",
+          "format": "CD",
+          "id": 1221,
+          "label": [
+            "Epic Records International"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 15
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "Canada"
+          ],
+          "disambiguation": "",
+          "duration": 2476795,
+          "foreignReleaseId": "96362719-34b4-4d6b-8fd9-71dbb6e7a685",
+          "format": "CD",
+          "id": 1222,
+          "label": [
+            "Domino",
+            "Sony BMG"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 2841501,
+          "foreignReleaseId": "fe681415-4532-3748-82d0-b433d9905739",
+          "format": "CD",
+          "id": 1223,
+          "label": [
+            "Epic Records International"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 15
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "South Africa"
+          ],
+          "disambiguation": "",
+          "duration": 2476795,
+          "foreignReleaseId": "946c5090-e550-4c10-901c-90adaccbd8b4",
+          "format": "CD",
+          "id": 1224,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 2840995,
+          "foreignReleaseId": "27abd7f1-5c5f-3df2-a9de-038894eefec2",
+          "format": "CD",
+          "id": 1225,
+          "label": [
+            "Epic Records International"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 15
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "United Kingdom",
+            "Europe"
+          ],
+          "disambiguation": "",
+          "duration": 2476795,
+          "foreignReleaseId": "ac1b2e18-3410-3192-9178-279ecf475159",
+          "format": "CD",
+          "id": 1226,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 2476795,
+          "foreignReleaseId": "6fe50dd5-6bea-388e-a668-babb88a45817",
+          "format": "CD",
+          "id": 1227,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 2476795,
+          "foreignReleaseId": "fcb4b179-a508-4266-aaf4-4dcc6fa9bbe9",
+          "format": "CD",
+          "id": 1228,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "BMG club edition",
+          "duration": 2476795,
+          "foreignReleaseId": "d5b69b32-7ea1-4630-8dc4-3b774de714a5",
+          "format": "CD",
+          "id": 1229,
+          "label": [
+            "BMG Direct",
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "Russia"
+          ],
+          "disambiguation": "",
+          "duration": 4473000,
+          "foreignReleaseId": "3d662744-acf4-4ad5-ac18-7bd383c6debb",
+          "format": "CD",
+          "id": 1230,
+          "label": [
+            "[no label]"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Bootleg",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 21
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "",
+          "duration": 2480808,
+          "foreignReleaseId": "aa0bb768-8296-45a4-96ab-783c4fa6029e",
+          "format": "Digital Media",
+          "id": 1231,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "20th anniversary limited edition orange vinyl",
+          "duration": 2482689,
+          "foreignReleaseId": "1f9e56d6-14b4-4f5c-9f43-ddd32b686c44",
+          "format": "12\" Vinyl",
+          "id": 1232,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "Canada"
+          ],
+          "disambiguation": "20th anniversary edition",
+          "duration": 2482689,
+          "foreignReleaseId": "7f5dfe84-b890-4785-9f9c-71e764db69bc",
+          "format": "Digital Media",
+          "id": 1233,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 0,
+          "foreignReleaseId": "35126e28-686f-4cfa-888f-44cf9c0c6d52",
+          "format": "12\" Vinyl",
+          "id": 1234,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "Europe"
+          ],
+          "disambiguation": "",
+          "duration": 0,
+          "foreignReleaseId": "fcfe14a9-2a8e-4dee-a165-1da6d7fe5ac5",
+          "format": "12\" Vinyl",
+          "id": 1235,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "Advance digital release by scene group ESC (Every second Counts) 2005-09-15",
+          "duration": 2476795,
+          "foreignReleaseId": "cc42699c-34ec-4e1f-8d77-df693ec64cce",
+          "format": "Digital Media",
+          "id": 14169,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Promotion",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "Brazil"
+          ],
+          "disambiguation": "",
+          "duration": 2476795,
+          "foreignReleaseId": "f4587e59-1dff-4abd-92a0-b1014481fbb4",
+          "format": "CD",
+          "id": 14457,
+          "label": [
+            "Domino",
+            "Trama"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "CD Audio",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "United Kingdom",
+            "Europe"
+          ],
+          "disambiguation": "",
+          "duration": 2476795,
+          "foreignReleaseId": "a42a8a44-7641-4097-95af-43b0851f1bbf",
+          "format": "CD",
+          "id": 14805,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        },
+        {
+          "albumId": 99,
+          "country": [
+            "Europe"
+          ],
+          "disambiguation": "",
+          "duration": 2470000,
+          "foreignReleaseId": "6760247a-b0ad-43b0-931d-469a2de92e30",
+          "format": "CD",
+          "id": 14806,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "You Could Have It So Much Better",
+          "trackCount": 13
+        }
+      ],
+      "secondaryTypes": [],
+      "statistics": {
+        "percentOfTracks": 100,
+        "sizeOnDisk": 299508513,
+        "totalTrackCount": 13,
+        "trackCount": 13,
+        "trackFileCount": 13
+      },
+      "title": "You Could Have It So Much Better"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "2026-03-07T15:31:54Z",
+        "artistName": "Franz Ferdinand",
+        "artistType": "Group",
+        "cleanName": "franzferdinand",
+        "disambiguation": "Scottish rock band",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+        "genres": [
+          "Indie Rock",
+          "Post-Punk Revival",
+          "Dance-Punk",
+          "Art Rock",
+          "Alternative Dance",
+          "Alternative Rock",
+          "Post-Punk",
+          "New Wave",
+          "Rock",
+          "Indietronica",
+          "Dance-Rock",
+          "Indie Pop",
+          "Britpop",
+          "Pop"
+        ],
+        "id": 27,
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.co.uk/"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/170994"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.net/"
+          },
+          {
+            "name": "imdb",
+            "url": "https://www.imdb.com/name/nm1661222/"
+          },
+          {
+            "name": "myspace",
+            "url": "https://myspace.com/franzferdinand"
+          },
+          {
+            "name": "facebook",
+            "url": "https://www.facebook.com/officialfranzferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000172582"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Franz+Ferdinand"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q173180"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+          },
+          {
+            "name": "secondhandsongs",
+            "url": "https://secondhandsongs.com/artist/18999"
+          },
+          {
+            "name": "viaf",
+            "url": "http://viaf.org/viaf/168721284"
+          },
+          {
+            "name": "twitter",
+            "url": "https://twitter.com/Franz_Ferdinand"
+          },
+          {
+            "name": "wikimedia",
+            "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+          },
+          {
+            "name": "muzikum",
+            "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+          },
+          {
+            "name": "tumblr",
+            "url": "http://rightthoughtsrightwords.tumblr.com/"
+          },
+          {
+            "name": "soundcloud",
+            "url": "https://soundcloud.com/franzferdinand"
+          },
+          {
+            "name": "worldcat",
+            "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+          },
+          {
+            "name": "d-nb",
+            "url": "https://d-nb.info/gnd/6507800-7"
+          },
+          {
+            "name": "loc",
+            "url": "http://id.loc.gov/authorities/names/no2004019522"
+          },
+          {
+            "name": "bnf",
+            "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+          },
+          {
+            "name": "instagram",
+            "url": "https://www.instagram.com/franz_ferdinand/"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/323763"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/919"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "https://franzferdinand.com/"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+          },
+          {
+            "name": "imvdb",
+            "url": "https://imvdb.com/n/franz-ferdinand"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/27439"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+          },
+          {
+            "name": "bandsintown",
+            "url": "https://www.bandsintown.com/a/596"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          },
+          {
+            "name": "whosampled",
+            "url": "https://www.whosampled.com/Franz-Ferdinand/"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://itunes.apple.com/us/artist/id6596751"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+          },
+          {
+            "name": "junodownload",
+            "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "tiktok",
+            "url": "https://www.tiktok.com/@officialfranzferdinand"
+          },
+          {
+            "name": "threads",
+            "url": "https://www.threads.com/@franz_ferdinand"
+          },
+          {
+            "name": "jaxsta",
+            "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+          },
+          {
+            "name": "bandcamp",
+            "url": "https://franzferdinand.bandcamp.com/"
+          },
+          {
+            "name": "punk-lyrics",
+            "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          }
+        ],
+        "metadataProfileId": 1,
+        "monitorNewItems": "all",
+        "monitored": true,
+        "nextAlbum": null,
+        "path": "/music/Franz Ferdinand",
+        "qualityProfileId": 2,
+        "ratings": {
+          "value": 8.8,
+          "votes": 16
+        },
+        "sortName": "franz ferdinand",
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 27,
+      "disambiguation": "",
+      "duration": 4665234,
+      "foreignAlbumId": "1b4f4b3c-ca01-37b7-af1d-3e37989f86ad",
+      "genres": [
+        "Indie Rock",
+        "Dance-Punk",
+        "Alternative Dance",
+        "Synth-Pop",
+        "Post-Punk Revival",
+        "New Rave",
+        "Electronic",
+        "Rock"
+      ],
+      "id": 470,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/e136dce7-5a52-4a36-8695-2951ebde849b/36752653302-1200.jpg",
+          "url": "/MediaCover/Albums/470/cover.jpg"
+        },
+        {
+          "coverType": "disc",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/33f03df7-ef61-3f7b-af8f-54b84287fd72/37683287364-1200.jpg",
+          "url": "/MediaCover/Albums/470/disc.jpg"
+        }
+      ],
+      "links": [
+        {
+          "name": "bbc",
+          "url": "https://www.bbc.co.uk/music/reviews/bp9x"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/master/44221"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1341670"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/album/mw0000806223"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/release/album/franz-ferdinand/tonight-franz-ferdinand/"
+        },
+        {
+          "name": "musik-sammler",
+          "url": "https://www.musik-sammler.de/album/231690/"
+        },
+        {
+          "name": "last",
+          "url": "https://www.last.fm/music/Franz+Ferdinand/Tonight:+Franz+Ferdinand"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "CD",
+          "mediumName": "Tonight: Franz Ferdinand",
+          "mediumNumber": 1
+        },
+        {
+          "mediumFormat": "CD",
+          "mediumName": "Blood",
+          "mediumNumber": 2
+        },
+        {
+          "mediumFormat": "7\" Vinyl",
+          "mediumName": "Ulysses",
+          "mediumNumber": 4
+        },
+        {
+          "mediumFormat": "7\" Vinyl",
+          "mediumName": "No You Girls",
+          "mediumNumber": 5
+        },
+        {
+          "mediumFormat": "7\" Vinyl",
+          "mediumName": "Twilight Omens",
+          "mediumNumber": 6
+        },
+        {
+          "mediumFormat": "7\" Vinyl",
+          "mediumName": "What She Came For",
+          "mediumNumber": 7
+        },
+        {
+          "mediumFormat": "7\" Vinyl",
+          "mediumName": "Can't Stop Feeling",
+          "mediumNumber": 8
+        },
+        {
+          "mediumFormat": "7\" Vinyl",
+          "mediumName": "Dream Again",
+          "mediumNumber": 9
+        }
+      ],
+      "mediumCount": 8,
+      "monitored": true,
+      "overview": "",
+      "profileId": 2,
+      "ratings": {
+        "value": 8.8,
+        "votes": 10
+      },
+      "releaseDate": "2009-01-21T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 470,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 2567000,
+          "foreignReleaseId": "54baab6b-27fd-4649-a4be-c8a6a320cfbf",
+          "format": "2x12\" Vinyl",
+          "id": 6226,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 2
+            }
+          ],
+          "mediumCount": 2,
+          "monitored": false,
+          "status": "Official",
+          "title": "Tonight: Franz Ferdinand",
+          "trackCount": 12
+        },
+        {
+          "albumId": 470,
+          "country": [
+            "South Africa"
+          ],
+          "disambiguation": "",
+          "duration": 2563531,
+          "foreignReleaseId": "ae9e2976-9b57-42c6-8e0d-6a7858b14d08",
+          "format": "CD",
+          "id": 6227,
+          "label": [
+            "Domino",
+            "Sony BMG Music Entertainment"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Tonight: Franz Ferdinand",
+          "trackCount": 12
+        },
+        {
+          "albumId": 470,
+          "country": [
+            "Canada"
+          ],
+          "disambiguation": "",
+          "duration": 2563531,
+          "foreignReleaseId": "49d5d5a8-9de7-4180-ad14-13019a5b63b8",
+          "format": "CD",
+          "id": 6228,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Tonight: Franz Ferdinand",
+          "trackCount": 12
+        },
+        {
+          "albumId": 470,
+          "country": [
+            "Australia"
+          ],
+          "disambiguation": "",
+          "duration": 2563531,
+          "foreignReleaseId": "29f33738-d841-4f9c-9e8d-8179f936621c",
+          "format": "CD",
+          "id": 6229,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Tonight: Franz Ferdinand",
+          "trackCount": 12
+        },
+        {
+          "albumId": 470,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 4665234,
+          "foreignReleaseId": "6459f9ed-2afa-4a83-9071-9670f755a377",
+          "format": "2xCD, 6x7\" Vinyl",
+          "id": 6230,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "Tonight: Franz Ferdinand",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "Blood",
+              "mediumNumber": 2
+            },
+            {
+              "mediumFormat": "7\" Vinyl",
+              "mediumName": "Ulysses",
+              "mediumNumber": 4
+            },
+            {
+              "mediumFormat": "7\" Vinyl",
+              "mediumName": "No You Girls",
+              "mediumNumber": 5
+            },
+            {
+              "mediumFormat": "7\" Vinyl",
+              "mediumName": "Twilight Omens",
+              "mediumNumber": 6
+            },
+            {
+              "mediumFormat": "7\" Vinyl",
+              "mediumName": "What She Came For",
+              "mediumNumber": 7
+            },
+            {
+              "mediumFormat": "7\" Vinyl",
+              "mediumName": "Can't Stop Feeling",
+              "mediumNumber": 8
+            },
+            {
+              "mediumFormat": "7\" Vinyl",
+              "mediumName": "Dream Again",
+              "mediumNumber": 9
+            }
+          ],
+          "mediumCount": 8,
+          "monitored": true,
+          "status": "Official",
+          "title": "Tonight: Franz Ferdinand",
+          "trackCount": 32
+        },
+        {
+          "albumId": 470,
+          "country": [
+            "France",
+            "Germany",
+            "Switzerland",
+            "United Kingdom"
+          ],
+          "disambiguation": "Deluxe Edition",
+          "duration": 4665234,
+          "foreignReleaseId": "d4d89f2d-9398-3144-9034-8510a7f2eedf",
+          "format": "2xCD",
+          "id": 6231,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "Blood",
+              "mediumNumber": 2
+            }
+          ],
+          "mediumCount": 2,
+          "monitored": false,
+          "status": "Official",
+          "title": "Tonight: Franz Ferdinand",
+          "trackCount": 20
+        },
+        {
+          "albumId": 470,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 2785531,
+          "foreignReleaseId": "a9c1ac75-abc7-4699-8ecf-698adce188d6",
+          "format": "Digital Media",
+          "id": 6232,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Tonight: Franz Ferdinand",
+          "trackCount": 13
+        },
+        {
+          "albumId": 470,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 2545036,
+          "foreignReleaseId": "afd8cb42-09c9-3aa0-8576-6cc7a6d86a20",
+          "format": "Digital Media",
+          "id": 6233,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Tonight: Franz Ferdinand",
+          "trackCount": 12
+        },
+        {
+          "albumId": 470,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "",
+          "duration": 2569690,
+          "foreignReleaseId": "e136dce7-5a52-4a36-8695-2951ebde849b",
+          "format": "Digital Media",
+          "id": 6234,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Tonight: Franz Ferdinand",
+          "trackCount": 12
+        },
+        {
+          "albumId": 470,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 2563531,
+          "foreignReleaseId": "33f03df7-ef61-3f7b-af8f-54b84287fd72",
+          "format": "CD",
+          "id": 6235,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Tonight: Franz Ferdinand",
+          "trackCount": 12
+        },
+        {
+          "albumId": 470,
+          "country": [
+            "France",
+            "Germany",
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 2545036,
+          "foreignReleaseId": "f5229c40-d183-41b9-a88c-01b2059201b7",
+          "format": "CD",
+          "id": 6236,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Tonight: Franz Ferdinand",
+          "trackCount": 12
+        },
+        {
+          "albumId": 470,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 3662155,
+          "foreignReleaseId": "f22e08d0-b4d1-449f-859f-a2bc56ddede2",
+          "format": "CD",
+          "id": 6237,
+          "label": [
+            "Sony Music Japan International Inc."
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Tonight: Franz Ferdinand",
+          "trackCount": 15
+        }
+      ],
+      "secondaryTypes": [],
+      "statistics": {
+        "percentOfTracks": 0,
+        "sizeOnDisk": 0,
+        "totalTrackCount": 32,
+        "trackCount": 32,
+        "trackFileCount": 0
+      },
+      "title": "Tonight: Franz Ferdinand"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "2026-03-07T15:31:54Z",
+        "artistName": "Franz Ferdinand",
+        "artistType": "Group",
+        "cleanName": "franzferdinand",
+        "disambiguation": "Scottish rock band",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+        "genres": [
+          "Indie Rock",
+          "Post-Punk Revival",
+          "Dance-Punk",
+          "Art Rock",
+          "Alternative Dance",
+          "Alternative Rock",
+          "Post-Punk",
+          "New Wave",
+          "Rock",
+          "Indietronica",
+          "Dance-Rock",
+          "Indie Pop",
+          "Britpop",
+          "Pop"
+        ],
+        "id": 27,
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.co.uk/"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/170994"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.net/"
+          },
+          {
+            "name": "imdb",
+            "url": "https://www.imdb.com/name/nm1661222/"
+          },
+          {
+            "name": "myspace",
+            "url": "https://myspace.com/franzferdinand"
+          },
+          {
+            "name": "facebook",
+            "url": "https://www.facebook.com/officialfranzferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000172582"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Franz+Ferdinand"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q173180"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+          },
+          {
+            "name": "secondhandsongs",
+            "url": "https://secondhandsongs.com/artist/18999"
+          },
+          {
+            "name": "viaf",
+            "url": "http://viaf.org/viaf/168721284"
+          },
+          {
+            "name": "twitter",
+            "url": "https://twitter.com/Franz_Ferdinand"
+          },
+          {
+            "name": "wikimedia",
+            "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+          },
+          {
+            "name": "muzikum",
+            "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+          },
+          {
+            "name": "tumblr",
+            "url": "http://rightthoughtsrightwords.tumblr.com/"
+          },
+          {
+            "name": "soundcloud",
+            "url": "https://soundcloud.com/franzferdinand"
+          },
+          {
+            "name": "worldcat",
+            "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+          },
+          {
+            "name": "d-nb",
+            "url": "https://d-nb.info/gnd/6507800-7"
+          },
+          {
+            "name": "loc",
+            "url": "http://id.loc.gov/authorities/names/no2004019522"
+          },
+          {
+            "name": "bnf",
+            "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+          },
+          {
+            "name": "instagram",
+            "url": "https://www.instagram.com/franz_ferdinand/"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/323763"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/919"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "https://franzferdinand.com/"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+          },
+          {
+            "name": "imvdb",
+            "url": "https://imvdb.com/n/franz-ferdinand"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/27439"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+          },
+          {
+            "name": "bandsintown",
+            "url": "https://www.bandsintown.com/a/596"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          },
+          {
+            "name": "whosampled",
+            "url": "https://www.whosampled.com/Franz-Ferdinand/"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://itunes.apple.com/us/artist/id6596751"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+          },
+          {
+            "name": "junodownload",
+            "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "tiktok",
+            "url": "https://www.tiktok.com/@officialfranzferdinand"
+          },
+          {
+            "name": "threads",
+            "url": "https://www.threads.com/@franz_ferdinand"
+          },
+          {
+            "name": "jaxsta",
+            "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+          },
+          {
+            "name": "bandcamp",
+            "url": "https://franzferdinand.bandcamp.com/"
+          },
+          {
+            "name": "punk-lyrics",
+            "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          }
+        ],
+        "metadataProfileId": 1,
+        "monitorNewItems": "all",
+        "monitored": true,
+        "nextAlbum": null,
+        "path": "/music/Franz Ferdinand",
+        "qualityProfileId": 2,
+        "ratings": {
+          "value": 8.8,
+          "votes": 16
+        },
+        "sortName": "franz ferdinand",
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 27,
+      "disambiguation": "",
+      "duration": 2546000,
+      "foreignAlbumId": "a0ef4495-f844-4d32-956a-c46a00a409be",
+      "genres": [
+        "Alternative Dance",
+        "Dance-Punk",
+        "Indie Rock",
+        "New Wave",
+        "Rock",
+        "Synth-Pop"
+      ],
+      "id": 471,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/fa1cef02-ffd2-4c21-8fdb-44b11d4438ff/18142169579-1200.jpg",
+          "url": "/MediaCover/Albums/471/cover.jpg"
+        },
+        {
+          "coverType": "disc",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/fa1cef02-ffd2-4c21-8fdb-44b11d4438ff/19714301799-1200.jpg",
+          "url": "/MediaCover/Albums/471/disc.jpg"
+        }
+      ],
+      "links": [
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/master/1310313"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/album/mw0003120758"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q42318192"
+        },
+        {
+          "name": "genius",
+          "url": "https://genius.com/albums/Franz-ferdinand/Always-ascending"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/release/album/franz-ferdinand/always-ascending/"
+        },
+        {
+          "name": "musik-sammler",
+          "url": "https://www.musik-sammler.de/album/872873/"
+        },
+        {
+          "name": "last",
+          "url": "https://www.last.fm/music/Franz+Ferdinand/Always+Ascending"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "CD",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": true,
+      "overview": "",
+      "profileId": 2,
+      "ratings": {
+        "value": 7.4,
+        "votes": 7
+      },
+      "releaseDate": "2018-02-09T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 471,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "",
+          "duration": 2392090,
+          "foreignReleaseId": "fa1cef02-ffd2-4c21-8fdb-44b11d4438ff",
+          "format": "CD",
+          "id": 6238,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Always Ascending",
+          "trackCount": 10
+        },
+        {
+          "albumId": 471,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "mastered for iTunes",
+          "duration": 2392227,
+          "foreignReleaseId": "06281055-5569-4f92-b1b3-39e614b9ae19",
+          "format": "Digital Media",
+          "id": 6239,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Always Ascending",
+          "trackCount": 10
+        },
+        {
+          "albumId": 471,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 2546000,
+          "foreignReleaseId": "ad1de577-a841-4dca-8916-cb60cae16bb3",
+          "format": "CD",
+          "id": 6240,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Always Ascending",
+          "trackCount": 11
+        },
+        {
+          "albumId": 471,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 2562103,
+          "foreignReleaseId": "27c1b9fe-828d-485a-81f7-104db4013ae7",
+          "format": "CD",
+          "id": 6241,
+          "label": [
+            "Beat Records",
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Always Ascending",
+          "trackCount": 11
+        }
+      ],
+      "secondaryTypes": [],
+      "statistics": {
+        "percentOfTracks": 0,
+        "sizeOnDisk": 0,
+        "totalTrackCount": 11,
+        "trackCount": 11,
+        "trackFileCount": 0
+      },
+      "title": "Always Ascending"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "2026-03-07T15:31:54Z",
+        "artistName": "Franz Ferdinand",
+        "artistType": "Group",
+        "cleanName": "franzferdinand",
+        "disambiguation": "Scottish rock band",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+        "genres": [
+          "Indie Rock",
+          "Post-Punk Revival",
+          "Dance-Punk",
+          "Art Rock",
+          "Alternative Dance",
+          "Alternative Rock",
+          "Post-Punk",
+          "New Wave",
+          "Rock",
+          "Indietronica",
+          "Dance-Rock",
+          "Indie Pop",
+          "Britpop",
+          "Pop"
+        ],
+        "id": 27,
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.co.uk/"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/170994"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.net/"
+          },
+          {
+            "name": "imdb",
+            "url": "https://www.imdb.com/name/nm1661222/"
+          },
+          {
+            "name": "myspace",
+            "url": "https://myspace.com/franzferdinand"
+          },
+          {
+            "name": "facebook",
+            "url": "https://www.facebook.com/officialfranzferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000172582"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Franz+Ferdinand"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q173180"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+          },
+          {
+            "name": "secondhandsongs",
+            "url": "https://secondhandsongs.com/artist/18999"
+          },
+          {
+            "name": "viaf",
+            "url": "http://viaf.org/viaf/168721284"
+          },
+          {
+            "name": "twitter",
+            "url": "https://twitter.com/Franz_Ferdinand"
+          },
+          {
+            "name": "wikimedia",
+            "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+          },
+          {
+            "name": "muzikum",
+            "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+          },
+          {
+            "name": "tumblr",
+            "url": "http://rightthoughtsrightwords.tumblr.com/"
+          },
+          {
+            "name": "soundcloud",
+            "url": "https://soundcloud.com/franzferdinand"
+          },
+          {
+            "name": "worldcat",
+            "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+          },
+          {
+            "name": "d-nb",
+            "url": "https://d-nb.info/gnd/6507800-7"
+          },
+          {
+            "name": "loc",
+            "url": "http://id.loc.gov/authorities/names/no2004019522"
+          },
+          {
+            "name": "bnf",
+            "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+          },
+          {
+            "name": "instagram",
+            "url": "https://www.instagram.com/franz_ferdinand/"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/323763"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/919"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "https://franzferdinand.com/"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+          },
+          {
+            "name": "imvdb",
+            "url": "https://imvdb.com/n/franz-ferdinand"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/27439"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+          },
+          {
+            "name": "bandsintown",
+            "url": "https://www.bandsintown.com/a/596"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          },
+          {
+            "name": "whosampled",
+            "url": "https://www.whosampled.com/Franz-Ferdinand/"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://itunes.apple.com/us/artist/id6596751"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+          },
+          {
+            "name": "junodownload",
+            "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "tiktok",
+            "url": "https://www.tiktok.com/@officialfranzferdinand"
+          },
+          {
+            "name": "threads",
+            "url": "https://www.threads.com/@franz_ferdinand"
+          },
+          {
+            "name": "jaxsta",
+            "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+          },
+          {
+            "name": "bandcamp",
+            "url": "https://franzferdinand.bandcamp.com/"
+          },
+          {
+            "name": "punk-lyrics",
+            "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          }
+        ],
+        "metadataProfileId": 1,
+        "monitorNewItems": "all",
+        "monitored": true,
+        "nextAlbum": null,
+        "path": "/music/Franz Ferdinand",
+        "qualityProfileId": 2,
+        "ratings": {
+          "value": 8.8,
+          "votes": 16
+        },
+        "sortName": "franz ferdinand",
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 27,
+      "disambiguation": "",
+      "duration": 9525000,
+      "foreignAlbumId": "01919667-d1d8-4a73-be22-e5d9d6e0de9b",
+      "genres": [
+        "Rock"
+      ],
+      "id": 1342,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/89fe9537-3b2a-41f4-883a-5ab2401df78a/26996656584-1200.jpg",
+          "url": "/MediaCover/Albums/1342/cover.jpg"
+        },
+        {
+          "coverType": "disc",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/c44540af-0279-4fcb-9d37-5e331c614db3/10645910151-1200.jpg",
+          "url": "/MediaCover/Albums/1342/disc.jpg"
+        }
+      ],
+      "lastSearchTime": "2026-04-12T09:12:25Z",
+      "links": [
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/master/736407"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q18161795"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "Digital Media",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": true,
+      "overview": "",
+      "profileId": 2,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "releaseDate": "2014-09-15T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 1342,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 4044181,
+          "foreignReleaseId": "c44540af-0279-4fcb-9d37-5e331c614db3",
+          "format": "CD",
+          "id": 13515,
+          "label": [
+            "LateNightTales"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "LateNightTales: Franz Ferdinand",
+          "trackCount": 20
+        },
+        {
+          "albumId": 1342,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "unmixed",
+          "duration": 9525000,
+          "foreignReleaseId": "b9a2d9d5-44ce-4dcd-9daf-3ad84a7d50d3",
+          "format": "Digital Media",
+          "id": 13516,
+          "label": [
+            "LateNightTales"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "LateNightTales: Franz Ferdinand",
+          "trackCount": 21
+        },
+        {
+          "albumId": 1342,
+          "country": [
+            "Afghanistan",
+            "Albania",
+            "Algeria",
+            "American Samoa",
+            "Andorra",
+            "Angola",
+            "Anguilla",
+            "Antarctica",
+            "Antigua and Barbuda",
+            "Argentina",
+            "Armenia",
+            "Australia",
+            "Austria",
+            "Azerbaijan",
+            "Bahrain",
+            "Bangladesh",
+            "Barbados",
+            "Belarus",
+            "Belgium",
+            "Benin",
+            "Bhutan",
+            "Bolivia",
+            "Bosnia and Herzegovina",
+            "Botswana",
+            "Bouvet Island",
+            "Brazil",
+            "British Indian Ocean Territory",
+            "Brunei",
+            "Bulgaria",
+            "Burkina Faso",
+            "Burundi",
+            "Cambodia",
+            "Cameroon",
+            "Canada",
+            "Cape Verde",
+            "Cayman Islands",
+            "Central African Republic",
+            "Chad",
+            "Chile",
+            "China",
+            "Christmas Island",
+            "Cocos (Keeling) Islands",
+            "Colombia",
+            "Comoros",
+            "Congo",
+            "Cook Islands",
+            "Costa Rica",
+            "Côte d'Ivoire",
+            "Croatia",
+            "Cuba",
+            "Cyprus",
+            "Czechia",
+            "Denmark",
+            "Djibouti",
+            "Dominica",
+            "Dominican Republic",
+            "Timor-Leste",
+            "Ecuador",
+            "Egypt",
+            "El Salvador",
+            "Equatorial Guinea",
+            "Eritrea",
+            "Estonia",
+            "Ethiopia",
+            "Falkland Islands",
+            "Fiji",
+            "Finland",
+            "France",
+            "Gabon",
+            "Gambia",
+            "Georgia",
+            "Germany",
+            "Ghana",
+            "Greece",
+            "Grenada",
+            "Guam",
+            "Guatemala",
+            "Guinea",
+            "Guinea-Bissau",
+            "Heard Island and McDonald Islands",
+            "Honduras",
+            "Hong Kong",
+            "Hungary",
+            "Iceland",
+            "India",
+            "Indonesia",
+            "Iran",
+            "Iraq",
+            "Ireland",
+            "Israel",
+            "Italy",
+            "Jamaica",
+            "Japan",
+            "Jordan",
+            "Kazakhstan",
+            "Kenya",
+            "Kiribati",
+            "North Korea",
+            "South Korea",
+            "Kuwait",
+            "Kyrgyzstan",
+            "Laos",
+            "Latvia",
+            "Lebanon",
+            "Lesotho",
+            "Liberia",
+            "Libya",
+            "Liechtenstein",
+            "Lithuania",
+            "Luxembourg",
+            "North Macedonia",
+            "Madagascar",
+            "Malawi",
+            "Malaysia",
+            "Maldives",
+            "Mali",
+            "Malta",
+            "Marshall Islands",
+            "Mauritania",
+            "Mauritius",
+            "Mexico",
+            "Federated States of Micronesia",
+            "Moldova",
+            "Monaco",
+            "Mongolia",
+            "Montserrat",
+            "Morocco",
+            "Mozambique",
+            "Myanmar",
+            "Namibia",
+            "Nauru",
+            "Nepal",
+            "Netherlands",
+            "New Zealand",
+            "Nicaragua",
+            "Niger",
+            "Nigeria",
+            "Niue",
+            "Norfolk Island",
+            "Northern Mariana Islands",
+            "Norway",
+            "Oman",
+            "Pakistan",
+            "Palau",
+            "Panama",
+            "Papua New Guinea",
+            "Paraguay",
+            "Peru",
+            "Philippines",
+            "Pitcairn",
+            "Poland",
+            "Portugal",
+            "Qatar",
+            "Romania",
+            "Russia",
+            "Rwanda",
+            "Saint Kitts and Nevis",
+            "Saint Lucia",
+            "Saint Vincent and The Grenadines",
+            "Samoa",
+            "Sao Tome and Principe",
+            "Saudi Arabia",
+            "Senegal",
+            "Seychelles",
+            "Sierra Leone",
+            "Singapore",
+            "Slovakia",
+            "Slovenia",
+            "Solomon Islands",
+            "Somalia",
+            "South Africa",
+            "Spain",
+            "Sri Lanka",
+            "Sudan",
+            "Svalbard and Jan Mayen",
+            "Eswatini",
+            "Sweden",
+            "Switzerland",
+            "Syria",
+            "Taiwan",
+            "Tajikistan",
+            "Tanzania",
+            "Thailand",
+            "Togo",
+            "Tokelau",
+            "Tonga",
+            "Tunisia",
+            "Türkiye",
+            "Turkmenistan",
+            "Turks and Caicos Islands",
+            "Tuvalu",
+            "Uganda",
+            "Ukraine",
+            "United Arab Emirates",
+            "United Kingdom",
+            "United States",
+            "United States Minor Outlying Islands",
+            "Uruguay",
+            "Uzbekistan",
+            "Vanuatu",
+            "Venezuela",
+            "Vietnam",
+            "British Virgin Islands",
+            "U.S. Virgin Islands",
+            "Western Sahara",
+            "Yemen",
+            "Democratic Republic of the Congo",
+            "Zambia",
+            "Zimbabwe",
+            "Montenegro",
+            "South Georgia and the South Sandwich Islands",
+            "Palestine",
+            "Serbia",
+            "Bonaire, Sint Eustatius and Saba",
+            "Curaçao",
+            "Kosovo"
+          ],
+          "disambiguation": "",
+          "duration": 6937030,
+          "foreignReleaseId": "89fe9537-3b2a-41f4-883a-5ab2401df78a",
+          "format": "Digital Media",
+          "id": 13517,
+          "label": [
+            "LateNightTales"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "LateNightTales: Franz Ferdinand",
+          "trackCount": 12
+        },
+        {
+          "albumId": 1342,
+          "country": [],
+          "disambiguation": "Bandcamp release",
+          "duration": 8825000,
+          "foreignReleaseId": "67587ea2-059c-4dd6-8b0f-d2622d6ef73b",
+          "format": "Digital Media",
+          "id": 13518,
+          "label": [
+            "LateNightTales"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Late Night Tales: Franz Ferdinand",
+          "trackCount": 19
+        }
+      ],
+      "secondaryTypes": [
+        "Compilation",
+        "DJ-mix"
+      ],
+      "statistics": {
+        "percentOfTracks": 0,
+        "sizeOnDisk": 0,
+        "totalTrackCount": 21,
+        "trackCount": 21,
+        "trackFileCount": 0
+      },
+      "title": "LateNightTales: Franz Ferdinand"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "2026-03-07T15:31:54Z",
+        "artistName": "Franz Ferdinand",
+        "artistType": "Group",
+        "cleanName": "franzferdinand",
+        "disambiguation": "Scottish rock band",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+        "genres": [
+          "Indie Rock",
+          "Post-Punk Revival",
+          "Dance-Punk",
+          "Art Rock",
+          "Alternative Dance",
+          "Alternative Rock",
+          "Post-Punk",
+          "New Wave",
+          "Rock",
+          "Indietronica",
+          "Dance-Rock",
+          "Indie Pop",
+          "Britpop",
+          "Pop"
+        ],
+        "id": 27,
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.co.uk/"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/170994"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.net/"
+          },
+          {
+            "name": "imdb",
+            "url": "https://www.imdb.com/name/nm1661222/"
+          },
+          {
+            "name": "myspace",
+            "url": "https://myspace.com/franzferdinand"
+          },
+          {
+            "name": "facebook",
+            "url": "https://www.facebook.com/officialfranzferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000172582"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Franz+Ferdinand"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q173180"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+          },
+          {
+            "name": "secondhandsongs",
+            "url": "https://secondhandsongs.com/artist/18999"
+          },
+          {
+            "name": "viaf",
+            "url": "http://viaf.org/viaf/168721284"
+          },
+          {
+            "name": "twitter",
+            "url": "https://twitter.com/Franz_Ferdinand"
+          },
+          {
+            "name": "wikimedia",
+            "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+          },
+          {
+            "name": "muzikum",
+            "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+          },
+          {
+            "name": "tumblr",
+            "url": "http://rightthoughtsrightwords.tumblr.com/"
+          },
+          {
+            "name": "soundcloud",
+            "url": "https://soundcloud.com/franzferdinand"
+          },
+          {
+            "name": "worldcat",
+            "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+          },
+          {
+            "name": "d-nb",
+            "url": "https://d-nb.info/gnd/6507800-7"
+          },
+          {
+            "name": "loc",
+            "url": "http://id.loc.gov/authorities/names/no2004019522"
+          },
+          {
+            "name": "bnf",
+            "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+          },
+          {
+            "name": "instagram",
+            "url": "https://www.instagram.com/franz_ferdinand/"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/323763"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/919"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "https://franzferdinand.com/"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+          },
+          {
+            "name": "imvdb",
+            "url": "https://imvdb.com/n/franz-ferdinand"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/27439"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+          },
+          {
+            "name": "bandsintown",
+            "url": "https://www.bandsintown.com/a/596"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          },
+          {
+            "name": "whosampled",
+            "url": "https://www.whosampled.com/Franz-Ferdinand/"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://itunes.apple.com/us/artist/id6596751"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+          },
+          {
+            "name": "junodownload",
+            "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "tiktok",
+            "url": "https://www.tiktok.com/@officialfranzferdinand"
+          },
+          {
+            "name": "threads",
+            "url": "https://www.threads.com/@franz_ferdinand"
+          },
+          {
+            "name": "jaxsta",
+            "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+          },
+          {
+            "name": "bandcamp",
+            "url": "https://franzferdinand.bandcamp.com/"
+          },
+          {
+            "name": "punk-lyrics",
+            "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          }
+        ],
+        "metadataProfileId": 1,
+        "monitorNewItems": "all",
+        "monitored": true,
+        "nextAlbum": null,
+        "path": "/music/Franz Ferdinand",
+        "qualityProfileId": 2,
+        "ratings": {
+          "value": 8.8,
+          "votes": 16
+        },
+        "sortName": "franz ferdinand",
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 27,
+      "disambiguation": "",
+      "duration": 4806457,
+      "foreignAlbumId": "dfba0ea4-cf1e-42fb-a42a-51c491d0945b",
+      "genres": [
+        "Alternative Rock",
+        "Indie Pop",
+        "Indie Rock",
+        "Non-Music",
+        "Pop",
+        "Rock",
+        "Interview"
+      ],
+      "id": 1343,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/6d07c755-94d3-441c-85fc-1dad0252b8a9/23472558706-1200.jpg",
+          "url": "/MediaCover/Albums/1343/cover.jpg"
+        },
+        {
+          "coverType": "disc",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/6d07c755-94d3-441c-85fc-1dad0252b8a9/23472562153-1200.jpg",
+          "url": "/MediaCover/Albums/1343/disc.jpg"
+        }
+      ],
+      "lastSearchTime": "2026-04-12T09:12:26Z",
+      "links": [
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/master/1366062"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/release/comp/franz-ferdinand/franz-ferdinand-you-could-have-it-so-much-better/"
+        },
+        {
+          "name": "musik-sammler",
+          "url": "https://www.musik-sammler.de/album/394515/"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "CD",
+          "mediumName": "You Could Have It So Much Better",
+          "mediumNumber": 1
+        },
+        {
+          "mediumFormat": "CD",
+          "mediumName": "Franz Ferdinand",
+          "mediumNumber": 2
+        }
+      ],
+      "mediumCount": 2,
+      "monitored": true,
+      "overview": "",
+      "profileId": 2,
+      "ratings": {
+        "value": 6.0,
+        "votes": 1
+      },
+      "releaseDate": "2010-12-03T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 1343,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 4806457,
+          "foreignReleaseId": "6d07c755-94d3-441c-85fc-1dad0252b8a9",
+          "format": "2xCD",
+          "id": 13519,
+          "label": [
+            "Domino",
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "You Could Have It So Much Better",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "Franz Ferdinand",
+              "mediumNumber": 2
+            }
+          ],
+          "mediumCount": 2,
+          "monitored": true,
+          "status": "Official",
+          "title": "Franz Ferdinand / You Could Have It So Much Better",
+          "trackCount": 24
+        }
+      ],
+      "secondaryTypes": [
+        "Compilation"
+      ],
+      "statistics": {
+        "percentOfTracks": 0,
+        "sizeOnDisk": 0,
+        "totalTrackCount": 24,
+        "trackCount": 24,
+        "trackFileCount": 0
+      },
+      "title": "Franz Ferdinand / You Could Have It So Much Better"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "2026-03-07T15:31:54Z",
+        "artistName": "Franz Ferdinand",
+        "artistType": "Group",
+        "cleanName": "franzferdinand",
+        "disambiguation": "Scottish rock band",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+        "genres": [
+          "Indie Rock",
+          "Post-Punk Revival",
+          "Dance-Punk",
+          "Art Rock",
+          "Alternative Dance",
+          "Alternative Rock",
+          "Post-Punk",
+          "New Wave",
+          "Rock",
+          "Indietronica",
+          "Dance-Rock",
+          "Indie Pop",
+          "Britpop",
+          "Pop"
+        ],
+        "id": 27,
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.co.uk/"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/170994"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.net/"
+          },
+          {
+            "name": "imdb",
+            "url": "https://www.imdb.com/name/nm1661222/"
+          },
+          {
+            "name": "myspace",
+            "url": "https://myspace.com/franzferdinand"
+          },
+          {
+            "name": "facebook",
+            "url": "https://www.facebook.com/officialfranzferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000172582"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Franz+Ferdinand"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q173180"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+          },
+          {
+            "name": "secondhandsongs",
+            "url": "https://secondhandsongs.com/artist/18999"
+          },
+          {
+            "name": "viaf",
+            "url": "http://viaf.org/viaf/168721284"
+          },
+          {
+            "name": "twitter",
+            "url": "https://twitter.com/Franz_Ferdinand"
+          },
+          {
+            "name": "wikimedia",
+            "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+          },
+          {
+            "name": "muzikum",
+            "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+          },
+          {
+            "name": "tumblr",
+            "url": "http://rightthoughtsrightwords.tumblr.com/"
+          },
+          {
+            "name": "soundcloud",
+            "url": "https://soundcloud.com/franzferdinand"
+          },
+          {
+            "name": "worldcat",
+            "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+          },
+          {
+            "name": "d-nb",
+            "url": "https://d-nb.info/gnd/6507800-7"
+          },
+          {
+            "name": "loc",
+            "url": "http://id.loc.gov/authorities/names/no2004019522"
+          },
+          {
+            "name": "bnf",
+            "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+          },
+          {
+            "name": "instagram",
+            "url": "https://www.instagram.com/franz_ferdinand/"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/323763"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/919"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "https://franzferdinand.com/"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+          },
+          {
+            "name": "imvdb",
+            "url": "https://imvdb.com/n/franz-ferdinand"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/27439"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+          },
+          {
+            "name": "bandsintown",
+            "url": "https://www.bandsintown.com/a/596"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          },
+          {
+            "name": "whosampled",
+            "url": "https://www.whosampled.com/Franz-Ferdinand/"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://itunes.apple.com/us/artist/id6596751"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+          },
+          {
+            "name": "junodownload",
+            "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "tiktok",
+            "url": "https://www.tiktok.com/@officialfranzferdinand"
+          },
+          {
+            "name": "threads",
+            "url": "https://www.threads.com/@franz_ferdinand"
+          },
+          {
+            "name": "jaxsta",
+            "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+          },
+          {
+            "name": "bandcamp",
+            "url": "https://franzferdinand.bandcamp.com/"
+          },
+          {
+            "name": "punk-lyrics",
+            "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          }
+        ],
+        "metadataProfileId": 1,
+        "monitorNewItems": "all",
+        "monitored": true,
+        "nextAlbum": null,
+        "path": "/music/Franz Ferdinand",
+        "qualityProfileId": 2,
+        "ratings": {
+          "value": 8.8,
+          "votes": 16
+        },
+        "sortName": "franz ferdinand",
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 27,
+      "disambiguation": "",
+      "duration": 1474078,
+      "foreignAlbumId": "9c03cd1a-4bde-30ca-b06a-e62dfc066b11",
+      "genres": [
+        "Glitch",
+        "Electronic",
+        "House",
+        "Indie Rock",
+        "Rock"
+      ],
+      "id": 1344,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/cc7536ba-7325-44cc-9240-14b73721a167/37912157336-1200.jpg",
+          "url": "/MediaCover/Albums/1344/cover.jpg"
+        }
+      ],
+      "lastSearchTime": "2026-04-12T10:00:31Z",
+      "links": [
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/master/74769"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "Unknown",
+          "mediumName": "Unknown",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": true,
+      "overview": "",
+      "profileId": 2,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "releaseDate": "2006-01-01T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 1344,
+          "country": [],
+          "disambiguation": "",
+          "duration": 1474078,
+          "foreignReleaseId": "6157b318-0987-4f51-8d5c-b301b6fd6998",
+          "format": "Unknown",
+          "id": 13520,
+          "label": [],
+          "media": [
+            {
+              "mediumFormat": "Unknown",
+              "mediumName": "Unknown",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Remixes",
+          "trackCount": 4
+        },
+        {
+          "albumId": 1344,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 1474078,
+          "foreignReleaseId": "cbda6484-2564-4d2c-a298-a73751fe3da3",
+          "format": "12\" Vinyl",
+          "id": 13521,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Remixes",
+          "trackCount": 4
+        },
+        {
+          "albumId": 1344,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 1474078,
+          "foreignReleaseId": "cc7536ba-7325-44cc-9240-14b73721a167",
+          "format": "CD",
+          "id": 13522,
+          "label": [
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Remixes",
+          "trackCount": 4
+        }
+      ],
+      "secondaryTypes": [
+        "Compilation",
+        "Remix"
+      ],
+      "statistics": {
+        "percentOfTracks": 0,
+        "sizeOnDisk": 0,
+        "totalTrackCount": 4,
+        "trackCount": 4,
+        "trackFileCount": 0
+      },
+      "title": "Remixes"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "2026-03-07T15:31:54Z",
+        "artistName": "Franz Ferdinand",
+        "artistType": "Group",
+        "cleanName": "franzferdinand",
+        "disambiguation": "Scottish rock band",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+        "genres": [
+          "Indie Rock",
+          "Post-Punk Revival",
+          "Dance-Punk",
+          "Art Rock",
+          "Alternative Dance",
+          "Alternative Rock",
+          "Post-Punk",
+          "New Wave",
+          "Rock",
+          "Indietronica",
+          "Dance-Rock",
+          "Indie Pop",
+          "Britpop",
+          "Pop"
+        ],
+        "id": 27,
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.co.uk/"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/170994"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "http://www.franzferdinand.net/"
+          },
+          {
+            "name": "imdb",
+            "url": "https://www.imdb.com/name/nm1661222/"
+          },
+          {
+            "name": "myspace",
+            "url": "https://myspace.com/franzferdinand"
+          },
+          {
+            "name": "facebook",
+            "url": "https://www.facebook.com/officialfranzferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000172582"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Franz+Ferdinand"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q173180"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+          },
+          {
+            "name": "secondhandsongs",
+            "url": "https://secondhandsongs.com/artist/18999"
+          },
+          {
+            "name": "viaf",
+            "url": "http://viaf.org/viaf/168721284"
+          },
+          {
+            "name": "twitter",
+            "url": "https://twitter.com/Franz_Ferdinand"
+          },
+          {
+            "name": "wikimedia",
+            "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+          },
+          {
+            "name": "muzikum",
+            "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+          },
+          {
+            "name": "tumblr",
+            "url": "http://rightthoughtsrightwords.tumblr.com/"
+          },
+          {
+            "name": "soundcloud",
+            "url": "https://soundcloud.com/franzferdinand"
+          },
+          {
+            "name": "worldcat",
+            "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+          },
+          {
+            "name": "d-nb",
+            "url": "https://d-nb.info/gnd/6507800-7"
+          },
+          {
+            "name": "loc",
+            "url": "http://id.loc.gov/authorities/names/no2004019522"
+          },
+          {
+            "name": "bnf",
+            "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+          },
+          {
+            "name": "instagram",
+            "url": "https://www.instagram.com/franz_ferdinand/"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/323763"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/919"
+          },
+          {
+            "name": "franzferdinand",
+            "url": "https://franzferdinand.com/"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+          },
+          {
+            "name": "imvdb",
+            "url": "https://imvdb.com/n/franz-ferdinand"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/27439"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+          },
+          {
+            "name": "bandsintown",
+            "url": "https://www.bandsintown.com/a/596"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          },
+          {
+            "name": "whosampled",
+            "url": "https://www.whosampled.com/Franz-Ferdinand/"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/6596751"
+          },
+          {
+            "name": "apple",
+            "url": "https://itunes.apple.com/us/artist/id6596751"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+          },
+          {
+            "name": "junodownload",
+            "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+          },
+          {
+            "name": "tiktok",
+            "url": "https://www.tiktok.com/@officialfranzferdinand"
+          },
+          {
+            "name": "threads",
+            "url": "https://www.threads.com/@franz_ferdinand"
+          },
+          {
+            "name": "jaxsta",
+            "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+          },
+          {
+            "name": "bandcamp",
+            "url": "https://franzferdinand.bandcamp.com/"
+          },
+          {
+            "name": "punk-lyrics",
+            "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+          },
+          {
+            "name": "youtube",
+            "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+          }
+        ],
+        "metadataProfileId": 1,
+        "monitorNewItems": "all",
+        "monitored": true,
+        "nextAlbum": null,
+        "path": "/music/Franz Ferdinand",
+        "qualityProfileId": 2,
+        "ratings": {
+          "value": 8.8,
+          "votes": 16
+        },
+        "sortName": "franz ferdinand",
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 27,
+      "disambiguation": "",
+      "duration": 0,
+      "foreignAlbumId": "e80d247a-57a4-4a1a-a1ce-d7e3503d8505",
+      "genres": [
+        "Alternative Rock",
+        "Indie Rock",
+        "Rock"
+      ],
+      "id": 1345,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/68d6051d-83f9-4ff1-99cc-47b558021f44/38288269248-1200.jpg",
+          "url": "/MediaCover/Albums/1345/cover.jpg"
+        }
+      ],
+      "lastSearchTime": "2026-04-12T09:12:36Z",
+      "links": [],
+      "media": [
+        {
+          "mediumFormat": "CD",
+          "mediumName": "Franz Ferdinand",
+          "mediumNumber": 1
+        },
+        {
+          "mediumFormat": "CD",
+          "mediumName": "You Could Have It So Much Better",
+          "mediumNumber": 2
+        },
+        {
+          "mediumFormat": "CD",
+          "mediumName": "Tonight",
+          "mediumNumber": 3
+        },
+        {
+          "mediumFormat": "CD",
+          "mediumName": "Right Thoughts, Right Words, Right Action",
+          "mediumNumber": 4
+        },
+        {
+          "mediumFormat": "CD",
+          "mediumName": "Always Ascending",
+          "mediumNumber": 5
+        }
+      ],
+      "mediumCount": 5,
+      "monitored": true,
+      "overview": "",
+      "profileId": 2,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "releaseDate": "2022-11-18T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 1345,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 0,
+          "foreignReleaseId": "68d6051d-83f9-4ff1-99cc-47b558021f44",
+          "format": "5xCD",
+          "id": 13523,
+          "label": [
+            "Beat Records",
+            "Domino"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "Franz Ferdinand",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "You Could Have It So Much Better",
+              "mediumNumber": 2
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "Tonight",
+              "mediumNumber": 3
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "Right Thoughts, Right Words, Right Action",
+              "mediumNumber": 4
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "Always Ascending",
+              "mediumNumber": 5
+            }
+          ],
+          "mediumCount": 5,
+          "monitored": true,
+          "status": "Official",
+          "title": "Albums (2004 - 2018)",
+          "trackCount": 68
+        }
+      ],
+      "secondaryTypes": [
+        "Compilation"
+      ],
+      "statistics": {
+        "percentOfTracks": 0,
+        "sizeOnDisk": 0,
+        "totalTrackCount": 68,
+        "trackCount": 68,
+        "trackFileCount": 0
+      },
+      "title": "Albums (2004 - 2018)"
+    }
+  ],
+  "recordedAt": "2026-12-09T17:03:52Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/album?artistId=27"
+  },
+  "status": 200
+}

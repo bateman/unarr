@@ -1,0 +1,1444 @@
+[
+  {
+    "after": "downloadclient-create-qbittorrent",
+    "messages": [
+      {
+        "body": {
+          "version": "3.1.6.5079"
+        },
+        "name": "version"
+      },
+      {
+        "body": {
+          "action": "created",
+          "resource": {
+            "configContract": "QBittorrentSettings",
+            "enable": true,
+            "fields": [
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Host",
+                "name": "host",
+                "order": 0,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "127.0.0.1"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Port",
+                "name": "port",
+                "order": 1,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": 18989
+              },
+              {
+                "advanced": false,
+                "helpText": "Use a secure connection. See Options -> Web UI -> 'Use HTTPS instead of HTTP' in qBittorrent.",
+                "isFloat": false,
+                "label": "Use SSL",
+                "name": "useSsl",
+                "order": 2,
+                "privacy": "normal",
+                "type": "checkbox",
+                "value": false
+              },
+              {
+                "advanced": true,
+                "helpText": "Adds a prefix to the qBittorrent url, e.g. http://[host]:[port]/[urlBase]/api",
+                "isFloat": false,
+                "label": "Url Base",
+                "name": "urlBase",
+                "order": 3,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "/qbittorrent"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "API Key",
+                "name": "apiKey",
+                "order": 4,
+                "privacy": "apiKey",
+                "type": "textbox",
+                "value": ""
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Username",
+                "name": "username",
+                "order": 5,
+                "privacy": "userName",
+                "type": "textbox",
+                "value": "mock"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Password",
+                "name": "password",
+                "order": 6,
+                "privacy": "password",
+                "type": "password",
+                "value": "********"
+              },
+              {
+                "advanced": false,
+                "helpText": "Adding a category specific to Lidarr avoids conflicts with unrelated downloads, but it's optional",
+                "isFloat": false,
+                "label": "Category",
+                "name": "musicCategory",
+                "order": 7,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "music"
+              },
+              {
+                "advanced": true,
+                "helpText": "Category for Lidarr to set after it has imported the download. Lidarr will not remove torrents in that category even if seeding finished. Leave blank to keep same category.",
+                "isFloat": false,
+                "label": "Post-Import Category",
+                "name": "musicImportedCategory",
+                "order": 8,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": ""
+              },
+              {
+                "advanced": false,
+                "helpText": "Priority to use when grabbing albums released within the last 14 days",
+                "isFloat": false,
+                "label": "Recent Priority",
+                "name": "recentMusicPriority",
+                "order": 9,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "name": "Last",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "name": "First",
+                    "order": 1,
+                    "value": 1
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              },
+              {
+                "advanced": false,
+                "helpText": "Priority to use when grabbing albums released over 14 days ago",
+                "isFloat": false,
+                "label": "Older Priority",
+                "name": "olderMusicPriority",
+                "order": 10,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "name": "Last",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "name": "First",
+                    "order": 1,
+                    "value": 1
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              },
+              {
+                "advanced": false,
+                "helpText": "Initial state for torrents added to qBittorrent",
+                "isFloat": false,
+                "label": "Initial State",
+                "name": "initialState",
+                "order": 11,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "hint": "(0)",
+                    "name": "Started",
+                    "order": 7,
+                    "value": 0
+                  },
+                  {
+                    "hint": "(1)",
+                    "name": "Force Started",
+                    "order": 10,
+                    "value": 1
+                  },
+                  {
+                    "hint": "(2)",
+                    "name": "Stopped",
+                    "order": 13,
+                    "value": 2
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              },
+              {
+                "advanced": false,
+                "helpText": "Download in sequential order (qBittorrent 4.1.0+)",
+                "isFloat": false,
+                "label": "Sequential Order",
+                "name": "sequentialOrder",
+                "order": 12,
+                "privacy": "normal",
+                "type": "checkbox",
+                "value": false
+              },
+              {
+                "advanced": false,
+                "helpText": "Download first and last pieces first (qBittorrent 4.1.0+)",
+                "isFloat": false,
+                "label": "First and Last First",
+                "name": "firstAndLast",
+                "order": 13,
+                "privacy": "normal",
+                "type": "checkbox",
+                "value": false
+              },
+              {
+                "advanced": false,
+                "helpText": "Whether to use qBittorrent's configured content layout, the original layout from the torrent or always create a subfolder (qBittorrent 4.3.2+)",
+                "isFloat": false,
+                "label": "Content Layout",
+                "name": "contentLayout",
+                "order": 14,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "name": "Default",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "name": "Original",
+                    "order": 1,
+                    "value": 1
+                  },
+                  {
+                    "name": "Subfolder",
+                    "order": 2,
+                    "value": 2
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              }
+            ],
+            "id": 4,
+            "implementation": "QBittorrent",
+            "implementationName": "qBittorrent",
+            "infoLink": "https://wiki.servarr.com/lidarr/supported#qbittorrent",
+            "name": "Mock qBittorrent",
+            "priority": 1,
+            "protocol": "TorrentDownloadProtocol",
+            "removeCompletedDownloads": true,
+            "removeFailedDownloads": true,
+            "tags": []
+          }
+        },
+        "name": "downloadclient"
+      }
+    ]
+  },
+  {
+    "after": "downloadclient-disable-others",
+    "messages": [
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "configContract": "NzbgetSettings",
+            "enable": false,
+            "fields": [
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Host",
+                "name": "host",
+                "order": 0,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "nzbget.invalid"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Port",
+                "name": "port",
+                "order": 1,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": 6789
+              },
+              {
+                "advanced": false,
+                "helpText": "Use secure connection when connecting to NZBGet",
+                "isFloat": false,
+                "label": "Use SSL",
+                "name": "useSsl",
+                "order": 2,
+                "privacy": "normal",
+                "type": "checkbox",
+                "value": false
+              },
+              {
+                "advanced": true,
+                "helpText": "Adds a prefix to the nzbget url, e.g. http://[host]:[port]/[urlBase]/jsonrpc",
+                "isFloat": false,
+                "label": "Url Base",
+                "name": "urlBase",
+                "order": 3,
+                "privacy": "normal",
+                "type": "textbox"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Username",
+                "name": "username",
+                "order": 4,
+                "privacy": "userName",
+                "type": "textbox",
+                "value": "redacted"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Password",
+                "name": "password",
+                "order": 5,
+                "privacy": "password",
+                "type": "password",
+                "value": "********"
+              },
+              {
+                "advanced": false,
+                "helpText": "Adding a category specific to Lidarr avoids conflicts with unrelated downloads, but it's optional",
+                "isFloat": false,
+                "label": "Category",
+                "name": "musicCategory",
+                "order": 6,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "music"
+              },
+              {
+                "advanced": false,
+                "helpText": "Priority to use when grabbing albums released within the last 14 days",
+                "isFloat": false,
+                "label": "Recent Priority",
+                "name": "recentMusicPriority",
+                "order": 7,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "name": "VeryLow",
+                    "order": -100,
+                    "value": -100
+                  },
+                  {
+                    "name": "Low",
+                    "order": -50,
+                    "value": -50
+                  },
+                  {
+                    "name": "Normal",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "name": "High",
+                    "order": 50,
+                    "value": 50
+                  },
+                  {
+                    "name": "VeryHigh",
+                    "order": 100,
+                    "value": 100
+                  },
+                  {
+                    "name": "Force",
+                    "order": 900,
+                    "value": 900
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              },
+              {
+                "advanced": false,
+                "helpText": "Priority to use when grabbing albums released over 14 days ago",
+                "isFloat": false,
+                "label": "Older Priority",
+                "name": "olderMusicPriority",
+                "order": 8,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "name": "VeryLow",
+                    "order": -100,
+                    "value": -100
+                  },
+                  {
+                    "name": "Low",
+                    "order": -50,
+                    "value": -50
+                  },
+                  {
+                    "name": "Normal",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "name": "High",
+                    "order": 50,
+                    "value": 50
+                  },
+                  {
+                    "name": "VeryHigh",
+                    "order": 100,
+                    "value": 100
+                  },
+                  {
+                    "name": "Force",
+                    "order": 900,
+                    "value": 900
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              },
+              {
+                "advanced": false,
+                "helpText": "This option requires at least NzbGet version 16.0",
+                "isFloat": false,
+                "label": "Add Paused",
+                "name": "addPaused",
+                "order": 9,
+                "privacy": "normal",
+                "type": "checkbox",
+                "value": false
+              }
+            ],
+            "id": 1,
+            "implementation": "Nzbget",
+            "implementationName": "NZBGet",
+            "infoLink": "https://wiki.servarr.com/lidarr/supported#nzbget",
+            "name": "Nzbget 1",
+            "priority": 1,
+            "protocol": "UsenetDownloadProtocol",
+            "removeCompletedDownloads": true,
+            "removeFailedDownloads": true,
+            "tags": []
+          }
+        },
+        "name": "downloadclient"
+      },
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "configContract": "QBittorrentSettings",
+            "enable": false,
+            "fields": [
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Host",
+                "name": "host",
+                "order": 0,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "qbittorrent.invalid"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Port",
+                "name": "port",
+                "order": 1,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": 8080
+              },
+              {
+                "advanced": false,
+                "helpText": "Use a secure connection. See Options -> Web UI -> 'Use HTTPS instead of HTTP' in qBittorrent.",
+                "isFloat": false,
+                "label": "Use SSL",
+                "name": "useSsl",
+                "order": 2,
+                "privacy": "normal",
+                "type": "checkbox",
+                "value": false
+              },
+              {
+                "advanced": true,
+                "helpText": "Adds a prefix to the qBittorrent url, e.g. http://[host]:[port]/[urlBase]/api",
+                "isFloat": false,
+                "label": "Url Base",
+                "name": "urlBase",
+                "order": 3,
+                "privacy": "normal",
+                "type": "textbox"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "API Key",
+                "name": "apiKey",
+                "order": 4,
+                "privacy": "apiKey",
+                "type": "textbox"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Username",
+                "name": "username",
+                "order": 5,
+                "privacy": "userName",
+                "type": "textbox",
+                "value": "redacted"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Password",
+                "name": "password",
+                "order": 6,
+                "privacy": "password",
+                "type": "password",
+                "value": "********"
+              },
+              {
+                "advanced": false,
+                "helpText": "Adding a category specific to Lidarr avoids conflicts with unrelated downloads, but it's optional",
+                "isFloat": false,
+                "label": "Category",
+                "name": "musicCategory",
+                "order": 7,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "music"
+              },
+              {
+                "advanced": true,
+                "helpText": "Category for Lidarr to set after it has imported the download. Lidarr will not remove torrents in that category even if seeding finished. Leave blank to keep same category.",
+                "isFloat": false,
+                "label": "Post-Import Category",
+                "name": "musicImportedCategory",
+                "order": 8,
+                "privacy": "normal",
+                "type": "textbox"
+              },
+              {
+                "advanced": false,
+                "helpText": "Priority to use when grabbing albums released within the last 14 days",
+                "isFloat": false,
+                "label": "Recent Priority",
+                "name": "recentMusicPriority",
+                "order": 9,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "name": "Last",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "name": "First",
+                    "order": 1,
+                    "value": 1
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              },
+              {
+                "advanced": false,
+                "helpText": "Priority to use when grabbing albums released over 14 days ago",
+                "isFloat": false,
+                "label": "Older Priority",
+                "name": "olderMusicPriority",
+                "order": 10,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "name": "Last",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "name": "First",
+                    "order": 1,
+                    "value": 1
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              },
+              {
+                "advanced": false,
+                "helpText": "Initial state for torrents added to qBittorrent",
+                "isFloat": false,
+                "label": "Initial State",
+                "name": "initialState",
+                "order": 11,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "hint": "(0)",
+                    "name": "Started",
+                    "order": 7,
+                    "value": 0
+                  },
+                  {
+                    "hint": "(1)",
+                    "name": "Force Started",
+                    "order": 10,
+                    "value": 1
+                  },
+                  {
+                    "hint": "(2)",
+                    "name": "Stopped",
+                    "order": 13,
+                    "value": 2
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              },
+              {
+                "advanced": false,
+                "helpText": "Download in sequential order (qBittorrent 4.1.0+)",
+                "isFloat": false,
+                "label": "Sequential Order",
+                "name": "sequentialOrder",
+                "order": 12,
+                "privacy": "normal",
+                "type": "checkbox",
+                "value": false
+              },
+              {
+                "advanced": false,
+                "helpText": "Download first and last pieces first (qBittorrent 4.1.0+)",
+                "isFloat": false,
+                "label": "First and Last First",
+                "name": "firstAndLast",
+                "order": 13,
+                "privacy": "normal",
+                "type": "checkbox",
+                "value": false
+              },
+              {
+                "advanced": false,
+                "helpText": "Whether to use qBittorrent's configured content layout, the original layout from the torrent or always create a subfolder (qBittorrent 4.3.2+)",
+                "isFloat": false,
+                "label": "Content Layout",
+                "name": "contentLayout",
+                "order": 14,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "name": "Default",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "name": "Original",
+                    "order": 1,
+                    "value": 1
+                  },
+                  {
+                    "name": "Subfolder",
+                    "order": 2,
+                    "value": 2
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              }
+            ],
+            "id": 2,
+            "implementation": "QBittorrent",
+            "implementationName": "qBittorrent",
+            "infoLink": "https://wiki.servarr.com/lidarr/supported#qbittorrent",
+            "name": "QBittorrent 2",
+            "priority": 1,
+            "protocol": "TorrentDownloadProtocol",
+            "removeCompletedDownloads": true,
+            "removeFailedDownloads": true,
+            "tags": []
+          }
+        },
+        "name": "downloadclient"
+      },
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "configContract": "QBittorrentSettings",
+            "enable": false,
+            "fields": [
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Host",
+                "name": "host",
+                "order": 0,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "qbittorrent.invalid"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Port",
+                "name": "port",
+                "order": 1,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": 8940
+              },
+              {
+                "advanced": false,
+                "helpText": "Use a secure connection. See Options -> Web UI -> 'Use HTTPS instead of HTTP' in qBittorrent.",
+                "isFloat": false,
+                "label": "Use SSL",
+                "name": "useSsl",
+                "order": 2,
+                "privacy": "normal",
+                "type": "checkbox",
+                "value": false
+              },
+              {
+                "advanced": true,
+                "helpText": "Adds a prefix to the qBittorrent url, e.g. http://[host]:[port]/[urlBase]/api",
+                "isFloat": false,
+                "label": "Url Base",
+                "name": "urlBase",
+                "order": 3,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "/downloads/as-qbittorrent"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "API Key",
+                "name": "apiKey",
+                "order": 4,
+                "privacy": "apiKey",
+                "type": "textbox",
+                "value": "********"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Username",
+                "name": "username",
+                "order": 5,
+                "privacy": "userName",
+                "type": "textbox",
+                "value": ""
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Password",
+                "name": "password",
+                "order": 6,
+                "privacy": "password",
+                "type": "password",
+                "value": ""
+              },
+              {
+                "advanced": false,
+                "helpText": "Adding a category specific to Lidarr avoids conflicts with unrelated downloads, but it's optional",
+                "isFloat": false,
+                "label": "Category",
+                "name": "musicCategory",
+                "order": 7,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "music"
+              },
+              {
+                "advanced": true,
+                "helpText": "Category for Lidarr to set after it has imported the download. Lidarr will not remove torrents in that category even if seeding finished. Leave blank to keep same category.",
+                "isFloat": false,
+                "label": "Post-Import Category",
+                "name": "musicImportedCategory",
+                "order": 8,
+                "privacy": "normal",
+                "type": "textbox"
+              },
+              {
+                "advanced": false,
+                "helpText": "Priority to use when grabbing albums released within the last 14 days",
+                "isFloat": false,
+                "label": "Recent Priority",
+                "name": "recentMusicPriority",
+                "order": 9,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "name": "Last",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "name": "First",
+                    "order": 1,
+                    "value": 1
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              },
+              {
+                "advanced": false,
+                "helpText": "Priority to use when grabbing albums released over 14 days ago",
+                "isFloat": false,
+                "label": "Older Priority",
+                "name": "olderMusicPriority",
+                "order": 10,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "name": "Last",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "name": "First",
+                    "order": 1,
+                    "value": 1
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              },
+              {
+                "advanced": false,
+                "helpText": "Initial state for torrents added to qBittorrent",
+                "isFloat": false,
+                "label": "Initial State",
+                "name": "initialState",
+                "order": 11,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "hint": "(0)",
+                    "name": "Started",
+                    "order": 7,
+                    "value": 0
+                  },
+                  {
+                    "hint": "(1)",
+                    "name": "Force Started",
+                    "order": 10,
+                    "value": 1
+                  },
+                  {
+                    "hint": "(2)",
+                    "name": "Stopped",
+                    "order": 13,
+                    "value": 2
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              },
+              {
+                "advanced": false,
+                "helpText": "Download in sequential order (qBittorrent 4.1.0+)",
+                "isFloat": false,
+                "label": "Sequential Order",
+                "name": "sequentialOrder",
+                "order": 12,
+                "privacy": "normal",
+                "type": "checkbox",
+                "value": false
+              },
+              {
+                "advanced": false,
+                "helpText": "Download first and last pieces first (qBittorrent 4.1.0+)",
+                "isFloat": false,
+                "label": "First and Last First",
+                "name": "firstAndLast",
+                "order": 13,
+                "privacy": "normal",
+                "type": "checkbox",
+                "value": false
+              },
+              {
+                "advanced": false,
+                "helpText": "Whether to use qBittorrent's configured content layout, the original layout from the torrent or always create a subfolder (qBittorrent 4.3.2+)",
+                "isFloat": false,
+                "label": "Content Layout",
+                "name": "contentLayout",
+                "order": 14,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "name": "Default",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "name": "Original",
+                    "order": 1,
+                    "value": 1
+                  },
+                  {
+                    "name": "Subfolder",
+                    "order": 2,
+                    "value": 2
+                  }
+                ],
+                "type": "select",
+                "value": 0
+              }
+            ],
+            "id": 3,
+            "implementation": "QBittorrent",
+            "implementationName": "qBittorrent",
+            "infoLink": "https://wiki.servarr.com/lidarr/supported#qbittorrent",
+            "name": "QBittorrent 3",
+            "priority": 50,
+            "protocol": "TorrentDownloadProtocol",
+            "removeCompletedDownloads": true,
+            "removeFailedDownloads": true,
+            "tags": []
+          }
+        },
+        "name": "downloadclient"
+      }
+    ]
+  },
+  {
+    "after": "push-remixes",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "queue"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "queue/details"
+      }
+    ]
+  },
+  {
+    "after": "push-ascending",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "queue"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "queue/details"
+      }
+    ]
+  },
+  {
+    "after": "pending-grab",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "queue"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "queue/details"
+      },
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "albumType": "Album",
+            "anyReleaseOk": true,
+            "artist": {
+              "added": "2026-03-07T15:31:54Z",
+              "artistName": "Franz Ferdinand",
+              "artistType": "Group",
+              "cleanName": "franzferdinand",
+              "disambiguation": "Scottish rock band",
+              "discogsId": 0,
+              "ended": false,
+              "foreignArtistId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+              "genres": [
+                "Indie Rock",
+                "Post-Punk Revival",
+                "Dance-Punk",
+                "Art Rock",
+                "Alternative Dance",
+                "Alternative Rock",
+                "Post-Punk",
+                "New Wave",
+                "Rock",
+                "Indietronica",
+                "Dance-Rock",
+                "Indie Pop",
+                "Britpop",
+                "Pop"
+              ],
+              "id": 27,
+              "images": [],
+              "lastAlbum": null,
+              "links": [
+                {
+                  "name": "franzferdinand",
+                  "url": "http://www.franzferdinand.co.uk/"
+                },
+                {
+                  "name": "discogs",
+                  "url": "https://www.discogs.com/artist/170994"
+                },
+                {
+                  "name": "franzferdinand",
+                  "url": "http://www.franzferdinand.net/"
+                },
+                {
+                  "name": "imdb",
+                  "url": "https://www.imdb.com/name/nm1661222/"
+                },
+                {
+                  "name": "myspace",
+                  "url": "https://myspace.com/franzferdinand"
+                },
+                {
+                  "name": "facebook",
+                  "url": "https://www.facebook.com/officialfranzferdinand"
+                },
+                {
+                  "name": "youtube",
+                  "url": "https://www.youtube.com/channel/UCD04ZvyjMam5BaNq7Qn43QQ"
+                },
+                {
+                  "name": "bbc",
+                  "url": "https://www.bbc.co.uk/music/artists/aa7a2827-f74b-473c-bd79-03d065835cf7"
+                },
+                {
+                  "name": "allmusic",
+                  "url": "https://www.allmusic.com/artist/mn0000172582"
+                },
+                {
+                  "name": "last",
+                  "url": "https://www.last.fm/music/Franz+Ferdinand"
+                },
+                {
+                  "name": "wikidata",
+                  "url": "https://www.wikidata.org/wiki/Q173180"
+                },
+                {
+                  "name": "rateyourmusic",
+                  "url": "https://rateyourmusic.com/artist/franz-ferdinand"
+                },
+                {
+                  "name": "secondhandsongs",
+                  "url": "https://secondhandsongs.com/artist/18999"
+                },
+                {
+                  "name": "viaf",
+                  "url": "http://viaf.org/viaf/168721284"
+                },
+                {
+                  "name": "twitter",
+                  "url": "https://twitter.com/Franz_Ferdinand"
+                },
+                {
+                  "name": "wikimedia",
+                  "url": "https://commons.wikimedia.org/wiki/File:Franz-ferdinand-live-2006-tag.jpg"
+                },
+                {
+                  "name": "muzikum",
+                  "url": "http://muzikum.eu/en/122-5438/franz-ferdinand/lyrics.html"
+                },
+                {
+                  "name": "tumblr",
+                  "url": "http://rightthoughtsrightwords.tumblr.com/"
+                },
+                {
+                  "name": "soundcloud",
+                  "url": "https://soundcloud.com/franzferdinand"
+                },
+                {
+                  "name": "worldcat",
+                  "url": "http://www.worldcat.org/identities/nc-franz%20ferdinand/"
+                },
+                {
+                  "name": "d-nb",
+                  "url": "https://d-nb.info/gnd/6507800-7"
+                },
+                {
+                  "name": "loc",
+                  "url": "http://id.loc.gov/authorities/names/no2004019522"
+                },
+                {
+                  "name": "bnf",
+                  "url": "https://catalogue.bnf.fr/ark:/12148/cb145855762"
+                },
+                {
+                  "name": "instagram",
+                  "url": "https://www.instagram.com/franz_ferdinand/"
+                },
+                {
+                  "name": "spotify",
+                  "url": "https://open.spotify.com/artist/0XNa1vTidXlvJ2gHSsRi4A"
+                },
+                {
+                  "name": "songkick",
+                  "url": "https://www.songkick.com/artists/323763"
+                },
+                {
+                  "name": "deezer",
+                  "url": "https://www.deezer.com/artist/919"
+                },
+                {
+                  "name": "franzferdinand",
+                  "url": "https://franzferdinand.com/"
+                },
+                {
+                  "name": "youtube",
+                  "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+                },
+                {
+                  "name": "imvdb",
+                  "url": "https://imvdb.com/n/franz-ferdinand"
+                },
+                {
+                  "name": "tidal",
+                  "url": "https://tidal.com/artist/27439"
+                },
+                {
+                  "name": "youtube",
+                  "url": "https://www.youtube.com/channel/UCnTyZoYYkO7kVDFFUmqllBg"
+                },
+                {
+                  "name": "bandsintown",
+                  "url": "https://www.bandsintown.com/a/596"
+                },
+                {
+                  "name": "youtube",
+                  "url": "https://www.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+                },
+                {
+                  "name": "whosampled",
+                  "url": "https://www.whosampled.com/Franz-Ferdinand/"
+                },
+                {
+                  "name": "apple",
+                  "url": "https://music.apple.com/gb/artist/6596751"
+                },
+                {
+                  "name": "apple",
+                  "url": "https://music.apple.com/gb/artist/6596751"
+                },
+                {
+                  "name": "apple",
+                  "url": "https://itunes.apple.com/us/artist/id6596751"
+                },
+                {
+                  "name": "musik-sammler",
+                  "url": "https://www.musik-sammler.de/artist/franz-ferdinand/"
+                },
+                {
+                  "name": "junodownload",
+                  "url": "https://www.junodownload.com/artists/Franz+Ferdinand/"
+                },
+                {
+                  "name": "qobuz",
+                  "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+                },
+                {
+                  "name": "qobuz",
+                  "url": "https://www.qobuz.com/gb-en/interpreter/franz-ferdinand/53199"
+                },
+                {
+                  "name": "tiktok",
+                  "url": "https://www.tiktok.com/@officialfranzferdinand"
+                },
+                {
+                  "name": "threads",
+                  "url": "https://www.threads.com/@franz_ferdinand"
+                },
+                {
+                  "name": "jaxsta",
+                  "url": "https://jaxsta.com/profile/b6093a83-08b4-4186-bd6c-45f392dd4028"
+                },
+                {
+                  "name": "bandcamp",
+                  "url": "https://franzferdinand.bandcamp.com/"
+                },
+                {
+                  "name": "punk-lyrics",
+                  "url": "https://www.punk-lyrics.net/band/franz-ferdinand"
+                },
+                {
+                  "name": "youtube",
+                  "url": "https://music.youtube.com/channel/UC02hzkbqEtyTdwRUpNsUnlA"
+                }
+              ],
+              "metadataProfileId": 1,
+              "monitorNewItems": "all",
+              "monitored": true,
+              "nextAlbum": null,
+              "path": "/music/Franz Ferdinand",
+              "qualityProfileId": 2,
+              "ratings": {
+                "value": 8.8,
+                "votes": 16
+              },
+              "sortName": "franz ferdinand",
+              "status": "continuing",
+              "tadbId": 0,
+              "tags": []
+            },
+            "artistId": 27,
+            "disambiguation": "",
+            "duration": 1474078,
+            "foreignAlbumId": "9c03cd1a-4bde-30ca-b06a-e62dfc066b11",
+            "genres": [
+              "Glitch",
+              "Electronic",
+              "House",
+              "Indie Rock",
+              "Rock"
+            ],
+            "grabbed": true,
+            "id": 1344,
+            "images": [
+              {
+                "coverType": "cover",
+                "extension": ".jpg",
+                "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/cc7536ba-7325-44cc-9240-14b73721a167/37912157336-1200.jpg"
+              }
+            ],
+            "lastSearchTime": "2026-04-12T10:00:31Z",
+            "links": [
+              {
+                "name": "discogs",
+                "url": "https://www.discogs.com/master/74769"
+              }
+            ],
+            "media": [
+              {
+                "mediumFormat": "Unknown",
+                "mediumName": "Unknown",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "overview": "",
+            "profileId": 2,
+            "ratings": {
+              "value": 0,
+              "votes": 0
+            },
+            "releaseDate": "2006-01-01T00:00:00Z",
+            "releases": [
+              {
+                "albumId": 1344,
+                "country": [],
+                "disambiguation": "",
+                "duration": 1474078,
+                "foreignReleaseId": "6157b318-0987-4f51-8d5c-b301b6fd6998",
+                "format": "Unknown",
+                "id": 13520,
+                "label": [],
+                "media": [
+                  {
+                    "mediumFormat": "Unknown",
+                    "mediumName": "Unknown",
+                    "mediumNumber": 1
+                  }
+                ],
+                "mediumCount": 1,
+                "monitored": true,
+                "status": "Official",
+                "title": "Remixes",
+                "trackCount": 4
+              },
+              {
+                "albumId": 1344,
+                "country": [
+                  "United States"
+                ],
+                "disambiguation": "",
+                "duration": 1474078,
+                "foreignReleaseId": "cbda6484-2564-4d2c-a298-a73751fe3da3",
+                "format": "12\" Vinyl",
+                "id": 13521,
+                "label": [
+                  "Domino"
+                ],
+                "media": [
+                  {
+                    "mediumFormat": "12\" Vinyl",
+                    "mediumName": "",
+                    "mediumNumber": 1
+                  }
+                ],
+                "mediumCount": 1,
+                "monitored": false,
+                "status": "Official",
+                "title": "Remixes",
+                "trackCount": 4
+              },
+              {
+                "albumId": 1344,
+                "country": [
+                  "United States"
+                ],
+                "disambiguation": "",
+                "duration": 1474078,
+                "foreignReleaseId": "cc7536ba-7325-44cc-9240-14b73721a167",
+                "format": "CD",
+                "id": 13522,
+                "label": [
+                  "Domino"
+                ],
+                "media": [
+                  {
+                    "mediumFormat": "CD",
+                    "mediumName": "",
+                    "mediumNumber": 1
+                  }
+                ],
+                "mediumCount": 1,
+                "monitored": false,
+                "status": "Official",
+                "title": "Remixes",
+                "trackCount": 4
+              }
+            ],
+            "secondaryTypes": [
+              "Compilation",
+              "Remix"
+            ],
+            "title": "Remixes"
+          }
+        },
+        "name": "album"
+      }
+    ]
+  },
+  {
+    "after": "pending-grab-missing",
+    "messages": [
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "count": 1,
+            "errors": false,
+            "totalCount": 1,
+            "unknownCount": 0,
+            "unknownErrors": false,
+            "unknownWarnings": false,
+            "warnings": false
+          }
+        },
+        "name": "queue/status"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "queue"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "queue/details"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "queue"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "queue/details"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "system/task"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "system/task"
+      }
+    ]
+  },
+  {
+    "after": "pending-history",
+    "messages": [
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "count": 1,
+            "errors": false,
+            "totalCount": 1,
+            "unknownCount": 0,
+            "unknownErrors": false,
+            "unknownWarnings": false,
+            "warnings": false
+          }
+        },
+        "name": "queue/status"
+      }
+    ]
+  }
+]

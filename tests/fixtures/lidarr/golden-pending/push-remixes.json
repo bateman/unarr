@@ -1,0 +1,51 @@
+{
+  "body": {
+    "age": 4,
+    "ageHours": 98.99277727963889,
+    "ageMinutes": 5939.566636941667,
+    "albumTitle": "Remixes",
+    "approved": false,
+    "artistName": "Franz Ferdinand",
+    "customFormatScore": 0,
+    "customFormats": [],
+    "discography": false,
+    "downloadAllowed": true,
+    "downloadUrl": "http://127.0.0.1:18989/music/torznab/download/remixes-tagged.torrent",
+    "guid": "PUSH-http://127.0.0.1:18989/music/torznab/download/remixes-tagged.torrent",
+    "indexer": "Pushed",
+    "indexerFlags": 0,
+    "indexerId": 0,
+    "protocol": "TorrentDownloadProtocol",
+    "publishDate": "2026-12-05T12:00:00Z",
+    "quality": {
+      "quality": {
+        "id": 6,
+        "name": "FLAC"
+      },
+      "revision": {
+        "isRepack": false,
+        "real": 0,
+        "version": 1
+      }
+    },
+    "qualityWeight": 601,
+    "rejected": false,
+    "rejections": [
+      "Waiting for better quality release"
+    ],
+    "releaseGroup": "FLAC",
+    "releaseHash": "",
+    "releaseWeight": 0,
+    "sceneSource": false,
+    "size": 120000000,
+    "temporarilyRejected": true,
+    "title": "Franz Ferdinand - Remixes (2006) [FLAC]"
+  },
+  "recordedAt": "2026-12-09T14:59:34Z",
+  "request": {
+    "body": "bodies/import-push-tagged.json",
+    "method": "POST",
+    "path": "/api/v1/release/push"
+  },
+  "status": 200
+}

@@ -51,6 +51,16 @@ async fn fresh_queue(state: &AppState) -> ApiResult<Vec<AlbumQueueItem>> {
     Ok(downloads.queue())
 }
 
+/// `PendingReleaseService.GetPendingQueue`: the releases held back, one
+/// item per album.
+async fn pending_queue(state: &AppState) -> ApiResult<Vec<AlbumQueueItem>> {
+    let now = state.now();
+    Ok(state
+        .db()
+        .call(move |conn| unarr_core::music::downloads::pending::pending_queue(conn, now))
+        .await?)
+}
+
 /// `QueueController.Handle(QueueUpdatedEvent)` and
 /// `QueueStatusController`'s debounced broadcast.
 pub fn broadcast_queue(state: &AppState) {
@@ -208,14 +218,17 @@ fn queue_resource(
     if let Some(s) = q.tracked_download_state {
         m.insert("trackedDownloadState".into(), json!(state_name(s)));
     }
-    m.insert(
-        "statusMessages".into(),
-        json!(q
-            .status_messages
-            .iter()
-            .map(|s| json!({"title": s.title, "messages": s.messages}))
-            .collect::<Vec<_>>()),
-    );
+    // A held release has no tracked download, and no status messages.
+    if q.tracked_download_status.is_some() {
+        m.insert(
+            "statusMessages".into(),
+            json!(q
+                .status_messages
+                .iter()
+                .map(|s| json!({"title": s.title, "messages": s.messages}))
+                .collect::<Vec<_>>()),
+        );
+    }
     if let Some(e) = &q.error_message {
         m.insert("errorMessage".into(), json!(e));
     }
@@ -367,9 +380,11 @@ pub async fn list(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<Val
     b.finish()?;
     let protocol = p.get("protocol").map(str::to_string);
     let queue = fresh_queue(&state).await?;
+    let pending = pending_queue(&state).await?;
     let mut full: Vec<AlbumQueueItem> = queue
         .into_iter()
         .filter(|q| include_unknown || q.artist_id.is_some())
+        .chain(pending)
         .filter(|q| {
             let mut include = true;
             if !artist_ids.is_empty() {
@@ -407,7 +422,12 @@ pub async fn list(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<Val
 /// `GET /queue/status`.
 pub async fn status(State(state): State<AppState>) -> ApiResult<Json<Value>> {
     let queue = fresh_queue(&state).await?;
-    Ok(Json(status_resource(&queue)))
+    let pending = pending_queue(&state).await?;
+    let mut out = status_resource(&queue);
+    // `TotalCount` and `Count` add the held releases.
+    out["totalCount"] = json!(queue.len() + pending.len());
+    out["count"] = json!(queue.iter().filter(|q| q.artist_id.is_some()).count() + pending.len());
+    Ok(Json(out))
 }
 
 /// `GET /queue/details?artistId&albumIds&includeArtist&includeAlbum`.
@@ -417,7 +437,8 @@ pub async fn details(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<
     let album_ids = p.ints("albumIds");
     let include_artist = p.bool("includeArtist", false);
     let include_album = p.bool("includeAlbum", true);
-    let queue = fresh_queue(&state).await?;
+    let mut queue = fresh_queue(&state).await?;
+    queue.extend(pending_queue(&state).await?);
     let selected: Vec<&AlbumQueueItem> = queue
         .iter()
         .filter(|q| match (artist_id, album_ids.is_empty()) {
@@ -439,6 +460,10 @@ pub async fn details(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<
 pub async fn remove(State(state): State<AppState>, Path(id): Path<i64>, uri: Uri) -> ApiResult<Json<Value>> {
     let p = Params::from_uri(&uri);
     fresh_queue(&state).await?;
+    if remove_pending(&state, id, p.bool("blocklist", false)).await? {
+        broadcast_queue(&state);
+        return Ok(Json(Value::Null));
+    }
     state
         .music_downloads()
         .remove_queue_item(id, options(&p), state.now())
@@ -460,9 +485,23 @@ pub async fn remove_many(
         .map(|a| a.iter().filter_map(Value::as_i64).collect())
         .unwrap_or_default();
     let queue = fresh_queue(&state).await?;
-    if ids.iter().any(|id| !queue.iter().any(|q| q.id == *id)) {
+    let pending = pending_queue(&state).await?;
+    if ids
+        .iter()
+        .any(|id| !queue.iter().chain(pending.iter()).any(|q| q.id == *id))
+    {
         return Err(ApiError::NotFoundException);
     }
+    let blocklist = p.bool("blocklist", false);
+    let mut tracked = Vec::new();
+    for id in ids {
+        if pending.iter().any(|q| q.id == id) {
+            remove_pending(&state, id, blocklist).await?;
+        } else {
+            tracked.push(id);
+        }
+    }
+    let ids = tracked;
     state
         .music_downloads()
         .remove_queue_items(&ids, options(&p), state.now())
@@ -470,4 +509,77 @@ pub async fn remove_many(
         .map_err(remove_error)?;
     broadcast_queue(&state);
     Ok(Json(json!({})))
+}
+
+/// `QueueController.Remove(pendingRelease, blocklist)`: the held release
+/// blocklisted when asked, then every pending release of its artist for
+/// the same album. False when the id names no held release.
+async fn remove_pending(state: &AppState, id: i64, blocklist: bool) -> ApiResult<bool> {
+    let pending = pending_queue(state).await?;
+    let Some(item) = pending.into_iter().find(|q| q.id == id) else {
+        return Ok(false);
+    };
+    let now = state.now();
+    state
+        .db()
+        .call(move |conn| {
+            if blocklist {
+                if let Some(remote) = &item.remote {
+                    unarr_core::music::downloads::pending::block_release(
+                        conn,
+                        remote,
+                        "Pending release manually blocklisted",
+                        now,
+                    )?;
+                }
+            }
+            unarr_core::music::downloads::pending::remove_pending_queue_items(conn, id)
+        })
+        .await?;
+    Ok(true)
+}
+
+/// `POST /queue/grab/{id}`: a held release grabbed now.
+pub async fn grab(State(state): State<AppState>, Path(id): Path<i64>) -> ApiResult<Json<Value>> {
+    grab_pending(&state, id).await?;
+    Ok(Json(json!({})))
+}
+
+/// `POST /queue/grab/bulk`.
+pub async fn grab_many(State(state): State<AppState>, Json(body): Json<Value>) -> ApiResult<Json<Value>> {
+    let ids: Vec<i64> = body["ids"]
+        .as_array()
+        .map(|a| a.iter().filter_map(Value::as_i64).collect())
+        .unwrap_or_default();
+    for id in ids {
+        match grab_pending(&state, id).await {
+            // The grab of one release took the others of its album with
+            // it; the remaining ids are still tried.
+            Err(ApiError::NotFoundException) => continue,
+            other => other?,
+        }
+    }
+    Ok(Json(json!({})))
+}
+
+/// `QueueActionController.Grab`: `DownloadReport` of the held release; the
+/// grab's handler removes what was pending for its albums.
+async fn grab_pending(state: &AppState, id: i64) -> ApiResult<()> {
+    let item = pending_queue(state)
+        .await?
+        .into_iter()
+        .find(|q| q.id == id)
+        .ok_or(ApiError::NotFoundException)?;
+    let remote = item.remote.ok_or(ApiError::NotFoundException)?;
+    unarr_core::music::downloads::grab::download_report(state.music_downloads(), &remote, None, state.now())
+        .await
+        .map_err(|e| match e {
+            unarr_core::downloads::GrabError::ReleaseDownload(m)
+            | unarr_core::downloads::GrabError::ReleaseUnavailable(m) => {
+                ApiError::ClientMessage(axum::http::StatusCode::CONFLICT, m)
+            }
+            other => crate::routes::radarr::release::grab_error(other),
+        })?;
+    broadcast_queue(state);
+    Ok(())
 }

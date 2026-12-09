@@ -1,0 +1,13 @@
+{
+  "name": "Default",
+  "items": [
+    {"name": "Usenet", "protocol": "UsenetDownloadProtocol", "allowed": true, "delay": 14400},
+    {"name": "Torrent", "protocol": "TorrentDownloadProtocol", "allowed": true, "delay": 14400}
+  ],
+  "bypassIfHighestQuality": false,
+  "bypassIfAboveCustomFormatScore": false,
+  "minimumCustomFormatScore": 0,
+  "order": 2147483647,
+  "tags": [],
+  "id": 1
+}

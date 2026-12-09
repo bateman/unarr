@@ -1,0 +1,806 @@
+{
+  "body": [
+    {
+      "configContract": "TorznabSettings",
+      "downloadClientId": 2,
+      "enableAutomaticSearch": true,
+      "enableInteractiveSearch": true,
+      "enableRss": true,
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "URL",
+          "name": "baseUrl",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "http://prowlarr.test:9696/20/"
+        },
+        {
+          "advanced": true,
+          "helpText": "Path to the api, usually /api",
+          "isFloat": false,
+          "label": "API Path",
+          "name": "apiPath",
+          "order": 1,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "/api"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "API Key",
+          "name": "apiKey",
+          "order": 2,
+          "privacy": "apiKey",
+          "type": "textbox",
+          "value": "********"
+        },
+        {
+          "advanced": false,
+          "helpText": "Drop down list; at least one category must be selected.",
+          "isFloat": false,
+          "label": "Categories",
+          "name": "categories",
+          "order": 3,
+          "privacy": "normal",
+          "selectOptionsProviderAction": "newznabCategories",
+          "type": "select",
+          "value": [
+            3000,
+            3010
+          ]
+        },
+        {
+          "advanced": true,
+          "helpText": "Time before release date Lidarr will download from this indexer, empty is no limit",
+          "isFloat": false,
+          "label": "Early Download Limit",
+          "name": "earlyReleaseLimit",
+          "order": 4,
+          "privacy": "normal",
+          "type": "number",
+          "unit": "days"
+        },
+        {
+          "advanced": true,
+          "helpText": "Additional Newznab parameters",
+          "isFloat": false,
+          "label": "Additional Parameters",
+          "name": "additionalParameters",
+          "order": 5,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": true,
+          "helpText": "Minimum number of seeders required.",
+          "isFloat": false,
+          "label": "Minimum Seeders",
+          "name": "minimumSeeders",
+          "order": 6,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": 1
+        },
+        {
+          "advanced": false,
+          "helpText": "The ratio a torrent should reach before stopping, empty uses the download client's default. Ratio should be at least 1.0 and follow the indexers rules",
+          "isFloat": true,
+          "label": "Seed Ratio",
+          "name": "seedCriteria.seedRatio",
+          "order": 7,
+          "privacy": "normal",
+          "type": "number"
+        },
+        {
+          "advanced": true,
+          "helpText": "The time a torrent should be seeded before stopping, empty uses the download client's default",
+          "isFloat": false,
+          "label": "Seed Time",
+          "name": "seedCriteria.seedTime",
+          "order": 8,
+          "privacy": "normal",
+          "type": "number",
+          "unit": "minutes"
+        },
+        {
+          "advanced": true,
+          "helpText": "The time a torrent should be seeded before stopping, empty is download client's default",
+          "isFloat": false,
+          "label": "Discography Seed Time",
+          "name": "seedCriteria.discographySeedTime",
+          "order": 9,
+          "privacy": "normal",
+          "type": "textbox",
+          "unit": "minutes"
+        },
+        {
+          "advanced": true,
+          "helpText": "If a torrent is blocked by hash it may not properly be rejected during RSS/Search for some indexers, enabling this will allow it to be rejected after the torrent is grabbed, but before it is sent to the client.",
+          "isFloat": false,
+          "label": "Reject Blocklisted Torrent Hashes While Grabbing",
+          "name": "rejectBlocklistedTorrentHashesWhileGrabbing",
+          "order": 10,
+          "privacy": "normal",
+          "type": "checkbox",
+          "value": false
+        }
+      ],
+      "id": 15,
+      "implementation": "Torznab",
+      "implementationName": "Torznab",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#torznab",
+      "name": "Il Corsaro Blu (Prowlarr)",
+      "priority": 25,
+      "protocol": "TorrentDownloadProtocol",
+      "supportsRss": true,
+      "supportsSearch": true,
+      "tags": []
+    },
+    {
+      "configContract": "TorznabSettings",
+      "downloadClientId": 2,
+      "enableAutomaticSearch": true,
+      "enableInteractiveSearch": true,
+      "enableRss": true,
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "URL",
+          "name": "baseUrl",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "http://prowlarr.test:9696/13/"
+        },
+        {
+          "advanced": true,
+          "helpText": "Path to the api, usually /api",
+          "isFloat": false,
+          "label": "API Path",
+          "name": "apiPath",
+          "order": 1,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "/api"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "API Key",
+          "name": "apiKey",
+          "order": 2,
+          "privacy": "apiKey",
+          "type": "textbox",
+          "value": "********"
+        },
+        {
+          "advanced": false,
+          "helpText": "Drop down list; at least one category must be selected.",
+          "isFloat": false,
+          "label": "Categories",
+          "name": "categories",
+          "order": 3,
+          "privacy": "normal",
+          "selectOptionsProviderAction": "newznabCategories",
+          "type": "select",
+          "value": [
+            3000,
+            3010,
+            3040,
+            3030,
+            3050
+          ]
+        },
+        {
+          "advanced": true,
+          "helpText": "Time before release date Lidarr will download from this indexer, empty is no limit",
+          "isFloat": false,
+          "label": "Early Download Limit",
+          "name": "earlyReleaseLimit",
+          "order": 4,
+          "privacy": "normal",
+          "type": "number",
+          "unit": "days"
+        },
+        {
+          "advanced": true,
+          "helpText": "Additional Newznab parameters",
+          "isFloat": false,
+          "label": "Additional Parameters",
+          "name": "additionalParameters",
+          "order": 5,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": true,
+          "helpText": "Minimum number of seeders required.",
+          "isFloat": false,
+          "label": "Minimum Seeders",
+          "name": "minimumSeeders",
+          "order": 6,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": 1
+        },
+        {
+          "advanced": false,
+          "helpText": "The ratio a torrent should reach before stopping, empty uses the download client's default. Ratio should be at least 1.0 and follow the indexers rules",
+          "isFloat": true,
+          "label": "Seed Ratio",
+          "name": "seedCriteria.seedRatio",
+          "order": 7,
+          "privacy": "normal",
+          "type": "number"
+        },
+        {
+          "advanced": true,
+          "helpText": "The time a torrent should be seeded before stopping, empty uses the download client's default",
+          "isFloat": false,
+          "label": "Seed Time",
+          "name": "seedCriteria.seedTime",
+          "order": 8,
+          "privacy": "normal",
+          "type": "number",
+          "unit": "minutes"
+        },
+        {
+          "advanced": true,
+          "helpText": "The time a torrent should be seeded before stopping, empty is download client's default",
+          "isFloat": false,
+          "label": "Discography Seed Time",
+          "name": "seedCriteria.discographySeedTime",
+          "order": 9,
+          "privacy": "normal",
+          "type": "textbox",
+          "unit": "minutes"
+        },
+        {
+          "advanced": true,
+          "helpText": "If a torrent is blocked by hash it may not properly be rejected during RSS/Search for some indexers, enabling this will allow it to be rejected after the torrent is grabbed, but before it is sent to the client.",
+          "isFloat": false,
+          "label": "Reject Blocklisted Torrent Hashes While Grabbing",
+          "name": "rejectBlocklistedTorrentHashesWhileGrabbing",
+          "order": 10,
+          "privacy": "normal",
+          "type": "checkbox",
+          "value": false
+        }
+      ],
+      "id": 9,
+      "implementation": "Torznab",
+      "implementationName": "Torznab",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#torznab",
+      "name": "Knaben (Prowlarr)",
+      "priority": 25,
+      "protocol": "TorrentDownloadProtocol",
+      "supportsRss": true,
+      "supportsSearch": true,
+      "tags": []
+    },
+    {
+      "configContract": "NewznabSettings",
+      "downloadClientId": 0,
+      "enableAutomaticSearch": true,
+      "enableInteractiveSearch": true,
+      "enableRss": false,
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "URL",
+          "name": "baseUrl",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "http://newznab.invalid:9696/"
+        },
+        {
+          "advanced": true,
+          "helpText": "Path to the api, usually /api",
+          "isFloat": false,
+          "label": "API Path",
+          "name": "apiPath",
+          "order": 1,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "/api"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "API Key",
+          "name": "apiKey",
+          "order": 2,
+          "privacy": "apiKey",
+          "type": "textbox",
+          "value": "********"
+        },
+        {
+          "advanced": false,
+          "helpText": "Drop down list; at least one category must be selected.",
+          "isFloat": false,
+          "label": "Categories",
+          "name": "categories",
+          "order": 3,
+          "privacy": "normal",
+          "selectOptionsProviderAction": "newznabCategories",
+          "type": "select",
+          "value": [
+            3000,
+            3010,
+            3030,
+            3040,
+            3050
+          ]
+        },
+        {
+          "advanced": true,
+          "helpText": "Time before release date Lidarr will download from this indexer, empty is no limit",
+          "isFloat": false,
+          "label": "Early Download Limit",
+          "name": "earlyReleaseLimit",
+          "order": 4,
+          "privacy": "normal",
+          "type": "number",
+          "unit": "days"
+        },
+        {
+          "advanced": true,
+          "helpText": "Additional Newznab parameters",
+          "isFloat": false,
+          "label": "Additional Parameters",
+          "name": "additionalParameters",
+          "order": 5,
+          "privacy": "normal",
+          "type": "textbox"
+        }
+      ],
+      "id": 26,
+      "implementation": "Newznab",
+      "implementationName": "Newznab",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#newznab",
+      "name": "Newznab 26",
+      "priority": 36,
+      "protocol": "UsenetDownloadProtocol",
+      "supportsRss": true,
+      "supportsSearch": true,
+      "tags": []
+    },
+    {
+      "configContract": "TorznabSettings",
+      "downloadClientId": 2,
+      "enableAutomaticSearch": true,
+      "enableInteractiveSearch": true,
+      "enableRss": true,
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "URL",
+          "name": "baseUrl",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "http://prowlarr.test:9696/11/"
+        },
+        {
+          "advanced": true,
+          "helpText": "Path to the api, usually /api",
+          "isFloat": false,
+          "label": "API Path",
+          "name": "apiPath",
+          "order": 1,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "/api"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "API Key",
+          "name": "apiKey",
+          "order": 2,
+          "privacy": "apiKey",
+          "type": "textbox",
+          "value": "********"
+        },
+        {
+          "advanced": false,
+          "helpText": "Drop down list; at least one category must be selected.",
+          "isFloat": false,
+          "label": "Categories",
+          "name": "categories",
+          "order": 3,
+          "privacy": "normal",
+          "selectOptionsProviderAction": "newznabCategories",
+          "type": "select",
+          "value": [
+            3000,
+            3030,
+            3040,
+            3050
+          ]
+        },
+        {
+          "advanced": true,
+          "helpText": "Time before release date Lidarr will download from this indexer, empty is no limit",
+          "isFloat": false,
+          "label": "Early Download Limit",
+          "name": "earlyReleaseLimit",
+          "order": 4,
+          "privacy": "normal",
+          "type": "number",
+          "unit": "days"
+        },
+        {
+          "advanced": true,
+          "helpText": "Additional Newznab parameters",
+          "isFloat": false,
+          "label": "Additional Parameters",
+          "name": "additionalParameters",
+          "order": 5,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": true,
+          "helpText": "Minimum number of seeders required.",
+          "isFloat": false,
+          "label": "Minimum Seeders",
+          "name": "minimumSeeders",
+          "order": 6,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": 1
+        },
+        {
+          "advanced": false,
+          "helpText": "The ratio a torrent should reach before stopping, empty uses the download client's default. Ratio should be at least 1.0 and follow the indexers rules",
+          "isFloat": true,
+          "label": "Seed Ratio",
+          "name": "seedCriteria.seedRatio",
+          "order": 7,
+          "privacy": "normal",
+          "type": "number"
+        },
+        {
+          "advanced": true,
+          "helpText": "The time a torrent should be seeded before stopping, empty uses the download client's default",
+          "isFloat": false,
+          "label": "Seed Time",
+          "name": "seedCriteria.seedTime",
+          "order": 8,
+          "privacy": "normal",
+          "type": "number",
+          "unit": "minutes"
+        },
+        {
+          "advanced": true,
+          "helpText": "The time a torrent should be seeded before stopping, empty is download client's default",
+          "isFloat": false,
+          "label": "Discography Seed Time",
+          "name": "seedCriteria.discographySeedTime",
+          "order": 9,
+          "privacy": "normal",
+          "type": "textbox",
+          "unit": "minutes"
+        },
+        {
+          "advanced": true,
+          "helpText": "If a torrent is blocked by hash it may not properly be rejected during RSS/Search for some indexers, enabling this will allow it to be rejected after the torrent is grabbed, but before it is sent to the client.",
+          "isFloat": false,
+          "label": "Reject Blocklisted Torrent Hashes While Grabbing",
+          "name": "rejectBlocklistedTorrentHashesWhileGrabbing",
+          "order": 10,
+          "privacy": "normal",
+          "type": "checkbox",
+          "value": false
+        }
+      ],
+      "id": 8,
+      "implementation": "Torznab",
+      "implementationName": "Torznab",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#torznab",
+      "name": "The Pirate Bay (Prowlarr)",
+      "priority": 25,
+      "protocol": "TorrentDownloadProtocol",
+      "supportsRss": true,
+      "supportsSearch": true,
+      "tags": []
+    },
+    {
+      "configContract": "TorznabSettings",
+      "downloadClientId": 2,
+      "enableAutomaticSearch": true,
+      "enableInteractiveSearch": true,
+      "enableRss": true,
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "URL",
+          "name": "baseUrl",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "http://prowlarr.test:9696/9/"
+        },
+        {
+          "advanced": true,
+          "helpText": "Path to the api, usually /api",
+          "isFloat": false,
+          "label": "API Path",
+          "name": "apiPath",
+          "order": 1,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "/api"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "API Key",
+          "name": "apiKey",
+          "order": 2,
+          "privacy": "apiKey",
+          "type": "textbox",
+          "value": "********"
+        },
+        {
+          "advanced": false,
+          "helpText": "Drop down list; at least one category must be selected.",
+          "isFloat": false,
+          "label": "Categories",
+          "name": "categories",
+          "order": 3,
+          "privacy": "normal",
+          "selectOptionsProviderAction": "newznabCategories",
+          "type": "select",
+          "value": [
+            3000,
+            3030,
+            3040,
+            3010
+          ]
+        },
+        {
+          "advanced": true,
+          "helpText": "Time before release date Lidarr will download from this indexer, empty is no limit",
+          "isFloat": false,
+          "label": "Early Download Limit",
+          "name": "earlyReleaseLimit",
+          "order": 4,
+          "privacy": "normal",
+          "type": "number",
+          "unit": "days"
+        },
+        {
+          "advanced": true,
+          "helpText": "Additional Newznab parameters",
+          "isFloat": false,
+          "label": "Additional Parameters",
+          "name": "additionalParameters",
+          "order": 5,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": true,
+          "helpText": "Minimum number of seeders required.",
+          "isFloat": false,
+          "label": "Minimum Seeders",
+          "name": "minimumSeeders",
+          "order": 6,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": 1
+        },
+        {
+          "advanced": false,
+          "helpText": "The ratio a torrent should reach before stopping, empty uses the download client's default. Ratio should be at least 1.0 and follow the indexers rules",
+          "isFloat": true,
+          "label": "Seed Ratio",
+          "name": "seedCriteria.seedRatio",
+          "order": 7,
+          "privacy": "normal",
+          "type": "number"
+        },
+        {
+          "advanced": true,
+          "helpText": "The time a torrent should be seeded before stopping, empty uses the download client's default",
+          "isFloat": false,
+          "label": "Seed Time",
+          "name": "seedCriteria.seedTime",
+          "order": 8,
+          "privacy": "normal",
+          "type": "number",
+          "unit": "minutes"
+        },
+        {
+          "advanced": true,
+          "helpText": "The time a torrent should be seeded before stopping, empty is download client's default",
+          "isFloat": false,
+          "label": "Discography Seed Time",
+          "name": "seedCriteria.discographySeedTime",
+          "order": 9,
+          "privacy": "normal",
+          "type": "textbox",
+          "unit": "minutes"
+        },
+        {
+          "advanced": true,
+          "helpText": "If a torrent is blocked by hash it may not properly be rejected during RSS/Search for some indexers, enabling this will allow it to be rejected after the torrent is grabbed, but before it is sent to the client.",
+          "isFloat": false,
+          "label": "Reject Blocklisted Torrent Hashes While Grabbing",
+          "name": "rejectBlocklistedTorrentHashesWhileGrabbing",
+          "order": 10,
+          "privacy": "normal",
+          "type": "checkbox",
+          "value": false
+        }
+      ],
+      "id": 6,
+      "implementation": "Torznab",
+      "implementationName": "Torznab",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#torznab",
+      "name": "TorrentDownload (Prowlarr)",
+      "priority": 35,
+      "protocol": "TorrentDownloadProtocol",
+      "supportsRss": true,
+      "supportsSearch": true,
+      "tags": []
+    },
+    {
+      "configContract": "TorznabSettings",
+      "downloadClientId": 2,
+      "enableAutomaticSearch": true,
+      "enableInteractiveSearch": true,
+      "enableRss": true,
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "URL",
+          "name": "baseUrl",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "http://prowlarr.test:9696/18/"
+        },
+        {
+          "advanced": true,
+          "helpText": "Path to the api, usually /api",
+          "isFloat": false,
+          "label": "API Path",
+          "name": "apiPath",
+          "order": 1,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "/api"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "API Key",
+          "name": "apiKey",
+          "order": 2,
+          "privacy": "apiKey",
+          "type": "textbox",
+          "value": "********"
+        },
+        {
+          "advanced": false,
+          "helpText": "Drop down list; at least one category must be selected.",
+          "isFloat": false,
+          "label": "Categories",
+          "name": "categories",
+          "order": 3,
+          "privacy": "normal",
+          "selectOptionsProviderAction": "newznabCategories",
+          "type": "select",
+          "value": [
+            3000
+          ]
+        },
+        {
+          "advanced": true,
+          "helpText": "Time before release date Lidarr will download from this indexer, empty is no limit",
+          "isFloat": false,
+          "label": "Early Download Limit",
+          "name": "earlyReleaseLimit",
+          "order": 4,
+          "privacy": "normal",
+          "type": "number",
+          "unit": "days"
+        },
+        {
+          "advanced": true,
+          "helpText": "Additional Newznab parameters",
+          "isFloat": false,
+          "label": "Additional Parameters",
+          "name": "additionalParameters",
+          "order": 5,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": true,
+          "helpText": "Minimum number of seeders required.",
+          "isFloat": false,
+          "label": "Minimum Seeders",
+          "name": "minimumSeeders",
+          "order": 6,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": 1
+        },
+        {
+          "advanced": false,
+          "helpText": "The ratio a torrent should reach before stopping, empty uses the download client's default. Ratio should be at least 1.0 and follow the indexers rules",
+          "isFloat": true,
+          "label": "Seed Ratio",
+          "name": "seedCriteria.seedRatio",
+          "order": 7,
+          "privacy": "normal",
+          "type": "number"
+        },
+        {
+          "advanced": true,
+          "helpText": "The time a torrent should be seeded before stopping, empty uses the download client's default",
+          "isFloat": false,
+          "label": "Seed Time",
+          "name": "seedCriteria.seedTime",
+          "order": 8,
+          "privacy": "normal",
+          "type": "number",
+          "unit": "minutes"
+        },
+        {
+          "advanced": true,
+          "helpText": "The time a torrent should be seeded before stopping, empty is download client's default",
+          "isFloat": false,
+          "label": "Discography Seed Time",
+          "name": "seedCriteria.discographySeedTime",
+          "order": 9,
+          "privacy": "normal",
+          "type": "textbox",
+          "unit": "minutes"
+        },
+        {
+          "advanced": true,
+          "helpText": "If a torrent is blocked by hash it may not properly be rejected during RSS/Search for some indexers, enabling this will allow it to be rejected after the torrent is grabbed, but before it is sent to the client.",
+          "isFloat": false,
+          "label": "Reject Blocklisted Torrent Hashes While Grabbing",
+          "name": "rejectBlocklistedTorrentHashesWhileGrabbing",
+          "order": 10,
+          "privacy": "normal",
+          "type": "checkbox",
+          "value": false
+        }
+      ],
+      "id": 12,
+      "implementation": "Torznab",
+      "implementationName": "Torznab",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#torznab",
+      "name": "Uindex (Prowlarr)",
+      "priority": 25,
+      "protocol": "TorrentDownloadProtocol",
+      "supportsRss": true,
+      "supportsSearch": true,
+      "tags": []
+    }
+  ],
+  "recordedAt": "2026-12-09T14:32:16Z",
+  "request": {
+    "method": "GET",
+    "path": "/mock/app/lidarr.test/api/v1/indexer",
+    "target": "mock"
+  },
+  "status": 200
+}

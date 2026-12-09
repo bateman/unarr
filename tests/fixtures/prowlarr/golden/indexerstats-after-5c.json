@@ -14,13 +14,13 @@
       {
         "host": "localhost",
         "numberOfGrabs": 13,
-        "numberOfQueries": 63
+        "numberOfQueries": 65
       }
     ],
     "indexers": [
       {
-        "averageGrabResponseTime": 3,
-        "averageResponseTime": 733,
+        "averageGrabResponseTime": 4,
+        "averageResponseTime": 742,
         "indexerId": 13,
         "indexerName": "Knaben",
         "numberOfAuthQueries": 0,
@@ -34,7 +34,7 @@
       },
       {
         "averageGrabResponseTime": 0,
-        "averageResponseTime": 6590,
+        "averageResponseTime": 6516,
         "indexerId": 11,
         "indexerName": "The Pirate Bay",
         "numberOfAuthQueries": 0,
@@ -44,11 +44,11 @@
         "numberOfFailedRssQueries": 0,
         "numberOfGrabs": 1,
         "numberOfQueries": 57,
-        "numberOfRssQueries": 31
+        "numberOfRssQueries": 32
       },
       {
         "averageGrabResponseTime": 0,
-        "averageResponseTime": 340,
+        "averageResponseTime": 338,
         "indexerId": 24,
         "indexerName": "altHUB",
         "numberOfAuthQueries": 0,
@@ -76,7 +76,7 @@
       },
       {
         "averageGrabResponseTime": 0,
-        "averageResponseTime": 360,
+        "averageResponseTime": 357,
         "indexerId": 3,
         "indexerName": "NzbPlanet",
         "numberOfAuthQueries": 0,
@@ -90,7 +90,7 @@
       },
       {
         "averageGrabResponseTime": 0,
-        "averageResponseTime": 599,
+        "averageResponseTime": 586,
         "indexerId": 25,
         "indexerName": "Miatrix",
         "numberOfAuthQueries": 0,
@@ -146,7 +146,7 @@
       },
       {
         "averageGrabResponseTime": 303,
-        "averageResponseTime": 689,
+        "averageResponseTime": 681,
         "indexerId": 20,
         "indexerName": "Il Corsaro Blu",
         "numberOfAuthQueries": 0,
@@ -156,7 +156,7 @@
         "numberOfFailedRssQueries": 0,
         "numberOfGrabs": 6,
         "numberOfQueries": 55,
-        "numberOfRssQueries": 31
+        "numberOfRssQueries": 32
       },
       {
         "averageGrabResponseTime": 0,
@@ -202,7 +202,7 @@
       },
       {
         "averageGrabResponseTime": 1,
-        "averageResponseTime": 202,
+        "averageResponseTime": 198,
         "indexerId": 23,
         "indexerName": "TheRarBg",
         "numberOfAuthQueries": 0,
@@ -258,7 +258,7 @@
       },
       {
         "averageGrabResponseTime": 0,
-        "averageResponseTime": 3,
+        "averageResponseTime": 4,
         "indexerId": 22,
         "indexerName": "LimeTorrents",
         "numberOfAuthQueries": 0,
@@ -303,7 +303,7 @@
       },
       {
         "numberOfGrabs": 13,
-        "numberOfQueries": 38,
+        "numberOfQueries": 40,
         "userAgent": "Other"
       },
       {
@@ -313,7 +313,7 @@
       }
     ]
   },
-  "recordedAt": "2026-12-02T23:49:20Z",
+  "recordedAt": "2026-12-09T14:36:18Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/indexerstats?startDate=2026-12-01T00:00:00Z"

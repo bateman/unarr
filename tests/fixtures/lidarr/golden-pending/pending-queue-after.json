@@ -1,0 +1,53 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 20,
+    "records": [
+      {
+        "added": "2026-12-09T14:59:38Z",
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "downloadClient": "Mock qBittorrent",
+        "downloadClientHasPostImportCategory": false,
+        "downloadForced": true,
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "estimatedCompletionTime": "2026-12-09T15:09:43Z",
+        "id": 263022789,
+        "indexer": "Pushed",
+        "protocol": "TorrentDownloadProtocol",
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "size": 768000,
+        "sizeleft": 768000,
+        "status": "downloading",
+        "statusMessages": [],
+        "timeleft": "00:10:00",
+        "title": "remixes-tagged",
+        "trackFileCount": 4,
+        "trackHasFileCount": 0,
+        "trackedDownloadState": "downloading",
+        "trackedDownloadStatus": "ok"
+      }
+    ],
+    "sortDirection": "ascending",
+    "sortKey": "timeleft",
+    "totalRecords": 1
+  },
+  "recordedAt": "2026-12-09T14:59:46Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/queue?page=1&pageSize=20&sortKey=timeleft&sortDirection=ascending&includeUnknownArtistItems=true"
+  },
+  "status": 200
+}

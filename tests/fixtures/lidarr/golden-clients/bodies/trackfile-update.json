@@ -1,0 +1,16 @@
+{
+  "id": 895,
+  "albumId": 95,
+  "quality": {
+    "quality": {
+      "id": 6,
+      "name": "FLAC"
+    },
+    "revision": {
+      "version": 1,
+      "real": 0,
+      "isRepack": false
+    }
+  },
+  "releaseGroup": "EDITED"
+}

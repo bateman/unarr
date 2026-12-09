@@ -1,0 +1,35 @@
+{
+  "body": {
+    "body": {
+      "isExclusive": false,
+      "isLongRunning": true,
+      "isTypeExclusive": false,
+      "name": "RssSync",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Rss Sync",
+    "id": 522739,
+    "name": "RssSync",
+    "priority": "normal",
+    "queued": "2026-12-09T14:32:17Z",
+    "result": "unknown",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-09T14:32:17Z",
+    "stateChangeTime": "2026-12-09T14:32:17Z",
+    "status": "started",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-09T14:32:17Z",
+  "request": {
+    "body": "bodies/lidarr-rsssync.json",
+    "method": "POST",
+    "path": "/mock/app/lidarr.test/api/v1/command",
+    "target": "mock"
+  },
+  "status": 201
+}

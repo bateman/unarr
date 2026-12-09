@@ -428,7 +428,10 @@ pub async fn album(State(state): State<AppState>, Path(id): Path<i64>) -> ApiRes
 
 /// Per album of `album_ids`, its artist's id and quality profile: only the
 /// albums asked for, a few hundred at a time.
-fn album_artists(conn: &Connection, album_ids: &[i64]) -> anyhow::Result<HashMap<i64, (i64, i64)>> {
+pub(crate) fn album_artists(
+    conn: &Connection,
+    album_ids: &[i64],
+) -> anyhow::Result<HashMap<i64, (i64, i64)>> {
     let mut ids = album_ids.to_vec();
     ids.sort_unstable();
     ids.dedup();
@@ -517,7 +520,7 @@ pub async fn tracks(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<V
 }
 
 /// Whether a file's quality is below its artist's profile's cutoff.
-fn below_cutoff(profiles: &[QualityProfile], profile_id: i64, quality: &Value) -> bool {
+pub(crate) fn below_cutoff(profiles: &[QualityProfile], profile_id: i64, quality: &Value) -> bool {
     profiles
         .iter()
         .find(|p| p.id == profile_id)

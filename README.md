@@ -75,13 +75,13 @@ services:
 ```
 
 Only Sonarr runs unless `UNARR_PERSONALITIES` says otherwise
-(`sonarr,radarr,prowlarr` for all three). A blank start generates a new API
-key, as the originals do.
+(`sonarr,radarr,prowlarr,lidarr` for all four). A blank start generates a
+new API key, as the originals do.
 
-### Moving from Sonarr, Radarr and Prowlarr
+### Moving from Sonarr, Radarr, Prowlarr and Lidarr
 
 Unarr imports each original at its first start: the database
-(`sonarr.db`, `radarr.db`, `prowlarr.db`) and `config.xml`, with the port,
+(`sonarr.db`, `radarr.db`, `prowlarr.db`, `lidarr.db`) and `config.xml`, with the port,
 URL base, API key, login and authentication settings. It copies the
 posters in `MediaCover`, and Prowlarr's `Definitions/` and
 `Definitions/Custom/`, into its own folder. It opens the original's
@@ -92,7 +92,7 @@ database read-only and changes none of its data.
    paths the originals saw: the imported root folders and download client
    paths are used as they are. The config folders can be mounted
    read-only (`:ro`).
-3. Create `./unarr` (as above) and start Unarr, here with all three:
+3. Create `./unarr` (as above) and start Unarr, here with all four:
 
    ```yaml
    services:
@@ -100,26 +100,39 @@ database read-only and changes none of its data.
        image: ghcr.io/bateman/unarr:main
        user: "1000:1000"
        environment:
-         UNARR_PERSONALITIES: sonarr,radarr,prowlarr
-         UNARR_IMPORT_FROM: /import/sonarr,/import/radarr,/import/prowlarr
+         UNARR_PERSONALITIES: sonarr,radarr,prowlarr,lidarr
+         UNARR_IMPORT_FROM: /import/sonarr,/import/radarr,/import/prowlarr,/import/lidarr
        ports:
          - "8989:8989"
          - "7878:7878"
          - "9696:9696"
+         - "8686:8686"
        volumes:
          - ./unarr:/config
          - ./sonarr:/import/sonarr:ro
          - ./radarr:/import/radarr:ro
          - ./prowlarr:/import/prowlarr:ro
+         - ./lidarr:/import/lidarr:ro
+         - ./fpcalc:/usr/local/bin/fpcalc:ro   # Lidarr's fingerprints, below
          - /data:/data
        networks:
          media:
-           aliases: [sonarr, radarr, prowlarr]
+           aliases: [sonarr, radarr, prowlarr, lidarr]
        restart: unless-stopped
    networks:
      media:
        external: true             # the network your other containers use
    ```
+
+   Lidarr fingerprints new downloads with chromaprint's `fpcalc`, which
+   the image does not carry, as it does not carry `ffprobe`: mount a
+   static one at `/usr/local/bin/fpcalc`. On x86_64, chromaprint's own
+   release (`upstream/fpcalc.pin`, `x86_64.url`). On ARM64, whose
+   chromaprint release needs a C library the image does not have, the
+   static build `make fpcalc-arm64` makes, or the asset of the GitHub
+   release `fpcalc-1.6.0`, which the `fpcalc` workflow publishes when it is
+   run; either way its SHA-256 is `arm64.sha256` in the pin. Without `fpcalc`, Lidarr's
+   health page says so and imports go on without fingerprints.
 
    Each personality takes the folder that holds its database. A folder
    without one stops the start with a message, rather than starting blank.
@@ -127,8 +140,10 @@ database read-only and changes none of its data.
 
 What keeps working unchanged: every client holding an original's API key
 and address. Prowlarr, Bazarr and Recyclarr were run against Unarr's
-Sonarr and Radarr and needed no change. The aliases keep the host names
-(`sonarr`, `radarr`, `prowlarr`) your other containers already use, on the
+Sonarr and Radarr and needed no change; Prowlarr's sync, Unpackerr and its
+import hook, and Cleanuparr were replayed against Unarr's Lidarr as the
+real Lidarr answered them. The aliases keep the host names
+(`sonarr`, `radarr`, `prowlarr`, `lidarr`) your other containers already use, on the
 network they share: a network declared in this file without
 `external: true` would be a new one of its own. The indexers Prowlarr
 synced into Sonarr and Radarr keep working at the Prowlarr address they
@@ -144,7 +159,7 @@ health check.
 
 ## Major features
 
-- Sonarr, Radarr and Prowlarr at the versions pinned in
+- Sonarr, Radarr, Prowlarr and Lidarr at the versions pinned in
   [upstream/](upstream), as their clients see them: `/api/v3` and
   `/api/v1`, the SignalR feed, the official web UIs, every settings page.
 - Search on Newznab and Torznab indexers, with the originals' decision
@@ -170,10 +185,12 @@ health check.
 - Metadata files (Kodi, Emby and the like); import scripts.
 - HTTPS (put a reverse proxy in front); OIDC sign-in; a UI language other
   than English; PostgreSQL; its own updater (change the image tag).
-- Lidarr beyond reading its library, for now (`docs/phase-6-lidarr.md`
-  has the milestones), and Lidarr's plugins: Lidarr 3 loads .NET
+- For Lidarr: root folder watching, extra files (lyrics and the like),
+  `DownloadedAlbumsScan`, artists added by a scan, tag writing of formats
+  other than FLAC and MP3, and Lidarr's plugins: Lidarr 3 loads .NET
   assemblies from its data folder, which Unarr cannot. `system/plugins`
-  lists none, and an install is refused.
+  lists none, and an install is refused. `docs/phase-6-lidarr.md` has the
+  details.
 
 [docs/radarr-left-out.md](docs/radarr-left-out.md) lists what is left out by
 decision for Radarr, and [docs/audit/README.md](docs/audit/README.md) the

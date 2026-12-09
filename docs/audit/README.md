@@ -21,6 +21,7 @@ that source.
 | 8. The same method on Radarr | [8-radarr.md](8-radarr.md) | 259 routes, 79 UI paths, 15 settings, 35 commands, 324 requests | 9 found, 9 closed; a tenth found later, closed |
 | 9. The exception type of a log record | [9-exception-types.md](9-exception-types.md) | 5 download clients, 2 personalities | 4 types differ, listed; 164 log events without a known type |
 | 10. The same method on Prowlarr | [10-prowlarr.md](10-prowlarr.md) | 130 routes, 38 UI paths, 54 settings, 18 commands, 31 events, 292 requests | 4 found (1 medium), 4 closed; 6 low left open, said why |
+| 11. The same method on Lidarr | [11-lidarr.md](11-lidarr.md) | 256 routes, 32 UI paths, 60 settings, 39 commands, 37 events, 208 requests | 17 found (none high, 13 medium), closed; the low ones left said why |
 
 The search, grab, import and delete chains are complete. The gaps are at
 the edges.

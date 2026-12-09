@@ -1,0 +1,9 @@
+{
+  "body": null,
+  "recordedAt": "2026-12-09T17:03:43Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/parse?title="
+  },
+  "status": 204
+}

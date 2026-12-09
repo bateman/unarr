@@ -170,9 +170,12 @@ served-radarr-text GET /1/api?t=movie&cat=2000,2040&extended=1&apikey=0123456789
 served-radarr-torznab-imdbid GET /23/api?t=movie&cat=2000,2040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&imdbid=tt14849194
 served-radarr-torznab-rss GET /23/api?t=movie&cat=2000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100
 
-# the served side: what Lidarr and the others ask (replayed: no fixture of theirs)
-served-lidarr-rss GET /1/api?t=music&cat=3000,3010,3040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100
-served-lidarr-artist GET /1/api?t=music&cat=3000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&artist=Daft%20Punk&album=Discovery
+# the served side: what Lidarr asks, as the real Lidarr asked it of the real
+# Prowlarr (its RSS sync and an album search through the indexers Prowlarr
+# synced into it: tests/fixtures/lidarr/golden-prowlarr-sync,
+# exchanges-lidarr-searches), then what the others ask (replayed by hand)
+served-lidarr-rss GET /11/api?t=music&cat=3000,3030,3040,3050&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100
+served-lidarr-album-search GET /11/api?t=search&cat=3000,3030,3040,3050&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&q=Franz%20Ferdinand%20Tonight%20Franz%20Ferdinand
 served-book GET /1/api?t=book&cat=7000&extended=1&apikey=0123456789abcdef0123456789abcdef&author=Tolkien&title=Silmarillion
 served-query-to-params GET /1/api?t=tvsearch&q=%7Btvdbid:448176%7D%7Bseason:1%7D%7Bepisode:1%7D&apikey=0123456789abcdef0123456789abcdef
 served-filters GET /1/api?t=tvsearch&cat=5000&apikey=0123456789abcdef0123456789abcdef&tvdbid=448176&season=1&ep=1&minsize=2000000000&maxage=36500
@@ -271,7 +274,7 @@ served-lime-radarr-rss-other GET /22/api?t=movie&cat=2000,8000&extended=1&apikey
 served-lime-radarr-search GET /22/api?t=movie&cat=2000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&q=Nightmare%20Alley
 served-cardigann-page-2 GET /22/api?t=movie&cat=2000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=100&limit=100
 served-eztv-sonarr GET /21/api?t=tvsearch&cat=5000,5030,5040&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&q=The%20Pitt&season=1&ep=2
-served-tpb-lidarr GET /11/api?t=music&cat=3000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&q=Daft%20Punk
+served-corsaro-lidarr-rss GET /20/api?t=music&cat=3000,3010&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100
 served-knaben-tvsearch GET /13/api?t=tvsearch&cat=5000&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100&q=The%20Pitt&season=1&ep=1
 served-tpb-no-results GET /11/api?t=search&q=nomatch&apikey=0123456789abcdef0123456789abcdef
 search-cardigann GET /api/v1/search?query=Nightmare%20Alley&type=search&indexerIds=9&indexerIds=11&indexerIds=13&indexerIds=17&indexerIds=18&indexerIds=20&indexerIds=21&indexerIds=22&limit=100&offset=0

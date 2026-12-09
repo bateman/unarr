@@ -1,0 +1,29 @@
+{
+  "body": {
+    "bypassIfAboveCustomFormatScore": false,
+    "bypassIfHighestQuality": false,
+    "items": [
+      {
+        "allowed": true,
+        "delay": 0,
+        "name": "Usenet",
+        "protocol": "UsenetDownloadProtocol"
+      },
+      {
+        "allowed": true,
+        "delay": 0,
+        "name": "Torrent",
+        "protocol": "TorrentDownloadProtocol"
+      }
+    ],
+    "minimumCustomFormatScore": 0,
+    "order": 0,
+    "tags": []
+  },
+  "recordedAt": "2026-12-09T17:03:43Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/delayprofile/schema"
+  },
+  "status": 200
+}

@@ -414,6 +414,18 @@ async fn lidarr_acquisition_goldens_match() {
         .expect("freeze the scheduled tasks");
     state.set_now(Some(start));
     state.start_runtime().await.expect("the runtime");
+    // The hub, as Radarr's acquisition replay compares it: stretch by
+    // stretch between the list's sleeps.
+    let mut hub = state.hub().subscribe();
+    let mut stretches: Vec<std::collections::BTreeSet<String>> = vec![Default::default()];
+    let heard = |hub: &mut tokio::sync::broadcast::Receiver<Value>,
+                 stretches: &mut Vec<std::collections::BTreeSet<String>>| {
+        while let Ok(m) = hub.try_recv() {
+            if let Some(k) = import_hub_key(&m) {
+                stretches.last_mut().unwrap().insert(k);
+            }
+        }
+    };
     let app = unarr_api::router(state.clone());
     let session = login_cookie(&app).await;
     let only: Vec<String> = std::env::var("UNARR_CONTRACT_ONLY")
@@ -426,6 +438,7 @@ async fn lidarr_acquisition_goldens_match() {
     let mut failures = Vec::new();
     let mut checked = 0;
     for g in &goldens {
+        heard(&mut hub, &mut stretches);
         if g.method == "sleep" {
             let seconds: i64 = g.path.parse().expect("sleep seconds");
             state.set_now(Some(state.now() + chrono::Duration::seconds(seconds)));
@@ -435,6 +448,14 @@ async fn lidarr_acquisition_goldens_match() {
             )
             .await
             .expect("commands finish within a minute");
+            tokio::time::timeout(
+                std::time::Duration::from_secs(60),
+                state.commands().expect("the runtime").flush_events(),
+            )
+            .await
+            .expect("the hub relay catches up within a minute");
+            heard(&mut hub, &mut stretches);
+            stretches.push(Default::default());
             continue;
         }
         if g.to_mock {
@@ -496,6 +517,10 @@ async fn lidarr_acquisition_goldens_match() {
                 problems.join("\n    ")
             ));
         }
+    }
+    heard(&mut hub, &mut stretches);
+    if only.is_empty() {
+        failures.extend(compare_hub(&golden_dir, &goldens, &stretches));
     }
     drop(mock);
     let _ = std::fs::remove_dir_all(&root);
@@ -733,6 +758,122 @@ async fn lidarr_manual_import_goldens_match() {
     replay_music_goldens("golden-manualimport", None).await;
 }
 
+/// How each answer of the clients' recording is compared.
+fn clients_mode(name: &str) -> Mode {
+    match name {
+        // What the machine and the runtime are, and when the original started.
+        "cleanuparr-status" => mode("system-status"),
+        // The original's exception names its stack.
+        n if n.ends_with("-missing") => Mode::Exact(&["description"]),
+        // The queue's ids hash the clients' download names.
+        n if n.contains("queue") => Mode::Unordered(&[
+            "id",
+            "timeleft",
+            "estimatedCompletionTime",
+            "added",
+            "lastSearchTime",
+        ]),
+        // The hook's import fails as the original's does: the status and
+        // the result are compared, not the stack of its exception.
+        "hook-command-get" => Mode::Exact(&[
+            "queued",
+            "started",
+            "ended",
+            "duration",
+            "stateChangeTime",
+            "lastExecutionTime",
+            "id",
+            "message",
+            "exception",
+        ]),
+        // Two rows marked failed within one second: the replay's clock keeps
+        // whole seconds, so they tie on the sort key.
+        "blocklist-after-failed" | "history-after-failed" => {
+            Mode::Unordered(&["date", "age", "ageHours", "ageMinutes", "publishedDate"])
+        }
+        // A posted command and its poll: the clocks, and whether it had
+        // started when it was answered.
+        n if n.ends_with("-get") || n == "refresh" || n == "hook-command" || n == "cleanuparr-search" => {
+            Mode::Exact(&[
+                "queued",
+                "started",
+                "ended",
+                "duration",
+                "stateChangeTime",
+                "lastExecutionTime",
+                "id",
+                "status",
+                "message",
+            ])
+        }
+        n if n.contains("history")
+            || n.contains("blocklist")
+            || n.starts_with("check-downloads")
+            || n == "cleanuparr-grabs-since" =>
+        {
+            Mode::Exact(&["date", "age", "ageHours", "ageMinutes", "publishedDate", "id"])
+        }
+        n if n.contains("trackfiles") || n.starts_with("trackfile") => Mode::Exact(&["dateAdded"]),
+        // The original lists a folder in the order the disk enumerates it;
+        // its ids hash the path, the replay's folder here.
+        n if n.contains("manualimport") => Mode::Multiset(&["id"]),
+        n if n.contains("wanted") || n.contains("albums") || n.starts_with("parse") => {
+            Mode::Exact(&["lastSearchTime"])
+        }
+        n if n.contains("-push") => Mode::Exact(&["age", "ageHours", "ageMinutes"]),
+        n if n.starts_with("downloadclient-create") => Mode::Exact(&[]),
+        _ => Mode::Exact(&[]),
+    }
+}
+
+/// How each answer of the held releases' recording is compared.
+fn pending_mode(name: &str) -> Mode {
+    match name {
+        // The replay's clock keeps whole seconds.
+        n if n.starts_with("push") => Mode::Exact(&["age", "ageHours", "ageMinutes"]),
+        n if n.ends_with("-missing") => Mode::Exact(&["description"]),
+        // The grabbed download's clocks are the mock client's.
+        "pending-queue-after" => Mode::Unordered(&[
+            "timeleft",
+            "added",
+            "lastSearchTime",
+            "downloadId",
+            "estimatedCompletionTime",
+        ]),
+        // How long is left is the replay's clock against the original's;
+        // when a held release will be grabbed is compared.
+        n if n.contains("queue") || n.contains("details") => {
+            Mode::Unordered(&["timeleft", "added", "lastSearchTime", "downloadId"])
+        }
+        n if n.contains("history") || n.contains("blocklist") => Mode::Exact(&[
+            "date",
+            "age",
+            "ageHours",
+            "ageMinutes",
+            "publishedDate",
+            "downloadId",
+        ]),
+        n if n.starts_with("downloadclient-create") => Mode::Exact(&[]),
+        _ => Mode::Exact(&[]),
+    }
+}
+
+/// Milestone 6d, second half: releases a delay profile holds, in the
+/// queue, grabbed and removed from it (`tests/fixtures/lidarr/golden-pending`).
+#[tokio::test]
+async fn lidarr_pending_goldens_match() {
+    replay_music_goldens("golden-pending", None).await;
+}
+
+/// Milestone 6d, second half: what the homelab's clients ask (Unpackerr,
+/// its import hook, check-downloads, Cleanuparr), `parse`, the history's
+/// "Mark as failed" and the track file editor, with the hub, replayed
+/// against the Rust mock (`tests/fixtures/lidarr/golden-clients`).
+#[tokio::test]
+async fn lidarr_clients_goldens_match() {
+    replay_music_goldens("golden-clients", None).await;
+}
+
 /// The providers `golden-settings/setup.sh` puts in the copy, of classes
 /// the original no longer has: the replay inserts them as the recording
 /// did, and the start removes them.
@@ -877,6 +1018,60 @@ fn compare_written(original: &Path, unarr: &Path) -> Vec<String> {
 /// Replays a set of music goldens recorded on the fixture (with `setup`
 /// run on the library first, as the recording's `setup.sh` changed the
 /// copy) against the Rust mock, the files under a folder of its own.
+/// The hub, stretch by stretch (a `sleep` ends one), as sets of keys:
+/// what `signalr.json` recorded against what the replay heard.
+fn compare_hub(
+    golden_dir: &Path,
+    goldens: &[Golden],
+    stretches: &[std::collections::BTreeSet<String>],
+) -> Vec<String> {
+    let mut failures = Vec::new();
+    let recorded: Vec<Value> = serde_json::from_str(
+        &std::fs::read_to_string(golden_dir.join("signalr.json")).expect("signalr.json"),
+    )
+    .expect("signalr.json");
+    let mut stretch_of = std::collections::HashMap::new();
+    let mut at = 0;
+    for (index, g) in goldens.iter().enumerate() {
+        if g.method == "sleep" {
+            at += 1;
+            continue;
+        }
+        let step = if g.name == "-" {
+            format!("#{}", index + 1)
+        } else {
+            g.name.clone()
+        };
+        stretch_of.insert(step, at);
+    }
+    let mut wanted: Vec<std::collections::BTreeSet<String>> = vec![Default::default(); at + 1];
+    for step in &recorded {
+        let after = step["after"].as_str().unwrap_or("");
+        let Some(&i) = stretch_of.get(after) else {
+            failures.push(format!(
+                "signalr.json names a step the list does not have: {after}"
+            ));
+            continue;
+        };
+        for m in step["messages"].as_array().into_iter().flatten() {
+            if let Some(k) = import_hub_key(m) {
+                wanted[i].insert(k);
+            }
+        }
+    }
+    for (i, want) in wanted.iter().enumerate() {
+        let empty = Default::default();
+        let got = stretches.get(i).unwrap_or(&empty);
+        for k in want.difference(got) {
+            failures.push(format!("hub, stretch {i}: the original sent, Unarr did not: {k}"));
+        }
+        for k in got.difference(want) {
+            failures.push(format!("hub, stretch {i}: Unarr sent, the original did not: {k}"));
+        }
+    }
+    failures
+}
+
 async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
     let golden_dir = fixture_dir().join(set);
     let root = std::env::temp_dir().join(format!("unarr-lidarr-{set}-{}", std::process::id()));
@@ -894,7 +1089,7 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
     ];
     // The stand-in is process-wide: only the set that fingerprints sets
     // it, so that the sets can run side by side.
-    let fingerprints = matches!(set, "golden-import" | "golden-manualimport");
+    let fingerprints = matches!(set, "golden-import" | "golden-manualimport" | "golden-clients");
     if fingerprints {
         // One stand-in for the sets that run side by side, never taken
         // away while one of them runs.
@@ -1089,6 +1284,8 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
         let mode = match set {
             "golden-settings" => settings_mode(&g.name),
             "golden-library" => library_mode(&g.name),
+            "golden-clients" => clients_mode(&g.name),
+            "golden-pending" => pending_mode(&g.name),
             _ => import_mode(&g.name),
         };
         let (mut want, mut body) = (g.body.clone(), body);
@@ -1117,50 +1314,7 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
     }
     heard(&mut hub, &mut stretches);
     if only.is_empty() {
-        // The hub, stretch by stretch, as sets of keys.
-        let recorded: Vec<Value> = serde_json::from_str(
-            &std::fs::read_to_string(golden_dir.join("signalr.json")).expect("signalr.json"),
-        )
-        .expect("signalr.json");
-        let mut stretch_of = std::collections::HashMap::new();
-        let mut at = 0;
-        for (index, g) in goldens.iter().enumerate() {
-            if g.method == "sleep" {
-                at += 1;
-                continue;
-            }
-            let step = if g.name == "-" {
-                format!("#{}", index + 1)
-            } else {
-                g.name.clone()
-            };
-            stretch_of.insert(step, at);
-        }
-        let mut wanted: Vec<std::collections::BTreeSet<String>> = vec![Default::default(); at + 1];
-        for step in &recorded {
-            let after = step["after"].as_str().unwrap_or("");
-            let Some(&i) = stretch_of.get(after) else {
-                failures.push(format!(
-                    "signalr.json names a step the list does not have: {after}"
-                ));
-                continue;
-            };
-            for m in step["messages"].as_array().into_iter().flatten() {
-                if let Some(k) = import_hub_key(m) {
-                    wanted[i].insert(k);
-                }
-            }
-        }
-        for (i, want) in wanted.iter().enumerate() {
-            let empty = Default::default();
-            let got = stretches.get(i).unwrap_or(&empty);
-            for k in want.difference(got) {
-                failures.push(format!("hub, stretch {i}: the original sent, Unarr did not: {k}"));
-            }
-            for k in got.difference(want) {
-                failures.push(format!("hub, stretch {i}: Unarr sent, the original did not: {k}"));
-            }
-        }
+        failures.extend(compare_hub(&golden_dir, &goldens, &stretches));
     }
     if set == "golden-retag" && only.is_empty() {
         failures.extend(compare_written(
@@ -1174,6 +1328,178 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
     assert!(
         failures.is_empty(),
         "{} of {checked} {set} goldens differ:\n{}",
+        failures.len(),
+        failures.join("\n")
+    );
+}
+
+/// What Prowlarr answered Lidarr in the recording (`prowlarr.test`), by
+/// path, in order: a stand-in for Prowlarr's feeds when Unarr's Lidarr
+/// tests an indexer Prowlarr sends it.
+#[derive(Default)]
+struct ProwlarrStandIn {
+    answers: std::sync::Mutex<std::collections::HashMap<String, std::collections::VecDeque<(u16, String)>>>,
+}
+
+async fn prowlarr_stand_in(
+    axum::extract::State(stand): axum::extract::State<std::sync::Arc<ProwlarrStandIn>>,
+    uri: axum::http::Uri,
+) -> axum::response::Response {
+    use axum::response::IntoResponse;
+    let key = uri
+        .path_and_query()
+        .map(|p| p.as_str().to_string())
+        .unwrap_or_default();
+    let mut answers = stand.answers.lock().unwrap();
+    let queue = answers.get_mut(&key);
+    // The last answer of a path stays for a later ask of it.
+    let found = match queue {
+        Some(q) if q.len() > 1 => q.pop_front(),
+        Some(q) => q.front().cloned(),
+        None => None,
+    };
+    match found {
+        Some((status, body)) => (
+            StatusCode::from_u16(status).unwrap_or(StatusCode::OK),
+            [("content-type", "application/rss+xml")],
+            body,
+        )
+            .into_response(),
+        None => (StatusCode::NOT_FOUND, format!("not recorded: {key}")).into_response(),
+    }
+}
+
+/// Milestone 6d, second half (6b's third exit criterion): the original
+/// Prowlarr synced its indexers into the real Lidarr
+/// (`tests/fixtures/lidarr/golden-prowlarr-sync`, `make
+/// golden-lidarr-prowlarr-sync`). Every request Prowlarr sent Lidarr is
+/// sent to Unarr's Lidarr on the same fixture, in order, and answered as
+/// the real one answered: the indexers read, deleted, updated (tested
+/// against Prowlarr's feeds, played back from the recording) and the
+/// application's test; then Lidarr holds the indexers the real one held.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn lidarr_prowlarr_sync_matches_the_original() {
+    let dir = fixture_dir().join("golden-prowlarr-sync");
+    let root = std::env::temp_dir().join(format!("unarr-lidarr-prowlarr-sync-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    let read = |name: &str| -> Value {
+        serde_json::from_str(&std::fs::read_to_string(dir.join(format!("{name}.json"))).expect(name))
+            .expect(name)
+    };
+    let sets = [
+        "exchanges-sync",
+        "exchanges-sync-again",
+        "exchanges-sync-forced",
+        "exchanges-test",
+        "exchanges-indexer-add",
+        "exchanges-indexer-delete",
+    ];
+    let stand = std::sync::Arc::new(ProwlarrStandIn::default());
+    for set in sets {
+        for e in read(set)["body"].as_array().into_iter().flatten() {
+            if e["app"] == "prowlarr.test" {
+                stand
+                    .answers
+                    .lock()
+                    .unwrap()
+                    .entry(e["path"].as_str().unwrap_or("").to_string())
+                    .or_default()
+                    .push_back((
+                        e["status"].as_u64().unwrap_or(200) as u16,
+                        e["response"].as_str().unwrap_or("").to_string(),
+                    ));
+            }
+        }
+    }
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0")
+        .await
+        .expect("a free port");
+    let stand_url = format!("http://{}", listener.local_addr().unwrap());
+    let stand_app = axum::Router::new()
+        .fallback(prowlarr_stand_in)
+        .with_state(stand.clone());
+    tokio::spawn(async move { axum::serve(listener, stand_app).await.expect("serve") });
+    const RECORDED: &str = "http://prowlarr.test:9696";
+    let to_stand =
+        |v: &Value| -> Value { serde_json::from_str(&v.to_string().replace(RECORDED, &stand_url)).unwrap() };
+    let from_stand =
+        |v: &Value| -> Value { serde_json::from_str(&v.to_string().replace(&stand_url, RECORDED)).unwrap() };
+
+    let state = build_state(&root);
+    let app = unarr_api::router(state.clone());
+    let mut failures = Vec::new();
+    let mut checked = 0;
+    for set in sets {
+        for (i, e) in read(set)["body"].as_array().into_iter().flatten().enumerate() {
+            if e["app"] != "lidarr.test" {
+                continue;
+            }
+            let g = Golden {
+                name: format!("{set}#{i}"),
+                method: e["method"].as_str().unwrap_or("GET").to_string(),
+                to_mock: false,
+                path: e["path"].as_str().unwrap_or("").to_string(),
+                request_body: (!e["body"].is_null()).then(|| to_stand(&e["body"]).to_string()),
+                status: e["status"].as_u64().unwrap_or(0) as u16,
+                // The mock keeps a body it could not read as JSON as text.
+                body: match &e["response"] {
+                    Value::String(text) => serde_json::from_str(text).unwrap_or(e["response"].clone()),
+                    other => other.clone(),
+                },
+                recorded_at: None,
+            };
+            let (status, body) = send(&app, &g, "").await;
+            let body = from_stand(&body);
+            checked += 1;
+            if status.as_u16() != g.status {
+                failures.push(format!(
+                    "{} {} {}: status {} expected, {status} got: {}",
+                    g.name,
+                    g.method,
+                    g.path,
+                    g.status,
+                    short(&body)
+                ));
+                continue;
+            }
+            // A missing indexer's exception names the original's stack.
+            let problems = compare(Mode::Exact(&["description"]), &g.body, &body);
+            if !problems.is_empty() {
+                failures.push(format!(
+                    "{} {} {}:\n    {}",
+                    g.name,
+                    g.method,
+                    g.path,
+                    problems.join("\n    ")
+                ));
+            }
+        }
+    }
+    // What Lidarr holds after the sync and the indexer's add and delete.
+    let g = Golden {
+        name: "indexers-after".into(),
+        method: "GET".into(),
+        to_mock: false,
+        path: "/api/v1/indexer".into(),
+        request_body: None,
+        status: 200,
+        body: Value::Null,
+        recorded_at: None,
+    };
+    let (_, got) = send(&app, &g, "").await;
+    let problems = compare(
+        Mode::Exact(&[]),
+        &read("lidarr-indexers-after")["body"],
+        &from_stand(&got),
+    );
+    if !problems.is_empty() {
+        failures.push(format!("the indexers after:\n    {}", problems.join("\n    ")));
+    }
+    let _ = std::fs::remove_dir_all(&root);
+    assert!(checked > 0, "no exchange replayed");
+    assert!(
+        failures.is_empty(),
+        "{} of {checked} exchanges differ:\n{}",
         failures.len(),
         failures.join("\n")
     );
