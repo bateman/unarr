@@ -1,0 +1,2521 @@
+{
+ "id": "6e111039-2375-33a1-8625-f63d2b293bf0",
+ "oldids": [
+  "aae0fc81-8061-3038-ad1b-4f145d9c2a7a",
+  "bc744c56-c099-3328-babd-f5e6a6304517",
+  "c35b42fd-d58e-3cf7-b336-54fb706c6b7e",
+  "745606a4-1c7b-494e-9ac1-068681a53210",
+  "5bb8f932-13f6-48b5-b7fc-d3d03ea4c6fd"
+ ],
+ "disambiguation": "",
+ "title": "Blue Sunshine",
+ "aliases": [],
+ "type": "Album",
+ "secondarytypes": [],
+ "releasedate": "1983-08-23",
+ "artistid": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+ "rating": {
+  "Count": 4,
+  "Value": 8.5
+ },
+ "links": [
+  {
+   "target": "https://www.discogs.com/master/32291",
+   "type": "discogs"
+  },
+  {
+   "target": "https://www.wikidata.org/wiki/Q509867",
+   "type": "wikidata"
+  }
+ ],
+ "genres": [
+  "New Wave",
+  "Electronic",
+  "Rock",
+  "Synth-Pop",
+  "Post-Punk",
+  "Psychedelic Rock"
+ ],
+ "images": [
+  {
+   "CoverType": "Cover",
+   "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/5758bc88-ee7c-4ba9-9882-da5b6fa80610/46537672686-1200.jpg",
+   "remoteUrl": "https://coverartarchive.org/release/5758bc88-ee7c-4ba9-9882-da5b6fa80610/46537672686-1200.jpg"
+  },
+  {
+   "CoverType": "Disc",
+   "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/660d4dbb-fe1a-4947-82cf-29f836ac94a5/18654006375-1200.jpg",
+   "remoteUrl": "https://coverartarchive.org/release/660d4dbb-fe1a-4947-82cf-29f836ac94a5/18654006375-1200.jpg"
+  }
+ ],
+ "Releases": [
+  {
+   "Id": "122265ea-80a9-41f0-946c-aee286d252bc",
+   "OldIds": [],
+   "Title": "Blue Sunshine",
+   "Status": "Official",
+   "Disambiguation": "Record Store Day 2013 - 3500 copies",
+   "Country": [
+    "United States"
+   ],
+   "Label": [
+    "Rhino"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "12\" Vinyl"
+    }
+   ],
+   "ReleaseDate": "2013-04-20",
+   "TrackCount": 10,
+   "Tracks": [
+    {
+     "Id": "f5b7551f-2920-307c-af7f-68b187ba1a62",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "b28c5721-327e-47a1-834a-e6435c323585",
+     "OldRecordingIds": [
+      "2dca9eae-4d21-42e3-b039-8c9f766ac70f",
+      "bbbd20d2-bb0a-421a-9eaf-c4c4d04b3a54",
+      "94b7a5be-77d8-4ff4-be40-b11e1c9d51a5",
+      "ce8297df-a563-410a-baf4-c6dfaa7d61bd"
+     ],
+     "TrackName": "Like an Animal",
+     "TrackNumber": "A1",
+     "TrackPosition": 1,
+     "DurationMs": 284000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "5aeb28d6-7508-3fae-8979-1f6a73166b99",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "91dd30f0-8565-47ad-81d7-1465c10d26fa",
+     "OldRecordingIds": [
+      "99cf5994-7c08-4ef3-a861-8c3439f7a51d",
+      "8ee2c80a-f647-45af-b4f8-c8475fbf1dd3"
+     ],
+     "TrackName": "Looking Glass Girl",
+     "TrackNumber": "A2",
+     "TrackPosition": 2,
+     "DurationMs": 296000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "a68b1cda-d4dc-3cf5-9c39-18c6f7520b15",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "949cdd25-00dd-4d3c-8d40-9513bb4a0d50",
+     "OldRecordingIds": [
+      "8e8ba071-90e7-40c6-8845-c5f33f5cc4e2",
+      "9aa9a1fa-bf29-47b6-8010-71b048729eee"
+     ],
+     "TrackName": "Sex-Eye-Make-Up",
+     "TrackNumber": "A3",
+     "TrackPosition": 3,
+     "DurationMs": 264000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "1e3bd62c-3fce-3bdc-a725-5c31f68333e0",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "5d91d9ff-43cd-4b0a-96e5-0062efbd692e",
+     "OldRecordingIds": [
+      "2be6c296-1e26-47d5-835f-86be58ebb8e1",
+      "e929f65d-f65f-4530-bd1e-a3856b4d1596"
+     ],
+     "TrackName": "Mr. Alphabet Says",
+     "TrackNumber": "A4",
+     "TrackPosition": 4,
+     "DurationMs": 230000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "5f18e74a-29d8-3e00-9af5-e0374b91ae95",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "63c12126-af5c-4824-ac98-3716706aa109",
+     "OldRecordingIds": [
+      "8600fe2a-4f0c-4980-aa2f-c4bb279ffbcb",
+      "396aa0b9-eea6-4d1f-bb6c-61aa9f2b21d9"
+     ],
+     "TrackName": "A Blues in Drag",
+     "TrackNumber": "A5",
+     "TrackPosition": 5,
+     "DurationMs": 192000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "d9b269a0-106b-3967-bf16-bd2194ea2317",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "2823b3d0-b2f0-4942-b170-46ca4664fcaa",
+     "OldRecordingIds": [
+      "dd688d24-d037-4a57-8a0e-1d01d742631f",
+      "49db40d7-4c53-4263-b006-295521ba6100"
+     ],
+     "TrackName": "Punish Me with Kisses",
+     "TrackNumber": "B1",
+     "TrackPosition": 6,
+     "DurationMs": 220000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "c99f3298-e690-3455-933a-a123118408ad",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "95514150-a58b-4ef1-b997-3301cc7177f4",
+     "OldRecordingIds": [
+      "d1272f87-f836-48ad-825a-4b0f801e0efc",
+      "16846ef8-3547-45ec-940d-b9510f3fd2f2"
+     ],
+     "TrackName": "This Green City",
+     "TrackNumber": "B2",
+     "TrackPosition": 7,
+     "DurationMs": 274000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "2dbddbdc-7367-3e9b-8c0f-f15271889e59",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "77fe098e-8089-48a6-b418-828e9399cad5",
+     "OldRecordingIds": [
+      "97aee95d-bfe0-4134-956b-ef92c51a0c61",
+      "d4401dce-149b-424e-8362-c03f20025960"
+     ],
+     "TrackName": "Orgy",
+     "TrackNumber": "B3",
+     "TrackPosition": 8,
+     "DurationMs": 199000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "546ac950-3162-35a3-b1c2-92fb92c7d481",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "fe20b804-b631-49f3-964a-c6c510ba8501",
+     "OldRecordingIds": [
+      "0a318e44-40ea-4186-85b2-6a9e4ee4e66e",
+      "ec4bbcb5-1d7e-4a61-8a84-794c548f6a8a"
+     ],
+     "TrackName": "Perfect Murder",
+     "TrackNumber": "B4",
+     "TrackPosition": 9,
+     "DurationMs": 268000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "e81f19ac-76e8-33c5-8ca3-fa25edb2a603",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "24e7731d-34e5-435a-9a29-711130519393",
+     "OldRecordingIds": [
+      "692d4980-6c49-45e0-8a01-54ad8bde5086",
+      "0b9ab003-79fa-41ff-afd8-4b493e6fccc3"
+     ],
+     "TrackName": "Relax",
+     "TrackNumber": "B5",
+     "TrackPosition": 10,
+     "DurationMs": 363000,
+     "MediumNumber": 1
+    }
+   ]
+  },
+  {
+   "Id": "5758bc88-ee7c-4ba9-9882-da5b6fa80610",
+   "OldIds": [],
+   "Title": "Blue Sunshine",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "United Kingdom"
+   ],
+   "Label": [
+    "Wonderland"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "12\" Vinyl"
+    }
+   ],
+   "ReleaseDate": "1983-08-23",
+   "TrackCount": 10,
+   "Tracks": [
+    {
+     "Id": "85e5117c-b0f1-36e8-bcc3-0b1c3b8b1409",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "b28c5721-327e-47a1-834a-e6435c323585",
+     "OldRecordingIds": [
+      "2dca9eae-4d21-42e3-b039-8c9f766ac70f",
+      "bbbd20d2-bb0a-421a-9eaf-c4c4d04b3a54",
+      "94b7a5be-77d8-4ff4-be40-b11e1c9d51a5",
+      "ce8297df-a563-410a-baf4-c6dfaa7d61bd"
+     ],
+     "TrackName": "Like an Animal",
+     "TrackNumber": "A1",
+     "TrackPosition": 1,
+     "DurationMs": 284000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "0e047873-00ad-33db-bb79-331824f0b08d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "91dd30f0-8565-47ad-81d7-1465c10d26fa",
+     "OldRecordingIds": [
+      "99cf5994-7c08-4ef3-a861-8c3439f7a51d",
+      "8ee2c80a-f647-45af-b4f8-c8475fbf1dd3"
+     ],
+     "TrackName": "Looking Glass Girl",
+     "TrackNumber": "A2",
+     "TrackPosition": 2,
+     "DurationMs": 296000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "a186206d-8dd0-3cf7-89ca-ab1ab2b474e3",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "949cdd25-00dd-4d3c-8d40-9513bb4a0d50",
+     "OldRecordingIds": [
+      "8e8ba071-90e7-40c6-8845-c5f33f5cc4e2",
+      "9aa9a1fa-bf29-47b6-8010-71b048729eee"
+     ],
+     "TrackName": "Sex‐Eye‐Make‐Up",
+     "TrackNumber": "A3",
+     "TrackPosition": 3,
+     "DurationMs": 264000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "885d3b96-083a-34de-8c54-875cb7aaf853",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "5d91d9ff-43cd-4b0a-96e5-0062efbd692e",
+     "OldRecordingIds": [
+      "2be6c296-1e26-47d5-835f-86be58ebb8e1",
+      "e929f65d-f65f-4530-bd1e-a3856b4d1596"
+     ],
+     "TrackName": "Mr. Alphabet Says",
+     "TrackNumber": "A4",
+     "TrackPosition": 4,
+     "DurationMs": 230000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "d3230c91-b7e6-3aaf-aa79-e542d0e0e5ef",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "63c12126-af5c-4824-ac98-3716706aa109",
+     "OldRecordingIds": [
+      "8600fe2a-4f0c-4980-aa2f-c4bb279ffbcb",
+      "396aa0b9-eea6-4d1f-bb6c-61aa9f2b21d9"
+     ],
+     "TrackName": "A Blues in Drag",
+     "TrackNumber": "A5",
+     "TrackPosition": 5,
+     "DurationMs": 192000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "22248af5-e9a4-30be-92eb-057cbd34ba4b",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "2823b3d0-b2f0-4942-b170-46ca4664fcaa",
+     "OldRecordingIds": [
+      "dd688d24-d037-4a57-8a0e-1d01d742631f",
+      "49db40d7-4c53-4263-b006-295521ba6100"
+     ],
+     "TrackName": "Punish Me with Kisses",
+     "TrackNumber": "B1",
+     "TrackPosition": 6,
+     "DurationMs": 221000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "bab4a26b-b61c-32d7-9c65-c61fcee7d950",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "95514150-a58b-4ef1-b997-3301cc7177f4",
+     "OldRecordingIds": [
+      "d1272f87-f836-48ad-825a-4b0f801e0efc",
+      "16846ef8-3547-45ec-940d-b9510f3fd2f2"
+     ],
+     "TrackName": "This Green City",
+     "TrackNumber": "B2",
+     "TrackPosition": 7,
+     "DurationMs": 274000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "5edfd750-f83e-3f0a-9759-299dcdf64cb4",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "77fe098e-8089-48a6-b418-828e9399cad5",
+     "OldRecordingIds": [
+      "97aee95d-bfe0-4134-956b-ef92c51a0c61",
+      "d4401dce-149b-424e-8362-c03f20025960"
+     ],
+     "TrackName": "Orgy",
+     "TrackNumber": "B3",
+     "TrackPosition": 8,
+     "DurationMs": 199000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "e12a19db-a817-345c-ad67-00c9b45962e4",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "fe20b804-b631-49f3-964a-c6c510ba8501",
+     "OldRecordingIds": [
+      "0a318e44-40ea-4186-85b2-6a9e4ee4e66e",
+      "ec4bbcb5-1d7e-4a61-8a84-794c548f6a8a"
+     ],
+     "TrackName": "Perfect Murder",
+     "TrackNumber": "B4",
+     "TrackPosition": 9,
+     "DurationMs": 268000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "2798d2ed-d1e4-3439-b631-b59999528dce",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "24e7731d-34e5-435a-9a29-711130519393",
+     "OldRecordingIds": [
+      "692d4980-6c49-45e0-8a01-54ad8bde5086",
+      "0b9ab003-79fa-41ff-afd8-4b493e6fccc3"
+     ],
+     "TrackName": "Relax",
+     "TrackNumber": "B5",
+     "TrackPosition": 10,
+     "DurationMs": 363000,
+     "MediumNumber": 1
+    }
+   ]
+  },
+  {
+   "Id": "32be103e-c6bd-37fc-8c2a-456312b65559",
+   "OldIds": [],
+   "Title": "Blue Sunshine",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "Germany"
+   ],
+   "Label": [
+    "Metronome"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "CD"
+    }
+   ],
+   "ReleaseDate": "1990-01-01",
+   "TrackCount": 13,
+   "Tracks": [
+    {
+     "Id": "27b8103b-3f5b-3d11-bfb2-2d6fce4bc0d3",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "b28c5721-327e-47a1-834a-e6435c323585",
+     "OldRecordingIds": [
+      "2dca9eae-4d21-42e3-b039-8c9f766ac70f",
+      "bbbd20d2-bb0a-421a-9eaf-c4c4d04b3a54",
+      "94b7a5be-77d8-4ff4-be40-b11e1c9d51a5",
+      "ce8297df-a563-410a-baf4-c6dfaa7d61bd"
+     ],
+     "TrackName": "Like an Animal",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 284333,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "c4a8c448-ad48-327f-9fd0-3ea76c437a3b",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "91dd30f0-8565-47ad-81d7-1465c10d26fa",
+     "OldRecordingIds": [
+      "99cf5994-7c08-4ef3-a861-8c3439f7a51d",
+      "8ee2c80a-f647-45af-b4f8-c8475fbf1dd3"
+     ],
+     "TrackName": "Looking Glass Girl",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 296400,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "43202991-584b-32dc-8234-ebbcd2e68ba8",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "949cdd25-00dd-4d3c-8d40-9513bb4a0d50",
+     "OldRecordingIds": [
+      "8e8ba071-90e7-40c6-8845-c5f33f5cc4e2",
+      "9aa9a1fa-bf29-47b6-8010-71b048729eee"
+     ],
+     "TrackName": "Sex-Eye-Make-Up",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 264026,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "385dde40-8f49-3c6c-9e98-840f9e51c53b",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "5d91d9ff-43cd-4b0a-96e5-0062efbd692e",
+     "OldRecordingIds": [
+      "2be6c296-1e26-47d5-835f-86be58ebb8e1",
+      "e929f65d-f65f-4530-bd1e-a3856b4d1596"
+     ],
+     "TrackName": "Mr. Alphabet Says",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 230373,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "98d1a55e-f1c1-38b9-8f78-abe6a6482a5b",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "63c12126-af5c-4824-ac98-3716706aa109",
+     "OldRecordingIds": [
+      "8600fe2a-4f0c-4980-aa2f-c4bb279ffbcb",
+      "396aa0b9-eea6-4d1f-bb6c-61aa9f2b21d9"
+     ],
+     "TrackName": "A Blues in Drag",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 192133,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "c41962cd-cfbd-31a2-8b63-ae459902b98d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "2823b3d0-b2f0-4942-b170-46ca4664fcaa",
+     "OldRecordingIds": [
+      "dd688d24-d037-4a57-8a0e-1d01d742631f",
+      "49db40d7-4c53-4263-b006-295521ba6100"
+     ],
+     "TrackName": "Punish Me With Kisses",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 220826,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "70e74124-eace-314d-a5dc-ee6d0b1c972d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "95514150-a58b-4ef1-b997-3301cc7177f4",
+     "OldRecordingIds": [
+      "d1272f87-f836-48ad-825a-4b0f801e0efc",
+      "16846ef8-3547-45ec-940d-b9510f3fd2f2"
+     ],
+     "TrackName": "This Green City",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 274773,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "2dd3e96b-d76b-374c-8933-641fb59ad97d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "77fe098e-8089-48a6-b418-828e9399cad5",
+     "OldRecordingIds": [
+      "97aee95d-bfe0-4134-956b-ef92c51a0c61",
+      "d4401dce-149b-424e-8362-c03f20025960"
+     ],
+     "TrackName": "Orgy",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 199533,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "a68eb01c-bc3b-3d6c-8232-c5879a731681",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "fe20b804-b631-49f3-964a-c6c510ba8501",
+     "OldRecordingIds": [
+      "0a318e44-40ea-4186-85b2-6a9e4ee4e66e",
+      "ec4bbcb5-1d7e-4a61-8a84-794c548f6a8a"
+     ],
+     "TrackName": "Perfect Murder",
+     "TrackNumber": "9",
+     "TrackPosition": 9,
+     "DurationMs": 268093,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "62e9c0c2-1d49-3f33-834a-5bc4a707ce95",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "24e7731d-34e5-435a-9a29-711130519393",
+     "OldRecordingIds": [
+      "692d4980-6c49-45e0-8a01-54ad8bde5086",
+      "0b9ab003-79fa-41ff-afd8-4b493e6fccc3"
+     ],
+     "TrackName": "Relax",
+     "TrackNumber": "10",
+     "TrackPosition": 10,
+     "DurationMs": 363600,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "37408167-0826-3fee-bf90-afa0d86d0d34",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "e98d826e-2bcb-42ab-9797-e2b7f495d8e6",
+     "OldRecordingIds": [],
+     "TrackName": "Mouth to Mouth",
+     "TrackNumber": "11",
+     "TrackPosition": 11,
+     "DurationMs": 335973,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "e82a997a-e1eb-3f93-b2bb-343c54f5345b",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "af557332-20d7-4c69-a8f0-4af59a59117d",
+     "OldRecordingIds": [],
+     "TrackName": "The Tightrope",
+     "TrackNumber": "12",
+     "TrackPosition": 12,
+     "DurationMs": 192600,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "4c91c6fa-4a69-35a1-9e50-79a1ac8f7417",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "04882b39-c3fa-4c9e-8d55-04447535b5b5",
+     "OldRecordingIds": [],
+     "TrackName": "Like an Animal (Club? What Club)",
+     "TrackNumber": "13",
+     "TrackPosition": 13,
+     "DurationMs": 395333,
+     "MediumNumber": 1
+    }
+   ]
+  },
+  {
+   "Id": "d12a9ffa-db5e-45c4-bbaf-b4d559f61289",
+   "OldIds": [],
+   "Title": "Blue Sunshine",
+   "Status": "Promotion",
+   "Disambiguation": "",
+   "Country": [
+    "United States"
+   ],
+   "Label": [
+    "Rough Trade"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "Cassette"
+    }
+   ],
+   "ReleaseDate": "1990-01-01",
+   "TrackCount": 10,
+   "Tracks": [
+    {
+     "Id": "b0d1f7ef-c365-39fd-a9b3-92779b4508cc",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "b28c5721-327e-47a1-834a-e6435c323585",
+     "OldRecordingIds": [
+      "2dca9eae-4d21-42e3-b039-8c9f766ac70f",
+      "bbbd20d2-bb0a-421a-9eaf-c4c4d04b3a54",
+      "94b7a5be-77d8-4ff4-be40-b11e1c9d51a5",
+      "ce8297df-a563-410a-baf4-c6dfaa7d61bd"
+     ],
+     "TrackName": "Like an Animal",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 284000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "c3ca61e7-1c5c-3f7a-893c-892d3b490ea5",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "91dd30f0-8565-47ad-81d7-1465c10d26fa",
+     "OldRecordingIds": [
+      "99cf5994-7c08-4ef3-a861-8c3439f7a51d",
+      "8ee2c80a-f647-45af-b4f8-c8475fbf1dd3"
+     ],
+     "TrackName": "Looking Glass Girl",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 296000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "74c36730-a794-3579-802e-f2b83c8ad99d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "949cdd25-00dd-4d3c-8d40-9513bb4a0d50",
+     "OldRecordingIds": [
+      "8e8ba071-90e7-40c6-8845-c5f33f5cc4e2",
+      "9aa9a1fa-bf29-47b6-8010-71b048729eee"
+     ],
+     "TrackName": "Sex-Eye-Make-Up",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 264000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "2e7686fe-ffe8-36fe-8ad0-ff2de56caced",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "5d91d9ff-43cd-4b0a-96e5-0062efbd692e",
+     "OldRecordingIds": [
+      "2be6c296-1e26-47d5-835f-86be58ebb8e1",
+      "e929f65d-f65f-4530-bd1e-a3856b4d1596"
+     ],
+     "TrackName": "Mr. Alphabet Says",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 230000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "44f853fe-adef-3c2c-8b0e-562a88c79ad4",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "63c12126-af5c-4824-ac98-3716706aa109",
+     "OldRecordingIds": [
+      "8600fe2a-4f0c-4980-aa2f-c4bb279ffbcb",
+      "396aa0b9-eea6-4d1f-bb6c-61aa9f2b21d9"
+     ],
+     "TrackName": "A Blues in Drag",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 192000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "d3165fad-56a9-3146-bcdc-463adb4497b5",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "2823b3d0-b2f0-4942-b170-46ca4664fcaa",
+     "OldRecordingIds": [
+      "dd688d24-d037-4a57-8a0e-1d01d742631f",
+      "49db40d7-4c53-4263-b006-295521ba6100"
+     ],
+     "TrackName": "Punish Me with Kisses",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 192000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "598f5d58-1b9d-34c9-9b81-e32aefbf2bb0",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "95514150-a58b-4ef1-b997-3301cc7177f4",
+     "OldRecordingIds": [
+      "d1272f87-f836-48ad-825a-4b0f801e0efc",
+      "16846ef8-3547-45ec-940d-b9510f3fd2f2"
+     ],
+     "TrackName": "This Green City",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 274000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "43ecfc9c-bfd8-3126-9fa9-d2a19b03695d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "77fe098e-8089-48a6-b418-828e9399cad5",
+     "OldRecordingIds": [
+      "97aee95d-bfe0-4134-956b-ef92c51a0c61",
+      "d4401dce-149b-424e-8362-c03f20025960"
+     ],
+     "TrackName": "Orgy",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 199000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "1a8832de-9c72-333a-a3db-88d4fc4e3cac",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "fe20b804-b631-49f3-964a-c6c510ba8501",
+     "OldRecordingIds": [
+      "0a318e44-40ea-4186-85b2-6a9e4ee4e66e",
+      "ec4bbcb5-1d7e-4a61-8a84-794c548f6a8a"
+     ],
+     "TrackName": "Perfect Murder",
+     "TrackNumber": "9",
+     "TrackPosition": 9,
+     "DurationMs": 268000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "1855679e-3adc-34c3-b31f-2346de0c4844",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "24e7731d-34e5-435a-9a29-711130519393",
+     "OldRecordingIds": [
+      "692d4980-6c49-45e0-8a01-54ad8bde5086",
+      "0b9ab003-79fa-41ff-afd8-4b493e6fccc3"
+     ],
+     "TrackName": "Relax",
+     "TrackNumber": "10",
+     "TrackPosition": 10,
+     "DurationMs": 363000,
+     "MediumNumber": 1
+    }
+   ]
+  },
+  {
+   "Id": "009ac136-c79b-4736-8c86-d2774cfe3175",
+   "OldIds": [],
+   "Title": "Blue Sunshine",
+   "Status": "Official",
+   "Disambiguation": "blue vinyl",
+   "Country": [
+    "United States"
+   ],
+   "Label": [
+    "Rough Trade America"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "12\" Vinyl"
+    }
+   ],
+   "ReleaseDate": "1990-01-01",
+   "TrackCount": 10,
+   "Tracks": [
+    {
+     "Id": "2414fc05-49ec-35b0-8a35-76d6b5fdb01b",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "b28c5721-327e-47a1-834a-e6435c323585",
+     "OldRecordingIds": [
+      "2dca9eae-4d21-42e3-b039-8c9f766ac70f",
+      "bbbd20d2-bb0a-421a-9eaf-c4c4d04b3a54",
+      "94b7a5be-77d8-4ff4-be40-b11e1c9d51a5",
+      "ce8297df-a563-410a-baf4-c6dfaa7d61bd"
+     ],
+     "TrackName": "Like an Animal",
+     "TrackNumber": "A1",
+     "TrackPosition": 1,
+     "DurationMs": 284000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "ad8b8096-451f-3b5a-8dd1-380a14aa77bc",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "91dd30f0-8565-47ad-81d7-1465c10d26fa",
+     "OldRecordingIds": [
+      "99cf5994-7c08-4ef3-a861-8c3439f7a51d",
+      "8ee2c80a-f647-45af-b4f8-c8475fbf1dd3"
+     ],
+     "TrackName": "Looking Glass Girl",
+     "TrackNumber": "A2",
+     "TrackPosition": 2,
+     "DurationMs": 296000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "619eafba-1a34-37f5-a6a3-19183afc5ae9",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "949cdd25-00dd-4d3c-8d40-9513bb4a0d50",
+     "OldRecordingIds": [
+      "8e8ba071-90e7-40c6-8845-c5f33f5cc4e2",
+      "9aa9a1fa-bf29-47b6-8010-71b048729eee"
+     ],
+     "TrackName": "Sex-Eye-Make-Up",
+     "TrackNumber": "A3",
+     "TrackPosition": 3,
+     "DurationMs": 264000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "5b235642-57e3-32d3-a7f6-03069acdd14d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "5d91d9ff-43cd-4b0a-96e5-0062efbd692e",
+     "OldRecordingIds": [
+      "2be6c296-1e26-47d5-835f-86be58ebb8e1",
+      "e929f65d-f65f-4530-bd1e-a3856b4d1596"
+     ],
+     "TrackName": "Mr. Alphabet Says",
+     "TrackNumber": "A4",
+     "TrackPosition": 4,
+     "DurationMs": 230000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "0b62ea32-6c13-302d-9365-2da4c89221f2",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "63c12126-af5c-4824-ac98-3716706aa109",
+     "OldRecordingIds": [
+      "8600fe2a-4f0c-4980-aa2f-c4bb279ffbcb",
+      "396aa0b9-eea6-4d1f-bb6c-61aa9f2b21d9"
+     ],
+     "TrackName": "A Blues in Drag",
+     "TrackNumber": "A5",
+     "TrackPosition": 5,
+     "DurationMs": 192000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "52ab09ff-71f1-3f86-b9cb-1f60be79bf4d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "2823b3d0-b2f0-4942-b170-46ca4664fcaa",
+     "OldRecordingIds": [
+      "dd688d24-d037-4a57-8a0e-1d01d742631f",
+      "49db40d7-4c53-4263-b006-295521ba6100"
+     ],
+     "TrackName": "Punish Me with Kisses",
+     "TrackNumber": "B1",
+     "TrackPosition": 6,
+     "DurationMs": 220000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "a264d111-fe87-3354-a5bd-af84f7f5d162",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "95514150-a58b-4ef1-b997-3301cc7177f4",
+     "OldRecordingIds": [
+      "d1272f87-f836-48ad-825a-4b0f801e0efc",
+      "16846ef8-3547-45ec-940d-b9510f3fd2f2"
+     ],
+     "TrackName": "This Green City",
+     "TrackNumber": "B2",
+     "TrackPosition": 7,
+     "DurationMs": 274000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "bf4ac769-42a4-3ce3-a031-4f368ee4f7c9",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "77fe098e-8089-48a6-b418-828e9399cad5",
+     "OldRecordingIds": [
+      "97aee95d-bfe0-4134-956b-ef92c51a0c61",
+      "d4401dce-149b-424e-8362-c03f20025960"
+     ],
+     "TrackName": "Orgy",
+     "TrackNumber": "B3",
+     "TrackPosition": 8,
+     "DurationMs": 199000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "409acf83-b6d9-353e-b19c-14e801fe86ab",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "fe20b804-b631-49f3-964a-c6c510ba8501",
+     "OldRecordingIds": [
+      "0a318e44-40ea-4186-85b2-6a9e4ee4e66e",
+      "ec4bbcb5-1d7e-4a61-8a84-794c548f6a8a"
+     ],
+     "TrackName": "Perfect Murder",
+     "TrackNumber": "B4",
+     "TrackPosition": 9,
+     "DurationMs": 268000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "82e33e7c-87f0-3d7d-acce-b0e030c8fcd7",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "24e7731d-34e5-435a-9a29-711130519393",
+     "OldRecordingIds": [
+      "692d4980-6c49-45e0-8a01-54ad8bde5086",
+      "0b9ab003-79fa-41ff-afd8-4b493e6fccc3"
+     ],
+     "TrackName": "Relax",
+     "TrackNumber": "B5",
+     "TrackPosition": 10,
+     "DurationMs": 363000,
+     "MediumNumber": 1
+    }
+   ]
+  },
+  {
+   "Id": "660d4dbb-fe1a-4947-82cf-29f836ac94a5",
+   "OldIds": [],
+   "Title": "Blue Sunshine",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "United States"
+   ],
+   "Label": [
+    "Rough Trade"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "CD"
+    }
+   ],
+   "ReleaseDate": "1990-01-01",
+   "TrackCount": 13,
+   "Tracks": [
+    {
+     "Id": "c7d16de2-beb2-31b4-a8ab-9279663b3d2b",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "d5dceec3-4d5c-40ef-bf11-64c477e91b92",
+     "OldRecordingIds": [],
+     "TrackName": "Like an Animal",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 295173,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "be5bdfe3-fe66-3549-8eb6-cb8bcf03d297",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "44963c4e-1b7c-4576-9fbd-408eef687f14",
+     "OldRecordingIds": [],
+     "TrackName": "Looking Glass Girl",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 286560,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "f02f50ac-cfaf-3a5e-ada0-6773e5bcb04f",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "902c885a-21bd-423f-9e77-531214cc9007",
+     "OldRecordingIds": [],
+     "TrackName": "Sex-Eye-Make-Up",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 264440,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "b9d2e66c-4fa8-343f-853c-96a2b1b110f3",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "c0d29fbf-cc2c-4e86-9595-8fbfb5b9a31d",
+     "OldRecordingIds": [],
+     "TrackName": "Mr. Alphabet Says",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 231266,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "6f5d5da5-7190-3775-8d35-b06e9f69a85a",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "a25db78a-773b-49e3-ad95-fef66b770de0",
+     "OldRecordingIds": [],
+     "TrackName": "A Blues in Drag",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 192026,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "0ff51477-75a5-38af-abfe-d07d3e675eda",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "55d5746d-86c3-4c9c-98e7-33997d2ee8cb",
+     "OldRecordingIds": [],
+     "TrackName": "Punish Me With Kisses",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 243640,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "36fa1aed-f87f-3831-b958-048329c1ec7a",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "300c6194-18c8-4b71-a909-e01b72597d20",
+     "OldRecordingIds": [],
+     "TrackName": "This Green City",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 253226,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "c03b6e70-caef-3ccb-a21d-0adde77b07ff",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "61571303-7d28-4ec3-8bb3-fb02ccdbc8a2",
+     "OldRecordingIds": [],
+     "TrackName": "Orgy",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 210973,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "106c5527-2b71-3596-b0a1-450e17ab0f50",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "eb95fa26-478d-444f-8826-2dff300e6b7f",
+     "OldRecordingIds": [],
+     "TrackName": "Perfect Murder",
+     "TrackNumber": "9",
+     "TrackPosition": 9,
+     "DurationMs": 257693,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "0cb18d59-c1aa-38e9-9bc7-4932ee07486d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "26ce64c2-a158-4bb2-a441-a9c5fa5f20e3",
+     "OldRecordingIds": [],
+     "TrackName": "Relax",
+     "TrackNumber": "10",
+     "TrackPosition": 10,
+     "DurationMs": 364266,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "55abbb9a-e2e6-33cd-9360-e28db423b29b",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "680f1c59-c7b5-4cf5-84e9-76fcbd974388",
+     "OldRecordingIds": [],
+     "TrackName": "Mouth to Mouth",
+     "TrackNumber": "11",
+     "TrackPosition": 11,
+     "DurationMs": 336666,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "3badc3fa-cf7d-3d0c-a5a8-2cbb88435e44",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "3bf3c86c-a6d7-4da5-bebe-4e42bcf5aacc",
+     "OldRecordingIds": [],
+     "TrackName": "The Tightrope",
+     "TrackNumber": "12",
+     "TrackPosition": 12,
+     "DurationMs": 253466,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "812114e9-c3cc-33fc-b95e-0259f5da9024",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "11ff456a-bcbb-4829-a600-b75545a91e24",
+     "OldRecordingIds": [],
+     "TrackName": "Like an Animal (Club? What Club)",
+     "TrackNumber": "13",
+     "TrackPosition": 13,
+     "DurationMs": 334733,
+     "MediumNumber": 1
+    }
+   ]
+  },
+  {
+   "Id": "fa9ff36d-0c94-34d5-a128-09510042c50c",
+   "OldIds": [
+    "249918d0-bb82-3629-a055-c76515f1fc57"
+   ],
+   "Title": "Blue Sunshine",
+   "Status": "Official",
+   "Disambiguation": "Deluxe Edition",
+   "Country": [
+    "United States"
+   ],
+   "Label": [
+    "Rhino"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "CD"
+    },
+    {
+     "Position": 2,
+     "Name": "Rarities 1983",
+     "Format": "CD"
+    }
+   ],
+   "ReleaseDate": "2006-08-08",
+   "TrackCount": 31,
+   "Tracks": [
+    {
+     "Id": "adc33404-1aea-32ed-974f-b8752dce281f",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "b28c5721-327e-47a1-834a-e6435c323585",
+     "OldRecordingIds": [
+      "2dca9eae-4d21-42e3-b039-8c9f766ac70f",
+      "bbbd20d2-bb0a-421a-9eaf-c4c4d04b3a54",
+      "94b7a5be-77d8-4ff4-be40-b11e1c9d51a5",
+      "ce8297df-a563-410a-baf4-c6dfaa7d61bd"
+     ],
+     "TrackName": "Like an Animal",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 284800,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "0843e272-ce21-3301-8fb8-a6871f39d63c",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "91dd30f0-8565-47ad-81d7-1465c10d26fa",
+     "OldRecordingIds": [
+      "99cf5994-7c08-4ef3-a861-8c3439f7a51d",
+      "8ee2c80a-f647-45af-b4f8-c8475fbf1dd3"
+     ],
+     "TrackName": "Looking Glass Girl",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 296440,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "2412c4d1-682b-3977-b566-0609fe778ac8",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "949cdd25-00dd-4d3c-8d40-9513bb4a0d50",
+     "OldRecordingIds": [
+      "8e8ba071-90e7-40c6-8845-c5f33f5cc4e2",
+      "9aa9a1fa-bf29-47b6-8010-71b048729eee"
+     ],
+     "TrackName": "Sex-Eye-Make-Up",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 262960,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "471c9d44-5af2-36ea-9b9f-0959331c7f7a",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "5d91d9ff-43cd-4b0a-96e5-0062efbd692e",
+     "OldRecordingIds": [
+      "2be6c296-1e26-47d5-835f-86be58ebb8e1",
+      "e929f65d-f65f-4530-bd1e-a3856b4d1596"
+     ],
+     "TrackName": "Mr. Alphabet Says",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 230200,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "2dd1f379-c62c-3778-bb5d-f5cc63d4eafd",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "63c12126-af5c-4824-ac98-3716706aa109",
+     "OldRecordingIds": [
+      "8600fe2a-4f0c-4980-aa2f-c4bb279ffbcb",
+      "396aa0b9-eea6-4d1f-bb6c-61aa9f2b21d9"
+     ],
+     "TrackName": "A Blues in Drag",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 192440,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "6d5f4f38-c4a3-3e0f-9724-b562010563f7",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "2823b3d0-b2f0-4942-b170-46ca4664fcaa",
+     "OldRecordingIds": [
+      "dd688d24-d037-4a57-8a0e-1d01d742631f",
+      "49db40d7-4c53-4263-b006-295521ba6100"
+     ],
+     "TrackName": "Punish Me With Kisses",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 220800,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "89ed454d-ffe7-3619-9e6e-5804aa9ef70d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "95514150-a58b-4ef1-b997-3301cc7177f4",
+     "OldRecordingIds": [
+      "d1272f87-f836-48ad-825a-4b0f801e0efc",
+      "16846ef8-3547-45ec-940d-b9510f3fd2f2"
+     ],
+     "TrackName": "This Green City",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 274693,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "5064b11c-268b-334c-b39c-4a77e11adcbe",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "77fe098e-8089-48a6-b418-828e9399cad5",
+     "OldRecordingIds": [
+      "97aee95d-bfe0-4134-956b-ef92c51a0c61",
+      "d4401dce-149b-424e-8362-c03f20025960"
+     ],
+     "TrackName": "Orgy",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 199480,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "7373a5d8-e89d-3a5f-a988-1787e7afa893",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "fe20b804-b631-49f3-964a-c6c510ba8501",
+     "OldRecordingIds": [
+      "0a318e44-40ea-4186-85b2-6a9e4ee4e66e",
+      "ec4bbcb5-1d7e-4a61-8a84-794c548f6a8a"
+     ],
+     "TrackName": "Perfect Murder",
+     "TrackNumber": "9",
+     "TrackPosition": 9,
+     "DurationMs": 267666,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "5e232b22-4856-3f80-a99d-853434e155d0",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "24e7731d-34e5-435a-9a29-711130519393",
+     "OldRecordingIds": [
+      "692d4980-6c49-45e0-8a01-54ad8bde5086",
+      "0b9ab003-79fa-41ff-afd8-4b493e6fccc3"
+     ],
+     "TrackName": "Relax",
+     "TrackNumber": "10",
+     "TrackPosition": 10,
+     "DurationMs": 373400,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "e152718b-00b2-3974-af37-659d1abdafb7",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "71e9a2c9-78a3-4234-88ae-28acb3437682",
+     "OldRecordingIds": [],
+     "TrackName": "The Man From Nowhere (original instrumental mix)",
+     "TrackNumber": "11",
+     "TrackPosition": 11,
+     "DurationMs": 106720,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "b35ee615-c550-302d-a3c9-4137cd352b38",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "f45f59ba-abef-4fec-920b-33d9b1571350",
+     "OldRecordingIds": [],
+     "TrackName": "Mouth to Mouth (Landray vocal mix)",
+     "TrackNumber": "12",
+     "TrackPosition": 12,
+     "DurationMs": 340320,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "d6c833d5-2995-33b8-99e6-7fc85d1b0b2e",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "cfe4af41-c4e2-4fe0-8db3-56345ffbd718",
+     "OldRecordingIds": [
+      "25aecfa7-36d4-4b23-84f8-c2a0af970608"
+     ],
+     "TrackName": "Punish Me With Kisses (Mike Hedges mix)",
+     "TrackNumber": "13",
+     "TrackPosition": 13,
+     "DurationMs": 210160,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "1ae10375-aa64-3222-9d81-ef67caaa77e9",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "fb447df9-d7b9-430a-863b-3191f2e55a90",
+     "OldRecordingIds": [],
+     "TrackName": "The Tightrope (original instrumental mix)",
+     "TrackNumber": "14",
+     "TrackPosition": 14,
+     "DurationMs": 202160,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "47fa1cec-2969-3305-93ed-8fac6b5dea9f",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "a7da058a-81d1-4dff-9739-b0ccae38226e",
+     "OldRecordingIds": [],
+     "TrackName": "Like an Animal (12″ Club What Club? mix)",
+     "TrackNumber": "15",
+     "TrackPosition": 15,
+     "DurationMs": 338960,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "d5fec526-12db-32c9-b404-2661f46fa545",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "8e29ea81-fe5d-44d6-a903-37ef16d36f6f",
+     "OldRecordingIds": [],
+     "TrackName": "Like an Animal (RS vocal demo)",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 278453,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "89bc1484-ab86-34d9-85b4-94656607e8e9",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "a682904f-3db6-4c09-8b6b-7b2567d992ad",
+     "OldRecordingIds": [],
+     "TrackName": "Looking Glass Girl (RS vocal demo)",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 268546,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "74398147-99c5-31cd-967f-c28bbe91a6ed",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "a4a9ae1f-c4f7-4c16-9370-0a4705bc3dfa",
+     "OldRecordingIds": [],
+     "TrackName": "Sex-Eye-Make-Up (RS vocal demo)",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 267000,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "700a0ad6-7125-3e6e-9001-7de6ba3d8405",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "5dc70e14-512c-4c63-a928-5877ccb0c9ff",
+     "OldRecordingIds": [],
+     "TrackName": "Mr. Alphabet Says (Alt. RS vocal demo)",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 246160,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "6e5544af-18bd-3d00-8a8f-06a82cbd202d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "1e01d22a-b1b5-4327-a745-3beee5fb2f22",
+     "OldRecordingIds": [],
+     "TrackName": "A Blues in Drag (Alt. RS vocal demo)",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 191680,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "93d54e7d-12e8-3778-8f9f-c3a5e9f35a47",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "3d9609b2-3887-45ce-9942-421b46dc0779",
+     "OldRecordingIds": [],
+     "TrackName": "Punish Me With Kisses (RS vocal demo)",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 210640,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "d49789f2-119c-3f5a-a7fc-d53f73450e8d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "936489bd-998e-4ed2-8e35-ec3916ee7fdf",
+     "OldRecordingIds": [],
+     "TrackName": "This Green City (RS vocal demo)",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 271960,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "97003471-1cad-3f4a-8874-8c4eac9f96ee",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "6caa4deb-2ced-4aa4-a0d3-0e113a96fb59",
+     "OldRecordingIds": [],
+     "TrackName": "Orgy (RS vocal demo)",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 221120,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "5085703c-2dbe-3398-94fe-b1ef7fcbd559",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "a596d9d5-158f-4d44-8e08-c6877332c90e",
+     "OldRecordingIds": [],
+     "TrackName": "Perfect Murder (RS vocal demo)",
+     "TrackNumber": "9",
+     "TrackPosition": 9,
+     "DurationMs": 244560,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "1ad15b5f-b903-3f24-8fb6-76ecfa35233f",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "8bf4e870-3095-4b68-a5c9-34e7ec43b938",
+     "OldRecordingIds": [],
+     "TrackName": "Relax (Alt. RS vocal demo)",
+     "TrackNumber": "10",
+     "TrackPosition": 10,
+     "DurationMs": 375920,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "554d8899-b259-3641-a897-b9b4432b56eb",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "d1af85d4-ecb4-4e6f-b594-42cdda7119ad",
+     "OldRecordingIds": [],
+     "TrackName": "The Man From Nowhere (Alt. instrumental mix)",
+     "TrackNumber": "11",
+     "TrackPosition": 11,
+     "DurationMs": 107600,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "fe99107d-6fa1-37dd-bd4f-da1be1e41ccf",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "77fb0dde-7bbb-4488-bf10-788dc77d3684",
+     "OldRecordingIds": [],
+     "TrackName": "Mouth to Mouth (RS vocal demo)",
+     "TrackNumber": "12",
+     "TrackPosition": 12,
+     "DurationMs": 366586,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "806bf512-39c0-3e63-acaf-65c7b088388f",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "329be0cc-4ecc-43e6-8e57-5b47f9907307",
+     "OldRecordingIds": [],
+     "TrackName": "Opened the Box (A Waltz) (RS vocal demo)",
+     "TrackNumber": "13",
+     "TrackPosition": 13,
+     "DurationMs": 89413,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "422c9ece-ac5f-31e1-a9fd-877ce26e537a",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "759d70f4-3192-4f65-bf3a-17000d7a0b99",
+     "OldRecordingIds": [],
+     "TrackName": "The Tightrope (Almost Time) (RS vocal demo)",
+     "TrackNumber": "14",
+     "TrackPosition": 14,
+     "DurationMs": 194600,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "06add819-f64f-3517-a97f-02234e82c7de",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "3a40d5dc-881a-4aa4-9ed8-2c8c352e6213",
+     "OldRecordingIds": [],
+     "TrackName": "And All Around Us the Mermaids Sang (aka Torment) (RS vocal demo)",
+     "TrackNumber": "15",
+     "TrackPosition": 15,
+     "DurationMs": 206760,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "fd0b52da-a530-356e-be9d-5457a06fd485",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "2ec7dd7c-15d7-410f-be45-093d74861f0c",
+     "OldRecordingIds": [],
+     "TrackName": "Holiday 80 (original instrumental mix)",
+     "TrackNumber": "16",
+     "TrackPosition": 16,
+     "DurationMs": 105360,
+     "MediumNumber": 2
+    }
+   ]
+  },
+  {
+   "Id": "f57f9f3c-7d9f-494a-9717-137076fa8d7e",
+   "OldIds": [],
+   "Title": "Blue Sunshine",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "United Kingdom"
+   ],
+   "Label": [
+    "Polydor"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "CD"
+    }
+   ],
+   "ReleaseDate": "1990-01-01",
+   "TrackCount": 13,
+   "Tracks": [
+    {
+     "Id": "d2ec52a8-037b-343f-87dd-0942080e2cf4",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "b28c5721-327e-47a1-834a-e6435c323585",
+     "OldRecordingIds": [
+      "2dca9eae-4d21-42e3-b039-8c9f766ac70f",
+      "bbbd20d2-bb0a-421a-9eaf-c4c4d04b3a54",
+      "94b7a5be-77d8-4ff4-be40-b11e1c9d51a5",
+      "ce8297df-a563-410a-baf4-c6dfaa7d61bd"
+     ],
+     "TrackName": "Like an Animal",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 284333,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "a0112009-649a-31f1-aa83-881c3475b06b",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "91dd30f0-8565-47ad-81d7-1465c10d26fa",
+     "OldRecordingIds": [
+      "99cf5994-7c08-4ef3-a861-8c3439f7a51d",
+      "8ee2c80a-f647-45af-b4f8-c8475fbf1dd3"
+     ],
+     "TrackName": "Looking Glass Girl",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 296400,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "b53cd2ae-ca8c-302b-8698-59d8dfd72bde",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "949cdd25-00dd-4d3c-8d40-9513bb4a0d50",
+     "OldRecordingIds": [
+      "8e8ba071-90e7-40c6-8845-c5f33f5cc4e2",
+      "9aa9a1fa-bf29-47b6-8010-71b048729eee"
+     ],
+     "TrackName": "Sex-Eye-Make-Up",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 264026,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "dbc8f00b-2994-3ed3-9ee9-7908f273c06f",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "5d91d9ff-43cd-4b0a-96e5-0062efbd692e",
+     "OldRecordingIds": [
+      "2be6c296-1e26-47d5-835f-86be58ebb8e1",
+      "e929f65d-f65f-4530-bd1e-a3856b4d1596"
+     ],
+     "TrackName": "Mr. Alphabet Says",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 230373,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "dda67dab-a489-3259-af4f-bd85bb70ab87",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "63c12126-af5c-4824-ac98-3716706aa109",
+     "OldRecordingIds": [
+      "8600fe2a-4f0c-4980-aa2f-c4bb279ffbcb",
+      "396aa0b9-eea6-4d1f-bb6c-61aa9f2b21d9"
+     ],
+     "TrackName": "A Blues in Drag",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 192133,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "d8b92c53-e734-38e0-82b6-55def91d4004",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "2823b3d0-b2f0-4942-b170-46ca4664fcaa",
+     "OldRecordingIds": [
+      "dd688d24-d037-4a57-8a0e-1d01d742631f",
+      "49db40d7-4c53-4263-b006-295521ba6100"
+     ],
+     "TrackName": "Punish Me With Kisses",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 220826,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "88947037-5a54-33d4-9ccd-4f25bebecc65",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "95514150-a58b-4ef1-b997-3301cc7177f4",
+     "OldRecordingIds": [
+      "d1272f87-f836-48ad-825a-4b0f801e0efc",
+      "16846ef8-3547-45ec-940d-b9510f3fd2f2"
+     ],
+     "TrackName": "This Green City",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 274773,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "31411b87-7d76-3653-9664-3b2545e19d1b",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "77fe098e-8089-48a6-b418-828e9399cad5",
+     "OldRecordingIds": [
+      "97aee95d-bfe0-4134-956b-ef92c51a0c61",
+      "d4401dce-149b-424e-8362-c03f20025960"
+     ],
+     "TrackName": "Orgy",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 199533,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "56d72c50-5355-3776-904a-43342668f094",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "fe20b804-b631-49f3-964a-c6c510ba8501",
+     "OldRecordingIds": [
+      "0a318e44-40ea-4186-85b2-6a9e4ee4e66e",
+      "ec4bbcb5-1d7e-4a61-8a84-794c548f6a8a"
+     ],
+     "TrackName": "Perfect Murder",
+     "TrackNumber": "9",
+     "TrackPosition": 9,
+     "DurationMs": 268093,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "be5697d8-071c-3091-ba7f-edf9d37cc18b",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "24e7731d-34e5-435a-9a29-711130519393",
+     "OldRecordingIds": [
+      "692d4980-6c49-45e0-8a01-54ad8bde5086",
+      "0b9ab003-79fa-41ff-afd8-4b493e6fccc3"
+     ],
+     "TrackName": "Relax",
+     "TrackNumber": "10",
+     "TrackPosition": 10,
+     "DurationMs": 363600,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "340a3c23-50b4-34eb-9a5f-0f5f760586ed",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "e98d826e-2bcb-42ab-9797-e2b7f495d8e6",
+     "OldRecordingIds": [],
+     "TrackName": "Mouth to Mouth",
+     "TrackNumber": "11",
+     "TrackPosition": 11,
+     "DurationMs": 335973,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "1dd7ee14-55d5-35ce-91bc-ac371d6cc826",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "af557332-20d7-4c69-a8f0-4af59a59117d",
+     "OldRecordingIds": [],
+     "TrackName": "The Tightrope",
+     "TrackNumber": "12",
+     "TrackPosition": 12,
+     "DurationMs": 192600,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "1508170e-086e-3f38-bdae-df635c49d4d5",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "04882b39-c3fa-4c9e-8d55-04447535b5b5",
+     "OldRecordingIds": [],
+     "TrackName": "Like an Animal (Club? What Club)",
+     "TrackNumber": "13",
+     "TrackPosition": 13,
+     "DurationMs": 395333,
+     "MediumNumber": 1
+    }
+   ]
+  },
+  {
+   "Id": "06981351-86dc-44ad-9781-57e060653528",
+   "OldIds": [
+    "bd4b4943-3005-4869-ade6-82fe274762b4"
+   ],
+   "Title": "Blue Sunshine",
+   "Status": "Official",
+   "Disambiguation": "Deluxe Edition",
+   "Country": [
+    "United Kingdom"
+   ],
+   "Label": [
+    "Polydor"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "CD"
+    },
+    {
+     "Position": 2,
+     "Name": "Rarities 1983",
+     "Format": "CD"
+    }
+   ],
+   "ReleaseDate": "2006-08-14",
+   "TrackCount": 31,
+   "Tracks": [
+    {
+     "Id": "7f8ece82-2f34-3cc5-84e9-0fdef3272825",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "b28c5721-327e-47a1-834a-e6435c323585",
+     "OldRecordingIds": [
+      "2dca9eae-4d21-42e3-b039-8c9f766ac70f",
+      "bbbd20d2-bb0a-421a-9eaf-c4c4d04b3a54",
+      "94b7a5be-77d8-4ff4-be40-b11e1c9d51a5",
+      "ce8297df-a563-410a-baf4-c6dfaa7d61bd"
+     ],
+     "TrackName": "Like an Animal",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 284800,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "6bd83d9a-f40c-3110-bfff-042942c6e198",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "91dd30f0-8565-47ad-81d7-1465c10d26fa",
+     "OldRecordingIds": [
+      "99cf5994-7c08-4ef3-a861-8c3439f7a51d",
+      "8ee2c80a-f647-45af-b4f8-c8475fbf1dd3"
+     ],
+     "TrackName": "Looking Glass Girl",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 296440,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "9e0bab21-3eb9-31c0-b08c-c50924022d3f",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "949cdd25-00dd-4d3c-8d40-9513bb4a0d50",
+     "OldRecordingIds": [
+      "8e8ba071-90e7-40c6-8845-c5f33f5cc4e2",
+      "9aa9a1fa-bf29-47b6-8010-71b048729eee"
+     ],
+     "TrackName": "Sex-Eye-Make-Up",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 262960,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "20b3087a-4af4-30c2-9d07-bf611af11764",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "5d91d9ff-43cd-4b0a-96e5-0062efbd692e",
+     "OldRecordingIds": [
+      "2be6c296-1e26-47d5-835f-86be58ebb8e1",
+      "e929f65d-f65f-4530-bd1e-a3856b4d1596"
+     ],
+     "TrackName": "Mr. Alphabet Says",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 230200,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "26395968-2420-3084-8d30-fd128f783904",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "63c12126-af5c-4824-ac98-3716706aa109",
+     "OldRecordingIds": [
+      "8600fe2a-4f0c-4980-aa2f-c4bb279ffbcb",
+      "396aa0b9-eea6-4d1f-bb6c-61aa9f2b21d9"
+     ],
+     "TrackName": "A Blues in Drag",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 192440,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "2d96912e-467e-37ff-aaa4-d55408059c17",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "2823b3d0-b2f0-4942-b170-46ca4664fcaa",
+     "OldRecordingIds": [
+      "dd688d24-d037-4a57-8a0e-1d01d742631f",
+      "49db40d7-4c53-4263-b006-295521ba6100"
+     ],
+     "TrackName": "Punish Me With Kisses",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 220800,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "47daff1c-34b9-3c19-957a-280c697a7dbe",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "95514150-a58b-4ef1-b997-3301cc7177f4",
+     "OldRecordingIds": [
+      "d1272f87-f836-48ad-825a-4b0f801e0efc",
+      "16846ef8-3547-45ec-940d-b9510f3fd2f2"
+     ],
+     "TrackName": "This Green City",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 274693,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "2e8cbc45-847f-3a04-9ee6-dc4a6e46f96c",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "77fe098e-8089-48a6-b418-828e9399cad5",
+     "OldRecordingIds": [
+      "97aee95d-bfe0-4134-956b-ef92c51a0c61",
+      "d4401dce-149b-424e-8362-c03f20025960"
+     ],
+     "TrackName": "Orgy",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 199480,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "a2d51204-5aa5-39a4-8164-3233229c83bb",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "fe20b804-b631-49f3-964a-c6c510ba8501",
+     "OldRecordingIds": [
+      "0a318e44-40ea-4186-85b2-6a9e4ee4e66e",
+      "ec4bbcb5-1d7e-4a61-8a84-794c548f6a8a"
+     ],
+     "TrackName": "Perfect Murder",
+     "TrackNumber": "9",
+     "TrackPosition": 9,
+     "DurationMs": 267666,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "457addbd-cf79-34bb-9a71-652a93f4e128",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "24e7731d-34e5-435a-9a29-711130519393",
+     "OldRecordingIds": [
+      "692d4980-6c49-45e0-8a01-54ad8bde5086",
+      "0b9ab003-79fa-41ff-afd8-4b493e6fccc3"
+     ],
+     "TrackName": "Relax",
+     "TrackNumber": "10",
+     "TrackPosition": 10,
+     "DurationMs": 373400,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "cb4d520a-f3ae-3c44-b6d5-6b62cfecc130",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "71e9a2c9-78a3-4234-88ae-28acb3437682",
+     "OldRecordingIds": [],
+     "TrackName": "The Man From Nowhere (original instrumental mix)",
+     "TrackNumber": "11",
+     "TrackPosition": 11,
+     "DurationMs": 106720,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "4a2ff5b2-473d-3cf3-90f6-23e389930fc4",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "f45f59ba-abef-4fec-920b-33d9b1571350",
+     "OldRecordingIds": [],
+     "TrackName": "Mouth to Mouth (Landray vocal mix)",
+     "TrackNumber": "12",
+     "TrackPosition": 12,
+     "DurationMs": 340320,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "f557d13d-a8e9-37d2-a640-b12c28059556",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "cfe4af41-c4e2-4fe0-8db3-56345ffbd718",
+     "OldRecordingIds": [
+      "25aecfa7-36d4-4b23-84f8-c2a0af970608"
+     ],
+     "TrackName": "Punish Me With Kisses (Mike Hedges mix)",
+     "TrackNumber": "13",
+     "TrackPosition": 13,
+     "DurationMs": 210160,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "feb73151-c858-3451-9145-9367611b3e5c",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "fb447df9-d7b9-430a-863b-3191f2e55a90",
+     "OldRecordingIds": [],
+     "TrackName": "The Tightrope (original instrumental mix)",
+     "TrackNumber": "14",
+     "TrackPosition": 14,
+     "DurationMs": 202160,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "6089db6e-5b46-34fb-a62f-1d212b0f261d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "a7da058a-81d1-4dff-9739-b0ccae38226e",
+     "OldRecordingIds": [],
+     "TrackName": "Like an Animal (12″ Club What Club? mix)",
+     "TrackNumber": "15",
+     "TrackPosition": 15,
+     "DurationMs": 338960,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "420ea3c8-18f8-38ce-ac3c-7fb9dea0b92d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "8e29ea81-fe5d-44d6-a903-37ef16d36f6f",
+     "OldRecordingIds": [],
+     "TrackName": "Like an Animal (RS vocal demo)",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 278453,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "4488170b-a8ad-3bcd-bb21-9d695afdf59b",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "a682904f-3db6-4c09-8b6b-7b2567d992ad",
+     "OldRecordingIds": [],
+     "TrackName": "Looking Glass Girl (RS vocal demo)",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 268546,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "147d5e19-e1e8-3764-bcbe-4e374626a1ee",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "a4a9ae1f-c4f7-4c16-9370-0a4705bc3dfa",
+     "OldRecordingIds": [],
+     "TrackName": "Sex-Eye-Make-Up (RS vocal demo)",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 267000,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "88025131-f604-35d5-bd61-1538db741d1c",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "5dc70e14-512c-4c63-a928-5877ccb0c9ff",
+     "OldRecordingIds": [],
+     "TrackName": "Mr. Alphabet Says (Alt. RS vocal demo)",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 246160,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "bbdf0e8e-b729-315c-8e81-44edc0b42185",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "1e01d22a-b1b5-4327-a745-3beee5fb2f22",
+     "OldRecordingIds": [],
+     "TrackName": "A Blues in Drag (Alt. RS vocal demo)",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 191680,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "4225be20-94a7-3754-a26a-f67d4a411370",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "3d9609b2-3887-45ce-9942-421b46dc0779",
+     "OldRecordingIds": [],
+     "TrackName": "Punish Me With Kisses (RS vocal demo)",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 210640,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "4d2c7f43-65a4-3eff-afa5-216428ad86c6",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "936489bd-998e-4ed2-8e35-ec3916ee7fdf",
+     "OldRecordingIds": [],
+     "TrackName": "This Green City (RS vocal demo)",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 271960,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "a8371184-26dd-3930-8090-9d725a51ebb0",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "6caa4deb-2ced-4aa4-a0d3-0e113a96fb59",
+     "OldRecordingIds": [],
+     "TrackName": "Orgy (RS vocal demo)",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 221120,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "6b9eff60-2459-3dee-89b5-c0f76e6e5aa2",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "a596d9d5-158f-4d44-8e08-c6877332c90e",
+     "OldRecordingIds": [],
+     "TrackName": "Perfect Murder (RS vocal demo)",
+     "TrackNumber": "9",
+     "TrackPosition": 9,
+     "DurationMs": 244560,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "34a7c937-48c6-3806-b613-f125a7cf4ebb",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "8bf4e870-3095-4b68-a5c9-34e7ec43b938",
+     "OldRecordingIds": [],
+     "TrackName": "Relax (Alt. RS vocal demo)",
+     "TrackNumber": "10",
+     "TrackPosition": 10,
+     "DurationMs": 375920,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "6ac5baf3-2b12-38bf-8769-95a1862b3407",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "d1af85d4-ecb4-4e6f-b594-42cdda7119ad",
+     "OldRecordingIds": [],
+     "TrackName": "The Man From Nowhere (Alt. instrumental mix)",
+     "TrackNumber": "11",
+     "TrackPosition": 11,
+     "DurationMs": 107600,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "988663ad-0db1-3ab0-9ca3-8a37dabe72bd",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "77fb0dde-7bbb-4488-bf10-788dc77d3684",
+     "OldRecordingIds": [],
+     "TrackName": "Mouth to Mouth (RS vocal demo)",
+     "TrackNumber": "12",
+     "TrackPosition": 12,
+     "DurationMs": 366586,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "039fa499-f3f5-3224-a673-df4a1fb471c9",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "329be0cc-4ecc-43e6-8e57-5b47f9907307",
+     "OldRecordingIds": [],
+     "TrackName": "Opened the Box (A Waltz) (RS vocal demo)",
+     "TrackNumber": "13",
+     "TrackPosition": 13,
+     "DurationMs": 89413,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "24a59cea-fc22-34d9-bbb4-19ec392fc256",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "759d70f4-3192-4f65-bf3a-17000d7a0b99",
+     "OldRecordingIds": [],
+     "TrackName": "The Tightrope (Almost Time) (RS vocal demo)",
+     "TrackNumber": "14",
+     "TrackPosition": 14,
+     "DurationMs": 194600,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "3b74f6c5-269c-3c7f-8d39-da593fc7b19d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "3a40d5dc-881a-4aa4-9ed8-2c8c352e6213",
+     "OldRecordingIds": [],
+     "TrackName": "And All Around Us the Mermaids Sang (aka Torment) (RS vocal demo)",
+     "TrackNumber": "15",
+     "TrackPosition": 15,
+     "DurationMs": 206760,
+     "MediumNumber": 2
+    },
+    {
+     "Id": "80aa0fd5-1316-3cfb-9d48-18b3c0f66628",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "2ec7dd7c-15d7-410f-be45-093d74861f0c",
+     "OldRecordingIds": [],
+     "TrackName": "Holiday 80 (original instrumental mix)",
+     "TrackNumber": "16",
+     "TrackPosition": 16,
+     "DurationMs": 105360,
+     "MediumNumber": 2
+    }
+   ]
+  },
+  {
+   "Id": "676df57f-0188-44c4-8c84-15919a9433f2",
+   "OldIds": [],
+   "Title": "Blue Sunshine",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [],
+   "Label": [
+    "Rhino",
+    "Wonderland"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "CD"
+    }
+   ],
+   "ReleaseDate": "2006-01-01",
+   "TrackCount": 15,
+   "Tracks": [
+    {
+     "Id": "2c864e25-9ca2-4ab5-8a1f-57d3d3291f62",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "b28c5721-327e-47a1-834a-e6435c323585",
+     "OldRecordingIds": [
+      "2dca9eae-4d21-42e3-b039-8c9f766ac70f",
+      "bbbd20d2-bb0a-421a-9eaf-c4c4d04b3a54",
+      "94b7a5be-77d8-4ff4-be40-b11e1c9d51a5",
+      "ce8297df-a563-410a-baf4-c6dfaa7d61bd"
+     ],
+     "TrackName": "Like an Animal",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 284800,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "2149aadc-bb9e-4ffe-8a70-3f4cf0bf148d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "06416a5d-fbf0-4830-a428-19ea59b61931",
+     "OldRecordingIds": [],
+     "TrackName": "Looking Glass Girl",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 296440,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "bc338ea8-dcbc-4964-93e6-aaeaed01894f",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "2adcd88d-b793-438f-9842-301eb75ceb69",
+     "OldRecordingIds": [],
+     "TrackName": "Sex‐Eye‐Make‐Up",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 262960,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "c9062ffd-9bf5-4f2f-944e-ceaa926bb45d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "5d91d9ff-43cd-4b0a-96e5-0062efbd692e",
+     "OldRecordingIds": [
+      "2be6c296-1e26-47d5-835f-86be58ebb8e1",
+      "e929f65d-f65f-4530-bd1e-a3856b4d1596"
+     ],
+     "TrackName": "Mr. Alphabet Says",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 230200,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "2b5c26d9-0664-40f2-b621-499d2d07a0d5",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "63c12126-af5c-4824-ac98-3716706aa109",
+     "OldRecordingIds": [
+      "8600fe2a-4f0c-4980-aa2f-c4bb279ffbcb",
+      "396aa0b9-eea6-4d1f-bb6c-61aa9f2b21d9"
+     ],
+     "TrackName": "A Blues in Drag",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 192440,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "48e99f8f-d17e-4427-a186-20dea2af859d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "2823b3d0-b2f0-4942-b170-46ca4664fcaa",
+     "OldRecordingIds": [
+      "dd688d24-d037-4a57-8a0e-1d01d742631f",
+      "49db40d7-4c53-4263-b006-295521ba6100"
+     ],
+     "TrackName": "Punish Me With Kisses",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 220800,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "ff893e5e-6dff-49e7-b565-26db6e48a85c",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "95514150-a58b-4ef1-b997-3301cc7177f4",
+     "OldRecordingIds": [
+      "d1272f87-f836-48ad-825a-4b0f801e0efc",
+      "16846ef8-3547-45ec-940d-b9510f3fd2f2"
+     ],
+     "TrackName": "This Green City",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 274693,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "595965e9-ef05-4e7c-8083-8eab78d992dc",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "77fe098e-8089-48a6-b418-828e9399cad5",
+     "OldRecordingIds": [
+      "97aee95d-bfe0-4134-956b-ef92c51a0c61",
+      "d4401dce-149b-424e-8362-c03f20025960"
+     ],
+     "TrackName": "Orgy",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 199480,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "4fe029e6-5054-49dc-aaf5-d60588f3e283",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "fe20b804-b631-49f3-964a-c6c510ba8501",
+     "OldRecordingIds": [
+      "0a318e44-40ea-4186-85b2-6a9e4ee4e66e",
+      "ec4bbcb5-1d7e-4a61-8a84-794c548f6a8a"
+     ],
+     "TrackName": "Perfect Murder",
+     "TrackNumber": "9",
+     "TrackPosition": 9,
+     "DurationMs": 267666,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "2afae277-8592-48f9-bccb-c47d392c7520",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "24e7731d-34e5-435a-9a29-711130519393",
+     "OldRecordingIds": [
+      "692d4980-6c49-45e0-8a01-54ad8bde5086",
+      "0b9ab003-79fa-41ff-afd8-4b493e6fccc3"
+     ],
+     "TrackName": "Relax",
+     "TrackNumber": "10",
+     "TrackPosition": 10,
+     "DurationMs": 373400,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "4cf9fbb2-159a-48e1-9ef8-126e427dad72",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "71e9a2c9-78a3-4234-88ae-28acb3437682",
+     "OldRecordingIds": [],
+     "TrackName": "The Man From Nowhere",
+     "TrackNumber": "11",
+     "TrackPosition": 11,
+     "DurationMs": 106720,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "6c6c8987-614c-4ffc-9d31-8af095aee25d",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "680f1c59-c7b5-4cf5-84e9-76fcbd974388",
+     "OldRecordingIds": [],
+     "TrackName": "Mouth to Mouth",
+     "TrackNumber": "12",
+     "TrackPosition": 12,
+     "DurationMs": 340320,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "01b98154-aa18-447b-b463-5d10a47d42d8",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "cfe4af41-c4e2-4fe0-8db3-56345ffbd718",
+     "OldRecordingIds": [
+      "25aecfa7-36d4-4b23-84f8-c2a0af970608"
+     ],
+     "TrackName": "Punish Me With Kisses (Mike Hedges mix)",
+     "TrackNumber": "13",
+     "TrackPosition": 13,
+     "DurationMs": 210160,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "16ee2f15-da87-41aa-b8c2-46e7dbe0d5e6",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "fb447df9-d7b9-430a-863b-3191f2e55a90",
+     "OldRecordingIds": [],
+     "TrackName": "The Tightrope",
+     "TrackNumber": "14",
+     "TrackPosition": 14,
+     "DurationMs": 202160,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "4f5cb733-81db-49c0-a5ae-731262b1cf51",
+     "OldIds": [],
+     "ArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+     "RecordingId": "a7da058a-81d1-4dff-9739-b0ccae38226e",
+     "OldRecordingIds": [],
+     "TrackName": "Like an Animal (12″ Club? What Club? mix)",
+     "TrackNumber": "15",
+     "TrackPosition": 15,
+     "DurationMs": 338960,
+     "MediumNumber": 1
+    }
+   ]
+  }
+ ],
+ "overview": null,
+ "artists": [
+  {
+   "artistaliases": [],
+   "artistname": "The Glove",
+   "disambiguation": "",
+   "genres": [
+    "New Wave",
+    "Rock",
+    "Synth-Pop",
+    "Electronic"
+   ],
+   "id": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+   "images": [],
+   "links": [
+    {
+     "target": "https://en.wikipedia.org/wiki/The_Glove",
+     "type": "wikipedia"
+    },
+    {
+     "target": "https://myspace.com/thegl0ve",
+     "type": "myspace"
+    },
+    {
+     "target": "https://www.discogs.com/artist/136501",
+     "type": "discogs"
+    },
+    {
+     "target": "http://www.theglove.de/",
+     "type": "theglove"
+    },
+    {
+     "target": "https://www.wikidata.org/wiki/Q182815",
+     "type": "wikidata"
+    },
+    {
+     "target": "https://rateyourmusic.com/artist/the_glove",
+     "type": "rateyourmusic"
+    }
+   ],
+   "oldids": [],
+   "overview": null,
+   "rating": {
+    "Count": 3,
+    "Value": 9.3
+   },
+   "sortname": "Glove, The",
+   "status": "ended",
+   "type": "Group"
+  }
+ ],
+ "releasestatuses": [
+  "Official",
+  "Promotion"
+ ]
+}

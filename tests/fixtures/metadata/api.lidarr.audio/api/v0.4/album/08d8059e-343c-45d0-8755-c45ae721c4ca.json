@@ -1,0 +1,438 @@
+{
+ "id": "08d8059e-343c-45d0-8755-c45ae721c4ca",
+ "oldids": [],
+ "disambiguation": "",
+ "title": "Om: The Sound of Hinduism",
+ "aliases": [],
+ "type": "Album",
+ "secondarytypes": [],
+ "releasedate": "1967-01-01",
+ "artistid": "26e149d7-98bb-4d47-aa14-2030b1824376",
+ "rating": {
+  "Count": 0,
+  "Value": null
+ },
+ "links": [
+  {
+   "target": "https://www.discogs.com/master/495252",
+   "type": "discogs"
+  },
+  {
+   "target": "https://www.allmusic.com/album/mw0000173757",
+   "type": "allmusic"
+  },
+  {
+   "target": "https://rateyourmusic.com/release/album/alan_watts/om__the_sound_of_hinduism/",
+   "type": "rateyourmusic"
+  }
+ ],
+ "genres": [
+  "New Age",
+  "Non-Music",
+  "Spoken Word",
+  "Indian Classical"
+ ],
+ "images": [
+  {
+   "CoverType": "Cover",
+   "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/0143cead-ca8b-459c-8102-b7d2ccc58522/12261260395-1200.jpg",
+   "remoteUrl": "https://coverartarchive.org/release/0143cead-ca8b-459c-8102-b7d2ccc58522/12261260395-1200.jpg"
+  },
+  {
+   "CoverType": "Disc",
+   "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/0143cead-ca8b-459c-8102-b7d2ccc58522/12261263700-1200.jpg",
+   "remoteUrl": "https://coverartarchive.org/release/0143cead-ca8b-459c-8102-b7d2ccc58522/12261263700-1200.jpg"
+  }
+ ],
+ "Releases": [
+  {
+   "Id": "73209c9e-da0a-44c9-92bb-882888cb0535",
+   "OldIds": [],
+   "Title": "Om: The Sound of Hinduism",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "United States"
+   ],
+   "Label": [
+    "Infinite Zero"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "CD"
+    }
+   ],
+   "ReleaseDate": "1995-01-01",
+   "TrackCount": 3,
+   "Tracks": [
+    {
+     "Id": "5fdbe508-bb40-4bd1-a759-8ac1c2c05b51",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "55a6652b-69f6-4882-ab26-2744d5e94593",
+     "OldRecordingIds": [],
+     "TrackName": "Om",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": null,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "0bf9c678-569d-4ee6-aa43-5c36fa7c86ba",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "aa64a1dd-acf1-42d2-850d-6ebe253c86db",
+     "OldRecordingIds": [],
+     "TrackName": "Tambouras for Meditation",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": null,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "8811b48a-5e1e-46a1-96a6-68a5830b1af4",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "b2544413-3884-46c0-a5ad-6b1f63700e27",
+     "OldRecordingIds": [],
+     "TrackName": "Readings From Hindu Scriptures",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": null,
+     "MediumNumber": 1
+    }
+   ]
+  },
+  {
+   "Id": "89054d83-3de3-424f-9826-676acfa1df19",
+   "OldIds": [],
+   "Title": "Om: The Sound of Hinduism",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "United States"
+   ],
+   "Label": [
+    "Collectors’ Choice Music"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "CD"
+    }
+   ],
+   "ReleaseDate": "2003-01-01",
+   "TrackCount": 3,
+   "Tracks": [
+    {
+     "Id": "9686f4db-6629-460d-b36b-771864fbb6a5",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "55a6652b-69f6-4882-ab26-2744d5e94593",
+     "OldRecordingIds": [],
+     "TrackName": "Om",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 753000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "968c4f3a-0bfa-4b68-ab96-8fb260f3341d",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "aa64a1dd-acf1-42d2-850d-6ebe253c86db",
+     "OldRecordingIds": [],
+     "TrackName": "Tambouras for Meditation",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 655000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "42c9a6e1-7f05-4760-a0d8-a3554bd21942",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "b2544413-3884-46c0-a5ad-6b1f63700e27",
+     "OldRecordingIds": [],
+     "TrackName": "Readings From Hindu Scriptures",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 939000,
+     "MediumNumber": 1
+    }
+   ]
+  },
+  {
+   "Id": "0143cead-ca8b-459c-8102-b7d2ccc58522",
+   "OldIds": [],
+   "Title": "Om: The Sound of Hinduism",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "United States"
+   ],
+   "Label": [
+    "Warner Bros. Records"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "12\" Vinyl"
+    }
+   ],
+   "ReleaseDate": "1967-01-01",
+   "TrackCount": 3,
+   "Tracks": [
+    {
+     "Id": "9de9de06-9ae2-3822-875e-4ebecd5ca993",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "55a6652b-69f6-4882-ab26-2744d5e94593",
+     "OldRecordingIds": [],
+     "TrackName": "Om",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 753000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "1a5aa3cf-5463-313f-8316-aab1c3eab267",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "aa64a1dd-acf1-42d2-850d-6ebe253c86db",
+     "OldRecordingIds": [],
+     "TrackName": "Tambouras for Meditation",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 655000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "99e33910-af15-37ca-8806-82ff81cfd20e",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "b2544413-3884-46c0-a5ad-6b1f63700e27",
+     "OldRecordingIds": [],
+     "TrackName": "Readings From Hindu Scriptures",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 939000,
+     "MediumNumber": 1
+    }
+   ]
+  }
+ ],
+ "overview": null,
+ "artists": [
+  {
+   "artistaliases": [],
+   "artistname": "Alan Watts",
+   "disambiguation": "",
+   "genres": [],
+   "id": "26e149d7-98bb-4d47-aa14-2030b1824376",
+   "images": [],
+   "links": [
+    {
+     "target": "https://www.discogs.com/artist/239965",
+     "type": "discogs"
+    },
+    {
+     "target": "http://viaf.org/viaf/2478279",
+     "type": "viaf"
+    },
+    {
+     "target": "https://www.wikidata.org/wiki/Q354867",
+     "type": "wikidata"
+    },
+    {
+     "target": "https://d-nb.info/gnd/118629506",
+     "type": "d-nb"
+    },
+    {
+     "target": "https://nla.gov.au/anbd.aut-an36526726",
+     "type": "gov"
+    },
+    {
+     "target": "https://www.amazon.co.uk/-/e/B000AP7NRS",
+     "type": "amazon"
+    },
+    {
+     "target": "https://www.amazon.co.uk/-/e/B000AP7NRS",
+     "type": "amazon"
+    },
+    {
+     "target": "https://www.last.fm/music/Alan+Watts",
+     "type": "last"
+    },
+    {
+     "target": "https://rateyourmusic.com/artist/alan-watts",
+     "type": "rateyourmusic"
+    },
+    {
+     "target": "https://www.whosampled.com/Alan-Watts/",
+     "type": "whosampled"
+    },
+    {
+     "target": "https://www.musik-sammler.de/artist/alan-watts/",
+     "type": "musik-sammler"
+    },
+    {
+     "target": "https://www.bbc.co.uk/music/artists/26e149d7-98bb-4d47-aa14-2030b1824376",
+     "type": "bbc"
+    },
+    {
+     "target": "https://www.allmusic.com/artist/mn0000511069",
+     "type": "allmusic"
+    },
+    {
+     "target": "https://open.spotify.com/artist/2CCcoAwiAwpIs1hcsqkk3b",
+     "type": "spotify"
+    },
+    {
+     "target": "https://books.apple.com/us/author/id2021996",
+     "type": "apple"
+    },
+    {
+     "target": "https://www.deezer.com/artist/1300870",
+     "type": "deezer"
+    },
+    {
+     "target": "https://alanwatts.org/",
+     "type": "alanwatts"
+    },
+    {
+     "target": "https://tidal.com/artist/4125033",
+     "type": "tidal"
+    },
+    {
+     "target": "https://www.songkick.com/artists/109591",
+     "type": "songkick"
+    },
+    {
+     "target": "https://www.beatport.com/artist/alan-watts/641927",
+     "type": "beatport"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1026377000",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1015690554",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1562868377",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1279524148",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1151282249",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1015691582",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1264835656",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/2021996",
+     "type": "apple"
+    },
+    {
+     "target": "https://www.worldcat.org/identities/lccn-n80002299/",
+     "type": "worldcat"
+    },
+    {
+     "target": "https://ci.nii.ac.jp/author/DA00168337",
+     "type": "ac"
+    },
+    {
+     "target": "https://id.ndl.go.jp/auth/ndlna/00460314",
+     "type": "go"
+    },
+    {
+     "target": "http://id.loc.gov/authorities/names/n80002299",
+     "type": "loc"
+    },
+    {
+     "target": "https://www.bandsintown.com/a/166315",
+     "type": "bandsintown"
+    },
+    {
+     "target": "https://www.45cat.com/vinyl/artist/alan-watts",
+     "type": "45cat"
+    },
+    {
+     "target": "https://www.discogs.com/artist/3192839",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.discogs.com/artist/5157184",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.discogs.com/artist/5286949",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.discogs.com/artist/7822951",
+     "type": "discogs"
+    },
+    {
+     "target": "https://openlibrary.org/authors/OL422625A",
+     "type": "openlibrary"
+    },
+    {
+     "target": "https://alanwatts.com/",
+     "type": "alanwatts"
+    },
+    {
+     "target": "https://www.facebook.com/AlanWattsAuthor",
+     "type": "facebook"
+    },
+    {
+     "target": "https://id.oclc.org/worldcat/entity/E39PBJxmCRfqXmMdpvGqW7QQbd",
+     "type": "oclc"
+    },
+    {
+     "target": "https://catalogue.bnf.fr/ark:/12148/cb11928938c",
+     "type": "bnf"
+    },
+    {
+     "target": "https://www.imdb.com/name/nm3687362/",
+     "type": "imdb"
+    },
+    {
+     "target": "http://snaccooperative.org/ark:/99166/w670960w",
+     "type": "snaccooperative"
+    },
+    {
+     "target": "https://upload.wikimedia.org/wikipedia/en/9/97/Alan_Watts.png",
+     "type": "wikimedia"
+    }
+   ],
+   "oldids": [],
+   "overview": null,
+   "rating": {
+    "Count": 0,
+    "Value": null
+   },
+   "sortname": "Watts, Alan",
+   "status": "ended",
+   "type": "Person"
+  }
+ ],
+ "releasestatuses": [
+  "Official"
+ ]
+}

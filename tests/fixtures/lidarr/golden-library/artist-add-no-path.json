@@ -1,0 +1,33 @@
+{
+  "body": [
+    {
+      "errorCode": "PathValidator",
+      "errorMessage": "Invalid Path: '{path}'",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Path",
+        "propertyValue": null
+      },
+      "propertyName": "Path",
+      "severity": "error"
+    },
+    {
+      "errorCode": "PathValidator",
+      "errorMessage": "Invalid Path: '{path}'",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Root Folder Path",
+        "propertyValue": null
+      },
+      "propertyName": "RootFolderPath",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T08:09:43Z",
+  "request": {
+    "body": "bodies/artist-add-no-path.json",
+    "method": "POST",
+    "path": "/api/v1/artist"
+  },
+  "status": 400
+}

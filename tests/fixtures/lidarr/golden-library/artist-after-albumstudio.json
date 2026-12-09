@@ -1,0 +1,149 @@
+{
+  "body": {
+    "added": "2026-03-07T15:43:00Z",
+    "artistName": "Wet Leg",
+    "artistType": "Group",
+    "cleanName": "wetleg",
+    "disambiguation": "UK indie rock band",
+    "discogsId": 0,
+    "ended": false,
+    "foreignArtistId": "90744b3e-363a-458e-8da1-e3e392a489c4",
+    "genres": [
+      "Indie Rock",
+      "Indie Pop",
+      "Post-Punk Revival",
+      "Post-Punk",
+      "Rock"
+    ],
+    "id": 92,
+    "images": [],
+    "lastAlbum": null,
+    "links": [
+      {
+        "name": "spotify",
+        "url": "https://open.spotify.com/artist/2TwOrUcYnAlIiKmVQkkoSZ"
+      },
+      {
+        "name": "deezer",
+        "url": "https://www.deezer.com/artist/134334152"
+      },
+      {
+        "name": "apple",
+        "url": "https://itunes.apple.com/gb/artist/id1569685293"
+      },
+      {
+        "name": "wetlegband",
+        "url": "https://wetlegband.com/"
+      },
+      {
+        "name": "youtube",
+        "url": "https://www.youtube.com/channel/UCIuyI9I_DlDwxykE7Kt7h2g"
+      },
+      {
+        "name": "instagram",
+        "url": "https://www.instagram.com/wetlegband/"
+      },
+      {
+        "name": "twitter",
+        "url": "https://twitter.com/wetlegband"
+      },
+      {
+        "name": "facebook",
+        "url": "https://www.facebook.com/wetlegit"
+      },
+      {
+        "name": "last",
+        "url": "https://www.last.fm/music/Wet+Leg"
+      },
+      {
+        "name": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q107475751"
+      },
+      {
+        "name": "genius",
+        "url": "https://genius.com/artists/Wet-leg"
+      },
+      {
+        "name": "tiktok",
+        "url": "https://www.tiktok.com/@wetlegband"
+      },
+      {
+        "name": "discogs",
+        "url": "https://www.discogs.com/artist/9611545"
+      },
+      {
+        "name": "bandcamp",
+        "url": "https://wetleg.bandcamp.com/"
+      },
+      {
+        "name": "songkick",
+        "url": "https://www.songkick.com/artists/10152204"
+      },
+      {
+        "name": "allmusic",
+        "url": "https://www.allmusic.com/artist/mn0004130712"
+      },
+      {
+        "name": "rateyourmusic",
+        "url": "https://rateyourmusic.com/artist/wet-leg"
+      },
+      {
+        "name": "apple",
+        "url": "https://music.apple.com/gb/artist/1569685293"
+      },
+      {
+        "name": "musik-sammler",
+        "url": "https://www.musik-sammler.de/artist/wet-leg/"
+      },
+      {
+        "name": "tidal",
+        "url": "https://tidal.com/artist/25399116"
+      },
+      {
+        "name": "whosampled",
+        "url": "https://www.whosampled.com/Wet-Leg/"
+      },
+      {
+        "name": "youtube",
+        "url": "https://music.youtube.com/channel/UCg0BnE20idPqC9GxPqrlPfQ"
+      },
+      {
+        "name": "qobuz",
+        "url": "https://play.qobuz.com/artist/9588540"
+      },
+      {
+        "name": "soundcloud",
+        "url": "https://soundcloud.com/wetleg"
+      }
+    ],
+    "metadataProfileId": 1,
+    "monitorNewItems": "all",
+    "monitored": false,
+    "nextAlbum": null,
+    "path": "/music/Wet Leg",
+    "qualityProfileId": 2,
+    "ratings": {
+      "value": 8.7,
+      "votes": 3
+    },
+    "rootFolderPath": "/music",
+    "sortName": "wet leg",
+    "statistics": {
+      "albumCount": 2,
+      "percentOfTracks": 100,
+      "sizeOnDisk": 560587299,
+      "totalTrackCount": 24,
+      "trackCount": 24,
+      "trackFileCount": 24
+    },
+    "status": "continuing",
+    "tadbId": 0,
+    "tags": []
+  },
+  "recordedAt": "2026-12-09T08:10:37Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/artist/92"
+  },
+  "status": 200
+}

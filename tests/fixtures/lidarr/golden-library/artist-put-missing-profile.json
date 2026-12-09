@@ -1,0 +1,23 @@
+{
+  "body": [
+    {
+      "attemptedValue": 99,
+      "errorCode": "QualityProfileExistsValidator",
+      "errorMessage": "Quality Profile does not exist",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Quality Profile Id",
+        "propertyValue": 99
+      },
+      "propertyName": "QualityProfileId",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T08:10:29Z",
+  "request": {
+    "body": "bodies/artist-put-missing-profile.json",
+    "method": "PUT",
+    "path": "/api/v1/artist/82"
+  },
+  "status": 400
+}

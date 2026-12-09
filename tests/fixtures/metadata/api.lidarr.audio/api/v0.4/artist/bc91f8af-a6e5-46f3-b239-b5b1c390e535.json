@@ -1,0 +1,109 @@
+{
+ "id": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+ "artistname": "The Glove",
+ "sortname": "Glove, The",
+ "artistaliases": [],
+ "disambiguation": "",
+ "overview": "The Glove was a 1983 English musical collaboration and recording project by the Cure's Robert Smith and Siouxsie and the Banshees' Steven Severin. They released one studio album, Blue Sunshine, in 1983 as part of Severin's solo deal with Polydor. The latter came up with the band name, the album title and the blue/yellow sleeve concept, as Smith had to leave the project before completion due to prior commitments with the Cure.",
+ "links": [
+  {
+   "target": "https://en.wikipedia.org/wiki/The_Glove",
+   "type": "wikipedia"
+  },
+  {
+   "target": "https://myspace.com/thegl0ve",
+   "type": "myspace"
+  },
+  {
+   "target": "https://www.discogs.com/artist/136501",
+   "type": "discogs"
+  },
+  {
+   "target": "http://www.theglove.de/",
+   "type": "theglove"
+  },
+  {
+   "target": "https://www.wikidata.org/wiki/Q182815",
+   "type": "wikidata"
+  },
+  {
+   "target": "https://rateyourmusic.com/artist/the_glove",
+   "type": "rateyourmusic"
+  }
+ ],
+ "images": [
+  {
+   "CoverType": "Poster",
+   "Url": "https://images.lidarr.audio/cache/https://r2.theaudiodb.com/images/media/artist/thumb/utusxu1395163983.jpg",
+   "remoteUrl": "https://r2.theaudiodb.com/images/media/artist/thumb/utusxu1395163983.jpg"
+  },
+  {
+   "CoverType": "Logo",
+   "Url": "https://images.lidarr.audio/cache/https://r2.theaudiodb.com/images/media/artist/logo/iwo4681670772241.png",
+   "remoteUrl": "https://r2.theaudiodb.com/images/media/artist/logo/iwo4681670772241.png"
+  },
+  {
+   "CoverType": "Fanart",
+   "Url": "https://images.lidarr.audio/cache/https://r2.theaudiodb.com/images/media/artist/fanart/vl3sk41638623846.jpg",
+   "remoteUrl": "https://r2.theaudiodb.com/images/media/artist/fanart/vl3sk41638623846.jpg"
+  }
+ ],
+ "rating": {
+  "Count": 3,
+  "Value": 9.3
+ },
+ "status": "ended",
+ "genres": [
+  "New Wave",
+  "Rock",
+  "Synth-Pop",
+  "Electronic"
+ ],
+ "type": "Group",
+ "Albums": [
+  {
+   "Id": "8fe38e67-ae64-3c82-a6c2-8e938696cfbc",
+   "OldIds": [],
+   "Title": "Punish Me With Kisses",
+   "Type": "Single",
+   "SecondaryTypes": [],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "1983-11-15",
+   "Rating": null
+  },
+  {
+   "Id": "d1934cfb-0a49-47ea-b6c1-e1af0685b549",
+   "OldIds": [],
+   "Title": "Like an Animal",
+   "Type": "Single",
+   "SecondaryTypes": [],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "1983-08-09",
+   "Rating": null
+  },
+  {
+   "Id": "6e111039-2375-33a1-8625-f63d2b293bf0",
+   "OldIds": [
+    "aae0fc81-8061-3038-ad1b-4f145d9c2a7a",
+    "bc744c56-c099-3328-babd-f5e6a6304517",
+    "c35b42fd-d58e-3cf7-b336-54fb706c6b7e",
+    "745606a4-1c7b-494e-9ac1-068681a53210",
+    "5bb8f932-13f6-48b5-b7fc-d3d03ea4c6fd"
+   ],
+   "Title": "Blue Sunshine",
+   "Type": "Album",
+   "SecondaryTypes": [],
+   "ReleaseStatuses": [
+    "Official",
+    "Promotion"
+   ],
+   "ReleaseDate": "1983-08-23",
+   "Rating": null
+  }
+ ],
+ "oldids": []
+}

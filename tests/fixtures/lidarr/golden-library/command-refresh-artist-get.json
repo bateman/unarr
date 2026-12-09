@@ -1,0 +1,41 @@
+{
+  "body": {
+    "body": {
+      "artistIds": [
+        82
+      ],
+      "completionMessage": "Completed",
+      "isExclusive": false,
+      "isLongRunning": true,
+      "isNewArtist": false,
+      "isTypeExclusive": false,
+      "name": "RefreshArtist",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": false
+    },
+    "commandName": "Refresh Artist",
+    "duration": "00:00:00.6188141",
+    "ended": "2026-12-09T08:09:18Z",
+    "id": 522739,
+    "message": "Completed",
+    "name": "RefreshArtist",
+    "priority": "normal",
+    "queued": "2026-12-09T08:09:18Z",
+    "result": "successful",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-09T08:09:18Z",
+    "stateChangeTime": "2026-12-09T08:09:18Z",
+    "status": "completed",
+    "trigger": "manual",
+    "updateScheduledTask": false
+  },
+  "recordedAt": "2026-12-09T08:09:33Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/command/522739"
+  },
+  "status": 200
+}

@@ -1,0 +1,328 @@
+{
+  "body": {
+    "added": "2026-03-07T15:33:12Z",
+    "artistName": "Julian Plenti",
+    "artistType": "Person",
+    "cleanName": "julianplenti",
+    "disambiguation": "",
+    "discogsId": 0,
+    "ended": false,
+    "foreignArtistId": "b786b1c2-be35-497e-8d0f-089265f177da",
+    "genres": [
+      "Indie Rock"
+    ],
+    "id": 39,
+    "images": [],
+    "lastAlbum": {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "2026-03-07T15:33:12Z",
+        "artistName": "Julian Plenti",
+        "artistType": "Person",
+        "cleanName": "julianplenti",
+        "disambiguation": "",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "b786b1c2-be35-497e-8d0f-089265f177da",
+        "genres": [
+          "Indie Rock"
+        ],
+        "id": 39,
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "julianplenti",
+            "url": "http://julianplenti.com/"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/493046"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q1986211"
+          },
+          {
+            "name": "wikimedia",
+            "url": "https://commons.wikimedia.org/wiki/File:Paul_Banks_(2009).jpg"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/3632933"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/261220"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/4RlEYUI2Q5gKfDn1VwKQpK"
+          }
+        ],
+        "metadataProfileId": 1,
+        "monitorNewItems": "all",
+        "monitored": false,
+        "nextAlbum": null,
+        "overview": "Paul Julian Banks is a British-American musician, singer, songwriter, and DJ. Noted for his baritone singing voice, he is best known as the lead vocalist, rhythm guitarist, and studio bassist of the American rock band Interpol. He released a solo album called Julian Plenti is... Skyscraper in 2009 under the name Julian Plenti, though his solo material is now recorded under his real name.",
+        "path": "/music/Julian Plenti (moved)",
+        "qualityProfileId": 2,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "sortName": "julian plenti",
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 39,
+      "disambiguation": "",
+      "duration": 2246049,
+      "foreignAlbumId": "3d4a008d-6e47-45bb-aacf-926159da1003",
+      "genres": [
+        "Indie Rock",
+        "Electronic",
+        "Pop",
+        "Rock"
+      ],
+      "id": 122,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/4a78bc5a-0e8e-4b1b-aa2b-924fe33c1dd9/7843490453-1200.jpg"
+        },
+        {
+          "coverType": "disc",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/4a78bc5a-0e8e-4b1b-aa2b-924fe33c1dd9/7843828653-1200.jpg"
+        }
+      ],
+      "links": [
+        {
+          "name": "bbc",
+          "url": "https://www.bbc.co.uk/music/reviews/8n3n"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/master/172934"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q3189099"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "CD",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": true,
+      "overview": "",
+      "profileId": 0,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "releaseDate": "2009-08-03T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 122,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "",
+          "duration": 2246051,
+          "foreignReleaseId": "0dc5c78e-2fa9-4102-a73b-d396ab4ab715",
+          "format": "Digital Media",
+          "id": 1476,
+          "label": [
+            "Matador"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Julian Plenti Is... Skyscraper",
+          "trackCount": 11
+        },
+        {
+          "albumId": 122,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 2246049,
+          "foreignReleaseId": "79efd340-1a1d-4c8f-816b-b4de63140619",
+          "format": "CD",
+          "id": 1477,
+          "label": [
+            "Matador"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Promotion",
+          "title": "Julian Plenti Is... Skyscraper",
+          "trackCount": 11
+        },
+        {
+          "albumId": 122,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 2246049,
+          "foreignReleaseId": "b4eff532-ffac-410f-8999-90dff7337ad9",
+          "format": "12\" Vinyl",
+          "id": 1478,
+          "label": [
+            "Matador"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Julian Plenti Is... Skyscraper",
+          "trackCount": 11
+        },
+        {
+          "albumId": 122,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 2246049,
+          "foreignReleaseId": "4a78bc5a-0e8e-4b1b-aa2b-924fe33c1dd9",
+          "format": "CD",
+          "id": 1479,
+          "label": [
+            "Matador"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Julian Plenti Is... Skyscraper",
+          "trackCount": 11
+        },
+        {
+          "albumId": 122,
+          "country": [],
+          "disambiguation": "",
+          "duration": 2474000,
+          "foreignReleaseId": "b33aa898-cf34-4eb4-ab62-27185b79430c",
+          "format": "Digital Media",
+          "id": 14482,
+          "label": [
+            "Matador"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Julian Plenti Is... Skyscraper",
+          "trackCount": 12
+        }
+      ],
+      "secondaryTypes": [],
+      "title": "Julian Plenti Is... Skyscraper"
+    },
+    "links": [
+      {
+        "name": "julianplenti",
+        "url": "http://julianplenti.com/"
+      },
+      {
+        "name": "discogs",
+        "url": "https://www.discogs.com/artist/493046"
+      },
+      {
+        "name": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1986211"
+      },
+      {
+        "name": "wikimedia",
+        "url": "https://commons.wikimedia.org/wiki/File:Paul_Banks_(2009).jpg"
+      },
+      {
+        "name": "tidal",
+        "url": "https://tidal.com/artist/3632933"
+      },
+      {
+        "name": "deezer",
+        "url": "https://www.deezer.com/artist/261220"
+      },
+      {
+        "name": "spotify",
+        "url": "https://open.spotify.com/artist/4RlEYUI2Q5gKfDn1VwKQpK"
+      }
+    ],
+    "metadataProfileId": 1,
+    "monitorNewItems": "all",
+    "monitored": false,
+    "nextAlbum": null,
+    "overview": "Paul Julian Banks is a British-American musician, singer, songwriter, and DJ. Noted for his baritone singing voice, he is best known as the lead vocalist, rhythm guitarist, and studio bassist of the American rock band Interpol. He released a solo album called Julian Plenti is... Skyscraper in 2009 under the name Julian Plenti, though his solo material is now recorded under his real name.",
+    "path": "/music/Julian Plenti (moved)",
+    "qualityProfileId": 2,
+    "ratings": {
+      "value": 0,
+      "votes": 0
+    },
+    "rootFolderPath": "/music",
+    "sortName": "julian plenti",
+    "statistics": {
+      "albumCount": 2,
+      "percentOfTracks": 50.0,
+      "sizeOnDisk": 58094488,
+      "totalTrackCount": 22,
+      "trackCount": 22,
+      "trackFileCount": 11
+    },
+    "status": "continuing",
+    "tadbId": 0,
+    "tags": []
+  },
+  "recordedAt": "2026-12-09T08:10:29Z",
+  "request": {
+    "body": "bodies/artist-put-move.json",
+    "method": "PUT",
+    "path": "/api/v1/artist/39?moveFiles=true"
+  },
+  "status": 202
+}

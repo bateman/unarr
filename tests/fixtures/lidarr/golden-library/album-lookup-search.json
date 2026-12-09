@@ -1,0 +1,2016 @@
+{
+  "body": [
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "0001-01-01T00:00:00Z",
+        "artistName": "Alan Watts",
+        "artistType": "Person",
+        "disambiguation": "",
+        "discogsId": 0,
+        "ended": true,
+        "foreignArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+        "genres": [],
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/239965"
+          },
+          {
+            "name": "viaf",
+            "url": "http://viaf.org/viaf/2478279"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q354867"
+          },
+          {
+            "name": "d-nb",
+            "url": "https://d-nb.info/gnd/118629506"
+          },
+          {
+            "name": "gov",
+            "url": "https://nla.gov.au/anbd.aut-an36526726"
+          },
+          {
+            "name": "amazon",
+            "url": "https://www.amazon.co.uk/-/e/B000AP7NRS"
+          },
+          {
+            "name": "amazon",
+            "url": "https://www.amazon.co.uk/-/e/B000AP7NRS"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Alan+Watts"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/alan-watts"
+          },
+          {
+            "name": "whosampled",
+            "url": "https://www.whosampled.com/Alan-Watts/"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "https://www.musik-sammler.de/artist/alan-watts/"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/artists/26e149d7-98bb-4d47-aa14-2030b1824376"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000511069"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/2CCcoAwiAwpIs1hcsqkk3b"
+          },
+          {
+            "name": "apple",
+            "url": "https://books.apple.com/us/author/id2021996"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/1300870"
+          },
+          {
+            "name": "alanwatts",
+            "url": "https://alanwatts.org/"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/4125033"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/109591"
+          },
+          {
+            "name": "beatport",
+            "url": "https://www.beatport.com/artist/alan-watts/641927"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/1026377000"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/1015690554"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/1562868377"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/1279524148"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/1151282249"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/1015691582"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/1264835656"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/2021996"
+          },
+          {
+            "name": "worldcat",
+            "url": "https://www.worldcat.org/identities/lccn-n80002299/"
+          },
+          {
+            "name": "ac",
+            "url": "https://ci.nii.ac.jp/author/DA00168337"
+          },
+          {
+            "name": "go",
+            "url": "https://id.ndl.go.jp/auth/ndlna/00460314"
+          },
+          {
+            "name": "loc",
+            "url": "http://id.loc.gov/authorities/names/n80002299"
+          },
+          {
+            "name": "bandsintown",
+            "url": "https://www.bandsintown.com/a/166315"
+          },
+          {
+            "name": "45cat",
+            "url": "https://www.45cat.com/vinyl/artist/alan-watts"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/3192839"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/5157184"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/5286949"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/7822951"
+          },
+          {
+            "name": "openlibrary",
+            "url": "https://openlibrary.org/authors/OL422625A"
+          },
+          {
+            "name": "alanwatts",
+            "url": "https://alanwatts.com/"
+          },
+          {
+            "name": "facebook",
+            "url": "https://www.facebook.com/AlanWattsAuthor"
+          },
+          {
+            "name": "oclc",
+            "url": "https://id.oclc.org/worldcat/entity/E39PBJxmCRfqXmMdpvGqW7QQbd"
+          },
+          {
+            "name": "bnf",
+            "url": "https://catalogue.bnf.fr/ark:/12148/cb11928938c"
+          },
+          {
+            "name": "imdb",
+            "url": "https://www.imdb.com/name/nm3687362/"
+          },
+          {
+            "name": "snaccooperative",
+            "url": "http://snaccooperative.org/ark:/99166/w670960w"
+          },
+          {
+            "name": "wikimedia",
+            "url": "https://upload.wikimedia.org/wikipedia/en/9/97/Alan_Watts.png"
+          }
+        ],
+        "metadataProfileId": 0,
+        "monitorNewItems": "all",
+        "monitored": false,
+        "nextAlbum": null,
+        "qualityProfileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "status": "ended",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 0,
+      "disambiguation": "",
+      "duration": 26398000,
+      "foreignAlbumId": "28ba021d-7784-4847-be2f-4508fec039f2",
+      "genres": [],
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/6613a680-b413-4826-9300-20bb2614d7b6/25108176186-1200.jpg",
+          "url": "/MediaCoverProxy/322daaf30e9d622828bf8badface007746c828828a70ac8bbd1b8a9141553460/25108176186-1200.jpg"
+        }
+      ],
+      "links": [],
+      "media": [
+        {
+          "mediumFormat": "Digital Media",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": false,
+      "profileId": 0,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "releaseDate": "0001-01-01T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 0,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "",
+          "duration": 26398000,
+          "foreignReleaseId": "6613a680-b413-4826-9300-20bb2614d7b6",
+          "format": "Digital Media",
+          "id": 0,
+          "label": [
+            "Electronic University"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Taoism",
+          "trackCount": 15
+        }
+      ],
+      "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/6613a680-b413-4826-9300-20bb2614d7b6/25108176186-1200.jpg",
+      "secondaryTypes": [
+        "Live",
+        "Spokenword"
+      ],
+      "title": "Taoism"
+    },
+    {
+      "albumType": "EP",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "0001-01-01T00:00:00Z",
+        "artistName": "Stereo Nuttah",
+        "disambiguation": "",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "0bc8a1f1-df92-4224-afde-fbf0da563319",
+        "genres": [],
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "bandcamp",
+            "url": "https://stereonuttah.bandcamp.com/"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/0VzxAI33grpypd1xdqsROW"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/1512937297"
+          }
+        ],
+        "metadataProfileId": 0,
+        "monitorNewItems": "all",
+        "monitored": false,
+        "nextAlbum": null,
+        "qualityProfileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 0,
+      "disambiguation": "",
+      "duration": 964000,
+      "foreignAlbumId": "1cc078d7-9da5-42a1-a470-b1c523e9a26c",
+      "genres": [
+        "Electronic",
+        "Neurofunk",
+        "Drum And Bass"
+      ],
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/b3c9f6ba-8a92-4299-8f42-23dffd59c50a/41901607936-1200.jpg",
+          "url": "/MediaCoverProxy/b9daf20f6a7d000ed83564ba7ce0f5f8f7591aa261c3dbaced7d4dda11a1ec26/41901607936-1200.jpg"
+        }
+      ],
+      "links": [],
+      "media": [
+        {
+          "mediumFormat": "Digital Media",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": false,
+      "profileId": 0,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "releaseDate": "2019-11-01T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 0,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "",
+          "duration": 964000,
+          "foreignReleaseId": "b3c9f6ba-8a92-4299-8f42-23dffd59c50a",
+          "format": "Digital Media",
+          "id": 0,
+          "label": [
+            "The South West Network"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Taoism",
+          "trackCount": 3
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "Spotify",
+          "duration": 963999,
+          "foreignReleaseId": "c98e958a-0f65-4fd0-916a-899f873f5b33",
+          "format": "Digital Media",
+          "id": 0,
+          "label": [
+            "The South West Network"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Taoism",
+          "trackCount": 3
+        }
+      ],
+      "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/b3c9f6ba-8a92-4299-8f42-23dffd59c50a/41901607936-1200.jpg",
+      "secondaryTypes": [],
+      "title": "Taoism"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "0001-01-01T00:00:00Z",
+        "artistName": "Ken Cohen",
+        "artistType": "Person",
+        "disambiguation": "qigong practitioner",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+        "genres": [],
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "qigonghealing",
+            "url": "https://www.qigonghealing.com/"
+          },
+          {
+            "name": "qigonghealing",
+            "url": "https://www.qigonghealing.com/blog"
+          },
+          {
+            "name": "soundstrue",
+            "url": "https://resources.soundstrue.com/contributor/ken-cohen/"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Ken+Cohen"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/1696349"
+          },
+          {
+            "name": "kennethcohen",
+            "url": "http://www.kennethcohen.com/"
+          },
+          {
+            "name": "openlibrary",
+            "url": "https://openlibrary.org/authors/OL544844A"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0001609820"
+          },
+          {
+            "name": "worldcat",
+            "url": "https://www.worldcat.org/identities/lccn-no94016476/"
+          },
+          {
+            "name": "viaf",
+            "url": "http://viaf.org/viaf/72023573"
+          },
+          {
+            "name": "d-nb",
+            "url": "https://d-nb.info/gnd/111643066"
+          },
+          {
+            "name": "loc",
+            "url": "http://id.loc.gov/authorities/names/no94016476"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q93432559"
+          }
+        ],
+        "metadataProfileId": 0,
+        "monitorNewItems": "all",
+        "monitored": false,
+        "nextAlbum": null,
+        "qualityProfileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 0,
+      "disambiguation": "",
+      "duration": 11088830,
+      "foreignAlbumId": "946f4e0c-2b8c-4175-80c9-9dbb2606a43f",
+      "genres": [],
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/9071bb01-35d0-4bc6-ac00-692777bcdf42/33503635310-1200.jpg",
+          "url": "/MediaCoverProxy/4671fa074dcdef6739a0c61312aec5155c7c8412c3dd9974b8422141178ab086/33503635310-1200.jpg"
+        }
+      ],
+      "links": [],
+      "media": [
+        {
+          "mediumFormat": "CD",
+          "mediumName": "",
+          "mediumNumber": 1
+        },
+        {
+          "mediumFormat": "CD",
+          "mediumName": "",
+          "mediumNumber": 2
+        },
+        {
+          "mediumFormat": "CD",
+          "mediumName": "",
+          "mediumNumber": 3
+        }
+      ],
+      "mediumCount": 3,
+      "monitored": false,
+      "profileId": 0,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "releaseDate": "2004-11-01T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 0,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 11088830,
+          "foreignReleaseId": "9071bb01-35d0-4bc6-ac00-692777bcdf42",
+          "format": "3xCD",
+          "id": 0,
+          "label": [
+            "Sounds True"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 2
+            },
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 3
+            }
+          ],
+          "mediumCount": 3,
+          "monitored": true,
+          "status": "Official",
+          "title": "Taoism: Essential Teachings of the Way and Its Power",
+          "trackCount": 36
+        }
+      ],
+      "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/9071bb01-35d0-4bc6-ac00-692777bcdf42/33503635310-1200.jpg",
+      "secondaryTypes": [
+        "Spokenword"
+      ],
+      "title": "Taoism: Essential Teachings of the Way and Its Power"
+    },
+    {
+      "albumType": "EP",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "0001-01-01T00:00:00Z",
+        "artistName": "Boards of Canada",
+        "artistType": "Group",
+        "disambiguation": "Scottish electronic duo",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+        "genres": [
+          "Idm",
+          "Electronic",
+          "Ambient",
+          "Downtempo",
+          "Hauntology",
+          "Folktronica",
+          "Ambient Techno",
+          "Trip Hop",
+          "Electronica",
+          "Experimental",
+          "Techno",
+          "Chillout"
+        ],
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "boardsofcanada",
+            "url": "http://www.boardsofcanada.com/"
+          },
+          {
+            "name": "music70",
+            "url": "http://www.music70.com/"
+          },
+          {
+            "name": "warp",
+            "url": "https://warp.net/artists/boards-of-canada"
+          },
+          {
+            "name": "warp",
+            "url": "https://warp.net/artists/boards-of-canada"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/307"
+          },
+          {
+            "name": "bocpages",
+            "url": "http://www.bocpages.org/"
+          },
+          {
+            "name": "myspace",
+            "url": "https://myspace.com/abeautifulplace"
+          },
+          {
+            "name": "facebook",
+            "url": "https://www.facebook.com/boardsofcanada"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/artists/69158f97-4c07-4c4e-baf8-4e4ab1ed666e"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Boards+of+Canada"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q722778"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/boards-of-canada"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000758999"
+          },
+          {
+            "name": "wikimedia",
+            "url": "https://commons.wikimedia.org/wiki/File%3ABoards_of_Canada_Warp_Lighthouse_Party_1999.jpg"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/2VAvhf61GgLYmC6C8anyX1"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/1098"
+          },
+          {
+            "name": "bandcamp",
+            "url": "https://boardsofcanada.bandcamp.com/"
+          },
+          {
+            "name": "instagram",
+            "url": "https://www.instagram.com/boardsofcanada/"
+          },
+          {
+            "name": "whosampled",
+            "url": "https://www.whosampled.com/Boards-of-Canada/"
+          },
+          {
+            "name": "imdb",
+            "url": "https://www.imdb.com/name/nm3161045/"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/3568992"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UC9D7VN2HldiRFdxFvCcyA7A"
+          },
+          {
+            "name": "youtube",
+            "url": "https://www.youtube.com/channel/UCidyEq0ZC6rcqZmwKt_g_2g"
+          },
+          {
+            "name": "youtube",
+            "url": "https://music.youtube.com/channel/UCidyEq0ZC6rcqZmwKt_g_2g"
+          },
+          {
+            "name": "imvdb",
+            "url": "https://imvdb.com/n/boards-of-canada"
+          },
+          {
+            "name": "twitter",
+            "url": "https://twitter.com/boardsofcanada"
+          },
+          {
+            "name": "threads",
+            "url": "https://www.threads.com/@boardsofcanada"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/2989314"
+          },
+          {
+            "name": "amazon",
+            "url": "https://music.amazon.com/artists/B000T37SOY"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/us-en/interpreter/boards-of-canada/410459"
+          },
+          {
+            "name": "soundcloud",
+            "url": "https://soundcloud.com/boardsofcanada"
+          },
+          {
+            "name": "vimeo",
+            "url": "https://vimeo.com/boardsofcanada"
+          },
+          {
+            "name": "audiomack",
+            "url": "https://audiomack.com/boards-of-canada"
+          },
+          {
+            "name": "bsky",
+            "url": "https://bsky.app/profile/boardsofcanada.bsky.social"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://open.qobuz.com/artist/410459"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://open.qobuz.com/artist/410459"
+          },
+          {
+            "name": "apple",
+            "url": "https://itunes.apple.com/gb/artist/id2989314"
+          }
+        ],
+        "metadataProfileId": 0,
+        "monitorNewItems": "all",
+        "monitored": false,
+        "nextAlbum": null,
+        "qualityProfileId": 0,
+        "ratings": {
+          "value": 9.6,
+          "votes": 16
+        },
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 0,
+      "disambiguation": "",
+      "duration": 2201893,
+      "foreignAlbumId": "e0243657-01ef-3516-b9aa-03d417d6e944",
+      "genres": [
+        "Electronic",
+        "Idm",
+        "Ambient",
+        "Downtempo",
+        "Psychedelic Rock",
+        "Rock",
+        "Trip Hop"
+      ],
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/3248af25-96a4-4296-912a-7569c1921358/38021937566-1200.jpg",
+          "url": "/MediaCoverProxy/3e38fc40dee5e300e0ccb0f25d430c618e235ba81eeeb16a278eb7f13b769643/38021937566-1200.jpg"
+        },
+        {
+          "coverType": "disc",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/3ef29f31-487f-46a5-b76d-8a3aa6ec7445/36794333493-1200.jpg",
+          "url": "/MediaCoverProxy/1a11c220698e8437c5ab0444964f3161e29f7d99bdf344c7a7b286984148c288/36794333493-1200.jpg"
+        }
+      ],
+      "links": [
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1951695"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/master/406662"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/album/mw0000229166"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/release/ep/boards-of-canada/twoism/"
+        },
+        {
+          "name": "pitchfork",
+          "url": "https://pitchfork.com/reviews/albums/833-twoism/"
+        },
+        {
+          "name": "bocpages",
+          "url": "https://bocpages.org/wiki/Twoism_(release)"
+        },
+        {
+          "name": "drownedinsound",
+          "url": "https://drownedinsound.com/releases/17965/reviews/4147163"
+        },
+        {
+          "name": "last",
+          "url": "https://www.last.fm/music/Boards+of+Canada/Twoism"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "Cassette",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": false,
+      "profileId": 0,
+      "ratings": {
+        "value": 9.5,
+        "votes": 12
+      },
+      "releaseDate": "1995-08-15T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 0,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 2182025,
+          "foreignReleaseId": "9a8ddc8a-b468-3f27-bb02-2ddc74fc509c",
+          "format": "12\" Vinyl",
+          "id": 0,
+          "label": [
+            "Warp"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Twoism",
+          "trackCount": 8
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "France"
+          ],
+          "disambiguation": "",
+          "duration": 2182025,
+          "foreignReleaseId": "6007d593-4090-39ac-b1ce-00f43009f392",
+          "format": "CD",
+          "id": 0,
+          "label": [
+            "[PIAS] France"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Twoism",
+          "trackCount": 8
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 2182025,
+          "foreignReleaseId": "7447f9a9-6111-38a3-95a3-9bee16f25ca3",
+          "format": "CD",
+          "id": 0,
+          "label": [
+            "Beat Records"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Twoism",
+          "trackCount": 8
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 2182025,
+          "foreignReleaseId": "a95dbc6e-3066-46ea-91ed-cfb9539f0c7c",
+          "format": "CD",
+          "id": 0,
+          "label": [
+            "Warp"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Twoism",
+          "trackCount": 8
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 2201893,
+          "foreignReleaseId": "1444739a-40fc-3ba9-b22b-e175c1939198",
+          "format": "Cassette",
+          "id": 0,
+          "label": [
+            "Music70"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Cassette",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Twoism",
+          "trackCount": 9
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 2201893,
+          "foreignReleaseId": "3248af25-96a4-4296-912a-7569c1921358",
+          "format": "12\" Vinyl",
+          "id": 0,
+          "label": [
+            "Music70"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Twoism",
+          "trackCount": 9
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "Europe"
+          ],
+          "disambiguation": "black disc",
+          "duration": 2182025,
+          "foreignReleaseId": "3ef29f31-487f-46a5-b76d-8a3aa6ec7445",
+          "format": "CD",
+          "id": 0,
+          "label": [
+            "Music70",
+            "Warp",
+            "Zomba"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Twoism",
+          "trackCount": 8
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "",
+          "duration": 2182000,
+          "foreignReleaseId": "ee482171-4b18-495e-86eb-af07e18fb23c",
+          "format": "Digital Media",
+          "id": 0,
+          "label": [
+            "Warp"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Twoism",
+          "trackCount": 8
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "black disc with sticker",
+          "duration": 2180745,
+          "foreignReleaseId": "6a479ef4-aa8b-43e6-9d40-ac02c56da4b8",
+          "format": "CD",
+          "id": 0,
+          "label": [
+            "Warp"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Twoism",
+          "trackCount": 8
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 2201893,
+          "foreignReleaseId": "f0469689-21d3-4956-a7c4-7db575645b43",
+          "format": "12\" Vinyl",
+          "id": 0,
+          "label": [
+            "Music70",
+            "Warp"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Twoism",
+          "trackCount": 9
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 2205000,
+          "foreignReleaseId": "86eaa55d-efa5-4c24-917d-dd282838e82b",
+          "format": "CD-R",
+          "id": 0,
+          "label": [
+            "Music70"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD-R",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Twoism",
+          "trackCount": 9
+        }
+      ],
+      "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/3248af25-96a4-4296-912a-7569c1921358/38021937566-1200.jpg",
+      "secondaryTypes": [],
+      "title": "Twoism"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "0001-01-01T00:00:00Z",
+        "artistName": "Divinorum",
+        "artistType": "Person",
+        "disambiguation": "Bjørn Lynne",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "e0df3b5c-3c23-475e-9898-9eaccaf68eee",
+        "genres": [
+          "Goa Trance"
+        ],
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/80453"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000182645"
+          }
+        ],
+        "metadataProfileId": 0,
+        "monitorNewItems": "all",
+        "monitored": false,
+        "nextAlbum": null,
+        "qualityProfileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 0,
+      "disambiguation": "",
+      "duration": 4287998,
+      "foreignAlbumId": "12b13bed-ddb4-324a-8d59-eaffd6f27fcf",
+      "genres": [
+        "Goa Trance"
+      ],
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/d333efeb-84f6-4bbe-a9a9-e8c20a99d793/2232777177-1200.jpg",
+          "url": "/MediaCoverProxy/c4f32e87d8c6a9dc2b8b7ec16a685a9584ed43f4cdfae0fb395b0c74e4cdca10/2232777177-1200.jpg"
+        }
+      ],
+      "links": [],
+      "media": [
+        {
+          "mediumFormat": "CD",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": false,
+      "profileId": 0,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "releaseDate": "2000-01-01T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 0,
+          "country": [
+            "United Kingdom"
+          ],
+          "disambiguation": "",
+          "duration": 4287998,
+          "foreignReleaseId": "d333efeb-84f6-4bbe-a9a9-e8c20a99d793",
+          "format": "CD",
+          "id": 0,
+          "label": [
+            "Lynne Publishing"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Talisman",
+          "trackCount": 11
+        }
+      ],
+      "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/d333efeb-84f6-4bbe-a9a9-e8c20a99d793/2232777177-1200.jpg",
+      "secondaryTypes": [],
+      "title": "Talisman"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "0001-01-01T00:00:00Z",
+        "artistName": "Talisman",
+        "artistType": "Group",
+        "disambiguation": "Swedish melodic hard rock",
+        "discogsId": 0,
+        "ended": true,
+        "foreignArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+        "genres": [
+          "Aor",
+          "Funk Rock",
+          "Hard Rock"
+        ],
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "talismanworld",
+            "url": "http://talismanworld.com/"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/933535"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q1630060"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000385410"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/99109"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/28428990"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/3588477"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/4RqlUMU9O5BNUhsRaukbRZ"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/1455508124"
+          },
+          {
+            "name": "setlist",
+            "url": "https://www.setlist.fm/setlists/talisman-43d68bff.html"
+          }
+        ],
+        "metadataProfileId": 0,
+        "monitorNewItems": "all",
+        "monitored": false,
+        "nextAlbum": null,
+        "qualityProfileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "status": "ended",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 0,
+      "disambiguation": "",
+      "duration": 5428000,
+      "foreignAlbumId": "c00b30ac-e9d6-3efc-b434-6db23e1d1452",
+      "genres": [
+        "Hard Rock",
+        "Rock"
+      ],
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/aee95525-74ab-4c07-a048-c74c62465e76/26021428374-1200.jpg",
+          "url": "/MediaCoverProxy/4adf3635c493c0e1725161642ed83a268e5326fc9d3e66936508a87c428b819b/26021428374-1200.jpg"
+        },
+        {
+          "coverType": "disc",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/38226e33-263b-4b71-a442-44ca4ef0a9b4/45149476097-1200.jpg",
+          "url": "/MediaCoverProxy/b99239d051389f6023e6fdcffda4286cfc7a0ff46b087c1b686c453705df77b6/45149476097-1200.jpg"
+        }
+      ],
+      "links": [
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/master/210883"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q7679564"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/album/mw0000022377"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q17041115"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "Unknown",
+          "mediumName": "Unknown",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": false,
+      "profileId": 0,
+      "ratings": {
+        "value": 10.0,
+        "votes": 1
+      },
+      "releaseDate": "1990-01-01T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 0,
+          "country": [
+            "Sweden"
+          ],
+          "disambiguation": "",
+          "duration": 2385595,
+          "foreignReleaseId": "2195c97c-0bd0-43c8-a457-f1d0f8a289fd",
+          "format": "Unknown",
+          "id": 0,
+          "label": [],
+          "media": [
+            {
+              "mediumFormat": "Unknown",
+              "mediumName": "Unknown",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Talisman",
+          "trackCount": 11
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "Sweden"
+          ],
+          "disambiguation": "",
+          "duration": 5428000,
+          "foreignReleaseId": "776d0cd3-8104-4e8a-8a97-a3867a157d41",
+          "format": "Unknown",
+          "id": 0,
+          "label": [],
+          "media": [
+            {
+              "mediumFormat": "Unknown",
+              "mediumName": "Unknown",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Talisman",
+          "trackCount": 25
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "Sweden"
+          ],
+          "disambiguation": "",
+          "duration": 3769153,
+          "foreignReleaseId": "bb78e560-b527-4b56-a967-78135e30c925",
+          "format": "CD",
+          "id": 0,
+          "label": [
+            "Empire Records"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Talisman",
+          "trackCount": 17
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "Sweden"
+          ],
+          "disambiguation": "",
+          "duration": 0,
+          "foreignReleaseId": "88f55ff1-274b-4e5f-9336-1798c9d757e9",
+          "format": "CD",
+          "id": 0,
+          "label": [
+            "Sun Hill Production"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Talisman",
+          "trackCount": 20
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "Sweden"
+          ],
+          "disambiguation": "",
+          "duration": 0,
+          "foreignReleaseId": "b1a0a458-c829-46f7-a296-d8857c68ddab",
+          "format": "12\" Vinyl",
+          "id": 0,
+          "label": [
+            "Sun Hill Production"
+          ],
+          "media": [
+            {
+              "mediumFormat": "12\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Talisman",
+          "trackCount": 12
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 3761000,
+          "foreignReleaseId": "aee95525-74ab-4c07-a048-c74c62465e76",
+          "format": "CD",
+          "id": 0,
+          "label": [
+            "Master Volume Project",
+            "Zero Corporation"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Talisman",
+          "trackCount": 17
+        },
+        {
+          "albumId": 0,
+          "country": [
+            "Brazil"
+          ],
+          "disambiguation": "",
+          "duration": 0,
+          "foreignReleaseId": "38226e33-263b-4b71-a442-44ca4ef0a9b4",
+          "format": "CD",
+          "id": 0,
+          "label": [
+            "Front Line Rock"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Talisman",
+          "trackCount": 17
+        }
+      ],
+      "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/aee95525-74ab-4c07-a048-c74c62465e76/26021428374-1200.jpg",
+      "secondaryTypes": [],
+      "title": "Talisman"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "0001-01-01T00:00:00Z",
+        "artistName": "Black Bird Stitches",
+        "artistType": "Person",
+        "disambiguation": "",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "b544b2a8-f9f8-45fe-a231-7288cd53ec85",
+        "genres": [],
+        "images": [],
+        "lastAlbum": null,
+        "links": [],
+        "metadataProfileId": 0,
+        "monitorNewItems": "all",
+        "monitored": false,
+        "nextAlbum": null,
+        "qualityProfileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 0,
+      "disambiguation": "",
+      "duration": 0,
+      "foreignAlbumId": "4f65bae9-732e-3075-adc8-b1299fc84cd0",
+      "genres": [],
+      "images": [],
+      "links": [],
+      "media": [
+        {
+          "mediumFormat": "Unknown",
+          "mediumName": "Unknown",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": false,
+      "profileId": 0,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "releaseDate": "0001-01-01T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 0,
+          "country": [],
+          "disambiguation": "",
+          "duration": 0,
+          "foreignReleaseId": "acdc1ed2-bc3e-425e-8b62-a52df410004c",
+          "format": "Unknown",
+          "id": 0,
+          "label": [],
+          "media": [
+            {
+              "mediumFormat": "Unknown",
+              "mediumName": "Unknown",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Talismanic Dirt Folk",
+          "trackCount": 11
+        }
+      ],
+      "secondaryTypes": [],
+      "title": "Talismanic Dirt Folk"
+    },
+    {
+      "albumType": "EP",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "0001-01-01T00:00:00Z",
+        "artistName": "Horna",
+        "artistType": "Group",
+        "disambiguation": "Finnish black metal band, fka Shadowed",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "4fa62d5a-89aa-4a5e-b383-b29396eb5c94",
+        "genres": [
+          "Black Metal"
+        ],
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "metal-archives",
+            "url": "https://www.metal-archives.com/bands/Horna/3231"
+          },
+          {
+            "name": "horna666",
+            "url": "http://horna666.com/"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/264897"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "http://www.musik-sammler.de/artist/4721"
+          },
+          {
+            "name": "myspace",
+            "url": "https://myspace.com/thetruehorna"
+          },
+          {
+            "name": "facebook",
+            "url": "https://www.facebook.com/pages/Horna-Official/194755433889352"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q1628323"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Horna"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/390350"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/69Sr8wyHst8byPxRXENs3D"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/301334"
+          },
+          {
+            "name": "bandcamp",
+            "url": "https://horna666.bandcamp.com/"
+          },
+          {
+            "name": "reverbnation",
+            "url": "https://www.reverbnation.com/horna"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/3642751"
+          },
+          {
+            "name": "youtube",
+            "url": "https://music.youtube.com/channel/UCqChXkyYAfE86x9Ly4GVXJQ"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/fi/artist/309359377"
+          },
+          {
+            "name": "spirit-of-metal",
+            "url": "https://www.spirit-of-metal.com/en/band/Horna"
+          },
+          {
+            "name": "soundcloud",
+            "url": "https://soundcloud.com/horna-official"
+          },
+          {
+            "name": "setlist",
+            "url": "https://www.setlist.fm/setlists/horna-4bd6f726.html"
+          },
+          {
+            "name": "genius",
+            "url": "https://genius.com/artists/Horna"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000866390"
+          },
+          {
+            "name": "bandsintown",
+            "url": "https://www.bandsintown.com/a/82509"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/horna"
+          },
+          {
+            "name": "apple",
+            "url": "https://itunes.apple.com/fi/artist/id309359377"
+          },
+          {
+            "name": "instagram",
+            "url": "https://www.instagram.com/horna_band/"
+          }
+        ],
+        "metadataProfileId": 0,
+        "monitorNewItems": "all",
+        "monitored": false,
+        "nextAlbum": null,
+        "qualityProfileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 0,
+      "disambiguation": "",
+      "duration": 873000,
+      "foreignAlbumId": "8d0f5758-0f66-373d-b1f6-f992eeea4088",
+      "genres": [
+        "Black Metal",
+        "Rock"
+      ],
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/52632e11-492f-45ea-a45d-b065a3835822/31224034339-1200.jpg",
+          "url": "/MediaCoverProxy/5f6b8873e91229c15ad18fd18d78b039ee6868bd811deca7d396ba329fc272ce/31224034339-1200.jpg"
+        },
+        {
+          "coverType": "disc",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/52632e11-492f-45ea-a45d-b065a3835822/31224034339-1200.jpg",
+          "url": "/MediaCoverProxy/5f6b8873e91229c15ad18fd18d78b039ee6868bd811deca7d396ba329fc272ce/31224034339-1200.jpg"
+        }
+      ],
+      "links": [],
+      "media": [
+        {
+          "mediumFormat": "7\" Vinyl",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": false,
+      "profileId": 0,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "releaseDate": "2004-01-01T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 0,
+          "country": [
+            "Finland"
+          ],
+          "disambiguation": "",
+          "duration": 873000,
+          "foreignReleaseId": "52632e11-492f-45ea-a45d-b065a3835822",
+          "format": "7\" Vinyl",
+          "id": 0,
+          "label": [
+            "Sonic Supernova"
+          ],
+          "media": [
+            {
+              "mediumFormat": "7\" Vinyl",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Talismaani",
+          "trackCount": 3
+        },
+        {
+          "albumId": 0,
+          "country": [],
+          "disambiguation": "",
+          "duration": 871000,
+          "foreignReleaseId": "25db48cb-0773-4c3f-9a7d-943d69a5a4e7",
+          "format": "Cassette",
+          "id": 0,
+          "label": [
+            "Tanhu Records"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Cassette",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": false,
+          "status": "Official",
+          "title": "Talismaani",
+          "trackCount": 3
+        }
+      ],
+      "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/52632e11-492f-45ea-a45d-b065a3835822/31224034339-1200.jpg",
+      "secondaryTypes": [],
+      "title": "Talismaani"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "0001-01-01T00:00:00Z",
+        "artistName": "Painkiller",
+        "artistType": "Group",
+        "disambiguation": "US avant-garde jazz/grindcore band",
+        "discogsId": 0,
+        "ended": false,
+        "foreignArtistId": "684cdd49-4239-4936-aa22-6537c0cb7891",
+        "genres": [
+          "Grindcore",
+          "Jazz",
+          "Avant-Garde",
+          "Experimental"
+        ],
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/69896"
+          },
+          {
+            "name": "wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Painkiller_(band)"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q1688077"
+          },
+          {
+            "name": "viaf",
+            "url": "http://viaf.org/viaf/141855431"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/6tqRiiqhyYd6O1TjLcVfXm"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/292742"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/painkiller"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/82015"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/nz/artist/1731393775"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/3546004"
+          },
+          {
+            "name": "setlist",
+            "url": "https://www.setlist.fm/setlists/painkiller-1bd6f504.html"
+          }
+        ],
+        "metadataProfileId": 0,
+        "monitorNewItems": "all",
+        "monitored": false,
+        "nextAlbum": null,
+        "qualityProfileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 0,
+      "disambiguation": "",
+      "duration": 2887000,
+      "foreignAlbumId": "1bea21db-d48c-34e7-8bf8-77d9e67784ac",
+      "genres": [
+        "Free Jazz",
+        "Grindcore",
+        "Jazz",
+        "Rock",
+        "Avant-Garde Jazz"
+      ],
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/4cf0f452-9a34-41e6-a6f1-e93bbbc9b532/21667086276-1200.jpg",
+          "url": "/MediaCoverProxy/ab1e67d09c7a750d575a2c7dfa3b698645f7689b846e03c5cf298bbd61d96fc6/21667086276-1200.jpg"
+        }
+      ],
+      "links": [
+        {
+          "name": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Talisman:_Live_in_Nagoya"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q3514513"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "CD",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": false,
+      "profileId": 0,
+      "ratings": {
+        "value": 4.0,
+        "votes": 1
+      },
+      "releaseDate": "2002-10-22T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 0,
+          "country": [
+            "Japan"
+          ],
+          "disambiguation": "",
+          "duration": 2887000,
+          "foreignReleaseId": "4cf0f452-9a34-41e6-a6f1-e93bbbc9b532",
+          "format": "CD",
+          "id": 0,
+          "label": [
+            "Tzadik"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Talisman: Live in Nagoya",
+          "trackCount": 3
+        }
+      ],
+      "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/4cf0f452-9a34-41e6-a6f1-e93bbbc9b532/21667086276-1200.jpg",
+      "secondaryTypes": [
+        "Live"
+      ],
+      "title": "Talisman: Live in Nagoya"
+    }
+  ],
+  "recordedAt": "2026-12-09T08:09:17Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/album/lookup?term=taoism"
+  },
+  "status": 200
+}

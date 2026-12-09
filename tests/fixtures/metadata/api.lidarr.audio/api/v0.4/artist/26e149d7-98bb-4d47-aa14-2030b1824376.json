@@ -1,0 +1,1066 @@
+{
+ "id": "26e149d7-98bb-4d47-aa14-2030b1824376",
+ "artistname": "Alan Watts",
+ "sortname": "Watts, Alan",
+ "artistaliases": [],
+ "disambiguation": "",
+ "overview": "Alan Wilson Watts was a British and American writer, speaker, and self-styled \"philosophical entertainer\", known for interpreting and popularising Buddhist, Taoist, and Hindu philosophy for a Western audience.",
+ "links": [
+  {
+   "target": "https://www.discogs.com/artist/239965",
+   "type": "discogs"
+  },
+  {
+   "target": "http://viaf.org/viaf/2478279",
+   "type": "viaf"
+  },
+  {
+   "target": "https://www.wikidata.org/wiki/Q354867",
+   "type": "wikidata"
+  },
+  {
+   "target": "https://d-nb.info/gnd/118629506",
+   "type": "d-nb"
+  },
+  {
+   "target": "https://nla.gov.au/anbd.aut-an36526726",
+   "type": "gov"
+  },
+  {
+   "target": "https://www.amazon.co.uk/-/e/B000AP7NRS",
+   "type": "amazon"
+  },
+  {
+   "target": "https://www.amazon.co.uk/-/e/B000AP7NRS",
+   "type": "amazon"
+  },
+  {
+   "target": "https://www.last.fm/music/Alan+Watts",
+   "type": "last"
+  },
+  {
+   "target": "https://rateyourmusic.com/artist/alan-watts",
+   "type": "rateyourmusic"
+  },
+  {
+   "target": "https://www.whosampled.com/Alan-Watts/",
+   "type": "whosampled"
+  },
+  {
+   "target": "https://www.musik-sammler.de/artist/alan-watts/",
+   "type": "musik-sammler"
+  },
+  {
+   "target": "https://www.bbc.co.uk/music/artists/26e149d7-98bb-4d47-aa14-2030b1824376",
+   "type": "bbc"
+  },
+  {
+   "target": "https://www.allmusic.com/artist/mn0000511069",
+   "type": "allmusic"
+  },
+  {
+   "target": "https://open.spotify.com/artist/2CCcoAwiAwpIs1hcsqkk3b",
+   "type": "spotify"
+  },
+  {
+   "target": "https://books.apple.com/us/author/id2021996",
+   "type": "apple"
+  },
+  {
+   "target": "https://www.deezer.com/artist/1300870",
+   "type": "deezer"
+  },
+  {
+   "target": "https://alanwatts.org/",
+   "type": "alanwatts"
+  },
+  {
+   "target": "https://tidal.com/artist/4125033",
+   "type": "tidal"
+  },
+  {
+   "target": "https://www.songkick.com/artists/109591",
+   "type": "songkick"
+  },
+  {
+   "target": "https://www.beatport.com/artist/alan-watts/641927",
+   "type": "beatport"
+  },
+  {
+   "target": "https://music.apple.com/us/artist/1026377000",
+   "type": "apple"
+  },
+  {
+   "target": "https://music.apple.com/us/artist/1015690554",
+   "type": "apple"
+  },
+  {
+   "target": "https://music.apple.com/us/artist/1562868377",
+   "type": "apple"
+  },
+  {
+   "target": "https://music.apple.com/us/artist/1279524148",
+   "type": "apple"
+  },
+  {
+   "target": "https://music.apple.com/us/artist/1151282249",
+   "type": "apple"
+  },
+  {
+   "target": "https://music.apple.com/us/artist/1015691582",
+   "type": "apple"
+  },
+  {
+   "target": "https://music.apple.com/us/artist/1264835656",
+   "type": "apple"
+  },
+  {
+   "target": "https://music.apple.com/us/artist/2021996",
+   "type": "apple"
+  },
+  {
+   "target": "https://www.worldcat.org/identities/lccn-n80002299/",
+   "type": "worldcat"
+  },
+  {
+   "target": "https://ci.nii.ac.jp/author/DA00168337",
+   "type": "ac"
+  },
+  {
+   "target": "https://id.ndl.go.jp/auth/ndlna/00460314",
+   "type": "go"
+  },
+  {
+   "target": "http://id.loc.gov/authorities/names/n80002299",
+   "type": "loc"
+  },
+  {
+   "target": "https://www.bandsintown.com/a/166315",
+   "type": "bandsintown"
+  },
+  {
+   "target": "https://www.45cat.com/vinyl/artist/alan-watts",
+   "type": "45cat"
+  },
+  {
+   "target": "https://www.discogs.com/artist/3192839",
+   "type": "discogs"
+  },
+  {
+   "target": "https://www.discogs.com/artist/5157184",
+   "type": "discogs"
+  },
+  {
+   "target": "https://www.discogs.com/artist/5286949",
+   "type": "discogs"
+  },
+  {
+   "target": "https://www.discogs.com/artist/7822951",
+   "type": "discogs"
+  },
+  {
+   "target": "https://openlibrary.org/authors/OL422625A",
+   "type": "openlibrary"
+  },
+  {
+   "target": "https://alanwatts.com/",
+   "type": "alanwatts"
+  },
+  {
+   "target": "https://www.facebook.com/AlanWattsAuthor",
+   "type": "facebook"
+  },
+  {
+   "target": "https://id.oclc.org/worldcat/entity/E39PBJxmCRfqXmMdpvGqW7QQbd",
+   "type": "oclc"
+  },
+  {
+   "target": "https://catalogue.bnf.fr/ark:/12148/cb11928938c",
+   "type": "bnf"
+  },
+  {
+   "target": "https://www.imdb.com/name/nm3687362/",
+   "type": "imdb"
+  },
+  {
+   "target": "http://snaccooperative.org/ark:/99166/w670960w",
+   "type": "snaccooperative"
+  },
+  {
+   "target": "https://upload.wikimedia.org/wikipedia/en/9/97/Alan_Watts.png",
+   "type": "wikimedia"
+  }
+ ],
+ "images": [
+  {
+   "CoverType": "Logo",
+   "Url": "https://images.lidarr.audio/cache/https://assets.fanart.tv/fanart/watts-alan-684868ce03053.png",
+   "remoteUrl": "https://assets.fanart.tv/fanart/watts-alan-684868ce03053.png"
+  },
+  {
+   "CoverType": "Poster",
+   "Url": "https://images.lidarr.audio/cache/https://assets.fanart.tv/fanart/watts-alan-5609a326cae14.jpg",
+   "remoteUrl": "https://assets.fanart.tv/fanart/watts-alan-5609a326cae14.jpg"
+  },
+  {
+   "CoverType": "Fanart",
+   "Url": "https://images.lidarr.audio/cache/https://assets.fanart.tv/fanart/watts-alan-5609a2cf195c6.jpg",
+   "remoteUrl": "https://assets.fanart.tv/fanart/watts-alan-5609a2cf195c6.jpg"
+  }
+ ],
+ "rating": {
+  "Count": 0,
+  "Value": null
+ },
+ "status": "ended",
+ "genres": [],
+ "type": "Person",
+ "Albums": [
+  {
+   "Id": "9386e091-f790-391a-8eda-3825c67cc78b",
+   "OldIds": [],
+   "Title": "The Tao of Philosophy",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "986a917c-c0e8-3337-8094-69c4e2f2ec4e",
+   "OldIds": [],
+   "Title": "Philosophies of Asia",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "41cc9188-ff3a-372c-bf51-01ad409275e4",
+   "OldIds": [],
+   "Title": "Myth and Religion",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "830c82df-d709-30eb-9003-d1a60659f4c4",
+   "OldIds": [],
+   "Title": "Philosophy and Society",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "ac4ddf5d-e7a8-34d8-921b-c0a79b505044",
+   "OldIds": [],
+   "Title": "Comparative Philosophy",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "792d2951-b5ca-358f-9cb4-931e4e296f76",
+   "OldIds": [],
+   "Title": "Haiku",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "8b5e1fe9-bbe8-3b5e-8174-fe5ab2cbefe9",
+   "OldIds": [
+    "d342c2c8-a331-4c14-94d4-e414ce8440c7"
+   ],
+   "Title": "This Is IT",
+   "Type": "Album",
+   "SecondaryTypes": [],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "08d8059e-343c-45d0-8755-c45ae721c4ca",
+   "OldIds": [],
+   "Title": "Om: The Sound of Hinduism",
+   "Type": "Album",
+   "SecondaryTypes": [],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "c663f650-b19c-47e2-ab96-d6dde390430d",
+   "OldIds": [],
+   "Title": "Do You Do It, or Does It Do You? How to Let the Universe Meditate You",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Audiobook"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "9e21fa1c-8df4-4ebf-8312-ee937b4e38ca",
+   "OldIds": [
+    "dbd873f1-b909-4745-babb-83f7a64c9e52"
+   ],
+   "Title": "Out of Your Mind",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Compilation",
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "2004-04-01",
+   "Rating": null
+  },
+  {
+   "Id": "519633a0-e846-46ad-af79-08bd5c928da0",
+   "OldIds": [],
+   "Title": "Out of the Trap",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "6b881a41-a256-4c56-98e9-22cce6f58040",
+   "OldIds": [],
+   "Title": "Out of Your Mind",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "3301c49f-bad7-4dad-970d-549d98a45c65",
+   "OldIds": [],
+   "Title": "Zen Clues",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "2ca59e2d-79e2-4d38-a993-4383c38d6528",
+   "OldIds": [],
+   "Title": "Alan Watts Teaches Meditation",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "1992-11-15",
+   "Rating": null
+  },
+  {
+   "Id": "1e230e3a-7ebd-40be-a2c8-5ad2c9461ae6",
+   "OldIds": [],
+   "Title": "Dhyana, the Art of Meditation, Volume 2",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "7ae296b2-c69d-4771-aa6d-8855334059d1",
+   "OldIds": [],
+   "Title": "Face the Facts: Words by Alan Watts",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "2015-05-26",
+   "Rating": null
+  },
+  {
+   "Id": "823dad44-bd7a-4807-82bc-3d7d6a1eb514",
+   "OldIds": [],
+   "Title": "Zen & Senryu",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "68647cc9-1955-4f4a-8105-0920fc5f7c24",
+   "OldIds": [],
+   "Title": "Summer of Love: The Spirituality and Consciousness of the 1960s",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "b316f52d-636a-417b-a258-fa3f5a24f7d1",
+   "OldIds": [],
+   "Title": "Zen and the Art of the Controlled Accident",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "bf8e63ae-348d-44f4-a932-153b39421c1f",
+   "OldIds": [],
+   "Title": "Dhyana, the Art of Meditation, Volume 1",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "3bf994f3-7e6b-4513-9c28-f9fb7ab09de7",
+   "OldIds": [],
+   "Title": "Why Not Now (Dhyana—The Art of Meditation)",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "b0275d83-59c1-460b-a3e7-aad4831930a5",
+   "OldIds": [],
+   "Title": "Ways of Liberation",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "c4ad9835-c1fd-48fe-8ede-ab535f48591e",
+   "OldIds": [],
+   "Title": "Eastern & Western Zen",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "28ba021d-7784-4847-be2f-4508fec039f2",
+   "OldIds": [],
+   "Title": "Taoism",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "f25f2592-93a4-4016-80a2-2d8823a58d19",
+   "OldIds": [],
+   "Title": "Zen & Meditation",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "d331f607-182f-4d18-9ba0-4a425af2e446",
+   "OldIds": [],
+   "Title": "Tao of Philosophy",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "9352703b-a35b-47da-bdac-b1f871e33e59",
+   "OldIds": [],
+   "Title": "Philosophies of Asia",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "6e7c1b7f-1e45-4044-a829-58b99b2fdc28",
+   "OldIds": [],
+   "Title": "Myth & Religion",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "ba6d57f1-7e6e-430c-9ba7-3cd6ab08e9fe",
+   "OldIds": [],
+   "Title": "The Self",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "6b6cd333-3c58-41c3-b235-2745197b26c9",
+   "OldIds": [],
+   "Title": "Religion of No Religion",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "6548003a-1307-4400-81c1-ef448fe804e4",
+   "OldIds": [],
+   "Title": "Philosophy & Society",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "4da4a2b9-eb7d-4497-9901-510a2ff007ee",
+   "OldIds": [],
+   "Title": "Comparative Philosophy",
+   "Type": "Album",
+   "SecondaryTypes": [
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "3840df0e-4262-4d2c-a507-cf41a726e69f",
+   "OldIds": [],
+   "Title": "Man in Nature / Work as Play",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Compilation",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "30601158-8666-4c57-9526-b7d8b693bc75",
+   "OldIds": [],
+   "Title": "On Meditation / Nothingness",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Compilation",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "4059edd3-5f97-4d47-818d-06169b492c84",
+   "OldIds": [],
+   "Title": "Time / The More It Changes",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Compilation",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "9fa8c5cb-dd93-4e9c-bec0-72af5b90c240",
+   "OldIds": [],
+   "Title": "The Essential Lectures of Alan Watts",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Compilation",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "2012-11-15",
+   "Rating": null
+  },
+  {
+   "Id": "bfaafbe9-b42e-4e0c-9079-55cec1be0164",
+   "OldIds": [],
+   "Title": "Eastern Wisdom and Modern Life",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "2003-04-28",
+   "Rating": null
+  },
+  {
+   "Id": "a85e1c41-4a77-49a5-8606-be869e56d97b",
+   "OldIds": [],
+   "Title": "The Art of Meditation",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "1998-11-11",
+   "Rating": null
+  },
+  {
+   "Id": "fc5d3b40-2ced-4b04-a14a-44de8b1924e9",
+   "OldIds": [],
+   "Title": "4×4 by Watts: Eastern Wisdom and Modern Life, Volume 1",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Compilation",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "1998-08-25",
+   "Rating": null
+  },
+  {
+   "Id": "256f51e0-559b-4f81-a06c-038d8a8c37a9",
+   "OldIds": [],
+   "Title": "4×4 by Watts: Eastern Wisdom and Modern Life",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Compilation",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "1998-08-25",
+   "Rating": null
+  },
+  {
+   "Id": "da4e76c5-d5e0-4c45-90b6-d9ed25a9cbc1",
+   "OldIds": [],
+   "Title": "Zen: The Best of Alan Watts",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Compilation",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "03221b05-bbfb-4f43-aa13-1884333deba8",
+   "OldIds": [],
+   "Title": "4×4 by Watts: Eastern Wisdom and Modern Life, Volume 2",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Compilation",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "1998-08-25",
+   "Rating": null
+  },
+  {
+   "Id": "6d1cb393-882c-4249-9829-9ddb5c0a1f7e",
+   "OldIds": [],
+   "Title": "4×4 by Watts: Eastern Wisdom and Modern Life, Volume 3",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Compilation",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "1998-08-25",
+   "Rating": null
+  },
+  {
+   "Id": "17449ce3-5657-4e9e-95e4-34954f5558b0",
+   "OldIds": [],
+   "Title": "4×4 by Watts: Eastern Wisdom and Modern Life, Volume 4",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Compilation",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "1998-03-21",
+   "Rating": null
+  },
+  {
+   "Id": "75c8b5e2-51ef-4f26-854c-0f34ee62123a",
+   "OldIds": [],
+   "Title": "Still the Mind: An Introduction to Meditation",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Compilation",
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "8c0132a6-fcb5-3137-a6d9-13371d3007ba",
+   "OldIds": [],
+   "Title": "Learning the Human Game",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Compilation",
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "e91c1a2c-bc44-4994-bfd2-a173eb19a900",
+   "OldIds": [],
+   "Title": "Myself: A Case of Mistaken Identity",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Compilation",
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "05f6d7a6-e0ca-4e20-b578-2da288881e5f",
+   "OldIds": [],
+   "Title": "Extended Seminars - Buddhism",
+   "Type": "Other",
+   "SecondaryTypes": [],
+   "ReleaseStatuses": [],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "0a8b9814-b5ac-44ff-ae86-efa2d268ad14",
+   "OldIds": [],
+   "Title": "The Profound Words Of Alan Watts",
+   "Type": "Album",
+   "SecondaryTypes": [],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "2021-07-16",
+   "Rating": null
+  },
+  {
+   "Id": "41b42f2d-e7bc-4d89-9354-9922906c2dea",
+   "OldIds": [],
+   "Title": "The Game of Good and Evil",
+   "Type": "Single",
+   "SecondaryTypes": [],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "2021-07-14",
+   "Rating": null
+  },
+  {
+   "Id": "75fa1610-52eb-4852-96fd-e171d2ca83fb",
+   "OldIds": [],
+   "Title": "Life Is a Journey",
+   "Type": "Single",
+   "SecondaryTypes": [],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "2021-07-05",
+   "Rating": null
+  },
+  {
+   "Id": "186348c3-6b6c-4c2e-9e8d-02addf4e291c",
+   "OldIds": [],
+   "Title": "Listen, Dream",
+   "Type": "Single",
+   "SecondaryTypes": [],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "2019-11-22",
+   "Rating": null
+  },
+  {
+   "Id": "e8b241e8-f273-4845-9509-d334a0ef58b0",
+   "OldIds": [],
+   "Title": "Man, Nature, and the Nature of Man",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Compilation",
+    "Live",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "1991-02-15",
+   "Rating": null
+  },
+  {
+   "Id": "d3aa454b-86b0-47cc-9650-2606929f5b22",
+   "OldIds": [],
+   "Title": "A Spherical Network",
+   "Type": "Single",
+   "SecondaryTypes": [],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "2023-04-12",
+   "Rating": null
+  },
+  {
+   "Id": "cace1e1e-b986-463d-99cc-d6f3d8d781f9",
+   "OldIds": [],
+   "Title": "The Way of Zen",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Audiobook"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "2015-01-27",
+   "Rating": null
+  },
+  {
+   "Id": "1ffff139-0544-4217-b5e3-7477c4f8fa91",
+   "OldIds": [],
+   "Title": "The Way of Zen",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Audiobook"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": null,
+   "Rating": null
+  },
+  {
+   "Id": "8b6140af-7e92-4e7c-9f48-0ae74512c09a",
+   "OldIds": [],
+   "Title": "The Way of Zen",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Audiobook",
+    "Spokenword"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "1989-04-15",
+   "Rating": null
+  },
+  {
+   "Id": "1fc80552-cff2-4349-aad0-929bebfb410a",
+   "OldIds": [],
+   "Title": "The Book: On the Taboo Against Knowing Who You Are",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Audiobook"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "1990-04-15",
+   "Rating": null
+  },
+  {
+   "Id": "45c9b48f-0dea-49cc-9640-5b28183317fa",
+   "OldIds": [],
+   "Title": "Zen Practice, Zen Art",
+   "Type": "Other",
+   "SecondaryTypes": [
+    "Audiobook"
+   ],
+   "ReleaseStatuses": [
+    "Official"
+   ],
+   "ReleaseDate": "1989-12-15",
+   "Rating": null
+  }
+ ],
+ "oldids": []
+}

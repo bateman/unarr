@@ -1,0 +1,3389 @@
+{
+  "body": [
+    {
+      "artist": {
+        "added": "0001-01-01T00:00:00Z",
+        "artistName": "The La’s",
+        "artistType": "Group",
+        "disambiguation": "",
+        "discogsId": 0,
+        "ended": true,
+        "folder": "The La’s",
+        "foreignArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+        "genres": [
+          "Jangle Pop",
+          "Indie Rock",
+          "Britpop",
+          "Indie Pop",
+          "Rock",
+          "Skiffle",
+          "Merseybeat"
+        ],
+        "images": [
+          {
+            "coverType": "fanart",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://assets.fanart.tv/fanart/las-the-5038dd767c6e3.jpg",
+            "url": "/MediaCoverProxy/7cf272868a70e8372fd64196cabb100e38e548c408c300f81d71e482edc2ec22/las-the-5038dd767c6e3.jpg"
+          },
+          {
+            "coverType": "clearlogo",
+            "extension": ".png",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://assets.fanart.tv/fanart/las-the-623363dfbf3c9.png",
+            "url": "/MediaCoverProxy/4af6e08b98b6c5a1154bffebf77326d2ed54ce825e3fa4ed2878bd8b5338a267/las-the-623363dfbf3c9.png"
+          },
+          {
+            "coverType": "poster",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://r2.theaudiodb.com/images/media/artist/thumb/ustvtv1369655648.jpg",
+            "url": "/MediaCoverProxy/2a5ca941b276debe942a25fa6a7a84e852db1cbe5aedca46d150e9933ed0c090/ustvtv1369655648.jpg"
+          }
+        ],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/107074"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/artists/ff3e88b3-7354-4f30-967c-1a61ebc8c642"
+          },
+          {
+            "name": "imdb",
+            "url": "https://www.imdb.com/name/nm3082462/"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q1860769"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000104455"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/the_las"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/86292"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/47Z8LEl3LnQkcpva0xSthT"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/7570"
+          },
+          {
+            "name": "archive",
+            "url": "https://web.archive.org/web/20010428064808/http://www.geocities.com/the_las/"
+          },
+          {
+            "name": "setlist",
+            "url": "https://www.setlist.fm/setlists/the-las-3d6bddf.html"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/27561"
+          },
+          {
+            "name": "youtube",
+            "url": "https://music.youtube.com/channel/UCb3W8Vtown7Y7n5pf5JxBwA"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/de/artist/343575"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/de/artist/343575"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+          },
+          {
+            "name": "ototoy",
+            "url": "https://ototoy.jp/_/default/a/680444"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/gb/artist/343575"
+          },
+          {
+            "name": "soundcloud",
+            "url": "https://soundcloud.com/the-las"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/+noredirect/The+La%E2%80%99s"
+          },
+          {
+            "name": "qobuz",
+            "url": "https://open.qobuz.com/artist/62496"
+          }
+        ],
+        "metadataProfileId": 0,
+        "monitorNewItems": "all",
+        "monitored": false,
+        "nextAlbum": null,
+        "qualityProfileId": 0,
+        "ratings": {
+          "value": 7.0,
+          "votes": 2
+        },
+        "remotePoster": "https://images.lidarr.audio/cache/https://r2.theaudiodb.com/images/media/artist/thumb/ustvtv1369655648.jpg",
+        "status": "ended",
+        "tadbId": 0,
+        "tags": []
+      },
+      "foreignId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+      "id": 1
+    },
+    {
+      "album": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "0001-01-01T00:00:00Z",
+          "artistName": "The La’s",
+          "artistType": "Group",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "folder": "The La’s",
+          "foreignArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+          "genres": [
+            "Jangle Pop",
+            "Indie Rock",
+            "Britpop",
+            "Indie Pop",
+            "Rock",
+            "Skiffle",
+            "Merseybeat"
+          ],
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/107074"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/ff3e88b3-7354-4f30-967c-1a61ebc8c642"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm3082462/"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q1860769"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000104455"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/the_las"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/86292"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/47Z8LEl3LnQkcpva0xSthT"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/7570"
+            },
+            {
+              "name": "archive",
+              "url": "https://web.archive.org/web/20010428064808/http://www.geocities.com/the_las/"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/the-las-3d6bddf.html"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/27561"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCb3W8Vtown7Y7n5pf5JxBwA"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "ototoy",
+              "url": "https://ototoy.jp/_/default/a/680444"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/343575"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/the-las"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/+noredirect/The+La%E2%80%99s"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/62496"
+            }
+          ],
+          "metadataProfileId": 0,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "qualityProfileId": 0,
+          "ratings": {
+            "value": 7.0,
+            "votes": 2
+          },
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 0,
+        "disambiguation": "",
+        "duration": 6529731,
+        "foreignAlbumId": "f57d03ff-b0a5-3b73-a14c-a5ed5f8cd956",
+        "genres": [
+          "Indie Rock",
+          "Britpop",
+          "Rock",
+          "Jangle Pop",
+          "Pop Rock",
+          "Indie Pop",
+          "Alternative Rock"
+        ],
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/af33d401-d6a8-429b-8803-8bef43fef5c8/41499780349-1200.jpg",
+            "url": "/MediaCoverProxy/6cdca13a2794994c5f6df17001c2145f381bf340931e341db75f3917fba8a3f8/41499780349-1200.jpg"
+          },
+          {
+            "coverType": "disc",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/b740fb8e-942a-3437-823c-26fe0d805459/10495095163-1200.jpg",
+            "url": "/MediaCoverProxy/4b30ee8257a37fab166b8836cad7c1daf4557f8591deec135fdb0abd46672799/10495095163-1200.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/6557"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q820561"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0000453608"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/release/album/the_las/the_las/"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "http://www.musik-sammler.de/album/88933"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          },
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 2
+          }
+        ],
+        "mediumCount": 2,
+        "monitored": false,
+        "profileId": 0,
+        "ratings": {
+          "value": 7.0,
+          "votes": 4
+        },
+        "releaseDate": "1990-01-01T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 0,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2112729,
+            "foreignReleaseId": "8ca6875c-82e7-4445-b5bc-0b93a651edff",
+            "format": "CD",
+            "id": 0,
+            "label": [
+              "Go! Discs"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "The La’s",
+            "trackCount": 12
+          },
+          {
+            "albumId": 0,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2112729,
+            "foreignReleaseId": "b740fb8e-942a-3437-823c-26fe0d805459",
+            "format": "CD",
+            "id": 0,
+            "label": [
+              "Go! Discs",
+              "London Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "The La's",
+            "trackCount": 12
+          },
+          {
+            "albumId": 0,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2112729,
+            "foreignReleaseId": "f1d794a4-485f-36be-829d-7e4b195cb342",
+            "format": "12\" Vinyl",
+            "id": 0,
+            "label": [
+              "Go! Discs"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "The La's",
+            "trackCount": 12
+          },
+          {
+            "albumId": 0,
+            "country": [
+              "Japan"
+            ],
+            "disambiguation": "",
+            "duration": 3740000,
+            "foreignReleaseId": "ab04a1e3-1091-4014-b7b5-4fda9d8e7779",
+            "format": "CD",
+            "id": 0,
+            "label": [],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "The La's",
+            "trackCount": 20
+          },
+          {
+            "albumId": 0,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2112729,
+            "foreignReleaseId": "3ab9c3da-a418-3c41-b451-2f07e539815b",
+            "format": "12\" Vinyl",
+            "id": 0,
+            "label": [
+              "Plain Recordings"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "The La's",
+            "trackCount": 12
+          },
+          {
+            "albumId": 0,
+            "country": [
+              "Japan"
+            ],
+            "disambiguation": "",
+            "duration": 2112729,
+            "foreignReleaseId": "8beddf72-d3ae-323a-9481-a93cd4e85421",
+            "format": "CD",
+            "id": 0,
+            "label": [
+              "Polydor"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "The La's",
+            "trackCount": 12
+          },
+          {
+            "albumId": 0,
+            "country": [
+              "Canada"
+            ],
+            "disambiguation": "",
+            "duration": 2109000,
+            "foreignReleaseId": "af33d401-d6a8-429b-8803-8bef43fef5c8",
+            "format": "CD",
+            "id": 0,
+            "label": [
+              "Go! Discs",
+              "PolyGram"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "The La's",
+            "trackCount": 12
+          },
+          {
+            "albumId": 0,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "digitally remastered",
+            "duration": 3201700,
+            "foreignReleaseId": "1d0e2a5e-e24a-48b6-873b-01252fd0d599",
+            "format": "CD",
+            "id": 0,
+            "label": [
+              "Go! Discs"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "The La’s",
+            "trackCount": 17
+          },
+          {
+            "albumId": 0,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "deluxe edition",
+            "duration": 6529731,
+            "foreignReleaseId": "1d2f825e-e9fa-44d7-91f9-42dab2a3aa46",
+            "format": "2xCD",
+            "id": 0,
+            "label": [
+              "Polydor"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": true,
+            "status": "Official",
+            "title": "The La’s",
+            "trackCount": 38
+          },
+          {
+            "albumId": 0,
+            "country": [],
+            "disambiguation": "Deluxe Edition",
+            "duration": 6474000,
+            "foreignReleaseId": "db03bda7-99ff-4506-8c43-b671346ac197",
+            "format": "Digital Media",
+            "id": 0,
+            "label": [
+              "UMC"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "The La’s",
+            "trackCount": 38
+          },
+          {
+            "albumId": 0,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 4654000,
+            "foreignReleaseId": "6989c20a-8428-49d8-890d-591111d0307e",
+            "format": "Digital Media",
+            "id": 0,
+            "label": [
+              "[no label]"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "The La’s 1987",
+            "trackCount": 25
+          },
+          {
+            "albumId": 0,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2116232,
+            "foreignReleaseId": "55be68ad-8cd7-47eb-ad72-7488ad4b9368",
+            "format": "Digital Media",
+            "id": 0,
+            "label": [
+              "Polydor Associated Labels"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "The La's",
+            "trackCount": 12
+          }
+        ],
+        "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/af33d401-d6a8-429b-8803-8bef43fef5c8/41499780349-1200.jpg",
+        "secondaryTypes": [],
+        "title": "The La’s"
+      },
+      "foreignId": "f57d03ff-b0a5-3b73-a14c-a5ed5f8cd956",
+      "id": 2
+    },
+    {
+      "album": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "0001-01-01T00:00:00Z",
+          "artistName": "The La’s",
+          "artistType": "Group",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "folder": "The La’s",
+          "foreignArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+          "genres": [
+            "Jangle Pop",
+            "Indie Rock",
+            "Britpop",
+            "Indie Pop",
+            "Rock",
+            "Skiffle",
+            "Merseybeat"
+          ],
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/107074"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/ff3e88b3-7354-4f30-967c-1a61ebc8c642"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm3082462/"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q1860769"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000104455"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/the_las"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/86292"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/47Z8LEl3LnQkcpva0xSthT"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/7570"
+            },
+            {
+              "name": "archive",
+              "url": "https://web.archive.org/web/20010428064808/http://www.geocities.com/the_las/"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/the-las-3d6bddf.html"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/27561"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCb3W8Vtown7Y7n5pf5JxBwA"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "ototoy",
+              "url": "https://ototoy.jp/_/default/a/680444"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/343575"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/the-las"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/+noredirect/The+La%E2%80%99s"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/62496"
+            }
+          ],
+          "metadataProfileId": 0,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "qualityProfileId": 0,
+          "ratings": {
+            "value": 7.0,
+            "votes": 2
+          },
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 0,
+        "disambiguation": "",
+        "duration": 4798000,
+        "foreignAlbumId": "9e61b4ea-16b9-4016-9bfd-4c3c01a2e4e3",
+        "genres": [
+          "Indie Rock",
+          "Rock"
+        ],
+        "images": [],
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/6631"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": false,
+        "profileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "2010-04-12T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 0,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 4798000,
+            "foreignReleaseId": "46bec0b3-3d78-42ac-a9f4-7d0236d46c42",
+            "format": "CD",
+            "id": 0,
+            "label": [
+              "Viper"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "The La's 1986-1987 Callin' All",
+            "trackCount": 30
+          },
+          {
+            "albumId": 0,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 2423000,
+            "foreignReleaseId": "cee997df-b2e1-408f-beab-3b1ffb4d9448",
+            "format": "Digital Media",
+            "id": 0,
+            "label": [],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Callin' All (1986-1987)",
+            "trackCount": 14
+          }
+        ],
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "title": "The La's 1986-1987 Callin' All"
+      },
+      "foreignId": "9e61b4ea-16b9-4016-9bfd-4c3c01a2e4e3",
+      "id": 3
+    },
+    {
+      "artist": {
+        "added": "0001-01-01T00:00:00Z",
+        "artistName": "The La Salle Sisters",
+        "disambiguation": "50's Artists",
+        "discogsId": 0,
+        "ended": false,
+        "folder": "The La Salle Sisters",
+        "foreignArtistId": "f8d49660-6737-4c21-83b7-7ec397c130f2",
+        "genres": [],
+        "images": [],
+        "lastAlbum": null,
+        "links": [],
+        "metadataProfileId": 0,
+        "monitorNewItems": "all",
+        "monitored": false,
+        "nextAlbum": null,
+        "qualityProfileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "foreignId": "f8d49660-6737-4c21-83b7-7ec397c130f2",
+      "id": 4
+    },
+    {
+      "artist": {
+        "added": "0001-01-01T00:00:00Z",
+        "artistName": "The La Salles",
+        "disambiguation": "",
+        "discogsId": 0,
+        "ended": false,
+        "folder": "The La Salles",
+        "foreignArtistId": "31f0395f-aa28-462a-9615-4e8e8f6aa7bb",
+        "genres": [],
+        "images": [],
+        "lastAlbum": null,
+        "links": [],
+        "metadataProfileId": 0,
+        "monitorNewItems": "all",
+        "monitored": false,
+        "nextAlbum": null,
+        "qualityProfileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "status": "continuing",
+        "tadbId": 0,
+        "tags": []
+      },
+      "foreignId": "31f0395f-aa28-462a-9615-4e8e8f6aa7bb",
+      "id": 5
+    },
+    {
+      "album": {
+        "albumType": "EP",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "0001-01-01T00:00:00Z",
+          "artistName": "The Japanese House",
+          "artistType": "Person",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": false,
+          "folder": "The Japanese House",
+          "foreignArtistId": "5db88fae-df24-490e-971a-1b3fe8d373ea",
+          "genres": [
+            "Indie Pop",
+            "Dream Pop",
+            "Electropop",
+            "Pop",
+            "Yacht Rock",
+            "Indietronica",
+            "Indie Rock"
+          ],
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/japanesehouse"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCrLuCLvpoujXvKP8FpkCIJQ"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/programmes/profiles/1836vrNtnvhXt8Qjr8x0bJq/the-japanese-house"
+            },
+            {
+              "name": "thejapanesehouse",
+              "url": "https://www.thejapanesehouse.co.uk/"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/4374289"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q28739912"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/8552784"
+            },
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/Japanesehouse"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/thejapanesehouse/"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/3IunaFjvNKj98JW89JYv9u"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/7608580"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0003379906"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/The+Japanese+House"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/6632537"
+            },
+            {
+              "name": "tiktok",
+              "url": "https://www.tiktok.com/@thejapanesehouse"
+            },
+            {
+              "name": "bandcamp",
+              "url": "https://thejapanesehouse.bandcamp.com/"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/3496155286616787180007"
+            },
+            {
+              "name": "d-nb",
+              "url": "https://d-nb.info/gnd/1180430174"
+            },
+            {
+              "name": "beatport",
+              "url": "https://www.beatport.com/artist/the-japanese-house/518331"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/971811598"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/11184733"
+            }
+          ],
+          "metadataProfileId": 0,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "qualityProfileId": 0,
+          "ratings": {
+            "value": 10.0,
+            "votes": 1
+          },
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 0,
+        "disambiguation": "",
+        "duration": 781000,
+        "foreignAlbumId": "3ff5c172-31e6-4349-a034-fcc742d80936",
+        "genres": [],
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/d7006186-c142-41d1-86a3-d2f70d5bfe14/38371932227-1200.jpg",
+            "url": "/MediaCoverProxy/36b575c0dd65fc3c517a33cd7fe67071248250c70de6ab0de54614bd25c4067d/38371932227-1200.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q85807676"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "Digital Media",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": false,
+        "profileId": 0,
+        "ratings": {
+          "value": 10.0,
+          "votes": 1
+        },
+        "releaseDate": "2019-08-07T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 0,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 781000,
+            "foreignReleaseId": "9b8c2077-a8f8-47a4-ab15-ef90f3dd76a0",
+            "format": "Digital Media",
+            "id": 0,
+            "label": [],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "The LA Sessions",
+            "trackCount": 4
+          },
+          {
+            "albumId": 0,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 782833,
+            "foreignReleaseId": "191b9bf2-16f6-4f8d-a17c-7d0798f73e82",
+            "format": "Digital Media",
+            "id": 0,
+            "label": [
+              "Dirty Hit"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "The LA Sessions (Live)",
+            "trackCount": 4
+          },
+          {
+            "albumId": 0,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 782830,
+            "foreignReleaseId": "d7006186-c142-41d1-86a3-d2f70d5bfe14",
+            "format": "Digital Media",
+            "id": 0,
+            "label": [
+              "Dirty Hit"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "The LA Sessions",
+            "trackCount": 4
+          }
+        ],
+        "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/d7006186-c142-41d1-86a3-d2f70d5bfe14/38371932227-1200.jpg",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "title": "The LA Sessions"
+      },
+      "foreignId": "3ff5c172-31e6-4349-a034-fcc742d80936",
+      "id": 6
+    },
+    {
+      "album": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "0001-01-01T00:00:00Z",
+          "artistName": "Ben Powell",
+          "artistType": "Person",
+          "disambiguation": "violinist",
+          "discogsId": 0,
+          "ended": true,
+          "folder": "Ben Powell",
+          "foreignArtistId": "9a04355b-50da-4ad4-b307-975d9ea3e602",
+          "genres": [],
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "ben-powell",
+              "url": "https://www.ben-powell.com/"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/3867541"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/user/jettrailjazz"
+            },
+            {
+              "name": "cdbaby",
+              "url": "https://store.cdbaby.com/Artist/BenPowell"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/artist/id304271561"
+            },
+            {
+              "name": "loc",
+              "url": "http://id.loc.gov/authorities/names/no2013045091"
+            }
+          ],
+          "metadataProfileId": 0,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "qualityProfileId": 0,
+          "ratings": {
+            "value": 0,
+            "votes": 0
+          },
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 0,
+        "disambiguation": "",
+        "duration": 4127768,
+        "foreignAlbumId": "091412fd-7e27-4b07-aac2-f0e91c3f471e",
+        "genres": [],
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/00f8b291-8fc0-4dcb-a751-4f51f30f0348/32254414149-1200.jpg",
+            "url": "/MediaCoverProxy/e8006120049f120d3abbb04dcd0cb31c515cf62d4448b7e3a8e85d9aa6580ffe/32254414149-1200.jpg"
+          }
+        ],
+        "links": [],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": false,
+        "profileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "2016-03-01T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 0,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 4127768,
+            "foreignReleaseId": "00f8b291-8fc0-4dcb-a751-4f51f30f0348",
+            "format": "CD",
+            "id": 0,
+            "label": [
+              "Ben Powell Music"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "The LA Sessions",
+            "trackCount": 14
+          }
+        ],
+        "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/00f8b291-8fc0-4dcb-a751-4f51f30f0348/32254414149-1200.jpg",
+        "secondaryTypes": [],
+        "title": "The LA Sessions"
+      },
+      "foreignId": "091412fd-7e27-4b07-aac2-f0e91c3f471e",
+      "id": 7
+    },
+    {
+      "album": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "0001-01-01T00:00:00Z",
+          "artistName": "Willodean",
+          "artistType": "Group",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": false,
+          "folder": "Willodean",
+          "foreignArtistId": "c86c4245-27ad-49b0-8ffa-ed72a8d5da89",
+          "genres": [],
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/0FjT1MutTIU9rwK5zMeXCQ"
+            }
+          ],
+          "metadataProfileId": 0,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "qualityProfileId": 0,
+          "ratings": {
+            "value": 0,
+            "votes": 0
+          },
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 0,
+        "disambiguation": "",
+        "duration": 1648000,
+        "foreignAlbumId": "b3a6fc40-4fb6-47aa-9ac9-884b589987e6",
+        "genres": [],
+        "images": [],
+        "links": [],
+        "media": [
+          {
+            "mediumFormat": "Digital Media",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": false,
+        "profileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "2020-03-06T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 0,
+            "country": [],
+            "disambiguation": "",
+            "duration": 1648000,
+            "foreignReleaseId": "14369d3d-2fd8-41f7-a22e-6459ce5f1e94",
+            "format": "Digital Media",
+            "id": 0,
+            "label": [
+              "Bigger Better More Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "The LA Sessions",
+            "trackCount": 7
+          }
+        ],
+        "secondaryTypes": [],
+        "title": "The LA Sessions"
+      },
+      "foreignId": "b3a6fc40-4fb6-47aa-9ac9-884b589987e6",
+      "id": 8
+    },
+    {
+      "album": {
+        "albumType": "Single",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "0001-01-01T00:00:00Z",
+          "artistName": "Talk of the Town",
+          "artistType": "Group",
+          "disambiguation": "Dutch producers",
+          "discogsId": 0,
+          "ended": false,
+          "folder": "Talk of the Town",
+          "foreignArtistId": "4d314b34-5500-47d5-bc36-b9ba8510a3e0",
+          "genres": [],
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/209231"
+            }
+          ],
+          "metadataProfileId": 0,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "qualityProfileId": 0,
+          "ratings": {
+            "value": 0,
+            "votes": 0
+          },
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 0,
+        "disambiguation": "",
+        "duration": 752159,
+        "foreignAlbumId": "80349f97-a454-4741-9de4-45f6e8062e8d",
+        "genres": [
+          "Electronic",
+          "House"
+        ],
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/1c4d4353-ffa0-4c9d-9751-df1509aec9ce/42558010528-1200.jpg",
+            "url": "/MediaCoverProxy/f6101d7d990d743381c305047332e23b2755d740b24ad1eb2da6ea3ffc9b9468/42558010528-1200.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/195717"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": false,
+        "profileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "1994-01-01T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 0,
+            "country": [
+              "Netherlands"
+            ],
+            "disambiguation": "",
+            "duration": 752159,
+            "foreignReleaseId": "062d37a8-9e56-42fa-9cc9-088a434f64f0",
+            "format": "CD",
+            "id": 0,
+            "label": [
+              "KOCH International"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "The La-La Song",
+            "trackCount": 3
+          }
+        ],
+        "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/1c4d4353-ffa0-4c9d-9751-df1509aec9ce/42558010528-1200.jpg",
+        "secondaryTypes": [],
+        "title": "The La-La Song"
+      },
+      "foreignId": "80349f97-a454-4741-9de4-45f6e8062e8d",
+      "id": 9
+    },
+    {
+      "album": {
+        "albumType": "Single",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "0001-01-01T00:00:00Z",
+          "artistName": "The Astronauts",
+          "artistType": "Group",
+          "disambiguation": "USA surf band",
+          "discogsId": 0,
+          "ended": true,
+          "folder": "The Astronauts",
+          "foreignArtistId": "e97d0a22-6b6d-46d8-a189-54311bfeebf4",
+          "genres": [
+            "Surf Rock"
+          ],
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/525199"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q10695385"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/the_astronauts"
+            },
+            {
+              "name": "waybackattack",
+              "url": "http://www.waybackattack.com/astronauts.html"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/2lEie1NgwN8NqCvLsCd0H7"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/335390"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id766966092"
+            },
+            {
+              "name": "secondhandsongs",
+              "url": "https://secondhandsongs.com/artist/6501"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/140862066"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm0960497/"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000753852"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/347387"
+            },
+            {
+              "name": "genius",
+              "url": "https://genius.com/artists/The-astronauts"
+            }
+          ],
+          "metadataProfileId": 0,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "qualityProfileId": 0,
+          "ratings": {
+            "value": 0,
+            "votes": 0
+          },
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 0,
+        "disambiguation": "",
+        "duration": 265000,
+        "foreignAlbumId": "f8728851-d5d5-445f-9f0d-93a111cac1f9",
+        "genres": [
+          "Pop Rock",
+          "Rock",
+          "Surf"
+        ],
+        "images": [],
+        "links": [],
+        "media": [
+          {
+            "mediumFormat": "7\" Vinyl",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": false,
+        "profileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "1965-08-01T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 0,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 265000,
+            "foreignReleaseId": "f1f8a685-8eed-4fe1-a7f2-96da032c93d8",
+            "format": "7\" Vinyl",
+            "id": 0,
+            "label": [
+              "RCA Victor"
+            ],
+            "media": [
+              {
+                "mediumFormat": "7\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "The La La La Song",
+            "trackCount": 2
+          }
+        ],
+        "secondaryTypes": [],
+        "title": "The La La La Song"
+      },
+      "foreignId": "f8728851-d5d5-445f-9f0d-93a111cac1f9",
+      "id": 10
+    },
+    {
+      "album": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "0001-01-01T00:00:00Z",
+          "artistName": "moe.",
+          "artistType": "Group",
+          "disambiguation": "US jam band",
+          "discogsId": 0,
+          "ended": false,
+          "folder": "moe",
+          "foreignArtistId": "5fab339d-5dd4-42b0-8d70-496a4493ed59",
+          "genres": [
+            "Rock",
+            "Jam Band",
+            "Progressive Rock"
+          ],
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "moe",
+              "url": "http://www.moe.org/"
+            },
+            {
+              "name": "archive",
+              "url": "https://archive.org/details/moe"
+            },
+            {
+              "name": "wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Moe_(band)"
+            },
+            {
+              "name": "moerons",
+              "url": "http://www.moerons.com/"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/1174645"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q6889949"
+            },
+            {
+              "name": "wikimedia",
+              "url": "https://commons.wikimedia.org/wiki/File:Moeband.JPG"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000574143"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/moe_"
+            },
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/moe.org"
+            },
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/moeperiod"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/moetheband/"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCfCrk1wq4_cKjHO79HX5_Sg"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/2ZfHMUPrxoZNDTBPHmmdhj"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/3502373"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/71729"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/135977733"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/183105"
+            }
+          ],
+          "metadataProfileId": 0,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "qualityProfileId": 0,
+          "ratings": {
+            "value": 10.0,
+            "votes": 1
+          },
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 0,
+        "disambiguation": "",
+        "duration": 2726000,
+        "foreignAlbumId": "22e82d1c-566a-4773-a336-f053c0cca2f9",
+        "genres": [],
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/a337723d-291e-4d73-8676-8d224ff7d41c/29425731506-1200.jpg",
+            "url": "/MediaCoverProxy/552affde935d1369367ec250ed7311449f13fbf318efde35679e00313b3b81c8/29425731506-1200.jpg"
+          }
+        ],
+        "links": [],
+        "media": [
+          {
+            "mediumFormat": "Digital Media",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": false,
+        "profileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "2012-01-20T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 0,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 2726000,
+            "foreignReleaseId": "a337723d-291e-4d73-8676-8d224ff7d41c",
+            "format": "Digital Media",
+            "id": 0,
+            "label": [
+              "Sugar Hill Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "What Happened To The LA LA's",
+            "trackCount": 10
+          }
+        ],
+        "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/a337723d-291e-4d73-8676-8d224ff7d41c/29425731506-1200.jpg",
+        "secondaryTypes": [],
+        "title": "What Happened To The LA LA's"
+      },
+      "foreignId": "22e82d1c-566a-4773-a336-f053c0cca2f9",
+      "id": 11
+    },
+    {
+      "album": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "0001-01-01T00:00:00Z",
+          "artistName": "Jamiroquai",
+          "artistType": "Group",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": false,
+          "folder": "Jamiroquai",
+          "foreignArtistId": "f4857fb9-e255-4dc6-bd01-e4ca7cc68544",
+          "genres": [
+            "Acid Jazz",
+            "Funk",
+            "Disco",
+            "House",
+            "R&B"
+          ],
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/8029"
+            },
+            {
+              "name": "jamiroquai",
+              "url": "http://www.jamiroquai.co.uk/"
+            },
+            {
+              "name": "funkin",
+              "url": "http://funkin.com/"
+            },
+            {
+              "name": "musicmoz",
+              "url": "https://musicmoz.org/Bands_and_Artists/J/Jamiroquai/"
+            },
+            {
+              "name": "myspace",
+              "url": "https://myspace.com/jamiroquai"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm2444725/"
+            },
+            {
+              "name": "jamirosite",
+              "url": "http://www.jamirosite.com/"
+            },
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/JamiroquaiOfficial"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/f4857fb9-e255-4dc6-bd01-e4ca7cc68544"
+            },
+            {
+              "name": "jamitaly",
+              "url": "http://www.jamitaly.com/"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000176358"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Jamiroquai"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q202041"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/jamiroquai"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/136986910"
+            },
+            {
+              "name": "wikimedia",
+              "url": "https://commons.wikimedia.org/wiki/File:JamiroquaiAtChicago.jpg"
+            },
+            {
+              "name": "muzikum",
+              "url": "http://muzikum.eu/en/122-5343/jamiroquai/lyrics.html"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/7"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/6J7biCazzYhU3gM9j1wfid"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/jamiroquai/"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/jamiroquaihq/"
+            },
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/JamiroquaiHQ"
+            },
+            {
+              "name": "d-nb",
+              "url": "https://d-nb.info/gnd/3053150-0"
+            },
+            {
+              "name": "bnf",
+              "url": "https://catalogue.bnf.fr/ark:/12148/cb162087366"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/59892"
+            },
+            {
+              "name": "jamiroquai",
+              "url": "http://www.jamiroquai.com/"
+            },
+            {
+              "name": "loc",
+              "url": "http://id.loc.gov/authorities/names/no97070733"
+            },
+            {
+              "name": "worldcat",
+              "url": "https://www.worldcat.org/identities/lccn-no97070733"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/jamiroquai"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/526"
+            },
+            {
+              "name": "45cat",
+              "url": "https://www.45cat.com/artist/jamiroquai"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/954"
+            },
+            {
+              "name": "cdjapan",
+              "url": "https://www.cdjapan.co.jp/person/700312490"
+            },
+            {
+              "name": "genius",
+              "url": "https://genius.com/artists/Jamiroquai"
+            },
+            {
+              "name": "livefans",
+              "url": "https://www.livefans.jp/artists/7065"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/jamiroquai"
+            },
+            {
+              "name": "musixmatch",
+              "url": "https://www.musixmatch.com/artist/Jamiroquai"
+            },
+            {
+              "name": "napster",
+              "url": "https://us.napster.com/artist/jamiroquai"
+            },
+            {
+              "name": "secondhandsongs",
+              "url": "https://secondhandsongs.com/artist/5370"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/jamiroquai-63d632d7.html"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Jamiroquai/"
+            },
+            {
+              "name": "junodownload",
+              "url": "https://www.junodownload.com/artists/Jamiroquai/releases/"
+            },
+            {
+              "name": "beatport",
+              "url": "https://www.beatport.com/artist/jamiroquai/38843"
+            },
+            {
+              "name": "7digital",
+              "url": "https://uk.7digital.com/artist/jamiroquai"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/475902"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UCd8wWXk6fSa8b8WaZbpWgvg"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/us-en/interpreter/jamiroquai/111444"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/us-en/interpreter/jamiroquai/111444"
+            },
+            {
+              "name": "amazon",
+              "url": "https://music.amazon.co.uk/artists/B000RHRALI"
+            },
+            {
+              "name": "threads",
+              "url": "https://www.threads.com/@jamiroquaihq"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCUm5pe2-OfQVofZEQGuYGHg"
+            },
+            {
+              "name": "tiktok",
+              "url": "https://www.tiktok.com/@jamiroquai_hq"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/gb/artist/id475902"
+            }
+          ],
+          "metadataProfileId": 0,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "qualityProfileId": 0,
+          "ratings": {
+            "value": 9.7,
+            "votes": 7
+          },
+          "status": "continuing",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 0,
+        "disambiguation": "",
+        "duration": 5533000,
+        "foreignAlbumId": "0c6e7fd7-32e3-4d9a-94df-2cc90b781f1e",
+        "genres": [],
+        "images": [],
+        "links": [],
+        "media": [
+          {
+            "mediumFormat": "Unknown",
+            "mediumName": "Unknown",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": false,
+        "profileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "0001-01-01T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 0,
+            "country": [],
+            "disambiguation": "",
+            "duration": 5533000,
+            "foreignReleaseId": "175c69d7-f8db-4c34-8ed5-e5e90438fb23",
+            "format": "Unknown",
+            "id": 0,
+            "label": [],
+            "media": [
+              {
+                "mediumFormat": "Unknown",
+                "mediumName": "Unknown",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Bootleg",
+            "title": "2007-03-07: Live at the La Scala, London, UK",
+            "trackCount": 11
+          }
+        ],
+        "secondaryTypes": [
+          "Live"
+        ],
+        "title": "2007-03-07: Live at the La Scala, London, UK"
+      },
+      "foreignId": "0c6e7fd7-32e3-4d9a-94df-2cc90b781f1e",
+      "id": 12
+    },
+    {
+      "album": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "0001-01-01T00:00:00Z",
+          "artistName": "The La’s",
+          "artistType": "Group",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "folder": "The La’s",
+          "foreignArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+          "genres": [
+            "Jangle Pop",
+            "Indie Rock",
+            "Britpop",
+            "Indie Pop",
+            "Rock",
+            "Skiffle",
+            "Merseybeat"
+          ],
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/107074"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/ff3e88b3-7354-4f30-967c-1a61ebc8c642"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm3082462/"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q1860769"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000104455"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/the_las"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/86292"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/47Z8LEl3LnQkcpva0xSthT"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/7570"
+            },
+            {
+              "name": "archive",
+              "url": "https://web.archive.org/web/20010428064808/http://www.geocities.com/the_las/"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/the-las-3d6bddf.html"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/27561"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCb3W8Vtown7Y7n5pf5JxBwA"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "ototoy",
+              "url": "https://ototoy.jp/_/default/a/680444"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/343575"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/the-las"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/+noredirect/The+La%E2%80%99s"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/62496"
+            }
+          ],
+          "metadataProfileId": 0,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "qualityProfileId": 0,
+          "ratings": {
+            "value": 7.0,
+            "votes": 2
+          },
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 0,
+        "disambiguation": "",
+        "duration": 4779000,
+        "foreignAlbumId": "23339de2-3b17-3813-905d-5502b1031f6c",
+        "genres": [
+          "Indie Rock",
+          "Rock"
+        ],
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/ddd61148-f442-425f-b4e3-7b0ed3052df7/24594988186-1200.jpg",
+            "url": "/MediaCoverProxy/02d614345b38044a5047a9d4e19e54c02325a87e6a1f5887223a6538c66b69e5/24594988186-1200.jpg"
+          },
+          {
+            "coverType": "disc",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/ddd61148-f442-425f-b4e3-7b0ed3052df7/24594992789-1200.jpg",
+            "url": "/MediaCoverProxy/3f9930b35fd9110ed27d64fd2598b2619be6e2c160a13d0b7fdc8679124c3dae/24594992789-1200.jpg"
+          }
+        ],
+        "links": [],
+        "media": [
+          {
+            "mediumFormat": "Digital Media",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": false,
+        "profileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "2001-07-02T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 0,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2268000,
+            "foreignReleaseId": "ddd61148-f442-425f-b4e3-7b0ed3052df7",
+            "format": "CD",
+            "id": 0,
+            "label": [
+              "Viper"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Callin' All: Lost La's 1986-1987",
+            "trackCount": 14
+          },
+          {
+            "albumId": 0,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 4779000,
+            "foreignReleaseId": "3578891c-b90a-4c21-9978-e1214a437333",
+            "format": "Digital Media",
+            "id": 0,
+            "label": [
+              "[no label]"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Lost La’s 1986-1987 Callin' All (Remastered with Bonus Tracks)",
+            "trackCount": 30
+          }
+        ],
+        "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/ddd61148-f442-425f-b4e3-7b0ed3052df7/24594988186-1200.jpg",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "title": "Callin' All: Lost La's 1986-1987"
+      },
+      "foreignId": "23339de2-3b17-3813-905d-5502b1031f6c",
+      "id": 13
+    },
+    {
+      "album": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "0001-01-01T00:00:00Z",
+          "artistName": "The La’s",
+          "artistType": "Group",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "folder": "The La’s",
+          "foreignArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+          "genres": [
+            "Jangle Pop",
+            "Indie Rock",
+            "Britpop",
+            "Indie Pop",
+            "Rock",
+            "Skiffle",
+            "Merseybeat"
+          ],
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/107074"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/ff3e88b3-7354-4f30-967c-1a61ebc8c642"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm3082462/"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q1860769"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000104455"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/the_las"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/86292"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/47Z8LEl3LnQkcpva0xSthT"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/7570"
+            },
+            {
+              "name": "archive",
+              "url": "https://web.archive.org/web/20010428064808/http://www.geocities.com/the_las/"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/the-las-3d6bddf.html"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/27561"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCb3W8Vtown7Y7n5pf5JxBwA"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "ototoy",
+              "url": "https://ototoy.jp/_/default/a/680444"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/343575"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/the-las"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/+noredirect/The+La%E2%80%99s"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/62496"
+            }
+          ],
+          "metadataProfileId": 0,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "qualityProfileId": 0,
+          "ratings": {
+            "value": 7.0,
+            "votes": 2
+          },
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 0,
+        "disambiguation": "",
+        "duration": 2991000,
+        "foreignAlbumId": "1bea76c1-07b5-320b-a0e1-4351c822e924",
+        "genres": [
+          "Rock",
+          "Alternative Rock",
+          "Indie Rock"
+        ],
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/ae6d381a-f27f-42a1-88b4-99d33f3b3295/18125219674-1200.jpg",
+            "url": "/MediaCoverProxy/fd74013b729308ca6d8fe618143419137d1cbc9f76df04ab35c0821f4bffc9c9/18125219674-1200.jpg"
+          },
+          {
+            "coverType": "disc",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/ae6d381a-f27f-42a1-88b4-99d33f3b3295/18125223000-1200.jpg",
+            "url": "/MediaCoverProxy/ac7e1329d97c428fcebb7410649f50a9ae0b9251a7763f4f18b078927c7d7302/18125223000-1200.jpg"
+          }
+        ],
+        "links": [],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": false,
+        "profileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "1999-10-04T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 0,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2991000,
+            "foreignReleaseId": "ae6d381a-f27f-42a1-88b4-99d33f3b3295",
+            "format": "CD",
+            "id": 0,
+            "label": [
+              "Viper"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Breakloose: Lost La's 1984-1986",
+            "trackCount": 14
+          }
+        ],
+        "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/ae6d381a-f27f-42a1-88b4-99d33f3b3295/18125219674-1200.jpg",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "title": "Breakloose: Lost La's 1984-1986"
+      },
+      "foreignId": "1bea76c1-07b5-320b-a0e1-4351c822e924",
+      "id": 14
+    },
+    {
+      "album": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "0001-01-01T00:00:00Z",
+          "artistName": "The La’s",
+          "artistType": "Group",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "folder": "The La’s",
+          "foreignArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+          "genres": [
+            "Jangle Pop",
+            "Indie Rock",
+            "Britpop",
+            "Indie Pop",
+            "Rock",
+            "Skiffle",
+            "Merseybeat"
+          ],
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/107074"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/ff3e88b3-7354-4f30-967c-1a61ebc8c642"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm3082462/"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q1860769"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000104455"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/the_las"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/86292"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/47Z8LEl3LnQkcpva0xSthT"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/7570"
+            },
+            {
+              "name": "archive",
+              "url": "https://web.archive.org/web/20010428064808/http://www.geocities.com/the_las/"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/the-las-3d6bddf.html"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/27561"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCb3W8Vtown7Y7n5pf5JxBwA"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "ototoy",
+              "url": "https://ototoy.jp/_/default/a/680444"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/343575"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/the-las"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/+noredirect/The+La%E2%80%99s"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/62496"
+            }
+          ],
+          "metadataProfileId": 0,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "qualityProfileId": 0,
+          "ratings": {
+            "value": 7.0,
+            "votes": 2
+          },
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 0,
+        "disambiguation": "",
+        "duration": 3003000,
+        "foreignAlbumId": "29d5e83c-d5a2-4a01-94dd-d6dc7da4c30c",
+        "genres": [
+          "Alternative Rock",
+          "Indie Rock",
+          "Rock"
+        ],
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/81779fb6-e71a-452b-b5c5-4af47c8202af/19255667604-1200.jpg",
+            "url": "/MediaCoverProxy/00c509b80f2f8f71fba94660e23dbe187c852c6fc35c91f75af25ac3e8c07af4/19255667604-1200.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/6622"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0000530449"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": false,
+        "profileId": 0,
+        "ratings": {
+          "value": 7.0,
+          "votes": 2
+        },
+        "releaseDate": "2009-01-01T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 0,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 3003000,
+            "foreignReleaseId": "81779fb6-e71a-452b-b5c5-4af47c8202af",
+            "format": "CD",
+            "id": 0,
+            "label": [
+              "Viper"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Lost La's 1984-1986: Breakloose",
+            "trackCount": 20
+          }
+        ],
+        "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/81779fb6-e71a-452b-b5c5-4af47c8202af/19255667604-1200.jpg",
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "title": "Lost La's 1984-1986: Breakloose"
+      },
+      "foreignId": "29d5e83c-d5a2-4a01-94dd-d6dc7da4c30c",
+      "id": 15
+    },
+    {
+      "album": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "0001-01-01T00:00:00Z",
+          "artistName": "The La’s",
+          "artistType": "Group",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "folder": "The La’s",
+          "foreignArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+          "genres": [
+            "Jangle Pop",
+            "Indie Rock",
+            "Britpop",
+            "Indie Pop",
+            "Rock",
+            "Skiffle",
+            "Merseybeat"
+          ],
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/107074"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/ff3e88b3-7354-4f30-967c-1a61ebc8c642"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm3082462/"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q1860769"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000104455"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/the_las"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/86292"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/47Z8LEl3LnQkcpva0xSthT"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/7570"
+            },
+            {
+              "name": "archive",
+              "url": "https://web.archive.org/web/20010428064808/http://www.geocities.com/the_las/"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/the-las-3d6bddf.html"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/27561"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCb3W8Vtown7Y7n5pf5JxBwA"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "ototoy",
+              "url": "https://ototoy.jp/_/default/a/680444"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/343575"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/the-las"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/+noredirect/The+La%E2%80%99s"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/62496"
+            }
+          ],
+          "metadataProfileId": 0,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "qualityProfileId": 0,
+          "ratings": {
+            "value": 7.0,
+            "votes": 2
+          },
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 0,
+        "disambiguation": "",
+        "duration": 2756000,
+        "foreignAlbumId": "e5f251cd-7fff-431f-9906-a3fd43b2592a",
+        "genres": [],
+        "images": [],
+        "links": [],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": false,
+        "profileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "2015-01-01T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 0,
+            "country": [
+              "Netherlands"
+            ],
+            "disambiguation": "",
+            "duration": 2756000,
+            "foreignReleaseId": "c1493e19-fe61-4b4b-99a7-cfb3834162e3",
+            "format": "CD",
+            "id": 0,
+            "label": [],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "There She Goes - The Collection",
+            "trackCount": 16
+          }
+        ],
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "title": "There She Goes - The Collection"
+      },
+      "foreignId": "e5f251cd-7fff-431f-9906-a3fd43b2592a",
+      "id": 16
+    },
+    {
+      "album": {
+        "albumType": "Single",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "0001-01-01T00:00:00Z",
+          "artistName": "The La’s",
+          "artistType": "Group",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "folder": "The La’s",
+          "foreignArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+          "genres": [
+            "Jangle Pop",
+            "Indie Rock",
+            "Britpop",
+            "Indie Pop",
+            "Rock",
+            "Skiffle",
+            "Merseybeat"
+          ],
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/107074"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/ff3e88b3-7354-4f30-967c-1a61ebc8c642"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm3082462/"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q1860769"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000104455"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/the_las"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/86292"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/47Z8LEl3LnQkcpva0xSthT"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/7570"
+            },
+            {
+              "name": "archive",
+              "url": "https://web.archive.org/web/20010428064808/http://www.geocities.com/the_las/"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/the-las-3d6bddf.html"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/27561"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCb3W8Vtown7Y7n5pf5JxBwA"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "ototoy",
+              "url": "https://ototoy.jp/_/default/a/680444"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/343575"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/the-las"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/+noredirect/The+La%E2%80%99s"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/62496"
+            }
+          ],
+          "metadataProfileId": 0,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "qualityProfileId": 0,
+          "ratings": {
+            "value": 7.0,
+            "votes": 2
+          },
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 0,
+        "disambiguation": "",
+        "duration": 665532,
+        "foreignAlbumId": "ed36dd14-b176-3465-b88a-0973e8216bb6",
+        "genres": [
+          "Alternative Rock",
+          "Indie Rock",
+          "Pop",
+          "Pop Rock",
+          "Rock"
+        ],
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/6ad1a2ca-7b24-4b25-97b2-4897326ae891/37469024231-1200.jpg",
+            "url": "/MediaCoverProxy/bac4691c6a506c1bc03767cdaec98f79bd38c9f8dd7692b88eb8627342d278e7/37469024231-1200.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/6581"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q2736391"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": false,
+        "profileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "1990-10-01T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 0,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 665532,
+            "foreignReleaseId": "6ad1a2ca-7b24-4b25-97b2-4897326ae891",
+            "format": "CD",
+            "id": 0,
+            "label": [
+              "Go! Discs"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "There She Goes",
+            "trackCount": 3
+          },
+          {
+            "albumId": 0,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 511000,
+            "foreignReleaseId": "2d386c86-7e75-44f4-bd40-36ec10cdfa22",
+            "format": "Enhanced CD",
+            "id": 0,
+            "label": [
+              "Polydor"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Enhanced CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "There She Goes",
+            "trackCount": 3
+          }
+        ],
+        "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/6ad1a2ca-7b24-4b25-97b2-4897326ae891/37469024231-1200.jpg",
+        "secondaryTypes": [],
+        "title": "There She Goes"
+      },
+      "foreignId": "ed36dd14-b176-3465-b88a-0973e8216bb6",
+      "id": 17
+    },
+    {
+      "album": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "0001-01-01T00:00:00Z",
+          "artistName": "The La’s",
+          "artistType": "Group",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "folder": "The La’s",
+          "foreignArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+          "genres": [
+            "Jangle Pop",
+            "Indie Rock",
+            "Britpop",
+            "Indie Pop",
+            "Rock",
+            "Skiffle",
+            "Merseybeat"
+          ],
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/107074"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/ff3e88b3-7354-4f30-967c-1a61ebc8c642"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm3082462/"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q1860769"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000104455"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/the_las"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/86292"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/47Z8LEl3LnQkcpva0xSthT"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/7570"
+            },
+            {
+              "name": "archive",
+              "url": "https://web.archive.org/web/20010428064808/http://www.geocities.com/the_las/"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/the-las-3d6bddf.html"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/27561"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCb3W8Vtown7Y7n5pf5JxBwA"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/de/artist/343575"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/de-de/interpreter/-/62496"
+            },
+            {
+              "name": "ototoy",
+              "url": "https://ototoy.jp/_/default/a/680444"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/343575"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/the-las"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/+noredirect/The+La%E2%80%99s"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/62496"
+            }
+          ],
+          "metadataProfileId": 0,
+          "monitorNewItems": "all",
+          "monitored": false,
+          "nextAlbum": null,
+          "qualityProfileId": 0,
+          "ratings": {
+            "value": 7.0,
+            "votes": 2
+          },
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 0,
+        "disambiguation": "",
+        "duration": 2754609,
+        "foreignAlbumId": "81502fb6-bd21-3661-9d91-921d8bf9234e",
+        "genres": [
+          "Rock",
+          "Folk Rock",
+          "Indie Rock",
+          "Trance"
+        ],
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/2a088970-55c4-4b1d-b97e-2797c53061b6/46462215936-1200.jpg",
+            "url": "/MediaCoverProxy/9a6fd8cbc12d87e86e70c157af4de275b2ffcf0c83d70a3cdeade0cacbc2173c/46462215936-1200.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "wikipedia",
+            "url": "https://en.wikipedia.org/wiki/BBC_in_Session_(The_La's_album)"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q4835024"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": false,
+        "profileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "2006-09-18T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 0,
+            "country": [
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 2754609,
+            "foreignReleaseId": "2a088970-55c4-4b1d-b97e-2797c53061b6",
+            "format": "CD",
+            "id": 0,
+            "label": [
+              "Go! Discs"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "BBC In Session",
+            "trackCount": 17
+          }
+        ],
+        "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/2a088970-55c4-4b1d-b97e-2797c53061b6/46462215936-1200.jpg",
+        "secondaryTypes": [
+          "Live"
+        ],
+        "title": "BBC In Session"
+      },
+      "foreignId": "81502fb6-bd21-3661-9d91-921d8bf9234e",
+      "id": 18
+    }
+  ],
+  "recordedAt": "2026-12-09T08:09:18Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/search?term=the%20la%27s"
+  },
+  "status": 200
+}

@@ -1,0 +1,472 @@
+{
+ "id": "d3d6e1aa-8ac1-448e-9961-ce3b142be4c8",
+ "oldids": [],
+ "disambiguation": "",
+ "title": "1987",
+ "aliases": [],
+ "type": "Album",
+ "secondarytypes": [
+  "Compilation"
+ ],
+ "releasedate": "2017-09-22",
+ "artistid": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+ "rating": {
+  "Count": 0,
+  "Value": null
+ },
+ "links": [],
+ "genres": [],
+ "images": [],
+ "Releases": [
+  {
+   "Id": "7c866762-e44c-4b2a-ae22-ebfa3c877b12",
+   "OldIds": [],
+   "Title": "1987",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "[Worldwide]"
+   ],
+   "Label": [
+    "Setanta"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "Digital Media"
+    }
+   ],
+   "ReleaseDate": "2017-09-22",
+   "TrackCount": 25,
+   "Tracks": [
+    {
+     "Id": "0cae1b52-8027-45ac-8370-e7049efb2721",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "ba8dbc9a-9e48-48db-bb29-91f80f6869ec",
+     "OldRecordingIds": [],
+     "TrackName": "Come In Come Out",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 92000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "96757e2f-11ac-43bf-85f1-4e9cb4a80b20",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "3a776e5a-20f3-48a6-a429-308e23a7d0a8",
+     "OldRecordingIds": [],
+     "TrackName": "Liberty Ship",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 117000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "63c98cf8-f7b4-424f-b4a6-959f78c0f70d",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "a02577eb-511f-4e34-8622-f716621d1199",
+     "OldRecordingIds": [],
+     "TrackName": "Doledrum",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 171000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "2e01704a-e1b4-4bac-9e8a-5888cf5a57d8",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "46bd7ebf-6e77-4967-ba83-fe7f5537bcbe",
+     "OldRecordingIds": [],
+     "TrackName": "Way Out",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 158000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "eacefd07-73f8-41e0-bb71-640a3b4de79b",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "4e296735-d20c-40a1-ab80-404936e6ec57",
+     "OldRecordingIds": [],
+     "TrackName": "Callin' All",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 235000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "6cd3b4b6-6851-443c-95d8-6f6674b444b2",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "54c7f6bb-95e8-42f4-b381-bc17204dad55",
+     "OldRecordingIds": [],
+     "TrackName": "Way Out (Alternative Version 1)",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 162000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "c810c145-dc14-469b-9b84-b70417ca6f35",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "76a558bd-9ff2-46f8-8656-34cd63e305fd",
+     "OldRecordingIds": [],
+     "TrackName": "Doledrum (Alternative Version)",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 171000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "1575c3c5-99c9-4037-9077-c019d6464382",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "0e04a0f2-accf-4a09-a0fa-85e9b2a65c07",
+     "OldRecordingIds": [],
+     "TrackName": "Iou",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 130000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "3b190c00-3ccf-427f-8659-27b667fa2f42",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "c9963161-fbb6-47c1-b6e7-2e790335b3e1",
+     "OldRecordingIds": [],
+     "TrackName": "Failure",
+     "TrackNumber": "9",
+     "TrackPosition": 9,
+     "DurationMs": 170000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "590c653f-3064-4f42-845e-84ffeff0568a",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "67d5536b-e418-4304-b527-a0ebabc24097",
+     "OldRecordingIds": [],
+     "TrackName": "Timeless Melody",
+     "TrackNumber": "10",
+     "TrackPosition": 10,
+     "DurationMs": 241000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "047d541e-b934-4030-a424-f3a07714bbce",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "7556aa77-8b14-4a9d-be66-dac035983d7c",
+     "OldRecordingIds": [],
+     "TrackName": "Callin' All (Alternative Version)",
+     "TrackNumber": "11",
+     "TrackPosition": 11,
+     "DurationMs": 231000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "0df8c964-9266-4516-8b7b-a8ac42f5579f",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "34f2fe5a-4b46-4382-85a9-f726eeea0052",
+     "OldRecordingIds": [],
+     "TrackName": "Clean Prophet",
+     "TrackNumber": "12",
+     "TrackPosition": 12,
+     "DurationMs": 102000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "8c3dd2f6-3f4b-4f52-a0a2-7f9721fa9b2e",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "5a6d761e-5b20-4bc3-ac09-eaf62f05160b",
+     "OldRecordingIds": [],
+     "TrackName": "Son of a Gun",
+     "TrackNumber": "13",
+     "TrackPosition": 13,
+     "DurationMs": 114000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "645d15b2-7a31-4ce7-bae3-a726f88ba1b3",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "076c160a-85f8-4bad-bfea-0a3e9954c75d",
+     "OldRecordingIds": [],
+     "TrackName": "I Can’t Sleep",
+     "TrackNumber": "14",
+     "TrackPosition": 14,
+     "DurationMs": 157000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "f029b3e5-f47d-4c09-befe-5de37e5be80f",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "12770d76-d1ea-43ed-9df3-5ae18fbd019e",
+     "OldRecordingIds": [],
+     "TrackName": "Liberty Ship (Alternative Version)",
+     "TrackNumber": "15",
+     "TrackPosition": 15,
+     "DurationMs": 144000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "e82d2348-3187-476e-9817-83b30e52a15d",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "688d922a-3621-4125-a7e0-1a8f448f1f0c",
+     "OldRecordingIds": [],
+     "TrackName": "Freedom Song",
+     "TrackNumber": "16",
+     "TrackPosition": 16,
+     "DurationMs": 143000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "075dbda1-3047-4d28-a97b-4929f13196f2",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "6d00f505-8de8-4943-a42c-ae0543be7a3a",
+     "OldRecordingIds": [],
+     "TrackName": "Looking Glass",
+     "TrackNumber": "17",
+     "TrackPosition": 17,
+     "DurationMs": 451000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "66b9dd86-fbca-4466-bfa4-25bb06a12ed4",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "af88bbb2-9703-4c85-b323-ee4c15f6fa6f",
+     "OldRecordingIds": [],
+     "TrackName": "It’s Not Impossible",
+     "TrackNumber": "18",
+     "TrackPosition": 18,
+     "DurationMs": 158000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "08546d89-5e8f-4c67-b2d9-ea392a18050b",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "a499cda8-b5c8-42d4-b743-b37d8dd64c50",
+     "OldRecordingIds": [],
+     "TrackName": "Feelin'",
+     "TrackNumber": "19",
+     "TrackPosition": 19,
+     "DurationMs": 103000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "1bfef11b-d2a8-42f6-9686-976860deda21",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "0ed5a51d-c5e5-464e-a0c6-dddaba059200",
+     "OldRecordingIds": [],
+     "TrackName": "Way Out (Alternative Version 2)",
+     "TrackNumber": "20",
+     "TrackPosition": 20,
+     "DurationMs": 175000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "69646dea-5596-400d-a26d-22ec92d58e1c",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "8d586459-f993-435b-b934-1c0a075312dc",
+     "OldRecordingIds": [],
+     "TrackName": "I Can’t Sleep (Alternative Version)",
+     "TrackNumber": "21",
+     "TrackPosition": 21,
+     "DurationMs": 154000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "f351c25f-b1bb-44fa-a1d4-664e285ea043",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "ab6498d1-d20d-4a3f-84ec-12b563094b20",
+     "OldRecordingIds": [],
+     "TrackName": "There She Goes",
+     "TrackNumber": "22",
+     "TrackPosition": 22,
+     "DurationMs": 116000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "7c542243-0e41-4f4b-8b45-abc7b79a6767",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "ef406713-b1fd-4d4b-b102-a22da6fae8bc",
+     "OldRecordingIds": [],
+     "TrackName": "Knock Me Down",
+     "TrackNumber": "23",
+     "TrackPosition": 23,
+     "DurationMs": 185000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "5a633dae-0970-4a0f-8bca-726368d9e10e",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "752953ce-4d0a-48e1-bd41-1a51f9dc7e2c",
+     "OldRecordingIds": [],
+     "TrackName": "Jumpin' Jack Flash",
+     "TrackNumber": "24",
+     "TrackPosition": 24,
+     "DurationMs": 183000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "ea292d4f-7c8a-4328-a749-b71ceb04deb2",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "20fda32a-9899-4b62-ad88-e56ddc740f8d",
+     "OldRecordingIds": [],
+     "TrackName": "The Way We Came",
+     "TrackNumber": "25",
+     "TrackPosition": 25,
+     "DurationMs": 591000,
+     "MediumNumber": 1
+    }
+   ]
+  }
+ ],
+ "overview": null,
+ "artists": [
+  {
+   "artistaliases": [
+    "La's",
+    "The Las"
+   ],
+   "artistname": "The La’s",
+   "disambiguation": "",
+   "genres": [
+    "Jangle Pop",
+    "Indie Rock",
+    "Britpop",
+    "Indie Pop",
+    "Rock",
+    "Skiffle",
+    "Merseybeat"
+   ],
+   "id": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+   "images": [],
+   "links": [
+    {
+     "target": "https://www.discogs.com/artist/107074",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.bbc.co.uk/music/artists/ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "type": "bbc"
+    },
+    {
+     "target": "https://www.imdb.com/name/nm3082462/",
+     "type": "imdb"
+    },
+    {
+     "target": "https://www.wikidata.org/wiki/Q1860769",
+     "type": "wikidata"
+    },
+    {
+     "target": "https://www.allmusic.com/artist/mn0000104455",
+     "type": "allmusic"
+    },
+    {
+     "target": "https://rateyourmusic.com/artist/the_las",
+     "type": "rateyourmusic"
+    },
+    {
+     "target": "https://www.songkick.com/artists/86292",
+     "type": "songkick"
+    },
+    {
+     "target": "https://open.spotify.com/artist/47Z8LEl3LnQkcpva0xSthT",
+     "type": "spotify"
+    },
+    {
+     "target": "https://www.deezer.com/artist/7570",
+     "type": "deezer"
+    },
+    {
+     "target": "https://web.archive.org/web/20010428064808/http://www.geocities.com/the_las/",
+     "type": "archive"
+    },
+    {
+     "target": "https://www.setlist.fm/setlists/the-las-3d6bddf.html",
+     "type": "setlist"
+    },
+    {
+     "target": "https://tidal.com/artist/27561",
+     "type": "tidal"
+    },
+    {
+     "target": "https://music.youtube.com/channel/UCb3W8Vtown7Y7n5pf5JxBwA",
+     "type": "youtube"
+    },
+    {
+     "target": "https://music.apple.com/de/artist/343575",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/de/artist/343575",
+     "type": "apple"
+    },
+    {
+     "target": "https://www.qobuz.com/de-de/interpreter/-/62496",
+     "type": "qobuz"
+    },
+    {
+     "target": "https://www.qobuz.com/de-de/interpreter/-/62496",
+     "type": "qobuz"
+    },
+    {
+     "target": "https://ototoy.jp/_/default/a/680444",
+     "type": "ototoy"
+    },
+    {
+     "target": "https://music.apple.com/gb/artist/343575",
+     "type": "apple"
+    },
+    {
+     "target": "https://soundcloud.com/the-las",
+     "type": "soundcloud"
+    },
+    {
+     "target": "https://www.last.fm/music/+noredirect/The+La%E2%80%99s",
+     "type": "last"
+    },
+    {
+     "target": "https://open.qobuz.com/artist/62496",
+     "type": "qobuz"
+    }
+   ],
+   "oldids": [
+    "d6807b68-c457-45d6-8047-cb9414c3c0c4"
+   ],
+   "overview": null,
+   "rating": {
+    "Count": 2,
+    "Value": 7.0
+   },
+   "sortname": "La’s, The",
+   "status": "ended",
+   "type": "Group"
+  }
+ ],
+ "releasestatuses": [
+  "Official"
+ ]
+}

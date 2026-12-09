@@ -1,0 +1,70 @@
+{
+  "body": [
+    {
+      "added": "2026-03-07T15:41:04Z",
+      "artistName": "The Glove",
+      "artistType": "Group",
+      "cleanName": "theglove",
+      "disambiguation": "",
+      "discogsId": 0,
+      "ended": true,
+      "folder": "The Glove",
+      "foreignArtistId": "bc91f8af-a6e5-46f3-b239-b5b1c390e535",
+      "genres": [
+        "New Wave",
+        "Rock",
+        "Synth-Pop",
+        "Electronic"
+      ],
+      "id": 82,
+      "images": [],
+      "lastAlbum": null,
+      "links": [
+        {
+          "name": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Glove"
+        },
+        {
+          "name": "myspace",
+          "url": "https://myspace.com/thegl0ve"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/artist/136501"
+        },
+        {
+          "name": "theglove",
+          "url": "http://www.theglove.de/"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q182815"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/artist/the_glove"
+        }
+      ],
+      "metadataProfileId": 1,
+      "monitorNewItems": "all",
+      "monitored": true,
+      "nextAlbum": null,
+      "path": "/music/The Glove",
+      "qualityProfileId": 2,
+      "ratings": {
+        "value": 9.3,
+        "votes": 3
+      },
+      "sortName": "glove",
+      "status": "ended",
+      "tadbId": 0,
+      "tags": []
+    }
+  ],
+  "recordedAt": "2026-12-09T08:09:16Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/artist/lookup?term=lidarr:bc91f8af-a6e5-46f3-b239-b5b1c390e535"
+  },
+  "status": 200
+}

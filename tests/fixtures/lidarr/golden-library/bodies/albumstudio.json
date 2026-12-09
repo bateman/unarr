@@ -1,0 +1,16 @@
+{
+ "artist": [
+  {
+   "id": 16,
+   "monitored": true
+  },
+  {
+   "id": 92,
+   "monitored": false
+  }
+ ],
+ "monitoringOptions": {
+  "monitor": "missing"
+ },
+ "monitorNewItems": "all"
+}

@@ -1,0 +1,24 @@
+{
+  "body": [
+    {
+      "attemptedValue": "/music/The Glove",
+      "errorCode": "ArtistPathValidator",
+      "errorMessage": "Path '/music/The Glove' is already configured for an existing artist",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "path": "/music/The Glove",
+        "propertyName": "Path",
+        "propertyValue": "/music/The Glove"
+      },
+      "propertyName": "Path",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T08:10:29Z",
+  "request": {
+    "body": "bodies/artist-put-missing.json",
+    "method": "PUT",
+    "path": "/api/v1/artist/999999"
+  },
+  "status": 400
+}

@@ -1,0 +1,355 @@
+{
+ "id": "1bea76c1-07b5-320b-a0e1-4351c822e924",
+ "oldids": [],
+ "disambiguation": "",
+ "title": "Breakloose: Lost La's 1984-1986",
+ "aliases": [],
+ "type": "Album",
+ "secondarytypes": [
+  "Compilation"
+ ],
+ "releasedate": "1999-10-04",
+ "artistid": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+ "rating": {
+  "Count": 0,
+  "Value": null
+ },
+ "links": [],
+ "genres": [
+  "Rock",
+  "Alternative Rock",
+  "Indie Rock"
+ ],
+ "images": [
+  {
+   "CoverType": "Cover",
+   "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/ae6d381a-f27f-42a1-88b4-99d33f3b3295/18125219674-1200.jpg",
+   "remoteUrl": "https://coverartarchive.org/release/ae6d381a-f27f-42a1-88b4-99d33f3b3295/18125219674-1200.jpg"
+  },
+  {
+   "CoverType": "Disc",
+   "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/ae6d381a-f27f-42a1-88b4-99d33f3b3295/18125223000-1200.jpg",
+   "remoteUrl": "https://coverartarchive.org/release/ae6d381a-f27f-42a1-88b4-99d33f3b3295/18125223000-1200.jpg"
+  }
+ ],
+ "Releases": [
+  {
+   "Id": "ae6d381a-f27f-42a1-88b4-99d33f3b3295",
+   "OldIds": [],
+   "Title": "Breakloose: Lost La's 1984-1986",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "United Kingdom"
+   ],
+   "Label": [
+    "Viper"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "CD"
+    }
+   ],
+   "ReleaseDate": "1999-10-04",
+   "TrackCount": 14,
+   "Tracks": [
+    {
+     "Id": "c53f4702-0dd3-3b31-9ff1-d23a56659572",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "bca90201-c38c-4d0b-9fac-d8a379a42eed",
+     "OldRecordingIds": [],
+     "TrackName": "Breakloose (live)",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 174000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "09441584-87e7-3dd0-b6ce-a5b1f4ea2c16",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "26d17f5d-d4e7-44da-8844-29de9c240866",
+     "OldRecordingIds": [],
+     "TrackName": "Open Your Heart",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 200000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "d6a11291-8859-3125-a4ca-f5cc6588b899",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "5c16eaba-a146-4093-b228-3cda70f2a3b0",
+     "OldRecordingIds": [],
+     "TrackName": "Sweet 35",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 97000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "e951381a-fd07-3d9c-a504-26c493f80e80",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "38fe93c3-88f0-4831-af40-96e218734077",
+     "OldRecordingIds": [],
+     "TrackName": "Trees and Plants",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 138000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "e9dd9050-8fb4-3acd-aae8-80bff97626d8",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "374d8caa-1bc0-4ea1-b634-37162c073215",
+     "OldRecordingIds": [],
+     "TrackName": "Red Deer Stalk",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 123000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "478e5550-3afc-310b-89e9-a5374ae7d27b",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "cbfe0ede-354a-4040-b5d9-8f6d97027d5e",
+     "OldRecordingIds": [],
+     "TrackName": "Dovecot Dub",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 175000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "5f94cbcc-2453-3e17-87cb-17d9c68dd8bf",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "0866071e-75d7-4259-a4a6-7c7932b563d4",
+     "OldRecordingIds": [],
+     "TrackName": "Night Walk",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 129000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "b62825e3-0c88-36ac-94d7-d38ed8191c4a",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "9db46183-52aa-4241-91fd-c6ee7a52d533",
+     "OldRecordingIds": [],
+     "TrackName": "Get Down Over",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 160000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "c0462309-0a34-352f-bc21-684b57114dee",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "e975e778-f1f7-4170-9dce-d3c57224ec99",
+     "OldRecordingIds": [],
+     "TrackName": "What Do You Do?",
+     "TrackNumber": "9",
+     "TrackPosition": 9,
+     "DurationMs": 165000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "271be425-ec87-345a-8b74-e309a4259f09",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "a8e7fa57-c034-4eff-a093-e7a9912fa66f",
+     "OldRecordingIds": [],
+     "TrackName": "I Did the Painting",
+     "TrackNumber": "10",
+     "TrackPosition": 10,
+     "DurationMs": 130000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "e78463e1-95be-3d05-8b35-131bc325cb07",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "676f60a8-c3ea-4ea9-a844-da26e9bd30d6",
+     "OldRecordingIds": [],
+     "TrackName": "My Girl Sits Like a Reindeer",
+     "TrackNumber": "11",
+     "TrackPosition": 11,
+     "DurationMs": 89000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "5623c3c2-d1a3-34a1-b04d-8f9c0ee42936",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "160c7193-1948-42f9-ad78-011e3e2b3f98",
+     "OldRecordingIds": [],
+     "TrackName": "Money in Your Talk",
+     "TrackNumber": "12",
+     "TrackPosition": 12,
+     "DurationMs": 193000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "6635f990-5f02-3766-86e8-48b63e825cf9",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "f1caf167-5c6d-40f0-98ae-e802208c3162",
+     "OldRecordingIds": [],
+     "TrackName": "You Blue",
+     "TrackNumber": "13",
+     "TrackPosition": 13,
+     "DurationMs": 113000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "da266c28-db14-31fe-b06e-0266aef85f29",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "3385e5f0-e9fd-4244-969f-fce385add17e",
+     "OldRecordingIds": [],
+     "TrackName": "Moonlight / [silence] / Breakloose",
+     "TrackNumber": "14",
+     "TrackPosition": 14,
+     "DurationMs": 1105000,
+     "MediumNumber": 1
+    }
+   ]
+  }
+ ],
+ "overview": null,
+ "artists": [
+  {
+   "artistaliases": [
+    "La's",
+    "The Las"
+   ],
+   "artistname": "The La’s",
+   "disambiguation": "",
+   "genres": [
+    "Jangle Pop",
+    "Indie Rock",
+    "Britpop",
+    "Indie Pop",
+    "Rock",
+    "Skiffle",
+    "Merseybeat"
+   ],
+   "id": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+   "images": [],
+   "links": [
+    {
+     "target": "https://www.discogs.com/artist/107074",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.bbc.co.uk/music/artists/ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "type": "bbc"
+    },
+    {
+     "target": "https://www.imdb.com/name/nm3082462/",
+     "type": "imdb"
+    },
+    {
+     "target": "https://www.wikidata.org/wiki/Q1860769",
+     "type": "wikidata"
+    },
+    {
+     "target": "https://www.allmusic.com/artist/mn0000104455",
+     "type": "allmusic"
+    },
+    {
+     "target": "https://rateyourmusic.com/artist/the_las",
+     "type": "rateyourmusic"
+    },
+    {
+     "target": "https://www.songkick.com/artists/86292",
+     "type": "songkick"
+    },
+    {
+     "target": "https://open.spotify.com/artist/47Z8LEl3LnQkcpva0xSthT",
+     "type": "spotify"
+    },
+    {
+     "target": "https://www.deezer.com/artist/7570",
+     "type": "deezer"
+    },
+    {
+     "target": "https://web.archive.org/web/20010428064808/http://www.geocities.com/the_las/",
+     "type": "archive"
+    },
+    {
+     "target": "https://www.setlist.fm/setlists/the-las-3d6bddf.html",
+     "type": "setlist"
+    },
+    {
+     "target": "https://tidal.com/artist/27561",
+     "type": "tidal"
+    },
+    {
+     "target": "https://music.youtube.com/channel/UCb3W8Vtown7Y7n5pf5JxBwA",
+     "type": "youtube"
+    },
+    {
+     "target": "https://music.apple.com/de/artist/343575",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/de/artist/343575",
+     "type": "apple"
+    },
+    {
+     "target": "https://www.qobuz.com/de-de/interpreter/-/62496",
+     "type": "qobuz"
+    },
+    {
+     "target": "https://www.qobuz.com/de-de/interpreter/-/62496",
+     "type": "qobuz"
+    },
+    {
+     "target": "https://ototoy.jp/_/default/a/680444",
+     "type": "ototoy"
+    },
+    {
+     "target": "https://music.apple.com/gb/artist/343575",
+     "type": "apple"
+    },
+    {
+     "target": "https://soundcloud.com/the-las",
+     "type": "soundcloud"
+    },
+    {
+     "target": "https://www.last.fm/music/+noredirect/The+La%E2%80%99s",
+     "type": "last"
+    },
+    {
+     "target": "https://open.qobuz.com/artist/62496",
+     "type": "qobuz"
+    }
+   ],
+   "oldids": [
+    "d6807b68-c457-45d6-8047-cb9414c3c0c4"
+   ],
+   "overview": null,
+   "rating": {
+    "Count": 2,
+    "Value": 7.0
+   },
+   "sortname": "La’s, The",
+   "status": "ended",
+   "type": "Group"
+  }
+ ],
+ "releasestatuses": [
+  "Official"
+ ]
+}
