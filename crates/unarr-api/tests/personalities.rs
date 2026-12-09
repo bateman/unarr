@@ -298,10 +298,7 @@ async fn lidarr_serves_its_own_library_beside_the_others() {
     assert_eq!(status, StatusCode::OK);
     assert!(feed.starts_with("BEGIN:VCALENDAR"));
     // The writes 6d has not brought yet have no handler.
-    for (method, uri) in [
-        ("PUT", "/api/v1/trackfile/1"),
-        ("DELETE", "/api/v1/trackfile/1"),
-    ] {
+    for (method, uri) in [("PUT", "/api/v1/trackfile/1"), ("DELETE", "/api/v1/trackfile/1")] {
         assert_eq!(
             send(&lidarr, method, uri).await,
             StatusCode::METHOD_NOT_ALLOWED,
