@@ -142,7 +142,11 @@ pub(crate) fn between(property: &str, value: i64, from: i64, to: i64) -> Option<
 }
 
 pub(crate) fn created(state: &AppState, path: &str, id: i64, body: Value) -> Response {
-    let location = format!("{}/api/v3/{path}/{id}", state.settings().url_base);
+    let location = format!(
+        "{}{}/{path}/{id}",
+        state.settings().url_base,
+        state.personality().api_prefix()
+    );
     (StatusCode::CREATED, [(header::LOCATION, location)], Json(body)).into_response()
 }
 
@@ -1496,6 +1500,9 @@ pub async fn tag_create(State(state): State<AppState>, Json(body): Json<Value>) 
     if tag_rules(&state) {
         check(radarr_label_failures(&label))?;
     }
+    if lidarr(&state) && label.is_empty() {
+        check(vec![ValidationFailure::not_empty("Label", json!(label))])?;
+    }
     let existing = state
         .db()
         .call({
@@ -1542,9 +1549,9 @@ pub async fn tag_update(
         label: label.to_lowercase(),
     };
     if !replace(&state, "tags", id, tag, store::catalog::insert_tag).await? {
-        if tag_rules(&state) {
-            // Radarr's update of nothing passes; the answer, read back by
-            // the id, does not.
+        if tag_rules(&state) || lidarr(&state) {
+            // Radarr's and Lidarr's update of nothing passes; the answer,
+            // read back by the id, does not.
             return Err(ApiError::ModelNotFound(format!(
                 "Tag with ID {id} does not exist"
             )));
@@ -1560,6 +1567,9 @@ pub async fn tag_update(
 pub async fn tag_delete(State(state): State<AppState>, Path(id): Path<i64>) -> ApiResult<Response> {
     if tag_rules(&state) {
         return radarr_tag_delete(&state, id).await;
+    }
+    if lidarr(&state) {
+        return lidarr_tag_delete(&state, id).await;
     }
     let details = crate::routes::catalog::tag_detail(State(state.clone()), Path(id)).await;
     if let Ok(Json(d)) = &details {
@@ -1621,6 +1631,35 @@ async fn radarr_tag_delete(state: &AppState, id: i64) -> ApiResult<Response> {
         tags_updated(state);
     }
     Ok(ok_empty())
+}
+
+/// Lidarr's `TagService.Delete`: the details first, so a tag that is not
+/// there is a 404, then the conflict.
+async fn lidarr_tag_delete(state: &AppState, id: i64) -> ApiResult<Response> {
+    let Ok(Json(d)) = crate::routes::lidarr::catalog::tag_detail(State(state.clone()), Path(id)).await else {
+        return Err(ApiError::ModelNotFound(format!(
+            "Tag with ID {id} does not exist"
+        )));
+    };
+    let in_use = d
+        .as_object()
+        .into_iter()
+        .flatten()
+        .any(|(k, v)| k.ends_with("Ids") && v.as_array().is_some_and(|a| !a.is_empty()));
+    if in_use {
+        return Err(ApiError::ModelConflict(format!(
+            "Tag with ID {id} '{}' cannot be deleted since it's still in use",
+            d["label"].as_str().unwrap_or("")
+        )));
+    }
+    if delete_from(state, "tags", id).await? {
+        tags_updated(state);
+    }
+    Ok(ok_empty())
+}
+
+fn lidarr(state: &AppState) -> bool {
+    state.personality() == unarr_core::Personality::Lidarr
 }
 
 // root folders
@@ -1839,7 +1878,12 @@ pub async fn remote_path_mapping_delete(
     Path(id): Path<i64>,
 ) -> ApiResult<Response> {
     // Deleted by its id, as a root folder is: no event, no health check.
-    delete_from(&state, "remote_path_mappings", id).await?;
+    // Lidarr reads it first, so a missing one is a 404 there.
+    if !delete_from(&state, "remote_path_mappings", id).await? && lidarr(&state) {
+        return Err(ApiError::ModelNotFound(format!(
+            "RemotePathMapping with ID {id} does not exist"
+        )));
+    }
     Ok(ok_empty())
 }
 
@@ -2078,7 +2122,20 @@ async fn release_profile_failures_with_indexer(
     state: &AppState,
     body: &Value,
 ) -> ApiResult<Vec<ValidationFailure>> {
-    let mut failures = release_profile_failures(body);
+    let mut failures = if state.personality() == unarr_core::Personality::Lidarr {
+        // Lidarr's rule: one message for the two lists, on no property.
+        let (required, ignored) = (strings(body, "required"), strings(body, "ignored"));
+        if required.is_empty() && ignored.is_empty() {
+            vec![ValidationFailure::bare(
+                "",
+                "Either 'Must contain' or 'Must not contain' is required",
+            )]
+        } else {
+            Vec::new()
+        }
+    } else {
+        release_profile_failures(body)
+    };
     let indexer = int(body, "indexerId");
     let enabled = body.get("enabled").and_then(Value::as_bool).unwrap_or(false);
     if enabled && indexer != 0 {
@@ -2720,6 +2777,35 @@ pub(crate) fn quality_definition_row(body: &Value, id: i64) -> unarr_core::model
     }
 }
 
+/// A quality definition as the personality's catalogue shows it.
+async fn definition_out(state: AppState, id: i64) -> ApiResult<Value> {
+    if lidarr(&state) {
+        let Json(out) = crate::routes::lidarr::catalog::quality_definition(State(state), Path(id)).await?;
+        return Ok(out);
+    }
+    let Json(out) = crate::routes::catalog::quality_definition(State(state), Path(id)).await?;
+    Ok(out)
+}
+
+async fn definitions_out(state: AppState) -> ApiResult<Vec<Value>> {
+    if lidarr(&state) {
+        let Json(out) = crate::routes::lidarr::catalog::quality_definitions(State(state)).await?;
+        return Ok(out);
+    }
+    let Json(out) = crate::routes::catalog::quality_definitions(State(state)).await?;
+    Ok(out)
+}
+
+/// A quality profile as the personality's catalogue shows it.
+async fn profile_out(state: AppState, id: i64) -> ApiResult<Value> {
+    if lidarr(&state) {
+        let Json(out) = crate::routes::lidarr::catalog::quality_profile(State(state), Path(id)).await?;
+        return Ok(out);
+    }
+    let Json(out) = crate::routes::catalog::quality_profile(State(state), Path(id)).await?;
+    Ok(out)
+}
+
 pub async fn quality_definition_update(
     State(state): State<AppState>,
     Path(id): Path<i64>,
@@ -2737,8 +2823,7 @@ pub async fn quality_definition_update(
     {
         return Err(ApiError::NotFound);
     }
-    let Json(out) = crate::routes::catalog::quality_definition(State(state), Path(id)).await?;
-    Ok(accepted(out))
+    Ok(accepted(definition_out(state, id).await?))
 }
 
 /// `PUT /qualitydefinition/update`: every definition sent. The originals
@@ -2768,8 +2853,7 @@ pub async fn quality_definition_update_many(
             Ok(())
         })
         .await?;
-    let Json(out) = crate::routes::catalog::quality_definitions(State(state)).await?;
-    Ok(accepted(Value::Array(out)))
+    Ok(accepted(Value::Array(definitions_out(state).await?)))
 }
 
 // quality profiles
@@ -2830,8 +2914,18 @@ async fn quality_profile_failures(
             ))
         })
         .await?;
-    let taken: Vec<(i64, String)> = profiles.into_iter().map(|p| (p.id, p.name)).collect();
+    // Lidarr leaves a taken name to the table's unique index.
+    let taken: Vec<(i64, String)> = if lidarr(state) {
+        Vec::new()
+    } else {
+        profiles.into_iter().map(|p| (p.id, p.name)).collect()
+    };
     let mut failures = named_failures(body, id, &taken);
+    let allowed_code = if lidarr(state) {
+        "AllowedValidator`1"
+    } else {
+        "AllowedValidator"
+    };
     let p = quality_profile_row(body, id);
     let cutoff_ok = p.items.iter().any(|i| {
         i.allowed && (i.quality == Some(p.cutoff) || (i.quality.is_none() && i.id == Some(p.cutoff)))
@@ -2847,14 +2941,14 @@ async fn quality_profile_failures(
     if p.items.is_empty() {
         failures.push(rule(
             "Items",
-            "AllowedValidator",
+            allowed_code,
             "Must contain at least one quality",
             body["items"].clone(),
         ));
     } else if !p.items.iter().any(|i| i.allowed) {
         failures.push(rule(
             "Items",
-            "AllowedValidator",
+            allowed_code,
             "Must contain at least one allowed quality",
             body["items"].clone(),
         ));
@@ -2887,6 +2981,9 @@ pub async fn quality_profile_create(
     Json(body): Json<Value>,
 ) -> ApiResult<Response> {
     check(quality_profile_failures(&state, &body, 0).await?)?;
+    if lidarr(&state) {
+        quality_profile_name_free(&state, &text(&body, "name"), 0).await?;
+    }
     let id = insert_new(
         &state,
         "quality_profiles",
@@ -2895,7 +2992,7 @@ pub async fn quality_profile_create(
         store::catalog::insert_quality_profile,
     )
     .await?;
-    let Json(out) = crate::routes::catalog::quality_profile(State(state.clone()), Path(id)).await?;
+    let out = profile_out(state.clone(), id).await?;
     Ok(created(&state, "qualityprofile", id, out))
 }
 
@@ -2910,6 +3007,9 @@ pub async fn quality_profile_update(
         .filter(|i| *i > 0)
         .unwrap_or(id);
     check(quality_profile_failures(&state, &body, id).await?)?;
+    if lidarr(&state) {
+        quality_profile_name_free(&state, &text(&body, "name"), id).await?;
+    }
     if !replace(
         &state,
         "quality_profiles",
@@ -2921,8 +3021,61 @@ pub async fn quality_profile_update(
     {
         return Err(ApiError::NotFound);
     }
-    let Json(out) = crate::routes::catalog::quality_profile(State(state), Path(id)).await?;
-    Ok(accepted(out))
+    Ok(accepted(profile_out(state, id).await?))
+}
+
+/// The table's unique index on the name, as Lidarr meets it.
+async fn quality_profile_name_free(state: &AppState, name: &str, id: i64) -> ApiResult<()> {
+    let name = name.to_string();
+    let taken = state
+        .db()
+        .call(move |c| {
+            Ok(store::catalog::list_quality_profiles(c)?
+                .iter()
+                .any(|p| p.name == name && p.id != id))
+        })
+        .await?;
+    if taken {
+        return Err(crate::error::database_conflict(
+            "constraint failed\nUNIQUE constraint failed: QualityProfiles.Name",
+        ));
+    }
+    Ok(())
+}
+
+/// Lidarr's `QualityProfileService.Delete`: refused while an artist, an
+/// import list or a root folder's default uses the profile; a missing one
+/// is no error.
+async fn lidarr_quality_profile_delete(state: &AppState, id: i64) -> ApiResult<Response> {
+    let in_use = state
+        .db()
+        .call(move |conn| {
+            let used: bool = conn.query_row(
+                "SELECT EXISTS (SELECT 1 FROM artists WHERE quality_profile_id = ?1)
+                     OR EXISTS (SELECT 1 FROM root_folders WHERE default_quality_profile_id = ?1)",
+                [id],
+                |r| r.get(0),
+            )?;
+            let listed = store::providers::list_providers(conn, unarr_core::model::ProviderKind::ImportList)?
+                .iter()
+                .any(|l| l.attributes["qualityProfileId"].as_i64() == Some(id));
+            if !(used || listed) {
+                return Ok(None);
+            }
+            Ok(store::catalog::list_quality_profiles(conn)?
+                .into_iter()
+                .find(|p| p.id == id)
+                .map(|p| p.name))
+        })
+        .await?;
+    if let Some(name) = in_use {
+        return Err(ApiError::ClientException {
+            message: format!("Profile [{name}] is in use."),
+            exception: "NzbDrone.Core.Profiles.Qualities.QualityProfileInUseException".into(),
+        });
+    }
+    delete_from(state, "quality_profiles", id).await?;
+    Ok(ok_empty())
 }
 
 /// `QualityProfileService.Delete`: refused while a series or an import
@@ -2931,6 +3084,9 @@ pub async fn quality_profile_delete(
     State(state): State<AppState>,
     Path(id): Path<i64>,
 ) -> ApiResult<Response> {
+    if lidarr(&state) {
+        return lidarr_quality_profile_delete(&state, id).await;
+    }
     let in_use = state
         .db()
         .call(move |conn| {

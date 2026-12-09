@@ -138,7 +138,10 @@ fn last_write_ticks(path: &Path) -> Option<i64> {
 /// `?lastWrite=` when the file is in `covers/{folder}`. `folder` is the
 /// artist's id, or `Albums/{id}` for an album.
 pub fn local_images(images: &Value, url_base: &str, covers: &Path, folder: &str) -> Value {
-    let list = images.as_array().cloned().unwrap_or_default();
+    let mut list = images.as_array().cloned().unwrap_or_default();
+    if list.is_empty() {
+        list = cached_covers(&covers.join(folder));
+    }
     Value::Array(
         list.iter()
             .map(|i| {
@@ -178,6 +181,37 @@ pub fn local_images(images: &Value, url_base: &str, covers: &Path, folder: &str)
             })
             .collect(),
     )
+}
+
+/// `PopulateCoverWithCache`: an entity that lists no image shows the
+/// covers its folder holds (not the thumbnails), in the folder's order,
+/// each with its file as the remote URL.
+fn cached_covers(folder: &Path) -> Vec<Value> {
+    let Ok(entries) = std::fs::read_dir(folder) else {
+        return Vec::new();
+    };
+    let mut out: Vec<Value> = Vec::new();
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if !path.is_file() {
+            continue;
+        }
+        let stem = path
+            .file_stem()
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        if stem.contains('-') {
+            continue;
+        }
+        let Some(kind) = COVER_TYPES.iter().find(|t| t.eq_ignore_ascii_case(&stem)) else {
+            continue;
+        };
+        if out.iter().any(|i| i["coverType"] == *kind) {
+            continue;
+        }
+        out.push(json!({"coverType": kind, "remoteUrl": path.to_string_lossy()}));
+    }
+    out
 }
 
 /// `percentOfTracks`: `TrackFileCount / (decimal)TrackCount * 100` as .NET

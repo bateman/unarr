@@ -1,0 +1,9 @@
+{
+  "body": null,
+  "recordedAt": "2026-12-09T09:30:31Z",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/customfilter/1"
+  },
+  "status": 200
+}

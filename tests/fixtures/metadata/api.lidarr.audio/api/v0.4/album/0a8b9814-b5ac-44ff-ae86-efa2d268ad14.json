@@ -1,0 +1,365 @@
+{
+ "id": "0a8b9814-b5ac-44ff-ae86-efa2d268ad14",
+ "oldids": [],
+ "disambiguation": "",
+ "title": "The Profound Words Of Alan Watts",
+ "aliases": [],
+ "type": "Album",
+ "secondarytypes": [],
+ "releasedate": "2021-07-16",
+ "artistid": "26e149d7-98bb-4d47-aa14-2030b1824376",
+ "rating": {
+  "Count": 0,
+  "Value": null
+ },
+ "links": [],
+ "genres": [],
+ "images": [
+  {
+   "CoverType": "Cover",
+   "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/adf62c76-d2d2-4747-8db9-aff49193f9cb/43007852792-1200.jpg",
+   "remoteUrl": "https://coverartarchive.org/release/adf62c76-d2d2-4747-8db9-aff49193f9cb/43007852792-1200.jpg"
+  }
+ ],
+ "Releases": [
+  {
+   "Id": "adf62c76-d2d2-4747-8db9-aff49193f9cb",
+   "OldIds": [],
+   "Title": "The Profound Words Of Alan Watts",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "[Worldwide]"
+   ],
+   "Label": [],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "Digital Media"
+    }
+   ],
+   "ReleaseDate": "2021-07-16",
+   "TrackCount": 9,
+   "Tracks": [
+    {
+     "Id": "e682a83f-f292-4b82-bfea-31e6abf99f45",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "e9ed289c-5dcb-4d3b-bc28-db62de3f33cd",
+     "OldRecordingIds": [],
+     "TrackName": "Profound Words",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 240000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "86277df7-3263-4a27-95bb-dd7f078d8de6",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "aaff8f10-2e27-4dc0-822a-b286f3dc29c1",
+     "OldRecordingIds": [],
+     "TrackName": "Falling in Love",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 136000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "843c9d6f-2d1e-4b7f-98ae-520da3f3d4a4",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "d0dc53bb-b257-47a9-83bf-c778fdfbd7fc",
+     "OldRecordingIds": [],
+     "TrackName": "It May Stretch Your Skull",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 80000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "0fe21a2e-20b7-4583-8649-b889196acaaa",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "5e154042-7721-4f03-9a6c-86c69d6e6f72",
+     "OldRecordingIds": [],
+     "TrackName": "Any Dream You Want",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 148645,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "352aa494-fb4f-43ef-aaec-dca00c6c240b",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "36f7782b-804d-4629-b21e-e0164c864aaa",
+     "OldRecordingIds": [],
+     "TrackName": "Birth and Death",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 216000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "65dde82b-a723-4102-8d01-4e3b40da12c1",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "2b77a96c-2704-462f-a3f7-ea443e0d2d88",
+     "OldRecordingIds": [],
+     "TrackName": "Existence Is a Relationship",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 224000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "dba027d6-129f-47fd-a139-d6cf5f6008a0",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "513ca410-10bc-41fc-912b-b0fc87a20fab",
+     "OldRecordingIds": [],
+     "TrackName": "Nirvana",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 208000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "3e7c38a9-e62a-49ce-9877-71c3212b4ea6",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "965fafcb-e460-45b3-be6b-460608b5cd5f",
+     "OldRecordingIds": [],
+     "TrackName": "Whats the Big Secret",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 298666,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "85fb9a4b-6b78-4493-a024-e083a1479228",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "df10df23-3c28-4ace-af8e-6b27e7474ceb",
+     "OldRecordingIds": [],
+     "TrackName": "Man vs Nature",
+     "TrackNumber": "9",
+     "TrackPosition": 9,
+     "DurationMs": 176000,
+     "MediumNumber": 1
+    }
+   ]
+  }
+ ],
+ "overview": null,
+ "artists": [
+  {
+   "artistaliases": [],
+   "artistname": "Alan Watts",
+   "disambiguation": "",
+   "genres": [],
+   "id": "26e149d7-98bb-4d47-aa14-2030b1824376",
+   "images": [],
+   "links": [
+    {
+     "target": "https://www.discogs.com/artist/239965",
+     "type": "discogs"
+    },
+    {
+     "target": "http://viaf.org/viaf/2478279",
+     "type": "viaf"
+    },
+    {
+     "target": "https://www.wikidata.org/wiki/Q354867",
+     "type": "wikidata"
+    },
+    {
+     "target": "https://d-nb.info/gnd/118629506",
+     "type": "d-nb"
+    },
+    {
+     "target": "https://nla.gov.au/anbd.aut-an36526726",
+     "type": "gov"
+    },
+    {
+     "target": "https://www.amazon.co.uk/-/e/B000AP7NRS",
+     "type": "amazon"
+    },
+    {
+     "target": "https://www.amazon.co.uk/-/e/B000AP7NRS",
+     "type": "amazon"
+    },
+    {
+     "target": "https://www.last.fm/music/Alan+Watts",
+     "type": "last"
+    },
+    {
+     "target": "https://rateyourmusic.com/artist/alan-watts",
+     "type": "rateyourmusic"
+    },
+    {
+     "target": "https://www.whosampled.com/Alan-Watts/",
+     "type": "whosampled"
+    },
+    {
+     "target": "https://www.musik-sammler.de/artist/alan-watts/",
+     "type": "musik-sammler"
+    },
+    {
+     "target": "https://www.bbc.co.uk/music/artists/26e149d7-98bb-4d47-aa14-2030b1824376",
+     "type": "bbc"
+    },
+    {
+     "target": "https://www.allmusic.com/artist/mn0000511069",
+     "type": "allmusic"
+    },
+    {
+     "target": "https://open.spotify.com/artist/2CCcoAwiAwpIs1hcsqkk3b",
+     "type": "spotify"
+    },
+    {
+     "target": "https://books.apple.com/us/author/id2021996",
+     "type": "apple"
+    },
+    {
+     "target": "https://www.deezer.com/artist/1300870",
+     "type": "deezer"
+    },
+    {
+     "target": "https://alanwatts.org/",
+     "type": "alanwatts"
+    },
+    {
+     "target": "https://tidal.com/artist/4125033",
+     "type": "tidal"
+    },
+    {
+     "target": "https://www.songkick.com/artists/109591",
+     "type": "songkick"
+    },
+    {
+     "target": "https://www.beatport.com/artist/alan-watts/641927",
+     "type": "beatport"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1026377000",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1015690554",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1562868377",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1279524148",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1151282249",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1015691582",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1264835656",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/2021996",
+     "type": "apple"
+    },
+    {
+     "target": "https://www.worldcat.org/identities/lccn-n80002299/",
+     "type": "worldcat"
+    },
+    {
+     "target": "https://ci.nii.ac.jp/author/DA00168337",
+     "type": "ac"
+    },
+    {
+     "target": "https://id.ndl.go.jp/auth/ndlna/00460314",
+     "type": "go"
+    },
+    {
+     "target": "http://id.loc.gov/authorities/names/n80002299",
+     "type": "loc"
+    },
+    {
+     "target": "https://www.bandsintown.com/a/166315",
+     "type": "bandsintown"
+    },
+    {
+     "target": "https://www.45cat.com/vinyl/artist/alan-watts",
+     "type": "45cat"
+    },
+    {
+     "target": "https://www.discogs.com/artist/3192839",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.discogs.com/artist/5157184",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.discogs.com/artist/5286949",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.discogs.com/artist/7822951",
+     "type": "discogs"
+    },
+    {
+     "target": "https://openlibrary.org/authors/OL422625A",
+     "type": "openlibrary"
+    },
+    {
+     "target": "https://alanwatts.com/",
+     "type": "alanwatts"
+    },
+    {
+     "target": "https://www.facebook.com/AlanWattsAuthor",
+     "type": "facebook"
+    },
+    {
+     "target": "https://id.oclc.org/worldcat/entity/E39PBJxmCRfqXmMdpvGqW7QQbd",
+     "type": "oclc"
+    },
+    {
+     "target": "https://catalogue.bnf.fr/ark:/12148/cb11928938c",
+     "type": "bnf"
+    },
+    {
+     "target": "https://www.imdb.com/name/nm3687362/",
+     "type": "imdb"
+    },
+    {
+     "target": "http://snaccooperative.org/ark:/99166/w670960w",
+     "type": "snaccooperative"
+    },
+    {
+     "target": "https://upload.wikimedia.org/wikipedia/en/9/97/Alan_Watts.png",
+     "type": "wikimedia"
+    }
+   ],
+   "oldids": [],
+   "overview": null,
+   "rating": {
+    "Count": 0,
+    "Value": null
+   },
+   "sortname": "Watts, Alan",
+   "status": "ended",
+   "type": "Person"
+  }
+ ],
+ "releasestatuses": [
+  "Official"
+ ]
+}

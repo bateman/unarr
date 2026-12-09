@@ -60,6 +60,8 @@ pub struct DecisionEnv {
     pub fpcalc: Option<Fpcalc>,
     pub allow_fingerprinting: AllowFingerprinting,
     pub config: MediaManagementConfig,
+    /// Tag writing's settings (`WriteAudioTags`, scrubbing, covers).
+    pub tags: crate::music::import::retag::TagSettings,
     pub now: DateTime<Utc>,
 }
 

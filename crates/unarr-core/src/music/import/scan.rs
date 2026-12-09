@@ -80,6 +80,7 @@ fn clean(env: &DecisionEnv, folder: &str, on_disk: &[String], events: &mut Vec<M
         });
         if deleted.is_ok() && f.album_id > 0 {
             events.push(MusicImportEvent::TrackFileDeleted {
+                track_ids: Vec::new(),
                 file: Box::new(f),
                 artist_id,
                 reason: DeleteReason::MissingFromDisk,

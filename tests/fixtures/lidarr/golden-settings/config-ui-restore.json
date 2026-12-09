@@ -1,0 +1,26 @@
+{
+  "body": {
+    "calendarWeekColumnHeader": "ddd DD/MM",
+    "enableColorImpairedMode": false,
+    "expandAlbumByDefault": false,
+    "expandBroadcastByDefault": false,
+    "expandEPByDefault": false,
+    "expandOtherByDefault": false,
+    "expandSingleByDefault": false,
+    "firstDayOfWeek": 1,
+    "id": 1,
+    "longDateFormat": "dddd, D MMMM YYYY",
+    "shortDateFormat": "DD MMM YYYY",
+    "showRelativeDates": true,
+    "theme": "auto",
+    "timeFormat": "HH:mm",
+    "uiLanguage": 1
+  },
+  "recordedAt": "2026-12-09T09:30:29Z",
+  "request": {
+    "body": "bodies/config-ui-restore.json",
+    "method": "PUT",
+    "path": "/api/v1/config/ui/1"
+  },
+  "status": 202
+}

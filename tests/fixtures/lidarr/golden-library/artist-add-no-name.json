@@ -1,0 +1,23 @@
+{
+  "body": [
+    {
+      "attemptedValue": "",
+      "errorCode": "NotEmptyValidator",
+      "errorMessage": "'Artist Name' must not be empty.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Artist Name",
+        "propertyValue": ""
+      },
+      "propertyName": "ArtistName",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T08:09:43Z",
+  "request": {
+    "body": "bodies/artist-add-no-name.json",
+    "method": "POST",
+    "path": "/api/v1/artist"
+  },
+  "status": 400
+}

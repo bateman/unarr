@@ -1,0 +1,600 @@
+[
+  {
+    "after": "indexer-after-start",
+    "messages": [
+      {
+        "body": {
+          "version": "3.1.6.5079"
+        },
+        "name": "version"
+      }
+    ]
+  },
+  {
+    "after": "config-mediamanagement-put",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  },
+  {
+    "after": "tag-create",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "tag"
+      }
+    ]
+  },
+  {
+    "after": "tag-create-other",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "tag"
+      }
+    ]
+  },
+  {
+    "after": "tag-update",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "tag"
+      }
+    ]
+  },
+  {
+    "after": "tag-update-missing",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "tag"
+      }
+    ]
+  },
+  {
+    "after": "rootfolder-create",
+    "messages": [
+      {
+        "body": {
+          "action": "created",
+          "resource": {
+            "accessible": true,
+            "defaultMetadataProfileId": 1,
+            "defaultMonitorOption": "future",
+            "defaultNewItemMonitorOption": "none",
+            "defaultQualityProfileId": 1,
+            "defaultTags": [],
+            "freeSpace": 50589581312,
+            "id": 2,
+            "name": "Library",
+            "path": "/downloads/library",
+            "totalSpace": 270553174016
+          }
+        },
+        "name": "rootfolder"
+      }
+    ]
+  },
+  {
+    "after": "rootfolder-create-no-name",
+    "messages": [
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "body": {
+              "addNewArtists": true,
+              "filter": "none",
+              "folders": [
+                "/downloads/library"
+              ],
+              "isExclusive": false,
+              "isLongRunning": true,
+              "isTypeExclusive": false,
+              "name": "RescanFolders",
+              "requiresDiskAccess": true,
+              "sendUpdatesToClient": true,
+              "suppressMessages": false,
+              "trigger": "unspecified",
+              "updateScheduledTask": true
+            },
+            "commandName": "Rescan Folders",
+            "duration": "00:00:00.1049987",
+            "ended": "2026-12-09T09:30:30Z",
+            "id": 522739,
+            "message": "Importing 0 tracks",
+            "name": "RescanFolders",
+            "priority": "normal",
+            "queued": "2026-12-09T09:30:30Z",
+            "result": "successful",
+            "sendUpdatesToClient": true,
+            "started": "2026-12-09T09:30:30Z",
+            "stateChangeTime": "2026-12-09T09:30:30Z",
+            "status": "completed",
+            "trigger": "unspecified",
+            "updateScheduledTask": true
+          }
+        },
+        "name": "command"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "system/task"
+      }
+    ]
+  },
+  {
+    "after": "rootfolder-update",
+    "messages": [
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "accessible": true,
+            "defaultMetadataProfileId": 1,
+            "defaultMonitorOption": "all",
+            "defaultNewItemMonitorOption": "none",
+            "defaultQualityProfileId": 2,
+            "defaultTags": [],
+            "freeSpace": 50590232576,
+            "id": 2,
+            "name": "Library Renamed",
+            "path": "/downloads/library",
+            "totalSpace": 270553174016
+          }
+        },
+        "name": "rootfolder"
+      }
+    ]
+  },
+  {
+    "after": "rootfolder-delete",
+    "messages": [
+      {
+        "body": {
+          "action": "deleted"
+        },
+        "name": "rootfolder"
+      },
+      {
+        "body": {
+          "action": "deleted",
+          "resource": {
+            "accessible": false,
+            "defaultMetadataProfileId": 0,
+            "defaultMonitorOption": "all",
+            "defaultNewItemMonitorOption": "all",
+            "defaultQualityProfileId": 0,
+            "id": 2
+          }
+        },
+        "name": "rootfolder"
+      }
+    ]
+  },
+  {
+    "after": "autotagging-create",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "tag"
+      }
+    ]
+  },
+  {
+    "after": "autotagging-update",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "tag"
+      }
+    ]
+  },
+  {
+    "after": "autotagging-delete",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "tag"
+      }
+    ]
+  },
+  {
+    "after": "tag-delete",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "tag"
+      }
+    ]
+  },
+  {
+    "after": "importlist-create",
+    "messages": [
+      {
+        "body": {
+          "action": "created",
+          "resource": {
+            "configContract": "LastFmTagSettings",
+            "enableAutomaticAdd": false,
+            "fields": [
+              {
+                "advanced": false,
+                "helpText": "Tag to pull artists from",
+                "isFloat": false,
+                "label": "Last.fm Tag",
+                "name": "tagId",
+                "order": 0,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "rock"
+              },
+              {
+                "advanced": false,
+                "helpText": "Number of results to pull from list (Max 1000)",
+                "isFloat": false,
+                "label": "Count",
+                "name": "count",
+                "order": 1,
+                "privacy": "normal",
+                "type": "number",
+                "value": 25
+              }
+            ],
+            "id": 1,
+            "implementation": "LastFmTag",
+            "implementationName": "Last.fm Tag",
+            "infoLink": "https://wiki.servarr.com/lidarr/supported#lastfmtag",
+            "listOrder": 2,
+            "listType": "lastFm",
+            "metadataProfileId": 1,
+            "minRefreshInterval": "12:00:00",
+            "monitorNewItems": "all",
+            "name": "Last.fm rock",
+            "qualityProfileId": 1,
+            "rootFolderPath": "/music",
+            "shouldMonitor": "none",
+            "shouldMonitorExisting": false,
+            "shouldSearch": false,
+            "tags": []
+          }
+        },
+        "name": "importlist"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "system/task"
+      }
+    ]
+  },
+  {
+    "after": "importlist-update",
+    "messages": [
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "configContract": "LastFmTagSettings",
+            "enableAutomaticAdd": false,
+            "fields": [
+              {
+                "advanced": false,
+                "helpText": "Tag to pull artists from",
+                "isFloat": false,
+                "label": "Last.fm Tag",
+                "name": "tagId",
+                "order": 0,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "jazz"
+              },
+              {
+                "advanced": false,
+                "helpText": "Number of results to pull from list (Max 1000)",
+                "isFloat": false,
+                "label": "Count",
+                "name": "count",
+                "order": 1,
+                "privacy": "normal",
+                "type": "number",
+                "value": 25
+              }
+            ],
+            "id": 1,
+            "implementation": "LastFmTag",
+            "implementationName": "Last.fm Tag",
+            "infoLink": "https://wiki.servarr.com/lidarr/supported#lastfmtag",
+            "listOrder": 2,
+            "listType": "lastFm",
+            "metadataProfileId": 1,
+            "minRefreshInterval": "12:00:00",
+            "monitorNewItems": "all",
+            "name": "Last.fm jazz",
+            "qualityProfileId": 1,
+            "rootFolderPath": "/music",
+            "shouldMonitor": "none",
+            "shouldMonitorExisting": false,
+            "shouldSearch": false,
+            "tags": []
+          }
+        },
+        "name": "importlist"
+      }
+    ]
+  },
+  {
+    "after": "importlist-after",
+    "messages": [
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "system/task"
+      }
+    ]
+  },
+  {
+    "after": "importlist-delete",
+    "messages": [
+      {
+        "body": {
+          "action": "deleted",
+          "resource": {
+            "enableAutomaticAdd": false,
+            "id": 1,
+            "listOrder": 0,
+            "listType": "program",
+            "metadataProfileId": 0,
+            "minRefreshInterval": "00:00:00",
+            "monitorNewItems": "all",
+            "qualityProfileId": 0,
+            "shouldMonitor": "none",
+            "shouldMonitorExisting": false,
+            "shouldSearch": false
+          }
+        },
+        "name": "importlist"
+      },
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "body": {
+              "definitionId": 1,
+              "isExclusive": false,
+              "isLongRunning": false,
+              "isTypeExclusive": true,
+              "name": "ImportListSync",
+              "requiresDiskAccess": false,
+              "sendUpdatesToClient": true,
+              "suppressMessages": false,
+              "trigger": "unspecified",
+              "updateScheduledTask": false
+            },
+            "commandName": "Import List Sync",
+            "duration": "00:00:00.0134336",
+            "ended": "2026-12-09T09:30:32Z",
+            "id": 522740,
+            "message": "No list items to process",
+            "name": "ImportListSync",
+            "priority": "normal",
+            "queued": "2026-12-09T09:30:32Z",
+            "result": "successful",
+            "sendUpdatesToClient": true,
+            "started": "2026-12-09T09:30:32Z",
+            "stateChangeTime": "2026-12-09T09:30:32Z",
+            "status": "completed",
+            "trigger": "unspecified",
+            "updateScheduledTask": false
+          }
+        },
+        "name": "command"
+      },
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "body": {
+              "definitionId": 1,
+              "isExclusive": false,
+              "isLongRunning": false,
+              "isTypeExclusive": true,
+              "name": "ImportListSync",
+              "requiresDiskAccess": false,
+              "sendUpdatesToClient": true,
+              "suppressMessages": false,
+              "trigger": "unspecified",
+              "updateScheduledTask": false
+            },
+            "commandName": "Import List Sync",
+            "duration": "00:00:00.0060022",
+            "ended": "2026-12-09T09:30:32Z",
+            "id": 522741,
+            "message": "No list items to process",
+            "name": "ImportListSync",
+            "priority": "normal",
+            "queued": "2026-12-09T09:30:32Z",
+            "result": "successful",
+            "sendUpdatesToClient": true,
+            "started": "2026-12-09T09:30:32Z",
+            "stateChangeTime": "2026-12-09T09:30:32Z",
+            "status": "completed",
+            "trigger": "unspecified",
+            "updateScheduledTask": false
+          }
+        },
+        "name": "command"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  },
+  {
+    "after": "metadata-update-kodi",
+    "messages": [
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "configContract": "XbmcMetadataSettings",
+            "enable": true,
+            "fields": [
+              {
+                "advanced": false,
+                "helpText": "artist.nfo",
+                "isFloat": false,
+                "label": "Artist Metadata",
+                "name": "artistMetadata",
+                "order": 0,
+                "privacy": "normal",
+                "section": "metadata",
+                "type": "checkbox",
+                "value": true
+              },
+              {
+                "advanced": false,
+                "helpText": "album.nfo",
+                "isFloat": false,
+                "label": "Album Metadata",
+                "name": "albumMetadata",
+                "order": 1,
+                "privacy": "normal",
+                "section": "metadata",
+                "type": "checkbox",
+                "value": true
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Artist Images",
+                "name": "artistImages",
+                "order": 2,
+                "privacy": "normal",
+                "section": "image",
+                "type": "checkbox",
+                "value": true
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Album Images",
+                "name": "albumImages",
+                "order": 3,
+                "privacy": "normal",
+                "section": "image",
+                "type": "checkbox",
+                "value": false
+              }
+            ],
+            "id": 1,
+            "implementation": "XbmcMetadata",
+            "implementationName": "Kodi (XBMC) / Emby",
+            "infoLink": "https://wiki.servarr.com/lidarr/supported#xbmcmetadata",
+            "name": "Kodi (XBMC) / Emby",
+            "tags": []
+          }
+        },
+        "name": "metadata"
+      }
+    ]
+  },
+  {
+    "after": "metadata-restore-kodi",
+    "messages": [
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "configContract": "XbmcMetadataSettings",
+            "enable": false,
+            "fields": [
+              {
+                "advanced": false,
+                "helpText": "artist.nfo",
+                "isFloat": false,
+                "label": "Artist Metadata",
+                "name": "artistMetadata",
+                "order": 0,
+                "privacy": "normal",
+                "section": "metadata",
+                "type": "checkbox",
+                "value": true
+              },
+              {
+                "advanced": false,
+                "helpText": "album.nfo",
+                "isFloat": false,
+                "label": "Album Metadata",
+                "name": "albumMetadata",
+                "order": 1,
+                "privacy": "normal",
+                "section": "metadata",
+                "type": "checkbox",
+                "value": true
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Artist Images",
+                "name": "artistImages",
+                "order": 2,
+                "privacy": "normal",
+                "section": "image",
+                "type": "checkbox",
+                "value": true
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Album Images",
+                "name": "albumImages",
+                "order": 3,
+                "privacy": "normal",
+                "section": "image",
+                "type": "checkbox",
+                "value": true
+              }
+            ],
+            "id": 1,
+            "implementation": "XbmcMetadata",
+            "implementationName": "Kodi (XBMC) / Emby",
+            "infoLink": "https://wiki.servarr.com/lidarr/supported#xbmcmetadata",
+            "name": "Kodi (XBMC) / Emby",
+            "tags": []
+          }
+        },
+        "name": "metadata"
+      }
+    ]
+  }
+]

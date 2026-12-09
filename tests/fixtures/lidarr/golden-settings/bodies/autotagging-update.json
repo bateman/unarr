@@ -1,0 +1,30 @@
+{
+ "name": "Rock",
+ "removeTagsAutomatically": true,
+ "tags": [
+  2
+ ],
+ "specifications": [
+  {
+   "implementation": "GenreSpecification",
+   "implementationName": "Genre",
+   "negate": false,
+   "required": false,
+   "fields": [
+    {
+     "order": 0,
+     "name": "value",
+     "label": "Genre(s)",
+     "type": "tag",
+     "advanced": false,
+     "privacy": "normal",
+     "isFloat": false,
+     "value": [
+      "Rock"
+     ]
+    }
+   ],
+   "name": "genre"
+  }
+ ]
+}

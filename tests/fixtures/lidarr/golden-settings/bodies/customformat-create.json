@@ -1,0 +1,61 @@
+{
+ "name": "Hi-Res",
+ "includeCustomFormatWhenRenaming": false,
+ "specifications": [
+  {
+   "implementation": "ReleaseTitleSpecification",
+   "implementationName": "Release Title",
+   "infoLink": "https://wiki.servarr.com/lidarr/settings#custom-formats-2",
+   "negate": false,
+   "required": false,
+   "fields": [
+    {
+     "order": 0,
+     "name": "value",
+     "label": "Regular Expression",
+     "helpText": "Custom Format RegEx is Case Insensitive",
+     "type": "textbox",
+     "advanced": false,
+     "privacy": "normal",
+     "isFloat": false,
+     "value": "\\b24 ?bit\\b"
+    }
+   ],
+   "name": "24bit"
+  },
+  {
+   "implementation": "SizeSpecification",
+   "implementationName": "Size",
+   "infoLink": "https://wiki.servarr.com/lidarr/settings#custom-formats-2",
+   "negate": false,
+   "required": false,
+   "fields": [
+    {
+     "order": 0,
+     "name": "min",
+     "label": "Minimum Size",
+     "unit": "GB",
+     "helpText": "Release must be greater than this size",
+     "value": 1,
+     "type": "number",
+     "advanced": false,
+     "privacy": "normal",
+     "isFloat": true
+    },
+    {
+     "order": 1,
+     "name": "max",
+     "label": "Maximum Size",
+     "unit": "GB",
+     "helpText": "Release must be less than or equal to this size",
+     "value": 10,
+     "type": "number",
+     "advanced": false,
+     "privacy": "normal",
+     "isFloat": true
+    }
+   ],
+   "name": "Big"
+  }
+ ]
+}

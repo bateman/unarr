@@ -61,7 +61,17 @@ pub async fn broadcast_import(state: &AppState, e: &MusicImportEvent) {
             album_updated(state, ev.album_id).await;
             artist_updated(state, ev.artist_id).await;
         }
-        MusicImportEvent::TrackFileDeleted { file, artist_id, .. } => {
+        MusicImportEvent::TrackFileDeleted {
+            file,
+            artist_id,
+            track_ids,
+            ..
+        } => {
+            for id in track_ids {
+                if let Some(r) = resource_of(|| library::track(State(state.clone()), Path(*id))).await {
+                    send(state, "track", "updated", r);
+                }
+            }
             send(state, "trackfile", "deleted", json!({"id": file.id}));
             if *artist_id > 0 {
                 artist_updated(state, *artist_id).await;
@@ -74,7 +84,17 @@ pub async fn broadcast_import(state: &AppState, e: &MusicImportEvent) {
         // artist's does, once for the artist.
         MusicImportEvent::ArtistRenamed { artist_id, .. } => artist_updated(state, *artist_id).await,
         MusicImportEvent::AlbumImported(ev) => artist_updated(state, ev.artist_id).await,
-        MusicImportEvent::ArtistScanned { artist_id } => artist_updated(state, *artist_id).await,
+        MusicImportEvent::ArtistScanned { artist_id } | MusicImportEvent::ArtistUpdated { artist_id } => {
+            artist_updated(state, *artist_id).await
+        }
+        MusicImportEvent::AlbumUpdated { album_id } => album_updated(state, *album_id).await,
+        // The albums' controller does not tell the UI of a deletion; the
+        // artist's tells it the artist changed, then that it is gone.
+        MusicImportEvent::AlbumDeleted { .. } => {}
+        MusicImportEvent::ArtistDeleted { artist_id } => {
+            send(state, "artist", "updated", json!({"id": artist_id}));
+            send(state, "artist", "deleted", json!({"id": artist_id}));
+        }
         MusicImportEvent::DownloadCompleted { .. }
         | MusicImportEvent::AlbumImportIncomplete(_)
         | MusicImportEvent::TrackFileRenamed { .. } => {}
@@ -151,6 +171,9 @@ async fn manual_resource(state: &AppState, item: &ManualItem) -> Value {
         + t.quality.version;
     m.insert("quality".into(), quality);
     m.insert("qualityWeight".into(), json!(weight));
+    if let Some(g) = t.release_group.as_ref().filter(|g| !g.is_empty()) {
+        m.insert("releaseGroup".into(), json!(g));
+    }
     if let Some(d) = &item.download_id {
         m.insert("downloadId".into(), json!(d));
     }
@@ -215,6 +238,83 @@ pub async fn manual_import(State(state): State<AppState>, uri: Uri) -> ApiResult
     Ok(Json(out))
 }
 
+/// `POST /manualimport`: the items sent back by the interactive import
+/// once an artist, album or release was picked, decided again.
+pub async fn manual_import_update(
+    State(state): State<AppState>,
+    Json(body): Json<Value>,
+) -> ApiResult<axum::response::Response> {
+    let items: Vec<unarr_core::music::import::manual::UpdateItem> = body
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|r| {
+            let id = |k: &str| r[k].as_i64().filter(|v| *v > 0);
+            unarr_core::music::import::manual::UpdateItem {
+                path: r["path"].as_str().unwrap_or("").to_string(),
+                artist_id: id("artistId"),
+                album_id: id("albumId"),
+                release_id: id("albumReleaseId"),
+                quality: r["quality"]["quality"]["id"]
+                    .as_i64()
+                    .map(|q| unarr_core::model::QualityModel {
+                        quality_id: q,
+                        version: r["quality"]["revision"]["version"].as_i64().unwrap_or(1),
+                        real: r["quality"]["revision"]["real"].as_i64().unwrap_or(0),
+                        is_repack: r["quality"]["revision"]["isRepack"].as_bool().unwrap_or(false),
+                    }),
+                release_group: r["releaseGroup"].as_str().map(str::to_string),
+                download_id: r["downloadId"].as_str().map(str::to_string),
+                additional_file: r["additionalFile"].as_bool().unwrap_or(false),
+                replace_existing_files: r["replaceExistingFiles"].as_bool().unwrap_or(false),
+                disable_release_switching: r["disableReleaseSwitching"].as_bool().unwrap_or(false),
+            }
+        })
+        .collect();
+    // `ManualImportItem.ToResource` keeps the id each item was sent with.
+    let sent_ids: Vec<(String, i64)> = body
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|r| {
+            (
+                r["path"].as_str().unwrap_or("").to_string(),
+                r["id"].as_i64().unwrap_or(0),
+            )
+        })
+        .collect();
+    let env = state.commands()?.music_env().await?;
+    let items =
+        tokio::task::spawn_blocking(move || unarr_core::music::import::manual::update_items(&env, &items))
+            .await
+            .map_err(|e| ApiError::Internal(anyhow::anyhow!(e.to_string())))?;
+    let mut out = Vec::with_capacity(items.len());
+    for item in &items {
+        let mut r = manual_resource(&state, item).await;
+        if let Some(o) = r.as_object_mut() {
+            // What the reprocessing answers: no tags, no weight.
+            o.remove("audioTags");
+            o.insert("qualityWeight".into(), json!(0));
+            let path = o.get("path").and_then(Value::as_str).unwrap_or("").to_string();
+            match sent_ids
+                .iter()
+                .find(|(p, _)| *p == path)
+                .map(|(_, id)| *id)
+                .filter(|id| *id > 0)
+            {
+                Some(id) => {
+                    o.insert("id".into(), json!(id));
+                }
+                None => {
+                    o.remove("id");
+                }
+            }
+        }
+        out.push(r);
+    }
+    Ok(crate::routes::settings_writes::accepted(Value::Array(out)))
+}
+
 /// `GET /rename?artistId=[&albumId=]`.
 pub async fn rename(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<Vec<Value>>> {
     let p = Params::from_uri(&uri);
@@ -233,14 +333,20 @@ pub async fn retag(State(state): State<AppState>, uri: Uri) -> ApiResult<Json<Ve
     let p = Params::from_uri(&uri);
     let artist_id = p.get("artistId").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0);
     let album_id = p.get("albumId").and_then(|v| v.parse::<i64>().ok());
-    let files = state
+    let covers = Some(state.runtime().media_cover_dir.clone());
+    let (files, scrub) = state
         .db()
-        .call(move |conn| unarr_core::music::import::retag::load(conn, artist_id, album_id))
+        .call(move |conn| {
+            use unarr_core::music::import::retag;
+            let settings = retag::TagSettings::load(conn, covers)?;
+            Ok(retag::load(conn, artist_id, album_id, &settings)?.map(|f| (f, settings.scrub)))
+        })
         .await?
         .ok_or_else(|| ApiError::ModelNotFound(format!("Artist with ID {artist_id} does not exist")))?;
     // The files' tags are read off the database's thread.
-    let previews = tokio::task::spawn_blocking(move || unarr_core::music::import::retag::previews(files))
-        .await
-        .map_err(|e| ApiError::Internal(anyhow::anyhow!(e.to_string())))?;
+    let previews =
+        tokio::task::spawn_blocking(move || unarr_core::music::import::retag::previews(files, scrub))
+            .await
+            .map_err(|e| ApiError::Internal(anyhow::anyhow!(e.to_string())))?;
     Ok(Json(previews))
 }

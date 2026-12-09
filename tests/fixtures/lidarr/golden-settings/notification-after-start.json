@@ -1,0 +1,385 @@
+{
+  "body": [
+    {
+      "configContract": "DiscordSettings",
+      "fields": [
+        {
+          "advanced": false,
+          "helpText": "Discord channel webhook url",
+          "isFloat": false,
+          "label": "Webhook URL",
+          "name": "webHookUrl",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "https://discord.invalid"
+        },
+        {
+          "advanced": false,
+          "helpText": "The username to post as, defaults to Discord webhook default",
+          "isFloat": false,
+          "label": "Username",
+          "name": "username",
+          "order": 1,
+          "privacy": "userName",
+          "type": "textbox",
+          "value": "redacted"
+        },
+        {
+          "advanced": false,
+          "helpText": "Change the avatar that is used for messages from this integration",
+          "isFloat": false,
+          "label": "Avatar",
+          "name": "avatar",
+          "order": 2,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": true,
+          "helpText": "Override the Host that shows for this notification, Blank is machine name",
+          "isFloat": false,
+          "label": "Host",
+          "name": "author",
+          "order": 3,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": true,
+          "helpText": "Change the fields that are passed in for this 'on grab' notification",
+          "isFloat": false,
+          "label": "On Grab Fields",
+          "name": "grabFields",
+          "order": 4,
+          "privacy": "normal",
+          "selectOptions": [
+            {
+              "name": "Overview",
+              "order": 0,
+              "value": 0
+            },
+            {
+              "name": "Rating",
+              "order": 1,
+              "value": 1
+            },
+            {
+              "name": "Genres",
+              "order": 2,
+              "value": 2
+            },
+            {
+              "name": "Quality",
+              "order": 3,
+              "value": 3
+            },
+            {
+              "name": "Group",
+              "order": 4,
+              "value": 4
+            },
+            {
+              "name": "Size",
+              "order": 5,
+              "value": 5
+            },
+            {
+              "name": "Links",
+              "order": 6,
+              "value": 6
+            },
+            {
+              "name": "Release",
+              "order": 7,
+              "value": 7
+            },
+            {
+              "name": "Poster",
+              "order": 8,
+              "value": 8
+            },
+            {
+              "name": "Fanart",
+              "order": 9,
+              "value": 9
+            },
+            {
+              "name": "Indexer",
+              "order": 10,
+              "value": 10
+            },
+            {
+              "name": "CustomFormats",
+              "order": 11,
+              "value": 11
+            },
+            {
+              "name": "CustomFormatScore",
+              "order": 12,
+              "value": 12
+            }
+          ],
+          "type": "select",
+          "value": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "advanced": true,
+          "helpText": "Change the fields that are passed for this 'on import' notification",
+          "isFloat": false,
+          "label": "On Import Fields",
+          "name": "importFields",
+          "order": 5,
+          "privacy": "normal",
+          "selectOptions": [
+            {
+              "name": "Overview",
+              "order": 0,
+              "value": 0
+            },
+            {
+              "name": "Rating",
+              "order": 1,
+              "value": 1
+            },
+            {
+              "name": "Genres",
+              "order": 2,
+              "value": 2
+            },
+            {
+              "name": "Quality",
+              "order": 3,
+              "value": 3
+            },
+            {
+              "name": "Group",
+              "order": 4,
+              "value": 4
+            },
+            {
+              "name": "Size",
+              "order": 5,
+              "value": 5
+            },
+            {
+              "name": "Links",
+              "order": 6,
+              "value": 6
+            },
+            {
+              "name": "Release",
+              "order": 7,
+              "value": 7
+            },
+            {
+              "name": "Poster",
+              "order": 8,
+              "value": 8
+            },
+            {
+              "name": "Fanart",
+              "order": 9,
+              "value": 9
+            }
+          ],
+          "type": "select",
+          "value": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "id": 1,
+      "implementation": "Discord",
+      "implementationName": "Discord",
+      "includeHealthWarnings": true,
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#discord",
+      "name": "Discord 1",
+      "onAlbumDelete": false,
+      "onApplicationUpdate": true,
+      "onArtistAdd": false,
+      "onArtistDelete": false,
+      "onDownloadFailure": true,
+      "onGrab": true,
+      "onHealthIssue": false,
+      "onHealthRestored": false,
+      "onImportFailure": true,
+      "onReleaseImport": true,
+      "onRename": false,
+      "onTrackRetag": false,
+      "onUpgrade": true,
+      "supportsOnAlbumDelete": true,
+      "supportsOnApplicationUpdate": true,
+      "supportsOnArtistAdd": true,
+      "supportsOnArtistDelete": true,
+      "supportsOnDownloadFailure": true,
+      "supportsOnGrab": true,
+      "supportsOnHealthIssue": true,
+      "supportsOnHealthRestored": true,
+      "supportsOnImportFailure": true,
+      "supportsOnReleaseImport": true,
+      "supportsOnRename": true,
+      "supportsOnTrackRetag": true,
+      "supportsOnUpgrade": true,
+      "tags": []
+    },
+    {
+      "configContract": "PlexServerSettings",
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Host",
+          "name": "host",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "plexserver.invalid"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Port",
+          "name": "port",
+          "order": 1,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": 32400
+        },
+        {
+          "advanced": false,
+          "helpText": "Connect to Plex over HTTPS instead of HTTP",
+          "isFloat": false,
+          "label": "Use SSL",
+          "name": "useSsl",
+          "order": 2,
+          "privacy": "normal",
+          "type": "checkbox",
+          "value": false
+        },
+        {
+          "advanced": true,
+          "helpText": "Adds a prefix to the Plex url, such as http://[host]:[port]/[urlBase]/plex",
+          "isFloat": false,
+          "label": "URL Base",
+          "name": "urlBase",
+          "order": 3,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": true,
+          "isFloat": false,
+          "label": "Auth Token",
+          "name": "authToken",
+          "order": 4,
+          "privacy": "apiKey",
+          "type": "textbox",
+          "value": "********"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Authenticate with Plex.tv",
+          "name": "signIn",
+          "order": 5,
+          "privacy": "normal",
+          "type": "oAuth",
+          "value": "redacted"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Update Library",
+          "name": "updateLibrary",
+          "order": 6,
+          "privacy": "normal",
+          "type": "checkbox",
+          "value": true
+        },
+        {
+          "advanced": true,
+          "helpText": "Lidarr path, used to modify series paths when Plex sees library path location differently from Lidarr (Requires 'Update Library')",
+          "isFloat": false,
+          "label": "Map Paths From",
+          "name": "mapFrom",
+          "order": 7,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": true,
+          "helpText": "Plex path, used to modify series paths when Plex sees library path location differently from Lidarr (Requires 'Update Library')",
+          "isFloat": false,
+          "label": "Map Paths To",
+          "name": "mapTo",
+          "order": 8,
+          "privacy": "normal",
+          "type": "textbox"
+        }
+      ],
+      "id": 2,
+      "implementation": "PlexServer",
+      "implementationName": "Plex Media Server",
+      "includeHealthWarnings": false,
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#plexserver",
+      "name": "PlexServer 2",
+      "onAlbumDelete": true,
+      "onApplicationUpdate": false,
+      "onArtistAdd": true,
+      "onArtistDelete": true,
+      "onDownloadFailure": false,
+      "onGrab": false,
+      "onHealthIssue": false,
+      "onHealthRestored": false,
+      "onImportFailure": false,
+      "onReleaseImport": true,
+      "onRename": true,
+      "onTrackRetag": true,
+      "onUpgrade": true,
+      "supportsOnAlbumDelete": true,
+      "supportsOnApplicationUpdate": false,
+      "supportsOnArtistAdd": true,
+      "supportsOnArtistDelete": true,
+      "supportsOnDownloadFailure": false,
+      "supportsOnGrab": false,
+      "supportsOnHealthIssue": false,
+      "supportsOnHealthRestored": false,
+      "supportsOnImportFailure": false,
+      "supportsOnReleaseImport": true,
+      "supportsOnRename": true,
+      "supportsOnTrackRetag": true,
+      "supportsOnUpgrade": true,
+      "tags": []
+    }
+  ],
+  "recordedAt": "2026-12-09T09:30:29Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/notification"
+  },
+  "status": 200
+}

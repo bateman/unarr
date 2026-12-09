@@ -1,0 +1,39 @@
+{
+  "body": {
+    "body": {
+      "albumId": 271,
+      "completionMessage": "Completed",
+      "isExclusive": false,
+      "isLongRunning": false,
+      "isNewAlbum": false,
+      "isTypeExclusive": false,
+      "name": "RefreshAlbum",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": false
+    },
+    "commandName": "Refresh Album",
+    "duration": "00:00:00.1113804",
+    "ended": "2026-12-09T08:09:33Z",
+    "id": 522741,
+    "message": "Completed",
+    "name": "RefreshAlbum",
+    "priority": "normal",
+    "queued": "2026-12-09T08:09:33Z",
+    "result": "successful",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-09T08:09:33Z",
+    "stateChangeTime": "2026-12-09T08:09:33Z",
+    "status": "completed",
+    "trigger": "manual",
+    "updateScheduledTask": false
+  },
+  "recordedAt": "2026-12-09T08:09:43Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/command/522741"
+  },
+  "status": 200
+}

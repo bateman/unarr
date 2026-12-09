@@ -1,0 +1,9 @@
+{
+ "name": "Library Renamed",
+ "path": "/downloads/library",
+ "defaultMetadataProfileId": 1,
+ "defaultQualityProfileId": 2,
+ "defaultMonitorOption": "all",
+ "defaultNewItemMonitorOption": "none",
+ "defaultTags": []
+}

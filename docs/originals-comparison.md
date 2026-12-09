@@ -998,6 +998,40 @@ replay, whose 100 s are mostly its pauses. Memory from
 
 Not measured: a run repeated, and a library larger than the fixture.
 
+### Lidarr's library at work (milestone 6d, first half)
+
+Measured by hand on 2026-12-09 in the cloud session: the original
+3.1.6.5079 by `scripts/lidarr-fixture.sh shell`, then Unarr's release
+build at `f828a71` (`lidarr/phase-6d-library`) with
+`--personalities lidarr` and `UNARR_METADATA_UPSTREAM`, each on the
+fixture in the tree with `golden-retag/setup.sh` run on it, with
+`scripts/mock-servarr.py` on 18989 (the original's proxy, Unarr's
+metadata server) and `/music` emptied. On each side the process idled two
+minutes, then the requests of `golden-library` and `golden-retag` were
+replayed (`scripts/record-golden.py`), 89 of them: lookups, an artist and
+an album added, refreshes, edits, a move, the editors, deletions, then the
+retag previews and two `RetagFiles`. Both answered every request with the
+same status, and the FLAC and MP3 files Unarr wrote are those the
+original wrote. CPU is the process's user and system time over the
+replay, whose 100 s are mostly its pauses. Memory from
+`/proc/<pid>/smaps_rollup`, in MiB:
+
+| | Lidarr 3.1.6 | Unarr |
+|---|--:|--:|
+| Idle, after two minutes: RSS / anonymous | 262 / 122 | 35 / 11 |
+| After the replay: RSS / anonymous | 378 / 213 | 44 / 16 |
+| CPU over the replay, s | 13.4 | 0.95 |
+
+| Command, seconds as the command reports them | Lidarr 3.1.6 | Unarr |
+|---|--:|--:|
+| `RefreshArtist`, The Glove (an artist of the fixture) | 0.361 | 0.192 |
+| `RefreshAlbum`, one album | 0.070 | 0.009 |
+| `RetagFiles`, nine files (Unarr writes the six FLAC and MP3 ones, leaves M4A, WMA and WavPack) | 0.169 | 0.027 |
+| `RetagFiles` with scrubbing, two files | 0.071 | 0.009 |
+
+Not measured: a run repeated, a library larger than the fixture, the
+settings writes (`golden-settings`), each of which is a single request.
+
 ### Memory peaks of a sync and a search
 
 `make memory-peak` (#87): one `unarrd` with the three personalities
@@ -1181,6 +1215,7 @@ idle CPU of each side.
 
 | Date | Library | Unarr | Runs | Originals: idle RSS / CPU | Unarr: idle RSS / CPU | Note |
 |---|---|---|--:|--:|--:|---|
+| 2026-12-09 | Lidarr fixture | `f828a71` | 1 | 262 MiB / not measured | 35 MiB / not measured | milestone 6d, first half, by hand: the library and retag replay, 13.4 s of CPU against 0.95, every command faster (section "Lidarr's library at work") |
 | 2026-12-09 | Lidarr fixture | `398b693` | 1 | 255 MiB / not measured | 37 MiB / not measured | milestone 6c, second half, by hand: the import replay, 7.47 s of CPU against 0.34, every command faster (section "Lidarr's import at work") |
 | 2026-12-08 | Lidarr fixture | `32a2a4c` | 1 | 268 MiB / not measured | 37 MiB / not measured | milestone 6c, first half, by hand: `trackfile/{id}` reads tags on both sides, 3.7 ms against 0.95 at the median (section "Lidarr's tag reading") |
 | 2026-12-08 | Lidarr fixture | `2d2936c` | 1 | 302 MiB / not measured | 41 MiB / not measured | milestone 6b, by hand: Lidarr 3.1.6.5079 against Unarr's Lidarr at work, an RSS sync, an album and an artist search, 6.06 s of CPU against 0.17; `/queue` 5 ms against 4 (section "Lidarr at work") |

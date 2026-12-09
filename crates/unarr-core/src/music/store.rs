@@ -643,6 +643,82 @@ pub fn naming(conn: &Connection) -> anyhow::Result<NamingConfig> {
     })
 }
 
+/// `NamingConfigService.Save`.
+pub fn set_naming(conn: &Connection, n: &NamingConfig) -> anyhow::Result<()> {
+    conn.execute(
+        "INSERT INTO naming_config (id, rename_tracks, replace_illegal_characters, colon_replacement_format,
+                                    standard_track_format, multi_disc_track_format, artist_folder_format)
+         VALUES (1, ?1, ?2, ?3, ?4, ?5, ?6)
+         ON CONFLICT (id) DO UPDATE SET rename_tracks = ?1, replace_illegal_characters = ?2,
+             colon_replacement_format = ?3, standard_track_format = ?4, multi_disc_track_format = ?5,
+             artist_folder_format = ?6",
+        rusqlite::params![
+            n.rename_tracks,
+            n.replace_illegal_characters,
+            n.colon_replacement_format,
+            n.standard_track_format,
+            n.multi_disc_track_format,
+            n.artist_folder_format
+        ],
+    )?;
+    Ok(())
+}
+
+pub fn get_metadata_profile(conn: &Connection, id: i64) -> anyhow::Result<Option<MetadataProfile>> {
+    Ok(list_metadata_profiles(conn)?.into_iter().find(|p| p.id == id))
+}
+
+/// A metadata profile written under its id, new or not.
+pub fn save_metadata_profile(conn: &Connection, p: &MetadataProfile) -> anyhow::Result<()> {
+    conn.execute(
+        "INSERT INTO metadata_profiles (id, name, primary_album_types, secondary_album_types, release_statuses)
+         VALUES (?1, ?2, ?3, ?4, ?5)
+         ON CONFLICT (id) DO UPDATE SET name = ?2, primary_album_types = ?3, secondary_album_types = ?4,
+             release_statuses = ?5",
+        rusqlite::params![
+            p.id,
+            p.name,
+            p.primary_album_types.to_string(),
+            p.secondary_album_types.to_string(),
+            p.release_statuses.to_string()
+        ],
+    )?;
+    Ok(())
+}
+
+pub fn delete_metadata_profile(conn: &Connection, id: i64) -> anyhow::Result<()> {
+    conn.execute("DELETE FROM metadata_profiles WHERE id = ?1", [id])?;
+    Ok(())
+}
+
+pub fn get_import_list_exclusion(conn: &Connection, id: i64) -> anyhow::Result<Option<ImportListExclusion>> {
+    Ok(list_import_list_exclusions(conn)?
+        .into_iter()
+        .find(|e| e.id == id))
+}
+
+/// An exclusion written under its id, new or not.
+pub fn save_import_list_exclusion(conn: &Connection, e: &ImportListExclusion) -> anyhow::Result<()> {
+    conn.execute(
+        "INSERT INTO import_list_exclusions (id, foreign_id, name) VALUES (?1, ?2, ?3)
+         ON CONFLICT (id) DO UPDATE SET foreign_id = ?2, name = ?3",
+        rusqlite::params![e.id, e.foreign_id, e.name],
+    )?;
+    Ok(())
+}
+
+pub fn delete_import_list_exclusion(conn: &Connection, id: i64) -> anyhow::Result<()> {
+    conn.execute("DELETE FROM import_list_exclusions WHERE id = ?1", [id])?;
+    Ok(())
+}
+
+/// Every artist's path by its id (`AllArtistPaths`).
+pub fn all_artist_paths(conn: &Connection) -> anyhow::Result<Vec<(i64, String)>> {
+    let mut stmt = conn.prepare("SELECT id, path FROM artists ORDER BY id")?;
+    let rows = stmt.query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?;
+    Ok(rows.collect::<Result<_, _>>()?)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

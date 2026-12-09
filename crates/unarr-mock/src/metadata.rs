@@ -22,12 +22,23 @@ pub const HOSTS: &[&str] = &[
     "api.radarr.video",
     "radarr.servarr.com",
     "image.tmdb.org",
-    // Lidarr's metadata server, for what identification reads.
+    // Lidarr's metadata server, and the hosts of the images it names.
     "api.lidarr.audio",
+    "imagecache.lidarr.audio",
+    "images.lidarr.audio",
+    "coverartarchive.org",
+    "assets.fanart.tv",
 ];
 
 /// The hosts that serve images, answered with a stand-in.
-const ARTWORK_HOSTS: &[&str] = &["artworks.thetvdb.com", "image.tmdb.org"];
+const ARTWORK_HOSTS: &[&str] = &[
+    "artworks.thetvdb.com",
+    "image.tmdb.org",
+    "imagecache.lidarr.audio",
+    "images.lidarr.audio",
+    "coverartarchive.org",
+    "assets.fanart.tv",
+];
 /// The Servarr services, whose `v1/time` is the clock and whose other
 /// answers are named without the query.
 const SERVICES_HOSTS: &[&str] = &["services.sonarr.tv", "radarr.servarr.com"];

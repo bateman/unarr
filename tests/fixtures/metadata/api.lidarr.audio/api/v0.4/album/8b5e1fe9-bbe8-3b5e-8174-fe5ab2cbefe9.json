@@ -1,0 +1,783 @@
+{
+ "id": "8b5e1fe9-bbe8-3b5e-8174-fe5ab2cbefe9",
+ "oldids": [
+  "d342c2c8-a331-4c14-94d4-e414ce8440c7"
+ ],
+ "disambiguation": "",
+ "title": "This Is IT",
+ "aliases": [],
+ "type": "Album",
+ "secondarytypes": [],
+ "releasedate": "1962-01-01",
+ "artistid": "26e149d7-98bb-4d47-aa14-2030b1824376",
+ "rating": {
+  "Count": 0,
+  "Value": null
+ },
+ "links": [
+  {
+   "target": "https://www.allmusic.com/album/mw0000327200",
+   "type": "allmusic"
+  },
+  {
+   "target": "https://rateyourmusic.com/release/album/alan_watts/this_is_it/",
+   "type": "rateyourmusic"
+  },
+  {
+   "target": "https://www.discogs.com/master/669134",
+   "type": "discogs"
+  },
+  {
+   "target": "https://www.musik-sammler.de/album/763367/",
+   "type": "musik-sammler"
+  }
+ ],
+ "genres": [
+  "Free Improvisation",
+  "Jazz",
+  "New Age",
+  "Non-Music",
+  "Spoken Word"
+ ],
+ "images": [
+  {
+   "CoverType": "Cover",
+   "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/75137107-a091-4519-a77d-1c5753d8caae/42689122033-1200.jpg",
+   "remoteUrl": "https://coverartarchive.org/release/75137107-a091-4519-a77d-1c5753d8caae/42689122033-1200.jpg"
+  },
+  {
+   "CoverType": "Disc",
+   "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/75137107-a091-4519-a77d-1c5753d8caae/42689123304-1200.jpg",
+   "remoteUrl": "https://coverartarchive.org/release/75137107-a091-4519-a77d-1c5753d8caae/42689123304-1200.jpg"
+  }
+ ],
+ "Releases": [
+  {
+   "Id": "c1c91f32-9a42-4e3a-ae02-8daedc7804ce",
+   "OldIds": [
+    "704283c6-9b06-4b6f-93ad-b274bbcba27a"
+   ],
+   "Title": "This Is IT",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "United States"
+   ],
+   "Label": [
+    "Locust Music"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "CD"
+    }
+   ],
+   "ReleaseDate": "2004-01-01",
+   "TrackCount": 7,
+   "Tracks": [
+    {
+     "Id": "5389ebcf-9a72-37f0-a88b-94c39c10a75c",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "9f14d490-f9b4-4ff1-af53-8f3ee0fd292e",
+     "OldRecordingIds": [
+      "9f9d23f9-d6d7-4171-9438-0b42ed2ed536",
+      "ac338ca6-2cdb-4e53-8a43-864b4259137b"
+     ],
+     "TrackName": "Love You",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 193653,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "29b64709-05c3-3c33-8b71-89720d78e05f",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "c3ead9b8-4b73-4c5d-8ea1-0bc0f6baa630",
+     "OldRecordingIds": [
+      "f5449e32-fc38-469f-83c6-e86fd38e214f",
+      "e69e50d8-59d8-44cc-9a5c-faf9264b96ac"
+     ],
+     "TrackName": "Onion Chant",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 275840,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "3cc8c78e-c4c2-3905-9271-07646b2e1452",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "b88c89c3-82e1-432d-aa13-74cef8ab0cb7",
+     "OldRecordingIds": [
+      "43612034-deee-4588-8efc-6739c95de322",
+      "47ee5acf-f523-4e8d-80fa-79cdd2229293"
+     ],
+     "TrackName": "Gagaku‐ku",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 52920,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "a2a444b7-a550-3e75-a1a0-443b00e6776b",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "0db8f25a-2a48-48a9-bbf7-d65489f7d7f2",
+     "OldRecordingIds": [
+      "5ce1777a-4cb4-4db6-942c-3c2cc1b23267",
+      "43b5ff57-aed8-4eec-8a9d-f4196384e77b"
+     ],
+     "TrackName": "Fingernail Poem",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 135320,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "d151fbe6-9eb3-37e1-97f8-01c5b93425af",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "0c45186b-e3d9-432a-a9a6-7b42d1ddef94",
+     "OldRecordingIds": [
+      "68ad506e-8164-4c01-b63c-623c3b6d0403",
+      "7c6ba1b7-4bde-4473-bc9a-f60f6c424946"
+     ],
+     "TrackName": "Umdagumsubudu",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 469413,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "bc55d2aa-d816-3c0a-b99b-729322f362c8",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "1ad0f40f-2277-4a33-95e5-22fa545a0158",
+     "OldRecordingIds": [
+      "b26d5e1e-d7a9-4451-b6de-0315ed7f67c7",
+      "f2b4b0af-a17e-48cb-84b1-ab5c5d06a461"
+     ],
+     "TrackName": "Metamatic Ritual",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 836466,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "4580bbac-b278-32f7-b45c-e1aa38bd343f",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "e5934e7c-91fc-4219-afcd-af7a19bb8984",
+     "OldRecordingIds": [
+      "432df378-041e-4aa1-b69c-c7447c6d83b3",
+      "37056dec-9bfd-41aa-8a78-b79703ee3f43"
+     ],
+     "TrackName": "The End",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 375666,
+     "MediumNumber": 1
+    }
+   ]
+  },
+  {
+   "Id": "feb68cac-23d5-4fb6-8476-327f75440d26",
+   "OldIds": [],
+   "Title": "This Is IT",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "[Worldwide]"
+   ],
+   "Label": [
+    "Numero Group"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "Digital Media"
+    }
+   ],
+   "ReleaseDate": "2015-02-17",
+   "TrackCount": 7,
+   "Tracks": [
+    {
+     "Id": "f7d2163c-206f-4d3a-a2ac-b7b33d4259c5",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "9f14d490-f9b4-4ff1-af53-8f3ee0fd292e",
+     "OldRecordingIds": [
+      "9f9d23f9-d6d7-4171-9438-0b42ed2ed536",
+      "ac338ca6-2cdb-4e53-8a43-864b4259137b"
+     ],
+     "TrackName": "Love You",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 196800,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "9043e2f4-9e18-46e0-9f68-aff4505156f9",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "c3ead9b8-4b73-4c5d-8ea1-0bc0f6baa630",
+     "OldRecordingIds": [
+      "f5449e32-fc38-469f-83c6-e86fd38e214f",
+      "e69e50d8-59d8-44cc-9a5c-faf9264b96ac"
+     ],
+     "TrackName": "Onion Chant",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 278946,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "7875dec4-9a6b-48be-8c60-01cb631d5707",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "b88c89c3-82e1-432d-aa13-74cef8ab0cb7",
+     "OldRecordingIds": [
+      "43612034-deee-4588-8efc-6739c95de322",
+      "47ee5acf-f523-4e8d-80fa-79cdd2229293"
+     ],
+     "TrackName": "Gagaku‐ku",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 53573,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "fd12d85b-31e7-4079-be04-f865b05ede77",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "0db8f25a-2a48-48a9-bbf7-d65489f7d7f2",
+     "OldRecordingIds": [
+      "5ce1777a-4cb4-4db6-942c-3c2cc1b23267",
+      "43b5ff57-aed8-4eec-8a9d-f4196384e77b"
+     ],
+     "TrackName": "Fingernail Poem",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 134760,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "8dbe4226-a19d-49f2-8141-841f8da3056c",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "0c45186b-e3d9-432a-a9a6-7b42d1ddef94",
+     "OldRecordingIds": [
+      "68ad506e-8164-4c01-b63c-623c3b6d0403",
+      "7c6ba1b7-4bde-4473-bc9a-f60f6c424946"
+     ],
+     "TrackName": "Umdagumsubudu",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 470000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "2e52ddd0-01f2-45a4-9b0f-6115a3c00c5d",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "1ad0f40f-2277-4a33-95e5-22fa545a0158",
+     "OldRecordingIds": [
+      "b26d5e1e-d7a9-4451-b6de-0315ed7f67c7",
+      "f2b4b0af-a17e-48cb-84b1-ab5c5d06a461"
+     ],
+     "TrackName": "Metamatic Ritual",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 838373,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "071d0e47-60aa-4e91-b359-b9b478ffc87e",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "e5934e7c-91fc-4219-afcd-af7a19bb8984",
+     "OldRecordingIds": [
+      "432df378-041e-4aa1-b69c-c7447c6d83b3",
+      "37056dec-9bfd-41aa-8a78-b79703ee3f43"
+     ],
+     "TrackName": "The End",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 374018,
+     "MediumNumber": 1
+    }
+   ]
+  },
+  {
+   "Id": "75137107-a091-4519-a77d-1c5753d8caae",
+   "OldIds": [],
+   "Title": "This Is IT",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "United States"
+   ],
+   "Label": [
+    "MEA"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "12\" Vinyl"
+    }
+   ],
+   "ReleaseDate": "1962-01-01",
+   "TrackCount": 7,
+   "Tracks": [
+    {
+     "Id": "6666e7c0-68df-46f4-bd70-663fa6796622",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "9f14d490-f9b4-4ff1-af53-8f3ee0fd292e",
+     "OldRecordingIds": [
+      "9f9d23f9-d6d7-4171-9438-0b42ed2ed536",
+      "ac338ca6-2cdb-4e53-8a43-864b4259137b"
+     ],
+     "TrackName": "Love You",
+     "TrackNumber": "A1",
+     "TrackPosition": 1,
+     "DurationMs": 195000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "8551090e-1db6-41ac-9ea9-5c041756f997",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "c3ead9b8-4b73-4c5d-8ea1-0bc0f6baa630",
+     "OldRecordingIds": [
+      "f5449e32-fc38-469f-83c6-e86fd38e214f",
+      "e69e50d8-59d8-44cc-9a5c-faf9264b96ac"
+     ],
+     "TrackName": "Onion Chant",
+     "TrackNumber": "A2",
+     "TrackPosition": 2,
+     "DurationMs": 280000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "5c4e0bd6-ae1a-49f6-a212-5908621ed611",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "b88c89c3-82e1-432d-aa13-74cef8ab0cb7",
+     "OldRecordingIds": [
+      "43612034-deee-4588-8efc-6739c95de322",
+      "47ee5acf-f523-4e8d-80fa-79cdd2229293"
+     ],
+     "TrackName": "Gagaku‐ku",
+     "TrackNumber": "A3",
+     "TrackPosition": 3,
+     "DurationMs": 50000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "8295c1e3-8238-4307-8826-201cc36fe942",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "0db8f25a-2a48-48a9-bbf7-d65489f7d7f2",
+     "OldRecordingIds": [
+      "5ce1777a-4cb4-4db6-942c-3c2cc1b23267",
+      "43b5ff57-aed8-4eec-8a9d-f4196384e77b"
+     ],
+     "TrackName": "Fingernail Poem",
+     "TrackNumber": "A4",
+     "TrackPosition": 4,
+     "DurationMs": 140000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "cca8d733-09bc-4071-a0bb-fe087397fa38",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "0c45186b-e3d9-432a-a9a6-7b42d1ddef94",
+     "OldRecordingIds": [
+      "68ad506e-8164-4c01-b63c-623c3b6d0403",
+      "7c6ba1b7-4bde-4473-bc9a-f60f6c424946"
+     ],
+     "TrackName": "Umdagumsubudu",
+     "TrackNumber": "A5",
+     "TrackPosition": 5,
+     "DurationMs": 460000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "bda283af-c6c6-49e3-b636-0edec66669a8",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "1ad0f40f-2277-4a33-95e5-22fa545a0158",
+     "OldRecordingIds": [
+      "b26d5e1e-d7a9-4451-b6de-0315ed7f67c7",
+      "f2b4b0af-a17e-48cb-84b1-ab5c5d06a461"
+     ],
+     "TrackName": "Metamatic Ritual",
+     "TrackNumber": "B1",
+     "TrackPosition": 6,
+     "DurationMs": 840000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "31ad2b17-7c75-4107-9d45-023fdb32e459",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "e5934e7c-91fc-4219-afcd-af7a19bb8984",
+     "OldRecordingIds": [
+      "432df378-041e-4aa1-b69c-c7447c6d83b3",
+      "37056dec-9bfd-41aa-8a78-b79703ee3f43"
+     ],
+     "TrackName": "The End",
+     "TrackNumber": "B2",
+     "TrackPosition": 7,
+     "DurationMs": 360000,
+     "MediumNumber": 1
+    }
+   ]
+  },
+  {
+   "Id": "00571194-cc18-4d52-9312-a6bf462bc5ee",
+   "OldIds": [],
+   "Title": "This Is IT",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "United States"
+   ],
+   "Label": [
+    "Numero Group"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "12\" Vinyl"
+    }
+   ],
+   "ReleaseDate": "2015-02-01",
+   "TrackCount": 7,
+   "Tracks": [
+    {
+     "Id": "d3816778-18d3-47a6-b57c-ee3654a223f3",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "9f14d490-f9b4-4ff1-af53-8f3ee0fd292e",
+     "OldRecordingIds": [
+      "9f9d23f9-d6d7-4171-9438-0b42ed2ed536",
+      "ac338ca6-2cdb-4e53-8a43-864b4259137b"
+     ],
+     "TrackName": "Love You",
+     "TrackNumber": "A1",
+     "TrackPosition": 1,
+     "DurationMs": 195000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "8e2ccbe4-48dd-42b0-8e1d-a7548708452b",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "c3ead9b8-4b73-4c5d-8ea1-0bc0f6baa630",
+     "OldRecordingIds": [
+      "f5449e32-fc38-469f-83c6-e86fd38e214f",
+      "e69e50d8-59d8-44cc-9a5c-faf9264b96ac"
+     ],
+     "TrackName": "Onion Chant",
+     "TrackNumber": "A2",
+     "TrackPosition": 2,
+     "DurationMs": 280000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "bd618634-5c0f-47a1-93f5-40875bab6d6c",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "b88c89c3-82e1-432d-aa13-74cef8ab0cb7",
+     "OldRecordingIds": [
+      "43612034-deee-4588-8efc-6739c95de322",
+      "47ee5acf-f523-4e8d-80fa-79cdd2229293"
+     ],
+     "TrackName": "Gagaku‐ku",
+     "TrackNumber": "A3",
+     "TrackPosition": 3,
+     "DurationMs": 50000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "4668435d-eb53-47b4-9b46-232c3e6b4c39",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "0db8f25a-2a48-48a9-bbf7-d65489f7d7f2",
+     "OldRecordingIds": [
+      "5ce1777a-4cb4-4db6-942c-3c2cc1b23267",
+      "43b5ff57-aed8-4eec-8a9d-f4196384e77b"
+     ],
+     "TrackName": "Fingernail Poem",
+     "TrackNumber": "A4",
+     "TrackPosition": 4,
+     "DurationMs": 140000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "6d1cd513-ff65-4334-83ea-6720726c9220",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "0c45186b-e3d9-432a-a9a6-7b42d1ddef94",
+     "OldRecordingIds": [
+      "68ad506e-8164-4c01-b63c-623c3b6d0403",
+      "7c6ba1b7-4bde-4473-bc9a-f60f6c424946"
+     ],
+     "TrackName": "Umdagumsubudu",
+     "TrackNumber": "A5",
+     "TrackPosition": 5,
+     "DurationMs": 460000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "3b657357-4b44-4528-b9d9-193598e41d57",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "1ad0f40f-2277-4a33-95e5-22fa545a0158",
+     "OldRecordingIds": [
+      "b26d5e1e-d7a9-4451-b6de-0315ed7f67c7",
+      "f2b4b0af-a17e-48cb-84b1-ab5c5d06a461"
+     ],
+     "TrackName": "Metamatic Ritual",
+     "TrackNumber": "B1",
+     "TrackPosition": 6,
+     "DurationMs": 840000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "b77986c9-6d0d-437c-ab2b-8393316b9b44",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "e5934e7c-91fc-4219-afcd-af7a19bb8984",
+     "OldRecordingIds": [
+      "432df378-041e-4aa1-b69c-c7447c6d83b3",
+      "37056dec-9bfd-41aa-8a78-b79703ee3f43"
+     ],
+     "TrackName": "The End",
+     "TrackNumber": "B2",
+     "TrackPosition": 7,
+     "DurationMs": 360000,
+     "MediumNumber": 1
+    }
+   ]
+  }
+ ],
+ "overview": null,
+ "artists": [
+  {
+   "artistaliases": [],
+   "artistname": "Alan Watts",
+   "disambiguation": "",
+   "genres": [],
+   "id": "26e149d7-98bb-4d47-aa14-2030b1824376",
+   "images": [],
+   "links": [
+    {
+     "target": "https://www.discogs.com/artist/239965",
+     "type": "discogs"
+    },
+    {
+     "target": "http://viaf.org/viaf/2478279",
+     "type": "viaf"
+    },
+    {
+     "target": "https://www.wikidata.org/wiki/Q354867",
+     "type": "wikidata"
+    },
+    {
+     "target": "https://d-nb.info/gnd/118629506",
+     "type": "d-nb"
+    },
+    {
+     "target": "https://nla.gov.au/anbd.aut-an36526726",
+     "type": "gov"
+    },
+    {
+     "target": "https://www.amazon.co.uk/-/e/B000AP7NRS",
+     "type": "amazon"
+    },
+    {
+     "target": "https://www.amazon.co.uk/-/e/B000AP7NRS",
+     "type": "amazon"
+    },
+    {
+     "target": "https://www.last.fm/music/Alan+Watts",
+     "type": "last"
+    },
+    {
+     "target": "https://rateyourmusic.com/artist/alan-watts",
+     "type": "rateyourmusic"
+    },
+    {
+     "target": "https://www.whosampled.com/Alan-Watts/",
+     "type": "whosampled"
+    },
+    {
+     "target": "https://www.musik-sammler.de/artist/alan-watts/",
+     "type": "musik-sammler"
+    },
+    {
+     "target": "https://www.bbc.co.uk/music/artists/26e149d7-98bb-4d47-aa14-2030b1824376",
+     "type": "bbc"
+    },
+    {
+     "target": "https://www.allmusic.com/artist/mn0000511069",
+     "type": "allmusic"
+    },
+    {
+     "target": "https://open.spotify.com/artist/2CCcoAwiAwpIs1hcsqkk3b",
+     "type": "spotify"
+    },
+    {
+     "target": "https://books.apple.com/us/author/id2021996",
+     "type": "apple"
+    },
+    {
+     "target": "https://www.deezer.com/artist/1300870",
+     "type": "deezer"
+    },
+    {
+     "target": "https://alanwatts.org/",
+     "type": "alanwatts"
+    },
+    {
+     "target": "https://tidal.com/artist/4125033",
+     "type": "tidal"
+    },
+    {
+     "target": "https://www.songkick.com/artists/109591",
+     "type": "songkick"
+    },
+    {
+     "target": "https://www.beatport.com/artist/alan-watts/641927",
+     "type": "beatport"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1026377000",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1015690554",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1562868377",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1279524148",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1151282249",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1015691582",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1264835656",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/2021996",
+     "type": "apple"
+    },
+    {
+     "target": "https://www.worldcat.org/identities/lccn-n80002299/",
+     "type": "worldcat"
+    },
+    {
+     "target": "https://ci.nii.ac.jp/author/DA00168337",
+     "type": "ac"
+    },
+    {
+     "target": "https://id.ndl.go.jp/auth/ndlna/00460314",
+     "type": "go"
+    },
+    {
+     "target": "http://id.loc.gov/authorities/names/n80002299",
+     "type": "loc"
+    },
+    {
+     "target": "https://www.bandsintown.com/a/166315",
+     "type": "bandsintown"
+    },
+    {
+     "target": "https://www.45cat.com/vinyl/artist/alan-watts",
+     "type": "45cat"
+    },
+    {
+     "target": "https://www.discogs.com/artist/3192839",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.discogs.com/artist/5157184",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.discogs.com/artist/5286949",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.discogs.com/artist/7822951",
+     "type": "discogs"
+    },
+    {
+     "target": "https://openlibrary.org/authors/OL422625A",
+     "type": "openlibrary"
+    },
+    {
+     "target": "https://alanwatts.com/",
+     "type": "alanwatts"
+    },
+    {
+     "target": "https://www.facebook.com/AlanWattsAuthor",
+     "type": "facebook"
+    },
+    {
+     "target": "https://id.oclc.org/worldcat/entity/E39PBJxmCRfqXmMdpvGqW7QQbd",
+     "type": "oclc"
+    },
+    {
+     "target": "https://catalogue.bnf.fr/ark:/12148/cb11928938c",
+     "type": "bnf"
+    },
+    {
+     "target": "https://www.imdb.com/name/nm3687362/",
+     "type": "imdb"
+    },
+    {
+     "target": "http://snaccooperative.org/ark:/99166/w670960w",
+     "type": "snaccooperative"
+    },
+    {
+     "target": "https://upload.wikimedia.org/wikipedia/en/9/97/Alan_Watts.png",
+     "type": "wikimedia"
+    }
+   ],
+   "oldids": [],
+   "overview": null,
+   "rating": {
+    "Count": 0,
+    "Value": null
+   },
+   "sortname": "Watts, Alan",
+   "status": "ended",
+   "type": "Person"
+  }
+ ],
+ "releasestatuses": [
+  "Official"
+ ]
+}

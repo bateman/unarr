@@ -1,0 +1,35 @@
+{
+  "body": [
+    {
+      "attemptedValue": "Monitored",
+      "errorCode": "PredicateValidator",
+      "errorMessage": "Must be unique.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Name",
+        "propertyValue": "Monitored"
+      },
+      "propertyName": "Name",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": [],
+      "errorCode": "NotEmptyValidator",
+      "errorMessage": "'Tags' must not be empty.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Tags",
+        "propertyValue": []
+      },
+      "propertyName": "Tags",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T09:30:31Z",
+  "request": {
+    "body": "bodies/autotagging-create-no-tags.json",
+    "method": "POST",
+    "path": "/api/v1/autotagging"
+  },
+  "status": 400
+}

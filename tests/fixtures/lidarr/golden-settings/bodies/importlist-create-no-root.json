@@ -1,0 +1,43 @@
+{
+ "enableAutomaticAdd": false,
+ "shouldMonitor": "none",
+ "shouldMonitorExisting": false,
+ "shouldSearch": false,
+ "monitorNewItems": "all",
+ "qualityProfileId": 1,
+ "metadataProfileId": 1,
+ "listType": "lastFm",
+ "listOrder": 2,
+ "minRefreshInterval": "12:00:00",
+ "fields": [
+  {
+   "order": 0,
+   "name": "tagId",
+   "label": "Last.fm Tag",
+   "helpText": "Tag to pull artists from",
+   "type": "textbox",
+   "advanced": false,
+   "privacy": "normal",
+   "isFloat": false,
+   "value": "rock"
+  },
+  {
+   "order": 1,
+   "name": "count",
+   "label": "Count",
+   "helpText": "Number of results to pull from list (Max 1000)",
+   "value": 25,
+   "type": "number",
+   "advanced": false,
+   "privacy": "normal",
+   "isFloat": false
+  }
+ ],
+ "implementationName": "Last.fm Tag",
+ "implementation": "LastFmTag",
+ "configContract": "LastFmTagSettings",
+ "infoLink": "https://wiki.servarr.com/lidarr/supported#lastfmtag",
+ "tags": [],
+ "name": "Last.fm no root",
+ "rootFolderPath": ""
+}

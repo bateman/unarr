@@ -1,0 +1,16 @@
+{
+  "body": {
+    "embedCoverArt": true,
+    "id": 1,
+    "metadataSource": "",
+    "scrubAudioTags": false,
+    "writeAudioTags": "no"
+  },
+  "recordedAt": "2026-12-09T09:30:30Z",
+  "request": {
+    "body": "bodies/config-metadataprovider-restore.json",
+    "method": "PUT",
+    "path": "/api/v1/config/metadataprovider/1"
+  },
+  "status": 202
+}

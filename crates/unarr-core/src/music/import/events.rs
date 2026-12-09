@@ -77,6 +77,9 @@ pub enum MusicImportEvent {
         file: Box<TrackFile>,
         artist_id: i64,
         reason: DeleteReason,
+        /// The tracks the file had, told to the UI as updated (the track
+        /// file routes' deletions; the import's and the scan's tell none).
+        track_ids: Vec<i64>,
     },
     AlbumImported(Box<AlbumImported>),
     /// `DownloadCompletedEvent`.
@@ -94,6 +97,22 @@ pub enum MusicImportEvent {
         file: Box<TrackFile>,
         artist_id: i64,
         previous_path: String,
+    },
+    /// `ArtistUpdatedEvent` (a refresh, an edit, a move).
+    ArtistUpdated {
+        artist_id: i64,
+    },
+    /// `AlbumUpdatedEvent`.
+    AlbumUpdated {
+        album_id: i64,
+    },
+    /// `AlbumDeletedEvent`.
+    AlbumDeleted {
+        album_id: i64,
+    },
+    /// `ArtistsDeletedEvent`, one artist.
+    ArtistDeleted {
+        artist_id: i64,
     },
     /// `ArtistRenamedEvent`: the files of an artist renamed.
     ArtistRenamed {

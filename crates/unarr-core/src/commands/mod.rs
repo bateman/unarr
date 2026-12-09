@@ -343,10 +343,45 @@ pub enum CommandBody {
         add_new_artists: bool,
         artist_ids: Option<Vec<i64>>,
     },
+    /// Lidarr's `RefreshArtistCommand`: these artists, or every one that
+    /// is due.
+    RefreshArtist {
+        artist_ids: Vec<i64>,
+        is_new_artist: bool,
+    },
+    /// Lidarr's `RefreshAlbumCommand`.
+    RefreshAlbum {
+        album_id: Option<i64>,
+        is_new_album: bool,
+    },
+    /// Lidarr's `MoveArtistCommand`: an artist's folder moved after its
+    /// path changed.
+    MoveArtist {
+        artist_id: i64,
+        source_path: String,
+        destination_path: String,
+        move_files: bool,
+    },
+    /// Lidarr's `BulkMoveArtistCommand`: the editor's move to a root
+    /// folder, `(artist id, source path)` each.
+    BulkMoveArtist {
+        destination_root_folder: String,
+        artists: Vec<(i64, String)>,
+        move_files: bool,
+    },
     /// Lidarr's `RenameFilesCommand`: an artist's files.
     RenameTrackFiles {
         artist_id: i64,
         files: Vec<i64>,
+    },
+    /// Lidarr's `RetagFilesCommand`: an artist's files re-tagged.
+    RetagFiles {
+        artist_id: i64,
+        files: Vec<i64>,
+    },
+    /// Lidarr's `RetagArtistCommand`: every file of these artists.
+    RetagArtist {
+        artist_ids: Vec<i64>,
     },
     /// Radarr's `RenameMovieCommand`: every file of each movie.
     RenameMovie {
@@ -529,6 +564,24 @@ const NAMES: &[(&str, &str)] = &[
     (
         "RescanFolders",
         "NzbDrone.Core.MediaFiles.Commands.RescanFoldersCommand",
+    ),
+    (
+        "RefreshArtist",
+        "NzbDrone.Core.Music.Commands.RefreshArtistCommand",
+    ),
+    ("RefreshAlbum", "NzbDrone.Core.Music.Commands.RefreshAlbumCommand"),
+    ("MoveArtist", "NzbDrone.Core.Music.Commands.MoveArtistCommand"),
+    (
+        "RetagFiles",
+        "NzbDrone.Core.MediaFiles.Commands.RetagFilesCommand",
+    ),
+    (
+        "RetagArtist",
+        "NzbDrone.Core.MediaFiles.Commands.RetagArtistCommand",
+    ),
+    (
+        "BulkMoveArtist",
+        "NzbDrone.Core.Music.Commands.BulkMoveArtistCommand",
     ),
     (
         "DownloadedMoviesScan",
@@ -873,6 +926,16 @@ impl CommandBody {
                     | CommandBody::ManualImportTracks { .. }
                     | CommandBody::RescanFolders { .. }
                     | CommandBody::RenameTrackFiles { .. }
+                    | CommandBody::RetagFiles { .. }
+                    | CommandBody::RetagArtist { .. }
+                    | CommandBody::RefreshArtist { .. }
+                    | CommandBody::RefreshAlbum { .. }
+                    | CommandBody::MoveArtist { .. }
+                    | CommandBody::BulkMoveArtist { .. }
+                    | CommandBody::ImportListSync { .. }
+                    | CommandBody::Backup { .. }
+                    | CommandBody::CleanUpRecycleBin
+                    | CommandBody::Housekeeping
                     | CommandBody::ClearBlocklist
                     | CommandBody::ClearLog
                     | CommandBody::DeleteLogFiles
@@ -1122,6 +1185,51 @@ impl CommandBody {
             "CutoffUnmetAlbumSearch" => CommandBody::CutoffUnmetAlbumSearch {
                 artist_id: body["artistId"].as_i64(),
             },
+            // `ArtistId` adds to `ArtistIds` when that is empty.
+            "RefreshArtist" => {
+                let mut artist_ids = ints(&body["artistIds"]);
+                if artist_ids.is_empty() {
+                    if let Some(id) = body["artistId"].as_i64() {
+                        artist_ids.push(id);
+                    }
+                }
+                CommandBody::RefreshArtist {
+                    artist_ids,
+                    is_new_artist: body["isNewArtist"].as_bool().unwrap_or(false),
+                }
+            }
+            "RefreshAlbum" => CommandBody::RefreshAlbum {
+                album_id: body["albumId"].as_i64(),
+                is_new_album: body["isNewAlbum"].as_bool().unwrap_or(false),
+            },
+            "RetagFiles" => CommandBody::RetagFiles {
+                artist_id: body["artistId"].as_i64().unwrap_or(0),
+                files: ints(&body["files"]),
+            },
+            "RetagArtist" => CommandBody::RetagArtist {
+                artist_ids: ints(&body["artistIds"]),
+            },
+            "MoveArtist" => CommandBody::MoveArtist {
+                artist_id: body["artistId"].as_i64().unwrap_or(0),
+                source_path: body["sourcePath"].as_str().unwrap_or("").to_string(),
+                destination_path: body["destinationPath"].as_str().unwrap_or("").to_string(),
+                move_files: body["moveFiles"].as_bool().unwrap_or(false),
+            },
+            "BulkMoveArtist" => CommandBody::BulkMoveArtist {
+                destination_root_folder: body["destinationRootFolder"].as_str().unwrap_or("").to_string(),
+                artists: body["artist"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|a| {
+                        (
+                            a["artistId"].as_i64().unwrap_or(0),
+                            a["sourcePath"].as_str().unwrap_or("").to_string(),
+                        )
+                    })
+                    .collect(),
+                move_files: body["moveFiles"].as_bool().unwrap_or(false),
+            },
             // Lidarr's scheduled scan of the root folders.
             "RescanFolders" => CommandBody::RescanFolders {
                 folders: None,
@@ -1182,7 +1290,13 @@ impl CommandBody {
             CommandBody::ManualImportMovies { .. } => "ManualImport",
             CommandBody::ManualImportTracks { .. } => "ManualImport",
             CommandBody::RescanFolders { .. } => "RescanFolders",
+            CommandBody::RefreshArtist { .. } => "RefreshArtist",
+            CommandBody::RefreshAlbum { .. } => "RefreshAlbum",
+            CommandBody::MoveArtist { .. } => "MoveArtist",
+            CommandBody::BulkMoveArtist { .. } => "BulkMoveArtist",
             CommandBody::RenameTrackFiles { .. } => "RenameFiles",
+            CommandBody::RetagFiles { .. } => "RetagFiles",
+            CommandBody::RetagArtist { .. } => "RetagArtist",
             CommandBody::RenameMovie { .. } => "RenameMovie",
             CommandBody::MoviesSearch { .. } => "MoviesSearch",
             CommandBody::MissingMoviesSearch { .. } => "MissingMoviesSearch",
@@ -1250,6 +1364,7 @@ impl CommandBody {
             self,
             CommandBody::RssSync
                 | CommandBody::RescanFolders { .. }
+                | CommandBody::RefreshArtist { .. }
                 | CommandBody::RefreshSeries { .. }
                 | CommandBody::RefreshMovie { .. }
                 | CommandBody::RefreshCollections { .. }
@@ -1277,11 +1392,15 @@ impl CommandBody {
                 | CommandBody::ManualImportTracks { .. }
                 | CommandBody::RescanFolders { .. }
                 | CommandBody::RenameTrackFiles { .. }
+                | CommandBody::RetagFiles { .. }
+                | CommandBody::RetagArtist { .. }
                 | CommandBody::RenameMovie { .. }
                 | CommandBody::MoveSeries { .. }
                 | CommandBody::BulkMoveSeries { .. }
                 | CommandBody::MoveMovie { .. }
                 | CommandBody::BulkMoveMovie { .. }
+                | CommandBody::MoveArtist { .. }
+                | CommandBody::BulkMoveArtist { .. }
         )
     }
 
@@ -1297,6 +1416,8 @@ impl CommandBody {
         match self {
             CommandBody::RefreshSeries { series_ids, .. } => series_ids.is_empty(),
             CommandBody::RefreshMovie { movie_ids, .. } => movie_ids.is_empty(),
+            CommandBody::RefreshArtist { artist_ids, .. } => artist_ids.is_empty(),
+            CommandBody::RefreshAlbum { album_id, .. } => album_id.is_none(),
             CommandBody::RefreshCollections { collection_ids } => collection_ids.is_empty(),
             CommandBody::ImportListSync { definition_id } => definition_id.is_none(),
             CommandBody::Backup { kind } => *kind == BackupType::Scheduled,
@@ -1308,6 +1429,8 @@ impl CommandBody {
         match self {
             CommandBody::RefreshSeries { .. }
             | CommandBody::RefreshMovie { .. }
+            | CommandBody::RefreshArtist { .. }
+            | CommandBody::RefreshAlbum { .. }
             | CommandBody::RefreshCollections { .. }
             | CommandBody::ApplicationIndexerSync { .. } => Some("Completed"),
             _ => None,
@@ -1464,9 +1587,57 @@ impl CommandBody {
                     m.insert("artistIds".into(), json!(ids));
                 }
             }
-            CommandBody::RenameTrackFiles { artist_id, files } => {
+            CommandBody::RenameTrackFiles { artist_id, files }
+            | CommandBody::RetagFiles { artist_id, files } => {
                 m.insert("artistId".into(), json!(artist_id));
                 m.insert("files".into(), json!(files));
+            }
+            CommandBody::RetagArtist { artist_ids } => {
+                m.insert("artistIds".into(), json!(artist_ids));
+            }
+            CommandBody::RefreshArtist {
+                artist_ids,
+                is_new_artist,
+            } => {
+                m.insert("artistIds".into(), json!(artist_ids));
+                m.insert("isNewArtist".into(), json!(is_new_artist));
+            }
+            CommandBody::RefreshAlbum {
+                album_id,
+                is_new_album,
+            } => {
+                if let Some(id) = album_id {
+                    m.insert("albumId".into(), json!(id));
+                }
+                m.insert("isNewAlbum".into(), json!(is_new_album));
+            }
+            CommandBody::MoveArtist {
+                artist_id,
+                source_path,
+                destination_path,
+                move_files,
+            } => {
+                m.insert("artistId".into(), json!(artist_id));
+                m.insert("sourcePath".into(), json!(source_path));
+                m.insert("destinationPath".into(), json!(destination_path));
+                m.insert("moveFiles".into(), json!(move_files));
+            }
+            CommandBody::BulkMoveArtist {
+                destination_root_folder,
+                artists,
+                move_files,
+            } => {
+                m.insert(
+                    "artist".into(),
+                    Value::Array(
+                        artists
+                            .iter()
+                            .map(|(id, path)| json!({"artistId": id, "sourcePath": path}))
+                            .collect(),
+                    ),
+                );
+                m.insert("destinationRootFolder".into(), json!(destination_root_folder));
+                m.insert("moveFiles".into(), json!(move_files));
             }
             CommandBody::RenameMovieFiles { movie_id, files } => {
                 m.insert("movieId".into(), json!(movie_id));

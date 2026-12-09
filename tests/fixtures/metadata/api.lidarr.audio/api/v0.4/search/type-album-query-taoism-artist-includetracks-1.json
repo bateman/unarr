@@ -1,0 +1,5913 @@
+[
+ {
+  "id": "28ba021d-7784-4847-be2f-4508fec039f2",
+  "oldids": [],
+  "disambiguation": "",
+  "title": "Taoism",
+  "aliases": [],
+  "type": "Album",
+  "secondarytypes": [
+   "Live",
+   "Spokenword"
+  ],
+  "releasedate": "0001-01-01",
+  "artistid": "26e149d7-98bb-4d47-aa14-2030b1824376",
+  "rating": {
+   "Count": 0,
+   "Value": null
+  },
+  "links": [],
+  "genres": [],
+  "images": [
+   {
+    "CoverType": "Cover",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/6613a680-b413-4826-9300-20bb2614d7b6/25108176186-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/6613a680-b413-4826-9300-20bb2614d7b6/25108176186-1200.jpg"
+   }
+  ],
+  "Releases": [
+   {
+    "Id": "6613a680-b413-4826-9300-20bb2614d7b6",
+    "OldIds": [],
+    "Title": "Taoism",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "[Worldwide]"
+    ],
+    "Label": [
+     "Electronic University"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "Digital Media"
+     }
+    ],
+    "ReleaseDate": "0001-01-01",
+    "TrackCount": 15,
+    "Tracks": [
+     {
+      "Id": "f9f1cf5e-2ecd-4fea-98a6-d6126f82e63c",
+      "OldIds": [],
+      "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+      "RecordingId": "8ab94db7-3aa9-4733-9f93-0ac10b1588d5",
+      "OldRecordingIds": [],
+      "TrackName": "Swimming Headless 1",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 1628000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "70f593f9-c8a4-4109-99b4-2e1617a0dd22",
+      "OldIds": [],
+      "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+      "RecordingId": "292b6641-d3c2-4c2d-aedd-18a20d384243",
+      "OldRecordingIds": [],
+      "TrackName": "Swimming Headless 2",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 1653000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "c7cffe58-966c-486e-81df-b2ae357f5202",
+      "OldIds": [],
+      "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+      "RecordingId": "41678cfa-746b-4e3e-adde-8dcd3fee7d53",
+      "OldRecordingIds": [],
+      "TrackName": "Wisdom of the Ridiculous",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 3670000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "c9b26a9e-525c-44d2-ba0a-acc95df72340",
+      "OldIds": [],
+      "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+      "RecordingId": "01c7114d-2760-44bb-aed2-6da3cb2b7bc0",
+      "OldRecordingIds": [],
+      "TrackName": "Philosophy of Tao 1",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 1622000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f0dbdce0-e7f2-4cf4-81e3-db7edfd24516",
+      "OldIds": [],
+      "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+      "RecordingId": "4ae8483c-995f-4b2f-8912-608d8aa77cba",
+      "OldRecordingIds": [],
+      "TrackName": "Philosophy of Tao 2",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 1648000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "2fb4e487-68ed-4019-895d-cc99a9b55d33",
+      "OldIds": [],
+      "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+      "RecordingId": "cdfd89de-d7f7-4b06-ac29-545fd49d0e20",
+      "OldRecordingIds": [],
+      "TrackName": "Philosophy of Tao 3",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 1628000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "22a8f804-3d35-4777-9d94-e5b2e213e1b3",
+      "OldIds": [],
+      "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+      "RecordingId": "9dd71966-f8c3-4a29-a5e9-767db6c0402d",
+      "OldRecordingIds": [],
+      "TrackName": "Philosophy of Tao 4",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 1549000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "b546ed44-23e1-45c1-80f3-b2a2cf7f6941",
+      "OldIds": [],
+      "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+      "RecordingId": "223ade58-a7d0-497d-b22d-3b5e634b7672",
+      "OldRecordingIds": [],
+      "TrackName": "Way Beyond Seeking 1",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 1665000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "85f0e87b-293d-4232-8cfc-02441f14af21",
+      "OldIds": [],
+      "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+      "RecordingId": "c0186132-53ee-43e8-b8bd-95397a6482c2",
+      "OldRecordingIds": [],
+      "TrackName": "Way Beyond Seeking 2",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": 1581000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "afcdff24-c730-4eed-86a3-1ae3d1c1b869",
+      "OldIds": [],
+      "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+      "RecordingId": "7b30bf83-8b24-4d82-b100-cd472b30ebc7",
+      "OldRecordingIds": [],
+      "TrackName": "Way Beyond Seeking 3",
+      "TrackNumber": "10",
+      "TrackPosition": 10,
+      "DurationMs": 1546000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "455cf4d6-018e-4525-a79e-5be49cc21f07",
+      "OldIds": [],
+      "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+      "RecordingId": "a205aa1c-835d-439a-8b60-271067356ead",
+      "OldRecordingIds": [],
+      "TrackName": "Way Beyond Seeking 4",
+      "TrackNumber": "11",
+      "TrackPosition": 11,
+      "DurationMs": 1613000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "8c1c86a8-81d5-45d4-9feb-6ef978fefcd5",
+      "OldIds": [],
+      "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+      "RecordingId": "4ac479bb-bd5a-45e5-add5-c8f2e1cb0ef6",
+      "OldRecordingIds": [],
+      "TrackName": "Landscape, Soundscape 1",
+      "TrackNumber": "12",
+      "TrackPosition": 12,
+      "DurationMs": 1654000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "471cf8d3-5cd6-4f40-9bef-4758f0609335",
+      "OldIds": [],
+      "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+      "RecordingId": "e7f7ea0c-c075-4572-afbb-b949cee0bcf6",
+      "OldRecordingIds": [],
+      "TrackName": "Landscape, Soundscape 2",
+      "TrackNumber": "13",
+      "TrackPosition": 13,
+      "DurationMs": 1642000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "da6509f0-718e-41b0-8be3-a61847d124fb",
+      "OldIds": [],
+      "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+      "RecordingId": "929f37d3-5d25-47c9-9f1b-018dcc19ec63",
+      "OldRecordingIds": [],
+      "TrackName": "World as Organic Process 1",
+      "TrackNumber": "14",
+      "TrackPosition": 14,
+      "DurationMs": 1663000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "134d0b14-8a93-4e54-860b-59fe7ea9d527",
+      "OldIds": [],
+      "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+      "RecordingId": "acad9864-000a-4605-9e7c-98d49dce0793",
+      "OldRecordingIds": [],
+      "TrackName": "World as Organic Process 2",
+      "TrackNumber": "15",
+      "TrackPosition": 15,
+      "DurationMs": 1636000,
+      "MediumNumber": 1
+     }
+    ]
+   }
+  ],
+  "overview": null,
+  "artists": [
+   {
+    "artistaliases": [],
+    "artistname": "Alan Watts",
+    "disambiguation": "",
+    "genres": [],
+    "id": "26e149d7-98bb-4d47-aa14-2030b1824376",
+    "images": [],
+    "links": [
+     {
+      "target": "https://www.discogs.com/artist/239965",
+      "type": "discogs"
+     },
+     {
+      "target": "http://viaf.org/viaf/2478279",
+      "type": "viaf"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q354867",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://d-nb.info/gnd/118629506",
+      "type": "d-nb"
+     },
+     {
+      "target": "https://nla.gov.au/anbd.aut-an36526726",
+      "type": "gov"
+     },
+     {
+      "target": "https://www.amazon.co.uk/-/e/B000AP7NRS",
+      "type": "amazon"
+     },
+     {
+      "target": "https://www.amazon.co.uk/-/e/B000AP7NRS",
+      "type": "amazon"
+     },
+     {
+      "target": "https://www.last.fm/music/Alan+Watts",
+      "type": "last"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/alan-watts",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://www.whosampled.com/Alan-Watts/",
+      "type": "whosampled"
+     },
+     {
+      "target": "https://www.musik-sammler.de/artist/alan-watts/",
+      "type": "musik-sammler"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/26e149d7-98bb-4d47-aa14-2030b1824376",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000511069",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://open.spotify.com/artist/2CCcoAwiAwpIs1hcsqkk3b",
+      "type": "spotify"
+     },
+     {
+      "target": "https://books.apple.com/us/author/id2021996",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.deezer.com/artist/1300870",
+      "type": "deezer"
+     },
+     {
+      "target": "https://alanwatts.org/",
+      "type": "alanwatts"
+     },
+     {
+      "target": "https://tidal.com/artist/4125033",
+      "type": "tidal"
+     },
+     {
+      "target": "https://www.songkick.com/artists/109591",
+      "type": "songkick"
+     },
+     {
+      "target": "https://www.beatport.com/artist/alan-watts/641927",
+      "type": "beatport"
+     },
+     {
+      "target": "https://music.apple.com/us/artist/1026377000",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.apple.com/us/artist/1015690554",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.apple.com/us/artist/1562868377",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.apple.com/us/artist/1279524148",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.apple.com/us/artist/1151282249",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.apple.com/us/artist/1015691582",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.apple.com/us/artist/1264835656",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.apple.com/us/artist/2021996",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.worldcat.org/identities/lccn-n80002299/",
+      "type": "worldcat"
+     },
+     {
+      "target": "https://ci.nii.ac.jp/author/DA00168337",
+      "type": "ac"
+     },
+     {
+      "target": "https://id.ndl.go.jp/auth/ndlna/00460314",
+      "type": "go"
+     },
+     {
+      "target": "http://id.loc.gov/authorities/names/n80002299",
+      "type": "loc"
+     },
+     {
+      "target": "https://www.bandsintown.com/a/166315",
+      "type": "bandsintown"
+     },
+     {
+      "target": "https://www.45cat.com/vinyl/artist/alan-watts",
+      "type": "45cat"
+     },
+     {
+      "target": "https://www.discogs.com/artist/3192839",
+      "type": "discogs"
+     },
+     {
+      "target": "https://www.discogs.com/artist/5157184",
+      "type": "discogs"
+     },
+     {
+      "target": "https://www.discogs.com/artist/5286949",
+      "type": "discogs"
+     },
+     {
+      "target": "https://www.discogs.com/artist/7822951",
+      "type": "discogs"
+     },
+     {
+      "target": "https://openlibrary.org/authors/OL422625A",
+      "type": "openlibrary"
+     },
+     {
+      "target": "https://alanwatts.com/",
+      "type": "alanwatts"
+     },
+     {
+      "target": "https://www.facebook.com/AlanWattsAuthor",
+      "type": "facebook"
+     },
+     {
+      "target": "https://id.oclc.org/worldcat/entity/E39PBJxmCRfqXmMdpvGqW7QQbd",
+      "type": "oclc"
+     },
+     {
+      "target": "https://catalogue.bnf.fr/ark:/12148/cb11928938c",
+      "type": "bnf"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm3687362/",
+      "type": "imdb"
+     },
+     {
+      "target": "http://snaccooperative.org/ark:/99166/w670960w",
+      "type": "snaccooperative"
+     },
+     {
+      "target": "https://upload.wikimedia.org/wikipedia/en/9/97/Alan_Watts.png",
+      "type": "wikimedia"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "Watts, Alan",
+    "status": "ended",
+    "type": "Person"
+   }
+  ],
+  "releasestatuses": [
+   "Official"
+  ]
+ },
+ {
+  "id": "1cc078d7-9da5-42a1-a470-b1c523e9a26c",
+  "oldids": [],
+  "disambiguation": "",
+  "title": "Taoism",
+  "aliases": [],
+  "type": "EP",
+  "secondarytypes": [],
+  "releasedate": "2019-11-01",
+  "artistid": "0bc8a1f1-df92-4224-afde-fbf0da563319",
+  "rating": {
+   "Count": 0,
+   "Value": null
+  },
+  "links": [],
+  "genres": [
+   "Electronic",
+   "Neurofunk",
+   "Drum And Bass"
+  ],
+  "images": [
+   {
+    "CoverType": "Cover",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/b3c9f6ba-8a92-4299-8f42-23dffd59c50a/41901607936-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/b3c9f6ba-8a92-4299-8f42-23dffd59c50a/41901607936-1200.jpg"
+   }
+  ],
+  "Releases": [
+   {
+    "Id": "b3c9f6ba-8a92-4299-8f42-23dffd59c50a",
+    "OldIds": [],
+    "Title": "Taoism",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "[Worldwide]"
+    ],
+    "Label": [
+     "The South West Network"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "Digital Media"
+     }
+    ],
+    "ReleaseDate": "2019-11-01",
+    "TrackCount": 3,
+    "Tracks": [
+     {
+      "Id": "58b1d0f5-ce72-4569-ac0b-f4236b02386c",
+      "OldIds": [],
+      "ArtistId": "0bc8a1f1-df92-4224-afde-fbf0da563319",
+      "RecordingId": "f2c6af2e-09bd-4fa4-a07f-e28359850dd0",
+      "OldRecordingIds": [
+       "76372952-0dab-4930-81e4-0ecfd557d92a"
+      ],
+      "TrackName": "Dào Junglist",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 304000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f38b35b0-808a-4e91-83cb-8642a59083ca",
+      "OldIds": [],
+      "ArtistId": "0bc8a1f1-df92-4224-afde-fbf0da563319",
+      "RecordingId": "9d3023c6-ab16-40a0-a690-b7eeabc434cf",
+      "OldRecordingIds": [
+       "89f05fad-3963-4072-8850-bbe74843fe4a"
+      ],
+      "TrackName": "Taoism",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 352000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "8978ce0f-561b-40ff-8499-11cf66f77c51",
+      "OldIds": [],
+      "ArtistId": "0bc8a1f1-df92-4224-afde-fbf0da563319",
+      "RecordingId": "907f7f4a-0c0e-48e3-80f0-c70de6b20283",
+      "OldRecordingIds": [
+       "129eef45-8b3b-492c-9fbf-b28428f12b45"
+      ],
+      "TrackName": "Yìxiàng",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 308000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "c98e958a-0f65-4fd0-916a-899f873f5b33",
+    "OldIds": [],
+    "Title": "Taoism",
+    "Status": "Official",
+    "Disambiguation": "Spotify",
+    "Country": [
+     "[Worldwide]"
+    ],
+    "Label": [
+     "The South West Network"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "Digital Media"
+     }
+    ],
+    "ReleaseDate": "2019-11-04",
+    "TrackCount": 3,
+    "Tracks": [
+     {
+      "Id": "26332e32-27b5-45c9-9bcf-5f8b06c02b3d",
+      "OldIds": [],
+      "ArtistId": "0bc8a1f1-df92-4224-afde-fbf0da563319",
+      "RecordingId": "f2c6af2e-09bd-4fa4-a07f-e28359850dd0",
+      "OldRecordingIds": [
+       "76372952-0dab-4930-81e4-0ecfd557d92a"
+      ],
+      "TrackName": "Dào Junglist",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 304000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "3d9ca9f3-9f9e-44ba-957e-a87f3964b0a3",
+      "OldIds": [],
+      "ArtistId": "0bc8a1f1-df92-4224-afde-fbf0da563319",
+      "RecordingId": "9d3023c6-ab16-40a0-a690-b7eeabc434cf",
+      "OldRecordingIds": [
+       "89f05fad-3963-4072-8850-bbe74843fe4a"
+      ],
+      "TrackName": "Taoism",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 351999,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "2adbef9d-0484-42de-912f-14c47e8f0c85",
+      "OldIds": [],
+      "ArtistId": "0bc8a1f1-df92-4224-afde-fbf0da563319",
+      "RecordingId": "907f7f4a-0c0e-48e3-80f0-c70de6b20283",
+      "OldRecordingIds": [
+       "129eef45-8b3b-492c-9fbf-b28428f12b45"
+      ],
+      "TrackName": "Yìxiàng",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 308000,
+      "MediumNumber": 1
+     }
+    ]
+   }
+  ],
+  "overview": null,
+  "artists": [
+   {
+    "artistaliases": [],
+    "artistname": "Stereo Nuttah",
+    "disambiguation": "",
+    "genres": [],
+    "id": "0bc8a1f1-df92-4224-afde-fbf0da563319",
+    "images": [],
+    "links": [
+     {
+      "target": "https://stereonuttah.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://open.spotify.com/artist/0VzxAI33grpypd1xdqsROW",
+      "type": "spotify"
+     },
+     {
+      "target": "https://music.apple.com/us/artist/1512937297",
+      "type": "apple"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "Nuttah, Stereo",
+    "status": "active",
+    "type": null
+   }
+  ],
+  "releasestatuses": [
+   "Official"
+  ]
+ },
+ {
+  "id": "946f4e0c-2b8c-4175-80c9-9dbb2606a43f",
+  "oldids": [],
+  "disambiguation": "",
+  "title": "Taoism: Essential Teachings of the Way and Its Power",
+  "aliases": [],
+  "type": "Album",
+  "secondarytypes": [
+   "Spokenword"
+  ],
+  "releasedate": "2004-11-01",
+  "artistid": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+  "rating": {
+   "Count": 0,
+   "Value": null
+  },
+  "links": [],
+  "genres": [],
+  "images": [
+   {
+    "CoverType": "Cover",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/9071bb01-35d0-4bc6-ac00-692777bcdf42/33503635310-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/9071bb01-35d0-4bc6-ac00-692777bcdf42/33503635310-1200.jpg"
+   }
+  ],
+  "Releases": [
+   {
+    "Id": "9071bb01-35d0-4bc6-ac00-692777bcdf42",
+    "OldIds": [],
+    "Title": "Taoism: Essential Teachings of the Way and Its Power",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United States"
+    ],
+    "Label": [
+     "Sounds True"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     },
+     {
+      "Position": 2,
+      "Name": "",
+      "Format": "CD"
+     },
+     {
+      "Position": 3,
+      "Name": "",
+      "Format": "CD"
+     },
+     {
+      "Position": 4,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2004-11-01",
+    "TrackCount": 36,
+    "Tracks": [
+     {
+      "Id": "05f192f8-c35a-43ae-bdc0-54bf43f1bbd7",
+      "OldIds": [],
+      "ArtistId": "fcd8f636-3a79-4213-ada0-fc123cf8928f",
+      "RecordingId": "11d127d3-2e5d-4df6-84a9-dfb9e8f589c1",
+      "OldRecordingIds": [],
+      "TrackName": "Session 1: \"Taoist Philosophy\"",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 58357,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "c7957893-e38f-477e-9093-4482714457c1",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "f0dd8016-d413-459e-ab77-242735764e58",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Philosophy, Part 1: \"The Hallmarks of Taoism\"",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 357877,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "c88ab863-fd98-42b3-b741-6ef9d6330d64",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "e6fcb5fb-02ce-483e-af95-49fb27b1551d",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Philosophy, Part 2: \"Lao Tsu and the Tao Te Ching\"",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 367934,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "bed38859-f464-44d9-872c-85a5dfa4bb17",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "abeeb0fe-ab38-4821-a577-fed8a3d6e575",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Philosophy, Part 3: \"The Origins of Taoism\"",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 532584,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "aa09fab1-3e8d-42f2-a26d-0fd471a0f3b4",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "b6362f59-6d46-48f3-af51-7b7f2bc35aa0",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Philosophy, Part 4: \"What Is the Tao?\"",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 404088,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "224608ef-dcd4-477f-89c3-4c5606c36a4c",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "c39ad1e2-6a63-4bdc-b0ff-7d5a25d81ba9",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Philosophy, Part 5: \"The Power of Virtue\"",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 415085,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "aa896ba5-bcbc-4e10-b4c9-02c8405bf11a",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "850838ca-7c72-464a-97c7-a5c0f61b755a",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Philosophy, Part 6: \"Simplicity\"",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 302315,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "66bd90ea-57b0-4300-95e1-b5b28f875992",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "533c90b2-113c-427a-83ba-d69b3c4f1489",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Philosophy, Part 7: \"Effortless Action\"",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 308741,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "a8930d0b-0b44-4e3d-9b13-522cc3d51c7e",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "eb7f84b4-ccd4-46cd-a063-aa768a61b0fb",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Philosophy, Part 8: \"Ying and Yang\"",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": 214543,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "708f4654-fbfb-44d7-affe-279b9cf471a2",
+      "OldIds": [],
+      "ArtistId": "fcd8f636-3a79-4213-ada0-fc123cf8928f",
+      "RecordingId": "eb353521-4784-4885-ada5-85ddbb44c428",
+      "OldRecordingIds": [],
+      "TrackName": "Session 2: \"Taoist Religion\"",
+      "TrackNumber": "10",
+      "TrackPosition": 10,
+      "DurationMs": 25077,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "39fef9a9-41be-4837-aa4c-05efcceb0037",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "61bfb0c8-8cf4-4219-a3d1-8a9ffe0192de",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Religion, Part 1: \"A Setting for Taoist Meditations\"",
+      "TrackNumber": "11",
+      "TrackPosition": 11,
+      "DurationMs": 535640,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "57654464-22a9-4abd-9074-607ab7021e8a",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "888a89d5-6330-44bc-a5ee-30dabc60a708",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Religion, Part 2: \"The Golden Light Invocation\"",
+      "TrackNumber": "12",
+      "TrackPosition": 12,
+      "DurationMs": 462262,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "6c53592c-efb1-4220-92b0-432ae8e140d0",
+      "OldIds": [],
+      "ArtistId": "fcd8f636-3a79-4213-ada0-fc123cf8928f",
+      "RecordingId": "ba43fd50-0a72-4462-aa12-d0e8bec3f596",
+      "OldRecordingIds": [],
+      "TrackName": "Session 3: \"Taoist Religion, Part II\"",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 25443,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "30b12058-5b64-4fdc-abb3-cf39199833e7",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "6dece79f-8020-46bd-ac78-a8ba30c3e312",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Religion (II), Part 1: \"Meditation on the Power of Purple\"",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 481253,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "17035044-25ec-443e-bd93-f5282c8733ce",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "73a83167-a327-48ab-a34d-f9249f46e2dc",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Religion (II), Part 2: \"The Sacred Light Meditation\"",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 616724,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "1a93576d-91e7-4f5f-8554-94d920db6f2c",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "a0b4ce80-1436-486f-81cd-b3d68ac47713",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Religion (II), Part 3: \"The Chant to the Three Pure Ones\"",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 279745,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "db547c75-d534-4ef2-98f9-9a34f86910d0",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "8a7994df-b989-44da-af0a-eff1c57b9d2b",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Religion (II), Part 4: \"Nourishing the Forces of Life\"",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 433606,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "8a576175-ec36-4ef5-99c4-613192ffb2ed",
+      "OldIds": [],
+      "ArtistId": "fcd8f636-3a79-4213-ada0-fc123cf8928f",
+      "RecordingId": "7b7ad026-aa7a-4a53-87e9-b53c3b496f44",
+      "OldRecordingIds": [],
+      "TrackName": "Session 4: \"Taoist Contemplation\"",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 26044,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "37e814ca-b63d-47b3-ae08-497b6f31307a",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "141356bc-0d2c-4abf-aea9-a3bbfec52326",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Contemplation, Part 1: \"The Beginning of the Universe\"",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 235128,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "88f2b41a-7abc-490e-b7b9-6ce9c316e1ed",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "d12cb614-e76f-4867-9489-a060f10cd849",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Contemplation, Part 2: \"Practicing Emptiness\"",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 635010,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "eb32ba1d-3538-449a-875e-5d5d68893aed",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "df87b4d2-11dd-4066-9f3b-d4a151c80b42",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Contemplation, Part 3: \"Following the Breath\"",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": 515108,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "5b7f09f2-f33a-474c-ba2c-d993b1241e51",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "a319cb0c-2eac-4e7e-8604-167c1a29dade",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Contemplation, Part 4: \"End\"",
+      "TrackNumber": "10",
+      "TrackPosition": 10,
+      "DurationMs": 12042,
+      "MediumNumber": 2
+     },
+     {
+      "Id": "7d06e859-3617-4518-b578-b22bd03da311",
+      "OldIds": [],
+      "ArtistId": "fcd8f636-3a79-4213-ada0-fc123cf8928f",
+      "RecordingId": "ffab37ce-571c-4e1d-9340-01f7bae79af9",
+      "OldRecordingIds": [],
+      "TrackName": "Session 5: \"Dream Yoga\"",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 27088,
+      "MediumNumber": 3
+     },
+     {
+      "Id": "26a5fbb3-bd11-4571-9b17-092b24db4881",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "01c3fe90-2730-414d-8e80-7ae172f7cf53",
+      "OldRecordingIds": [],
+      "TrackName": "Dream Yoga, Part 1: \"Timing Your Meditation\"",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 168803,
+      "MediumNumber": 3
+     },
+     {
+      "Id": "d02eb6f2-81e3-4550-a99d-aa961ed98de6",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "12f636de-390b-47e5-ad98-01bfc108ad75",
+      "OldRecordingIds": [],
+      "TrackName": "Dream Yoga, Part 2: \"Sleep as a Spiritual Activity\"",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 178703,
+      "MediumNumber": 3
+     },
+     {
+      "Id": "aaef15f2-d255-4fe3-b6b5-027d94953fb6",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "ecdb00b1-58c8-4fbc-b9ff-34ac8810f3ff",
+      "OldRecordingIds": [],
+      "TrackName": "Dream Yoga, Part 3: \"Emptiness Meditation\"",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 63529,
+      "MediumNumber": 3
+     },
+     {
+      "Id": "32fbcb25-2b9b-4a2a-a938-1d7afd289c72",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "673d31f9-d10c-4255-8e4c-b75c225e600f",
+      "OldRecordingIds": [],
+      "TrackName": "Dream Yoga, Part 4: \"Water and the Dream World\"",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 72254,
+      "MediumNumber": 3
+     },
+     {
+      "Id": "041a1761-9e45-4096-860d-b1f14a53b4e0",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "4ddd083e-65ef-4f1b-a531-9e10592e0122",
+      "OldRecordingIds": [],
+      "TrackName": "Dream Yoga, Part 5: \"Dreaming Yoga Meditation\"",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 189988,
+      "MediumNumber": 3
+     },
+     {
+      "Id": "9a2a4b65-6dc4-4ac2-988c-24359fe255ef",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "55acfc5a-bbc3-49a7-ab68-ea4f5024d623",
+      "OldRecordingIds": [],
+      "TrackName": "Dream Yoga, Part 6: \"Working With Your Dreams\"",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 469368,
+      "MediumNumber": 3
+     },
+     {
+      "Id": "438b69a1-c7e9-4535-9686-ee962bd3b0a9",
+      "OldIds": [],
+      "ArtistId": "fcd8f636-3a79-4213-ada0-fc123cf8928f",
+      "RecordingId": "c7081dc7-ee13-432f-bd9b-927c3d79e60b",
+      "OldRecordingIds": [],
+      "TrackName": "Session 6: \"Taoist Arts\"",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 26671,
+      "MediumNumber": 3
+     },
+     {
+      "Id": "723c7975-dabc-4f4f-afc6-48ee9521d7ad",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "880455b6-234f-46d8-96f4-8fd081d9ee2c",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Arts, Part 1: \"Principles of Taoist Poetry\"",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": 432953,
+      "MediumNumber": 3
+     },
+     {
+      "Id": "aa04aca3-bd01-452d-8cc8-83a358688a88",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "7456f43d-592b-4e61-baa0-59dbff53bd9f",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Arts, Part 2: \"Concreteness, Parallelism, and Egoless Language\"",
+      "TrackNumber": "10",
+      "TrackPosition": 10,
+      "DurationMs": 495986,
+      "MediumNumber": 3
+     },
+     {
+      "Id": "88080d7f-5cc1-414d-a28b-3d0c659f7276",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "4589a4d5-6e2d-46fe-b7a5-fe60bf39e49d",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Arts, Part 3: \"The Poetic Experience\"",
+      "TrackNumber": "11",
+      "TrackPosition": 11,
+      "DurationMs": 610925,
+      "MediumNumber": 3
+     },
+     {
+      "Id": "277d043c-b4f6-4fff-b126-59e7e044b56b",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "8d22ffd5-b917-411d-9d92-18a4158c2c05",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Arts, Part 4: \"A Taoist Approach to Cooking\"",
+      "TrackNumber": "12",
+      "TrackPosition": 12,
+      "DurationMs": 496901,
+      "MediumNumber": 3
+     },
+     {
+      "Id": "d5998cb1-949c-4d1e-aa23-e9e46b89ff6f",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "87d97928-716c-401b-832f-3931a48a85f2",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Arts, Part 5: \"Food Energy and Your Health\"",
+      "TrackNumber": "13",
+      "TrackPosition": 13,
+      "DurationMs": 485015,
+      "MediumNumber": 3
+     },
+     {
+      "Id": "bf756b64-c0b0-4a2f-9605-55414d3856c1",
+      "OldIds": [],
+      "ArtistId": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+      "RecordingId": "4b576081-6329-481f-acbd-c1ccce5503f3",
+      "OldRecordingIds": [],
+      "TrackName": "Taoist Arts, Part 6: \"Eating With Mindfulness\"",
+      "TrackNumber": "14",
+      "TrackPosition": 14,
+      "DurationMs": 126040,
+      "MediumNumber": 3
+     }
+    ]
+   }
+  ],
+  "overview": null,
+  "artists": [
+   {
+    "artistaliases": [
+     "Kenneth S. Cohen"
+    ],
+    "artistname": "Ken Cohen",
+    "disambiguation": "qigong practitioner",
+    "genres": [],
+    "id": "277f8025-d4dd-490c-bd9f-e141b93ec5c9",
+    "images": [],
+    "links": [
+     {
+      "target": "https://www.qigonghealing.com/",
+      "type": "qigonghealing"
+     },
+     {
+      "target": "https://www.qigonghealing.com/blog",
+      "type": "qigonghealing"
+     },
+     {
+      "target": "https://resources.soundstrue.com/contributor/ken-cohen/",
+      "type": "soundstrue"
+     },
+     {
+      "target": "https://www.last.fm/music/Ken+Cohen",
+      "type": "last"
+     },
+     {
+      "target": "https://www.discogs.com/artist/1696349",
+      "type": "discogs"
+     },
+     {
+      "target": "http://www.kennethcohen.com/",
+      "type": "kennethcohen"
+     },
+     {
+      "target": "https://openlibrary.org/authors/OL544844A",
+      "type": "openlibrary"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0001609820",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.worldcat.org/identities/lccn-no94016476/",
+      "type": "worldcat"
+     },
+     {
+      "target": "http://viaf.org/viaf/72023573",
+      "type": "viaf"
+     },
+     {
+      "target": "https://d-nb.info/gnd/111643066",
+      "type": "d-nb"
+     },
+     {
+      "target": "http://id.loc.gov/authorities/names/no94016476",
+      "type": "loc"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q93432559",
+      "type": "wikidata"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "Cohen, Ken",
+    "status": "active",
+    "type": "Person"
+   },
+   {
+    "artistaliases": [],
+    "artistname": "Tami Simon",
+    "disambiguation": "founder and CEO of Sounds True; writer, executive producer, narrator, podcast host",
+    "genres": [],
+    "id": "fcd8f636-3a79-4213-ada0-fc123cf8928f",
+    "images": [],
+    "links": [
+     {
+      "target": "http://www.soundstrue.com/store/tami-simon-5607.html",
+      "type": "soundstrue"
+     },
+     {
+      "target": "https://www.youtube.com/watch?v=aco1oSyiTB4",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.discogs.com/artist/5146081",
+      "type": "discogs"
+     },
+     {
+      "target": "http://www.elephantjournal.com/2013/06/meet-tami-simon-publisher-of-sounds-true/",
+      "type": "elephantjournal"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0001355565",
+      "type": "allmusic"
+     },
+     {
+      "target": "http://viaf.org/viaf/296829755",
+      "type": "viaf"
+     },
+     {
+      "target": "https://www.worldcat.org/identities/lccn-ns2013000790/",
+      "type": "worldcat"
+     },
+     {
+      "target": "https://genius.com/artists/Tami-simon",
+      "type": "genius"
+     },
+     {
+      "target": "https://www.last.fm/music/Tami+Simon",
+      "type": "last"
+     },
+     {
+      "target": "https://www.facebook.com/tami.simon.3",
+      "type": "facebook"
+     },
+     {
+      "target": "https://www.linkedin.com/in/tami-simon-1061224",
+      "type": "linkedin"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "Simon, Tami",
+    "status": "active",
+    "type": "Person"
+   }
+  ],
+  "releasestatuses": [
+   "Official"
+  ]
+ },
+ {
+  "id": "e0243657-01ef-3516-b9aa-03d417d6e944",
+  "oldids": [],
+  "disambiguation": "",
+  "title": "Twoism",
+  "aliases": [],
+  "type": "EP",
+  "secondarytypes": [],
+  "releasedate": "1995-08-15",
+  "artistid": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+  "rating": {
+   "Count": 12,
+   "Value": 9.5
+  },
+  "links": [
+   {
+    "target": "https://www.wikidata.org/wiki/Q1951695",
+    "type": "wikidata"
+   },
+   {
+    "target": "https://www.discogs.com/master/406662",
+    "type": "discogs"
+   },
+   {
+    "target": "https://www.allmusic.com/album/mw0000229166",
+    "type": "allmusic"
+   },
+   {
+    "target": "https://rateyourmusic.com/release/ep/boards-of-canada/twoism/",
+    "type": "rateyourmusic"
+   },
+   {
+    "target": "https://pitchfork.com/reviews/albums/833-twoism/",
+    "type": "pitchfork"
+   },
+   {
+    "target": "https://bocpages.org/wiki/Twoism_(release)",
+    "type": "bocpages"
+   },
+   {
+    "target": "https://drownedinsound.com/releases/17965/reviews/4147163",
+    "type": "drownedinsound"
+   },
+   {
+    "target": "https://www.last.fm/music/Boards+of+Canada/Twoism",
+    "type": "last"
+   }
+  ],
+  "genres": [
+   "Electronic",
+   "Idm",
+   "Ambient",
+   "Downtempo",
+   "Psychedelic Rock",
+   "Rock",
+   "Trip Hop"
+  ],
+  "images": [
+   {
+    "CoverType": "Cover",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/3248af25-96a4-4296-912a-7569c1921358/38021937566-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/3248af25-96a4-4296-912a-7569c1921358/38021937566-1200.jpg"
+   },
+   {
+    "CoverType": "Disc",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/3ef29f31-487f-46a5-b76d-8a3aa6ec7445/36794333493-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/3ef29f31-487f-46a5-b76d-8a3aa6ec7445/36794333493-1200.jpg"
+   }
+  ],
+  "Releases": [
+   {
+    "Id": "9a8ddc8a-b468-3f27-bb02-2ddc74fc509c",
+    "OldIds": [],
+    "Title": "Twoism",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Warp"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "12\" Vinyl"
+     }
+    ],
+    "ReleaseDate": "2002-11-25",
+    "TrackCount": 8,
+    "Tracks": [
+     {
+      "Id": "5afcc2dd-dee5-396f-a246-64977e4de974",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "08d66297-7232-437f-b49a-0e006d0395db",
+      "OldRecordingIds": [],
+      "TrackName": "Sixtyniner",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 317600,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "74fdb12f-339f-3111-b376-5c868fd05fc9",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "278d7dbe-a901-4b5f-ba1e-2021ade61f0c",
+      "OldRecordingIds": [
+       "529c38ed-b338-4ccc-8161-f62b8f1e70bb"
+      ],
+      "TrackName": "Oirectine",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 311133,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "139e8815-a2ec-313d-88e2-046475f9c6d5",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "6062b038-ed92-48ee-8e2a-82686af03c86",
+      "OldRecordingIds": [
+       "0411897d-cfcd-4f34-bf85-3ed49a40421e",
+       "307621bc-b57f-4d0d-8f10-2b2f1e3129f0"
+      ],
+      "TrackName": "Iced Cooly",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 142106,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "8154c7bc-1c02-37a7-9792-9f6451318533",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "5cc99165-115e-4396-8a64-e62c85087be8",
+      "OldRecordingIds": [
+       "e9c7f426-5d00-4c67-88fb-feff1246d502"
+      ],
+      "TrackName": "Basefree",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 391080,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "27c20533-9b0c-324d-83ed-f90b4ef1bf0a",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "d25d3359-b673-449e-b25e-84e0c267e94e",
+      "OldRecordingIds": [
+       "9441eb80-195c-4f17-915e-a06ecf58ee13"
+      ],
+      "TrackName": "Twoism",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 365680,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "2eaefa07-d585-3ff3-a89d-57f360ddd320",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "a7efe1e0-ebee-45cb-9a0f-deafb4be90cd",
+      "OldRecordingIds": [
+       "caa921de-607e-4e79-966e-7c5e8205d763"
+      ],
+      "TrackName": "Seeya Later",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 273360,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "27772be7-bcc5-30d7-acb4-7599cad05042",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "dc5ffc48-88d7-4920-bace-363b217bb160",
+      "OldRecordingIds": [
+       "2a5978ac-4558-4cc4-835e-a42675a0e36b"
+      ],
+      "TrackName": "Melissa Juice",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 92773,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "24bffc20-5f98-35c5-8ba3-f68858395a12",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "875dea14-17fb-45f9-8533-c075217dc44d",
+      "OldRecordingIds": [],
+      "TrackName": "Smokes Quantity / 1986 Summer Fire",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 288293,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "6007d593-4090-39ac-b1ce-00f43009f392",
+    "OldIds": [],
+    "Title": "Twoism",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "France"
+    ],
+    "Label": [
+     "[PIAS] France"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2004-10-04",
+    "TrackCount": 8,
+    "Tracks": [
+     {
+      "Id": "b99f4b80-645a-3fa2-b606-b13b9b8dac1c",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "08d66297-7232-437f-b49a-0e006d0395db",
+      "OldRecordingIds": [],
+      "TrackName": "Sixtyniner",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 317600,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "a50caf82-cdd4-3c28-8e60-cee9e92ef2d4",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "278d7dbe-a901-4b5f-ba1e-2021ade61f0c",
+      "OldRecordingIds": [
+       "529c38ed-b338-4ccc-8161-f62b8f1e70bb"
+      ],
+      "TrackName": "Oirectine",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 311133,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "8a2cf21f-5953-3286-8256-d716cbf12856",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "6062b038-ed92-48ee-8e2a-82686af03c86",
+      "OldRecordingIds": [
+       "0411897d-cfcd-4f34-bf85-3ed49a40421e",
+       "307621bc-b57f-4d0d-8f10-2b2f1e3129f0"
+      ],
+      "TrackName": "Iced Cooly",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 142106,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "297adac0-5b8d-30ab-89d6-62d3921aea47",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "5cc99165-115e-4396-8a64-e62c85087be8",
+      "OldRecordingIds": [
+       "e9c7f426-5d00-4c67-88fb-feff1246d502"
+      ],
+      "TrackName": "Basefree",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 391080,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "293ac31a-e2e5-371d-b02e-68b66b9a37b2",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "d25d3359-b673-449e-b25e-84e0c267e94e",
+      "OldRecordingIds": [
+       "9441eb80-195c-4f17-915e-a06ecf58ee13"
+      ],
+      "TrackName": "Twoism",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 365680,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "579e040c-0906-35eb-9e13-aea72b4f8d49",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "a7efe1e0-ebee-45cb-9a0f-deafb4be90cd",
+      "OldRecordingIds": [
+       "caa921de-607e-4e79-966e-7c5e8205d763"
+      ],
+      "TrackName": "Seeya Later",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 273360,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "1306cfea-c668-3067-bac3-af309eb7557e",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "dc5ffc48-88d7-4920-bace-363b217bb160",
+      "OldRecordingIds": [
+       "2a5978ac-4558-4cc4-835e-a42675a0e36b"
+      ],
+      "TrackName": "Melissa Juice",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 92773,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "da2f61f6-385b-371e-a4cc-c2739f46a66b",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "875dea14-17fb-45f9-8533-c075217dc44d",
+      "OldRecordingIds": [],
+      "TrackName": "Smokes Quantity / 1986 Summer Fire",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 288293,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "7447f9a9-6111-38a3-95a3-9bee16f25ca3",
+    "OldIds": [],
+    "Title": "Twoism",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "Japan"
+    ],
+    "Label": [
+     "Beat Records"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2002-11-23",
+    "TrackCount": 8,
+    "Tracks": [
+     {
+      "Id": "fb1778f4-d417-3412-9e2a-96d2d1adb073",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "08d66297-7232-437f-b49a-0e006d0395db",
+      "OldRecordingIds": [],
+      "TrackName": "Sixtyniner",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 317600,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "b56065fe-73b4-3c65-a5cc-89f3f60d13da",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "278d7dbe-a901-4b5f-ba1e-2021ade61f0c",
+      "OldRecordingIds": [
+       "529c38ed-b338-4ccc-8161-f62b8f1e70bb"
+      ],
+      "TrackName": "Oirectine",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 311133,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "fe1547af-33aa-3bb8-832e-0ae4b712d960",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "6062b038-ed92-48ee-8e2a-82686af03c86",
+      "OldRecordingIds": [
+       "0411897d-cfcd-4f34-bf85-3ed49a40421e",
+       "307621bc-b57f-4d0d-8f10-2b2f1e3129f0"
+      ],
+      "TrackName": "Iced Cooly",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 142106,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "21b83f62-4fed-3412-a023-d0e8560f5772",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "5cc99165-115e-4396-8a64-e62c85087be8",
+      "OldRecordingIds": [
+       "e9c7f426-5d00-4c67-88fb-feff1246d502"
+      ],
+      "TrackName": "Basefree",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 391080,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "416e0b7e-a145-344e-9673-87b668606a09",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "d25d3359-b673-449e-b25e-84e0c267e94e",
+      "OldRecordingIds": [
+       "9441eb80-195c-4f17-915e-a06ecf58ee13"
+      ],
+      "TrackName": "Twoism",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 365680,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0faaac81-fdfc-383a-9b82-e1ec739287b6",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "a7efe1e0-ebee-45cb-9a0f-deafb4be90cd",
+      "OldRecordingIds": [
+       "caa921de-607e-4e79-966e-7c5e8205d763"
+      ],
+      "TrackName": "Seeya Later",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 273360,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "9e4a8cb1-950b-3d83-b9a5-76da05a67d65",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "dc5ffc48-88d7-4920-bace-363b217bb160",
+      "OldRecordingIds": [
+       "2a5978ac-4558-4cc4-835e-a42675a0e36b"
+      ],
+      "TrackName": "Melissa Juice",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 92773,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0a1a0376-242e-3fc8-b2a7-3e3bb07dd944",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "875dea14-17fb-45f9-8533-c075217dc44d",
+      "OldRecordingIds": [],
+      "TrackName": "Smokes Quantity / 1986 Summer Fire",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 288293,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "a95dbc6e-3066-46ea-91ed-cfb9539f0c7c",
+    "OldIds": [],
+    "Title": "Twoism",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Warp"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2005-01-01",
+    "TrackCount": 8,
+    "Tracks": [
+     {
+      "Id": "697a280c-9c67-3533-801e-5ffabf4b34e5",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "08d66297-7232-437f-b49a-0e006d0395db",
+      "OldRecordingIds": [],
+      "TrackName": "Sixtyniner",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 317600,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "2a234d0d-b996-355c-9f21-03ce04d8f15a",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "278d7dbe-a901-4b5f-ba1e-2021ade61f0c",
+      "OldRecordingIds": [
+       "529c38ed-b338-4ccc-8161-f62b8f1e70bb"
+      ],
+      "TrackName": "Oirectine",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 311133,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "8d6320ec-658e-339c-9367-0294d168bfb1",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "6062b038-ed92-48ee-8e2a-82686af03c86",
+      "OldRecordingIds": [
+       "0411897d-cfcd-4f34-bf85-3ed49a40421e",
+       "307621bc-b57f-4d0d-8f10-2b2f1e3129f0"
+      ],
+      "TrackName": "Iced Cooly",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 142106,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "32eeaa72-ab7a-3c58-8d80-45ce3233987d",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "5cc99165-115e-4396-8a64-e62c85087be8",
+      "OldRecordingIds": [
+       "e9c7f426-5d00-4c67-88fb-feff1246d502"
+      ],
+      "TrackName": "Basefree",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 391080,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "c0e95108-52f3-39df-b9ab-8632b331686a",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "d25d3359-b673-449e-b25e-84e0c267e94e",
+      "OldRecordingIds": [
+       "9441eb80-195c-4f17-915e-a06ecf58ee13"
+      ],
+      "TrackName": "Twoism",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 365680,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "bc437784-beb8-3743-aefa-3221d26f51b8",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "a7efe1e0-ebee-45cb-9a0f-deafb4be90cd",
+      "OldRecordingIds": [
+       "caa921de-607e-4e79-966e-7c5e8205d763"
+      ],
+      "TrackName": "Seeya Later",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 273360,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "feffd7bc-8125-324f-929c-4ea905de9918",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "dc5ffc48-88d7-4920-bace-363b217bb160",
+      "OldRecordingIds": [
+       "2a5978ac-4558-4cc4-835e-a42675a0e36b"
+      ],
+      "TrackName": "Melissa Juice",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 92773,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "c7e8e000-aa61-397d-a2ed-87c4f604454d",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "875dea14-17fb-45f9-8533-c075217dc44d",
+      "OldRecordingIds": [],
+      "TrackName": "Smokes Quantity / 1986 Summer Fire",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 288293,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "1444739a-40fc-3ba9-b22b-e175c1939198",
+    "OldIds": [],
+    "Title": "Twoism",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Music70"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "Cassette"
+     }
+    ],
+    "ReleaseDate": "1995-01-01",
+    "TrackCount": 9,
+    "Tracks": [
+     {
+      "Id": "cd91eaba-4023-4357-bbaa-6e9645f42963",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "efca5cd0-a55a-4c6a-ad00-2f04ca3c5acc",
+      "OldRecordingIds": [],
+      "TrackName": "Sixtyniner",
+      "TrackNumber": "A1",
+      "TrackPosition": 1,
+      "DurationMs": 340000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "3d4a8363-b2b1-4a61-b966-ed2bc5cc9ba6",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "278d7dbe-a901-4b5f-ba1e-2021ade61f0c",
+      "OldRecordingIds": [
+       "529c38ed-b338-4ccc-8161-f62b8f1e70bb"
+      ],
+      "TrackName": "Oirectine",
+      "TrackNumber": "A2",
+      "TrackPosition": 2,
+      "DurationMs": 311000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "82c74374-3ac5-4909-acd4-58d5acc6f5f2",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "6062b038-ed92-48ee-8e2a-82686af03c86",
+      "OldRecordingIds": [
+       "0411897d-cfcd-4f34-bf85-3ed49a40421e",
+       "307621bc-b57f-4d0d-8f10-2b2f1e3129f0"
+      ],
+      "TrackName": "Iced Cooly",
+      "TrackNumber": "A3",
+      "TrackPosition": 3,
+      "DurationMs": 142000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "17ae869e-b204-4158-934e-48eee1edb326",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "5cc99165-115e-4396-8a64-e62c85087be8",
+      "OldRecordingIds": [
+       "e9c7f426-5d00-4c67-88fb-feff1246d502"
+      ],
+      "TrackName": "Basefree",
+      "TrackNumber": "A4",
+      "TrackPosition": 4,
+      "DurationMs": 395000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "e71cdbe7-74d7-4e1d-8ed4-8342e0d96c25",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "d25d3359-b673-449e-b25e-84e0c267e94e",
+      "OldRecordingIds": [
+       "9441eb80-195c-4f17-915e-a06ecf58ee13"
+      ],
+      "TrackName": "Twoism",
+      "TrackNumber": "B1",
+      "TrackPosition": 5,
+      "DurationMs": 366000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "aee72b70-52be-4688-9b34-b87bbda59a42",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "a7efe1e0-ebee-45cb-9a0f-deafb4be90cd",
+      "OldRecordingIds": [
+       "caa921de-607e-4e79-966e-7c5e8205d763"
+      ],
+      "TrackName": "Seeya Later",
+      "TrackNumber": "B2",
+      "TrackPosition": 6,
+      "DurationMs": 273000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "b45e6269-ed80-4ca7-8225-db5ac0b2e730",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "dc5ffc48-88d7-4920-bace-363b217bb160",
+      "OldRecordingIds": [
+       "2a5978ac-4558-4cc4-835e-a42675a0e36b"
+      ],
+      "TrackName": "Melissa Juice",
+      "TrackNumber": "B3",
+      "TrackPosition": 7,
+      "DurationMs": 92000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0a40d6f9-f139-46e9-a292-e96ba17c8113",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "866cb284-51f1-4e7b-8e62-d854a7ee3c65",
+      "OldRecordingIds": [
+       "2fa82179-6144-4d1d-9273-bd87e7e5aa9d",
+       "bfc169cd-9604-4e1c-880d-dc9f59173532",
+       "103481a2-d395-45f9-8171-8a54cf273a13",
+       "f4559035-23c2-4118-8b1d-999f24315c3d"
+      ],
+      "TrackName": "Smokes Quantity",
+      "TrackNumber": "B4",
+      "TrackPosition": 8,
+      "DurationMs": 186893,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "83c2627c-883e-41ae-ab21-ff8bc77f8755",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "a0a93f01-7a06-4779-b586-d93a96467f3b",
+      "OldRecordingIds": [],
+      "TrackName": "1986 Summer Fire",
+      "TrackNumber": "B5",
+      "TrackPosition": 9,
+      "DurationMs": 96000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "3248af25-96a4-4296-912a-7569c1921358",
+    "OldIds": [],
+    "Title": "Twoism",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Music70"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "12\" Vinyl"
+     }
+    ],
+    "ReleaseDate": "1995-08-15",
+    "TrackCount": 9,
+    "Tracks": [
+     {
+      "Id": "fa960cd5-8faf-3330-a99a-ace5d5c80e63",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "efca5cd0-a55a-4c6a-ad00-2f04ca3c5acc",
+      "OldRecordingIds": [],
+      "TrackName": "Sixtyniner",
+      "TrackNumber": "A1",
+      "TrackPosition": 1,
+      "DurationMs": 340000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "adf39650-b52f-3296-9e1c-3b7fd83a2b01",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "278d7dbe-a901-4b5f-ba1e-2021ade61f0c",
+      "OldRecordingIds": [
+       "529c38ed-b338-4ccc-8161-f62b8f1e70bb"
+      ],
+      "TrackName": "Oirectine",
+      "TrackNumber": "A2",
+      "TrackPosition": 2,
+      "DurationMs": 311000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "73d95d83-c470-3771-9cb1-d5367c3a994b",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "6062b038-ed92-48ee-8e2a-82686af03c86",
+      "OldRecordingIds": [
+       "0411897d-cfcd-4f34-bf85-3ed49a40421e",
+       "307621bc-b57f-4d0d-8f10-2b2f1e3129f0"
+      ],
+      "TrackName": "Iced Cooly",
+      "TrackNumber": "A3",
+      "TrackPosition": 3,
+      "DurationMs": 142000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0989374e-65b0-367c-814b-a80ea4ad9e08",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "5cc99165-115e-4396-8a64-e62c85087be8",
+      "OldRecordingIds": [
+       "e9c7f426-5d00-4c67-88fb-feff1246d502"
+      ],
+      "TrackName": "Basefree",
+      "TrackNumber": "A4",
+      "TrackPosition": 4,
+      "DurationMs": 395000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "279cba76-113e-3ccf-a559-08fe5d41cdf5",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "d25d3359-b673-449e-b25e-84e0c267e94e",
+      "OldRecordingIds": [
+       "9441eb80-195c-4f17-915e-a06ecf58ee13"
+      ],
+      "TrackName": "Twoism",
+      "TrackNumber": "B1",
+      "TrackPosition": 5,
+      "DurationMs": 366000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "90f40e0d-9e2e-3caf-b676-983f588193fe",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "a7efe1e0-ebee-45cb-9a0f-deafb4be90cd",
+      "OldRecordingIds": [
+       "caa921de-607e-4e79-966e-7c5e8205d763"
+      ],
+      "TrackName": "Seeya Later",
+      "TrackNumber": "B2",
+      "TrackPosition": 6,
+      "DurationMs": 273000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "8634657a-65f3-3db4-8ee6-4b5b673460fe",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "dc5ffc48-88d7-4920-bace-363b217bb160",
+      "OldRecordingIds": [
+       "2a5978ac-4558-4cc4-835e-a42675a0e36b"
+      ],
+      "TrackName": "Melissa Juice",
+      "TrackNumber": "B3",
+      "TrackPosition": 7,
+      "DurationMs": 92000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5b817767-7944-356f-aae8-be72d416dcc0",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "866cb284-51f1-4e7b-8e62-d854a7ee3c65",
+      "OldRecordingIds": [
+       "2fa82179-6144-4d1d-9273-bd87e7e5aa9d",
+       "bfc169cd-9604-4e1c-880d-dc9f59173532",
+       "103481a2-d395-45f9-8171-8a54cf273a13",
+       "f4559035-23c2-4118-8b1d-999f24315c3d"
+      ],
+      "TrackName": "Smokes Quantity",
+      "TrackNumber": "B4",
+      "TrackPosition": 8,
+      "DurationMs": 186893,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "34c22b51-6fda-3df5-8bb8-6769a6dc6f87",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "a0a93f01-7a06-4779-b586-d93a96467f3b",
+      "OldRecordingIds": [],
+      "TrackName": "1986 Summer Fire",
+      "TrackNumber": "B5",
+      "TrackPosition": 9,
+      "DurationMs": 96000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "3ef29f31-487f-46a5-b76d-8a3aa6ec7445",
+    "OldIds": [],
+    "Title": "Twoism",
+    "Status": "Official",
+    "Disambiguation": "black disc",
+    "Country": [
+     "Europe"
+    ],
+    "Label": [
+     "Music70",
+     "Warp",
+     "Zomba"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2002-11-25",
+    "TrackCount": 8,
+    "Tracks": [
+     {
+      "Id": "31153b98-554c-43d3-b853-ab50167d9173",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "08d66297-7232-437f-b49a-0e006d0395db",
+      "OldRecordingIds": [],
+      "TrackName": "Sixtyniner",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 317600,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "b6a9b813-dc8a-4d30-b6c8-d2fababb3b4b",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "278d7dbe-a901-4b5f-ba1e-2021ade61f0c",
+      "OldRecordingIds": [
+       "529c38ed-b338-4ccc-8161-f62b8f1e70bb"
+      ],
+      "TrackName": "Oirectine",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 311133,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "06e0352f-7ed7-4d55-9dee-db5e2f869df5",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "6062b038-ed92-48ee-8e2a-82686af03c86",
+      "OldRecordingIds": [
+       "0411897d-cfcd-4f34-bf85-3ed49a40421e",
+       "307621bc-b57f-4d0d-8f10-2b2f1e3129f0"
+      ],
+      "TrackName": "Iced Cooly",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 142106,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "9d94b2da-c8fc-47ac-978c-0ac97a0f5115",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "5cc99165-115e-4396-8a64-e62c85087be8",
+      "OldRecordingIds": [
+       "e9c7f426-5d00-4c67-88fb-feff1246d502"
+      ],
+      "TrackName": "Basefree",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 391080,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0db0ed72-3fa7-453f-8ce8-60e35f6b8f1b",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "d25d3359-b673-449e-b25e-84e0c267e94e",
+      "OldRecordingIds": [
+       "9441eb80-195c-4f17-915e-a06ecf58ee13"
+      ],
+      "TrackName": "Twoism",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 365680,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0d05d8b4-eaf8-429a-b02c-84412541a599",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "a7efe1e0-ebee-45cb-9a0f-deafb4be90cd",
+      "OldRecordingIds": [
+       "caa921de-607e-4e79-966e-7c5e8205d763"
+      ],
+      "TrackName": "Seeya Later",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 273360,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "fdcfcf70-66f0-4500-980f-abdf377d03ee",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "dc5ffc48-88d7-4920-bace-363b217bb160",
+      "OldRecordingIds": [
+       "2a5978ac-4558-4cc4-835e-a42675a0e36b"
+      ],
+      "TrackName": "Melissa Juice",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 92773,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "ff37c888-e057-437b-ba96-d1d238fb27ab",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "875dea14-17fb-45f9-8533-c075217dc44d",
+      "OldRecordingIds": [],
+      "TrackName": "Smokes Quantity / 1986 Summer Fire",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 288293,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "ee482171-4b18-495e-86eb-af07e18fb23c",
+    "OldIds": [
+     "bc248d02-5418-4c96-b4ae-beadbe56230d"
+    ],
+    "Title": "Twoism",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "[Worldwide]"
+    ],
+    "Label": [
+     "Warp"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "Digital Media"
+     }
+    ],
+    "ReleaseDate": "2002-11-25",
+    "TrackCount": 8,
+    "Tracks": [
+     {
+      "Id": "7cd128d3-53a2-4818-898c-b8f404a5a9ee",
+      "OldIds": [
+       "12b7dde1-9d5c-46e4-a30a-99b88befbcce"
+      ],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "08d66297-7232-437f-b49a-0e006d0395db",
+      "OldRecordingIds": [],
+      "TrackName": "Sixtyniner",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 318000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "82e5fac5-8681-4641-924b-2b6913ff3309",
+      "OldIds": [
+       "71c7e477-cd9f-4edf-bda9-9847749412c1"
+      ],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "278d7dbe-a901-4b5f-ba1e-2021ade61f0c",
+      "OldRecordingIds": [
+       "529c38ed-b338-4ccc-8161-f62b8f1e70bb"
+      ],
+      "TrackName": "Oirectine",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 311000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5fd626c5-f506-495b-ba0a-9171f95c5457",
+      "OldIds": [
+       "521f99ae-5fc2-4897-8d04-46c4c3b400f0"
+      ],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "6062b038-ed92-48ee-8e2a-82686af03c86",
+      "OldRecordingIds": [
+       "0411897d-cfcd-4f34-bf85-3ed49a40421e",
+       "307621bc-b57f-4d0d-8f10-2b2f1e3129f0"
+      ],
+      "TrackName": "Iced Cooly",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 142000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "bc26b8c5-763e-4857-9d9a-412687716432",
+      "OldIds": [
+       "f2178820-6142-4ef5-8624-919bc59c303e"
+      ],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "5cc99165-115e-4396-8a64-e62c85087be8",
+      "OldRecordingIds": [
+       "e9c7f426-5d00-4c67-88fb-feff1246d502"
+      ],
+      "TrackName": "Basefree",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 391000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "79f289f5-bd51-4aa8-a042-3af08c8d04f0",
+      "OldIds": [
+       "c1c9dac6-233f-48cd-96a5-795c5c962c9e"
+      ],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "d25d3359-b673-449e-b25e-84e0c267e94e",
+      "OldRecordingIds": [
+       "9441eb80-195c-4f17-915e-a06ecf58ee13"
+      ],
+      "TrackName": "Twoism",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 366000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "fdcb8223-134f-4dd3-9d51-259619d231b0",
+      "OldIds": [
+       "74528035-36f5-4523-ac81-c4dd5b465584"
+      ],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "a7efe1e0-ebee-45cb-9a0f-deafb4be90cd",
+      "OldRecordingIds": [
+       "caa921de-607e-4e79-966e-7c5e8205d763"
+      ],
+      "TrackName": "Seeya Later",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 273000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "257ff4b7-a589-4d57-99cd-b87d2d58560c",
+      "OldIds": [
+       "5439096b-668d-469a-9394-81ba1593c74f"
+      ],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "dc5ffc48-88d7-4920-bace-363b217bb160",
+      "OldRecordingIds": [
+       "2a5978ac-4558-4cc4-835e-a42675a0e36b"
+      ],
+      "TrackName": "Melissa Juice",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 93000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "738acfbd-6313-4cef-b990-dcf369ac0123",
+      "OldIds": [
+       "d6049727-a4fa-4ffa-bf59-5e320f758094"
+      ],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "875dea14-17fb-45f9-8533-c075217dc44d",
+      "OldRecordingIds": [],
+      "TrackName": "Smokes Quantity / 1986 Summer Fire",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 288000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "6a479ef4-aa8b-43e6-9d40-ac02c56da4b8",
+    "OldIds": [],
+    "Title": "Twoism",
+    "Status": "Official",
+    "Disambiguation": "black disc with sticker",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Warp"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2002-11-01",
+    "TrackCount": 8,
+    "Tracks": [
+     {
+      "Id": "aba14f5c-a9f0-4fbc-aa52-3d7d8a4d1a4a",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "08d66297-7232-437f-b49a-0e006d0395db",
+      "OldRecordingIds": [],
+      "TrackName": "Sixtyniner",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 317000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "b2dcb190-822b-4250-9018-017d4bd0448f",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "278d7dbe-a901-4b5f-ba1e-2021ade61f0c",
+      "OldRecordingIds": [
+       "529c38ed-b338-4ccc-8161-f62b8f1e70bb"
+      ],
+      "TrackName": "Oirectine",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 311133,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f7d4aea7-8a7e-47a8-a212-76b550de8e07",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "6062b038-ed92-48ee-8e2a-82686af03c86",
+      "OldRecordingIds": [
+       "0411897d-cfcd-4f34-bf85-3ed49a40421e",
+       "307621bc-b57f-4d0d-8f10-2b2f1e3129f0"
+      ],
+      "TrackName": "Iced Cooly",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 142106,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f0e476c7-e8d7-4b76-8d63-ad04a7e16464",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "5cc99165-115e-4396-8a64-e62c85087be8",
+      "OldRecordingIds": [
+       "e9c7f426-5d00-4c67-88fb-feff1246d502"
+      ],
+      "TrackName": "Basefree",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 391080,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "608584f4-112b-4555-9e47-5febadf481e3",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "d25d3359-b673-449e-b25e-84e0c267e94e",
+      "OldRecordingIds": [
+       "9441eb80-195c-4f17-915e-a06ecf58ee13"
+      ],
+      "TrackName": "Twoism",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 365000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "91137f10-bd16-4f85-8631-3b250c30b4fe",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "a7efe1e0-ebee-45cb-9a0f-deafb4be90cd",
+      "OldRecordingIds": [
+       "caa921de-607e-4e79-966e-7c5e8205d763"
+      ],
+      "TrackName": "Seeya Later",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 273360,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f2a3fdb1-68af-4a67-ab9a-8ef91b445f51",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "dc5ffc48-88d7-4920-bace-363b217bb160",
+      "OldRecordingIds": [
+       "2a5978ac-4558-4cc4-835e-a42675a0e36b"
+      ],
+      "TrackName": "Melissa Juice",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 92773,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "e4e02064-a72a-4e83-be0b-90cc61522069",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "875dea14-17fb-45f9-8533-c075217dc44d",
+      "OldRecordingIds": [],
+      "TrackName": "Smokes Quantity",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 288293,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "f0469689-21d3-4956-a7c4-7db575645b43",
+    "OldIds": [],
+    "Title": "Twoism",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Music70",
+     "Warp"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "12\" Vinyl"
+     }
+    ],
+    "ReleaseDate": "2002-11-25",
+    "TrackCount": 9,
+    "Tracks": [
+     {
+      "Id": "3620d139-bcd2-433c-b9ee-7a3fca064ea3",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "efca5cd0-a55a-4c6a-ad00-2f04ca3c5acc",
+      "OldRecordingIds": [],
+      "TrackName": "Sixtyniner",
+      "TrackNumber": "A1",
+      "TrackPosition": 1,
+      "DurationMs": 340000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "43313951-92be-4091-ac01-78da648ceead",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "278d7dbe-a901-4b5f-ba1e-2021ade61f0c",
+      "OldRecordingIds": [
+       "529c38ed-b338-4ccc-8161-f62b8f1e70bb"
+      ],
+      "TrackName": "Oirectine",
+      "TrackNumber": "A2",
+      "TrackPosition": 2,
+      "DurationMs": 311000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "c3465978-bd58-4636-84f3-32f06214e691",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "6062b038-ed92-48ee-8e2a-82686af03c86",
+      "OldRecordingIds": [
+       "0411897d-cfcd-4f34-bf85-3ed49a40421e",
+       "307621bc-b57f-4d0d-8f10-2b2f1e3129f0"
+      ],
+      "TrackName": "Iced Cooly",
+      "TrackNumber": "A3",
+      "TrackPosition": 3,
+      "DurationMs": 142000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "505c8950-0fd8-48cc-816c-9f228d1fa69c",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "5cc99165-115e-4396-8a64-e62c85087be8",
+      "OldRecordingIds": [
+       "e9c7f426-5d00-4c67-88fb-feff1246d502"
+      ],
+      "TrackName": "Basefree",
+      "TrackNumber": "A4",
+      "TrackPosition": 4,
+      "DurationMs": 395000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "8d9d6524-0a30-4c5b-a55f-be9b316006f1",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "d25d3359-b673-449e-b25e-84e0c267e94e",
+      "OldRecordingIds": [
+       "9441eb80-195c-4f17-915e-a06ecf58ee13"
+      ],
+      "TrackName": "Twoism",
+      "TrackNumber": "B1",
+      "TrackPosition": 5,
+      "DurationMs": 366000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "9e80f96c-a722-402c-935a-f47404b3fcf7",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "a7efe1e0-ebee-45cb-9a0f-deafb4be90cd",
+      "OldRecordingIds": [
+       "caa921de-607e-4e79-966e-7c5e8205d763"
+      ],
+      "TrackName": "Seeya Later",
+      "TrackNumber": "B2",
+      "TrackPosition": 6,
+      "DurationMs": 273000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "7da7d702-b6d7-44ca-afae-8bbc2378d1b4",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "dc5ffc48-88d7-4920-bace-363b217bb160",
+      "OldRecordingIds": [
+       "2a5978ac-4558-4cc4-835e-a42675a0e36b"
+      ],
+      "TrackName": "Melissa Juice",
+      "TrackNumber": "B3",
+      "TrackPosition": 7,
+      "DurationMs": 92000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f8c82273-bfee-44cf-a33d-a0c022c0870d",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "866cb284-51f1-4e7b-8e62-d854a7ee3c65",
+      "OldRecordingIds": [
+       "2fa82179-6144-4d1d-9273-bd87e7e5aa9d",
+       "bfc169cd-9604-4e1c-880d-dc9f59173532",
+       "103481a2-d395-45f9-8171-8a54cf273a13",
+       "f4559035-23c2-4118-8b1d-999f24315c3d"
+      ],
+      "TrackName": "Smokes Quantity",
+      "TrackNumber": "B4",
+      "TrackPosition": 8,
+      "DurationMs": 186893,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "9585f3f7-242a-4478-a4ec-86dd026c0497",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "a0a93f01-7a06-4779-b586-d93a96467f3b",
+      "OldRecordingIds": [],
+      "TrackName": "1986 Summer Fire",
+      "TrackNumber": "B5",
+      "TrackPosition": 9,
+      "DurationMs": 96000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "86eaa55d-efa5-4c24-917d-dd282838e82b",
+    "OldIds": [],
+    "Title": "Twoism",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Music70"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD-R"
+     }
+    ],
+    "ReleaseDate": "1999-01-01",
+    "TrackCount": 9,
+    "Tracks": [
+     {
+      "Id": "8bd4807d-c16d-4ae5-a9bf-63e8b984a116",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "efca5cd0-a55a-4c6a-ad00-2f04ca3c5acc",
+      "OldRecordingIds": [],
+      "TrackName": "Sixtyniner",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 340000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "95cee7a1-148f-452a-ab7d-6d84d48a47f2",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "278d7dbe-a901-4b5f-ba1e-2021ade61f0c",
+      "OldRecordingIds": [
+       "529c38ed-b338-4ccc-8161-f62b8f1e70bb"
+      ],
+      "TrackName": "Oirectine",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 311000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "7a596f69-df21-4059-a2d0-bf00c1ef4bf4",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "6062b038-ed92-48ee-8e2a-82686af03c86",
+      "OldRecordingIds": [
+       "0411897d-cfcd-4f34-bf85-3ed49a40421e",
+       "307621bc-b57f-4d0d-8f10-2b2f1e3129f0"
+      ],
+      "TrackName": "Iced Cooly",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 142000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0dcd5c59-84fe-4695-9d59-e9f51055c6ab",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "5cc99165-115e-4396-8a64-e62c85087be8",
+      "OldRecordingIds": [
+       "e9c7f426-5d00-4c67-88fb-feff1246d502"
+      ],
+      "TrackName": "Basefree",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 395000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "d7ea9a34-fd8c-49b2-9eab-f030f044b123",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "d25d3359-b673-449e-b25e-84e0c267e94e",
+      "OldRecordingIds": [
+       "9441eb80-195c-4f17-915e-a06ecf58ee13"
+      ],
+      "TrackName": "Twoism",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 366000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "33b5d96b-9ea6-40fa-9bfd-ac77d6c34288",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "a7efe1e0-ebee-45cb-9a0f-deafb4be90cd",
+      "OldRecordingIds": [
+       "caa921de-607e-4e79-966e-7c5e8205d763"
+      ],
+      "TrackName": "Seeya Later",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 273000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "1b6346cd-a3b3-4b7e-9b2e-e06a12341450",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "dc5ffc48-88d7-4920-bace-363b217bb160",
+      "OldRecordingIds": [
+       "2a5978ac-4558-4cc4-835e-a42675a0e36b"
+      ],
+      "TrackName": "Melissa Juice",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 92000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "7c26aa44-09ce-4564-acef-aded73385c26",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "866cb284-51f1-4e7b-8e62-d854a7ee3c65",
+      "OldRecordingIds": [
+       "2fa82179-6144-4d1d-9273-bd87e7e5aa9d",
+       "bfc169cd-9604-4e1c-880d-dc9f59173532",
+       "103481a2-d395-45f9-8171-8a54cf273a13",
+       "f4559035-23c2-4118-8b1d-999f24315c3d"
+      ],
+      "TrackName": "Smokes Quantity",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 190000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "1e3f6c82-dc35-4891-97d5-59d1fc6d9307",
+      "OldIds": [],
+      "ArtistId": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "RecordingId": "a0a93f01-7a06-4779-b586-d93a96467f3b",
+      "OldRecordingIds": [],
+      "TrackName": "1986 Summer Fire",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": 96000,
+      "MediumNumber": 1
+     }
+    ]
+   }
+  ],
+  "overview": null,
+  "artists": [
+   {
+    "artistaliases": [
+     "BoC",
+     "ボーズ・オブ・カナダ"
+    ],
+    "artistname": "Boards of Canada",
+    "disambiguation": "Scottish electronic duo",
+    "genres": [
+     "Idm",
+     "Electronic",
+     "Ambient",
+     "Downtempo",
+     "Hauntology",
+     "Folktronica",
+     "Ambient Techno",
+     "Trip Hop",
+     "Electronica",
+     "Experimental",
+     "Techno",
+     "Chillout"
+    ],
+    "id": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+    "images": [],
+    "links": [
+     {
+      "target": "http://www.boardsofcanada.com/",
+      "type": "boardsofcanada"
+     },
+     {
+      "target": "http://www.music70.com/",
+      "type": "music70"
+     },
+     {
+      "target": "https://warp.net/artists/boards-of-canada",
+      "type": "warp"
+     },
+     {
+      "target": "https://warp.net/artists/boards-of-canada",
+      "type": "warp"
+     },
+     {
+      "target": "https://www.discogs.com/artist/307",
+      "type": "discogs"
+     },
+     {
+      "target": "http://www.bocpages.org/",
+      "type": "bocpages"
+     },
+     {
+      "target": "https://myspace.com/abeautifulplace",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.facebook.com/boardsofcanada",
+      "type": "facebook"
+     },
+     {
+      "target": "https://www.bbc.co.uk/music/artists/69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+      "type": "bbc"
+     },
+     {
+      "target": "https://www.last.fm/music/Boards+of+Canada",
+      "type": "last"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q722778",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/boards-of-canada",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000758999",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://commons.wikimedia.org/wiki/File%3ABoards_of_Canada_Warp_Lighthouse_Party_1999.jpg",
+      "type": "wikimedia"
+     },
+     {
+      "target": "https://open.spotify.com/artist/2VAvhf61GgLYmC6C8anyX1",
+      "type": "spotify"
+     },
+     {
+      "target": "https://www.deezer.com/artist/1098",
+      "type": "deezer"
+     },
+     {
+      "target": "https://boardsofcanada.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://www.instagram.com/boardsofcanada/",
+      "type": "instagram"
+     },
+     {
+      "target": "https://www.whosampled.com/Boards-of-Canada/",
+      "type": "whosampled"
+     },
+     {
+      "target": "https://www.imdb.com/name/nm3161045/",
+      "type": "imdb"
+     },
+     {
+      "target": "https://tidal.com/artist/3568992",
+      "type": "tidal"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UC9D7VN2HldiRFdxFvCcyA7A",
+      "type": "youtube"
+     },
+     {
+      "target": "https://www.youtube.com/channel/UCidyEq0ZC6rcqZmwKt_g_2g",
+      "type": "youtube"
+     },
+     {
+      "target": "https://music.youtube.com/channel/UCidyEq0ZC6rcqZmwKt_g_2g",
+      "type": "youtube"
+     },
+     {
+      "target": "https://imvdb.com/n/boards-of-canada",
+      "type": "imvdb"
+     },
+     {
+      "target": "https://twitter.com/boardsofcanada",
+      "type": "twitter"
+     },
+     {
+      "target": "https://www.threads.com/@boardsofcanada",
+      "type": "threads"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/2989314",
+      "type": "apple"
+     },
+     {
+      "target": "https://music.amazon.com/artists/B000T37SOY",
+      "type": "amazon"
+     },
+     {
+      "target": "https://www.qobuz.com/us-en/interpreter/boards-of-canada/410459",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://soundcloud.com/boardsofcanada",
+      "type": "soundcloud"
+     },
+     {
+      "target": "https://vimeo.com/boardsofcanada",
+      "type": "vimeo"
+     },
+     {
+      "target": "https://audiomack.com/boards-of-canada",
+      "type": "audiomack"
+     },
+     {
+      "target": "https://bsky.app/profile/boardsofcanada.bsky.social",
+      "type": "bsky"
+     },
+     {
+      "target": "https://open.qobuz.com/artist/410459",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://open.qobuz.com/artist/410459",
+      "type": "qobuz"
+     },
+     {
+      "target": "https://itunes.apple.com/gb/artist/id2989314",
+      "type": "apple"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 16,
+     "Value": 9.6
+    },
+    "sortname": "Boards of Canada",
+    "status": "active",
+    "type": "Group"
+   }
+  ],
+  "releasestatuses": [
+   "Official"
+  ]
+ },
+ {
+  "id": "12b13bed-ddb4-324a-8d59-eaffd6f27fcf",
+  "oldids": [],
+  "disambiguation": "",
+  "title": "Talisman",
+  "aliases": [],
+  "type": "Album",
+  "secondarytypes": [],
+  "releasedate": "2000-01-01",
+  "artistid": "e0df3b5c-3c23-475e-9898-9eaccaf68eee",
+  "rating": {
+   "Count": 0,
+   "Value": null
+  },
+  "links": [],
+  "genres": [
+   "Goa Trance"
+  ],
+  "images": [
+   {
+    "CoverType": "Cover",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/d333efeb-84f6-4bbe-a9a9-e8c20a99d793/2232777177-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/d333efeb-84f6-4bbe-a9a9-e8c20a99d793/2232777177-1200.jpg"
+   }
+  ],
+  "Releases": [
+   {
+    "Id": "d333efeb-84f6-4bbe-a9a9-e8c20a99d793",
+    "OldIds": [],
+    "Title": "Talisman",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "United Kingdom"
+    ],
+    "Label": [
+     "Lynne Publishing"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2000-01-01",
+    "TrackCount": 11,
+    "Tracks": [
+     {
+      "Id": "7448d12f-4baa-391a-8923-fff20cb56461",
+      "OldIds": [],
+      "ArtistId": "e0df3b5c-3c23-475e-9898-9eaccaf68eee",
+      "RecordingId": "5738b623-9cec-4be6-9cdb-be4a3b6466a3",
+      "OldRecordingIds": [],
+      "TrackName": "The Human Male",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 426600,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0119ab77-25a4-3710-9557-7b006f3878f3",
+      "OldIds": [],
+      "ArtistId": "e0df3b5c-3c23-475e-9898-9eaccaf68eee",
+      "RecordingId": "c439b7fd-84f3-4beb-93f6-c087c8d5db90",
+      "OldRecordingIds": [],
+      "TrackName": "Time Machine",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 446426,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "c615931e-2a10-3d0c-9e0b-2b1a77fcad57",
+      "OldIds": [],
+      "ArtistId": "e0df3b5c-3c23-475e-9898-9eaccaf68eee",
+      "RecordingId": "a9cdcad2-f311-4643-ae19-6fb374e89e63",
+      "OldRecordingIds": [],
+      "TrackName": "Talisman",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 490680,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "1d8ed37e-59d3-3795-8c79-94b7a0689190",
+      "OldIds": [],
+      "ArtistId": "e0df3b5c-3c23-475e-9898-9eaccaf68eee",
+      "RecordingId": "13c2b25b-1d06-4c63-8d0e-f3cc94cfd385",
+      "OldRecordingIds": [],
+      "TrackName": "Silver Sun",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 377453,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "d1ed6c96-209a-3e13-8f1d-40ae40d7ece8",
+      "OldIds": [],
+      "ArtistId": "e0df3b5c-3c23-475e-9898-9eaccaf68eee",
+      "RecordingId": "9d4a83e6-3971-409e-821a-2a972f75e506",
+      "OldRecordingIds": [],
+      "TrackName": "Freespace",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 307373,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "795c44a7-e26f-3f17-8bbc-3e7da8fa813f",
+      "OldIds": [],
+      "ArtistId": "e0df3b5c-3c23-475e-9898-9eaccaf68eee",
+      "RecordingId": "1976a883-888d-4608-ad12-a8649b7871af",
+      "OldRecordingIds": [],
+      "TrackName": "Kubla Khan",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 410280,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f0b7670c-3f50-391f-b957-158e54bbea8a",
+      "OldIds": [],
+      "ArtistId": "e0df3b5c-3c23-475e-9898-9eaccaf68eee",
+      "RecordingId": "69947f15-35a1-4161-83c1-48539e6a77d2",
+      "OldRecordingIds": [],
+      "TrackName": "13",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 568733,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "d24633c6-612a-3be0-a232-d8e20df7f898",
+      "OldIds": [],
+      "ArtistId": "e0df3b5c-3c23-475e-9898-9eaccaf68eee",
+      "RecordingId": "e36e62d6-d541-4663-b4af-100094ab12db",
+      "OldRecordingIds": [],
+      "TrackName": "Space Precinct",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 286680,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "efd77960-7d56-3305-814c-557660809433",
+      "OldIds": [],
+      "ArtistId": "e0df3b5c-3c23-475e-9898-9eaccaf68eee",
+      "RecordingId": "8c80fb80-d1de-4332-ad5d-f43ef2dd6b8d",
+      "OldRecordingIds": [],
+      "TrackName": "Biochemical Structure",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": 481080,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "ce858293-9787-3e6f-a1cc-b45a4ea8c6e1",
+      "OldIds": [],
+      "ArtistId": "e0df3b5c-3c23-475e-9898-9eaccaf68eee",
+      "RecordingId": "b5df9a37-aa8b-43f9-99d0-b4042580388c",
+      "OldRecordingIds": [],
+      "TrackName": "Dissolve",
+      "TrackNumber": "10",
+      "TrackPosition": 10,
+      "DurationMs": 296573,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "fd1040d4-2297-3687-9db3-e58c39a7602d",
+      "OldIds": [],
+      "ArtistId": "e0df3b5c-3c23-475e-9898-9eaccaf68eee",
+      "RecordingId": "60797469-1121-4735-9683-28e17ba76158",
+      "OldRecordingIds": [],
+      "TrackName": "d",
+      "TrackNumber": "11",
+      "TrackPosition": 11,
+      "DurationMs": 196120,
+      "MediumNumber": 1
+     }
+    ]
+   }
+  ],
+  "overview": null,
+  "artists": [
+   {
+    "artistaliases": [],
+    "artistname": "Divinorum",
+    "disambiguation": "Bjørn Lynne",
+    "genres": [
+     "Goa Trance"
+    ],
+    "id": "e0df3b5c-3c23-475e-9898-9eaccaf68eee",
+    "images": [],
+    "links": [
+     {
+      "target": "https://www.discogs.com/artist/80453",
+      "type": "discogs"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000182645",
+      "type": "allmusic"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "Divinorum",
+    "status": "active",
+    "type": "Person"
+   }
+  ],
+  "releasestatuses": [
+   "Official"
+  ]
+ },
+ {
+  "id": "c00b30ac-e9d6-3efc-b434-6db23e1d1452",
+  "oldids": [
+   "86a26c53-e387-4f27-8bab-8ab8453bd447"
+  ],
+  "disambiguation": "",
+  "title": "Talisman",
+  "aliases": [],
+  "type": "Album",
+  "secondarytypes": [],
+  "releasedate": "1990-01-01",
+  "artistid": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+  "rating": {
+   "Count": 1,
+   "Value": 10.0
+  },
+  "links": [
+   {
+    "target": "https://www.discogs.com/master/210883",
+    "type": "discogs"
+   },
+   {
+    "target": "https://www.wikidata.org/wiki/Q7679564",
+    "type": "wikidata"
+   },
+   {
+    "target": "https://www.allmusic.com/album/mw0000022377",
+    "type": "allmusic"
+   },
+   {
+    "target": "https://www.wikidata.org/wiki/Q17041115",
+    "type": "wikidata"
+   }
+  ],
+  "genres": [
+   "Hard Rock",
+   "Rock"
+  ],
+  "images": [
+   {
+    "CoverType": "Cover",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/aee95525-74ab-4c07-a048-c74c62465e76/26021428374-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/aee95525-74ab-4c07-a048-c74c62465e76/26021428374-1200.jpg"
+   },
+   {
+    "CoverType": "Disc",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/38226e33-263b-4b71-a442-44ca4ef0a9b4/45149476097-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/38226e33-263b-4b71-a442-44ca4ef0a9b4/45149476097-1200.jpg"
+   }
+  ],
+  "Releases": [
+   {
+    "Id": "2195c97c-0bd0-43c8-a457-f1d0f8a289fd",
+    "OldIds": [],
+    "Title": "Talisman",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "Sweden"
+    ],
+    "Label": [],
+    "Media": [],
+    "ReleaseDate": "1990-01-01",
+    "TrackCount": 11,
+    "Tracks": [
+     {
+      "Id": "ef4e98d5-85fb-3f8d-9145-cc70c26c4d47",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "72181f6b-badd-4aae-babb-394973e5d106",
+      "OldRecordingIds": [
+       "4c82d86f-8588-4bc8-bcc9-7b640d650af6",
+       "397770d9-b100-4900-b844-bfd14d79bec0",
+       "89e43c83-1881-49d6-acd9-eefc74244005"
+      ],
+      "TrackName": "Break Your Chains",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 213906,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "b1e3299e-ce34-3c2a-be23-f2482e25747a",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "89fe54bd-13d0-4156-be84-5ca1acc2a72e",
+      "OldRecordingIds": [
+       "d66e8f77-9266-47a8-8071-1a6fb220b418",
+       "2edea771-0ba7-4a12-b482-53bb2e0d2c8d",
+       "4132f271-8efa-4f35-8968-ae3c05e5d223"
+      ],
+      "TrackName": "Standin' on Fire",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 254920,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "6e1128ef-135e-3dc9-8661-8271bb99b1e9",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "7e84905f-9c50-4ea2-9086-64bf1137ab3a",
+      "OldRecordingIds": [
+       "74914757-7d25-46a6-9a44-7df320b7e252",
+       "06b5575d-1dfc-40f7-8f9f-0ec86bc45dc8",
+       "0d71af51-34d7-411d-b589-c236a1f681e1"
+      ],
+      "TrackName": "I'll Be Waiting",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 179013,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "35c66286-bdd7-373d-8129-8ea40b07be66",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "346acc9e-4518-4e7c-b602-feeeb1e72ccd",
+      "OldRecordingIds": [
+       "2be3e219-6e54-45d7-ab7a-1d7fe0a1b5f1",
+       "13466c67-bc8d-4d9d-b269-ff71e3a79dcc",
+       "9a81917f-d976-456c-a086-2782ecda790b"
+      ],
+      "TrackName": "Dangerous",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 228506,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "c60f9f00-1b92-3a89-bba9-4069ed5b1832",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "15b38048-612c-4d3f-9046-74d9d3311807",
+      "OldRecordingIds": [
+       "59302ef5-96d2-4e26-bea6-270a2cd1a917",
+       "6cc29152-2bf8-43fc-9191-d0bb9b4b76d4",
+       "49b31c46-19ff-402a-9431-aeff569006c1"
+      ],
+      "TrackName": "Just Between Us",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 228906,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "4aaa773a-f963-3399-a9f3-f5c32bdd0f4e",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "a6f9aed9-4311-4554-b53d-51a6151d9c0d",
+      "OldRecordingIds": [
+       "1d43b284-1e03-4454-b6e0-acca95d8ac9c",
+       "4c718e43-9977-4d24-b991-0044e9ee3bc2",
+       "0677e443-3039-4b40-ab1f-50b1158d6731"
+      ],
+      "TrackName": "System of Power",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 285986,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "4b756342-19b7-39cd-a1ee-90eefaf8ef73",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "4673381e-7a28-4fb5-802e-1bad18dc87bb",
+      "OldRecordingIds": [
+       "f3ca825e-cb22-43f4-b385-804cfd7a7120",
+       "68b0f083-14e9-424d-bcc6-a046ca6a727a",
+       "32c09248-3c49-47b7-91ce-845036fca6dd"
+      ],
+      "TrackName": "Queen",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 196986,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "300f9a10-6978-3fe6-9b5f-f3ec735c17a6",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "4208b23b-8712-4b9c-a868-06829f36bc22",
+      "OldRecordingIds": [
+       "ac0aa4fc-40ee-474f-ac30-02822e7193a2",
+       "b445f638-a121-4c99-a9ca-729b66f43f3c",
+       "5d5fd7d5-71c7-430e-b553-c71b684ffa4f"
+      ],
+      "TrackName": "Lightning Strikes",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 198466,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "3b9e0e95-1346-3c51-a599-9e65ff5ef26e",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "8a5ab4e4-fda3-4db0-8473-94e3baba2045",
+      "OldRecordingIds": [
+       "b29715d1-2deb-4f7f-8292-9f0620b2f4da",
+       "3f284d29-b5c0-4bab-a0c1-d3adc212a4c0",
+       "302b5237-70bb-43f0-a791-b011c7f37d70"
+      ],
+      "TrackName": "Day by Day",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": 251400,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "02e57959-5674-367f-90ed-3ba032eb9da6",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "1fcc7ba4-51e8-429e-b6ec-367a4dceb628",
+      "OldRecordingIds": [
+       "97469da9-92a7-4562-bdde-de15fef5815b",
+       "fe4138a0-d280-4871-90c2-b72707dac716",
+       "31d8dc48-696b-4b2f-8f87-361ea9204074"
+      ],
+      "TrackName": "Women, Whiskey and Songs",
+      "TrackNumber": "10",
+      "TrackPosition": 10,
+      "DurationMs": 186480,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "135dd2e8-2123-356b-9091-f1dd09ba420e",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "580838f1-96cc-48b7-bb7b-63e36c0938d1",
+      "OldRecordingIds": [
+       "d0046626-aaaa-4496-a51e-f49516b8433f",
+       "d8e97b28-f3da-4d87-8a0d-e44ec731510e",
+       "a217c794-2b4f-4ff1-b1d8-3ed86f70df5b"
+      ],
+      "TrackName": "Great Sandwich",
+      "TrackNumber": "11",
+      "TrackPosition": 11,
+      "DurationMs": 161026,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "776d0cd3-8104-4e8a-8a97-a3867a157d41",
+    "OldIds": [],
+    "Title": "Talisman",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "Sweden"
+    ],
+    "Label": [],
+    "Media": [],
+    "ReleaseDate": "2004-01-01",
+    "TrackCount": 25,
+    "Tracks": [
+     {
+      "Id": "876d349c-aee2-383b-afd7-7779d1738620",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "72181f6b-badd-4aae-babb-394973e5d106",
+      "OldRecordingIds": [
+       "4c82d86f-8588-4bc8-bcc9-7b640d650af6",
+       "397770d9-b100-4900-b844-bfd14d79bec0",
+       "89e43c83-1881-49d6-acd9-eefc74244005"
+      ],
+      "TrackName": "Break Your Chains",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 213000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "95a563c8-15f8-38d6-b4ff-1ba18a320856",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "89fe54bd-13d0-4156-be84-5ca1acc2a72e",
+      "OldRecordingIds": [
+       "d66e8f77-9266-47a8-8071-1a6fb220b418",
+       "2edea771-0ba7-4a12-b482-53bb2e0d2c8d",
+       "4132f271-8efa-4f35-8968-ae3c05e5d223"
+      ],
+      "TrackName": "Standin' on Fire",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 254000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "b5f3a5f2-e593-3e1c-b59b-ea2dac292d42",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "7e84905f-9c50-4ea2-9086-64bf1137ab3a",
+      "OldRecordingIds": [
+       "74914757-7d25-46a6-9a44-7df320b7e252",
+       "06b5575d-1dfc-40f7-8f9f-0ec86bc45dc8",
+       "0d71af51-34d7-411d-b589-c236a1f681e1"
+      ],
+      "TrackName": "I'll Be Waiting",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 179000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "a7de7d35-debf-31df-b8e8-487b25af243d",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "346acc9e-4518-4e7c-b602-feeeb1e72ccd",
+      "OldRecordingIds": [
+       "2be3e219-6e54-45d7-ab7a-1d7fe0a1b5f1",
+       "13466c67-bc8d-4d9d-b269-ff71e3a79dcc",
+       "9a81917f-d976-456c-a086-2782ecda790b"
+      ],
+      "TrackName": "Dangerous",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 228000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "1a05ebb1-ca1c-3cca-aaae-875507b2617b",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "15b38048-612c-4d3f-9046-74d9d3311807",
+      "OldRecordingIds": [
+       "59302ef5-96d2-4e26-bea6-270a2cd1a917",
+       "6cc29152-2bf8-43fc-9191-d0bb9b4b76d4",
+       "49b31c46-19ff-402a-9431-aeff569006c1"
+      ],
+      "TrackName": "Just Between Us",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 228000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "13ffc195-9d86-37bc-9dc6-d0bd2bd49edf",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "a6f9aed9-4311-4554-b53d-51a6151d9c0d",
+      "OldRecordingIds": [
+       "1d43b284-1e03-4454-b6e0-acca95d8ac9c",
+       "4c718e43-9977-4d24-b991-0044e9ee3bc2",
+       "0677e443-3039-4b40-ab1f-50b1158d6731"
+      ],
+      "TrackName": "System of Power",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 285000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0481f95e-9276-328a-92a4-b4cc802593f7",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "4673381e-7a28-4fb5-802e-1bad18dc87bb",
+      "OldRecordingIds": [
+       "f3ca825e-cb22-43f4-b385-804cfd7a7120",
+       "68b0f083-14e9-424d-bcc6-a046ca6a727a",
+       "32c09248-3c49-47b7-91ce-845036fca6dd"
+      ],
+      "TrackName": "Queen",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 196000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "865d09e5-1a4e-3fc4-8622-d2db7185dff4",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "4208b23b-8712-4b9c-a868-06829f36bc22",
+      "OldRecordingIds": [
+       "ac0aa4fc-40ee-474f-ac30-02822e7193a2",
+       "b445f638-a121-4c99-a9ca-729b66f43f3c",
+       "5d5fd7d5-71c7-430e-b553-c71b684ffa4f"
+      ],
+      "TrackName": "Lightning Strikes",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 198000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "9a734029-4bf3-39a6-9c1a-e2fe84812f91",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "8a5ab4e4-fda3-4db0-8473-94e3baba2045",
+      "OldRecordingIds": [
+       "b29715d1-2deb-4f7f-8292-9f0620b2f4da",
+       "3f284d29-b5c0-4bab-a0c1-d3adc212a4c0",
+       "302b5237-70bb-43f0-a791-b011c7f37d70"
+      ],
+      "TrackName": "Day by Day",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": 251000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "9e97809d-f7b2-32c4-a212-080da8cb939e",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "1fcc7ba4-51e8-429e-b6ec-367a4dceb628",
+      "OldRecordingIds": [
+       "97469da9-92a7-4562-bdde-de15fef5815b",
+       "fe4138a0-d280-4871-90c2-b72707dac716",
+       "31d8dc48-696b-4b2f-8f87-361ea9204074"
+      ],
+      "TrackName": "Women, Whiskey and Songs",
+      "TrackNumber": "10",
+      "TrackPosition": 10,
+      "DurationMs": 186000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "d409633a-220a-3146-bcc8-eafa565f3f57",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "580838f1-96cc-48b7-bb7b-63e36c0938d1",
+      "OldRecordingIds": [
+       "d0046626-aaaa-4496-a51e-f49516b8433f",
+       "d8e97b28-f3da-4d87-8a0d-e44ec731510e",
+       "a217c794-2b4f-4ff1-b1d8-3ed86f70df5b"
+      ],
+      "TrackName": "Great Sandwich",
+      "TrackNumber": "11",
+      "TrackPosition": 11,
+      "DurationMs": 161000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f08fdc7c-981b-3ae3-b486-74c8edf40027",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "c925effe-c386-40ea-a193-f62c690bc80e",
+      "OldRecordingIds": [],
+      "TrackName": "Break Your Chains (demo)",
+      "TrackNumber": "12",
+      "TrackPosition": 12,
+      "DurationMs": 199000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "7f0737c2-2721-345b-b563-36a9ee4edb0e",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "5c6dce33-33c4-4b84-8f6d-572e3b247147",
+      "OldRecordingIds": [],
+      "TrackName": "Under Fire (demo)",
+      "TrackNumber": "13",
+      "TrackPosition": 13,
+      "DurationMs": 208000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5aa56008-f3b8-3e58-b30e-2fb7922dd766",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "3e44d26d-ae00-4ff5-a299-645d04948906",
+      "OldRecordingIds": [],
+      "TrackName": "If You Need Somebody (demo)",
+      "TrackNumber": "14",
+      "TrackPosition": 14,
+      "DurationMs": 183000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "aa6ceb15-1642-302e-9c80-be955764f7a4",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "6d1fbf17-749f-4cf2-b13f-15a44508814f",
+      "OldRecordingIds": [],
+      "TrackName": "Dangerous (demo)",
+      "TrackNumber": "15",
+      "TrackPosition": 15,
+      "DurationMs": 231000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "990a9376-56ea-35d0-ba74-bd827379723e",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "dd39f999-f8f6-4b7e-948a-05443c76555c",
+      "OldRecordingIds": [],
+      "TrackName": "Oceans (demo)",
+      "TrackNumber": "16",
+      "TrackPosition": 16,
+      "DurationMs": 265000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "dda39486-b073-3f10-a4eb-4197c1180336",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "3a048402-a681-48e0-b010-104736daed32",
+      "OldRecordingIds": [],
+      "TrackName": "Lightning Strikes (demo)",
+      "TrackNumber": "17",
+      "TrackPosition": 17,
+      "DurationMs": 208000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "ae2db515-3ac0-3648-993a-ee25afee71a1",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "158c2a1c-9d68-45bf-a7f1-117119b2f797",
+      "OldRecordingIds": [],
+      "TrackName": "Day by Day (demo)",
+      "TrackNumber": "18",
+      "TrackPosition": 18,
+      "DurationMs": 280000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "1500d3a6-c1f3-39d6-9fb3-d1bba91dd58e",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "b049bbf7-2c22-46bf-a549-386fabf11aa2",
+      "OldRecordingIds": [],
+      "TrackName": "Njbbwd (demo)",
+      "TrackNumber": "19",
+      "TrackPosition": 19,
+      "DurationMs": 82000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "1e45121e-5e6e-3faf-a3a0-7f211685875e",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "5c658999-655c-4ed8-a862-d7f28cc45d75",
+      "OldRecordingIds": [
+       "0a9bee90-49e9-4aaf-b707-119b8ef86ec3"
+      ],
+      "TrackName": "Just Between Us (live)",
+      "TrackNumber": "20",
+      "TrackPosition": 20,
+      "DurationMs": 248000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "4164bb26-7dbf-3750-bb8f-15df175e8727",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "7c8e19d8-0f4a-4e49-941e-d1332733a2a1",
+      "OldRecordingIds": [
+       "6e932b0e-7a42-44e0-a3a4-1a184534f6be"
+      ],
+      "TrackName": "Eternal Flame (live)",
+      "TrackNumber": "21",
+      "TrackPosition": 21,
+      "DurationMs": 193000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "eb4fb587-e7ed-3894-9e55-7fc1097bce01",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "aa7d84b0-38b7-4b93-b7cf-3457711a094c",
+      "OldRecordingIds": [
+       "bd934cd2-a32a-443a-8400-49f1063c04fd"
+      ],
+      "TrackName": "Scream of Anger (live)",
+      "TrackNumber": "22",
+      "TrackPosition": 22,
+      "DurationMs": 270000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "71546939-373c-3ace-b43a-71be9657bc84",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "e263fbc6-36d2-4ddc-ad7f-79b3226916ce",
+      "OldRecordingIds": [
+       "c8beb4a4-2453-4acb-9b3b-f0d7c11c1b42"
+      ],
+      "TrackName": "NJBBWD (live)",
+      "TrackNumber": "23",
+      "TrackPosition": 23,
+      "DurationMs": 206000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "9330bbed-7f15-313c-9273-6b04fd7f6b92",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "2d4b2cac-52ce-423d-a71c-de58c413bd7e",
+      "OldRecordingIds": [
+       "4aea281d-c4a1-4e10-9b4a-c5f6c6539742"
+      ],
+      "TrackName": "Let Me Love You (live)",
+      "TrackNumber": "24",
+      "TrackPosition": 24,
+      "DurationMs": 195000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5c098cf8-5f15-3878-8b1b-0bc7b546d26f",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "68d98300-1632-4e9a-b93c-5aab37dfe3f3",
+      "OldRecordingIds": [
+       "40619e5c-4ce4-4ac9-a0c2-b9d07f42dd14"
+      ],
+      "TrackName": "Ice Cream Man (live)",
+      "TrackNumber": "25",
+      "TrackPosition": 25,
+      "DurationMs": 281000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "bb78e560-b527-4b56-a967-78135e30c925",
+    "OldIds": [],
+    "Title": "Talisman",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "Sweden"
+    ],
+    "Label": [
+     "Empire Records"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "1993-01-01",
+    "TrackCount": 17,
+    "Tracks": [
+     {
+      "Id": "811e1741-1243-30a1-8d22-28bf3106cfce",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "72181f6b-badd-4aae-babb-394973e5d106",
+      "OldRecordingIds": [
+       "4c82d86f-8588-4bc8-bcc9-7b640d650af6",
+       "397770d9-b100-4900-b844-bfd14d79bec0",
+       "89e43c83-1881-49d6-acd9-eefc74244005"
+      ],
+      "TrackName": "Break Your Chains",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 213160,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "4265f979-2103-3c95-a110-be77e4eaab7e",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "89fe54bd-13d0-4156-be84-5ca1acc2a72e",
+      "OldRecordingIds": [
+       "d66e8f77-9266-47a8-8071-1a6fb220b418",
+       "2edea771-0ba7-4a12-b482-53bb2e0d2c8d",
+       "4132f271-8efa-4f35-8968-ae3c05e5d223"
+      ],
+      "TrackName": "Standin' On Fire",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 253973,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "c36092d3-d244-335c-8a07-6fbfa5f75f61",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "7e84905f-9c50-4ea2-9086-64bf1137ab3a",
+      "OldRecordingIds": [
+       "74914757-7d25-46a6-9a44-7df320b7e252",
+       "06b5575d-1dfc-40f7-8f9f-0ec86bc45dc8",
+       "0d71af51-34d7-411d-b589-c236a1f681e1"
+      ],
+      "TrackName": "I'll Be Waiting",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 177960,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "479c794f-ad9a-32b0-9747-d515b0d702e3",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "346acc9e-4518-4e7c-b602-feeeb1e72ccd",
+      "OldRecordingIds": [
+       "2be3e219-6e54-45d7-ab7a-1d7fe0a1b5f1",
+       "13466c67-bc8d-4d9d-b269-ff71e3a79dcc",
+       "9a81917f-d976-456c-a086-2782ecda790b"
+      ],
+      "TrackName": "Dangerous",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 227466,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "fd42fdf4-76e3-3b42-9a2e-3e82666db851",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "15b38048-612c-4d3f-9046-74d9d3311807",
+      "OldRecordingIds": [
+       "59302ef5-96d2-4e26-bea6-270a2cd1a917",
+       "6cc29152-2bf8-43fc-9191-d0bb9b4b76d4",
+       "49b31c46-19ff-402a-9431-aeff569006c1"
+      ],
+      "TrackName": "Just Between Us",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 227973,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "34fbc2b0-9a78-3c08-bc9c-87d026fb666a",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "a6f9aed9-4311-4554-b53d-51a6151d9c0d",
+      "OldRecordingIds": [
+       "1d43b284-1e03-4454-b6e0-acca95d8ac9c",
+       "4c718e43-9977-4d24-b991-0044e9ee3bc2",
+       "0677e443-3039-4b40-ab1f-50b1158d6731"
+      ],
+      "TrackName": "System Of Power",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 284933,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "75b7ad7e-14fe-380b-a8ef-97ce38f8236b",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "4673381e-7a28-4fb5-802e-1bad18dc87bb",
+      "OldRecordingIds": [
+       "f3ca825e-cb22-43f4-b385-804cfd7a7120",
+       "68b0f083-14e9-424d-bcc6-a046ca6a727a",
+       "32c09248-3c49-47b7-91ce-845036fca6dd"
+      ],
+      "TrackName": "Queen",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 195960,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "a96986e9-45a6-325e-985f-68970d8cc057",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "4208b23b-8712-4b9c-a868-06829f36bc22",
+      "OldRecordingIds": [
+       "ac0aa4fc-40ee-474f-ac30-02822e7193a2",
+       "b445f638-a121-4c99-a9ca-729b66f43f3c",
+       "5d5fd7d5-71c7-430e-b553-c71b684ffa4f"
+      ],
+      "TrackName": "Lightning Strikes",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 197506,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "e99ee98c-14fd-3be2-bd11-bd27742e1188",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "8a5ab4e4-fda3-4db0-8473-94e3baba2045",
+      "OldRecordingIds": [
+       "b29715d1-2deb-4f7f-8292-9f0620b2f4da",
+       "3f284d29-b5c0-4bab-a0c1-d3adc212a4c0",
+       "302b5237-70bb-43f0-a791-b011c7f37d70"
+      ],
+      "TrackName": "Day By Day",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": 250466,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "548d349b-fd30-3628-a97a-f9a152c52093",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "1fcc7ba4-51e8-429e-b6ec-367a4dceb628",
+      "OldRecordingIds": [
+       "97469da9-92a7-4562-bdde-de15fef5815b",
+       "fe4138a0-d280-4871-90c2-b72707dac716",
+       "31d8dc48-696b-4b2f-8f87-361ea9204074"
+      ],
+      "TrackName": "Women, Whiskey & Songs",
+      "TrackNumber": "10",
+      "TrackPosition": 10,
+      "DurationMs": 185466,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "b1c4bcbe-ab97-3c19-b576-f054a7d9eb27",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "580838f1-96cc-48b7-bb7b-63e36c0938d1",
+      "OldRecordingIds": [
+       "d0046626-aaaa-4496-a51e-f49516b8433f",
+       "d8e97b28-f3da-4d87-8a0d-e44ec731510e",
+       "a217c794-2b4f-4ff1-b1d8-3ed86f70df5b"
+      ],
+      "TrackName": "Great Sandwich",
+      "TrackNumber": "11",
+      "TrackPosition": 11,
+      "DurationMs": 160933,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "c9dd3fd7-1486-34a0-831e-3fa6136dce5f",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "5c658999-655c-4ed8-a862-d7f28cc45d75",
+      "OldRecordingIds": [
+       "0a9bee90-49e9-4aaf-b707-119b8ef86ec3"
+      ],
+      "TrackName": "Just Between Us [Live]",
+      "TrackNumber": "12",
+      "TrackPosition": 12,
+      "DurationMs": 247866,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "45ae82fb-b193-31cd-abc2-c7302691f411",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "7c8e19d8-0f4a-4e49-941e-d1332733a2a1",
+      "OldRecordingIds": [
+       "6e932b0e-7a42-44e0-a3a4-1a184534f6be"
+      ],
+      "TrackName": "Eternal Flame [Live]",
+      "TrackNumber": "13",
+      "TrackPosition": 13,
+      "DurationMs": 192893,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "b3ba74ba-3a97-36de-9c55-45492feb6b8c",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "aa7d84b0-38b7-4b93-b7cf-3457711a094c",
+      "OldRecordingIds": [
+       "bd934cd2-a32a-443a-8400-49f1063c04fd"
+      ],
+      "TrackName": "Scream Of Anger [Live]",
+      "TrackNumber": "14",
+      "TrackPosition": 14,
+      "DurationMs": 269573,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "751fa1a1-5fa2-3e17-94c4-de25f2925aee",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "e263fbc6-36d2-4ddc-ad7f-79b3226916ce",
+      "OldRecordingIds": [
+       "c8beb4a4-2453-4acb-9b3b-f0d7c11c1b42"
+      ],
+      "TrackName": "NJBBWD [Live]",
+      "TrackNumber": "15",
+      "TrackPosition": 15,
+      "DurationMs": 206293,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0fde65e2-a050-35e8-ad86-33a82915ece4",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "2d4b2cac-52ce-423d-a71c-de58c413bd7e",
+      "OldRecordingIds": [
+       "4aea281d-c4a1-4e10-9b4a-c5f6c6539742"
+      ],
+      "TrackName": "Let Me Love You [Live]",
+      "TrackNumber": "16",
+      "TrackPosition": 16,
+      "DurationMs": 194906,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "30bdb3f6-a594-3441-bc52-e65a630f69e4",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "68d98300-1632-4e9a-b93c-5aab37dfe3f3",
+      "OldRecordingIds": [
+       "40619e5c-4ce4-4ac9-a0c2-b9d07f42dd14"
+      ],
+      "TrackName": "Ice Cream Man [Live]",
+      "TrackNumber": "17",
+      "TrackPosition": 17,
+      "DurationMs": 281826,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "88f55ff1-274b-4e5f-9336-1798c9d757e9",
+    "OldIds": [],
+    "Title": "Talisman",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "Sweden"
+    ],
+    "Label": [
+     "Sun Hill Production"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2012-01-01",
+    "TrackCount": 20,
+    "Tracks": [
+     {
+      "Id": "70cbebed-52d7-49f5-a8a0-3530f660339e",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "e1716550-d19f-468d-b061-f1062318facd",
+      "OldRecordingIds": [],
+      "TrackName": "Break Your Chains",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "8486d1b4-a3e3-46c3-b5a3-f22424d08ea5",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "7b1fcab5-1d9f-4182-aa2a-fc7b713876d9",
+      "OldRecordingIds": [],
+      "TrackName": "Standin´ On Fire",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "e9630ecd-b62a-4cbb-9c09-fb5d3abd2502",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "91a49b51-6a08-4705-8fae-b94cccee71b5",
+      "OldRecordingIds": [],
+      "TrackName": "I'll Be Waiting",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "68b2ae85-c246-40ec-88c6-461b717f9e98",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "94acfe9e-a889-46fc-92b2-f023c34d3855",
+      "OldRecordingIds": [],
+      "TrackName": "Dangerous",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f23a4fcc-2402-4570-a919-010395d0c90d",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "3fdd1d40-2ee7-40d7-9f23-a8b330aa3565",
+      "OldRecordingIds": [],
+      "TrackName": "Just Between Us",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "928ee777-ce79-4eba-8997-9aa29dd49fd5",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "9cbf5dcb-634d-4939-97a2-66b6bd627710",
+      "OldRecordingIds": [],
+      "TrackName": "System Of Power",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "4138ae1e-6641-495d-868a-81dd74c95fdd",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "8e4178d6-7a18-4ffc-a732-fc783a73225a",
+      "OldRecordingIds": [],
+      "TrackName": "Queen",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5f66b017-318d-4832-9bf2-527a4ff61224",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "6bc0fd6a-ed46-4372-8b12-1d4d60dcffbf",
+      "OldRecordingIds": [],
+      "TrackName": "Lightning Strikes",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5723c952-f76e-453d-9d0f-79bc98062b2f",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "84d9b309-d3d7-4847-a6c0-55b8bc10985a",
+      "OldRecordingIds": [],
+      "TrackName": "Day By Day",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "e1f0e8c4-9ee8-45c9-a976-e9fe3245cd26",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "9de7729f-0866-4937-84ae-223c4ffb9485",
+      "OldRecordingIds": [],
+      "TrackName": "Women, Whiskey & Song",
+      "TrackNumber": "10",
+      "TrackPosition": 10,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "e1df9897-b930-4c6b-b82e-40cf22babae3",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "397b6af1-1caa-408a-b7a4-efd1126cac0a",
+      "OldRecordingIds": [],
+      "TrackName": "Great Sandwich (instrumental)",
+      "TrackNumber": "11",
+      "TrackPosition": 11,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "70e9b8d8-78c9-41fe-bdf4-5c138e1c6501",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "79287a70-956f-4564-acdb-edb89e9d75ec",
+      "OldRecordingIds": [],
+      "TrackName": "Mj Playing Solo In Studio. (Bonus)",
+      "TrackNumber": "12",
+      "TrackPosition": 12,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "32ebaa1a-fdeb-4eaf-884f-6e36c610243e",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "c420ee77-8d2a-4473-8d0a-701e22f0236a",
+      "OldRecordingIds": [],
+      "TrackName": "Just Between Us [Live 1990] Kopparberg, Sweden. (Bonus)",
+      "TrackNumber": "13",
+      "TrackPosition": 13,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "1fe674ca-b2f1-4fde-b38a-00fb45c47d07",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "7742cdbe-5259-4892-8836-c5244b5d3622",
+      "OldRecordingIds": [],
+      "TrackName": "Eternal Flame [Live 1990] Kopparberg, Sweden. (Bonus)",
+      "TrackNumber": "14",
+      "TrackPosition": 14,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "1ab631a6-78ab-496b-a7f0-33c62a8a379f",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "c0608225-4477-4f77-9d39-2b18f1563217",
+      "OldRecordingIds": [],
+      "TrackName": "I'll Be Waiting [Live 1990] Kopparberg, Sweden. (Bonus)",
+      "TrackNumber": "15",
+      "TrackPosition": 15,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "37fa785f-7a40-4dd8-94cb-d657e456ec69",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "39e7544e-9dce-4f17-bd1e-42db7ef4a602",
+      "OldRecordingIds": [],
+      "TrackName": "Scream Of Anger [Live 1990] Karlskoga, Sweden. (Bonus)",
+      "TrackNumber": "16",
+      "TrackPosition": 16,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0b89d776-5862-43a0-be0a-ef6c42cb7cda",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "c5d2024a-91c1-4262-994c-d8a422035f44",
+      "OldRecordingIds": [],
+      "TrackName": "Njbbwd [Live 1990] Karlskoga, Sweden. (Bonus)",
+      "TrackNumber": "17",
+      "TrackPosition": 17,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "664968e2-07cc-4a1b-acc8-23ba441d6746",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "9ff86007-7761-448a-b4aa-e1d662f52cd0",
+      "OldRecordingIds": [],
+      "TrackName": "Standin' On Fire [Live 1990] Karlskoga, Sweden. (Bonus)",
+      "TrackNumber": "18",
+      "TrackPosition": 18,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "6f5ceb75-bc3e-41a7-b6ba-278b6df61547",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "e29fa816-b5d8-4d7b-9db5-a7e0a96d167d",
+      "OldRecordingIds": [],
+      "TrackName": "Let Me Love You [Live 1990] Karlskoga, Sweden. (Bonus)",
+      "TrackNumber": "19",
+      "TrackPosition": 19,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "d14295d2-a4de-422b-894b-3b03334f9a3f",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "1cb46196-95d2-48c9-b3f9-4a086a118e7f",
+      "OldRecordingIds": [],
+      "TrackName": "Ice Cream Man [Live 1990] Stockholm, Blues Brothers, Sweden. (Bonus)",
+      "TrackNumber": "20",
+      "TrackPosition": 20,
+      "DurationMs": null,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "b1a0a458-c829-46f7-a296-d8857c68ddab",
+    "OldIds": [],
+    "Title": "Talisman",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "Sweden"
+    ],
+    "Label": [
+     "Sun Hill Production"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "12\" Vinyl"
+     }
+    ],
+    "ReleaseDate": "2015-01-01",
+    "TrackCount": 12,
+    "Tracks": [
+     {
+      "Id": "ec907b36-2e95-4ee4-9c44-bb1c1fc11890",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "72181f6b-badd-4aae-babb-394973e5d106",
+      "OldRecordingIds": [
+       "4c82d86f-8588-4bc8-bcc9-7b640d650af6",
+       "397770d9-b100-4900-b844-bfd14d79bec0",
+       "89e43c83-1881-49d6-acd9-eefc74244005"
+      ],
+      "TrackName": "Break Your Chain",
+      "TrackNumber": "A1",
+      "TrackPosition": 1,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "87621eee-0aa8-4890-a8ed-b958a0793fbe",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "89fe54bd-13d0-4156-be84-5ca1acc2a72e",
+      "OldRecordingIds": [
+       "d66e8f77-9266-47a8-8071-1a6fb220b418",
+       "2edea771-0ba7-4a12-b482-53bb2e0d2c8d",
+       "4132f271-8efa-4f35-8968-ae3c05e5d223"
+      ],
+      "TrackName": "Standin' on Fire",
+      "TrackNumber": "A2",
+      "TrackPosition": 2,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "12919738-a695-4d93-8cb2-23b70e18f3c7",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "7e84905f-9c50-4ea2-9086-64bf1137ab3a",
+      "OldRecordingIds": [
+       "74914757-7d25-46a6-9a44-7df320b7e252",
+       "06b5575d-1dfc-40f7-8f9f-0ec86bc45dc8",
+       "0d71af51-34d7-411d-b589-c236a1f681e1"
+      ],
+      "TrackName": "I'll Be Waiting",
+      "TrackNumber": "A3",
+      "TrackPosition": 3,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "336994df-3ec8-4618-a447-e9a76dd70876",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "346acc9e-4518-4e7c-b602-feeeb1e72ccd",
+      "OldRecordingIds": [
+       "2be3e219-6e54-45d7-ab7a-1d7fe0a1b5f1",
+       "13466c67-bc8d-4d9d-b269-ff71e3a79dcc",
+       "9a81917f-d976-456c-a086-2782ecda790b"
+      ],
+      "TrackName": "Dangerous",
+      "TrackNumber": "A4",
+      "TrackPosition": 4,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f06f51da-9b6b-472e-8c88-1adb343227a3",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "15b38048-612c-4d3f-9046-74d9d3311807",
+      "OldRecordingIds": [
+       "59302ef5-96d2-4e26-bea6-270a2cd1a917",
+       "6cc29152-2bf8-43fc-9191-d0bb9b4b76d4",
+       "49b31c46-19ff-402a-9431-aeff569006c1"
+      ],
+      "TrackName": "Just Between Us",
+      "TrackNumber": "A5",
+      "TrackPosition": 5,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "e495c414-7549-4897-bc02-109e7d30af2f",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "a6f9aed9-4311-4554-b53d-51a6151d9c0d",
+      "OldRecordingIds": [
+       "1d43b284-1e03-4454-b6e0-acca95d8ac9c",
+       "4c718e43-9977-4d24-b991-0044e9ee3bc2",
+       "0677e443-3039-4b40-ab1f-50b1158d6731"
+      ],
+      "TrackName": "System of Power",
+      "TrackNumber": "B1",
+      "TrackPosition": 6,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "7086ea29-9608-4110-aea1-a1891fb7b6fb",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "4673381e-7a28-4fb5-802e-1bad18dc87bb",
+      "OldRecordingIds": [
+       "f3ca825e-cb22-43f4-b385-804cfd7a7120",
+       "68b0f083-14e9-424d-bcc6-a046ca6a727a",
+       "32c09248-3c49-47b7-91ce-845036fca6dd"
+      ],
+      "TrackName": "Queen",
+      "TrackNumber": "B2",
+      "TrackPosition": 7,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "30b6bf7f-0e50-4509-90bf-b4e7e556f4f8",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "4208b23b-8712-4b9c-a868-06829f36bc22",
+      "OldRecordingIds": [
+       "ac0aa4fc-40ee-474f-ac30-02822e7193a2",
+       "b445f638-a121-4c99-a9ca-729b66f43f3c",
+       "5d5fd7d5-71c7-430e-b553-c71b684ffa4f"
+      ],
+      "TrackName": "Lightning Strikes",
+      "TrackNumber": "B3",
+      "TrackPosition": 8,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "ff2ebbbd-17dd-4c3c-81b5-7e4bb0d07f6d",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "8a5ab4e4-fda3-4db0-8473-94e3baba2045",
+      "OldRecordingIds": [
+       "b29715d1-2deb-4f7f-8292-9f0620b2f4da",
+       "3f284d29-b5c0-4bab-a0c1-d3adc212a4c0",
+       "302b5237-70bb-43f0-a791-b011c7f37d70"
+      ],
+      "TrackName": "Day by Day",
+      "TrackNumber": "B4",
+      "TrackPosition": 9,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "ecf26e95-8e4b-4319-b7b2-56be60ea068b",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "1fcc7ba4-51e8-429e-b6ec-367a4dceb628",
+      "OldRecordingIds": [
+       "97469da9-92a7-4562-bdde-de15fef5815b",
+       "fe4138a0-d280-4871-90c2-b72707dac716",
+       "31d8dc48-696b-4b2f-8f87-361ea9204074"
+      ],
+      "TrackName": "Women, Whiskey & Song",
+      "TrackNumber": "B5",
+      "TrackPosition": 10,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "c81fe262-5413-4331-b78f-dc5078ff70a3",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "580838f1-96cc-48b7-bb7b-63e36c0938d1",
+      "OldRecordingIds": [
+       "d0046626-aaaa-4496-a51e-f49516b8433f",
+       "d8e97b28-f3da-4d87-8a0d-e44ec731510e",
+       "a217c794-2b4f-4ff1-b1d8-3ed86f70df5b"
+      ],
+      "TrackName": "Great Sandwich",
+      "TrackNumber": "B6",
+      "TrackPosition": 11,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5acf31de-5dfc-4117-a35a-3ccaa2ad5347",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "fa3ed759-c331-438b-b3df-b0fdbdaef849",
+      "OldRecordingIds": [],
+      "TrackName": "MJ Playing Solo in Studio",
+      "TrackNumber": "B7",
+      "TrackPosition": 12,
+      "DurationMs": null,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "aee95525-74ab-4c07-a048-c74c62465e76",
+    "OldIds": [],
+    "Title": "Talisman",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "Japan"
+    ],
+    "Label": [
+     "Master Volume Project",
+     "Zero Corporation"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "1993-07-28",
+    "TrackCount": 17,
+    "Tracks": [
+     {
+      "Id": "ae488ea3-49ad-4f8b-a3b4-486481a68049",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "72181f6b-badd-4aae-babb-394973e5d106",
+      "OldRecordingIds": [
+       "4c82d86f-8588-4bc8-bcc9-7b640d650af6",
+       "397770d9-b100-4900-b844-bfd14d79bec0",
+       "89e43c83-1881-49d6-acd9-eefc74244005"
+      ],
+      "TrackName": "Break Your Chains",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 213000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "83b49874-4b59-4b99-a322-0ace018170d3",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "89fe54bd-13d0-4156-be84-5ca1acc2a72e",
+      "OldRecordingIds": [
+       "d66e8f77-9266-47a8-8071-1a6fb220b418",
+       "2edea771-0ba7-4a12-b482-53bb2e0d2c8d",
+       "4132f271-8efa-4f35-8968-ae3c05e5d223"
+      ],
+      "TrackName": "Standin' On Fire",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 253000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f3ae6b70-60f9-4dd9-80b4-ba27218bcbdd",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "7e84905f-9c50-4ea2-9086-64bf1137ab3a",
+      "OldRecordingIds": [
+       "74914757-7d25-46a6-9a44-7df320b7e252",
+       "06b5575d-1dfc-40f7-8f9f-0ec86bc45dc8",
+       "0d71af51-34d7-411d-b589-c236a1f681e1"
+      ],
+      "TrackName": "I'll Be Waiting",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 178000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "acdd004b-f358-4fae-8594-834c122c7771",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "346acc9e-4518-4e7c-b602-feeeb1e72ccd",
+      "OldRecordingIds": [
+       "2be3e219-6e54-45d7-ab7a-1d7fe0a1b5f1",
+       "13466c67-bc8d-4d9d-b269-ff71e3a79dcc",
+       "9a81917f-d976-456c-a086-2782ecda790b"
+      ],
+      "TrackName": "Dangerous",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": 227000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "58ce1c3e-011a-4b28-91eb-5e67da807a2c",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "15b38048-612c-4d3f-9046-74d9d3311807",
+      "OldRecordingIds": [
+       "59302ef5-96d2-4e26-bea6-270a2cd1a917",
+       "6cc29152-2bf8-43fc-9191-d0bb9b4b76d4",
+       "49b31c46-19ff-402a-9431-aeff569006c1"
+      ],
+      "TrackName": "Just Between Us",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": 227000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "51c1dc93-9ad4-4538-9a95-2a71063275c6",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "a6f9aed9-4311-4554-b53d-51a6151d9c0d",
+      "OldRecordingIds": [
+       "1d43b284-1e03-4454-b6e0-acca95d8ac9c",
+       "4c718e43-9977-4d24-b991-0044e9ee3bc2",
+       "0677e443-3039-4b40-ab1f-50b1158d6731"
+      ],
+      "TrackName": "System Of Power",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": 284000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "51bd954d-64fa-42ff-960e-76b1a272fe3a",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "4673381e-7a28-4fb5-802e-1bad18dc87bb",
+      "OldRecordingIds": [
+       "f3ca825e-cb22-43f4-b385-804cfd7a7120",
+       "68b0f083-14e9-424d-bcc6-a046ca6a727a",
+       "32c09248-3c49-47b7-91ce-845036fca6dd"
+      ],
+      "TrackName": "Queen",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": 195000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "83e199fb-ee05-40f1-9420-604e412d8472",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "4208b23b-8712-4b9c-a868-06829f36bc22",
+      "OldRecordingIds": [
+       "ac0aa4fc-40ee-474f-ac30-02822e7193a2",
+       "b445f638-a121-4c99-a9ca-729b66f43f3c",
+       "5d5fd7d5-71c7-430e-b553-c71b684ffa4f"
+      ],
+      "TrackName": "Lightning Strikes",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": 197000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "e6556e6e-f844-43d9-b70d-d968133edab6",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "8a5ab4e4-fda3-4db0-8473-94e3baba2045",
+      "OldRecordingIds": [
+       "b29715d1-2deb-4f7f-8292-9f0620b2f4da",
+       "3f284d29-b5c0-4bab-a0c1-d3adc212a4c0",
+       "302b5237-70bb-43f0-a791-b011c7f37d70"
+      ],
+      "TrackName": "Day By Day",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": 250000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0dddaa5d-3672-4ff9-a70d-87ef398e9a87",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "1fcc7ba4-51e8-429e-b6ec-367a4dceb628",
+      "OldRecordingIds": [
+       "97469da9-92a7-4562-bdde-de15fef5815b",
+       "fe4138a0-d280-4871-90c2-b72707dac716",
+       "31d8dc48-696b-4b2f-8f87-361ea9204074"
+      ],
+      "TrackName": "Women, Whiskey & Songs",
+      "TrackNumber": "10",
+      "TrackPosition": 10,
+      "DurationMs": 185000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "90085b9b-1baf-42c3-88c8-0a17acc3951b",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "580838f1-96cc-48b7-bb7b-63e36c0938d1",
+      "OldRecordingIds": [
+       "d0046626-aaaa-4496-a51e-f49516b8433f",
+       "d8e97b28-f3da-4d87-8a0d-e44ec731510e",
+       "a217c794-2b4f-4ff1-b1d8-3ed86f70df5b"
+      ],
+      "TrackName": "Great Sandwich",
+      "TrackNumber": "11",
+      "TrackPosition": 11,
+      "DurationMs": 160000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "df438efc-69d6-4e4b-8327-cc7af911227e",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "686d5688-ea95-450a-bbfe-64dc46b39705",
+      "OldRecordingIds": [],
+      "TrackName": "Just Between Us (live)",
+      "TrackNumber": "12",
+      "TrackPosition": 12,
+      "DurationMs": 248000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "b4021822-946a-47e0-a4bb-69e2ff5c8aab",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "d3751ac6-8ef8-4a08-97ff-b9d91a7b33c7",
+      "OldRecordingIds": [],
+      "TrackName": "Eternal Flame (live)",
+      "TrackNumber": "13",
+      "TrackPosition": 13,
+      "DurationMs": 192000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5d4300be-ad87-421e-9409-b05b1d947ab0",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "b43c5616-886b-4737-9c26-f5e82e02650a",
+      "OldRecordingIds": [],
+      "TrackName": "Scream Of Anger (live)",
+      "TrackNumber": "14",
+      "TrackPosition": 14,
+      "DurationMs": 269000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "559c82ad-ed51-4e2f-a166-e6f53fe2f8a0",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "3e7b1254-b142-4682-8996-b8cb665ae20a",
+      "OldRecordingIds": [],
+      "TrackName": "NJBBWD (live)",
+      "TrackNumber": "15",
+      "TrackPosition": 15,
+      "DurationMs": 206000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "07591d4d-adae-41e4-ba4f-5c74483889fd",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "d99ab667-3779-4199-af09-285a1634e8fa",
+      "OldRecordingIds": [],
+      "TrackName": "Let Me Love You (live)",
+      "TrackNumber": "16",
+      "TrackPosition": 16,
+      "DurationMs": 195000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "6ce7d570-dca8-4d50-90fd-6c3f19224c41",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "46aa3c92-a51d-4fd5-88ff-a30573267f30",
+      "OldRecordingIds": [],
+      "TrackName": "Ice Cream Man (live)",
+      "TrackNumber": "17",
+      "TrackPosition": 17,
+      "DurationMs": 282000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "38226e33-263b-4b71-a442-44ca4ef0a9b4",
+    "OldIds": [],
+    "Title": "Talisman",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "Brazil"
+    ],
+    "Label": [
+     "Front Line Rock"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2002-01-01",
+    "TrackCount": 17,
+    "Tracks": [
+     {
+      "Id": "f7b0d227-af65-41e7-9577-607dc80dd749",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "46ac1f0d-bcfd-4b31-a1b2-60ab9d0f2e81",
+      "OldRecordingIds": [],
+      "TrackName": "Break Your Chain",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "e0efd2ca-cefa-468c-a7fc-9e4c9dada49a",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "4f0a2dbb-bb4d-4b86-a59c-b95e5ad744db",
+      "OldRecordingIds": [],
+      "TrackName": "Standin' on Fire",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "56741489-7362-43ab-977e-9d9202d7fe51",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "38758469-6e78-40ce-93eb-3c8e0a3445c8",
+      "OldRecordingIds": [],
+      "TrackName": "I'll Be Waiting",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "536c3629-d7b9-4b1b-97e5-2f46bd097003",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "d0cd068c-b2f3-483c-b74e-a657ac6750ba",
+      "OldRecordingIds": [],
+      "TrackName": "Dangerous",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "059610e9-55bf-440e-bc40-6c3a5c0fc52b",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "d8c3c97e-0207-4d67-9b7c-8cc0b1fecd12",
+      "OldRecordingIds": [],
+      "TrackName": "Just Between Us",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "8a17e223-4d4e-49c5-a28f-32ff3df2f35b",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "ecce2c52-c758-4abe-91db-5c17185b8955",
+      "OldRecordingIds": [],
+      "TrackName": "System of Power",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "cf5d4481-a7c1-4c5b-9aa6-fa3ee331e30d",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "8526030d-c522-40b0-be7d-8a9f8a2bf61c",
+      "OldRecordingIds": [],
+      "TrackName": "Queen",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "84028acf-cdf5-4f2a-8336-4141d997aeea",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "025f251f-cf9b-4e6b-bf7f-ac4a1e5c5d95",
+      "OldRecordingIds": [],
+      "TrackName": "Lightning Strikes",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "05dfe7e2-156c-4d80-965b-cc346189ff51",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "a403c3ee-e4f5-4985-9212-4621b463dc03",
+      "OldRecordingIds": [],
+      "TrackName": "Day by Day",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "31ad693b-bbd9-4403-9144-d734ea3e5bb3",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "8bcf0fb1-5beb-487e-aeff-1ad5c5c6519d",
+      "OldRecordingIds": [],
+      "TrackName": "Women, Whiskey & Song",
+      "TrackNumber": "10",
+      "TrackPosition": 10,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "84ca6e99-b18c-4463-9737-c71d51125a6a",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "52cdab91-654d-498d-8406-843c2cc6f975",
+      "OldRecordingIds": [],
+      "TrackName": "Great Sandwich",
+      "TrackNumber": "11",
+      "TrackPosition": 11,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5516c935-a44e-4a90-87a9-0ea2d5557726",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "e1df44f8-95db-4773-93ee-4424fd971b6d",
+      "OldRecordingIds": [],
+      "TrackName": "Day by Day",
+      "TrackNumber": "12",
+      "TrackPosition": 12,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "7f349c83-a379-4eb9-8030-170545d8dfcd",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "bd2f3b02-319c-475f-b6e2-1c7ca5cbacb1",
+      "OldRecordingIds": [],
+      "TrackName": "Lightning Strikes (demo)",
+      "TrackNumber": "13",
+      "TrackPosition": 13,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f07d4b14-e40a-4b97-bfd1-d1da29556de1",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "8f304863-3be1-4921-97d7-fe19ef3bcf6f",
+      "OldRecordingIds": [],
+      "TrackName": "Break Your Chains (demo)",
+      "TrackNumber": "14",
+      "TrackPosition": 14,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "72ee8424-798a-48ba-8fc0-9f616b94536c",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "19ea4827-3b54-4882-9d9d-2443c5dd0d2c",
+      "OldRecordingIds": [],
+      "TrackName": "Under Fire (demo)",
+      "TrackNumber": "15",
+      "TrackPosition": 15,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "2624e53a-7fdf-4756-8832-79def6c5b717",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "00229d04-cea3-4743-a3b7-efa152274cd1",
+      "OldRecordingIds": [],
+      "TrackName": "Open Youe Eyes (demo)",
+      "TrackNumber": "16",
+      "TrackPosition": 16,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0bc383d7-1d78-4c30-8f42-3a57d46c43e8",
+      "OldIds": [],
+      "ArtistId": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+      "RecordingId": "eada45e1-ca64-41e9-8e29-accc6277ccd2",
+      "OldRecordingIds": [],
+      "TrackName": "Oceans (demo)",
+      "TrackNumber": "17",
+      "TrackPosition": 17,
+      "DurationMs": null,
+      "MediumNumber": 1
+     }
+    ]
+   }
+  ],
+  "overview": null,
+  "artists": [
+   {
+    "artistaliases": [],
+    "artistname": "Talisman",
+    "disambiguation": "Swedish melodic hard rock",
+    "genres": [
+     "Aor",
+     "Funk Rock",
+     "Hard Rock"
+    ],
+    "id": "b6d0f5b3-a6b3-454f-b161-9bffaeeebae2",
+    "images": [],
+    "links": [
+     {
+      "target": "http://talismanworld.com/",
+      "type": "talismanworld"
+     },
+     {
+      "target": "https://www.discogs.com/artist/933535",
+      "type": "discogs"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q1630060",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000385410",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.deezer.com/artist/99109",
+      "type": "deezer"
+     },
+     {
+      "target": "https://tidal.com/artist/28428990",
+      "type": "tidal"
+     },
+     {
+      "target": "https://tidal.com/artist/3588477",
+      "type": "tidal"
+     },
+     {
+      "target": "https://open.spotify.com/artist/4RqlUMU9O5BNUhsRaukbRZ",
+      "type": "spotify"
+     },
+     {
+      "target": "https://music.apple.com/gb/artist/1455508124",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.setlist.fm/setlists/talisman-43d68bff.html",
+      "type": "setlist"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "Talisman",
+    "status": "ended",
+    "type": "Group"
+   }
+  ],
+  "releasestatuses": [
+   "Official"
+  ]
+ },
+ {
+  "id": "4f65bae9-732e-3075-adc8-b1299fc84cd0",
+  "oldids": [],
+  "disambiguation": "",
+  "title": "Talismanic Dirt Folk",
+  "aliases": [],
+  "type": "Album",
+  "secondarytypes": [],
+  "releasedate": "0001-01-01",
+  "artistid": "b544b2a8-f9f8-45fe-a231-7288cd53ec85",
+  "rating": {
+   "Count": 0,
+   "Value": null
+  },
+  "links": [],
+  "genres": [],
+  "images": [],
+  "Releases": [
+   {
+    "Id": "acdc1ed2-bc3e-425e-8b62-a52df410004c",
+    "OldIds": [],
+    "Title": "Talismanic Dirt Folk",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [],
+    "Label": [],
+    "Media": [],
+    "ReleaseDate": null,
+    "TrackCount": 11,
+    "Tracks": [
+     {
+      "Id": "d291a0b6-8345-3045-b1d7-d924d552c62f",
+      "OldIds": [],
+      "ArtistId": "b544b2a8-f9f8-45fe-a231-7288cd53ec85",
+      "RecordingId": "ac654a6e-0450-427a-8839-fd662ca9add4",
+      "OldRecordingIds": [],
+      "TrackName": "Love Like You Never Burned",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "27fbc0f0-c7c5-34bb-8646-2bf0579881ed",
+      "OldIds": [],
+      "ArtistId": "b544b2a8-f9f8-45fe-a231-7288cd53ec85",
+      "RecordingId": "ac2eef96-03f2-4c08-b133-d27d6018436d",
+      "OldRecordingIds": [],
+      "TrackName": "Caw Lady Coo",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "2c02c2de-49ba-3be6-8034-fb7ee7557458",
+      "OldIds": [],
+      "ArtistId": "b544b2a8-f9f8-45fe-a231-7288cd53ec85",
+      "RecordingId": "ab832c07-66c1-4ed2-8054-b31a9b501e32",
+      "OldRecordingIds": [],
+      "TrackName": "Moon Cracked Open",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "4d836aba-c904-3a22-8e07-b999a2a2474d",
+      "OldIds": [],
+      "ArtistId": "b544b2a8-f9f8-45fe-a231-7288cd53ec85",
+      "RecordingId": "1a253455-0dcc-4257-bff4-7cf153c1c6ca",
+      "OldRecordingIds": [],
+      "TrackName": "Snap Shot Memories",
+      "TrackNumber": "4",
+      "TrackPosition": 4,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "4626efb1-7fa4-31db-bb96-9db2cd3323c5",
+      "OldIds": [],
+      "ArtistId": "b544b2a8-f9f8-45fe-a231-7288cd53ec85",
+      "RecordingId": "cdfd1514-8095-481a-8118-a519c93a62c0",
+      "OldRecordingIds": [],
+      "TrackName": "Texas Woman",
+      "TrackNumber": "5",
+      "TrackPosition": 5,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5749002e-28ff-3e59-b404-a28d566f8803",
+      "OldIds": [],
+      "ArtistId": "b544b2a8-f9f8-45fe-a231-7288cd53ec85",
+      "RecordingId": "6c79a7e8-708f-434e-ab57-ed8ec34a28f9",
+      "OldRecordingIds": [],
+      "TrackName": "Ghost Horse",
+      "TrackNumber": "6",
+      "TrackPosition": 6,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "487db422-2c59-3afa-88a1-bf2b004cd555",
+      "OldIds": [],
+      "ArtistId": "b544b2a8-f9f8-45fe-a231-7288cd53ec85",
+      "RecordingId": "dc4750c8-21d6-4056-b10d-cb5702deabc8",
+      "OldRecordingIds": [],
+      "TrackName": "Break the Door Down",
+      "TrackNumber": "7",
+      "TrackPosition": 7,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "a128e0ed-0cf4-3c4f-a19c-86c565cf8332",
+      "OldIds": [],
+      "ArtistId": "b544b2a8-f9f8-45fe-a231-7288cd53ec85",
+      "RecordingId": "11ce541f-28cf-4050-9c4b-a5326386b55c",
+      "OldRecordingIds": [],
+      "TrackName": "Beatrice",
+      "TrackNumber": "8",
+      "TrackPosition": 8,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "c7603bf1-5d8d-3453-861b-df2df3b9ce24",
+      "OldIds": [],
+      "ArtistId": "b544b2a8-f9f8-45fe-a231-7288cd53ec85",
+      "RecordingId": "0321aac0-12a9-4bed-965c-c5da02672ed7",
+      "OldRecordingIds": [],
+      "TrackName": "Sara Lane",
+      "TrackNumber": "9",
+      "TrackPosition": 9,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "852a01d4-66ea-355f-9cd3-004ea5f5a39f",
+      "OldIds": [],
+      "ArtistId": "b544b2a8-f9f8-45fe-a231-7288cd53ec85",
+      "RecordingId": "44737c73-521d-4404-bf13-21dc25a64caf",
+      "OldRecordingIds": [],
+      "TrackName": "Sweet Mountain Man",
+      "TrackNumber": "10",
+      "TrackPosition": 10,
+      "DurationMs": null,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "9daa3962-9769-32ef-95de-978f0a7052e0",
+      "OldIds": [],
+      "ArtistId": "b544b2a8-f9f8-45fe-a231-7288cd53ec85",
+      "RecordingId": "b36762e6-9135-49cb-9740-4311fc323cb6",
+      "OldRecordingIds": [],
+      "TrackName": "On 9th",
+      "TrackNumber": "11",
+      "TrackPosition": 11,
+      "DurationMs": null,
+      "MediumNumber": 1
+     }
+    ]
+   }
+  ],
+  "overview": null,
+  "artists": [
+   {
+    "artistaliases": [],
+    "artistname": "Black Bird Stitches",
+    "disambiguation": "",
+    "genres": [],
+    "id": "b544b2a8-f9f8-45fe-a231-7288cd53ec85",
+    "images": [],
+    "links": [],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "Black Bird Stitches",
+    "status": "active",
+    "type": "Person"
+   }
+  ],
+  "releasestatuses": [
+   "Official"
+  ]
+ },
+ {
+  "id": "8d0f5758-0f66-373d-b1f6-f992eeea4088",
+  "oldids": [],
+  "disambiguation": "",
+  "title": "Talismaani",
+  "aliases": [],
+  "type": "EP",
+  "secondarytypes": [],
+  "releasedate": "2004-01-01",
+  "artistid": "4fa62d5a-89aa-4a5e-b383-b29396eb5c94",
+  "rating": {
+   "Count": 0,
+   "Value": null
+  },
+  "links": [],
+  "genres": [
+   "Black Metal",
+   "Rock"
+  ],
+  "images": [
+   {
+    "CoverType": "Cover",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/52632e11-492f-45ea-a45d-b065a3835822/31224034339-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/52632e11-492f-45ea-a45d-b065a3835822/31224034339-1200.jpg"
+   },
+   {
+    "CoverType": "Disc",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/52632e11-492f-45ea-a45d-b065a3835822/31224034339-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/52632e11-492f-45ea-a45d-b065a3835822/31224034339-1200.jpg"
+   }
+  ],
+  "Releases": [
+   {
+    "Id": "52632e11-492f-45ea-a45d-b065a3835822",
+    "OldIds": [],
+    "Title": "Talismaani",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "Finland"
+    ],
+    "Label": [
+     "Sonic Supernova"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "7\" Vinyl"
+     }
+    ],
+    "ReleaseDate": "2004-01-01",
+    "TrackCount": 3,
+    "Tracks": [
+     {
+      "Id": "45837222-3bed-3f4a-bf54-3e5e4ffea93e",
+      "OldIds": [],
+      "ArtistId": "4fa62d5a-89aa-4a5e-b383-b29396eb5c94",
+      "RecordingId": "49393ff7-b9be-48d2-a5fc-884e14aa3aa5",
+      "OldRecordingIds": [],
+      "TrackName": "Ars Laternarum",
+      "TrackNumber": "A1",
+      "TrackPosition": 1,
+      "DurationMs": 265000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "f63b4e03-3330-3553-abe2-75aa33210f56",
+      "OldIds": [],
+      "ArtistId": "4fa62d5a-89aa-4a5e-b383-b29396eb5c94",
+      "RecordingId": "9c90d5fd-c287-4394-b148-94390773cc57",
+      "OldRecordingIds": [],
+      "TrackName": "Drape of Shadows",
+      "TrackNumber": "A2",
+      "TrackPosition": 2,
+      "DurationMs": 150000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "1390805e-2f07-3cfe-a849-eb0fe1aed549",
+      "OldIds": [],
+      "ArtistId": "4fa62d5a-89aa-4a5e-b383-b29396eb5c94",
+      "RecordingId": "1e66ae80-5bea-490d-8b48-9b9df2935aec",
+      "OldRecordingIds": [],
+      "TrackName": "Talismaani",
+      "TrackNumber": "B",
+      "TrackPosition": 3,
+      "DurationMs": 458000,
+      "MediumNumber": 1
+     }
+    ]
+   },
+   {
+    "Id": "25db48cb-0773-4c3f-9a7d-943d69a5a4e7",
+    "OldIds": [],
+    "Title": "Talismaani",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [],
+    "Label": [
+     "Tanhu Records"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "Cassette"
+     }
+    ],
+    "ReleaseDate": "2004-01-01",
+    "TrackCount": 3,
+    "Tracks": [
+     {
+      "Id": "7f34967b-3889-437b-a81d-5122c27eaa52",
+      "OldIds": [],
+      "ArtistId": "4fa62d5a-89aa-4a5e-b383-b29396eb5c94",
+      "RecordingId": "795b23b9-0ea2-4e93-83e9-75394f601e65",
+      "OldRecordingIds": [],
+      "TrackName": "Ars Laternarum",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 264000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "0a621eb1-b084-4389-9d9e-2c378e8ed898",
+      "OldIds": [],
+      "ArtistId": "4fa62d5a-89aa-4a5e-b383-b29396eb5c94",
+      "RecordingId": "13841c30-1811-4854-a331-3af711548a72",
+      "OldRecordingIds": [],
+      "TrackName": "Drape of Shadows",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 150000,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "5273b502-9cee-41ed-89c5-5e11dd5fc058",
+      "OldIds": [],
+      "ArtistId": "4fa62d5a-89aa-4a5e-b383-b29396eb5c94",
+      "RecordingId": "3b809784-3c23-415d-ae99-7402c7f949be",
+      "OldRecordingIds": [],
+      "TrackName": "Talismaani",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 457000,
+      "MediumNumber": 1
+     }
+    ]
+   }
+  ],
+  "overview": null,
+  "artists": [
+   {
+    "artistaliases": [
+     "Shadowed"
+    ],
+    "artistname": "Horna",
+    "disambiguation": "Finnish black metal band, fka Shadowed",
+    "genres": [
+     "Black Metal"
+    ],
+    "id": "4fa62d5a-89aa-4a5e-b383-b29396eb5c94",
+    "images": [],
+    "links": [
+     {
+      "target": "https://www.metal-archives.com/bands/Horna/3231",
+      "type": "metal-archives"
+     },
+     {
+      "target": "http://horna666.com/",
+      "type": "horna666"
+     },
+     {
+      "target": "https://www.discogs.com/artist/264897",
+      "type": "discogs"
+     },
+     {
+      "target": "http://www.musik-sammler.de/artist/4721",
+      "type": "musik-sammler"
+     },
+     {
+      "target": "https://myspace.com/thetruehorna",
+      "type": "myspace"
+     },
+     {
+      "target": "https://www.facebook.com/pages/Horna-Official/194755433889352",
+      "type": "facebook"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q1628323",
+      "type": "wikidata"
+     },
+     {
+      "target": "https://www.last.fm/music/Horna",
+      "type": "last"
+     },
+     {
+      "target": "https://www.songkick.com/artists/390350",
+      "type": "songkick"
+     },
+     {
+      "target": "https://open.spotify.com/artist/69Sr8wyHst8byPxRXENs3D",
+      "type": "spotify"
+     },
+     {
+      "target": "https://www.deezer.com/artist/301334",
+      "type": "deezer"
+     },
+     {
+      "target": "https://horna666.bandcamp.com/",
+      "type": "bandcamp"
+     },
+     {
+      "target": "https://www.reverbnation.com/horna",
+      "type": "reverbnation"
+     },
+     {
+      "target": "https://tidal.com/artist/3642751",
+      "type": "tidal"
+     },
+     {
+      "target": "https://music.youtube.com/channel/UCqChXkyYAfE86x9Ly4GVXJQ",
+      "type": "youtube"
+     },
+     {
+      "target": "https://music.apple.com/fi/artist/309359377",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.spirit-of-metal.com/en/band/Horna",
+      "type": "spirit-of-metal"
+     },
+     {
+      "target": "https://soundcloud.com/horna-official",
+      "type": "soundcloud"
+     },
+     {
+      "target": "https://www.setlist.fm/setlists/horna-4bd6f726.html",
+      "type": "setlist"
+     },
+     {
+      "target": "https://genius.com/artists/Horna",
+      "type": "genius"
+     },
+     {
+      "target": "https://www.allmusic.com/artist/mn0000866390",
+      "type": "allmusic"
+     },
+     {
+      "target": "https://www.bandsintown.com/a/82509",
+      "type": "bandsintown"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/horna",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://itunes.apple.com/fi/artist/id309359377",
+      "type": "apple"
+     },
+     {
+      "target": "https://www.instagram.com/horna_band/",
+      "type": "instagram"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "Horna",
+    "status": "active",
+    "type": "Group"
+   }
+  ],
+  "releasestatuses": [
+   "Official"
+  ]
+ },
+ {
+  "id": "1bea21db-d48c-34e7-8bf8-77d9e67784ac",
+  "oldids": [],
+  "disambiguation": "",
+  "title": "Talisman: Live in Nagoya",
+  "aliases": [],
+  "type": "Album",
+  "secondarytypes": [
+   "Live"
+  ],
+  "releasedate": "2002-10-22",
+  "artistid": "684cdd49-4239-4936-aa22-6537c0cb7891",
+  "rating": {
+   "Count": 1,
+   "Value": 4.0
+  },
+  "links": [
+   {
+    "target": "https://en.wikipedia.org/wiki/Talisman:_Live_in_Nagoya",
+    "type": "wikipedia"
+   },
+   {
+    "target": "https://www.wikidata.org/wiki/Q3514513",
+    "type": "wikidata"
+   }
+  ],
+  "genres": [
+   "Free Jazz",
+   "Grindcore",
+   "Jazz",
+   "Rock",
+   "Avant-Garde Jazz"
+  ],
+  "images": [
+   {
+    "CoverType": "Cover",
+    "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/4cf0f452-9a34-41e6-a6f1-e93bbbc9b532/21667086276-1200.jpg",
+    "remoteUrl": "https://coverartarchive.org/release/4cf0f452-9a34-41e6-a6f1-e93bbbc9b532/21667086276-1200.jpg"
+   }
+  ],
+  "Releases": [
+   {
+    "Id": "4cf0f452-9a34-41e6-a6f1-e93bbbc9b532",
+    "OldIds": [],
+    "Title": "Talisman: Live in Nagoya",
+    "Status": "Official",
+    "Disambiguation": "",
+    "Country": [
+     "Japan"
+    ],
+    "Label": [
+     "Tzadik"
+    ],
+    "Media": [
+     {
+      "Position": 1,
+      "Name": "",
+      "Format": "CD"
+     }
+    ],
+    "ReleaseDate": "2002-10-22",
+    "TrackCount": 3,
+    "Tracks": [
+     {
+      "Id": "d84b33fb-cb66-30f5-a702-e3a41c6dc0ea",
+      "OldIds": [],
+      "ArtistId": "684cdd49-4239-4936-aa22-6537c0cb7891",
+      "RecordingId": "bec1e76c-21d7-430d-a943-fdc02b06530e",
+      "OldRecordingIds": [],
+      "TrackName": "Batrachophrenoboocosmomachia",
+      "TrackNumber": "1",
+      "TrackPosition": 1,
+      "DurationMs": 1915880,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "e21fba5e-9c43-3dbe-ab28-7140579c1f24",
+      "OldIds": [],
+      "ArtistId": "684cdd49-4239-4936-aa22-6537c0cb7891",
+      "RecordingId": "95885d0b-9a9b-4554-a070-d7b3e821cea3",
+      "OldRecordingIds": [],
+      "TrackName": "Transport of Sorcerers",
+      "TrackNumber": "2",
+      "TrackPosition": 2,
+      "DurationMs": 370826,
+      "MediumNumber": 1
+     },
+     {
+      "Id": "d5954eb3-e4af-32b4-ba1d-905d75f5d427",
+      "OldIds": [],
+      "ArtistId": "684cdd49-4239-4936-aa22-6537c0cb7891",
+      "RecordingId": "2b215800-76a6-4670-bdd8-07f5a3d8b131",
+      "OldRecordingIds": [],
+      "TrackName": "Ahamkara",
+      "TrackNumber": "3",
+      "TrackPosition": 3,
+      "DurationMs": 600294,
+      "MediumNumber": 1
+     }
+    ]
+   }
+  ],
+  "overview": null,
+  "artists": [
+   {
+    "artistaliases": [
+     "Pain Killer"
+    ],
+    "artistname": "Painkiller",
+    "disambiguation": "US avant-garde jazz/grindcore band",
+    "genres": [
+     "Grindcore",
+     "Jazz",
+     "Avant-Garde",
+     "Experimental"
+    ],
+    "id": "684cdd49-4239-4936-aa22-6537c0cb7891",
+    "images": [],
+    "links": [
+     {
+      "target": "https://www.discogs.com/artist/69896",
+      "type": "discogs"
+     },
+     {
+      "target": "https://en.wikipedia.org/wiki/Painkiller_(band)",
+      "type": "wikipedia"
+     },
+     {
+      "target": "https://www.wikidata.org/wiki/Q1688077",
+      "type": "wikidata"
+     },
+     {
+      "target": "http://viaf.org/viaf/141855431",
+      "type": "viaf"
+     },
+     {
+      "target": "https://open.spotify.com/artist/6tqRiiqhyYd6O1TjLcVfXm",
+      "type": "spotify"
+     },
+     {
+      "target": "https://www.songkick.com/artists/292742",
+      "type": "songkick"
+     },
+     {
+      "target": "https://rateyourmusic.com/artist/painkiller",
+      "type": "rateyourmusic"
+     },
+     {
+      "target": "https://www.deezer.com/artist/82015",
+      "type": "deezer"
+     },
+     {
+      "target": "https://music.apple.com/nz/artist/1731393775",
+      "type": "apple"
+     },
+     {
+      "target": "https://tidal.com/artist/3546004",
+      "type": "tidal"
+     },
+     {
+      "target": "https://www.setlist.fm/setlists/painkiller-1bd6f504.html",
+      "type": "setlist"
+     }
+    ],
+    "oldids": [],
+    "overview": null,
+    "rating": {
+     "Count": 0,
+     "Value": null
+    },
+    "sortname": "Painkiller",
+    "status": "active",
+    "type": "Group"
+   }
+  ],
+  "releasestatuses": [
+   "Official"
+  ]
+ }
+]

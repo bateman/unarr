@@ -1,0 +1,333 @@
+{
+  "body": [
+    {
+      "attemptedValue": [
+        {
+          "albumType": {
+            "id": 2,
+            "name": "Single"
+          },
+          "allowed": false
+        },
+        {
+          "albumType": {
+            "id": 4,
+            "name": "Other"
+          },
+          "allowed": false
+        },
+        {
+          "albumType": {
+            "id": 1,
+            "name": "EP"
+          },
+          "allowed": false
+        },
+        {
+          "albumType": {
+            "id": 3,
+            "name": "Broadcast"
+          },
+          "allowed": false
+        },
+        {
+          "albumType": {
+            "id": 0,
+            "name": "Album"
+          },
+          "allowed": false
+        }
+      ],
+      "errorCode": "PrimaryTypeValidator`1",
+      "errorMessage": "Must have at least one allowed primary type",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Primary Album Types",
+        "propertyValue": [
+          {
+            "albumType": {
+              "id": 2,
+              "name": "Single"
+            },
+            "allowed": false
+          },
+          {
+            "albumType": {
+              "id": 4,
+              "name": "Other"
+            },
+            "allowed": false
+          },
+          {
+            "albumType": {
+              "id": 1,
+              "name": "EP"
+            },
+            "allowed": false
+          },
+          {
+            "albumType": {
+              "id": 3,
+              "name": "Broadcast"
+            },
+            "allowed": false
+          },
+          {
+            "albumType": {
+              "id": 0,
+              "name": "Album"
+            },
+            "allowed": false
+          }
+        ]
+      },
+      "propertyName": "PrimaryAlbumTypes",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": [
+        {
+          "albumType": {
+            "id": 0,
+            "name": "Studio"
+          },
+          "allowed": false
+        },
+        {
+          "albumType": {
+            "id": 3,
+            "name": "Spokenword"
+          },
+          "allowed": false
+        },
+        {
+          "albumType": {
+            "id": 2,
+            "name": "Soundtrack"
+          },
+          "allowed": false
+        },
+        {
+          "albumType": {
+            "id": 7,
+            "name": "Remix"
+          },
+          "allowed": false
+        },
+        {
+          "albumType": {
+            "id": 9,
+            "name": "Mixtape/Street"
+          },
+          "allowed": false
+        },
+        {
+          "albumType": {
+            "id": 6,
+            "name": "Live"
+          },
+          "allowed": false
+        },
+        {
+          "albumType": {
+            "id": 4,
+            "name": "Interview"
+          },
+          "allowed": false
+        },
+        {
+          "albumType": {
+            "id": 8,
+            "name": "DJ-mix"
+          },
+          "allowed": false
+        },
+        {
+          "albumType": {
+            "id": 10,
+            "name": "Demo"
+          },
+          "allowed": false
+        },
+        {
+          "albumType": {
+            "id": 1,
+            "name": "Compilation"
+          },
+          "allowed": false
+        },
+        {
+          "albumType": {
+            "id": 11,
+            "name": "Audio drama"
+          },
+          "allowed": false
+        }
+      ],
+      "errorCode": "SecondaryTypeValidator`1",
+      "errorMessage": "Must have at least one allowed secondary type",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Secondary Album Types",
+        "propertyValue": [
+          {
+            "albumType": {
+              "id": 0,
+              "name": "Studio"
+            },
+            "allowed": false
+          },
+          {
+            "albumType": {
+              "id": 3,
+              "name": "Spokenword"
+            },
+            "allowed": false
+          },
+          {
+            "albumType": {
+              "id": 2,
+              "name": "Soundtrack"
+            },
+            "allowed": false
+          },
+          {
+            "albumType": {
+              "id": 7,
+              "name": "Remix"
+            },
+            "allowed": false
+          },
+          {
+            "albumType": {
+              "id": 9,
+              "name": "Mixtape/Street"
+            },
+            "allowed": false
+          },
+          {
+            "albumType": {
+              "id": 6,
+              "name": "Live"
+            },
+            "allowed": false
+          },
+          {
+            "albumType": {
+              "id": 4,
+              "name": "Interview"
+            },
+            "allowed": false
+          },
+          {
+            "albumType": {
+              "id": 8,
+              "name": "DJ-mix"
+            },
+            "allowed": false
+          },
+          {
+            "albumType": {
+              "id": 10,
+              "name": "Demo"
+            },
+            "allowed": false
+          },
+          {
+            "albumType": {
+              "id": 1,
+              "name": "Compilation"
+            },
+            "allowed": false
+          },
+          {
+            "albumType": {
+              "id": 11,
+              "name": "Audio drama"
+            },
+            "allowed": false
+          }
+        ]
+      },
+      "propertyName": "SecondaryAlbumTypes",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": [
+        {
+          "allowed": false,
+          "releaseStatus": {
+            "id": 3,
+            "name": "Pseudo-Release"
+          }
+        },
+        {
+          "allowed": false,
+          "releaseStatus": {
+            "id": 1,
+            "name": "Promotion"
+          }
+        },
+        {
+          "allowed": false,
+          "releaseStatus": {
+            "id": 0,
+            "name": "Official"
+          }
+        },
+        {
+          "allowed": false,
+          "releaseStatus": {
+            "id": 2,
+            "name": "Bootleg"
+          }
+        }
+      ],
+      "errorCode": "ReleaseStatusValidator`1",
+      "errorMessage": "Must have at least one allowed release status",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Release Statuses",
+        "propertyValue": [
+          {
+            "allowed": false,
+            "releaseStatus": {
+              "id": 3,
+              "name": "Pseudo-Release"
+            }
+          },
+          {
+            "allowed": false,
+            "releaseStatus": {
+              "id": 1,
+              "name": "Promotion"
+            }
+          },
+          {
+            "allowed": false,
+            "releaseStatus": {
+              "id": 0,
+              "name": "Official"
+            }
+          },
+          {
+            "allowed": false,
+            "releaseStatus": {
+              "id": 2,
+              "name": "Bootleg"
+            }
+          }
+        ]
+      },
+      "propertyName": "ReleaseStatuses",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T09:30:32Z",
+  "request": {
+    "body": "bodies/metadataprofile-create-nothing-allowed.json",
+    "method": "POST",
+    "path": "/api/v1/metadataprofile"
+  },
+  "status": 400
+}

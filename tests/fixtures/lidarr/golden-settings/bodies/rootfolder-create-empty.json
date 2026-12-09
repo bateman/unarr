@@ -1,0 +1,9 @@
+{
+ "name": "Library",
+ "path": "",
+ "defaultMetadataProfileId": 1,
+ "defaultQualityProfileId": 1,
+ "defaultMonitorOption": "future",
+ "defaultNewItemMonitorOption": "none",
+ "defaultTags": []
+}

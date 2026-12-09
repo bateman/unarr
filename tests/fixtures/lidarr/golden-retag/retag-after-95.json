@@ -1,0 +1,112 @@
+{
+  "body": [
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Title",
+          "newValue": "Cheating on You",
+          "oldValue": "The Fallen (Ruined by Justice)"
+        },
+        {
+          "field": "Album",
+          "newValue": "Franz Ferdinand",
+          "oldValue": "Remixes"
+        },
+        {
+          "field": "Track",
+          "newValue": "6",
+          "oldValue": "1"
+        },
+        {
+          "field": "Track Count",
+          "newValue": "11",
+          "oldValue": "4"
+        },
+        {
+          "field": "Media Format",
+          "newValue": "CD",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "newValue": "2004-03-09",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Original Year",
+          "newValue": "2004",
+          "oldValue": "2006"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Indie Rock / New Wave / Post-Punk Revival / Art Rock / Alternative Punk / Dance-Punk / Rock / Dance-Punk Revival",
+          "oldValue": "Indie Rock"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/06.mp3",
+      "trackFileId": 50010,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Title",
+          "newValue": "This Fire",
+          "oldValue": "The Fallen (Ruined by Justice)"
+        },
+        {
+          "field": "Album",
+          "newValue": "Franz Ferdinand",
+          "oldValue": "Remixes"
+        },
+        {
+          "field": "Track",
+          "newValue": "7",
+          "oldValue": "1"
+        },
+        {
+          "field": "Track Count",
+          "newValue": "11",
+          "oldValue": "4"
+        },
+        {
+          "field": "Media Format",
+          "newValue": "CD",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "newValue": "2004-03-09",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Original Year",
+          "newValue": "2004",
+          "oldValue": "2006"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Indie Rock / New Wave / Post-Punk Revival / Art Rock / Alternative Punk / Dance-Punk / Rock / Dance-Punk Revival",
+          "oldValue": "Indie Rock"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/07.flac",
+      "trackFileId": 50011,
+      "trackNumbers": [
+        7
+      ]
+    }
+  ],
+  "recordedAt": "2026-12-09T09:00:41Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/retag?artistId=27&albumId=95"
+  },
+  "status": 200
+}

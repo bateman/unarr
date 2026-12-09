@@ -1,0 +1,25 @@
+{
+  "body": [
+    {
+      "attemptedValue": "None",
+      "errorCode": "NotEqualValidator",
+      "errorMessage": "'None' is a reserved profile name",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "comparisonProperty": "",
+        "comparisonValue": "None",
+        "propertyName": "Name",
+        "propertyValue": "None"
+      },
+      "propertyName": "Name",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T09:30:32Z",
+  "request": {
+    "body": "bodies/metadataprofile-create-none.json",
+    "method": "POST",
+    "path": "/api/v1/metadataprofile"
+  },
+  "status": 400
+}

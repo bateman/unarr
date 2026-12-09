@@ -1,0 +1,92 @@
+{
+  "body": {
+    "id": 1,
+    "includeCustomFormatWhenRenaming": true,
+    "name": "Hi-Res FLAC",
+    "specifications": [
+      {
+        "fields": [
+          {
+            "advanced": false,
+            "helpText": "Custom Format RegEx is Case Insensitive",
+            "isFloat": false,
+            "label": "Regular Expression",
+            "name": "value",
+            "order": 0,
+            "privacy": "normal",
+            "type": "textbox",
+            "value": "\\b24 ?bit\\b"
+          }
+        ],
+        "implementation": "ReleaseTitleSpecification",
+        "implementationName": "Release Title",
+        "infoLink": "https://wiki.servarr.com/lidarr/settings#custom-formats-2",
+        "name": "24bit",
+        "negate": false,
+        "required": false
+      },
+      {
+        "fields": [
+          {
+            "advanced": false,
+            "helpText": "Release must be greater than this size",
+            "isFloat": true,
+            "label": "Minimum Size",
+            "name": "min",
+            "order": 0,
+            "privacy": "normal",
+            "type": "number",
+            "unit": "GB",
+            "value": 1
+          },
+          {
+            "advanced": false,
+            "helpText": "Release must be less than or equal to this size",
+            "isFloat": true,
+            "label": "Maximum Size",
+            "name": "max",
+            "order": 1,
+            "privacy": "normal",
+            "type": "number",
+            "unit": "GB",
+            "value": 10
+          }
+        ],
+        "implementation": "SizeSpecification",
+        "implementationName": "Size",
+        "infoLink": "https://wiki.servarr.com/lidarr/settings#custom-formats-2",
+        "name": "Big",
+        "negate": false,
+        "required": false
+      },
+      {
+        "fields": [
+          {
+            "advanced": false,
+            "helpText": "Custom Format RegEx is Case Insensitive",
+            "isFloat": false,
+            "label": "Regular Expression",
+            "name": "value",
+            "order": 0,
+            "privacy": "normal",
+            "type": "textbox",
+            "value": "BAD"
+          }
+        ],
+        "implementation": "ReleaseGroupSpecification",
+        "implementationName": "Release Group",
+        "infoLink": "https://wiki.servarr.com/lidarr/settings#custom-formats-2",
+        "name": "Group",
+        "negate": true,
+        "required": false
+      }
+    ]
+  },
+  "recordedAt": "2026-12-09T09:30:31Z",
+  "request": {
+    "body": "bodies/customformat-update.json",
+    "method": "PUT",
+    "path": "/api/v1/customformat/1"
+  },
+  "status": 202
+}

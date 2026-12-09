@@ -29,6 +29,7 @@ use crate::search::{SearchService, Trigger};
 use crate::store;
 
 mod movie_library;
+mod music_library;
 #[cfg(test)]
 mod panic_tests;
 #[cfg(test)]
@@ -1460,6 +1461,12 @@ impl Runtime {
             | CommandBody::ManualImportTracks { .. }
             | CommandBody::RescanFolders { .. }
             | CommandBody::RenameTrackFiles { .. }
+            | CommandBody::RetagFiles { .. }
+            | CommandBody::RetagArtist { .. }
+            | CommandBody::RefreshArtist { .. }
+            | CommandBody::RefreshAlbum { .. }
+            | CommandBody::MoveArtist { .. }
+            | CommandBody::BulkMoveArtist { .. }
             | CommandBody::RenameMovieFolder { .. }
             | CommandBody::MoviesSearch { .. }
             | CommandBody::MissingMoviesSearch { .. }
@@ -1583,6 +1590,44 @@ impl Runtime {
                         .await?;
                 self.emit_music_import_events(side, events).await;
                 progress(message);
+                // `ArtistScannedHandler`: what an add asked for.
+                if let Some(ids) = artist_ids {
+                    self.after_artist_scanned(ids).await?;
+                }
+                return Ok(());
+            }
+            CommandBody::RefreshArtist {
+                artist_ids,
+                is_new_artist,
+            } => {
+                self.refresh_artists(id, artist_ids, *is_new_artist, trigger)
+                    .await?;
+                return Ok(());
+            }
+            CommandBody::RefreshAlbum {
+                album_id,
+                is_new_album,
+            } => {
+                self.refresh_album_command(id, *album_id, *is_new_album).await?;
+                return Ok(());
+            }
+            CommandBody::MoveArtist {
+                artist_id,
+                source_path,
+                destination_path,
+                move_files,
+            } => {
+                self.move_artist(id, *artist_id, source_path, destination_path, *move_files, None)
+                    .await?;
+                return Ok(());
+            }
+            CommandBody::BulkMoveArtist {
+                destination_root_folder,
+                artists,
+                move_files,
+            } => {
+                self.bulk_move_artists(id, destination_root_folder, artists, *move_files)
+                    .await?;
                 return Ok(());
             }
             CommandBody::RenameTrackFiles { artist_id, files } => {
@@ -1598,9 +1643,48 @@ impl Runtime {
                 self.emit_music_import_events(side, events).await;
                 return Ok(());
             }
+            CommandBody::RetagFiles { artist_id, files } => {
+                self.retag_files(id, *artist_id, files).await?;
+                return Ok(());
+            }
+            CommandBody::RetagArtist { artist_ids } => {
+                self.retag_artists(id, artist_ids).await?;
+                return Ok(());
+            }
             CommandBody::MessagingCleanup => return self.queue.clean(now).await,
             CommandBody::CheckHealth => {
                 self.check_health(CheckSet::All).await;
+                return Ok(());
+            }
+            // Decision 7 of phase 6: the lists are kept, never read.
+            CommandBody::ImportListSync { .. } => return Ok(()),
+            CommandBody::Backup { kind } => {
+                let context = self.backup.read().recover().clone();
+                let Some(context) = context else {
+                    tracing::debug!("no app data directory set, nothing to back up");
+                    return Ok(());
+                };
+                progress("Starting Backup".into());
+                let path = crate::backup::create(&self.db, &context, *kind, now).await?;
+                tracing::debug!(path = %path.display(), "backup written");
+                progress("Backup zip created".into());
+                return Ok(());
+            }
+            CommandBody::CleanUpRecycleBin => {
+                let config = self
+                    .db
+                    .call(|conn| crate::store::config::MediaManagementConfig::load(conn))
+                    .await?;
+                tokio::task::spawn_blocking(move || {
+                    crate::mediafiles::transfer::clean_up_recycle_bin(&config, now)
+                })
+                .await?;
+                return Ok(());
+            }
+            CommandBody::Housekeeping => {
+                self.db
+                    .call(move |conn| Ok(crate::music::housekeeping::run(conn, now)))
+                    .await?;
                 return Ok(());
             }
             CommandBody::ClearBlocklist
@@ -1622,12 +1706,14 @@ impl Runtime {
         &self,
         side: &crate::music::commands::MusicSide,
     ) -> anyhow::Result<crate::music::import::decide::DecisionEnv> {
-        let (config, allow) = self
+        let covers = self.media_cover_dir.read().map(|d| d.clone()).ok().flatten();
+        let (config, allow, tags) = self
             .db
-            .call(|conn| {
+            .call(move |conn| {
                 Ok((
                     crate::store::config::MediaManagementConfig::load(conn)?,
                     crate::music::fingerprint::AllowFingerprinting::load(conn)?,
+                    crate::music::import::retag::TagSettings::load(conn, covers)?,
                 ))
             })
             .await?;
@@ -1640,6 +1726,7 @@ impl Runtime {
             fpcalc: crate::music::fingerprint::detected(),
             allow_fingerprinting: allow,
             config,
+            tags,
             now: self.now(),
         })
     }

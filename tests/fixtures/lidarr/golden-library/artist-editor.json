@@ -1,0 +1,413 @@
+{
+  "body": [
+    {
+      "added": "2026-03-07T15:30:23Z",
+      "artistName": "Course of Nature",
+      "artistType": "Group",
+      "cleanName": "coursenature",
+      "disambiguation": "",
+      "discogsId": 0,
+      "ended": true,
+      "foreignArtistId": "cef7cb41-f001-45e7-9e07-335a78232c05",
+      "genres": [
+        "Alternative Rock"
+      ],
+      "id": 16,
+      "images": [],
+      "lastAlbum": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:30:23Z",
+          "artistName": "Course of Nature",
+          "artistType": "Group",
+          "cleanName": "coursenature",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "foreignArtistId": "cef7cb41-f001-45e7-9e07-335a78232c05",
+          "genres": [
+            "Alternative Rock"
+          ],
+          "id": 16,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Course_of_Nature"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/course_of_nature"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000782815"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/1072899"
+            },
+            {
+              "name": "google",
+              "url": "https://play.google.com/store/music/artist?id=Awmfudstufp3w3cerlgr5d44a2e"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/us/artist/id150750"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "new",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Course of Nature",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 8.0,
+            "votes": 1
+          },
+          "sortName": "course nature",
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 16,
+        "disambiguation": "",
+        "duration": 2280000,
+        "foreignAlbumId": "a346b399-01ac-32cc-b12a-dc53bbef0efa",
+        "genres": [
+          "Alternative Rock"
+        ],
+        "id": 398,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/6ebd11e9-af72-4088-9c0c-cc7dc4dc13eb/46332937432-1200.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Damaged_(Course_of_Nature_album)"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q651994"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "CD",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 2,
+        "ratings": {
+          "value": 8.0,
+          "votes": 1
+        },
+        "releaseDate": "2008-01-29T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 398,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2280000,
+            "foreignReleaseId": "6ebd11e9-af72-4088-9c0c-cc7dc4dc13eb",
+            "format": "CD",
+            "id": 4940,
+            "label": [
+              "Silent Majority Group"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Damaged",
+            "trackCount": 10
+          }
+        ],
+        "secondaryTypes": [],
+        "title": "Damaged"
+      },
+      "links": [
+        {
+          "name": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Course_of_Nature"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/artist/course_of_nature"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/artist/mn0000782815"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/artist/1072899"
+        },
+        {
+          "name": "google",
+          "url": "https://play.google.com/store/music/artist?id=Awmfudstufp3w3cerlgr5d44a2e"
+        },
+        {
+          "name": "apple",
+          "url": "https://itunes.apple.com/us/artist/id150750"
+        }
+      ],
+      "metadataProfileId": 1,
+      "monitorNewItems": "new",
+      "monitored": true,
+      "nextAlbum": null,
+      "path": "/music/Course of Nature",
+      "qualityProfileId": 2,
+      "ratings": {
+        "value": 8.0,
+        "votes": 1
+      },
+      "sortName": "course nature",
+      "status": "ended",
+      "tadbId": 0,
+      "tags": []
+    },
+    {
+      "added": "2026-03-07T15:37:19Z",
+      "artistName": "Porno for Pyros",
+      "artistType": "Group",
+      "cleanName": "pornoforpyros",
+      "disambiguation": "",
+      "discogsId": 0,
+      "ended": true,
+      "foreignArtistId": "211ee5ca-67e3-4845-8313-6e6cbab95b1b",
+      "genres": [],
+      "id": 56,
+      "images": [],
+      "lastAlbum": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-03-07T15:37:19Z",
+          "artistName": "Porno for Pyros",
+          "artistType": "Group",
+          "cleanName": "pornoforpyros",
+          "disambiguation": "",
+          "discogsId": 0,
+          "ended": true,
+          "foreignArtistId": "211ee5ca-67e3-4845-8313-6e6cbab95b1b",
+          "genres": [],
+          "id": 56,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/252152"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q932429"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000355208"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/porno_for_pyros"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/58etTNn7xmsQZhjnfjpAXL"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/gb/artist/175963"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/13897"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/266682"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "new",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Porno for Pyros",
+          "qualityProfileId": 2,
+          "ratings": {
+            "value": 8.0,
+            "votes": 1
+          },
+          "sortName": "porno for pyros",
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 56,
+        "disambiguation": "",
+        "duration": 2316000,
+        "foreignAlbumId": "0ef41724-84e2-4418-bf6e-d85ab6b0dc19",
+        "genres": [],
+        "id": 1608,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/8252d38c-8d61-49dd-9e9c-3d9f231df8b1/40465792989-1200.jpg"
+          }
+        ],
+        "links": [],
+        "media": [
+          {
+            "mediumFormat": "Vinyl",
+            "mediumName": "",
+            "mediumNumber": 1
+          }
+        ],
+        "mediumCount": 1,
+        "monitored": true,
+        "overview": "",
+        "profileId": 2,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "releaseDate": "2024-10-25T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 1608,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 2316000,
+            "foreignReleaseId": "8252d38c-8d61-49dd-9e9c-3d9f231df8b1",
+            "format": "Vinyl",
+            "id": 14300,
+            "label": [
+              "Rhino Vinyl"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": true,
+            "status": "Official",
+            "title": "Pyrotechnics: Porno for Pyros' Latest & Greatest",
+            "trackCount": 10
+          },
+          {
+            "albumId": 1608,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 2323000,
+            "foreignReleaseId": "5bda0e87-5c4f-4671-8e85-e5bd8fe5f765",
+            "format": "Digital Media",
+            "id": 14301,
+            "label": [
+              "Rhino",
+              "Warner Records"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Pyrotechnics: Porno For Pyros' Latest & Greatest",
+            "trackCount": 10
+          }
+        ],
+        "secondaryTypes": [
+          "Compilation"
+        ],
+        "title": "Pyrotechnics: Porno for Pyros' Latest & Greatest"
+      },
+      "links": [
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/artist/252152"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q932429"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/artist/mn0000355208"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/artist/porno_for_pyros"
+        },
+        {
+          "name": "spotify",
+          "url": "https://open.spotify.com/artist/58etTNn7xmsQZhjnfjpAXL"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/gb/artist/175963"
+        },
+        {
+          "name": "tidal",
+          "url": "https://tidal.com/artist/13897"
+        },
+        {
+          "name": "deezer",
+          "url": "https://www.deezer.com/artist/266682"
+        }
+      ],
+      "metadataProfileId": 1,
+      "monitorNewItems": "new",
+      "monitored": true,
+      "nextAlbum": null,
+      "path": "/music/Porno for Pyros",
+      "qualityProfileId": 2,
+      "ratings": {
+        "value": 8.0,
+        "votes": 1
+      },
+      "sortName": "porno for pyros",
+      "status": "ended",
+      "tadbId": 0,
+      "tags": []
+    }
+  ],
+  "recordedAt": "2026-12-09T08:10:34Z",
+  "request": {
+    "body": "bodies/artist-editor.json",
+    "method": "PUT",
+    "path": "/api/v1/artist/editor"
+  },
+  "status": 202
+}

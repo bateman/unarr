@@ -1,0 +1,13 @@
+{
+  "body": {
+    "id": 3,
+    "label": "vinyl"
+  },
+  "recordedAt": "2026-12-09T09:30:30Z",
+  "request": {
+    "body": "bodies/tag-create-other.json",
+    "method": "POST",
+    "path": "/api/v1/tag"
+  },
+  "status": 201
+}

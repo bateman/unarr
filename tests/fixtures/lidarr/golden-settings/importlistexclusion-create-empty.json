@@ -1,0 +1,35 @@
+{
+  "body": [
+    {
+      "attemptedValue": "",
+      "errorCode": "NotEmptyValidator",
+      "errorMessage": "'Foreign Id' must not be empty.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Foreign Id",
+        "propertyValue": ""
+      },
+      "propertyName": "ForeignId",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": "",
+      "errorCode": "NotEmptyValidator",
+      "errorMessage": "'Artist Name' must not be empty.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Artist Name",
+        "propertyValue": ""
+      },
+      "propertyName": "ArtistName",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T09:30:32Z",
+  "request": {
+    "body": "bodies/importlistexclusion-create-empty.json",
+    "method": "POST",
+    "path": "/api/v1/importlistexclusion"
+  },
+  "status": 400
+}

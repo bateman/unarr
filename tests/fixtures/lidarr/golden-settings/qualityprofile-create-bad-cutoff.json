@@ -1,0 +1,23 @@
+{
+  "body": [
+    {
+      "attemptedValue": 9999,
+      "errorCode": "ValidCutoffValidator`1",
+      "errorMessage": "Cutoff must be an allowed quality or group",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Cutoff",
+        "propertyValue": 9999
+      },
+      "propertyName": "Cutoff",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T09:30:32Z",
+  "request": {
+    "body": "bodies/qualityprofile-create-bad-cutoff.json",
+    "method": "POST",
+    "path": "/api/v1/qualityprofile"
+  },
+  "status": 400
+}

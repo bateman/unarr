@@ -1,0 +1,10 @@
+{
+  "body": {},
+  "recordedAt": "2026-12-09T08:10:37Z",
+  "request": {
+    "body": "bodies/artist-editor-delete.json",
+    "method": "DELETE",
+    "path": "/api/v1/artist/editor"
+  },
+  "status": 200
+}

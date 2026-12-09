@@ -1,0 +1,20 @@
+{
+  "body": {
+    "artistIds": [],
+    "autoTagIds": [],
+    "delayProfileIds": [],
+    "downloadClientIds": [],
+    "id": 2,
+    "importListIds": [],
+    "indexerIds": [],
+    "label": "hi-res",
+    "notificationIds": [],
+    "restrictionIds": []
+  },
+  "recordedAt": "2026-12-09T09:30:31Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tag/detail/2"
+  },
+  "status": 200
+}

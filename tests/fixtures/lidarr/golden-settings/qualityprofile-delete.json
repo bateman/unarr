@@ -1,0 +1,9 @@
+{
+  "body": null,
+  "recordedAt": "2026-12-09T09:30:32Z",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/qualityprofile/4"
+  },
+  "status": 200
+}

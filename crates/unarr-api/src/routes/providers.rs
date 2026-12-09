@@ -168,8 +168,11 @@ pub async fn delay_profile(State(state): State<AppState>, Path(id): Path<i64>) -
     )?))
 }
 
-fn release_profile_resource(r: &unarr_core::model::ReleaseProfile) -> Value {
-    json!({
+fn release_profile_resource(
+    personality: unarr_core::Personality,
+    r: &unarr_core::model::ReleaseProfile,
+) -> Value {
+    let mut out = json!({
         "id": r.id,
         "name": r.name,
         "enabled": r.enabled,
@@ -177,7 +180,14 @@ fn release_profile_resource(r: &unarr_core::model::ReleaseProfile) -> Value {
         "ignored": r.ignored,
         "indexerId": r.indexer_id,
         "tags": r.tags,
-    })
+    });
+    // Lidarr's resource has no name.
+    if personality == unarr_core::Personality::Lidarr {
+        if let Some(o) = out.as_object_mut() {
+            o.remove("name");
+        }
+    }
+    out
 }
 
 pub async fn release_profiles(State(state): State<AppState>) -> ApiResult<Json<Vec<Value>>> {
@@ -185,7 +195,8 @@ pub async fn release_profiles(State(state): State<AppState>) -> ApiResult<Json<V
         .db()
         .call(|c| store::providers::list_release_profiles(c))
         .await?;
-    Ok(Json(all.iter().map(release_profile_resource).collect()))
+    let p = state.personality();
+    Ok(Json(all.iter().map(|r| release_profile_resource(p, r)).collect()))
 }
 
 pub async fn release_profile(State(state): State<AppState>, Path(id): Path<i64>) -> ApiResult<Json<Value>> {
@@ -194,7 +205,9 @@ pub async fn release_profile(State(state): State<AppState>, Path(id): Path<i64>)
         .call(|c| store::providers::list_release_profiles(c))
         .await?;
     Ok(Json(found(
-        all.iter().find(|r| r.id == id).map(release_profile_resource),
+        all.iter()
+            .find(|r| r.id == id)
+            .map(|r| release_profile_resource(state.personality(), r)),
     )?))
 }
 
@@ -527,6 +540,7 @@ mod tests {
             unarr_core::Personality::Sonarr,
             unarr_core::Personality::Radarr,
             unarr_core::Personality::Prowlarr,
+            unarr_core::Personality::Lidarr,
         ] {
             let db = unarr_core::Db::open_in_memory_for(personality).unwrap();
             // The kinds the application has (Prowlarr's indexers have no

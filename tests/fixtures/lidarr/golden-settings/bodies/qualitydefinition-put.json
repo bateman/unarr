@@ -1,0 +1,12 @@
+{
+ "quality": {
+  "id": 0,
+  "name": "Unknown"
+ },
+ "title": "Unknown Audio",
+ "weight": 1,
+ "minSize": 1,
+ "maxSize": 300,
+ "preferredSize": 200,
+ "id": 1
+}

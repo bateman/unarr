@@ -1,0 +1,10 @@
+{
+  "body": {},
+  "recordedAt": "2026-12-09T11:56:08Z",
+  "request": {
+    "body": "bodies/trackfile-bulk-delete.json",
+    "method": "DELETE",
+    "path": "/api/v1/trackfile/bulk"
+  },
+  "status": 200
+}

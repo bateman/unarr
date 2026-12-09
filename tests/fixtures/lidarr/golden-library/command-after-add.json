@@ -1,0 +1,179 @@
+{
+  "body": [
+    {
+      "body": {
+        "artistIds": [
+          82
+        ],
+        "completionMessage": "Completed",
+        "isExclusive": false,
+        "isLongRunning": true,
+        "isNewArtist": false,
+        "isTypeExclusive": false,
+        "name": "RefreshArtist",
+        "requiresDiskAccess": false,
+        "sendUpdatesToClient": true,
+        "suppressMessages": false,
+        "trigger": "manual",
+        "updateScheduledTask": false
+      },
+      "commandName": "Refresh Artist",
+      "duration": "00:00:00.6188141",
+      "ended": "2026-12-09T08:09:18Z",
+      "id": 522739,
+      "message": "Completed",
+      "name": "RefreshArtist",
+      "priority": "normal",
+      "queued": "2026-12-09T08:09:18Z",
+      "result": "successful",
+      "sendUpdatesToClient": true,
+      "started": "2026-12-09T08:09:18Z",
+      "stateChangeTime": "2026-12-09T08:09:18Z",
+      "status": "completed",
+      "trigger": "manual",
+      "updateScheduledTask": false
+    },
+    {
+      "body": {
+        "addNewArtists": false,
+        "artistIds": [
+          82
+        ],
+        "filter": "matched",
+        "folders": [
+          "/music"
+        ],
+        "isExclusive": false,
+        "isLongRunning": true,
+        "isTypeExclusive": false,
+        "name": "RescanFolders",
+        "requiresDiskAccess": true,
+        "sendUpdatesToClient": true,
+        "suppressMessages": false,
+        "trigger": "unspecified",
+        "updateScheduledTask": true
+      },
+      "commandName": "Rescan Folders",
+      "duration": "00:00:00.0896671",
+      "ended": "2026-12-09T08:09:18Z",
+      "id": 522740,
+      "message": "Importing 0 tracks",
+      "name": "RescanFolders",
+      "priority": "normal",
+      "queued": "2026-12-09T08:09:18Z",
+      "result": "successful",
+      "sendUpdatesToClient": true,
+      "started": "2026-12-09T08:09:18Z",
+      "stateChangeTime": "2026-12-09T08:09:18Z",
+      "status": "completed",
+      "trigger": "unspecified",
+      "updateScheduledTask": true
+    },
+    {
+      "body": {
+        "albumId": 271,
+        "completionMessage": "Completed",
+        "isExclusive": false,
+        "isLongRunning": false,
+        "isNewAlbum": false,
+        "isTypeExclusive": false,
+        "name": "RefreshAlbum",
+        "requiresDiskAccess": false,
+        "sendUpdatesToClient": true,
+        "suppressMessages": false,
+        "trigger": "manual",
+        "updateScheduledTask": false
+      },
+      "commandName": "Refresh Album",
+      "duration": "00:00:00.1113804",
+      "ended": "2026-12-09T08:09:33Z",
+      "id": 522741,
+      "message": "Completed",
+      "name": "RefreshAlbum",
+      "priority": "normal",
+      "queued": "2026-12-09T08:09:33Z",
+      "result": "successful",
+      "sendUpdatesToClient": true,
+      "started": "2026-12-09T08:09:33Z",
+      "stateChangeTime": "2026-12-09T08:09:33Z",
+      "status": "completed",
+      "trigger": "manual",
+      "updateScheduledTask": false
+    },
+    {
+      "body": {
+        "artistIds": [
+          97
+        ],
+        "completionMessage": "Completed",
+        "isExclusive": false,
+        "isLongRunning": true,
+        "isNewArtist": true,
+        "isTypeExclusive": false,
+        "name": "RefreshArtist",
+        "requiresDiskAccess": false,
+        "sendUpdatesToClient": true,
+        "suppressMessages": false,
+        "trigger": "unspecified",
+        "updateScheduledTask": false
+      },
+      "commandName": "Refresh Artist",
+      "duration": "00:00:01.9336508",
+      "ended": "2026-12-09T08:09:45Z",
+      "id": 522742,
+      "message": "Completed",
+      "name": "RefreshArtist",
+      "priority": "normal",
+      "queued": "2026-12-09T08:09:43Z",
+      "result": "successful",
+      "sendUpdatesToClient": true,
+      "started": "2026-12-09T08:09:43Z",
+      "stateChangeTime": "2026-12-09T08:09:43Z",
+      "status": "completed",
+      "trigger": "unspecified",
+      "updateScheduledTask": false
+    },
+    {
+      "body": {
+        "addNewArtists": false,
+        "artistIds": [
+          97
+        ],
+        "filter": "matched",
+        "folders": [
+          "/music/The La’s"
+        ],
+        "isExclusive": false,
+        "isLongRunning": true,
+        "isTypeExclusive": false,
+        "name": "RescanFolders",
+        "requiresDiskAccess": true,
+        "sendUpdatesToClient": true,
+        "suppressMessages": false,
+        "trigger": "unspecified",
+        "updateScheduledTask": true
+      },
+      "commandName": "Rescan Folders",
+      "duration": "00:00:00.0712953",
+      "ended": "2026-12-09T08:09:45Z",
+      "id": 522743,
+      "message": "Importing 0 tracks",
+      "name": "RescanFolders",
+      "priority": "normal",
+      "queued": "2026-12-09T08:09:45Z",
+      "result": "successful",
+      "sendUpdatesToClient": true,
+      "started": "2026-12-09T08:09:45Z",
+      "stateChangeTime": "2026-12-09T08:09:45Z",
+      "status": "completed",
+      "trigger": "unspecified",
+      "updateScheduledTask": true
+    }
+  ],
+  "recordedAt": "2026-12-09T08:10:13Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/command"
+  },
+  "status": 200
+}

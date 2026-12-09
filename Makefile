@@ -4,7 +4,7 @@ NAME  ?= unarr
 IMAGE ?= ghcr.io/bateman/unarr
 TAG   ?= dev
 
-.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-lidarr golden-lidarr-acquisition golden-lidarr-import golden-lidarr-rename golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr lidarr prowlarr ui ui-sonarr ui-radarr ui-lidarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
+.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-lidarr golden-lidarr-acquisition golden-lidarr-import golden-lidarr-rename golden-lidarr-settings golden-lidarr-library golden-lidarr-manualimport golden-lidarr-retag golden-lidarr-trackfile golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr lidarr prowlarr ui ui-sonarr ui-radarr ui-lidarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
 	upstream-plan-sonarr upstream-plan-radarr upstream-plan-prowlarr upstream-announce-sonarr upstream-announce-radarr upstream-announce-prowlarr \
 	upstream-assemble-sonarr upstream-assemble-radarr upstream-assemble-prowlarr upstream-pr-sonarr upstream-pr-radarr upstream-pr-prowlarr \
 	upstream-apply-sonarr upstream-apply-radarr upstream-apply-prowlarr upstream-prowlarr-definitions upstream-prowlarr-definitions-issue \
@@ -130,6 +130,28 @@ golden-lidarr-import: ## Re-record tests/fixtures/lidarr/golden-import (import, 
 golden-lidarr-rename: ## Re-record tests/fixtures/lidarr/golden-rename (rename previews and RenameFiles, renaming on) from the real Lidarr on the fixture
 	@GOLDEN_SETUP=tests/fixtures/lidarr/golden-rename/setup.sh GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-rename/requests.txt \
 		GOLDEN_OUT=tests/fixtures/lidarr/golden-rename scripts/lidarr-fixture.sh golden
+
+golden-lidarr-settings: ## Re-record tests/fixtures/lidarr/golden-settings (every settings page and catalogue written) from the real Lidarr on the fixture
+	@GOLDEN_SETUP=tests/fixtures/lidarr/golden-settings/setup.sh GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-settings/requests.txt \
+		GOLDEN_OUT=tests/fixtures/lidarr/golden-settings scripts/lidarr-fixture.sh golden
+
+golden-lidarr-library: ## Re-record tests/fixtures/lidarr/golden-library (lookups, refresh, adds, edits, deletions) from the real Lidarr on the fixture
+	@GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-library/requests.txt \
+		GOLDEN_OUT=tests/fixtures/lidarr/golden-library scripts/lidarr-fixture.sh golden
+
+golden-lidarr-manualimport: ## Re-record tests/fixtures/lidarr/golden-manualimport (the interactive import's reprocessing) from the real Lidarr on the fixture
+	@GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-manualimport/requests.txt \
+		GOLDEN_OUT=tests/fixtures/lidarr/golden-manualimport scripts/lidarr-fixture.sh golden
+
+golden-lidarr-trackfile: ## Re-record tests/fixtures/lidarr/golden-trackfile (track files deleted, one and in bulk) from the real Lidarr on the fixture
+	@GOLDEN_SETUP=tests/fixtures/lidarr/golden-retag/setup.sh GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-trackfile/requests.txt \
+		GOLDEN_OUT=tests/fixtures/lidarr/golden-trackfile scripts/lidarr-fixture.sh golden
+
+golden-lidarr-retag: ## Re-record tests/fixtures/lidarr/golden-retag (tag writing; the files the original wrote go to written/) from the real Lidarr on the fixture
+	@GOLDEN_SETUP=tests/fixtures/lidarr/golden-retag/setup.sh GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-retag/requests.txt \
+		GOLDEN_OUT=tests/fixtures/lidarr/golden-retag scripts/lidarr-fixture.sh golden
+	@python3 -I -c 'import shutil,sys; shutil.copytree(sys.argv[1], sys.argv[2], dirs_exist_ok=True)' \
+		"$${MUSIC_DIR:-/music}/Franz Ferdinand" tests/fixtures/lidarr/golden-retag/written
 
 lidarr: ## Run the real Lidarr on a copy of the fixture, for manual comparison (LIDARR_PORT moves it off 8686)
 	@scripts/lidarr-fixture.sh shell

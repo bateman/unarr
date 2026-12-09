@@ -1,0 +1,84 @@
+{
+  "body": [
+    {
+      "attemptedValue": "",
+      "errorCode": "NotEmptyValidator",
+      "errorMessage": "'Standard Track Format' must not be empty.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Standard Track Format",
+        "propertyValue": ""
+      },
+      "propertyName": "StandardTrackFormat",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": "",
+      "errorCode": "ValidStandardTrackFormatValidator",
+      "errorMessage": "Must contain Track Title and Track numbers OR Original Title",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Standard Track Format",
+        "propertyValue": ""
+      },
+      "propertyName": "StandardTrackFormat",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": "",
+      "errorCode": "NotEmptyValidator",
+      "errorMessage": "'Multi Disc Track Format' must not be empty.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Multi Disc Track Format",
+        "propertyValue": ""
+      },
+      "propertyName": "MultiDiscTrackFormat",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": "",
+      "errorCode": "ValidStandardTrackFormatValidator",
+      "errorMessage": "Must contain Track Title and Track numbers OR Original Title",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Multi Disc Track Format",
+        "propertyValue": ""
+      },
+      "propertyName": "MultiDiscTrackFormat",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": "",
+      "errorCode": "NotEmptyValidator",
+      "errorMessage": "'Artist Folder Format' must not be empty.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Artist Folder Format",
+        "propertyValue": ""
+      },
+      "propertyName": "ArtistFolderFormat",
+      "severity": "error"
+    },
+    {
+      "attemptedValue": "",
+      "errorCode": "RegularExpressionValidator",
+      "errorMessage": "Must contain Artist name",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Artist Folder Format",
+        "propertyValue": "",
+        "regularExpression": "(?<token>\\{(?:Artist)(?<separator>[- ._])(Clean)?Name(The)?(?::(?<customFormat>[0-9-]+))?\\})"
+      },
+      "propertyName": "ArtistFolderFormat",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T09:30:30Z",
+  "request": {
+    "body": "bodies/config-naming-put-empty.json",
+    "method": "PUT",
+    "path": "/api/v1/config/naming/1"
+  },
+  "status": 400
+}

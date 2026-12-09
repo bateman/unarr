@@ -1,0 +1,36 @@
+{
+  "body": [
+    {
+      "accessible": true,
+      "defaultMetadataProfileId": 1,
+      "defaultMonitorOption": "all",
+      "defaultNewItemMonitorOption": "all",
+      "defaultQualityProfileId": 2,
+      "defaultTags": [],
+      "freeSpace": 50590224384,
+      "id": 1,
+      "name": "Music",
+      "path": "/music",
+      "totalSpace": 270553174016
+    },
+    {
+      "accessible": true,
+      "defaultMetadataProfileId": 1,
+      "defaultMonitorOption": "all",
+      "defaultNewItemMonitorOption": "none",
+      "defaultQualityProfileId": 2,
+      "defaultTags": [],
+      "freeSpace": 50590224384,
+      "id": 2,
+      "name": "Library Renamed",
+      "path": "/downloads/library",
+      "totalSpace": 270553174016
+    }
+  ],
+  "recordedAt": "2026-12-09T09:30:31Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/rootfolder"
+  },
+  "status": 200
+}

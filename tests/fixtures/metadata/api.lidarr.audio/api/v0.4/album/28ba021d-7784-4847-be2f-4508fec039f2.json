@@ -1,0 +1,442 @@
+{
+ "id": "28ba021d-7784-4847-be2f-4508fec039f2",
+ "oldids": [],
+ "disambiguation": "",
+ "title": "Taoism",
+ "aliases": [],
+ "type": "Album",
+ "secondarytypes": [
+  "Live",
+  "Spokenword"
+ ],
+ "releasedate": "0001-01-01",
+ "artistid": "26e149d7-98bb-4d47-aa14-2030b1824376",
+ "rating": {
+  "Count": 0,
+  "Value": null
+ },
+ "links": [],
+ "genres": [],
+ "images": [
+  {
+   "CoverType": "Cover",
+   "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/6613a680-b413-4826-9300-20bb2614d7b6/25108176186-1200.jpg",
+   "remoteUrl": "https://coverartarchive.org/release/6613a680-b413-4826-9300-20bb2614d7b6/25108176186-1200.jpg"
+  }
+ ],
+ "Releases": [
+  {
+   "Id": "6613a680-b413-4826-9300-20bb2614d7b6",
+   "OldIds": [],
+   "Title": "Taoism",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "[Worldwide]"
+   ],
+   "Label": [
+    "Electronic University"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "Digital Media"
+    }
+   ],
+   "ReleaseDate": "0001-01-01",
+   "TrackCount": 15,
+   "Tracks": [
+    {
+     "Id": "f9f1cf5e-2ecd-4fea-98a6-d6126f82e63c",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "8ab94db7-3aa9-4733-9f93-0ac10b1588d5",
+     "OldRecordingIds": [],
+     "TrackName": "Swimming Headless 1",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 1628000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "70f593f9-c8a4-4109-99b4-2e1617a0dd22",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "292b6641-d3c2-4c2d-aedd-18a20d384243",
+     "OldRecordingIds": [],
+     "TrackName": "Swimming Headless 2",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 1653000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "c7cffe58-966c-486e-81df-b2ae357f5202",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "41678cfa-746b-4e3e-adde-8dcd3fee7d53",
+     "OldRecordingIds": [],
+     "TrackName": "Wisdom of the Ridiculous",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 3670000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "c9b26a9e-525c-44d2-ba0a-acc95df72340",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "01c7114d-2760-44bb-aed2-6da3cb2b7bc0",
+     "OldRecordingIds": [],
+     "TrackName": "Philosophy of Tao 1",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 1622000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "f0dbdce0-e7f2-4cf4-81e3-db7edfd24516",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "4ae8483c-995f-4b2f-8912-608d8aa77cba",
+     "OldRecordingIds": [],
+     "TrackName": "Philosophy of Tao 2",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 1648000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "2fb4e487-68ed-4019-895d-cc99a9b55d33",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "cdfd89de-d7f7-4b06-ac29-545fd49d0e20",
+     "OldRecordingIds": [],
+     "TrackName": "Philosophy of Tao 3",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 1628000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "22a8f804-3d35-4777-9d94-e5b2e213e1b3",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "9dd71966-f8c3-4a29-a5e9-767db6c0402d",
+     "OldRecordingIds": [],
+     "TrackName": "Philosophy of Tao 4",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 1549000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "b546ed44-23e1-45c1-80f3-b2a2cf7f6941",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "223ade58-a7d0-497d-b22d-3b5e634b7672",
+     "OldRecordingIds": [],
+     "TrackName": "Way Beyond Seeking 1",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 1665000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "85f0e87b-293d-4232-8cfc-02441f14af21",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "c0186132-53ee-43e8-b8bd-95397a6482c2",
+     "OldRecordingIds": [],
+     "TrackName": "Way Beyond Seeking 2",
+     "TrackNumber": "9",
+     "TrackPosition": 9,
+     "DurationMs": 1581000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "afcdff24-c730-4eed-86a3-1ae3d1c1b869",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "7b30bf83-8b24-4d82-b100-cd472b30ebc7",
+     "OldRecordingIds": [],
+     "TrackName": "Way Beyond Seeking 3",
+     "TrackNumber": "10",
+     "TrackPosition": 10,
+     "DurationMs": 1546000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "455cf4d6-018e-4525-a79e-5be49cc21f07",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "a205aa1c-835d-439a-8b60-271067356ead",
+     "OldRecordingIds": [],
+     "TrackName": "Way Beyond Seeking 4",
+     "TrackNumber": "11",
+     "TrackPosition": 11,
+     "DurationMs": 1613000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "8c1c86a8-81d5-45d4-9feb-6ef978fefcd5",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "4ac479bb-bd5a-45e5-add5-c8f2e1cb0ef6",
+     "OldRecordingIds": [],
+     "TrackName": "Landscape, Soundscape 1",
+     "TrackNumber": "12",
+     "TrackPosition": 12,
+     "DurationMs": 1654000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "471cf8d3-5cd6-4f40-9bef-4758f0609335",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "e7f7ea0c-c075-4572-afbb-b949cee0bcf6",
+     "OldRecordingIds": [],
+     "TrackName": "Landscape, Soundscape 2",
+     "TrackNumber": "13",
+     "TrackPosition": 13,
+     "DurationMs": 1642000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "da6509f0-718e-41b0-8be3-a61847d124fb",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "929f37d3-5d25-47c9-9f1b-018dcc19ec63",
+     "OldRecordingIds": [],
+     "TrackName": "World as Organic Process 1",
+     "TrackNumber": "14",
+     "TrackPosition": 14,
+     "DurationMs": 1663000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "134d0b14-8a93-4e54-860b-59fe7ea9d527",
+     "OldIds": [],
+     "ArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+     "RecordingId": "acad9864-000a-4605-9e7c-98d49dce0793",
+     "OldRecordingIds": [],
+     "TrackName": "World as Organic Process 2",
+     "TrackNumber": "15",
+     "TrackPosition": 15,
+     "DurationMs": 1636000,
+     "MediumNumber": 1
+    }
+   ]
+  }
+ ],
+ "overview": null,
+ "artists": [
+  {
+   "artistaliases": [],
+   "artistname": "Alan Watts",
+   "disambiguation": "",
+   "genres": [],
+   "id": "26e149d7-98bb-4d47-aa14-2030b1824376",
+   "images": [],
+   "links": [
+    {
+     "target": "https://www.discogs.com/artist/239965",
+     "type": "discogs"
+    },
+    {
+     "target": "http://viaf.org/viaf/2478279",
+     "type": "viaf"
+    },
+    {
+     "target": "https://www.wikidata.org/wiki/Q354867",
+     "type": "wikidata"
+    },
+    {
+     "target": "https://d-nb.info/gnd/118629506",
+     "type": "d-nb"
+    },
+    {
+     "target": "https://nla.gov.au/anbd.aut-an36526726",
+     "type": "gov"
+    },
+    {
+     "target": "https://www.amazon.co.uk/-/e/B000AP7NRS",
+     "type": "amazon"
+    },
+    {
+     "target": "https://www.amazon.co.uk/-/e/B000AP7NRS",
+     "type": "amazon"
+    },
+    {
+     "target": "https://www.last.fm/music/Alan+Watts",
+     "type": "last"
+    },
+    {
+     "target": "https://rateyourmusic.com/artist/alan-watts",
+     "type": "rateyourmusic"
+    },
+    {
+     "target": "https://www.whosampled.com/Alan-Watts/",
+     "type": "whosampled"
+    },
+    {
+     "target": "https://www.musik-sammler.de/artist/alan-watts/",
+     "type": "musik-sammler"
+    },
+    {
+     "target": "https://www.bbc.co.uk/music/artists/26e149d7-98bb-4d47-aa14-2030b1824376",
+     "type": "bbc"
+    },
+    {
+     "target": "https://www.allmusic.com/artist/mn0000511069",
+     "type": "allmusic"
+    },
+    {
+     "target": "https://open.spotify.com/artist/2CCcoAwiAwpIs1hcsqkk3b",
+     "type": "spotify"
+    },
+    {
+     "target": "https://books.apple.com/us/author/id2021996",
+     "type": "apple"
+    },
+    {
+     "target": "https://www.deezer.com/artist/1300870",
+     "type": "deezer"
+    },
+    {
+     "target": "https://alanwatts.org/",
+     "type": "alanwatts"
+    },
+    {
+     "target": "https://tidal.com/artist/4125033",
+     "type": "tidal"
+    },
+    {
+     "target": "https://www.songkick.com/artists/109591",
+     "type": "songkick"
+    },
+    {
+     "target": "https://www.beatport.com/artist/alan-watts/641927",
+     "type": "beatport"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1026377000",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1015690554",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1562868377",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1279524148",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1151282249",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1015691582",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/1264835656",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/us/artist/2021996",
+     "type": "apple"
+    },
+    {
+     "target": "https://www.worldcat.org/identities/lccn-n80002299/",
+     "type": "worldcat"
+    },
+    {
+     "target": "https://ci.nii.ac.jp/author/DA00168337",
+     "type": "ac"
+    },
+    {
+     "target": "https://id.ndl.go.jp/auth/ndlna/00460314",
+     "type": "go"
+    },
+    {
+     "target": "http://id.loc.gov/authorities/names/n80002299",
+     "type": "loc"
+    },
+    {
+     "target": "https://www.bandsintown.com/a/166315",
+     "type": "bandsintown"
+    },
+    {
+     "target": "https://www.45cat.com/vinyl/artist/alan-watts",
+     "type": "45cat"
+    },
+    {
+     "target": "https://www.discogs.com/artist/3192839",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.discogs.com/artist/5157184",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.discogs.com/artist/5286949",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.discogs.com/artist/7822951",
+     "type": "discogs"
+    },
+    {
+     "target": "https://openlibrary.org/authors/OL422625A",
+     "type": "openlibrary"
+    },
+    {
+     "target": "https://alanwatts.com/",
+     "type": "alanwatts"
+    },
+    {
+     "target": "https://www.facebook.com/AlanWattsAuthor",
+     "type": "facebook"
+    },
+    {
+     "target": "https://id.oclc.org/worldcat/entity/E39PBJxmCRfqXmMdpvGqW7QQbd",
+     "type": "oclc"
+    },
+    {
+     "target": "https://catalogue.bnf.fr/ark:/12148/cb11928938c",
+     "type": "bnf"
+    },
+    {
+     "target": "https://www.imdb.com/name/nm3687362/",
+     "type": "imdb"
+    },
+    {
+     "target": "http://snaccooperative.org/ark:/99166/w670960w",
+     "type": "snaccooperative"
+    },
+    {
+     "target": "https://upload.wikimedia.org/wikipedia/en/9/97/Alan_Watts.png",
+     "type": "wikimedia"
+    }
+   ],
+   "oldids": [],
+   "overview": null,
+   "rating": {
+    "Count": 0,
+    "Value": null
+   },
+   "sortname": "Watts, Alan",
+   "status": "ended",
+   "type": "Person"
+  }
+ ],
+ "releasestatuses": [
+  "Official"
+ ]
+}

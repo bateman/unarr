@@ -1,0 +1,17 @@
+{
+ "firstDayOfWeek": 0,
+ "calendarWeekColumnHeader": "ddd DD/MM",
+ "shortDateFormat": "YYYY-MM-DD",
+ "longDateFormat": "dddd, D MMMM YYYY",
+ "timeFormat": "h(:mm)a",
+ "showRelativeDates": true,
+ "enableColorImpairedMode": true,
+ "uiLanguage": 1,
+ "expandAlbumByDefault": true,
+ "expandSingleByDefault": false,
+ "expandEPByDefault": true,
+ "expandBroadcastByDefault": false,
+ "expandOtherByDefault": false,
+ "theme": "dark",
+ "id": 1
+}

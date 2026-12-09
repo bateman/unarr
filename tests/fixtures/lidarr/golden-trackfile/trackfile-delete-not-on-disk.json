@@ -1,0 +1,9 @@
+{
+  "body": null,
+  "recordedAt": "2026-12-09T11:56:08Z",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/trackfile/50005"
+  },
+  "status": 200
+}

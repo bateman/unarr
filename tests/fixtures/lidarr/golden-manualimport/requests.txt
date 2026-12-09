@@ -1,0 +1,15 @@
+# Milestone 6d, first half: the interactive import's reprocessing
+# (`POST /manualimport`): the files of a folder listed, then sent back
+# with an album and a release picked, as the UI does when the user
+# picks them; recorded from the real Lidarr on the fixture,
+# `make golden-lidarr-manualimport`. The tagged clips of Remixes
+# (tests/fixtures/music) are put in /downloads/manual.
+
+mock - POST /mock/fs/write?path=/downloads/manual/Franz%20Ferdinand%20-%20Remixes%20-%2001%20-%20The%20Fallen%20%28Ruined%20by%20Justice%29.mp3&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2001%20-%20The%20Fallen%20%28Ruined%20by%20Justice%29.mp3
+mock - POST /mock/fs/write?path=/downloads/manual/Franz%20Ferdinand%20-%20Remixes%20-%2002%20-%20I%E2%80%99m%20Your%20Villain%20%28Remixed%20by%20Lindstrom%29.mp3&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2002%20-%20I%E2%80%99m%20Your%20Villain%20%28Remixed%20by%20Lindstrom%29.mp3
+mock - POST /mock/fs/write?path=/downloads/manual/Franz%20Ferdinand%20-%20Remixes%20-%2003%20-%20Do%20You%20Want%20To%20%28Erol%20Alkan%E2%80%99s%20Glam%20Racket%29.mp3&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2003%20-%20Do%20You%20Want%20To%20%28Erol%20Alkan%E2%80%99s%20Glam%20Racket%29.mp3
+mock - POST /mock/fs/write?path=/downloads/manual/Franz%20Ferdinand%20-%20Remixes%20-%2004%20-%20Outsiders%20%28Remixed%20by%20Isol%C3%A9e%29.mp3&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2004%20-%20Outsiders%20%28Remixed%20by%20Isol%C3%A9e%29.mp3
+manualimport-folder GET /api/v1/manualimport?folder=/downloads/manual&filterExistingFiles=true
+manualimport-reprocess-release POST /api/v1/manualimport bodies/reprocess-release.json
+manualimport-reprocess-other-album POST /api/v1/manualimport bodies/reprocess-other-album.json
+manualimport-reprocess-quality POST /api/v1/manualimport bodies/reprocess-quality.json

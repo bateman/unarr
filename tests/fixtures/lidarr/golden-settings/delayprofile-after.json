@@ -1,0 +1,58 @@
+{
+  "body": [
+    {
+      "bypassIfAboveCustomFormatScore": false,
+      "bypassIfHighestQuality": true,
+      "id": 1,
+      "items": [
+        {
+          "allowed": true,
+          "delay": 0,
+          "name": "Usenet",
+          "protocol": "UsenetDownloadProtocol"
+        },
+        {
+          "allowed": true,
+          "delay": 0,
+          "name": "Torrent",
+          "protocol": "TorrentDownloadProtocol"
+        }
+      ],
+      "minimumCustomFormatScore": 0,
+      "name": "Default",
+      "order": 2147483647,
+      "tags": []
+    },
+    {
+      "bypassIfAboveCustomFormatScore": false,
+      "bypassIfHighestQuality": false,
+      "id": 2,
+      "items": [
+        {
+          "allowed": true,
+          "delay": 0,
+          "name": "Torrent",
+          "protocol": "TorrentDownloadProtocol"
+        },
+        {
+          "allowed": false,
+          "delay": 120,
+          "name": "Usenet",
+          "protocol": "UsenetDownloadProtocol"
+        }
+      ],
+      "minimumCustomFormatScore": 0,
+      "name": "Torrents only",
+      "order": 1,
+      "tags": [
+        2
+      ]
+    }
+  ],
+  "recordedAt": "2026-12-09T09:30:31Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/delayprofile"
+  },
+  "status": 200
+}

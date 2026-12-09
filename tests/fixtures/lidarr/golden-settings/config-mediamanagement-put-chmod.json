@@ -1,0 +1,23 @@
+{
+  "body": [
+    {
+      "attemptedValue": "888",
+      "errorCode": "FolderChmodValidator",
+      "errorMessage": "Must contain a valid Unix permissions octal",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Chmod Folder",
+        "propertyValue": "888"
+      },
+      "propertyName": "ChmodFolder",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T09:30:29Z",
+  "request": {
+    "body": "bodies/config-mediamanagement-put-chmod.json",
+    "method": "PUT",
+    "path": "/api/v1/config/mediamanagement/1"
+  },
+  "status": 400
+}

@@ -1,0 +1,37 @@
+{
+  "body": {
+    "id": 2,
+    "includeCustomFormatWhenRenaming": false,
+    "name": "Vinyl",
+    "specifications": [
+      {
+        "fields": [
+          {
+            "advanced": false,
+            "helpText": "Custom Format RegEx is Case Insensitive",
+            "isFloat": false,
+            "label": "Regular Expression",
+            "name": "value",
+            "order": 0,
+            "privacy": "normal",
+            "type": "textbox",
+            "value": "vinyl"
+          }
+        ],
+        "implementation": "ReleaseTitleSpecification",
+        "implementationName": "Release Title",
+        "infoLink": "https://wiki.servarr.com/lidarr/settings#custom-formats-2",
+        "name": "vinyl",
+        "negate": false,
+        "required": false
+      }
+    ]
+  },
+  "recordedAt": "2026-12-09T09:30:32Z",
+  "request": {
+    "body": "bodies/customformat-create-again.json",
+    "method": "POST",
+    "path": "/api/v1/customformat"
+  },
+  "status": 201
+}

@@ -1,0 +1,9 @@
+{
+ "name": "Library",
+ "path": "/downloads/library2",
+ "defaultMetadataProfileId": 99,
+ "defaultQualityProfileId": 0,
+ "defaultMonitorOption": "future",
+ "defaultNewItemMonitorOption": "none",
+ "defaultTags": []
+}

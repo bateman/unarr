@@ -1,0 +1,205 @@
+# Milestone 6d, first half: every settings page saved, as the UI saves
+# them, with the original's validation, and the catalogues edited (tags,
+# root folders, remote path mappings, the three kinds of profiles, custom
+# formats, auto tagging, custom filters, quality definitions, import list
+# exclusions, import lists, metadata writers). Recorded from the real
+# Lidarr on the fixture, `make golden-lidarr-settings`, after setup.sh put
+# four providers of classes the original no longer has in the copy: they
+# are gone at its start. Format as ../golden/requests.txt.
+
+# Gone at the start.
+indexer-after-start GET /api/v1/indexer
+notification-after-start GET /api/v1/notification
+metadata-after-start GET /api/v1/metadata
+
+# The UI page.
+config-ui-put PUT /api/v1/config/ui/1 bodies/config-ui-put.json
+config-ui-after GET /api/v1/config/ui
+config-ui-put-language-zero PUT /api/v1/config/ui/1 bodies/config-ui-put-language-zero.json
+config-ui-put-language-missing PUT /api/v1/config/ui/1 bodies/config-ui-put-language-missing.json
+config-ui-restore PUT /api/v1/config/ui/1 bodies/config-ui-restore.json
+
+# Media management: a save, then what the validation refuses one rule at a
+# time, then the recycling bin set and the page restored.
+config-mediamanagement-put PUT /api/v1/config/mediamanagement/1 bodies/config-mediamanagement-put.json
+config-mediamanagement-after GET /api/v1/config/mediamanagement
+config-mediamanagement-put-free-space PUT /api/v1/config/mediamanagement/1 bodies/config-mediamanagement-put-free-space.json
+config-mediamanagement-put-bin-missing PUT /api/v1/config/mediamanagement/1 bodies/config-mediamanagement-put-bin-missing.json
+config-mediamanagement-put-bin-root-folder PUT /api/v1/config/mediamanagement/1 bodies/config-mediamanagement-put-bin-root-folder.json
+config-mediamanagement-put-chmod PUT /api/v1/config/mediamanagement/1 bodies/config-mediamanagement-put-chmod.json
+config-mediamanagement-put-script PUT /api/v1/config/mediamanagement/1 bodies/config-mediamanagement-put-script.json
+config-mediamanagement-put-bin PUT /api/v1/config/mediamanagement/1 bodies/config-mediamanagement-put-bin.json
+config-mediamanagement-after-bin GET /api/v1/config/mediamanagement
+config-mediamanagement-restore PUT /api/v1/config/mediamanagement/1 bodies/config-mediamanagement-restore.json
+
+# Naming, and its examples as the page asks for them: with the settings
+# saved, then with those being edited in the query.
+config-naming-examples GET /api/v1/config/naming/examples
+config-naming-put PUT /api/v1/config/naming/1 bodies/config-naming-put.json
+config-naming-after GET /api/v1/config/naming
+config-naming-examples-after GET /api/v1/config/naming/examples
+config-naming-examples-query GET /api/v1/config/naming/examples?renameTracks=true&replaceIllegalCharacters=true&colonReplacementFormat=4&standardTrackFormat=%7BArtist%20Name%7D%20-%20%7BAlbum%20Title%7D%20-%20%7Btrack%3A00%7D%20-%20%7BTrack%20Title%7D&multiDiscTrackFormat=%7BMedium%20Format%7D%20%7Bmedium%3A00%7D%2F%7Btrack%3A00%7D%20-%20%7BTrack%20Title%7D&artistFolderFormat=%7BArtist%20Name%7D%20%28%7BArtist%20Disambiguation%7D%29&id=1
+config-naming-examples-query-empty GET /api/v1/config/naming/examples?renameTracks=true&standardTrackFormat=&multiDiscTrackFormat=&artistFolderFormat=&id=1
+config-naming-put-no-tokens PUT /api/v1/config/naming/1 bodies/config-naming-put-no-tokens.json
+config-naming-put-no-track-title PUT /api/v1/config/naming/1 bodies/config-naming-put-no-track-title.json
+config-naming-put-folder-no-name PUT /api/v1/config/naming/1 bodies/config-naming-put-folder-no-name.json
+config-naming-put-empty PUT /api/v1/config/naming/1 bodies/config-naming-put-empty.json
+config-naming-restore PUT /api/v1/config/naming/1 bodies/config-naming-restore.json
+
+# Metadata: tag writing asked for, a source of another server, one that
+# is no URL.
+config-metadataprovider-put PUT /api/v1/config/metadataprovider/1 bodies/config-metadataprovider-put.json
+config-metadataprovider-after GET /api/v1/config/metadataprovider
+config-metadataprovider-put-source PUT /api/v1/config/metadataprovider/1 bodies/config-metadataprovider-put-source.json
+config-metadataprovider-put-bad-url PUT /api/v1/config/metadataprovider/1 bodies/config-metadataprovider-put-bad-url.json
+config-metadataprovider-restore PUT /api/v1/config/metadataprovider/1 bodies/config-metadataprovider-restore.json
+
+# Indexer and download client options.
+config-indexer-put PUT /api/v1/config/indexer/1 bodies/config-indexer-put.json
+config-indexer-after GET /api/v1/config/indexer
+config-indexer-put-negative PUT /api/v1/config/indexer/1 bodies/config-indexer-put-negative.json
+config-indexer-put-rss-interval PUT /api/v1/config/indexer/1 bodies/config-indexer-put-rss-interval.json
+config-indexer-restore PUT /api/v1/config/indexer/1 bodies/config-indexer-restore.json
+config-downloadclient-put PUT /api/v1/config/downloadclient/1 bodies/config-downloadclient-put.json
+config-downloadclient-after GET /api/v1/config/downloadclient
+config-downloadclient-restore PUT /api/v1/config/downloadclient/1 bodies/config-downloadclient-restore.json
+
+# Tags.
+tag-create POST /api/v1/tag bodies/tag-create.json
+tag-create-taken POST /api/v1/tag bodies/tag-create-taken.json
+tag-create-empty POST /api/v1/tag bodies/tag-create-empty.json
+tag-create-other POST /api/v1/tag bodies/tag-create-other.json
+tag-update PUT /api/v1/tag/{id:tag-create} bodies/tag-update.json
+tag-update-missing PUT /api/v1/tag/999 bodies/tag-update-missing.json
+tag-after GET /api/v1/tag
+
+# Root folders: one added under a folder the mock makes (with no audio
+# in it, so that its scan imports nothing), the refusals,
+# an edit (its path cannot change), the deletion.
+mock - POST /mock/fs/write?path=/downloads/library/readme.txt&music=formats/01.flac
+rootfolder-create POST /api/v1/rootfolder bodies/rootfolder-create.json
+rootfolder-create-missing POST /api/v1/rootfolder bodies/rootfolder-create-missing.json
+rootfolder-create-existing POST /api/v1/rootfolder bodies/rootfolder-create-existing.json
+rootfolder-create-relative POST /api/v1/rootfolder bodies/rootfolder-create-relative.json
+rootfolder-create-empty POST /api/v1/rootfolder bodies/rootfolder-create-empty.json
+rootfolder-create-no-name POST /api/v1/rootfolder bodies/rootfolder-create-no-name.json
+rootfolder-create-bad-profiles POST /api/v1/rootfolder bodies/rootfolder-create-bad-profiles.json
+rootfolder-update PUT /api/v1/rootfolder/{id:rootfolder-create} bodies/rootfolder-update.json
+rootfolder-update-path PUT /api/v1/rootfolder/{id:rootfolder-create} bodies/rootfolder-update-path.json
+rootfolder-after GET /api/v1/rootfolder
+rootfolder-delete DELETE /api/v1/rootfolder/{id:rootfolder-create}
+rootfolder-delete-missing DELETE /api/v1/rootfolder/999
+
+# Remote path mappings.
+remotepathmapping-create POST /api/v1/remotepathmapping bodies/remotepathmapping-create.json
+remotepathmapping-create-duplicate POST /api/v1/remotepathmapping bodies/remotepathmapping-create-duplicate.json
+remotepathmapping-create-no-host POST /api/v1/remotepathmapping bodies/remotepathmapping-create-no-host.json
+remotepathmapping-create-missing-local POST /api/v1/remotepathmapping bodies/remotepathmapping-create-missing-local.json
+remotepathmapping-update PUT /api/v1/remotepathmapping/{id:remotepathmapping-create} bodies/remotepathmapping-update.json
+remotepathmapping-after GET /api/v1/remotepathmapping
+remotepathmapping-delete DELETE /api/v1/remotepathmapping/{id:remotepathmapping-create}
+remotepathmapping-delete-missing DELETE /api/v1/remotepathmapping/999
+
+# Delay profiles.
+delayprofile-create-no-tags POST /api/v1/delayprofile bodies/delayprofile-create-no-tags.json
+delayprofile-create POST /api/v1/delayprofile bodies/delayprofile-create.json
+delayprofile-update PUT /api/v1/delayprofile/{id:delayprofile-create} bodies/delayprofile-update.json
+delayprofile-reorder PUT /api/v1/delayprofile/reorder/{id:delayprofile-create}
+delayprofile-after GET /api/v1/delayprofile
+delayprofile-delete DELETE /api/v1/delayprofile/{id:delayprofile-create}
+delayprofile-delete-default DELETE /api/v1/delayprofile/1
+
+# Release profiles.
+releaseprofile-create POST /api/v1/releaseprofile bodies/releaseprofile-create.json
+releaseprofile-create-no-terms POST /api/v1/releaseprofile bodies/releaseprofile-create-no-terms.json
+releaseprofile-create-missing-indexer POST /api/v1/releaseprofile bodies/releaseprofile-create-missing-indexer.json
+releaseprofile-update PUT /api/v1/releaseprofile/{id:releaseprofile-create} bodies/releaseprofile-update.json
+releaseprofile-after GET /api/v1/releaseprofile
+releaseprofile-delete DELETE /api/v1/releaseprofile/{id:releaseprofile-create}
+
+# Custom filters.
+customfilter-create POST /api/v1/customfilter bodies/customfilter-create.json
+customfilter-update PUT /api/v1/customfilter/{id:customfilter-create} bodies/customfilter-update.json
+customfilter-after GET /api/v1/customfilter
+customfilter-delete DELETE /api/v1/customfilter/{id:customfilter-create}
+
+# Auto tagging (tag 1 is the one made above).
+autotagging-create POST /api/v1/autotagging bodies/autotagging-create.json
+autotagging-create-no-name POST /api/v1/autotagging bodies/autotagging-create-no-name.json
+autotagging-create-no-tags POST /api/v1/autotagging bodies/autotagging-create-no-tags.json
+autotagging-create-no-specs POST /api/v1/autotagging bodies/autotagging-create-no-specs.json
+autotagging-update PUT /api/v1/autotagging/{id:autotagging-create} bodies/autotagging-update.json
+autotagging-after GET /api/v1/autotagging
+autotagging-delete DELETE /api/v1/autotagging/{id:autotagging-create}
+
+# Tags in use cannot... and the details of a tag.
+tag-detail GET /api/v1/tag/detail/{id:tag-create}
+tag-delete DELETE /api/v1/tag/{id:tag-create-other}
+tag-delete-missing DELETE /api/v1/tag/999
+
+# Custom formats.
+customformat-create POST /api/v1/customformat bodies/customformat-create.json
+customformat-create-taken POST /api/v1/customformat bodies/customformat-create-taken.json
+customformat-create-no-specs POST /api/v1/customformat bodies/customformat-create-no-specs.json
+customformat-create-bad-regex POST /api/v1/customformat bodies/customformat-create-bad-regex.json
+customformat-update PUT /api/v1/customformat/{id:customformat-create} bodies/customformat-update.json
+customformat-after GET /api/v1/customformat
+qualityprofile-after-customformat GET /api/v1/qualityprofile/1
+customformat-delete DELETE /api/v1/customformat/{id:customformat-create}
+customformat-delete-missing DELETE /api/v1/customformat/99999
+customformat-create-again POST /api/v1/customformat bodies/customformat-create-again.json
+customformat-after-again GET /api/v1/customformat
+
+# Quality profiles.
+qualityprofile-create-nothing-allowed POST /api/v1/qualityprofile bodies/qualityprofile-create-nothing-allowed.json
+qualityprofile-create POST /api/v1/qualityprofile bodies/qualityprofile-create.json
+qualityprofile-create-taken POST /api/v1/qualityprofile bodies/qualityprofile-create-taken.json
+qualityprofile-create-no-name POST /api/v1/qualityprofile bodies/qualityprofile-create-no-name.json
+qualityprofile-create-bad-cutoff POST /api/v1/qualityprofile bodies/qualityprofile-create-bad-cutoff.json
+qualityprofile-update PUT /api/v1/qualityprofile/{id:qualityprofile-create} bodies/qualityprofile-update.json
+qualityprofile-after GET /api/v1/qualityprofile/{id:qualityprofile-create}
+qualityprofile-delete DELETE /api/v1/qualityprofile/{id:qualityprofile-create}
+qualityprofile-delete-missing DELETE /api/v1/qualityprofile/999
+qualityprofile-delete-used DELETE /api/v1/qualityprofile/2
+
+# Metadata profiles.
+metadataprofile-schema GET /api/v1/metadataprofile/schema
+metadataprofile-create POST /api/v1/metadataprofile bodies/metadataprofile-create.json
+metadataprofile-create-none POST /api/v1/metadataprofile bodies/metadataprofile-create-none.json
+metadataprofile-create-no-name POST /api/v1/metadataprofile bodies/metadataprofile-create-no-name.json
+metadataprofile-create-nothing-allowed POST /api/v1/metadataprofile bodies/metadataprofile-create-nothing-allowed.json
+metadataprofile-update PUT /api/v1/metadataprofile/{id:metadataprofile-create} bodies/metadataprofile-update.json
+metadataprofile-after GET /api/v1/metadataprofile/{id:metadataprofile-create}
+metadataprofile-delete DELETE /api/v1/metadataprofile/{id:metadataprofile-create}
+metadataprofile-delete-missing DELETE /api/v1/metadataprofile/999
+metadataprofile-delete-used DELETE /api/v1/metadataprofile/1
+
+# Quality definitions.
+qualitydefinition-put PUT /api/v1/qualitydefinition/1 bodies/qualitydefinition-put.json
+qualitydefinition-put-min-over-max PUT /api/v1/qualitydefinition/1 bodies/qualitydefinition-put-min-over-max.json
+qualitydefinition-update-many PUT /api/v1/qualitydefinition/update bodies/qualitydefinition-update-many.json
+qualitydefinition-after GET /api/v1/qualitydefinition
+qualitydefinition-restore PUT /api/v1/qualitydefinition/1 bodies/qualitydefinition-restore.json
+
+# Import list exclusions.
+importlistexclusion-create POST /api/v1/importlistexclusion bodies/importlistexclusion-create.json
+importlistexclusion-create-taken POST /api/v1/importlistexclusion bodies/importlistexclusion-create-taken.json
+importlistexclusion-create-empty POST /api/v1/importlistexclusion bodies/importlistexclusion-create-empty.json
+importlistexclusion-update PUT /api/v1/importlistexclusion/{id:importlistexclusion-create} bodies/importlistexclusion-update.json
+importlistexclusion-after GET /api/v1/importlistexclusion/{id:importlistexclusion-create}
+importlistexclusion-delete DELETE /api/v1/importlistexclusion/{id:importlistexclusion-create}
+importlistexclusion-delete-missing DELETE /api/v1/importlistexclusion/999
+
+# Import lists (decision 7: kept, never synced): a Last.fm tag list,
+# saved, edited and deleted.
+importlist-create POST /api/v1/importlist bodies/importlist-create.json
+importlist-create-no-root POST /api/v1/importlist?forceSave=true bodies/importlist-create-no-root.json
+importlist-update PUT /api/v1/importlist/{id:importlist-create}?forceSave=true bodies/importlist-update.json
+importlist-after GET /api/v1/importlist
+importlist-delete DELETE /api/v1/importlist/{id:importlist-create}
+sleep 3
+
+# The metadata writers: Kodi's turned on, then off again.
+metadata-update-kodi PUT /api/v1/metadata/1 bodies/metadata-update-kodi.json
+metadata-after-kodi GET /api/v1/metadata/1
+metadata-restore-kodi PUT /api/v1/metadata/1 bodies/metadata-restore-kodi.json

@@ -1,0 +1,11 @@
+{
+ "enabled": true,
+ "required": [
+  "FLAC"
+ ],
+ "ignored": [
+  "MP3-128"
+ ],
+ "indexerId": 0,
+ "tags": []
+}

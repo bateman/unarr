@@ -1,0 +1,286 @@
+{
+  "body": [
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "2026-03-07T15:30:23Z",
+        "artistName": "Course of Nature",
+        "artistType": "Group",
+        "cleanName": "coursenature",
+        "disambiguation": "",
+        "discogsId": 0,
+        "ended": true,
+        "foreignArtistId": "cef7cb41-f001-45e7-9e07-335a78232c05",
+        "genres": [
+          "Alternative Rock"
+        ],
+        "id": 16,
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Course_of_Nature"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/course_of_nature"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000782815"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/1072899"
+          },
+          {
+            "name": "google",
+            "url": "https://play.google.com/store/music/artist?id=Awmfudstufp3w3cerlgr5d44a2e"
+          },
+          {
+            "name": "apple",
+            "url": "https://itunes.apple.com/us/artist/id150750"
+          }
+        ],
+        "metadataProfileId": 1,
+        "monitorNewItems": "all",
+        "monitored": true,
+        "nextAlbum": null,
+        "path": "/music/Course of Nature",
+        "qualityProfileId": 2,
+        "ratings": {
+          "value": 8.0,
+          "votes": 1
+        },
+        "sortName": "course nature",
+        "status": "ended",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 16,
+      "disambiguation": "",
+      "duration": 2502623,
+      "foreignAlbumId": "28faaf1a-3fb3-3cfd-9890-26defe74988e",
+      "genres": [
+        "Alternative Rock",
+        "Post-Grunge"
+      ],
+      "id": 56,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/5de91b82-113c-40ce-a511-a533a6ee9081/14902949682-1200.jpg",
+          "url": "/MediaCover/Albums/56/cover.jpg"
+        }
+      ],
+      "links": [
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1951676"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "CD",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": false,
+      "overview": "",
+      "profileId": 0,
+      "ratings": {
+        "value": 9.0,
+        "votes": 2
+      },
+      "releaseDate": "2002-02-26T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 56,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 2502623,
+          "foreignReleaseId": "5de91b82-113c-40ce-a511-a533a6ee9081",
+          "format": "CD",
+          "id": 689,
+          "label": [
+            "Atlantic",
+            "Lava"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Superkala",
+          "trackCount": 10
+        }
+      ],
+      "secondaryTypes": [],
+      "statistics": {
+        "percentOfTracks": 100,
+        "sizeOnDisk": 100391550,
+        "totalTrackCount": 10,
+        "trackCount": 10,
+        "trackFileCount": 10
+      },
+      "title": "Superkala"
+    },
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "2026-03-07T15:30:23Z",
+        "artistName": "Course of Nature",
+        "artistType": "Group",
+        "cleanName": "coursenature",
+        "disambiguation": "",
+        "discogsId": 0,
+        "ended": true,
+        "foreignArtistId": "cef7cb41-f001-45e7-9e07-335a78232c05",
+        "genres": [
+          "Alternative Rock"
+        ],
+        "id": 16,
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Course_of_Nature"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/course_of_nature"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000782815"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/1072899"
+          },
+          {
+            "name": "google",
+            "url": "https://play.google.com/store/music/artist?id=Awmfudstufp3w3cerlgr5d44a2e"
+          },
+          {
+            "name": "apple",
+            "url": "https://itunes.apple.com/us/artist/id150750"
+          }
+        ],
+        "metadataProfileId": 1,
+        "monitorNewItems": "all",
+        "monitored": true,
+        "nextAlbum": null,
+        "path": "/music/Course of Nature",
+        "qualityProfileId": 2,
+        "ratings": {
+          "value": 8.0,
+          "votes": 1
+        },
+        "sortName": "course nature",
+        "status": "ended",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 16,
+      "disambiguation": "",
+      "duration": 2280000,
+      "foreignAlbumId": "a346b399-01ac-32cc-b12a-dc53bbef0efa",
+      "genres": [
+        "Alternative Rock"
+      ],
+      "id": 398,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/6ebd11e9-af72-4088-9c0c-cc7dc4dc13eb/46332937432-1200.jpg",
+          "url": "/MediaCover/Albums/398/cover.jpg"
+        }
+      ],
+      "links": [
+        {
+          "name": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Damaged_(Course_of_Nature_album)"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q651994"
+        }
+      ],
+      "media": [
+        {
+          "mediumFormat": "CD",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": true,
+      "overview": "",
+      "profileId": 2,
+      "ratings": {
+        "value": 8.0,
+        "votes": 1
+      },
+      "releaseDate": "2008-01-29T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 398,
+          "country": [
+            "United States"
+          ],
+          "disambiguation": "",
+          "duration": 2280000,
+          "foreignReleaseId": "6ebd11e9-af72-4088-9c0c-cc7dc4dc13eb",
+          "format": "CD",
+          "id": 4940,
+          "label": [
+            "Silent Majority Group"
+          ],
+          "media": [
+            {
+              "mediumFormat": "CD",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Damaged",
+          "trackCount": 10
+        }
+      ],
+      "secondaryTypes": [],
+      "statistics": {
+        "percentOfTracks": 0,
+        "sizeOnDisk": 0,
+        "totalTrackCount": 10,
+        "trackCount": 10,
+        "trackFileCount": 0
+      },
+      "title": "Damaged"
+    }
+  ],
+  "recordedAt": "2026-12-09T08:10:37Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/album?artistId=16"
+  },
+  "status": 200
+}

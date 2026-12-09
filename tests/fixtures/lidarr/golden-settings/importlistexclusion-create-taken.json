@@ -1,0 +1,23 @@
+{
+  "body": [
+    {
+      "attemptedValue": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+      "errorCode": "ImportListExclusionExistsValidator",
+      "errorMessage": "This exclusion has already been added.",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Foreign Id",
+        "propertyValue": "5b11f4ce-a62d-471e-81fc-a69a8278c7da"
+      },
+      "propertyName": "ForeignId",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T09:30:32Z",
+  "request": {
+    "body": "bodies/importlistexclusion-create-taken.json",
+    "method": "POST",
+    "path": "/api/v1/importlistexclusion"
+  },
+  "status": 400
+}

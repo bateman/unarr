@@ -1,0 +1,23 @@
+{
+ "name": "Torrents first",
+ "items": [
+  {
+   "name": "Torrent",
+   "protocol": "TorrentDownloadProtocol",
+   "allowed": true,
+   "delay": 0
+  },
+  {
+   "name": "Usenet",
+   "protocol": "UsenetDownloadProtocol",
+   "allowed": true,
+   "delay": 120
+  }
+ ],
+ "bypassIfHighestQuality": false,
+ "bypassIfAboveCustomFormatScore": false,
+ "minimumCustomFormatScore": 0,
+ "tags": [
+  2
+ ]
+}

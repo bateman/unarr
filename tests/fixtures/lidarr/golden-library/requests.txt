@@ -1,0 +1,90 @@
+# Milestone 6d, first half: the library. Artists and albums looked up on
+# the metadata server (api.lidarr.audio, answered by the mock from
+# tests/fixtures/metadata), an artist and an album refreshed, an artist and
+# an album added, then artists and albums edited, monitored, moved and
+# deleted. Recorded from the real Lidarr on the fixture,
+# `make golden-lidarr-library`; RECORD_METADATA=1 lets the mock fetch an
+# answer it does not have yet. Format as ../golden/requests.txt.
+
+# Lookups: a search, an artist of the library and one it does not have by
+# their MusicBrainz ids, an id that is no id, one nobody has; an album
+# by its id, of the library and not; the search of both.
+artist-lookup-search GET /api/v1/artist/lookup?term=the%20la%27s
+artist-lookup-library GET /api/v1/artist/lookup?term=lidarr:bc91f8af-a6e5-46f3-b239-b5b1c390e535
+artist-lookup-mbid GET /api/v1/artist/lookup?term=lidarr:ff3e88b3-7354-4f30-967c-1a61ebc8c642
+artist-lookup-mbid-bad GET /api/v1/artist/lookup?term=lidarr:not-an-id
+artist-lookup-mbid-unknown GET /api/v1/artist/lookup?term=lidarr:00000000-0000-0000-0000-000000000000
+album-lookup-mbid GET /api/v1/album/lookup?term=lidarr:28ba021d-7784-4847-be2f-4508fec039f2
+album-lookup-library GET /api/v1/album/lookup?term=lidarr:6e111039-2375-33a1-8625-f63d2b293bf0
+album-lookup-search GET /api/v1/album/lookup?term=taoism
+search-mbid GET /api/v1/search?term=lidarr:ff3e88b3-7354-4f30-967c-1a61ebc8c642
+search-term GET /api/v1/search?term=the%20la%27s
+
+# A manual refresh of The Glove, then of its album.
+command-refresh-artist POST /api/v1/command bodies/command-refresh-artist.json
+sleep 15
+command-refresh-artist-get GET /api/v1/command/{id:command-refresh-artist}
+artist-82-after-refresh GET /api/v1/artist/82
+album-82-after-refresh GET /api/v1/album?artistId=82
+track-271-after-refresh GET /api/v1/track?albumId=271
+command-refresh-album POST /api/v1/command bodies/command-refresh-album.json
+sleep 10
+command-refresh-album-get GET /api/v1/command/{id:command-refresh-album}
+album-271-after-refresh GET /api/v1/album/271
+
+# Adding an artist: what the validation refuses, then The La's as the
+# Add New page sends it, the latest album monitored and new ones too.
+artist-add-no-path POST /api/v1/artist bodies/artist-add-no-path.json
+artist-add-missing-root POST /api/v1/artist bodies/artist-add-missing-root.json
+artist-add-missing-profile POST /api/v1/artist bodies/artist-add-missing-profile.json
+artist-add-no-name POST /api/v1/artist bodies/artist-add-no-name.json
+artist-add-existing POST /api/v1/artist bodies/artist-add-existing.json
+artist-add-unknown POST /api/v1/artist bodies/artist-add-unknown.json
+artist-add POST /api/v1/artist bodies/artist-add.json
+sleep 30
+artist-added GET /api/v1/artist/{id:artist-add}
+album-added GET /api/v1/album?artistId={id:artist-add}
+command-after-add GET /api/v1/command
+artist-lookup-added GET /api/v1/artist/lookup?term=lidarr:ff3e88b3-7354-4f30-967c-1a61ebc8c642
+
+# Adding an album whose artist the library does not have: the artist is
+# added unrefreshed, the album refreshed.
+album-add POST /api/v1/album bodies/album-add.json
+sleep 15
+album-added-one GET /api/v1/album/{id:album-add}
+artist-of-album-added GET /api/v1/artist?mbId=26e149d7-98bb-4d47-aa14-2030b1824376
+
+# Editing artists: what the validation refuses, The Glove unmonitored on
+# another profile, Julian Plenti moved, two artists edited together.
+artist-put-missing-profile PUT /api/v1/artist/82 bodies/artist-put-missing-profile.json
+artist-put-root-as-path PUT /api/v1/artist/82 bodies/artist-put-root-as-path.json
+artist-put-missing PUT /api/v1/artist/999999 bodies/artist-put-missing.json
+artist-put PUT /api/v1/artist/82 bodies/artist-put.json
+artist-after-put GET /api/v1/artist/82
+artist-put-move PUT /api/v1/artist/39?moveFiles=true bodies/artist-put-move.json
+sleep 5
+artist-after-move GET /api/v1/artist/39
+artist-editor-missing-profile PUT /api/v1/artist/editor bodies/artist-editor-missing-profile.json
+artist-editor PUT /api/v1/artist/editor bodies/artist-editor.json
+artist-after-editor GET /api/v1/artist/16
+
+# Albums: one unmonitored, monitored again, the album studio.
+album-put PUT /api/v1/album/271 bodies/album-put.json
+album-put-missing PUT /api/v1/album/999999 bodies/album-put-missing.json
+album-after-put GET /api/v1/album/271
+album-monitor PUT /api/v1/album/monitor bodies/album-monitor.json
+albumstudio POST /api/v1/albumstudio bodies/albumstudio.json
+sleep 3
+album-after-albumstudio GET /api/v1/album?artistId=16
+artist-after-albumstudio GET /api/v1/artist/92
+
+# Deletions: the added album, with an exclusion; the added artist with its
+# files; an artist from the editor; ids nobody has.
+album-delete DELETE /api/v1/album/{id:album-add}?deleteFiles=false&addImportListExclusion=true
+album-delete-missing DELETE /api/v1/album/999999
+artist-delete DELETE /api/v1/artist/{id:artist-add}?deleteFiles=true&addImportListExclusion=true
+artist-delete-missing DELETE /api/v1/artist/999999
+artist-editor-delete DELETE /api/v1/artist/editor bodies/artist-editor-delete.json
+sleep 3
+exclusions-after-delete GET /api/v1/importlistexclusion
+artist-after-delete GET /api/v1/artist

@@ -1,0 +1,362 @@
+{
+ "id": "e5f251cd-7fff-431f-9906-a3fd43b2592a",
+ "oldids": [],
+ "disambiguation": "",
+ "title": "There She Goes - The Collection",
+ "aliases": [],
+ "type": "Album",
+ "secondarytypes": [
+  "Compilation"
+ ],
+ "releasedate": "2015-01-01",
+ "artistid": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+ "rating": {
+  "Count": 0,
+  "Value": null
+ },
+ "links": [],
+ "genres": [],
+ "images": [],
+ "Releases": [
+  {
+   "Id": "c1493e19-fe61-4b4b-99a7-cfb3834162e3",
+   "OldIds": [],
+   "Title": "There She Goes - The Collection",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "Netherlands"
+   ],
+   "Label": [],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "CD"
+    }
+   ],
+   "ReleaseDate": "2015-01-01",
+   "TrackCount": 16,
+   "Tracks": [
+    {
+     "Id": "ff2e9f5f-7409-4a6b-8416-09d1cc9412a3",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "2103a765-470c-4617-84e1-4e4a5c7c1306",
+     "OldRecordingIds": [],
+     "TrackName": "Doledrum (BBC Session)",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 177000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "335a7e44-db78-4cac-b461-30acefe445e1",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "4466974e-2874-426b-bc88-a740d8060cdd",
+     "OldRecordingIds": [],
+     "TrackName": "I Can't Sleep",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 157000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "c0127eb3-9922-4bb7-a963-ddd1ebb83605",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "241d1f19-606e-400c-b55c-3aacc1e85bc5",
+     "OldRecordingIds": [],
+     "TrackName": "There She Goes",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 163000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "3412c126-0928-4ef4-857f-c335aea9ccec",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "cb26cb5e-a2be-4c3d-9a46-d14483f3a2f3",
+     "OldRecordingIds": [],
+     "TrackName": "Feelin'",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 105000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "a60486c2-17dc-455e-8607-d9561cb9dbcc",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "3266d2eb-dd45-4736-8300-546d510ed227",
+     "OldRecordingIds": [],
+     "TrackName": "Timeless Melody",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 182000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "7163ff18-5994-4af0-aca8-85fb5c6ba760",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "553a2057-1c30-46de-8534-c500a86c32bb",
+     "OldRecordingIds": [],
+     "TrackName": "Son Of A Gun",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 115000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "65583524-0f8d-4da8-b246-21c1af8cae10",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "f7f338b7-84f6-4272-82cf-4e7cc8198d0c",
+     "OldRecordingIds": [],
+     "TrackName": "Man I'm Only Human",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 272000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "9f650e40-3f54-4744-ab80-be2a2030bba9",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "af8204fb-5e73-4433-9db8-481ce639a783",
+     "OldRecordingIds": [],
+     "TrackName": "Way Out",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 153000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "4f936029-26fd-4783-9d94-95fb121b2613",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "9e7cb6ff-c10a-4be9-a78d-7d2f64b31026",
+     "OldRecordingIds": [],
+     "TrackName": "I.O.U. (Alternate Version)",
+     "TrackNumber": "9",
+     "TrackPosition": 9,
+     "DurationMs": 126000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "0d8562af-7f8e-4f55-96ef-bd329a0fb07b",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "9c4c47da-445f-4a20-8f3f-30813c657645",
+     "OldRecordingIds": [],
+     "TrackName": "Knock Me Down",
+     "TrackNumber": "10",
+     "TrackPosition": 10,
+     "DurationMs": 194000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "a3e8184b-96bc-4a48-b12c-bcc6d12255e3",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "56a2037f-2a95-45af-a377-c43b72863c87",
+     "OldRecordingIds": [],
+     "TrackName": "Over",
+     "TrackNumber": "11",
+     "TrackPosition": 11,
+     "DurationMs": 301000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "6424a4d2-85c5-47f9-a669-17f88cc012d5",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "fe745065-cd47-4098-a9b8-989885d382c0",
+     "OldRecordingIds": [],
+     "TrackName": "Come In Come Out (BBC Session)",
+     "TrackNumber": "12",
+     "TrackPosition": 12,
+     "DurationMs": 121000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "a1b6f94e-ff74-4f64-bc1a-1f5756e28669",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "06d2b1d8-edbb-41cc-866b-e45862a1f08b",
+     "OldRecordingIds": [],
+     "TrackName": "Failure",
+     "TrackNumber": "13",
+     "TrackPosition": 13,
+     "DurationMs": 174000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "6e47b67c-7990-4e28-b20f-cef88ef210e6",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "66042c3e-993d-4535-aea5-917ef4e23517",
+     "OldRecordingIds": [],
+     "TrackName": "Liberty Ship",
+     "TrackNumber": "14",
+     "TrackPosition": 14,
+     "DurationMs": 150000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "078b0f3a-885b-4d73-b90e-0d501e5944cc",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "6171fb0c-9705-40c0-a289-9e1a2f37e48d",
+     "OldRecordingIds": [],
+     "TrackName": "Who Knows?",
+     "TrackNumber": "15",
+     "TrackPosition": 15,
+     "DurationMs": 208000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "f50611be-7c88-4ad2-b24f-8b47e0a997e5",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "1b5539fe-cf77-4f25-876d-11db8be7dc46",
+     "OldRecordingIds": [],
+     "TrackName": "There She Goes (BBC Session)",
+     "TrackNumber": "16",
+     "TrackPosition": 16,
+     "DurationMs": 158000,
+     "MediumNumber": 1
+    }
+   ]
+  }
+ ],
+ "overview": null,
+ "artists": [
+  {
+   "artistaliases": [
+    "La's",
+    "The Las"
+   ],
+   "artistname": "The La’s",
+   "disambiguation": "",
+   "genres": [
+    "Jangle Pop",
+    "Indie Rock",
+    "Britpop",
+    "Indie Pop",
+    "Rock",
+    "Skiffle",
+    "Merseybeat"
+   ],
+   "id": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+   "images": [],
+   "links": [
+    {
+     "target": "https://www.discogs.com/artist/107074",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.bbc.co.uk/music/artists/ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "type": "bbc"
+    },
+    {
+     "target": "https://www.imdb.com/name/nm3082462/",
+     "type": "imdb"
+    },
+    {
+     "target": "https://www.wikidata.org/wiki/Q1860769",
+     "type": "wikidata"
+    },
+    {
+     "target": "https://www.allmusic.com/artist/mn0000104455",
+     "type": "allmusic"
+    },
+    {
+     "target": "https://rateyourmusic.com/artist/the_las",
+     "type": "rateyourmusic"
+    },
+    {
+     "target": "https://www.songkick.com/artists/86292",
+     "type": "songkick"
+    },
+    {
+     "target": "https://open.spotify.com/artist/47Z8LEl3LnQkcpva0xSthT",
+     "type": "spotify"
+    },
+    {
+     "target": "https://www.deezer.com/artist/7570",
+     "type": "deezer"
+    },
+    {
+     "target": "https://web.archive.org/web/20010428064808/http://www.geocities.com/the_las/",
+     "type": "archive"
+    },
+    {
+     "target": "https://www.setlist.fm/setlists/the-las-3d6bddf.html",
+     "type": "setlist"
+    },
+    {
+     "target": "https://tidal.com/artist/27561",
+     "type": "tidal"
+    },
+    {
+     "target": "https://music.youtube.com/channel/UCb3W8Vtown7Y7n5pf5JxBwA",
+     "type": "youtube"
+    },
+    {
+     "target": "https://music.apple.com/de/artist/343575",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/de/artist/343575",
+     "type": "apple"
+    },
+    {
+     "target": "https://www.qobuz.com/de-de/interpreter/-/62496",
+     "type": "qobuz"
+    },
+    {
+     "target": "https://www.qobuz.com/de-de/interpreter/-/62496",
+     "type": "qobuz"
+    },
+    {
+     "target": "https://ototoy.jp/_/default/a/680444",
+     "type": "ototoy"
+    },
+    {
+     "target": "https://music.apple.com/gb/artist/343575",
+     "type": "apple"
+    },
+    {
+     "target": "https://soundcloud.com/the-las",
+     "type": "soundcloud"
+    },
+    {
+     "target": "https://www.last.fm/music/+noredirect/The+La%E2%80%99s",
+     "type": "last"
+    },
+    {
+     "target": "https://open.qobuz.com/artist/62496",
+     "type": "qobuz"
+    }
+   ],
+   "oldids": [
+    "d6807b68-c457-45d6-8047-cb9414c3c0c4"
+   ],
+   "overview": null,
+   "rating": {
+    "Count": 2,
+    "Value": 7.0
+   },
+   "sortname": "La’s, The",
+   "status": "ended",
+   "type": "Group"
+  }
+ ],
+ "releasestatuses": [
+  "Official"
+ ]
+}

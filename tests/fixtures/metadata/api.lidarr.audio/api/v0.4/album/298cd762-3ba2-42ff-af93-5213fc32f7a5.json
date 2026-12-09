@@ -1,0 +1,268 @@
+{
+ "id": "298cd762-3ba2-42ff-af93-5213fc32f7a5",
+ "oldids": [],
+ "disambiguation": "",
+ "title": "Lost Tunes",
+ "aliases": [],
+ "type": "Album",
+ "secondarytypes": [
+  "Compilation"
+ ],
+ "releasedate": "2008-01-01",
+ "artistid": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+ "rating": {
+  "Count": 0,
+  "Value": null
+ },
+ "links": [],
+ "genres": [],
+ "images": [],
+ "Releases": [
+  {
+   "Id": "d23ca0c0-5fae-497f-92a9-9c05090d046b",
+   "OldIds": [],
+   "Title": "Lost Tunes",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "[Worldwide]"
+   ],
+   "Label": [
+    "UMC"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "Digital Media"
+    }
+   ],
+   "ReleaseDate": "2008-01-01",
+   "TrackCount": 8,
+   "Tracks": [
+    {
+     "Id": "4f96630f-df00-47e1-b3bd-370bbfd28315",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "31905e3e-daef-422d-8bf5-71623d04a9f5",
+     "OldRecordingIds": [],
+     "TrackName": "Son Of A Gun (John Porter Outtake 1)",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 114000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "e9520958-00d7-499c-b120-109d440ed37b",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "72e47bff-1336-44ca-b841-aa4f90a7906d",
+     "OldRecordingIds": [],
+     "TrackName": "Doledrum (John Leckie Mix)",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 167000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "3fc4721b-01de-4eff-b5cd-f0f3646369c7",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "85197e20-23ab-4abc-9e7f-9935e08fff4d",
+     "OldRecordingIds": [],
+     "TrackName": "Come In Come Out (John Leckie Mix)",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 121000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "f33389a1-7fa8-495b-a74f-47a0328f953f",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "42dd2dac-660c-402f-b008-f09de9ee1e61",
+     "OldRecordingIds": [],
+     "TrackName": "Way Out (Bob Andrews Mix)",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 173000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "095a11ae-38ad-4f15-a7a0-426738b81042",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "1b396185-a3cd-4f6b-9e08-54b17aec2888",
+     "OldRecordingIds": [],
+     "TrackName": "Doledrum (Bob Andrews Mix)",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 174000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "fa8c1738-4ad3-4f17-b091-01cebea9b7ab",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "db24a1d8-f65b-4e93-a312-1c1a5b3c599b",
+     "OldRecordingIds": [],
+     "TrackName": "Clean Profit (Jeremy Allom Mix)",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 107000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "3223d193-7122-4589-908e-c5d9434cf0e4",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "a9a27279-8666-4e89-9fc6-ea6aefa9dd25",
+     "OldRecordingIds": [],
+     "TrackName": "Son Of A Gun (Jeremy Allom Mix)",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 114000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "86676759-4433-43de-935b-9991986b2224",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "71642187-5fab-4e97-b189-d9ecc3ca8c97",
+     "OldRecordingIds": [],
+     "TrackName": "Come In Come Out (Steve Lillywhite Mix)",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 133000,
+     "MediumNumber": 1
+    }
+   ]
+  }
+ ],
+ "overview": null,
+ "artists": [
+  {
+   "artistaliases": [
+    "La's",
+    "The Las"
+   ],
+   "artistname": "The La’s",
+   "disambiguation": "",
+   "genres": [
+    "Jangle Pop",
+    "Indie Rock",
+    "Britpop",
+    "Indie Pop",
+    "Rock",
+    "Skiffle",
+    "Merseybeat"
+   ],
+   "id": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+   "images": [],
+   "links": [
+    {
+     "target": "https://www.discogs.com/artist/107074",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.bbc.co.uk/music/artists/ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "type": "bbc"
+    },
+    {
+     "target": "https://www.imdb.com/name/nm3082462/",
+     "type": "imdb"
+    },
+    {
+     "target": "https://www.wikidata.org/wiki/Q1860769",
+     "type": "wikidata"
+    },
+    {
+     "target": "https://www.allmusic.com/artist/mn0000104455",
+     "type": "allmusic"
+    },
+    {
+     "target": "https://rateyourmusic.com/artist/the_las",
+     "type": "rateyourmusic"
+    },
+    {
+     "target": "https://www.songkick.com/artists/86292",
+     "type": "songkick"
+    },
+    {
+     "target": "https://open.spotify.com/artist/47Z8LEl3LnQkcpva0xSthT",
+     "type": "spotify"
+    },
+    {
+     "target": "https://www.deezer.com/artist/7570",
+     "type": "deezer"
+    },
+    {
+     "target": "https://web.archive.org/web/20010428064808/http://www.geocities.com/the_las/",
+     "type": "archive"
+    },
+    {
+     "target": "https://www.setlist.fm/setlists/the-las-3d6bddf.html",
+     "type": "setlist"
+    },
+    {
+     "target": "https://tidal.com/artist/27561",
+     "type": "tidal"
+    },
+    {
+     "target": "https://music.youtube.com/channel/UCb3W8Vtown7Y7n5pf5JxBwA",
+     "type": "youtube"
+    },
+    {
+     "target": "https://music.apple.com/de/artist/343575",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/de/artist/343575",
+     "type": "apple"
+    },
+    {
+     "target": "https://www.qobuz.com/de-de/interpreter/-/62496",
+     "type": "qobuz"
+    },
+    {
+     "target": "https://www.qobuz.com/de-de/interpreter/-/62496",
+     "type": "qobuz"
+    },
+    {
+     "target": "https://ototoy.jp/_/default/a/680444",
+     "type": "ototoy"
+    },
+    {
+     "target": "https://music.apple.com/gb/artist/343575",
+     "type": "apple"
+    },
+    {
+     "target": "https://soundcloud.com/the-las",
+     "type": "soundcloud"
+    },
+    {
+     "target": "https://www.last.fm/music/+noredirect/The+La%E2%80%99s",
+     "type": "last"
+    },
+    {
+     "target": "https://open.qobuz.com/artist/62496",
+     "type": "qobuz"
+    }
+   ],
+   "oldids": [
+    "d6807b68-c457-45d6-8047-cb9414c3c0c4"
+   ],
+   "overview": null,
+   "rating": {
+    "Count": 2,
+    "Value": 7.0
+   },
+   "sortname": "La’s, The",
+   "status": "ended",
+   "type": "Group"
+  }
+ ],
+ "releasestatuses": [
+  "Official"
+ ]
+}

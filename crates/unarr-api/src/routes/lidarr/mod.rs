@@ -4,14 +4,17 @@
 //!
 //! Milestone 6a made the library readable; 6b adds the acquisition: the
 //! commands, releases, the queue and the indexer and download client
-//! writes. Other writes still answer 405 (no handler for the method).
+//! writes; 6d the settings, the catalogues and the library's writes.
 
 pub mod activity;
 pub mod catalog;
+pub mod catalog_writes;
 pub mod config;
+pub mod config_writes;
 pub mod feed;
 pub mod import;
 pub mod library;
+pub mod library_writes;
 pub mod queue;
 pub mod release;
 pub mod resources;
@@ -104,16 +107,6 @@ where
     }))
 }
 
-/// A provider kind's reads.
-macro_rules! provider_reads {
-    ($router:expr, $base:literal, $list:ident, $one:ident, $schema:ident, $entity:literal) => {
-        $router
-            .route($base, get(shared_providers::$list))
-            .route(concat!($base, "/schema"), get(shared_providers::$schema))
-            .route(concat!($base, "/{id}"), by_id(shared_providers::$one, $entity))
-    };
-}
-
 /// Routes under `/api/v1`.
 pub fn api_router() -> Router<AppState> {
     let router = Router::new()
@@ -128,6 +121,11 @@ pub fn api_router() -> Router<AppState> {
         .route("/system/task/{id}", get(system::task))
         .route("/system/backup", get(backup::list))
         .route("/system/backup/{id}", delete(backup::delete))
+        .route(
+            "/system/backup/restore/upload",
+            post(backup::restore_upload).layer(axum::extract::DefaultBodyLimit::max(backup::UPLOAD_LIMIT)),
+        )
+        .route("/system/backup/restore/{id}", post(backup::restore))
         .route(
             "/command",
             get(crate::routes::command::list).post(crate::routes::command::start),
@@ -148,63 +146,180 @@ pub fn api_router() -> Router<AppState> {
             "/config/host",
             get(shared_config::host).layer(map_response(through_mvc)),
         )
-        .route("/config/host/{id}", get(shared_config::host))
+        .route(
+            "/config/host/{id}",
+            get(shared_config::host).put(crate::routes::settings_writes::host),
+        )
         .route("/config/ui", get(config::ui))
-        .route("/config/ui/{id}", get(config::ui))
+        .route("/config/ui/{id}", get(config::ui).put(config_writes::ui))
         .route("/config/downloadclient", get(shared_config::download_client))
-        .route("/config/downloadclient/{id}", get(shared_config::download_client))
+        .route(
+            "/config/downloadclient/{id}",
+            get(shared_config::download_client).put(crate::routes::settings_writes::download_client),
+        )
         .route("/config/indexer", get(config::indexer))
-        .route("/config/indexer/{id}", get(config::indexer))
+        .route(
+            "/config/indexer/{id}",
+            get(config::indexer).put(config_writes::indexer),
+        )
         .route("/config/mediamanagement", get(config::media_management))
-        .route("/config/mediamanagement/{id}", get(config::media_management))
+        .route(
+            "/config/mediamanagement/{id}",
+            get(config::media_management).put(config_writes::media_management),
+        )
         .route("/config/metadataprovider", get(config::metadata_provider))
-        .route("/config/metadataprovider/{id}", get(config::metadata_provider))
+        .route(
+            "/config/metadataprovider/{id}",
+            get(config::metadata_provider).put(config_writes::metadata_provider),
+        )
         .route("/config/naming", get(config::naming))
-        .route("/config/naming/{id}", get(config::naming))
-        .route("/tag", get(shared_catalog::tags))
+        .route("/config/naming/examples", get(config_writes::naming_examples))
+        .route(
+            "/config/naming/{id}",
+            get(config::naming).put(config_writes::naming),
+        )
+        .route(
+            "/tag",
+            get(shared_catalog::tags).post(crate::routes::settings_writes::tag_create),
+        )
         .route("/tag/detail", get(catalog::tag_details))
         .route("/tag/detail/{id}", get(catalog::tag_detail))
-        .route("/tag/{id}", by_id(shared_catalog::tag, "Tag"))
-        .route("/rootfolder", get(catalog::root_folders))
-        .route("/rootfolder/{id}", get(catalog::root_folder))
+        .route(
+            "/tag/{id}",
+            by_id(shared_catalog::tag, "Tag")
+                .put(crate::routes::settings_writes::tag_update)
+                .delete(crate::routes::settings_writes::tag_delete),
+        )
+        .route(
+            "/rootfolder",
+            get(catalog::root_folders).post(catalog_writes::root_folder_create),
+        )
+        .route(
+            "/rootfolder/{id}",
+            get(catalog::root_folder)
+                .put(catalog_writes::root_folder_update)
+                .delete(catalog_writes::root_folder_delete),
+        )
         .route("/language", get(catalog::languages))
         .route("/language/{id}", get(catalog::language))
         .route("/indexerflag", get(catalog::indexer_flags))
         .route("/qualitydefinition", get(catalog::quality_definitions))
-        .route("/qualitydefinition/{id}", get(catalog::quality_definition))
-        .route("/qualityprofile", get(catalog::quality_profiles))
+        .route(
+            "/qualitydefinition/update",
+            put(crate::routes::settings_writes::quality_definition_update_many),
+        )
+        .route(
+            "/qualitydefinition/{id}",
+            get(catalog::quality_definition).put(crate::routes::settings_writes::quality_definition_update),
+        )
+        .route(
+            "/qualityprofile",
+            get(catalog::quality_profiles).post(crate::routes::settings_writes::quality_profile_create),
+        )
         .route("/qualityprofile/schema", get(catalog::quality_profile_schema))
-        .route("/qualityprofile/{id}", get(catalog::quality_profile))
-        .route("/metadataprofile", get(catalog::metadata_profiles))
+        .route(
+            "/qualityprofile/{id}",
+            get(catalog::quality_profile)
+                .put(crate::routes::settings_writes::quality_profile_update)
+                .delete(crate::routes::settings_writes::quality_profile_delete),
+        )
+        .route(
+            "/metadataprofile",
+            get(catalog::metadata_profiles).post(catalog_writes::metadata_profile_create),
+        )
         .route("/metadataprofile/schema", get(catalog::metadata_profile_schema))
-        .route("/metadataprofile/{id}", get(catalog::metadata_profile_one))
-        .route("/delayprofile", get(catalog::delay_profiles))
-        .route("/delayprofile/{id}", get(catalog::delay_profile))
-        .route("/releaseprofile", get(shared_providers::release_profiles))
+        .route(
+            "/metadataprofile/{id}",
+            get(catalog::metadata_profile_one)
+                .put(catalog_writes::metadata_profile_update)
+                .delete(catalog_writes::metadata_profile_delete),
+        )
+        .route(
+            "/delayprofile",
+            get(catalog::delay_profiles).post(catalog_writes::delay_profile_create),
+        )
+        .route(
+            "/delayprofile/reorder/{id}",
+            put(catalog_writes::delay_profile_reorder),
+        )
+        .route(
+            "/delayprofile/{id}",
+            get(catalog::delay_profile)
+                .put(catalog_writes::delay_profile_update)
+                .delete(catalog_writes::delay_profile_delete),
+        )
+        .route(
+            "/releaseprofile",
+            get(shared_providers::release_profiles)
+                .post(crate::routes::settings_writes::release_profile_create),
+        )
         .route(
             "/releaseprofile/{id}",
-            by_id(shared_providers::release_profile, "ReleaseProfile"),
+            by_id(shared_providers::release_profile, "ReleaseProfile")
+                .put(crate::routes::settings_writes::release_profile_update)
+                .delete(crate::routes::settings_writes::release_profile_delete),
         )
-        .route("/remotepathmapping", get(shared_providers::remote_path_mappings))
+        .route(
+            "/remotepathmapping",
+            get(shared_providers::remote_path_mappings)
+                .post(crate::routes::settings_writes::remote_path_mapping_create),
+        )
         .route(
             "/remotepathmapping/{id}",
-            by_id(shared_providers::remote_path_mapping, "RemotePathMapping"),
+            by_id(shared_providers::remote_path_mapping, "RemotePathMapping")
+                .put(crate::routes::settings_writes::remote_path_mapping_update)
+                .delete(crate::routes::settings_writes::remote_path_mapping_delete),
         )
-        .route("/customfilter", get(shared_providers::custom_filters))
+        .route(
+            "/customfilter",
+            get(shared_providers::custom_filters).post(crate::routes::settings_writes::custom_filter_create),
+        )
         .route(
             "/customfilter/{id}",
-            by_id(shared_providers::custom_filter, "CustomFilter"),
+            by_id(shared_providers::custom_filter, "CustomFilter")
+                .put(crate::routes::settings_writes::custom_filter_update)
+                .delete(crate::routes::settings_writes::custom_filter_delete),
         )
-        .route("/customformat", get(shared_catalog::custom_formats))
+        .route(
+            "/customformat",
+            get(shared_catalog::custom_formats).post(crate::routes::settings_writes::custom_format_create),
+        )
+        .route(
+            "/customformat/bulk",
+            put(crate::routes::settings_writes::custom_format_bulk_update)
+                .delete(crate::routes::settings_writes::custom_format_bulk_delete),
+        )
         .route(
             "/customformat/schema",
             get(shared_providers::custom_format_schema),
         )
-        .route("/customformat/{id}", get(shared_catalog::custom_format))
-        .route("/autotagging", get(shared_providers::auto_tagging))
+        .route(
+            "/customformat/{id}",
+            get(shared_catalog::custom_format)
+                .put(crate::routes::settings_writes::custom_format_update)
+                .delete(crate::routes::settings_writes::custom_format_delete),
+        )
+        .route(
+            "/autotagging",
+            get(shared_providers::auto_tagging).post(crate::routes::settings_writes::auto_tagging_create),
+        )
         .route("/autotagging/schema", get(shared_providers::auto_tagging_schema))
-        .route("/importlistexclusion", get(catalog::exclusions))
-        .route("/importlistexclusion/{id}", get(catalog::exclusion_one))
+        .route(
+            "/autotagging/{id}",
+            get(crate::routes::settings_writes::auto_tagging_one)
+                .put(crate::routes::settings_writes::auto_tagging_update)
+                .delete(crate::routes::settings_writes::auto_tagging_delete),
+        )
+        .route(
+            "/importlistexclusion",
+            get(catalog::exclusions).post(catalog_writes::exclusion_create),
+        )
+        .route(
+            "/importlistexclusion/{id}",
+            get(catalog::exclusion_one)
+                .put(catalog_writes::exclusion_update)
+                .delete(catalog_writes::exclusion_delete),
+        )
         .route("/filesystem", get(crate::routes::series_writes::filesystem))
         .route(
             "/filesystem/type",
@@ -214,14 +329,44 @@ pub fn api_router() -> Router<AppState> {
             "/filesystem/mediafiles",
             get(crate::routes::series_writes::filesystem_media_files),
         )
-        .route("/artist", get(library::artists))
-        .route("/artist/{id}", get(library::artist))
-        .route("/album", get(library::albums))
-        .route("/album/{id}", get(library::album))
+        .route(
+            "/artist",
+            get(library::artists).post(library_writes::artist_create),
+        )
+        .route("/artist/lookup", get(library_writes::artist_lookup))
+        .route(
+            "/artist/editor",
+            put(library_writes::artist_editor).delete(library_writes::artist_editor_delete),
+        )
+        .route(
+            "/artist/{id}",
+            get(library::artist)
+                .put(library_writes::artist_update)
+                .delete(library_writes::artist_delete),
+        )
+        .route("/album", get(library::albums).post(library_writes::album_create))
+        .route("/album/lookup", get(library_writes::album_lookup))
+        .route("/album/monitor", put(library_writes::album_monitor))
+        .route(
+            "/album/{id}",
+            get(library::album)
+                .put(library_writes::album_update)
+                .delete(library_writes::album_delete),
+        )
+        // No `GET`: the original answers 404 for any other method.
+        .route(
+            "/albumstudio",
+            post(library_writes::album_studio).fallback(crate::routes::unknown_api_route),
+        )
+        .route("/search", get(library_writes::search))
         .route("/track", get(library::tracks))
         .route("/track/{id}", get(library::track))
         .route("/trackfile", get(library::track_files))
-        .route("/trackfile/{id}", get(library::track_file))
+        .route("/trackfile/bulk", delete(library_writes::track_file_bulk_delete))
+        .route(
+            "/trackfile/{id}",
+            get(library::track_file).delete(library_writes::track_file_delete),
+        )
         .route("/wanted/missing", get(library::missing))
         .route("/wanted/cutoff", get(library::cutoff))
         .route("/calendar", get(library::calendar))
@@ -311,23 +456,49 @@ pub fn api_router() -> Router<AppState> {
                 .put(crate::routes::notification_writes::update)
                 .delete(crate::routes::notification_writes::delete),
         )
-        .route("/manualimport", get(import::manual_import))
+        .route(
+            "/manualimport",
+            get(import::manual_import).post(import::manual_import_update),
+        )
         .route("/rename", get(import::rename))
         .route("/retag", get(import::retag));
-    let router = provider_reads!(
-        router,
-        "/importlist",
-        import_lists,
-        import_list,
-        import_list_schema,
-        "ImportListDefinition"
-    );
-    provider_reads!(
-        router,
-        "/metadata",
-        metadata_list,
-        metadata,
-        metadata_schema,
-        "MetadataDefinition"
-    )
+    router
+        .route(
+            "/importlist",
+            get(shared_providers::import_lists).post(crate::routes::importlist_writes::create),
+        )
+        .route("/importlist/schema", get(shared_providers::import_list_schema))
+        .route("/importlist/test", post(crate::routes::importlist_writes::test))
+        .route(
+            "/importlist/testall",
+            post(crate::routes::importlist_writes::test_all),
+        )
+        .route(
+            "/importlist/action/{name}",
+            post(crate::routes::importlist_writes::action),
+        )
+        .route(
+            "/importlist/bulk",
+            put(crate::routes::importlist_writes::bulk_update)
+                .delete(crate::routes::importlist_writes::bulk_delete),
+        )
+        .route(
+            "/importlist/{id}",
+            by_id(shared_providers::import_list, "ImportListDefinition")
+                .put(crate::routes::importlist_writes::update)
+                .delete(crate::routes::importlist_writes::delete),
+        )
+        .route(
+            "/metadata",
+            get(shared_providers::metadata_list).post(crate::routes::metadata_writes::create),
+        )
+        .route("/metadata/schema", get(shared_providers::metadata_schema))
+        .route("/metadata/test", post(crate::routes::metadata_writes::test))
+        .route("/metadata/testall", post(shared_providers::metadata_test_all))
+        .route(
+            "/metadata/{id}",
+            by_id(shared_providers::metadata, "MetadataDefinition")
+                .put(shared_providers::metadata_update)
+                .delete(crate::routes::metadata_writes::delete),
+        )
 }

@@ -1,0 +1,287 @@
+{
+  "body": [
+    {
+      "albumType": "Album",
+      "anyReleaseOk": true,
+      "artist": {
+        "added": "0001-01-01T00:00:00Z",
+        "artistName": "Alan Watts",
+        "artistType": "Person",
+        "disambiguation": "",
+        "discogsId": 0,
+        "ended": true,
+        "foreignArtistId": "26e149d7-98bb-4d47-aa14-2030b1824376",
+        "genres": [],
+        "images": [],
+        "lastAlbum": null,
+        "links": [
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/239965"
+          },
+          {
+            "name": "viaf",
+            "url": "http://viaf.org/viaf/2478279"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q354867"
+          },
+          {
+            "name": "d-nb",
+            "url": "https://d-nb.info/gnd/118629506"
+          },
+          {
+            "name": "gov",
+            "url": "https://nla.gov.au/anbd.aut-an36526726"
+          },
+          {
+            "name": "amazon",
+            "url": "https://www.amazon.co.uk/-/e/B000AP7NRS"
+          },
+          {
+            "name": "amazon",
+            "url": "https://www.amazon.co.uk/-/e/B000AP7NRS"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Alan+Watts"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/artist/alan-watts"
+          },
+          {
+            "name": "whosampled",
+            "url": "https://www.whosampled.com/Alan-Watts/"
+          },
+          {
+            "name": "musik-sammler",
+            "url": "https://www.musik-sammler.de/artist/alan-watts/"
+          },
+          {
+            "name": "bbc",
+            "url": "https://www.bbc.co.uk/music/artists/26e149d7-98bb-4d47-aa14-2030b1824376"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/artist/mn0000511069"
+          },
+          {
+            "name": "spotify",
+            "url": "https://open.spotify.com/artist/2CCcoAwiAwpIs1hcsqkk3b"
+          },
+          {
+            "name": "apple",
+            "url": "https://books.apple.com/us/author/id2021996"
+          },
+          {
+            "name": "deezer",
+            "url": "https://www.deezer.com/artist/1300870"
+          },
+          {
+            "name": "alanwatts",
+            "url": "https://alanwatts.org/"
+          },
+          {
+            "name": "tidal",
+            "url": "https://tidal.com/artist/4125033"
+          },
+          {
+            "name": "songkick",
+            "url": "https://www.songkick.com/artists/109591"
+          },
+          {
+            "name": "beatport",
+            "url": "https://www.beatport.com/artist/alan-watts/641927"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/1026377000"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/1015690554"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/1562868377"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/1279524148"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/1151282249"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/1015691582"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/1264835656"
+          },
+          {
+            "name": "apple",
+            "url": "https://music.apple.com/us/artist/2021996"
+          },
+          {
+            "name": "worldcat",
+            "url": "https://www.worldcat.org/identities/lccn-n80002299/"
+          },
+          {
+            "name": "ac",
+            "url": "https://ci.nii.ac.jp/author/DA00168337"
+          },
+          {
+            "name": "go",
+            "url": "https://id.ndl.go.jp/auth/ndlna/00460314"
+          },
+          {
+            "name": "loc",
+            "url": "http://id.loc.gov/authorities/names/n80002299"
+          },
+          {
+            "name": "bandsintown",
+            "url": "https://www.bandsintown.com/a/166315"
+          },
+          {
+            "name": "45cat",
+            "url": "https://www.45cat.com/vinyl/artist/alan-watts"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/3192839"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/5157184"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/5286949"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/artist/7822951"
+          },
+          {
+            "name": "openlibrary",
+            "url": "https://openlibrary.org/authors/OL422625A"
+          },
+          {
+            "name": "alanwatts",
+            "url": "https://alanwatts.com/"
+          },
+          {
+            "name": "facebook",
+            "url": "https://www.facebook.com/AlanWattsAuthor"
+          },
+          {
+            "name": "oclc",
+            "url": "https://id.oclc.org/worldcat/entity/E39PBJxmCRfqXmMdpvGqW7QQbd"
+          },
+          {
+            "name": "bnf",
+            "url": "https://catalogue.bnf.fr/ark:/12148/cb11928938c"
+          },
+          {
+            "name": "imdb",
+            "url": "https://www.imdb.com/name/nm3687362/"
+          },
+          {
+            "name": "snaccooperative",
+            "url": "http://snaccooperative.org/ark:/99166/w670960w"
+          },
+          {
+            "name": "wikimedia",
+            "url": "https://upload.wikimedia.org/wikipedia/en/9/97/Alan_Watts.png"
+          }
+        ],
+        "metadataProfileId": 0,
+        "monitorNewItems": "all",
+        "monitored": false,
+        "nextAlbum": null,
+        "qualityProfileId": 0,
+        "ratings": {
+          "value": 0,
+          "votes": 0
+        },
+        "status": "ended",
+        "tadbId": 0,
+        "tags": []
+      },
+      "artistId": 0,
+      "disambiguation": "",
+      "duration": 26398000,
+      "foreignAlbumId": "28ba021d-7784-4847-be2f-4508fec039f2",
+      "genres": [],
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/6613a680-b413-4826-9300-20bb2614d7b6/25108176186-1200.jpg",
+          "url": "/MediaCoverProxy/322daaf30e9d622828bf8badface007746c828828a70ac8bbd1b8a9141553460/25108176186-1200.jpg"
+        }
+      ],
+      "links": [],
+      "media": [
+        {
+          "mediumFormat": "Digital Media",
+          "mediumName": "",
+          "mediumNumber": 1
+        }
+      ],
+      "mediumCount": 1,
+      "monitored": false,
+      "profileId": 0,
+      "ratings": {
+        "value": 0,
+        "votes": 0
+      },
+      "releaseDate": "0001-01-01T00:00:00Z",
+      "releases": [
+        {
+          "albumId": 0,
+          "country": [
+            "[Worldwide]"
+          ],
+          "disambiguation": "",
+          "duration": 26398000,
+          "foreignReleaseId": "6613a680-b413-4826-9300-20bb2614d7b6",
+          "format": "Digital Media",
+          "id": 0,
+          "label": [
+            "Electronic University"
+          ],
+          "media": [
+            {
+              "mediumFormat": "Digital Media",
+              "mediumName": "",
+              "mediumNumber": 1
+            }
+          ],
+          "mediumCount": 1,
+          "monitored": true,
+          "status": "Official",
+          "title": "Taoism",
+          "trackCount": 15
+        }
+      ],
+      "remoteCover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/6613a680-b413-4826-9300-20bb2614d7b6/25108176186-1200.jpg",
+      "secondaryTypes": [
+        "Live",
+        "Spokenword"
+      ],
+      "title": "Taoism"
+    }
+  ],
+  "recordedAt": "2026-12-09T08:09:17Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/album/lookup?term=lidarr:28ba021d-7784-4847-be2f-4508fec039f2"
+  },
+  "status": 200
+}

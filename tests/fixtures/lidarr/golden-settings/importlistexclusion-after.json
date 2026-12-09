@@ -1,0 +1,13 @@
+{
+  "body": {
+    "artistName": "Nirvana (excluded)",
+    "foreignId": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+    "id": 8
+  },
+  "recordedAt": "2026-12-09T09:30:32Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/importlistexclusion/8"
+  },
+  "status": 200
+}

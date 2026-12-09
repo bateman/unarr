@@ -1,0 +1,13 @@
+{
+ "artistIds": [
+  16,
+  56
+ ],
+ "monitored": true,
+ "qualityProfileId": 2,
+ "metadataProfileId": 1,
+ "monitorNewItems": "new",
+ "tags": [],
+ "applyTags": "add",
+ "moveFiles": false
+}

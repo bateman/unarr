@@ -1,0 +1,15 @@
+{
+ "name": "Monitored",
+ "removeTagsAutomatically": true,
+ "tags": [],
+ "specifications": [
+  {
+   "implementation": "MonitoredSpecification",
+   "implementationName": "Monitored",
+   "negate": false,
+   "required": false,
+   "fields": [],
+   "name": "monitored"
+  }
+ ]
+}

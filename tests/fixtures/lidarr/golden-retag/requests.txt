@@ -1,0 +1,37 @@
+# Milestone 6d, first half: tag writing (decision 5), recorded from the
+# real Lidarr on the fixture with eleven track files linked by setup.sh,
+# `make golden-lidarr-retag`. The clips of tests/fixtures/music, one per
+# format, are put on disk, previewed, re-tagged (`RetagFiles`, which writes
+# whatever WriteAudioTags says), previewed again; the last two after
+# ScrubAudioTags is turned on. The files the original wrote are kept in
+# written/ (copied from /music after the recording) and compared, the
+# padding set aside, with those Unarr writes from the same clips.
+
+mock - POST /mock/fs/write?path=/music/Franz%20Ferdinand/Remixes%20%282006%29/01.flac&music=formats/01.flac
+mock - POST /mock/fs/write?path=/music/Franz%20Ferdinand/Remixes%20%282006%29/02.flac&music=formats/01-24bit.flac
+mock - POST /mock/fs/write?path=/music/Franz%20Ferdinand/Remixes%20%282006%29/03.mp3&music=formats/01-id3v23.mp3
+mock - POST /mock/fs/write?path=/music/Franz%20Ferdinand/Remixes%20%282006%29/04.mp3&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2004%20-%20Outsiders%20%28Remixed%20by%20Isol%C3%A9e%29.mp3
+mock - POST /mock/fs/write?path=/music/Franz%20Ferdinand/Franz%20Ferdinand%20%282004%29/01.mp3&music=untagged/track01.mp3
+mock - POST /mock/fs/write?path=/music/Franz%20Ferdinand/Franz%20Ferdinand%20%282004%29/02.mp3&music=formats/01-vbr.mp3
+mock - POST /mock/fs/write?path=/music/Franz%20Ferdinand/Franz%20Ferdinand%20%282004%29/03.m4a&music=formats/01.m4a
+mock - POST /mock/fs/write?path=/music/Franz%20Ferdinand/Franz%20Ferdinand%20%282004%29/04.wv&music=formats/01.wv
+mock - POST /mock/fs/write?path=/music/Franz%20Ferdinand/Franz%20Ferdinand%20%282004%29/05.wma&music=formats/01.wma
+mock - POST /mock/fs/write?path=/music/Franz%20Ferdinand/Franz%20Ferdinand%20%282004%29/06.mp3&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2001%20-%20The%20Fallen%20%28Ruined%20by%20Justice%29.mp3
+mock - POST /mock/fs/write?path=/music/Franz%20Ferdinand/Franz%20Ferdinand%20%282004%29/07.flac&music=formats/01.flac
+retag-preview-1344 GET /api/v1/retag?artistId=27&albumId=1344
+retag-preview-95 GET /api/v1/retag?artistId=27&albumId=95
+command-retag-files POST /api/v1/command bodies/command-retag-files.json
+sleep 10
+command-retag-files-get GET /api/v1/command/{id:command-retag-files}
+retag-after-1344 GET /api/v1/retag?artistId=27&albumId=1344
+retag-after-95 GET /api/v1/retag?artistId=27&albumId=95
+trackfile-after-1344 GET /api/v1/trackfile?albumId=1344
+
+# Scrubbing on: the tags are removed before they are written.
+config-metadataprovider-get GET /api/v1/config/metadataprovider
+config-metadataprovider-scrub PUT /api/v1/config/metadataprovider/1 bodies/config-metadataprovider-scrub.json
+command-retag-scrub POST /api/v1/command bodies/command-retag-scrub.json
+sleep 8
+command-retag-scrub-get GET /api/v1/command/{id:command-retag-scrub}
+retag-after-scrub-95 GET /api/v1/retag?artistId=27&albumId=95
+trackfile-after-95 GET /api/v1/trackfile?albumId=95

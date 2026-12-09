@@ -1,0 +1,24 @@
+{
+  "body": [
+    {
+      "attemptedValue": "/music",
+      "errorCode": "RootFolderValidator",
+      "errorMessage": "Path '/music' is already configured as a root folder",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "path": "/music",
+        "propertyName": "Recycle Bin",
+        "propertyValue": "/music"
+      },
+      "propertyName": "RecycleBin",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T09:30:29Z",
+  "request": {
+    "body": "bodies/config-mediamanagement-put-bin-root-folder.json",
+    "method": "PUT",
+    "path": "/api/v1/config/mediamanagement/1"
+  },
+  "status": 400
+}

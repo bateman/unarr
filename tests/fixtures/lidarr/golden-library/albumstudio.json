@@ -1,0 +1,10 @@
+{
+  "body": {},
+  "recordedAt": "2026-12-09T08:10:34Z",
+  "request": {
+    "body": "bodies/albumstudio.json",
+    "method": "POST",
+    "path": "/api/v1/albumstudio"
+  },
+  "status": 202
+}

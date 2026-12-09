@@ -1,0 +1,159 @@
+{
+  "body": {
+    "id": 3,
+    "name": "Albums and EPs",
+    "primaryAlbumTypes": [
+      {
+        "albumType": {
+          "id": 2,
+          "name": "Single"
+        },
+        "allowed": false
+      },
+      {
+        "albumType": {
+          "id": 4,
+          "name": "Other"
+        },
+        "allowed": false
+      },
+      {
+        "albumType": {
+          "id": 1,
+          "name": "EP"
+        },
+        "allowed": true
+      },
+      {
+        "albumType": {
+          "id": 3,
+          "name": "Broadcast"
+        },
+        "allowed": false
+      },
+      {
+        "albumType": {
+          "id": 0,
+          "name": "Album"
+        },
+        "allowed": true
+      }
+    ],
+    "releaseStatuses": [
+      {
+        "allowed": true,
+        "releaseStatus": {
+          "id": 3,
+          "name": "Pseudo-Release"
+        }
+      },
+      {
+        "allowed": true,
+        "releaseStatus": {
+          "id": 1,
+          "name": "Promotion"
+        }
+      },
+      {
+        "allowed": true,
+        "releaseStatus": {
+          "id": 0,
+          "name": "Official"
+        }
+      },
+      {
+        "allowed": true,
+        "releaseStatus": {
+          "id": 2,
+          "name": "Bootleg"
+        }
+      }
+    ],
+    "secondaryAlbumTypes": [
+      {
+        "albumType": {
+          "id": 0,
+          "name": "Studio"
+        },
+        "allowed": true
+      },
+      {
+        "albumType": {
+          "id": 3,
+          "name": "Spokenword"
+        },
+        "allowed": true
+      },
+      {
+        "albumType": {
+          "id": 2,
+          "name": "Soundtrack"
+        },
+        "allowed": true
+      },
+      {
+        "albumType": {
+          "id": 7,
+          "name": "Remix"
+        },
+        "allowed": true
+      },
+      {
+        "albumType": {
+          "id": 9,
+          "name": "Mixtape/Street"
+        },
+        "allowed": true
+      },
+      {
+        "albumType": {
+          "id": 6,
+          "name": "Live"
+        },
+        "allowed": true
+      },
+      {
+        "albumType": {
+          "id": 4,
+          "name": "Interview"
+        },
+        "allowed": true
+      },
+      {
+        "albumType": {
+          "id": 8,
+          "name": "DJ-mix"
+        },
+        "allowed": true
+      },
+      {
+        "albumType": {
+          "id": 10,
+          "name": "Demo"
+        },
+        "allowed": true
+      },
+      {
+        "albumType": {
+          "id": 1,
+          "name": "Compilation"
+        },
+        "allowed": true
+      },
+      {
+        "albumType": {
+          "id": 11,
+          "name": "Audio drama"
+        },
+        "allowed": true
+      }
+    ]
+  },
+  "recordedAt": "2026-12-09T09:30:32Z",
+  "request": {
+    "body": "bodies/metadataprofile-update.json",
+    "method": "PUT",
+    "path": "/api/v1/metadataprofile/3"
+  },
+  "status": 202
+}

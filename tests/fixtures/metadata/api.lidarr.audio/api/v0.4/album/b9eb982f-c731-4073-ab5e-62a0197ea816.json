@@ -1,0 +1,349 @@
+{
+ "id": "b9eb982f-c731-4073-ab5e-62a0197ea816",
+ "oldids": [],
+ "disambiguation": "",
+ "title": "Singles Collection",
+ "aliases": [],
+ "type": "Album",
+ "secondarytypes": [
+  "Compilation"
+ ],
+ "releasedate": "2001-02-21",
+ "artistid": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+ "rating": {
+  "Count": 0,
+  "Value": null
+ },
+ "links": [],
+ "genres": [
+  "Indie Rock",
+  "Rock"
+ ],
+ "images": [
+  {
+   "CoverType": "Cover",
+   "Url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/d5d1fabf-af72-4930-903e-0074354c51ae/39738334434-1200.jpg",
+   "remoteUrl": "https://coverartarchive.org/release/d5d1fabf-af72-4930-903e-0074354c51ae/39738334434-1200.jpg"
+  }
+ ],
+ "Releases": [
+  {
+   "Id": "d5d1fabf-af72-4930-903e-0074354c51ae",
+   "OldIds": [],
+   "Title": "Singles Collection",
+   "Status": "Official",
+   "Disambiguation": "",
+   "Country": [
+    "Japan"
+   ],
+   "Label": [
+    "Universal"
+   ],
+   "Media": [
+    {
+     "Position": 1,
+     "Name": "",
+     "Format": "CD"
+    }
+   ],
+   "ReleaseDate": "2001-02-21",
+   "TrackCount": 14,
+   "Tracks": [
+    {
+     "Id": "505429ec-bcea-4cb0-a4fe-502c203a940d",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "d77fc7b0-ccfe-474e-be58-d4a9faad9d95",
+     "OldRecordingIds": [],
+     "TrackName": "Way Out",
+     "TrackNumber": "1",
+     "TrackPosition": 1,
+     "DurationMs": 164000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "b7ce98b1-3da0-4730-af81-696b06ab8e67",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "7e66c25d-b302-474d-a9a6-af07e334177d",
+     "OldRecordingIds": [],
+     "TrackName": "Knock Me Down",
+     "TrackNumber": "2",
+     "TrackPosition": 2,
+     "DurationMs": 196000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "2ac8bcd3-112b-456c-a4a1-852cd8ea227c",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "7fbfc333-c6d6-43d2-94bc-8f35b6a6d14e",
+     "OldRecordingIds": [],
+     "TrackName": "Endless",
+     "TrackNumber": "3",
+     "TrackPosition": 3,
+     "DurationMs": 189000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "81e2bb10-ca4a-4df0-974f-a9f9ed248a83",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "94a35f34-b49a-4515-a7a5-927e2d95c70e",
+     "OldRecordingIds": [],
+     "TrackName": "Liberty Ship (4 track demo)",
+     "TrackNumber": "4",
+     "TrackPosition": 4,
+     "DurationMs": 116000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "a6085145-eb35-400b-945a-733d7bf27948",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "9aa68ee5-4edd-4f1e-8149-33bfc66457df",
+     "OldRecordingIds": [],
+     "TrackName": "Freedom Song (4 track demo)",
+     "TrackNumber": "5",
+     "TrackPosition": 5,
+     "DurationMs": 150000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "32dce403-9787-4083-816b-c2fb48cfeb45",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "0d7fe195-4ab9-4b2a-82f9-d5bb8b7134f3",
+     "OldRecordingIds": [],
+     "TrackName": "There She Goes",
+     "TrackNumber": "6",
+     "TrackPosition": 6,
+     "DurationMs": 157000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "de8a3d3c-b71f-40ae-9b67-660eedf3e643",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "f1ec53fb-269f-496b-aa88-38bdc33beb05",
+     "OldRecordingIds": [],
+     "TrackName": "Come in Come Out",
+     "TrackNumber": "7",
+     "TrackPosition": 7,
+     "DurationMs": 134000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "12a08e18-6d1b-44c1-8127-05768087c5d9",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "b9dee4c7-e83a-4691-b763-a58f0d8f1601",
+     "OldRecordingIds": [],
+     "TrackName": "Who Knows",
+     "TrackNumber": "8",
+     "TrackPosition": 8,
+     "DurationMs": 211000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "61a7c1f8-8afb-4d02-9afd-b0ac3b4f8a0c",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "f622e6a6-4c18-4db5-80d3-f5c409d0f7e4",
+     "OldRecordingIds": [],
+     "TrackName": "Man I'm Only Human",
+     "TrackNumber": "9",
+     "TrackPosition": 9,
+     "DurationMs": 274000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "5acf907a-a131-4cea-a765-dea7f39f96bf",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "f3411c58-d23c-42cd-a271-37b820ae1d2c",
+     "OldRecordingIds": [],
+     "TrackName": "Clean Prophet",
+     "TrackNumber": "10",
+     "TrackPosition": 10,
+     "DurationMs": 108000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "7fe6b849-2b32-460b-89e8-c8ae2ae38c78",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "8545e320-30bf-44f2-b06f-78be71760dcf",
+     "OldRecordingIds": [],
+     "TrackName": "Over",
+     "TrackNumber": "11",
+     "TrackPosition": 11,
+     "DurationMs": 304000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "ad7658ed-e5e7-4409-9027-43442dd1c255",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "18f72496-4260-4113-8136-4f0994769111",
+     "OldRecordingIds": [],
+     "TrackName": "All by Myself",
+     "TrackNumber": "12",
+     "TrackPosition": 12,
+     "DurationMs": 354000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "c200e174-436d-4593-b7ed-6c60bb2066fa",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "ed7c4a7c-54b1-40dd-98bb-d01f650b2037",
+     "OldRecordingIds": [],
+     "TrackName": "I.O.U. (alternate version)",
+     "TrackNumber": "13",
+     "TrackPosition": 13,
+     "DurationMs": 128000,
+     "MediumNumber": 1
+    },
+    {
+     "Id": "9ad10c70-5a6d-4f30-9d48-7061aadd828a",
+     "OldIds": [],
+     "ArtistId": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "RecordingId": "e3b0d43a-8812-487f-b0dd-2687c9bda088",
+     "OldRecordingIds": [],
+     "TrackName": "Feelin' (alternate version)",
+     "TrackNumber": "14",
+     "TrackPosition": 14,
+     "DurationMs": 124000,
+     "MediumNumber": 1
+    }
+   ]
+  }
+ ],
+ "overview": null,
+ "artists": [
+  {
+   "artistaliases": [
+    "La's",
+    "The Las"
+   ],
+   "artistname": "The La’s",
+   "disambiguation": "",
+   "genres": [
+    "Jangle Pop",
+    "Indie Rock",
+    "Britpop",
+    "Indie Pop",
+    "Rock",
+    "Skiffle",
+    "Merseybeat"
+   ],
+   "id": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+   "images": [],
+   "links": [
+    {
+     "target": "https://www.discogs.com/artist/107074",
+     "type": "discogs"
+    },
+    {
+     "target": "https://www.bbc.co.uk/music/artists/ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+     "type": "bbc"
+    },
+    {
+     "target": "https://www.imdb.com/name/nm3082462/",
+     "type": "imdb"
+    },
+    {
+     "target": "https://www.wikidata.org/wiki/Q1860769",
+     "type": "wikidata"
+    },
+    {
+     "target": "https://www.allmusic.com/artist/mn0000104455",
+     "type": "allmusic"
+    },
+    {
+     "target": "https://rateyourmusic.com/artist/the_las",
+     "type": "rateyourmusic"
+    },
+    {
+     "target": "https://www.songkick.com/artists/86292",
+     "type": "songkick"
+    },
+    {
+     "target": "https://open.spotify.com/artist/47Z8LEl3LnQkcpva0xSthT",
+     "type": "spotify"
+    },
+    {
+     "target": "https://www.deezer.com/artist/7570",
+     "type": "deezer"
+    },
+    {
+     "target": "https://web.archive.org/web/20010428064808/http://www.geocities.com/the_las/",
+     "type": "archive"
+    },
+    {
+     "target": "https://www.setlist.fm/setlists/the-las-3d6bddf.html",
+     "type": "setlist"
+    },
+    {
+     "target": "https://tidal.com/artist/27561",
+     "type": "tidal"
+    },
+    {
+     "target": "https://music.youtube.com/channel/UCb3W8Vtown7Y7n5pf5JxBwA",
+     "type": "youtube"
+    },
+    {
+     "target": "https://music.apple.com/de/artist/343575",
+     "type": "apple"
+    },
+    {
+     "target": "https://music.apple.com/de/artist/343575",
+     "type": "apple"
+    },
+    {
+     "target": "https://www.qobuz.com/de-de/interpreter/-/62496",
+     "type": "qobuz"
+    },
+    {
+     "target": "https://www.qobuz.com/de-de/interpreter/-/62496",
+     "type": "qobuz"
+    },
+    {
+     "target": "https://ototoy.jp/_/default/a/680444",
+     "type": "ototoy"
+    },
+    {
+     "target": "https://music.apple.com/gb/artist/343575",
+     "type": "apple"
+    },
+    {
+     "target": "https://soundcloud.com/the-las",
+     "type": "soundcloud"
+    },
+    {
+     "target": "https://www.last.fm/music/+noredirect/The+La%E2%80%99s",
+     "type": "last"
+    },
+    {
+     "target": "https://open.qobuz.com/artist/62496",
+     "type": "qobuz"
+    }
+   ],
+   "oldids": [
+    "d6807b68-c457-45d6-8047-cb9414c3c0c4"
+   ],
+   "overview": null,
+   "rating": {
+    "Count": 2,
+    "Value": 7.0
+   },
+   "sortname": "La’s, The",
+   "status": "ended",
+   "type": "Group"
+  }
+ ],
+ "releasestatuses": [
+  "Official"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "body": [
+    {
+      "attemptedValue": "00000000-0000-0000-0000-000000000000",
+      "errorMessage": "An artist with this ID was not found",
+      "propertyName": "MusicbrainzId",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-09T08:09:43Z",
+  "request": {
+    "body": "bodies/artist-add-unknown.json",
+    "method": "POST",
+    "path": "/api/v1/artist"
+  },
+  "status": 400
+}

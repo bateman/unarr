@@ -142,6 +142,29 @@ async fn validate_resource(
             json!(profile),
         ));
     }
+    // Lidarr's lists name a metadata profile too: `ValidId`, then
+    // `MetadataProfileExistsValidator`.
+    if state.personality() == Personality::Lidarr {
+        let metadata = body["metadataProfileId"].as_i64().unwrap_or(0);
+        let known = state
+            .db()
+            .call(|conn| unarr_core::music::store::list_metadata_profiles(conn))
+            .await?;
+        if metadata <= 0 {
+            failures.push(ValidationFailure::greater_than(
+                "MetadataProfileId",
+                json!(metadata),
+                0,
+            ));
+        } else if !known.iter().any(|p| p.id == metadata) {
+            failures.push(ValidationFailure::rule(
+                "MetadataProfileId",
+                "MetadataProfileExistsValidator",
+                "Metadata profile does not exist",
+                json!(metadata),
+            ));
+        }
+    }
     if movies(state) && body["minimumAvailability"].is_null() {
         failures.push(ValidationFailure::not_null("MinimumAvailability"));
     }
@@ -190,6 +213,43 @@ fn to_model(
     let settings = schemas::read_fields(schema, &body["fields"], existing.map(|e| &e.settings));
     let movies = personality == Personality::Radarr;
     let mut attributes = Map::new();
+    if personality == Personality::Lidarr {
+        let flag = |name: &str, default: bool| json!(body[name].as_bool().unwrap_or(default));
+        let text = |name: &str, default: &str| json!(lower_first(body[name].as_str().unwrap_or(default)));
+        attributes.insert("enableAutomaticAdd".into(), flag("enableAutomaticAdd", false));
+        attributes.insert("shouldMonitor".into(), text("shouldMonitor", "none"));
+        attributes.insert(
+            "shouldMonitorExisting".into(),
+            flag("shouldMonitorExisting", false),
+        );
+        attributes.insert("shouldSearch".into(), flag("shouldSearch", false));
+        attributes.insert(
+            "rootFolderPath".into(),
+            body.get("rootFolderPath").cloned().unwrap_or(Value::Null),
+        );
+        attributes.insert("monitorNewItems".into(), text("monitorNewItems", "all"));
+        attributes.insert(
+            "qualityProfileId".into(),
+            json!(body["qualityProfileId"].as_i64().unwrap_or(0)),
+        );
+        attributes.insert(
+            "metadataProfileId".into(),
+            json!(body["metadataProfileId"].as_i64().unwrap_or(0)),
+        );
+        return Ok(Provider {
+            kind: KIND,
+            id,
+            name: body["name"].as_str().unwrap_or("").to_string(),
+            implementation,
+            config_contract: body["configContract"].as_str().unwrap_or("").to_string(),
+            settings,
+            tags: body["tags"]
+                .as_array()
+                .map(|a| a.iter().filter_map(Value::as_i64).collect())
+                .unwrap_or_default(),
+            attributes: Value::Object(attributes),
+        });
+    }
     let flags = if movies { MOVIE_ATTRIBUTES } else { ATTRIBUTES };
     for (name, default) in flags {
         let value = body.get(*name).filter(|v| v.is_boolean()).unwrap_or(default);
@@ -332,12 +392,18 @@ pub async fn create(State(state): State<AppState>, uri: Uri, Json(body): Json<Va
         .await?;
     let resource = provider_resource(state.personality(), &stored);
     broadcast(&state, "created", resource.clone());
-    if movies(&state) {
-        // `ProviderAddedEvent<IImportList>`, which Radarr's handler takes
-        // as its `Updated` twin: the new list is synced at once.
+    if movies(&state) || state.personality() == Personality::Lidarr {
+        // `ProviderAddedEvent<IImportList>`, which Radarr's and Lidarr's
+        // handlers take as its `Updated` twin: the new list is synced at
+        // once.
         queue_sync(&state, stored.id).await?;
     }
-    let location = format!("{}/api/v3/importlist/{}", state.settings().url_base, stored.id);
+    let location = format!(
+        "{}{}/importlist/{}",
+        state.settings().url_base,
+        state.personality().api_prefix(),
+        stored.id
+    );
     Ok((
         StatusCode::CREATED,
         [(header::LOCATION, location)],

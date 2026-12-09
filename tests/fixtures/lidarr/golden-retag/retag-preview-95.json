@@ -1,0 +1,384 @@
+{
+  "body": [
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Title",
+          "newValue": "Jacqueline"
+        },
+        {
+          "field": "Artist",
+          "newValue": "Franz Ferdinand"
+        },
+        {
+          "field": "Album",
+          "newValue": "Franz Ferdinand"
+        },
+        {
+          "field": "Album Artist",
+          "newValue": "Franz Ferdinand"
+        },
+        {
+          "field": "Track",
+          "newValue": "1",
+          "oldValue": "0"
+        },
+        {
+          "field": "Track Count",
+          "newValue": "11",
+          "oldValue": "0"
+        },
+        {
+          "field": "Disc",
+          "newValue": "1",
+          "oldValue": "0"
+        },
+        {
+          "field": "Disc Count",
+          "newValue": "1",
+          "oldValue": "0"
+        },
+        {
+          "field": "Media Format",
+          "newValue": "CD"
+        },
+        {
+          "field": "Date",
+          "newValue": "2004-03-09"
+        },
+        {
+          "field": "Original Release Date",
+          "newValue": "2004-02-09"
+        },
+        {
+          "field": "Label",
+          "newValue": "Domino"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Indie Rock / New Wave / Post-Punk Revival / Art Rock / Alternative Punk / Dance-Punk / Rock / Dance-Punk Revival",
+          "oldValue": ""
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/01.mp3",
+      "trackFileId": 50005,
+      "trackNumbers": [
+        1
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Title",
+          "newValue": "Tell Her Tonight",
+          "oldValue": "The Fallen (Ruined by Justice)"
+        },
+        {
+          "field": "Album",
+          "newValue": "Franz Ferdinand",
+          "oldValue": "Remixes"
+        },
+        {
+          "field": "Track",
+          "newValue": "2",
+          "oldValue": "1"
+        },
+        {
+          "field": "Track Count",
+          "newValue": "11",
+          "oldValue": "4"
+        },
+        {
+          "field": "Media Format",
+          "newValue": "CD",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "newValue": "2004-03-09",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Original Year",
+          "newValue": "2004",
+          "oldValue": "2006"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Indie Rock / New Wave / Post-Punk Revival / Art Rock / Alternative Punk / Dance-Punk / Rock / Dance-Punk Revival",
+          "oldValue": "Indie Rock"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/02.mp3",
+      "trackFileId": 50006,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Title",
+          "newValue": "Take Me Out",
+          "oldValue": "The Fallen (Ruined by Justice)"
+        },
+        {
+          "field": "Album",
+          "newValue": "Franz Ferdinand",
+          "oldValue": "Remixes"
+        },
+        {
+          "field": "Track",
+          "newValue": "3",
+          "oldValue": "1"
+        },
+        {
+          "field": "Track Count",
+          "newValue": "11",
+          "oldValue": "4"
+        },
+        {
+          "field": "Media Format",
+          "newValue": "CD",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "newValue": "2004-03-09",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Original Year",
+          "newValue": "2004",
+          "oldValue": "2006"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Indie Rock / New Wave / Post-Punk Revival / Art Rock / Alternative Punk / Dance-Punk / Rock / Dance-Punk Revival",
+          "oldValue": "Indie Rock"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/03.m4a",
+      "trackFileId": 50007,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Title",
+          "newValue": "The Dark of the Matinée",
+          "oldValue": "The Fallen (Ruined by Justice)"
+        },
+        {
+          "field": "Album",
+          "newValue": "Franz Ferdinand",
+          "oldValue": "Remixes"
+        },
+        {
+          "field": "Track",
+          "newValue": "4",
+          "oldValue": "1"
+        },
+        {
+          "field": "Track Count",
+          "newValue": "11",
+          "oldValue": "4"
+        },
+        {
+          "field": "Media Format",
+          "newValue": "CD",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "newValue": "2004-03-09",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Original Year",
+          "newValue": "2004",
+          "oldValue": "2006"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Indie Rock / New Wave / Post-Punk Revival / Art Rock / Alternative Punk / Dance-Punk / Rock / Dance-Punk Revival",
+          "oldValue": "Indie Rock"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/04.wv",
+      "trackFileId": 50008,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Title",
+          "newValue": "Auf Achse",
+          "oldValue": "The Fallen (Ruined by Justice)"
+        },
+        {
+          "field": "Album",
+          "newValue": "Franz Ferdinand",
+          "oldValue": "Remixes"
+        },
+        {
+          "field": "Track",
+          "newValue": "5",
+          "oldValue": "1"
+        },
+        {
+          "field": "Track Count",
+          "newValue": "11",
+          "oldValue": "0"
+        },
+        {
+          "field": "Media Format",
+          "newValue": "CD",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "newValue": "2004-03-09",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Original Year",
+          "newValue": "2004",
+          "oldValue": "2006"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Indie Rock / New Wave / Post-Punk Revival / Art Rock / Alternative Punk / Dance-Punk / Rock / Dance-Punk Revival",
+          "oldValue": "Indie Rock"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/05.wma",
+      "trackFileId": 50009,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Title",
+          "newValue": "Cheating on You",
+          "oldValue": "The Fallen (Ruined by Justice)"
+        },
+        {
+          "field": "Album",
+          "newValue": "Franz Ferdinand",
+          "oldValue": "Remixes"
+        },
+        {
+          "field": "Track",
+          "newValue": "6",
+          "oldValue": "1"
+        },
+        {
+          "field": "Track Count",
+          "newValue": "11",
+          "oldValue": "4"
+        },
+        {
+          "field": "Media Format",
+          "newValue": "CD",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "newValue": "2004-03-09",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Original Year",
+          "newValue": "2004",
+          "oldValue": "2006"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Indie Rock / New Wave / Post-Punk Revival / Art Rock / Alternative Punk / Dance-Punk / Rock / Dance-Punk Revival",
+          "oldValue": "Indie Rock"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/06.mp3",
+      "trackFileId": 50010,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Title",
+          "newValue": "This Fire",
+          "oldValue": "The Fallen (Ruined by Justice)"
+        },
+        {
+          "field": "Album",
+          "newValue": "Franz Ferdinand",
+          "oldValue": "Remixes"
+        },
+        {
+          "field": "Track",
+          "newValue": "7",
+          "oldValue": "1"
+        },
+        {
+          "field": "Track Count",
+          "newValue": "11",
+          "oldValue": "4"
+        },
+        {
+          "field": "Media Format",
+          "newValue": "CD",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "newValue": "2004-03-09",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Original Year",
+          "newValue": "2004",
+          "oldValue": "2006"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Indie Rock / New Wave / Post-Punk Revival / Art Rock / Alternative Punk / Dance-Punk / Rock / Dance-Punk Revival",
+          "oldValue": "Indie Rock"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/07.flac",
+      "trackFileId": 50011,
+      "trackNumbers": [
+        7
+      ]
+    }
+  ],
+  "recordedAt": "2026-12-09T09:00:31Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/retag?artistId=27&albumId=95"
+  },
+  "status": 200
+}

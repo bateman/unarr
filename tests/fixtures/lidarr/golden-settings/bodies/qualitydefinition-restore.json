@@ -1,0 +1,12 @@
+{
+ "quality": {
+  "id": 0,
+  "name": "Unknown"
+ },
+ "title": "Unknown",
+ "weight": 1,
+ "minSize": 0,
+ "maxSize": 350,
+ "preferredSize": 195,
+ "id": 1
+}

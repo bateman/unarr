@@ -1,0 +1,320 @@
+{
+  "body": [
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:09Z",
+      "id": 2587,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 08 - Darts of Pleasure.mp3",
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 21,
+      "size": 7287100
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:10Z",
+      "id": 2854,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 09 - Michael.mp3",
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 21,
+      "size": 8152255
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:13Z",
+      "id": 3142,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 10 - Come On Home.mp3",
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 21,
+      "size": 9156414
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:44:15Z",
+      "id": 3405,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "320 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 11 - 40′.mp3",
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 21,
+      "size": 8271367
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:58Z",
+      "id": 50006,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "0 kbps",
+        "audioBits": "",
+        "audioChannels": 0,
+        "audioCodec": "Unknown",
+        "audioSampleRate": "0kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/02.mp3",
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 2,
+      "size": 0
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:58Z",
+      "id": 50007,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "0 kbps",
+        "audioBits": "",
+        "audioChannels": 0,
+        "audioCodec": "Unknown",
+        "audioSampleRate": "0kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/03.m4a",
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 2,
+      "size": 0
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:58Z",
+      "id": 50008,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "0 kbps",
+        "audioBits": "",
+        "audioChannels": 0,
+        "audioCodec": "Unknown",
+        "audioSampleRate": "0kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/04.wv",
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 2,
+      "size": 0
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:58Z",
+      "id": 50009,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "0 kbps",
+        "audioBits": "",
+        "audioChannels": 0,
+        "audioCodec": "Unknown",
+        "audioSampleRate": "0kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/05.wma",
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 2,
+      "size": 0
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:58Z",
+      "id": 50010,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "0 kbps",
+        "audioBits": "",
+        "audioChannels": 0,
+        "audioCodec": "Unknown",
+        "audioSampleRate": "0kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/06.mp3",
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 2,
+      "size": 0
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:58Z",
+      "id": 50011,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "0 kbps",
+        "audioBits": "",
+        "audioChannels": 0,
+        "audioCodec": "Unknown",
+        "audioSampleRate": "0kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand (2004)/07.flac",
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 2,
+      "size": 0
+    }
+  ],
+  "recordedAt": "2026-12-09T11:56:11Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/trackfile?albumId=95"
+  },
+  "status": 200
+}
