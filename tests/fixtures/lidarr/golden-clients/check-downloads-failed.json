@@ -12,10 +12,10 @@
         "releaseGroup": "FLAC",
         "size": "768000"
       },
-      "date": "2026-12-09T14:22:44Z",
+      "date": "2026-12-09T17:04:31Z",
       "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
       "eventType": "downloadFailed",
-      "id": 759,
+      "id": 764,
       "quality": {
         "quality": {
           "id": 6,
@@ -43,10 +43,10 @@
         "releaseGroup": "AUD",
         "size": "275947386"
       },
-      "date": "2026-12-09T14:22:54Z",
+      "date": "2026-12-09T17:04:41Z",
       "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
       "eventType": "downloadFailed",
-      "id": 760,
+      "id": 765,
       "quality": {
         "quality": {
           "id": 6,
@@ -74,10 +74,10 @@
         "releaseGroup": "FLAC",
         "size": "300000000"
       },
-      "date": "2026-12-09T14:22:54Z",
+      "date": "2026-12-09T17:04:41Z",
       "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
       "eventType": "downloadFailed",
-      "id": 761,
+      "id": 766,
       "quality": {
         "quality": {
           "id": 6,
@@ -94,7 +94,7 @@
       "trackId": 0
     }
   ],
-  "recordedAt": "2026-12-09T14:23:04Z",
+  "recordedAt": "2026-12-09T17:04:51Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/history/since?date=2026-12-01T00:00:00Z&eventType=4"

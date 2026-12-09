@@ -91,15 +91,17 @@ The server outside the bodies (low):
 
 Found by the replays of this milestone, not by the static reading:
 
-14. **A manual import whose `downloadId` is no longer tracked** (Unpackerr's
-    import hook removes the queue entry before it imports) imported the
-    files where the original's command fails with a
+14. **A manual import whose `downloadId` is no longer tracked** imported
+    the files where the original's command fails with a
     `NullReferenceException` before importing anything
     (`ManualImportService.Execute` dereferences the tracked download it
-    did not find). Unarr fails the same way now. This is the original's
-    behaviour, so the hook script works on Unarr exactly as on Lidarr; if
-    it passes the `downloadId` after removing the queue entry, its import
-    fails on both.
+    did not find). Unarr fails the same way now. Unpackerr's import hook
+    does not meet it in its own order: it imports with the `downloadId`
+    while the download is still tracked, and clears the queue only once
+    the command completed (`golden-clients` records that order; the import
+    takes the item away, and the hook finds none to delete). The path is
+    reachable when the hook fires again for a download whose earlier run
+    already imported it and cleared the queue: that import fails on both.
 15. **A download marked failed from the queue** recorded an empty indexer
     in its `downloadFailed` row: the tracked release has none of its own.
     The grab's indexer is used, as in the original.

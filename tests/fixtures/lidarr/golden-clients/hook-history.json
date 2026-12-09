@@ -9,11 +9,170 @@
         "customFormatScore": 0,
         "customFormats": [],
         "data": {
+          "releaseGroup": "FLAC"
+        },
+        "date": "2026-12-09T17:04:08Z",
+        "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+        "eventType": "downloadImported",
+        "id": 762,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "ascending-untagged",
+        "trackId": 0
+      },
+      {
+        "albumId": 471,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Mock qBittorrent",
+          "droppedPath": "/downloads/music/ascending-untagged_unpackerred/track04.mp3",
+          "fileId": "43924",
+          "importedPath": "/music/Franz Ferdinand/track04.mp3",
+          "indexerFlags": "0",
+          "releaseGroup": null,
+          "size": "97010"
+        },
+        "date": "2026-12-09T17:04:08Z",
+        "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+        "eventType": "trackFileImported",
+        "id": 761,
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "track04",
+        "trackId": 87639
+      },
+      {
+        "albumId": 471,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Mock qBittorrent",
+          "droppedPath": "/downloads/music/ascending-untagged_unpackerred/track03.mp3",
+          "fileId": "43923",
+          "importedPath": "/music/Franz Ferdinand/track03.mp3",
+          "indexerFlags": "0",
+          "releaseGroup": null,
+          "size": "97010"
+        },
+        "date": "2026-12-09T17:04:08Z",
+        "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+        "eventType": "trackFileImported",
+        "id": 760,
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "track03",
+        "trackId": 87638
+      },
+      {
+        "albumId": 471,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Mock qBittorrent",
+          "droppedPath": "/downloads/music/ascending-untagged_unpackerred/track02.mp3",
+          "fileId": "43922",
+          "importedPath": "/music/Franz Ferdinand/track02.mp3",
+          "indexerFlags": "0",
+          "releaseGroup": null,
+          "size": "97010"
+        },
+        "date": "2026-12-09T17:04:08Z",
+        "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+        "eventType": "trackFileImported",
+        "id": 759,
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "track02",
+        "trackId": 87637
+      },
+      {
+        "albumId": 471,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Mock qBittorrent",
+          "droppedPath": "/downloads/music/ascending-untagged_unpackerred/track01.mp3",
+          "fileId": "43921",
+          "importedPath": "/music/Franz Ferdinand/track01.mp3",
+          "indexerFlags": "0",
+          "releaseGroup": null,
+          "size": "97010"
+        },
+        "date": "2026-12-09T17:04:08Z",
+        "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+        "eventType": "trackFileImported",
+        "id": 758,
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "track01",
+        "trackId": 87636
+      },
+      {
+        "albumId": 471,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
           "indexerFlags": "0",
           "releaseGroup": "FLAC",
           "statusMessages": "[\n  {\n    \"title\": \"One or more tracks expected in this release were not imported or missing from the release\",\n    \"messages\": []\n  },\n  {\n    \"title\": \"track01.mp3\",\n    \"messages\": [\n      \"Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]\"\n    ]\n  },\n  {\n    \"title\": \"track02.mp3\",\n    \"messages\": [\n      \"Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]\"\n    ]\n  },\n  {\n    \"title\": \"track03.mp3\",\n    \"messages\": [\n      \"Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]\"\n    ]\n  },\n  {\n    \"title\": \"track04.mp3\",\n    \"messages\": [\n      \"Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]\"\n    ]\n  }\n]"
         },
-        "date": "2026-12-09T14:22:05Z",
+        "date": "2026-12-09T17:03:52Z",
         "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
         "eventType": "albumImportIncomplete",
         "id": 757,
@@ -39,8 +198,8 @@
         "customFormats": [],
         "data": {
           "age": "4",
-          "ageHours": "98.36587388941666",
-          "ageMinutes": "5901.952434051666",
+          "ageHours": "101.06223807383333",
+          "ageMinutes": "6063.7342848866665",
           "customFormatScore": "0",
           "downloadClient": "qBittorrent",
           "downloadForced": "False",
@@ -55,7 +214,7 @@
           "releaseSource": "Rss",
           "size": "300000000"
         },
-        "date": "2026-12-09T14:21:57Z",
+        "date": "2026-12-09T17:03:44Z",
         "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
         "eventType": "grabbed",
         "id": 756,
@@ -232,178 +391,13 @@
         "qualityCutoffNotMet": false,
         "sourceTitle": "07-royal_blood-rear_view_mirror-03c5cf88",
         "trackId": 247799
-      },
-      {
-        "albumId": 1778,
-        "artistId": 65,
-        "customFormatScore": 0,
-        "customFormats": [],
-        "data": {
-          "downloadClient": "Download client",
-          "droppedPath": "/downloads/06-royal_blood-ride-449daf81.flac",
-          "fileId": "39617",
-          "importedPath": "/music/Royal Blood/06-royal_blood-ride-449daf81.flac",
-          "indexerFlags": "0",
-          "releaseGroup": "AUD",
-          "size": "27432095"
-        },
-        "date": "2026-11-05T18:08:57Z",
-        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
-        "eventType": "trackFileImported",
-        "id": 630,
-        "quality": {
-          "quality": {
-            "id": 6,
-            "name": "FLAC"
-          },
-          "revision": {
-            "isRepack": false,
-            "real": 0,
-            "version": 1
-          }
-        },
-        "qualityCutoffNotMet": false,
-        "sourceTitle": "06-royal_blood-ride-449daf81",
-        "trackId": 247798
-      },
-      {
-        "albumId": 1778,
-        "artistId": 65,
-        "customFormatScore": 0,
-        "customFormats": [],
-        "data": {
-          "downloadClient": "Download client",
-          "droppedPath": "/downloads/05-royal_blood-nowhere_all_along-1167dde1.flac",
-          "fileId": "39616",
-          "importedPath": "/music/Royal Blood/05-royal_blood-nowhere_all_along-1167dde1.flac",
-          "indexerFlags": "0",
-          "releaseGroup": "AUD",
-          "size": "27577183"
-        },
-        "date": "2026-11-05T18:08:57Z",
-        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
-        "eventType": "trackFileImported",
-        "id": 629,
-        "quality": {
-          "quality": {
-            "id": 6,
-            "name": "FLAC"
-          },
-          "revision": {
-            "isRepack": false,
-            "real": 0,
-            "version": 1
-          }
-        },
-        "qualityCutoffNotMet": false,
-        "sourceTitle": "05-royal_blood-nowhere_all_along-1167dde1",
-        "trackId": 247797
-      },
-      {
-        "albumId": 1778,
-        "artistId": 65,
-        "customFormatScore": 0,
-        "customFormats": [],
-        "data": {
-          "downloadClient": "Download client",
-          "droppedPath": "/downloads/04-royal_blood-mother_never_told_you-4b9de545.flac",
-          "fileId": "39615",
-          "importedPath": "/music/Royal Blood/04-royal_blood-mother_never_told_you-4b9de545.flac",
-          "indexerFlags": "0",
-          "releaseGroup": "AUD",
-          "size": "23250800"
-        },
-        "date": "2026-11-05T18:08:57Z",
-        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
-        "eventType": "trackFileImported",
-        "id": 628,
-        "quality": {
-          "quality": {
-            "id": 6,
-            "name": "FLAC"
-          },
-          "revision": {
-            "isRepack": false,
-            "real": 0,
-            "version": 1
-          }
-        },
-        "qualityCutoffNotMet": false,
-        "sourceTitle": "04-royal_blood-mother_never_told_you-4b9de545",
-        "trackId": 247796
-      },
-      {
-        "albumId": 1778,
-        "artistId": 65,
-        "customFormatScore": 0,
-        "customFormats": [],
-        "data": {
-          "downloadClient": "Download client",
-          "droppedPath": "/downloads/03-royal_blood-ten_over_ten-8be26a0b.flac",
-          "fileId": "39614",
-          "importedPath": "/music/Royal Blood/03-royal_blood-ten_over_ten-8be26a0b.flac",
-          "indexerFlags": "0",
-          "releaseGroup": "AUD",
-          "size": "25665746"
-        },
-        "date": "2026-11-05T18:08:57Z",
-        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
-        "eventType": "trackFileImported",
-        "id": 627,
-        "quality": {
-          "quality": {
-            "id": 6,
-            "name": "FLAC"
-          },
-          "revision": {
-            "isRepack": false,
-            "real": 0,
-            "version": 1
-          }
-        },
-        "qualityCutoffNotMet": false,
-        "sourceTitle": "03-royal_blood-ten_over_ten-8be26a0b",
-        "trackId": 247795
-      },
-      {
-        "albumId": 1778,
-        "artistId": 65,
-        "customFormatScore": 0,
-        "customFormats": [],
-        "data": {
-          "downloadClient": "Download client",
-          "droppedPath": "/downloads/02-royal_blood-swallow_the_bomb-56dcb7c7.flac",
-          "fileId": "39613",
-          "importedPath": "/music/Royal Blood/02-royal_blood-swallow_the_bomb-56dcb7c7.flac",
-          "indexerFlags": "0",
-          "releaseGroup": "AUD",
-          "size": "25787582"
-        },
-        "date": "2026-11-05T18:08:56Z",
-        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
-        "eventType": "trackFileImported",
-        "id": 626,
-        "quality": {
-          "quality": {
-            "id": 6,
-            "name": "FLAC"
-          },
-          "revision": {
-            "isRepack": false,
-            "real": 0,
-            "version": 1
-          }
-        },
-        "qualityCutoffNotMet": false,
-        "sourceTitle": "02-royal_blood-swallow_the_bomb-56dcb7c7",
-        "trackId": 247794
       }
     ],
     "sortDirection": "descending",
     "sortKey": "date",
-    "totalRecords": 122
+    "totalRecords": 127
   },
-  "recordedAt": "2026-12-09T14:22:35Z",
+  "recordedAt": "2026-12-09T17:04:22Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/history?page=1&pageSize=12&sortKey=date&sortDirection=descending&includeArtist=false&includeAlbum=false"

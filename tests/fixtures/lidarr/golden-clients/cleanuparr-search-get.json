@@ -15,25 +15,25 @@
       "updateScheduledTask": true
     },
     "commandName": "Album Search",
-    "duration": "00:00:00.7378679",
-    "ended": "2026-12-09T14:22:45Z",
-    "id": 522746,
+    "duration": "00:00:00.4705445",
+    "ended": "2026-12-09T17:04:31Z",
+    "id": 522748,
     "message": "Album search completed. 0 reports downloaded.",
     "name": "AlbumSearch",
     "priority": "normal",
-    "queued": "2026-12-09T14:22:44Z",
+    "queued": "2026-12-09T17:04:31Z",
     "result": "successful",
     "sendUpdatesToClient": true,
-    "started": "2026-12-09T14:22:44Z",
-    "stateChangeTime": "2026-12-09T14:22:44Z",
+    "started": "2026-12-09T17:04:31Z",
+    "stateChangeTime": "2026-12-09T17:04:31Z",
     "status": "completed",
     "trigger": "manual",
     "updateScheduledTask": true
   },
-  "recordedAt": "2026-12-09T14:22:54Z",
+  "recordedAt": "2026-12-09T17:04:41Z",
   "request": {
     "method": "GET",
-    "path": "/api/v1/command/522746"
+    "path": "/api/v1/command/522748"
   },
   "status": 200
 }

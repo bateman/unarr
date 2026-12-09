@@ -2,79 +2,12 @@
   "body": {
     "page": 1,
     "pageSize": 2000,
-    "records": [
-      {
-        "added": "2026-12-09T14:21:57Z",
-        "albumId": 471,
-        "artistId": 27,
-        "customFormatScore": 0,
-        "customFormats": [],
-        "downloadClient": "Mock qBittorrent",
-        "downloadClientHasPostImportCategory": false,
-        "downloadForced": false,
-        "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
-        "estimatedCompletionTime": "2026-12-09T14:22:05Z",
-        "id": 994098234,
-        "indexer": "Pushed",
-        "outputPath": "/downloads/music/ascending-untagged",
-        "protocol": "TorrentDownloadProtocol",
-        "quality": {
-          "quality": {
-            "id": 6,
-            "name": "FLAC"
-          },
-          "revision": {
-            "isRepack": false,
-            "real": 0,
-            "version": 1
-          }
-        },
-        "size": 768000,
-        "sizeleft": 0,
-        "status": "completed",
-        "statusMessages": [
-          {
-            "messages": [],
-            "title": "One or more tracks expected in this release were not imported or missing from the release"
-          },
-          {
-            "messages": [
-              "Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]"
-            ],
-            "title": "track01.mp3"
-          },
-          {
-            "messages": [
-              "Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]"
-            ],
-            "title": "track02.mp3"
-          },
-          {
-            "messages": [
-              "Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]"
-            ],
-            "title": "track03.mp3"
-          },
-          {
-            "messages": [
-              "Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]"
-            ],
-            "title": "track04.mp3"
-          }
-        ],
-        "timeleft": "00:00:00",
-        "title": "ascending-untagged",
-        "trackFileCount": 11,
-        "trackHasFileCount": 0,
-        "trackedDownloadState": "importFailed",
-        "trackedDownloadStatus": "warning"
-      }
-    ],
+    "records": [],
     "sortDirection": "descending",
     "sortKey": "timeleft",
-    "totalRecords": 1
+    "totalRecords": 0
   },
-  "recordedAt": "2026-12-09T14:22:20Z",
+  "recordedAt": "2026-12-09T17:04:22Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/queue?includeUnknownArtistItems=true&pageSize=2000"

@@ -20,7 +20,7 @@
     "order": 0,
     "tags": []
   },
-  "recordedAt": "2026-12-09T14:21:56Z",
+  "recordedAt": "2026-12-09T17:03:43Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/delayprofile/schema"

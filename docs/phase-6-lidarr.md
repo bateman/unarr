@@ -1097,7 +1097,9 @@ What the second half delivered:
    after another monitored release, held releases in the queue (grab and
    removal included; `golden-pending`). Found by the replays: a manual
    import whose download is no longer tracked fails as the original's
-   does, and a failure marked from the queue names its indexer.
+   does (the hook meets it only when it fires again after a run that
+   cleared the queue), and a failure marked from the queue names its
+   indexer.
 2. **Measurements** (`docs/originals-comparison.md`, "Lidarr's homelab
    clients and housekeeping"): the four personalities idle in one
    process, the clients' replay on both sides, housekeeping on a library
@@ -1107,7 +1109,7 @@ What the second half delivered:
    on a connection of its own, and the API's reads go on.
 3. **The homelab clients** (decision 10): `golden-clients`, above. Unpackerr
    1.1.0's queue request (golift.io/starr 1.4.1) and its manual import of a
-   split FLAC; the hook script's five requests; `check-downloads`'
+   split FLAC; the hook script's requests, in its order; `check-downloads`'
    `history/since`; Cleanuparr's reads, its removal of a stalled download
    with a blocklist entry and its search again. Running the clients
    themselves was not possible here; their requests are written as their
@@ -1184,11 +1186,14 @@ Verify:
    import identified (fingerprinted when untagged), renamed as the naming
    settings say, with History, the Activity page's hub updates and the
    Discord and Plex notifications as the original sends them. If Unpackerr
-   extracts it, the hook script's import too. One thing to look at there:
-   when the hook removes the queue entry before its `ManualImport` and
-   passes the `downloadId`, the original's import fails
-   (`NullReferenceException`, nothing imported), and Unarr's fails the
-   same way (`docs/audit/11-lidarr.md`, finding 14).
+   extracts it, the hook script's import too: its `ManualImport` with the
+   `downloadId` while the download is in the queue, then, once the
+   command completed, the queue cleared (nothing left to delete). One
+   thing to look at there: if the hook fires again for a download it
+   already imported, its `ManualImport` names a download no longer
+   tracked, and the original's fails (`NullReferenceException`, nothing
+   imported); Unarr's fails the same way (`docs/audit/11-lidarr.md`,
+   finding 14).
 10. Housekeeping (System > Tasks > Housekeeping) runs, and the UI stays
     responsive while it compacts the database.
 

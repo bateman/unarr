@@ -4,7 +4,7 @@
     "pageSize": 200,
     "records": [
       {
-        "added": "2026-12-09T14:21:57Z",
+        "added": "2026-12-09T17:03:44Z",
         "album": {
           "albumType": "Album",
           "anyReleaseOk": true,
@@ -671,7 +671,7 @@
         "downloadClientHasPostImportCategory": false,
         "downloadForced": false,
         "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
-        "estimatedCompletionTime": "2026-12-09T14:32:02Z",
+        "estimatedCompletionTime": "2026-12-09T17:13:49Z",
         "id": 994098234,
         "indexer": "Pushed",
         "protocol": "TorrentDownloadProtocol",
@@ -702,7 +702,7 @@
     "sortKey": "timeleft",
     "totalRecords": 1
   },
-  "recordedAt": "2026-12-09T14:22:05Z",
+  "recordedAt": "2026-12-09T17:03:52Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/queue?page=1&pageSize=200&includeUnknownArtistItems=true&includeArtist=true&includeAlbum=true"

@@ -12,21 +12,21 @@
       "updateScheduledTask": true
     },
     "commandName": "Refresh Monitored Downloads",
-    "duration": "00:00:00.0284004",
-    "ended": "2026-12-09T14:22:05Z",
+    "duration": "00:00:00.0304658",
+    "ended": "2026-12-09T17:03:52Z",
     "id": 522741,
     "name": "RefreshMonitoredDownloads",
     "priority": "normal",
-    "queued": "2026-12-09T14:22:05Z",
+    "queued": "2026-12-09T17:03:52Z",
     "result": "successful",
     "sendUpdatesToClient": true,
-    "started": "2026-12-09T14:22:05Z",
-    "stateChangeTime": "2026-12-09T14:22:05Z",
+    "started": "2026-12-09T17:03:52Z",
+    "stateChangeTime": "2026-12-09T17:03:52Z",
     "status": "completed",
     "trigger": "manual",
     "updateScheduledTask": true
   },
-  "recordedAt": "2026-12-09T14:22:20Z",
+  "recordedAt": "2026-12-09T17:04:07Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/command/522741"

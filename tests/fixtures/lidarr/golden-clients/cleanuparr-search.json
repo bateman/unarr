@@ -15,17 +15,19 @@
       "updateScheduledTask": true
     },
     "commandName": "Album Search",
-    "id": 522746,
+    "id": 522748,
     "name": "AlbumSearch",
     "priority": "normal",
-    "queued": "2026-12-09T14:22:44Z",
+    "queued": "2026-12-09T17:04:31Z",
     "result": "unknown",
     "sendUpdatesToClient": true,
-    "status": "queued",
+    "started": "2026-12-09T17:04:31Z",
+    "stateChangeTime": "2026-12-09T17:04:31Z",
+    "status": "started",
     "trigger": "manual",
     "updateScheduledTask": true
   },
-  "recordedAt": "2026-12-09T14:22:44Z",
+  "recordedAt": "2026-12-09T17:04:31Z",
   "request": {
     "body": "bodies/command-album-search.json",
     "method": "POST",

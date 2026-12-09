@@ -6417,7 +6417,7 @@
       "title": "Albums (2004 - 2018)"
     }
   ],
-  "recordedAt": "2026-12-09T14:22:05Z",
+  "recordedAt": "2026-12-09T17:03:52Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/album?artistId=27"

@@ -1,7 +1,7 @@
 {
   "body": [
     {
-      "added": "2026-12-09T14:22:36Z",
+      "added": "2026-12-09T17:04:23Z",
       "album": {
         "albumType": "Album",
         "anyReleaseOk": true,
@@ -374,7 +374,7 @@
       "downloadClientHasPostImportCategory": false,
       "downloadForced": false,
       "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
-      "estimatedCompletionTime": "2026-12-09T14:32:41Z",
+      "estimatedCompletionTime": "2026-12-09T17:14:28Z",
       "id": 263022789,
       "indexer": "Pushed",
       "protocol": "TorrentDownloadProtocol",
@@ -401,7 +401,7 @@
       "trackedDownloadStatus": "ok"
     }
   ],
-  "recordedAt": "2026-12-09T14:22:44Z",
+  "recordedAt": "2026-12-09T17:04:31Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/queue/details?albumIds=1344"

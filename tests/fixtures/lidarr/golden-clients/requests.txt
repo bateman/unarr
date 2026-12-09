@@ -72,14 +72,15 @@ mock - POST /mock/fs/write?path=/downloads/music/ascending-untagged_unpackerred/
 mock - POST /mock/fs/write?path=/downloads/music/ascending-untagged_unpackerred/track03.mp3&music=untagged/track03.mp3
 mock - POST /mock/fs/write?path=/downloads/music/ascending-untagged_unpackerred/track04.mp3&music=untagged/track04.mp3
 unpackerr-manualimport GET /api/v1/manualimport?artistId=27&downloadId=1E80FC7CE25682AF0F763F00935EB1F31570F6C3&filterExistingFiles=false&folder=/downloads/music/ascending-untagged_unpackerred&replaceExistingFiles=true
-hook-queue GET /api/v1/queue?includeUnknownArtistItems=true&pageSize=2000
-hook-queue-details GET /api/v1/queue/details?albumIds=471
-hook-queue-delete DELETE /api/v1/queue/{id:hook-queue-details}?removeFromClient=true&blocklist=false&skipRedownload=true
 hook-manualimport GET /api/v1/manualimport?folder=/downloads/music/ascending-untagged_unpackerred&artistId=27&filterExistingFiles=false&replaceExistingFiles=false
 hook-command POST /api/v1/command bodies/command-manual-import-hook.json
 sleep 15
 hook-command-get GET /api/v1/command/{id:hook-command}
-hook-queue-after GET /api/v1/queue?includeUnknownArtistItems=true&pageSize=2000
+# Only once the command completed, the hook clears the queue: the
+# import took the download's item away already, so it finds none and
+# deletes nothing (its `DELETE queue/{id}?removeFromClient=true&
+# blocklist=false&skipRedownload=true` is for an item still there).
+hook-queue GET /api/v1/queue?includeUnknownArtistItems=true&pageSize=2000
 hook-trackfiles-471 GET /api/v1/trackfile?albumId=471
 hook-history GET /api/v1/history?page=1&pageSize=12&sortKey=date&sortDirection=descending&includeArtist=false&includeAlbum=false
 

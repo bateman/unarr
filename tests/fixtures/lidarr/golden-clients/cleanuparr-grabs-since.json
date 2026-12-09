@@ -7,8 +7,8 @@
       "customFormats": [],
       "data": {
         "age": "4",
-        "ageHours": "98.36587388941666",
-        "ageMinutes": "5901.952434051666",
+        "ageHours": "101.06223807383333",
+        "ageMinutes": "6063.7342848866665",
         "customFormatScore": "0",
         "downloadClient": "qBittorrent",
         "downloadForced": "False",
@@ -23,7 +23,7 @@
         "releaseSource": "Rss",
         "size": "300000000"
       },
-      "date": "2026-12-09T14:21:57Z",
+      "date": "2026-12-09T17:03:44Z",
       "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
       "eventType": "grabbed",
       "id": 756,
@@ -43,7 +43,7 @@
       "trackId": 0
     }
   ],
-  "recordedAt": "2026-12-09T14:22:05Z",
+  "recordedAt": "2026-12-09T17:03:52Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/history/since?date=2026-12-01T00%3A00%3A00.0000000Z&eventType=1"

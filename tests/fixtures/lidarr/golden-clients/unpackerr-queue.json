@@ -4,7 +4,7 @@
     "pageSize": 2000,
     "records": [
       {
-        "added": "2026-12-09T14:21:57Z",
+        "added": "2026-12-09T17:03:44Z",
         "albumId": 471,
         "artistId": 27,
         "customFormatScore": 0,
@@ -13,7 +13,7 @@
         "downloadClientHasPostImportCategory": false,
         "downloadForced": false,
         "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
-        "estimatedCompletionTime": "2026-12-09T14:22:05Z",
+        "estimatedCompletionTime": "2026-12-09T17:03:52Z",
         "id": 994098234,
         "indexer": "Pushed",
         "outputPath": "/downloads/music/ascending-untagged",
@@ -74,7 +74,7 @@
     "sortKey": "timeleft",
     "totalRecords": 1
   },
-  "recordedAt": "2026-12-09T14:22:20Z",
+  "recordedAt": "2026-12-09T17:04:07Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/queue?includeUnknownArtistItems=true&page=1&pageSize=2000&sortDirection=ascending&sortKey=timeleft"

@@ -246,7 +246,7 @@
         },
         "artistId": 27,
         "customFormats": [],
-        "date": "2026-12-09T14:22:44Z",
+        "date": "2026-12-09T17:04:31Z",
         "id": 11,
         "indexer": "Pushed",
         "message": "Manually marked as failed",
@@ -530,7 +530,7 @@
     "sortKey": "date",
     "totalRecords": 2
   },
-  "recordedAt": "2026-12-09T14:22:54Z",
+  "recordedAt": "2026-12-09T17:04:41Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/blocklist?page=1&pageSize=5&sortKey=date&sortDirection=descending"

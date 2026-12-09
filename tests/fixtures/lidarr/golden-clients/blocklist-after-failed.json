@@ -246,7 +246,7 @@
         },
         "artistId": 27,
         "customFormats": [],
-        "date": "2026-12-09T14:22:54Z",
+        "date": "2026-12-09T17:04:41Z",
         "id": 13,
         "indexer": "Pushed",
         "message": "Manually marked as failed",
@@ -515,7 +515,7 @@
         },
         "artistId": 65,
         "customFormats": [],
-        "date": "2026-12-09T14:22:54Z",
+        "date": "2026-12-09T17:04:41Z",
         "id": 12,
         "indexer": "Indexer",
         "message": "Manually marked as failed",
@@ -776,7 +776,7 @@
         },
         "artistId": 27,
         "customFormats": [],
-        "date": "2026-12-09T14:22:44Z",
+        "date": "2026-12-09T17:04:31Z",
         "id": 11,
         "indexer": "Pushed",
         "message": "Manually marked as failed",
@@ -1060,7 +1060,7 @@
     "sortKey": "date",
     "totalRecords": 4
   },
-  "recordedAt": "2026-12-09T14:23:04Z",
+  "recordedAt": "2026-12-09T17:04:51Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/blocklist?page=1&pageSize=10&sortKey=date&sortDirection=descending"
