@@ -116,7 +116,7 @@ class Decide(unittest.TestCase):
 
     def test_the_branch_name_follows_claude_md(self):
         self.assertEqual(wf.branch_name("radarr", "7.0.3.10950"), "radarr/upstream-7.0.3.10950")
-        for app, target in (("radarr", "7.0.3"), ("lidarr", "1.0.0.1"), ("radarr", "7.0.3.1; rm -rf /")):
+        for app, target in (("radarr", "7.0.3"), ("readarr", "1.0.0.1"), ("radarr", "7.0.3.1; rm -rf /")):
             with self.assertRaises(SystemExit):
                 wf.branch_name(app, target)
 
@@ -162,7 +162,7 @@ class Plan(unittest.TestCase):
 
     def test_an_unknown_personality_in_the_switch_stops(self):
         with self.assertRaises(SystemExit):
-            self.run_plan(report(), [], [], scheduled="radarr,lidarr")
+            self.run_plan(report(), [], [], scheduled="radarr,readarr")
 
     def test_outputs_are_one_line_each(self):
         rep = report("6.4.5.10700", "patch")
@@ -232,7 +232,7 @@ class Texts(unittest.TestCase):
         self.assertIn("artifact `bump-radarr`", comment)
 
     def test_a_plan_with_odd_values_is_refused(self):
-        for over in ({"target": "7.0.3.10950; id"}, {"jump": "huge"}, {"branch": "main"}, {"app": "lidarr"},
+        for over in ({"target": "7.0.3.10950; id"}, {"jump": "huge"}, {"branch": "main"}, {"app": "readarr"},
                      {"action": "merge"}):
             with self.assertRaises(SystemExit):
                 self.plan(**over)
@@ -433,6 +433,19 @@ class AllowedPaths(unittest.TestCase):
         self.assertFalse(wf.allowed_path("radarr", "tests/fixtures/radarr/suite/golden/x.json"))
         self.assertTrue(wf.allowed_path("radarr", "tests/vectors/radarr/parser/x.json"))
 
+    def test_what_a_bump_of_lidarr_writes(self):
+        for path in ("upstream/lidarr.pin", "tests/fixtures/lidarr/golden/system-status.json",
+                     "tests/fixtures/lidarr/golden-settings/signalr.json",
+                     "crates/unarr-api/schemas/lidarr/metadataprofile-schema.json",
+                     "tests/vectors/lidarr/parser/ParserFixture.json",
+                     "tests/vectors/lidarr/decisionengine/UpgradeSpecificationFixture.json"):
+            self.assertTrue(wf.allowed_path("lidarr", path), path)
+        # Not the cursor, not what the port or a session records.
+        for path in ("upstream/lidarr.lock", "tests/fixtures/lidarr/golden-retag/written/x/01.flac",
+                     "tests/fixtures/lidarr/lidarr.db", "tests/vectors/lidarr/identification/CorruptFile.json",
+                     "tests/fixtures/radarr/golden/system-status.json"):
+            self.assertFalse(wf.allowed_path("lidarr", path), path)
+
 
 class Workflow(unittest.TestCase):
     """The workflow file keeps the rules of issue #9 it was written to."""
@@ -497,20 +510,40 @@ class Workflow(unittest.TestCase):
         makefile = (REPO / "Makefile").read_text()
         line = re.search(r"(?m)^UPSTREAM_SCHEDULED \?= (.*)$", makefile)
         self.assertIsNotNone(line)
-        self.assertEqual(sorted(line.group(1).split()), ["prowlarr", "radarr", "sonarr"])
+        self.assertEqual(sorted(line.group(1).split()), ["lidarr", "prowlarr", "radarr", "sonarr"])
 
     def test_every_personality_has_its_chain_of_jobs(self):
         import re
-        for app in ("sonarr", "radarr", "prowlarr"):
+        for app in ("sonarr", "radarr", "prowlarr", "lidarr"):
             for job in ("plan", "announce", "record", "test", "publish", "loop"):
                 self.assertRegex(self.TEXT, rf"(?m)^  {job}-{app}:$", f"{job}-{app}")
-        self.assertIn("options: [radarr, sonarr, prowlarr]", self.TEXT)
+            # The job that writes may write only what the bump writes, and
+            # the plan job is the one the app's choice starts.
+            self.assertIn(f"if: github.event_name == 'schedule' || inputs.app == '{app}'", self.TEXT)
+            self.assertRegex(self.TEXT, rf"env: {{ APP: {app} }}")
+        self.assertIn("options: [radarr, sonarr, prowlarr, lidarr]", self.TEXT)
+
+    def test_the_tests_have_every_other_web_ui(self):
+        import re
+        # `cargo test --workspace` needs every embedded UI (make ui-present)
+        # and Prowlarr's definitions: each test job fetches the others.
+        apps = ("sonarr", "radarr", "prowlarr", "lidarr")
+        for app in apps:
+            m = re.search(rf"env: {{ APP: {app}, OTHERS: ([a-z -]+) }}", self.TEXT)
+            self.assertIsNotNone(m, app)
+            self.assertEqual(sorted(m.group(1).split()),
+                             sorted([f"ui-{a}" for a in apps if a != app] + ["prowlarr-definitions"]), app)
+        m = re.search(r"env: { APP: prowlarr-definitions, OTHERS: ([a-z -]+) }", self.TEXT)
+        self.assertEqual(sorted(m.group(1).split()), sorted(f"ui-{a}" for a in apps))
+        # The fixture scripts' library folders, with their marker, for the
+        # original that records: Lidarr's is /music.
+        self.assertIn("for d in /movies /tv /music /downloads; do", self.TEXT)
 
     def test_the_makefile_has_the_targets_the_workflow_calls(self):
         import re
         makefile = (REPO / "Makefile").read_text()
         for target in set(re.findall(r"make ([a-z][a-z-]*)-\"\$APP\"", self.TEXT)):
-            for app in ("sonarr", "radarr", "prowlarr"):
+            for app in ("sonarr", "radarr", "prowlarr", "lidarr"):
                 self.assertRegex(makefile, rf"(?m)^{target}-{app}:", target)
 
 

@@ -4,10 +4,10 @@ NAME  ?= unarr
 IMAGE ?= ghcr.io/bateman/unarr
 TAG   ?= dev
 
-.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-lidarr golden-lidarr-acquisition golden-lidarr-import golden-lidarr-rename golden-lidarr-settings golden-lidarr-library golden-lidarr-manualimport golden-lidarr-retag golden-lidarr-trackfile golden-lidarr-clients golden-lidarr-pending golden-lidarr-prowlarr-sync golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr lidarr prowlarr ui ui-sonarr ui-radarr ui-lidarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
-	upstream-plan-sonarr upstream-plan-radarr upstream-plan-prowlarr upstream-announce-sonarr upstream-announce-radarr upstream-announce-prowlarr \
-	upstream-assemble-sonarr upstream-assemble-radarr upstream-assemble-prowlarr upstream-pr-sonarr upstream-pr-radarr upstream-pr-prowlarr \
-	upstream-apply-sonarr upstream-apply-radarr upstream-apply-prowlarr upstream-prowlarr-definitions upstream-prowlarr-definitions-issue \
+.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-lidarr golden-lidarr-acquisition golden-lidarr-import golden-lidarr-rename golden-lidarr-settings golden-lidarr-library golden-lidarr-manualimport golden-lidarr-retag golden-lidarr-trackfile golden-lidarr-clients golden-lidarr-pending golden-lidarr-prowlarr-sync golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr lidarr prowlarr ui ui-sonarr ui-radarr ui-lidarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr upstream-lidarr bump-sonarr bump-radarr bump-prowlarr bump-lidarr ui-smoke \
+	upstream-plan-sonarr upstream-plan-radarr upstream-plan-prowlarr upstream-plan-lidarr upstream-announce-sonarr upstream-announce-radarr upstream-announce-prowlarr upstream-announce-lidarr \
+	upstream-assemble-sonarr upstream-assemble-radarr upstream-assemble-prowlarr upstream-assemble-lidarr upstream-pr-sonarr upstream-pr-radarr upstream-pr-prowlarr upstream-pr-lidarr \
+	upstream-apply-sonarr upstream-apply-radarr upstream-apply-prowlarr upstream-apply-lidarr upstream-prowlarr-definitions upstream-prowlarr-definitions-issue \
 	upstream-plan-prowlarr-definitions bump-prowlarr-definitions upstream-assemble-prowlarr-definitions \
 	upstream-apply-prowlarr-definitions upstream-pr-prowlarr-definitions metadata-check metadata-check-issue music-clips fpcalc-arm64 fpcalc-arm64-check
 UNARR_URL ?= http://127.0.0.1:8989
@@ -151,7 +151,7 @@ golden-lidarr-manualimport: ## Re-record tests/fixtures/lidarr/golden-manualimpo
 		GOLDEN_OUT=tests/fixtures/lidarr/golden-manualimport scripts/lidarr-fixture.sh golden
 
 golden-lidarr-trackfile: ## Re-record tests/fixtures/lidarr/golden-trackfile (track files deleted, one and in bulk) from the real Lidarr on the fixture
-	@GOLDEN_SETUP=tests/fixtures/lidarr/golden-retag/setup.sh GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-trackfile/requests.txt \
+	@GOLDEN_SETUP=tests/fixtures/lidarr/golden-trackfile/setup.sh GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-trackfile/requests.txt \
 		GOLDEN_OUT=tests/fixtures/lidarr/golden-trackfile scripts/lidarr-fixture.sh golden
 
 golden-lidarr-retag: ## Re-record tests/fixtures/lidarr/golden-retag (tag writing; the files the original wrote go to written/) from the real Lidarr on the fixture
@@ -244,6 +244,9 @@ upstream-radarr: ## Fetch upstream Radarr, triage its commits since upstream/rad
 upstream-prowlarr: ## Fetch upstream Prowlarr, triage its commits since upstream/prowlarr.lock up to the target release (TARGET=X.Y.Z.BUILD, FORMAT=json, RELEASES=api|tags|file)
 	@python3 -I scripts/upstream-triage.py --app prowlarr --fetch --releases $(or $(RELEASES),api) $(if $(TARGET),--target $(TARGET)) $(if $(FORMAT),--format $(FORMAT))
 
+upstream-lidarr: ## Fetch upstream Lidarr, triage its commits since upstream/lidarr.lock up to the target release (TARGET=X.Y.Z.BUILD, FORMAT=json, RELEASES=api|tags|file)
+	@python3 -I scripts/upstream-triage.py --app lidarr --fetch --releases $(or $(RELEASES),api) $(if $(TARGET),--target $(TARGET)) $(if $(FORMAT),--format $(FORMAT))
+
 # bump-<app>: the arguments of scripts/pin-bump.py, from the variables the help names.
 BUMP_ARGS = --releases $(or $(RELEASES),api) $(if $(TARGET),--target $(TARGET)) $(if $(STEPS),--steps $(STEPS)) \
 	$(if $(DRY_RUN),--dry-run) $(if $(BASELINE),--baseline) $(if $(LISTS),--lists $(LISTS))
@@ -257,6 +260,9 @@ bump-radarr: ## Bump upstream/radarr.pin to the triage's target and record again
 bump-prowlarr: ## Bump upstream/prowlarr.pin to the triage's target and record again from it; summary in .cache/bump/prowlarr (TARGET=, RELEASES=api|tags|file, STEPS=fetch,record,apply,test,summary or cursor at the end of the port, DRY_RUN=1, BASELINE=1, LISTS=)
 	@python3 -I scripts/pin-bump.py --app prowlarr $(BUMP_ARGS)
 
+bump-lidarr: ## Bump upstream/lidarr.pin to the triage's target and record again from it; summary in .cache/bump/lidarr (TARGET=, RELEASES=api|tags|file, STEPS=fetch,record,apply,test,summary or cursor at the end of the port, DRY_RUN=1, BASELINE=1, LISTS=)
+	@python3 -I scripts/pin-bump.py --app lidarr $(BUMP_ARGS)
+
 # The definitions' own cursor (phase 5, decision 6C): upstream/prowlarr-definitions.pin.
 upstream-prowlarr-definitions: ## Fetch Prowlarr/Indexers, list the definition changes since upstream/prowlarr-definitions.pin; RUN=1 runs the list's definitions at the newest commit against the mocks (TARGET=<commit>, FORMAT=json; report in .cache/upstream-definitions)
 	@python3 -I scripts/definitions-triage.py triage --fetch $(if $(TARGET),--target $(TARGET)) $(if $(RUN),--run) $(if $(FORMAT),--format $(FORMAT))
@@ -267,7 +273,7 @@ upstream-prowlarr-definitions-issue: ## Open the issue of the definitions' triag
 # The workflow `upstream` (.github/workflows/upstream.yml; upstream/README.md, "The workflow: up to the
 # draft PR"). UPSTREAM_SCHEDULED: the personalities its weekly run follows; a manual start runs any.
 # The target and the event come from the environment (TARGET, EVENT) and reach the script quoted.
-UPSTREAM_SCHEDULED ?= radarr sonarr prowlarr
+UPSTREAM_SCHEDULED ?= radarr sonarr prowlarr lidarr
 UPSTREAM_OUT = $(or $(UNARR_CACHE),.cache)/upstream-workflow
 UPSTREAM_WORK = $(or $(UNARR_CACHE),.cache)/bump
 UPSTREAM_WORKFLOW = python3 -I scripts/upstream-workflow.py
@@ -324,6 +330,23 @@ upstream-apply-prowlarr: ## The bump of Prowlarr applied in the workflow's job t
 
 upstream-pr-prowlarr: ## Commit the applied bump of Prowlarr, push prowlarr/upstream-<target>, open the draft PR (the workflow, UPSTREAM_TOKEN or GITHUB_TOKEN)
 	@$(UPSTREAM_WORKFLOW) pr --app prowlarr --plan $(UPSTREAM_OUT)/prowlarr/plan.json --work $(UPSTREAM_WORK)/prowlarr --base "$${BASE:-main}"
+
+upstream-plan-lidarr: ## What the workflow does for Lidarr: the target, the jump, nothing when no release is new or a port is open (EVENT=schedule|workflow_dispatch, TARGET=, RELEASES=); plan.json in .cache/upstream-workflow/lidarr
+	@$(UPSTREAM_WORKFLOW) $(UPSTREAM_PLAN) --app lidarr --out $(UPSTREAM_OUT)/lidarr
+
+upstream-announce-lidarr: ## Open the issue "Lidarr <version> is out" of the plan's new major, unless it is open (the workflow, GITHUB_TOKEN)
+	@$(UPSTREAM_WORKFLOW) announce --app lidarr --plan $(UPSTREAM_OUT)/lidarr/plan.json
+
+upstream-assemble-lidarr: ## The bump's work directory from the workflow's artifacts: the fetched files over the recorded ones, and the checked test results when there are
+	@$(UPSTREAM_WORKFLOW) assemble --trusted $(UPSTREAM_OUT)/lidarr/fetched --untrusted $(UPSTREAM_OUT)/lidarr/recorded --work $(UPSTREAM_WORK)/lidarr \
+		$(if $(wildcard $(UPSTREAM_OUT)/lidarr/tested),--tested $(UPSTREAM_OUT)/lidarr/tested)
+
+upstream-apply-lidarr: ## The bump of Lidarr applied in the workflow's job that writes; the extracted new original removed at once, never run there
+	@$(MAKE) --no-print-directory bump-lidarr STEPS=apply
+	rm -rf $(or $(UNARR_CACHE),.cache/lidarr)/Lidarr
+
+upstream-pr-lidarr: ## Commit the applied bump of Lidarr, push lidarr/upstream-<target>, open the draft PR (the workflow, UPSTREAM_TOKEN or GITHUB_TOKEN)
+	@$(UPSTREAM_WORKFLOW) pr --app lidarr --plan $(UPSTREAM_OUT)/lidarr/plan.json --work $(UPSTREAM_WORK)/lidarr --base "$${BASE:-main}"
 
 # The definitions' pin moves by itself after a triage that passed (scripts/definitions-bump.py):
 # the pinned original records again with the new copy, in the release chain's jobs (APP=prowlarr-definitions).

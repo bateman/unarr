@@ -69,12 +69,12 @@ REPO = SCRIPTS.parent
 WORK = REPO
 KEY = "0123456789abcdef0123456789abcdef"
 
-APPS = ("sonarr", "radarr", "prowlarr")
+APPS = ("sonarr", "radarr", "prowlarr", "lidarr")
 # The branch of a port (upstream/PORTING.md, section 1).
-PORT_BRANCH = re.compile(r"^(?P<app>sonarr|radarr|prowlarr)/upstream-(?P<version>\d+\.\d+\.\d+\.\d+)$")
+PORT_BRANCH = re.compile(r"^(?P<app>sonarr|radarr|prowlarr|lidarr)/upstream-(?P<version>\d+\.\d+\.\d+\.\d+)$")
 # The version of each personality's API, and where unarrd serves it.
-API = {"sonarr": "v3", "radarr": "v3", "prowlarr": "v1"}
-UNARR_PORTS = {"sonarr": 8989, "radarr": 7878, "prowlarr": 9696}
+API = {"sonarr": "v3", "radarr": "v3", "prowlarr": "v1", "lidarr": "v1"}
+UNARR_PORTS = {"sonarr": 8989, "radarr": 7878, "prowlarr": 9696, "lidarr": 8686}
 # The checks that are Sonarr's and Radarr's alone, and why, for Prowlarr: a
 # port of Prowlarr asks for them by the same block, and they are left out.
 NOT_FOR_PROWLARR = {
@@ -83,6 +83,17 @@ NOT_FOR_PROWLARR = {
     "replays": "Bazarr, Prowlarr and Recyclarr are clients of Sonarr and Radarr; Prowlarr's own clients are "
                "the sync goldens (make check)",
 }
+# The same for Lidarr (phase 6, issue #13): only the HTTP audit and the old
+# pin apply.
+NOT_FOR_LIDARR = {
+    "recordings": "the Recyclarr exchange and the download clients' captures are Sonarr's and Radarr's; "
+                  "Recyclarr does not support Lidarr",
+    "compare": "make compare-originals measures Sonarr and Radarr; Lidarr's is measured by hand "
+               "(docs/originals-comparison.md, the Lidarr sections)",
+    "replays": "Bazarr and Recyclarr do not support Lidarr; its clients (Prowlarr's sync, Unpackerr, Cleanuparr, "
+               "the homelab scripts) are goldens (make check)",
+}
+NOT_FOR = {"prowlarr": NOT_FOR_PROWLARR, "lidarr": NOT_FOR_LIDARR}
 SHA = re.compile(r"^[0-9a-f]{40}$")
 VERSION = re.compile(r"^\d+\.\d+\.\d+\.\d+$")
 
@@ -197,8 +208,9 @@ def boolean(text: str | bool) -> bool:
 def parse_checks(recordings: str, http_audit, compare: str, replays, old_pin_request: str,
                  old_pin_wait, app: str | None = None) -> dict:
     """The inputs of the workflow, checked: what `run` does. With `app`
-    Prowlarr, the checks that are Sonarr's and Radarr's alone are left out,
-    and said so (`left_out`); the old pin's request is of its own API."""
+    Prowlarr or Lidarr, the checks that are Sonarr's and Radarr's alone are
+    left out, and said so (`left_out`); the old pin's request is of its own
+    API."""
     names = [n.strip() for n in (recordings or "").split(",") if n.strip() and n.strip() != "none"]
     for n in names:
         if n not in RECORDINGS:
@@ -221,9 +233,9 @@ def parse_checks(recordings: str, http_audit, compare: str, replays, old_pin_req
     checks = {"recordings": names, "old_pin": {"request": request, "wait": wait} if request else None,
               "http_audit": boolean(http_audit), "compare": list(COMPARE_CHOICES[compare]),
               "replays": boolean(replays)}
-    if app == "prowlarr":
+    if app in NOT_FOR:
         left_out = {}
-        for key, why in NOT_FOR_PROWLARR.items():
+        for key, why in NOT_FOR[app].items():
             if checks[key]:
                 left_out[key] = why
                 checks[key] = [] if key in ("recordings", "compare") else False
@@ -344,7 +356,7 @@ def run_logged(cmd: list[str], logfile: Path, env: dict | None = None, cwd: Path
 def original_port(app: str, audit: bool = False) -> int:
     """The original on its own port, or beside unarrd for the audit."""
     return {"sonarr": 8990 if audit else 8989, "radarr": 7880 if audit else 7878,
-            "prowlarr": 9697 if audit else 9696}[app]
+            "prowlarr": 9697 if audit else 9696, "lidarr": 8687 if audit else 8686}[app]
 
 
 def start_original(app: str, port: int, logfile: Path, repo: Path | None = None,
@@ -368,7 +380,7 @@ def start_original(app: str, port: int, logfile: Path, repo: Path | None = None,
 def start_unarrd(unarrd: Path, data: Path, logfile: Path, apps: tuple[str, ...] = ("sonarr", "radarr")) -> Process:
     """unarrd built from the branch, with `apps` (Sonarr and Radarr unless
     said), on fresh copies of the fixtures, as `make run-both` starts it
-    (Sonarr 8989, Radarr 7878, Prowlarr 9696)."""
+    (Sonarr 8989, Radarr 7878, Prowlarr 9696, Lidarr 8686)."""
     shutil.rmtree(data, ignore_errors=True)
     for app in apps:
         (data / app).mkdir(parents=True)
@@ -604,8 +616,9 @@ def cmd_prepare(args) -> int:
 
 def http_audit(app: str, unarrd: Path, out: Path, logs: Path) -> dict:
     port = original_port(app, audit=True)
-    # Prowlarr's personality starts with the two it syncs into, as `make run-both`.
-    apps = APPS if app == "prowlarr" else ("sonarr", "radarr")
+    # Prowlarr's personality starts with the two it syncs into; Lidarr's
+    # alone, as its audit was made (docs/audit/11-lidarr.md).
+    apps = {"prowlarr": ("sonarr", "radarr", "prowlarr"), "lidarr": ("lidarr",)}.get(app, ("sonarr", "radarr"))
     with start_original(app, port, logs / f"original-{app}-audit.log"), \
             start_unarrd(unarrd, cache_root() / "upstream-checks" / "unarr-audit", logs / "unarrd-audit.log", apps):
         code = run_logged(["make", "-s", "http-audit", f"ORIGINAL_URL=http://127.0.0.1:{port}", f"AUDIT_APP={app}"],

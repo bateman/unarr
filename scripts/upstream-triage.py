@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Triage the upstream commits of a personality since the last one handled.
 
-The deterministic first step of following Sonarr, Radarr and Prowlarr (issue
-#9; Prowlarr from phase 5, decision 6): read
+The deterministic first step of following Sonarr, Radarr, Prowlarr and
+Lidarr (issue #9; Prowlarr from phase 5, decision 6; Lidarr from phase 6,
+issue #13): read
 the cursor in ``upstream/<app>.lock``, find the stable release to go to, list
 the upstream commits between the cursor and that release, and classify each
 one by the paths it touches, so a port starts from a table and not from a
@@ -26,7 +27,9 @@ The target release (``choose_target``):
   next runs. Prowlarr does the same: its ``develop`` builds are tagged on
   ``master`` too and published as pre-releases (3.0.0.5737 to 3.0.2.5777),
   the stable build of a version comes after them (3.0.2.5780, on the same
-  commit as 3.0.2.5777);
+  commit as 3.0.2.5777). Lidarr's ``develop`` builds are tagged on
+  ``develop`` alone (3.2.0.5144 to 4.0.0.5292 on 2026-12-09, none on
+  ``master``): ``--merged`` leaves them out before the flags are read;
 - none newer than the pin: nothing to do.
 
 Git cannot tell a stable release from a pre-release, and the stable branch
@@ -46,7 +49,8 @@ The classes (``CLASSES``, by priority: a commit takes the highest class of
 its paths and lists the others after it):
 
 - ``schema``: a migration of ``*.Core/Datastore/Migration/``;
-- ``routes``: ``*.Api.*/`` (Prowlarr's ``Prowlarr.Api.V1/`` too) and ``*.Http/``;
+- ``routes``: ``*.Api.*/`` (Prowlarr's ``Prowlarr.Api.V1/`` and Lidarr's
+  ``Lidarr.Api.V1/`` too) and ``*.Http/``;
 - ``backend``: the rest of ``*.Core/`` (Prowlarr's native indexers and the
   Cardigann engine, ``Indexers/Definitions/``, included), and the server code beside it
   (``NzbDrone.Common``, ``.Host``, ``.SignalR``, ``.Mono``);
@@ -83,7 +87,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 UPSTREAM = REPO / "upstream"
 
-APPS = {"sonarr": "Sonarr", "radarr": "Radarr", "prowlarr": "Prowlarr"}
+APPS = {"sonarr": "Sonarr", "radarr": "Radarr", "prowlarr": "Prowlarr", "lidarr": "Lidarr"}
 
 # By priority, highest first.
 CLASSES = ("wontport", "schema", "routes", "backend", "ui", "test", "unknown", "none")

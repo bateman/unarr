@@ -1,7 +1,8 @@
 # Following the originals upstream
 
-How Unarr follows the Sonarr, Radarr and Prowlarr releases (issue #9;
-Prowlarr from phase 5, decision 6), and Prowlarr's indexer definitions
+How Unarr follows the Sonarr, Radarr, Prowlarr and Lidarr releases (issue
+#9; Prowlarr from phase 5, decision 6; Lidarr from phase 6, issue #13), and
+Prowlarr's indexer definitions
 ([Prowlarr's definitions](#prowlarrs-definitions)). Per personality:
 
 | File | What | Written by |
@@ -21,6 +22,7 @@ cannot.
 |---|---|---|
 | Sonarr | `main` | none so far; v5 is tagged on another branch |
 | Radarr | `master` | 7.0.0.10815 to 7.0.3.10912, published as pre-releases |
+| Lidarr | `master` | none on `master`: its `develop` builds are tagged on `develop` alone (3.2.0.5144 to 4.0.0.5292 on 2026-12-09, while `master` stayed at its pin), and `git tag --merged` leaves them out |
 | Prowlarr | `master` | every `develop` build is tagged on `master` too and published as a pre-release (3.0.0.5737 to 3.0.2.5777, 2.6.6.5717); the stable build of a version comes after them, sometimes on the same commit (3.0.2.5780 on 3.0.2.5777's). Checked on 2026-12-04: the release notes tell users to set the branch to `master` for the stable ones, `develop` for the others |
 
 Two commands, run in this order:
@@ -117,6 +119,22 @@ metadata answers, `scripts/http-audit.py`, the comparison) the port's
 agent never does: the workflow's job without secrets does it on the
 port's branch and reports the differences, and a session of its own what
 the job does not do (`PORTING.md`, section 10; below).
+
+Lidarr goes the same way, but: a list's own `setup.sh` is its
+`GOLDEN_SETUP`, as its Make target passes it; `golden-prowlarr-sync`
+(recorded by Prowlarr's fixture script, with the pinned Prowlarr beside
+Lidarr) and `golden-retag/written` (the files the original wrote) are
+left to the port, and the summary says how; the parser's and the decision
+engine's vectors are made again, but for the two fixtures phase 6 left out
+(`PORTING.md`, "Lidarr"). The record job makes `/music` beside `/movies`,
+`/tv` and `/downloads`.
+
+Some goldens have no order of their own: Prowlarr lists its indexer
+definitions in another order on each run (issue #106). Their items are
+sorted before a recording is compared with `HEAD`'s, as the contract test
+compares them (`unordered` in `scripts/pin-bump.py`), so a definition
+added, removed or changed is seen and written, and another order alone is
+not.
 
 ### The recording reaches no host outside the machine
 
@@ -246,7 +264,8 @@ What `plan` decides (`scripts/upstream-workflow.py`, tested in
 1. **Off for the schedule.** The weekly run follows the personalities of
    `UPSTREAM_SCHEDULED` in the `Makefile`: Radarr and Sonarr (issue #9,
    decision of 30 November: Sonarr enabled without waiting for a first
-   real cycle on Radarr); removing one there disables it. A manual start
+   real cycle on Radarr), Prowlarr and Lidarr (issue #13); removing one
+   there disables it. A manual start
    runs either.
 2. **No new release**: nothing, green.
 3. **A port already open**: an open PR of this repository from a

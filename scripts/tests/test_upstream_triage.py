@@ -75,6 +75,23 @@ class ClassifyPath(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(triage.classify_path(path)[0], cls)
 
+    def test_lidarr_s_paths(self):
+        cases = {
+            "src/Lidarr.Api.V1/Artist/ArtistController.cs": "routes",
+            "src/Lidarr.Http/Frontend/StaticResourceController.cs": "routes",
+            "src/NzbDrone.Core/MediaFiles/TrackImport/Identification/DistanceCalculator.cs": "backend",
+            "src/NzbDrone.Core/MediaFiles/AudioTag.cs": "backend",
+            "src/NzbDrone.Core/Plugins/PluginService.cs": "backend",
+            "src/NzbDrone.Core/Datastore/Migration/082_something.cs": "schema",
+            "src/NzbDrone.Core/Localization/Core/de.json": "none",
+            "src/NzbDrone.Core.Test/Files/Identification/FilesWithMBIds.json": "test",
+            "src/Lidarr.Api.V1/Lidarr.Api.V1.csproj": "none",
+            "frontend/src/Artist/Details/ArtistDetails.tsx": "ui",
+        }
+        for path, cls in cases.items():
+            with self.subTest(path=path):
+                self.assertEqual(triage.classify_path(path)[0], cls)
+
     def test_beyond_the_table(self):
         cases = {
             # A project file under the API is a package bump, not a route.
@@ -252,8 +269,36 @@ class Files(unittest.TestCase):
             wp = triage.read_wontport(REPO / "upstream" / f"{app}-wontport.md")
             self.assertEqual((wp.shas, wp.globs), ([], []), app)
 
+    def test_lidarr_s_list_holds_what_phase_6_left_out(self):
+        wp = triage.read_wontport(REPO / "upstream" / "lidarr-wontport.md")
+        self.assertEqual(wp.shas, [])
+        # The deferred items are prose: no entry of theirs.
+        self.assertFalse([g for g in wp.globs if "Lyrics" in g or "Others" in g], wp.globs)
+        plugins = triage.Commit("a" * 40, "2026-12-01", "New: plugins",
+                                [("M", "src/NzbDrone.Core/Plugins/PluginService.cs"),
+                                 ("M", "src/Lidarr.Api.V1/System/Plugins/PluginController.cs"),
+                                 ("M", "frontend/src/System/Plugins/Plugins.tsx")])
+        self.assertEqual(triage.classify_commit(plugins, wp).cls, "wontport")
+        for path in ("src/NzbDrone.Core/Indexers/Gazelle/GazelleParser.cs",
+                     "src/NzbDrone.Core/ImportLists/Spotify/SpotifyPlaylist.cs",
+                     "src/NzbDrone.Core/Extras/Metadata/Consumers/Xbmc/XbmcMetadata.cs",
+                     "src/NzbDrone.Core/Update/InstallUpdateService.cs"):
+            with self.subTest(path=path):
+                c = triage.Commit("b" * 40, "2026-12-01", "Fixed", [("M", path)])
+                self.assertEqual(triage.classify_commit(c, wp).cls, "wontport")
+        # What Unarr serves stays assessed: Newznab, the import list
+        # exclusions, the update check, a commit that also touches them.
+        for paths in (["src/NzbDrone.Core/Indexers/Newznab/Newznab.cs"],
+                      ["src/NzbDrone.Core/ImportLists/Exclusions/ImportListExclusionService.cs"],
+                      ["src/NzbDrone.Core/Update/UpdateCheckService.cs"],
+                      ["src/NzbDrone.Core/Indexers/Gazelle/Gazelle.cs", "src/NzbDrone.Core/Indexers/IndexerBase.cs"]):
+            with self.subTest(paths=paths):
+                c = triage.Commit("c" * 40, "2026-12-01", "Fixed", [("M", p) for p in paths])
+                self.assertEqual(triage.classify_commit(c, wp).cls, "backend")
+
     def test_the_shipped_cursors_are_at_the_pins(self):
-        for app, branch in (("sonarr", "main"), ("radarr", "master"), ("prowlarr", "master")):
+        for app, branch in (("sonarr", "main"), ("radarr", "master"), ("prowlarr", "master"),
+                            ("lidarr", "master")):
             lock = triage.read_lock(REPO / "upstream" / f"{app}.lock")
             self.assertEqual(lock.branch, branch)
             self.assertEqual(lock.release, triage.pinned_version(app), app)
@@ -341,6 +386,17 @@ class AgainstAGitRepository(unittest.TestCase):
         self.assertEqual(report["commits"][0]["paths"],
                          [{"status": "A", "path": "src/NzbDrone.Core/Parser/Parser.cs", "class": "backend",
                            "why": "core"}])
+
+    def test_lidarr_goes_the_same_way(self):
+        # Lidarr's develop builds are tagged off master (3.2.0.5144 while
+        # master stayed at 3.1.6.5079): only master's tags count.
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            triage.main(["--app", "lidarr", "--repo", str(self.up), "--lock", str(self.lock),
+                         "--wontport", str(self.wontport), "--releases", "tags", "--format", "json"])
+        report = json.loads(out.getvalue())
+        self.assertEqual((report["app"], report["target"], report["newest"]), ("lidarr", "7.0.0.10815", "7.0.1.10859"))
+        self.assertIn("## Lidarr: 6.4.4.10685", triage.render_markdown(report, []))
 
     def test_the_markdown_table(self):
         text = self.run_triage()

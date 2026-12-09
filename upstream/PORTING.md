@@ -2,9 +2,10 @@
 
 How to bring into Unarr, in Rust, the upstream commits between the cursor
 (`upstream/<app>.lock`) and the release just pinned (`upstream/<app>.pin`).
-One file for every personality: `<app>` is `sonarr`, `radarr` or
-`prowlarr`, `<App>` is `Sonarr`, `Radarr` or `Prowlarr`, and every step is
-the same for all, but for what "Prowlarr" below says.
+One file for every personality: `<app>` is `sonarr`, `radarr`,
+`prowlarr` or `lidarr`, `<App>` is `Sonarr`, `Radarr`, `Prowlarr` or
+`Lidarr`, and every step is the same for all, but for what "Prowlarr" and
+"Lidarr" below say.
 
 You start after `make upstream-<app>` (the triage) and `make bump-<app>`
 (the new pin, the recordings, the summary) have run. Read first, in this
@@ -56,6 +57,41 @@ A port of Prowlarr (phase 5, decision 6) differs in these points only:
   upstream-prowlarr-definitions`, `upstream/README.md`, "Prowlarr's
   definitions"); a port does not move it, unless the release changes the
   schema version the original asks the server for.
+
+### Lidarr
+
+A port of Lidarr (phase 6, issue #13) differs in these points only:
+
+- **The API is `/api/v1`**, served by `src/Lidarr.Api.V1/` and
+  `src/Lidarr.Http/`; the triage classes both as routes.
+- **The test vectors** are the parser's and the decision engine's
+  (`tests/vectors/lidarr/parser`, `decisionengine`), made again by the
+  bump, but for the two fixtures phase 6 left out (`vectors_left_out` in
+  `scripts/pin-bump.py`). The identification cases and AcoustID's answers
+  (`tests/vectors/lidarr/identification`, `fingerprinting`) are the
+  original's own JSON under `src/NzbDrone.Core.Test/Files/`: when the
+  triage lists a change there, rebuild them with
+  `scripts/identification-vectors.py`.
+- **The recordings** are `tests/fixtures/lidarr/golden*/`, each list with
+  its own `setup.sh` when it has one, as its Make target passes it. Two
+  are left to the port, and the summary names them:
+  `golden-prowlarr-sync`, Prowlarr's side of a recording that needs the
+  pinned Prowlarr beside the new Lidarr (`make golden-lidarr-prowlarr-sync`,
+  then `cargo test -p unarr-api --test prowlarr_sync`), and
+  `golden-retag/written`, the files the original wrote (`make
+  golden-lidarr-retag` copies them).
+- **Its clients** are Prowlarr's sync, Unpackerr, Cleanuparr and the
+  homelab scripts (`docs/phase-6-lidarr.md`, decision 10), all replayed
+  by the goldens (`make check`): Bazarr and Recyclarr do not support
+  Lidarr. Check 8 reads the newest releases of those clients for what they
+  ask of Lidarr's version. The checks with the original (section 10) are
+  the HTTP audit (`AUDIT_APP=lidarr`) and the old pin's request
+  (`/api/v1/...`); `upstream-checks.yml` leaves the rest out, saying so.
+  `docs/originals-comparison.md` is measured by hand, as its Lidarr
+  sections say, until `make compare-originals` covers Lidarr.
+- **`upstream/lidarr-wontport.md`** starts with what phase 6 decided not
+  to port (plugins, the native indexers, the import lists, the metadata
+  writers, installing an update) and lists, as prose, what it deferred.
 
 ## Fixed rules
 

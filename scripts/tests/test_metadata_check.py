@@ -58,6 +58,9 @@ class Requests(unittest.TestCase):
             url = urllib.parse.urlsplit(r.url)
             host = url.hostname
             query = "" if host in servarr.SERVICES_HOSTS else url.query
+            if r.body is not None:
+                # A POST: the mock names it by its body.
+                query = r.body.decode()
             with self.subTest(r.fixture):
                 self.assertEqual(f"{host}/{servarr.metadata_name(url.path, query)}", r.fixture)
                 self.assertTrue(r.url.startswith(f"https://{host}/"))
@@ -88,6 +91,50 @@ class Requests(unittest.TestCase):
         self.assertIn('const RADARR_METADATA: &str = "https://api.radarr.video/v1";', movies)
         self.assertIn('"{RADARR_METADATA}/search?q={}&year={}"', movies)
 
+    def test_lidarr_s_requests_are_unarrs(self):
+        reqs = {r.fixture: r for r in mc.plan()[0]}
+        base = "api.lidarr.audio/api/v0.4/"
+        self.assertEqual(reqs[base + "search/type-artist-query-the-la-s"].url,
+                         "https://api.lidarr.audio/api/v0.4/search?type=artist&query=the+la%27s")
+        self.assertEqual(reqs[base + "search/type-album-query-taoism-artist-includetracks-1"].url,
+                         "https://api.lidarr.audio/api/v0.4/search?type=album&query=taoism&artist=&includeTracks=1")
+        artist = reqs[base + "artist/ff3e88b3-7354-4f30-967c-1a61ebc8c642"]
+        self.assertEqual((artist.url, artist.body, artist.app),
+                         ("https://api.lidarr.audio/api/v0.4/artist/ff3e88b3-7354-4f30-967c-1a61ebc8c642", None, "lidarr"))
+        self.assertEqual(reqs[base + "artist/00000000-0000-0000-0000-000000000000"].status, 404)
+        fp = next(r for f, r in reqs.items() if f.startswith(base + "search/fingerprint/"))
+        self.assertEqual(fp.url, "https://api.lidarr.audio/api/v0.4/search/fingerprint")
+        ids = json.loads(fp.body)
+        self.assertEqual(len(ids), 4)
+        self.assertEqual(fp.fixture, base + "search/fingerprint/" + "-".join(ids))
+        self.assertNotIn(b" ", fp.body)
+        # The routes and the body as Unarr's provider builds them.
+        music = (REPO / "crates/unarr-core/src/music/metadata.rs").read_text()
+        self.assertIn('pub const DEFAULT_METADATA_URL: &str = "https://api.lidarr.audio/api/v0.4/";', music)
+        self.assertIn('format!("{}search/fingerprint", self.base)', music)
+        self.assertIn("serde_json::to_string(&distinct)", music)
+        self.assertIn('("includeTracks", "1".to_string())', music)
+        q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(reqs["lidarr.servarr.com/v1/update/master"].url).query))
+        self.assertEqual((q["version"], q["runtimeVer"], q["dbType"]), (mc.pin_version("lidarr"), "8.0.27", "sqLite"))
+        self.assertEqual(reqs["lidarr.servarr.com/v1/ping"].url, "https://lidarr.servarr.com/v1/ping")
+
+    def test_a_post_goes_with_its_body(self):
+        seen = []
+
+        def fetcher(url, ua, body=None):
+            seen.append((url, ua, body))
+            return 200, b"[]"
+
+        req = mc.Request("api.lidarr.audio/api/v0.4/search/fingerprint/x", "lidarr",
+                         "https://api.lidarr.audio/api/v0.4/search/fingerprint", 200, b'["x"]')
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "api.lidarr.audio/api/v0.4/search/fingerprint/x.json"
+            path.parent.mkdir(parents=True)
+            path.write_text("[]")
+            outcomes = quiet(mc.ask, [req], fetcher=fetcher, delay=0, root=Path(tmp))
+        self.assertEqual(outcomes[0].differences, [])
+        self.assertEqual(seen, [(req.url, mc.user_agent("lidarr"), b'["x"]')])
+
     def test_the_update_check_carries_the_originals_query(self):
         urls = {r.fixture: r.url for r in mc.plan()[0]}
         url = urllib.parse.urlsplit(urls["radarr.servarr.com/v1/update/master"])
@@ -113,7 +160,7 @@ class Requests(unittest.TestCase):
 
 class UserAgent(unittest.TestCase):
     def test_it_is_the_pinned_originals_as_unarr_sends_it(self):
-        for app, name in (("sonarr", "Sonarr"), ("radarr", "Radarr")):
+        for app, name in (("sonarr", "Sonarr"), ("radarr", "Radarr"), ("lidarr", "Lidarr")):
             self.assertEqual(mc.user_agent(app), f"{name}/{mc.pin_version(app)} (ubuntu 24.04)")
         http = (REPO / "crates/unarr-core/src/http.rs").read_text()
         self.assertIn(f'const ORIGINAL_PLATFORM: &str = "{mc.PLATFORM}";', http)
@@ -121,12 +168,12 @@ class UserAgent(unittest.TestCase):
 
     def test_no_pinned_value_is_written_in_the_script(self):
         text = (SCRIPTS / "metadata-check.py").read_text()
-        for app in ("sonarr", "radarr"):
+        for app in ("sonarr", "radarr", "lidarr"):
             self.assertNotIn(mc.pin_version(app), text)
 
     def test_the_runtime_is_the_pinned_tarballs_when_it_is_here(self):
         found = 0
-        for app, name in (("sonarr", "Sonarr"), ("radarr", "Radarr")):
+        for app, name in (("sonarr", "Sonarr"), ("radarr", "Radarr"), ("lidarr", "Lidarr")):
             config = REPO / ".cache" / app / name / f"{name}.runtimeconfig.json"
             if not config.is_file():
                 continue

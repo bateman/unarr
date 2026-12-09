@@ -203,7 +203,7 @@ class NoOriginal(unittest.TestCase):
 
     def test_the_fixture_scripts_refuse_to_run_one(self):
         env = dict(os.environ, UNARR_NO_ORIGINAL="1")
-        for app in ("sonarr", "radarr"):
+        for app in ("sonarr", "radarr", "lidarr"):
             for cmd in ("golden", "shell"):
                 with self.subTest(app=app, cmd=cmd):
                     done = subprocess.run(["bash", str(SCRIPTS / f"{app}-fixture.sh"), cmd], env=env,

@@ -1,7 +1,8 @@
 # The metadata servers' check (issue #9, section 7). Skyhook,
-# api.radarr.video and the Servarr services the mock answers for while an
-# original records (services.sonarr.tv, radarr.servarr.com) change without
-# a release, and the tests never contact them. Every day, and on request:
+# api.radarr.video, api.lidarr.audio and the Servarr services the mock
+# answers for while an original records (services.sonarr.tv,
+# radarr.servarr.com, lidarr.servarr.com) change without a release, and the
+# tests never contact them. Every day, and on request:
 #
 #   ask    asks them for what tests/fixtures/metadata/ holds, as Unarr asks
 #          (the pinned original's user agent, docs/DESIGN.md section 7), and

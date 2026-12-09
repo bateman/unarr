@@ -6,7 +6,7 @@ at a time; what decides is here, with its tests in
 ``scripts/tests/test_upstream_workflow.py``, so that it is tried without
 GitHub::
 
-    scripts/upstream-workflow.py plan --app radarr --event schedule --out DIR   # or sonarr, prowlarr
+    scripts/upstream-workflow.py plan --app radarr --event schedule --out DIR   # or sonarr, prowlarr, lidarr
     scripts/upstream-workflow.py announce --app radarr --plan DIR/plan.json
     scripts/upstream-workflow.py assemble --trusted DIR --untrusted DIR --work DIR
     scripts/upstream-workflow.py pr --app radarr --plan DIR/plan.json --work DIR

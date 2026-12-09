@@ -106,6 +106,74 @@ class Prowlarr(unittest.TestCase):
         self.assertEqual(checks.UNARR_PORTS["prowlarr"], 9696)
 
 
+class Lidarr(unittest.TestCase):
+    def test_a_port_of_lidarr_is_a_port(self):
+        got = checks.check_port_pr(pr(headRefName="lidarr/upstream-3.2.1.5196"), "bateman/unarr")
+        self.assertEqual((got["app"], got["version"]), ("lidarr", "3.2.1.5196"))
+
+    def test_only_the_audit_and_the_old_pin_apply(self):
+        got = checks.parse_checks("recyclarr", "true", "real", "true", "/api/v1/artist", "5", "lidarr")
+        self.assertEqual((got["recordings"], got["compare"], got["replays"], got["http_audit"]),
+                         ([], [], False, True))
+        self.assertEqual(got["old_pin"], {"request": "/api/v1/artist", "wait": 5})
+        self.assertEqual(sorted(got["left_out"]), ["compare", "recordings", "replays"])
+        self.assertIn("Recyclarr does not support Lidarr", got["left_out"]["recordings"])
+        with self.assertRaises(checks.ChecksError):
+            checks.parse_checks("", "false", "none", "false", "/api/v3/artist", "0", "lidarr")
+        # Prowlarr's reasons are as they were.
+        self.assertEqual(checks.parse_checks("recyclarr", "true", "real", "true", "", "0", "prowlarr")["left_out"],
+                         checks.NOT_FOR_PROWLARR)
+
+    def test_its_ports_and_its_old_pin(self):
+        from unittest import mock
+        self.assertEqual((checks.original_port("lidarr"), checks.original_port("lidarr", audit=True)), (8686, 8687))
+        self.assertEqual((checks.UNARR_PORTS["lidarr"], checks.API["lidarr"]), (8686, "v1"))
+        calls = []
+
+        def run_logged(cmd, logfile, env=None, cwd=None, timeout=None):
+            calls.append(cmd)
+            return 0
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"UNARR_CACHE": tmp}), \
+                mock.patch.object(checks, "run_logged", run_logged), mock.patch.object(checks.subprocess, "run"):
+            self.assertEqual(checks.prepare_old_pin("lidarr", Path(tmp) / "logs"), 0)
+        fixture = [c for c in calls if c[0] == "bash"]
+        self.assertEqual([c[-1] for c in fixture], ["ui"])
+        self.assertTrue(fixture[0][1].endswith("scripts/lidarr-fixture.sh"))
+
+    def test_the_audit_starts_the_personality_it_audits(self):
+        from unittest import mock
+        started = {}
+
+        class Done:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+        def unarrd(binary, data, logfile, apps=("sonarr", "radarr")):
+            started["apps"] = apps
+            return Done()
+
+        def original(app, port, logfile, repo=None, cache=None):
+            started["original"] = (app, port)
+            return Done()
+
+        for app, apps, port in (("lidarr", ("lidarr",), 8687), ("prowlarr", ("sonarr", "radarr", "prowlarr"), 9697),
+                                ("radarr", ("sonarr", "radarr"), 7880)):
+            with tempfile.TemporaryDirectory() as tmp, mock.patch.object(checks, "start_unarrd", unarrd), \
+                    mock.patch.object(checks, "start_original", original), \
+                    mock.patch.object(checks, "run_logged", return_value=0) as run, \
+                    mock.patch.dict(os.environ, {"UNARR_CACHE": tmp}):
+                out = Path(tmp) / "out"
+                out.mkdir()
+                (out / "http-audit.txt").write_text("3 requests, 0 with a difference\n")
+                self.assertEqual(checks.http_audit(app, Path("unarrd"), out, out)["status"], "ok")
+            self.assertEqual((started["apps"], started["original"]), (apps, (app, port)), app)
+            self.assertIn(f"AUDIT_APP={app}", run.call_args.args[0])
+
+
 class TheInputs(unittest.TestCase):
     def test_every_check(self):
         got = checks.parse_checks("recyclarr", "true", "both", "true", "/api/v3/log?page=1&pageSize=50", "30")
