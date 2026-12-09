@@ -26642,22 +26642,14 @@
       "indexerUrls": [
         "https://magnetcatcat.com/",
         "https://clmclm.com/",
-        "https://18lryceh.8800591.xyz/",
-        "https://kkx5zcmu.8800592.xyz/",
-        "https://ibt72otb.8800593.xyz/",
-        "https://rag60oy1.8800594.xyz/"
+        "https://5tyib0j0.8800591.xyz/",
+        "https://rxp35fpe.8800592.xyz/",
+        "https://8byg6vf0.8800593.xyz/",
+        "https://o4vpt0sw.8800594.xyz/"
       ],
       "infoLink": "https://wiki.servarr.com/prowlarr/supported-indexers#magnetcat",
       "language": "en-US",
       "legacyUrls": [
-        "https://64pvm8t5.8800591.xyz/",
-        "https://u99bzkev.8800592.xyz/",
-        "https://9nre48ty.8800593.xyz/",
-        "https://1n7cba2l.8800594.xyz/",
-        "https://vb5cvxjp.8800591.xyz/",
-        "https://y97x63dk.8800592.xyz/",
-        "https://qetquy4s.8800593.xyz/",
-        "https://qpy7neeu.8800594.xyz/",
         "https://v2m82n25.8800591.xyz/",
         "https://cad4c58f.8800592.xyz/",
         "https://09y0il0i.8800593.xyz/",
@@ -26681,7 +26673,15 @@
         "https://zcl69txv.8800591.xyz/",
         "https://mnoc5g40.8800592.xyz/",
         "https://vvxtg2gy.8800593.xyz/",
-        "https://1x3f6jqi.8800594.xyz/"
+        "https://1x3f6jqi.8800594.xyz/",
+        "https://18lryceh.8800591.xyz/",
+        "https://kkx5zcmu.8800592.xyz/",
+        "https://ibt72otb.8800593.xyz/",
+        "https://rag60oy1.8800594.xyz/",
+        "https://b6aidhan.8800591.xyz/",
+        "https://0ayvvwct.8800592.xyz/",
+        "https://sby3uegc.8800593.xyz/",
+        "https://70e0xqab.8800594.xyz/"
       ],
       "name": "Magnet Cat",
       "presets": [],
@@ -35634,6 +35634,16 @@
             "id": 100556,
             "name": "Архив раздач (общий музыкальный)",
             "subCategories": []
+          },
+          {
+            "id": 100134,
+            "name": "Документальные фильмы и телепередачи",
+            "subCategories": []
+          },
+          {
+            "id": 100134,
+            "name": "Документальные фильмы и телепередачи",
+            "subCategories": []
           }
         ],
         "limitsDefault": 100,
@@ -40589,256 +40599,6 @@
       "protocol": "torrent",
       "redirect": false,
       "sortName": "pornorip",
-      "supportsPagination": false,
-      "supportsRedirect": false,
-      "supportsRss": true,
-      "supportsSearch": true,
-      "tags": []
-    },
-    {
-      "added": "0001-01-01T00:00:00Z",
-      "appProfileId": 0,
-      "capabilities": {
-        "bookSearchParams": [
-          "q",
-          "title",
-          "author"
-        ],
-        "categories": [
-          {
-            "id": 7000,
-            "name": "Books",
-            "subCategories": [
-              {
-                "id": 7010,
-                "name": "Books/Mags",
-                "subCategories": []
-              },
-              {
-                "id": 7020,
-                "name": "Books/EBook",
-                "subCategories": []
-              },
-              {
-                "id": 7030,
-                "name": "Books/Comics",
-                "subCategories": []
-              },
-              {
-                "id": 7050,
-                "name": "Books/Other",
-                "subCategories": []
-              }
-            ]
-          },
-          {
-            "id": 107000,
-            "name": "Books",
-            "subCategories": []
-          },
-          {
-            "id": 107010,
-            "name": "Books/Mags",
-            "subCategories": []
-          },
-          {
-            "id": 107020,
-            "name": "Books/EBook",
-            "subCategories": []
-          },
-          {
-            "id": 107030,
-            "name": "Books/Comics",
-            "subCategories": []
-          },
-          {
-            "id": 107040,
-            "name": "Books/Other",
-            "subCategories": []
-          }
-        ],
-        "limitsDefault": 100,
-        "limitsMax": 100,
-        "movieSearchParams": [],
-        "musicSearchParams": [],
-        "searchParams": [
-          "q",
-          "q"
-        ],
-        "supportsRawSearch": false,
-        "tvSearchParams": []
-      },
-      "configContract": "CardigannSettings",
-      "definitionName": "periodical",
-      "description": "Periodical (PER) is a Private Torrent Tracker for MAGAZINES",
-      "downloadClientId": 0,
-      "enable": true,
-      "fields": [
-        {
-          "advanced": false,
-          "hidden": "hidden",
-          "isFloat": false,
-          "name": "definitionFile",
-          "order": 0,
-          "privacy": "normal",
-          "type": "textbox",
-          "value": "periodical"
-        },
-        {
-          "advanced": false,
-          "helpText": "Select which base url Prowlarr will use for requests to the site",
-          "isFloat": false,
-          "label": "Base Url",
-          "name": "baseUrl",
-          "order": 1,
-          "privacy": "normal",
-          "selectOptionsProviderAction": "getUrls",
-          "type": "select"
-        },
-        {
-          "advanced": true,
-          "helpText": "The number of max queries as specified by the respective unit that Prowlarr will allow to the site",
-          "isFloat": false,
-          "label": "Query Limit",
-          "name": "baseSettings.queryLimit",
-          "order": 2,
-          "privacy": "normal",
-          "type": "number"
-        },
-        {
-          "advanced": true,
-          "helpText": "The number of max grabs as specified by the respective unit that Prowlarr will allow to the site",
-          "isFloat": false,
-          "label": "Grab Limit",
-          "name": "baseSettings.grabLimit",
-          "order": 3,
-          "privacy": "normal",
-          "type": "number"
-        },
-        {
-          "advanced": true,
-          "helpText": "The unit of time for counting limits per indexer",
-          "isFloat": false,
-          "label": "Limits Unit",
-          "name": "baseSettings.limitsUnit",
-          "order": 4,
-          "privacy": "normal",
-          "selectOptions": [
-            {
-              "hint": "(0)",
-              "name": "Day",
-              "order": 0,
-              "value": 0
-            },
-            {
-              "hint": "(1)",
-              "name": "Hour",
-              "order": 1,
-              "value": 1
-            }
-          ],
-          "type": "select",
-          "value": 0
-        },
-        {
-          "advanced": true,
-          "helpText": "How long to wait for a response from this indexer before giving up. Leave empty to use the default (100 seconds)",
-          "isFloat": false,
-          "label": "Query Timeout",
-          "name": "baseSettings.queryTimeout",
-          "order": 5,
-          "privacy": "normal",
-          "type": "number",
-          "unit": "seconds"
-        },
-        {
-          "advanced": true,
-          "helpText": "Minimum seeders required by the Applications for the indexer to grab, empty is Sync profile's default",
-          "isFloat": false,
-          "label": "Apps Minimum Seeders",
-          "name": "torrentBaseSettings.appMinimumSeeders",
-          "order": 6,
-          "privacy": "normal",
-          "type": "number"
-        },
-        {
-          "advanced": false,
-          "helpText": "The ratio a torrent should reach before stopping, empty uses the download client's default. Ratio should be at least 1.0 and follow the indexers rules",
-          "isFloat": true,
-          "label": "Seed Ratio",
-          "name": "torrentBaseSettings.seedRatio",
-          "order": 7,
-          "privacy": "normal",
-          "type": "number"
-        },
-        {
-          "advanced": true,
-          "helpText": "The time a torrent should be seeded before stopping, empty uses the download client's default",
-          "isFloat": false,
-          "label": "Seed Time",
-          "name": "torrentBaseSettings.seedTime",
-          "order": 8,
-          "privacy": "normal",
-          "type": "number",
-          "unit": "minutes"
-        },
-        {
-          "advanced": true,
-          "helpText": "The time a pack (season or discography) torrent should be seeded before stopping, empty is app's default",
-          "isFloat": false,
-          "label": "Pack Seed Time",
-          "name": "torrentBaseSettings.packSeedTime",
-          "order": 9,
-          "privacy": "normal",
-          "type": "number",
-          "unit": "minutes"
-        },
-        {
-          "advanced": true,
-          "helpText": "When enabled, this indexer will prefer the use of magnet URLs for grabs with fallback to torrent links",
-          "isFloat": false,
-          "label": "Prefer Magnet URL",
-          "name": "torrentBaseSettings.preferMagnetUrl",
-          "order": 10,
-          "privacy": "normal",
-          "type": "checkbox",
-          "value": false
-        },
-        {
-          "advanced": false,
-          "isFloat": false,
-          "label": "PassKey",
-          "name": "passkey",
-          "order": 0,
-          "privacy": "normal",
-          "type": "textbox"
-        },
-        {
-          "advanced": false,
-          "isFloat": false,
-          "label": "About your PassKey",
-          "name": "info_key",
-          "order": 1,
-          "privacy": "normal",
-          "type": "info",
-          "value": "You can find the API PassKey by accessing your <a href=\"https://periodical.me/\" target=\"_blank\">Periodical</a> account profile."
-        }
-      ],
-      "implementation": "Cardigann",
-      "implementationName": "Cardigann",
-      "indexerUrls": [
-        "https://periodical.me/"
-      ],
-      "infoLink": "https://wiki.servarr.com/prowlarr/supported-indexers#periodical",
-      "language": "en-US",
-      "legacyUrls": [],
-      "name": "Periodical",
-      "presets": [],
-      "priority": 25,
-      "privacy": "private",
-      "protocol": "torrent",
-      "redirect": false,
-      "sortName": "periodical",
       "supportsPagination": false,
       "supportsRedirect": false,
       "supportsRss": true,
@@ -49044,15 +48804,13 @@
       "implementation": "Cardigann",
       "implementationName": "Cardigann",
       "indexerUrls": [
-        "https://m31770xb.529075.xyz/",
-        "https://mpm8gwt5.529076.xyz/"
+        "https://4hedkwid.529075.xyz/",
+        "https://f108jg09.529076.xyz/"
       ],
       "infoLink": "https://wiki.servarr.com/prowlarr/supported-indexers#52bt",
       "language": "en-US",
       "legacyUrls": [
         "https://www.52btbt.icu/",
-        "https://df1vkh27.529075.xyz/",
-        "https://uld0z50p.529076.xyz/",
         "https://efn74pwm.529075.xyz/",
         "https://l5vuntoi.529076.xyz/",
         "https://jsrtlgzx.529075.xyz/",
@@ -49070,7 +48828,9 @@
         "https://71zlavfb.529075.xyz/",
         "https://ft28p1q8.529076.xyz/",
         "https://ytxwhdnw.529075.xyz/",
-        "https://u5m2egbz.529076.xyz/"
+        "https://u5m2egbz.529076.xyz/",
+        "https://m31770xb.529075.xyz/",
+        "https://mpm8gwt5.529076.xyz/"
       ],
       "name": "52BT",
       "presets": [],
@@ -68074,51 +67834,41 @@
         {
           "advanced": false,
           "isFloat": false,
-          "label": "Search freeleech only",
-          "name": "freeleech",
-          "order": 2,
-          "privacy": "normal",
-          "type": "checkbox",
-          "value": false
-        },
-        {
-          "advanced": false,
-          "isFloat": false,
           "label": "Sort requested from site",
           "name": "sort",
-          "order": 3,
+          "order": 2,
           "privacy": "normal",
           "selectOptions": [
             {
-              "name": "title",
+              "name": "created",
               "order": 0,
               "value": 0
             },
             {
-              "name": "created",
+              "name": "title",
               "order": 0,
               "value": 1
             },
             {
-              "name": "size",
+              "name": "seeders",
               "order": 0,
               "value": 2
             },
             {
-              "name": "seeders",
+              "name": "size",
               "order": 0,
               "value": 3
             }
           ],
           "type": "select",
-          "value": 1
+          "value": 0
         },
         {
           "advanced": false,
           "isFloat": false,
           "label": "Order requested from site",
           "name": "type",
-          "order": 4,
+          "order": 3,
           "privacy": "normal",
           "selectOptions": [
             {
@@ -68134,16 +67884,6 @@
           ],
           "type": "select",
           "value": 1
-        },
-        {
-          "advanced": false,
-          "isFloat": false,
-          "label": "Account Inactivity",
-          "name": "info_activity",
-          "order": 5,
-          "privacy": "normal",
-          "type": "info",
-          "value": "Inactive accounts will be deleted according to the following rules:<ol><li> Power Users and above will never have their accounts deleted.</li><li>Users and above will never have their accounts deleted if they park their accounts (See [User CP]).</li><li>Parked accounts will be deleted if they do not log in within 365 days.</li><li>Unparked accounts will be deleted if they do not log in within 240 days.</li><li>Inactive accounts downloading or uploading on the tracker will be deleted after 240 days of not logging in or after 120 days from the time of registration.</li></ol>"
         }
       ],
       "implementation": "Cardigann",
@@ -100832,12 +100572,11 @@
       "implementation": "Cardigann",
       "implementationName": "Cardigann",
       "indexerUrls": [
-        "https://torrentsome274.com/"
+        "https://torrentsome275.com/"
       ],
       "infoLink": "https://wiki.servarr.com/prowlarr/supported-indexers#torrentsome",
       "language": "ko-KR",
       "legacyUrls": [
-        "https://torrentsome259.com/",
         "https://torrentsome260.com/",
         "https://torrentsome261.com/",
         "https://torrentsome262.com/",
@@ -100851,7 +100590,8 @@
         "https://torrentsome270.com/",
         "https://torrentsome271.com/",
         "https://torrentsome272.com/",
-        "https://torrentsome273.com/"
+        "https://torrentsome273.com/",
+        "https://torrentsome274.com/"
       ],
       "name": "Torrentsome",
       "presets": [],
@@ -116802,7 +116542,7 @@
           "order": 3,
           "privacy": "normal",
           "type": "checkbox",
-          "value": true
+          "value": false
         },
         {
           "advanced": false,
@@ -126227,22 +125967,6 @@
         "bookSearchParams": [],
         "categories": [
           {
-            "id": 6000,
-            "name": "XXX",
-            "subCategories": [
-              {
-                "id": 6060,
-                "name": "XXX/ImageSet",
-                "subCategories": []
-              }
-            ]
-          },
-          {
-            "id": 100042,
-            "name": "Adultos / Estúdios",
-            "subCategories": []
-          },
-          {
             "id": 2000,
             "name": "Movies",
             "subCategories": []
@@ -126345,11 +126069,6 @@
             "subCategories": []
           },
           {
-            "id": 100018,
-            "name": "Adultos / Criadores",
-            "subCategories": []
-          },
-          {
             "id": 100020,
             "name": "Livros e HQs / HQs",
             "subCategories": []
@@ -126393,11 +126112,6 @@
           {
             "id": 100006,
             "name": "Aplicativos",
-            "subCategories": []
-          },
-          {
-            "id": 100010,
-            "name": "Adultos / Fotos",
             "subCategories": []
           },
           {
@@ -126533,6 +126247,17 @@
             "subCategories": []
           },
           {
+            "id": 6000,
+            "name": "XXX",
+            "subCategories": [
+              {
+                "id": 6060,
+                "name": "XXX/ImageSet",
+                "subCategories": []
+              }
+            ]
+          },
+          {
             "id": 100002,
             "name": "Adultos",
             "subCategories": []
@@ -126645,6 +126370,36 @@
           {
             "id": 141745,
             "name": "Séries / Anime",
+            "subCategories": []
+          },
+          {
+            "id": 122574,
+            "name": "Adultos / Fotos",
+            "subCategories": []
+          },
+          {
+            "id": 149262,
+            "name": "Adultos / Hétero",
+            "subCategories": []
+          },
+          {
+            "id": 128968,
+            "name": "Adultos / Gay",
+            "subCategories": []
+          },
+          {
+            "id": 108801,
+            "name": "Adultos / Lésbico",
+            "subCategories": []
+          },
+          {
+            "id": 105932,
+            "name": "Adultos / Trans",
+            "subCategories": []
+          },
+          {
+            "id": 160140,
+            "name": "Adultos / Hentai",
             "subCategories": []
           }
         ],
@@ -129989,6 +129744,146 @@
           {
             "id": 100012,
             "name": "Sports Movie",
+            "subCategories": []
+          },
+          {
+            "id": 100014,
+            "name": "MLS",
+            "subCategories": []
+          },
+          {
+            "id": 100015,
+            "name": "EFL Championship",
+            "subCategories": []
+          },
+          {
+            "id": 100016,
+            "name": "Hockey",
+            "subCategories": []
+          },
+          {
+            "id": 100017,
+            "name": "Field Hockey",
+            "subCategories": []
+          },
+          {
+            "id": 100019,
+            "name": "Snooker",
+            "subCategories": []
+          },
+          {
+            "id": 100020,
+            "name": "Cue Sports",
+            "subCategories": []
+          },
+          {
+            "id": 100018,
+            "name": "Nascar",
+            "subCategories": []
+          },
+          {
+            "id": 100021,
+            "name": "AMS",
+            "subCategories": []
+          },
+          {
+            "id": 100022,
+            "name": "BTCC",
+            "subCategories": []
+          },
+          {
+            "id": 100023,
+            "name": "F1H20",
+            "subCategories": []
+          },
+          {
+            "id": 100024,
+            "name": "FIA TCR World Tour",
+            "subCategories": []
+          },
+          {
+            "id": 100025,
+            "name": "FIM MXGP",
+            "subCategories": []
+          },
+          {
+            "id": 100026,
+            "name": "FIM Speedway",
+            "subCategories": []
+          },
+          {
+            "id": 100027,
+            "name": "IMSA",
+            "subCategories": []
+          },
+          {
+            "id": 100028,
+            "name": "IndyCar Series",
+            "subCategories": []
+          },
+          {
+            "id": 100029,
+            "name": "IndyNXT Series",
+            "subCategories": []
+          },
+          {
+            "id": 100030,
+            "name": "Isle Of Man TT",
+            "subCategories": []
+          },
+          {
+            "id": 100031,
+            "name": "MotoGp",
+            "subCategories": []
+          },
+          {
+            "id": 100032,
+            "name": "NASCAR Craftsman Truck Series",
+            "subCategories": []
+          },
+          {
+            "id": 100033,
+            "name": "NASCAR Cup Series",
+            "subCategories": []
+          },
+          {
+            "id": 100034,
+            "name": "NASCAR O'Reilly Auto Parts Series",
+            "subCategories": []
+          },
+          {
+            "id": 100035,
+            "name": "NHRA",
+            "subCategories": []
+          },
+          {
+            "id": 100036,
+            "name": "Porsche Mobil 1 Supercup",
+            "subCategories": []
+          },
+          {
+            "id": 100037,
+            "name": "Supercars",
+            "subCategories": []
+          },
+          {
+            "id": 100038,
+            "name": "WEC",
+            "subCategories": []
+          },
+          {
+            "id": 100039,
+            "name": "WRC",
+            "subCategories": []
+          },
+          {
+            "id": 100040,
+            "name": "WSBK",
+            "subCategories": []
+          },
+          {
+            "id": 100041,
+            "name": "AFL",
             "subCategories": []
           },
           {
@@ -172592,6 +172487,7 @@
         "https://ww1.fit/darkfox/",
         "https://darkfox.store/",
         "https://www-darkfox.officiel.cc/",
+        "https://www.darkfox.cc/",
         "https://www.darkfox4.cc/",
         "https://www.darkfox6.cc/",
         "https://darkfox.proxy-site.cc/",
@@ -172602,6 +172498,7 @@
         "https://ww2-darkfox.officiel.cc/",
         "https://ww3-darkfox.officiel.cc/",
         "https://ww4-darkfox.officiel.cc/",
+        "https://www.darkfox8.cc/",
         "https://vidlox.pw/",
         "https://vidlox5.cc/",
         "https://vidlox.my/",
@@ -178224,6 +178121,353 @@
       "protocol": "torrent",
       "redirect": false,
       "sortName": "rockethd api",
+      "supportsPagination": false,
+      "supportsRedirect": false,
+      "supportsRss": true,
+      "supportsSearch": true,
+      "tags": []
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "appProfileId": 0,
+      "capabilities": {
+        "bookSearchParams": [],
+        "categories": [
+          {
+            "id": 8000,
+            "name": "Other",
+            "subCategories": []
+          },
+          {
+            "id": 100424,
+            "name": "Limit(限制)",
+            "subCategories": []
+          },
+          {
+            "id": 100409,
+            "name": "Misc(其他)",
+            "subCategories": []
+          },
+          {
+            "id": 2000,
+            "name": "Movies",
+            "subCategories": []
+          },
+          {
+            "id": 100423,
+            "name": "Movies Original(原创)",
+            "subCategories": []
+          },
+          {
+            "id": 5000,
+            "name": "TV",
+            "subCategories": [
+              {
+                "id": 5080,
+                "name": "TV/Documentary",
+                "subCategories": []
+              },
+              {
+                "id": 5070,
+                "name": "TV/Anime",
+                "subCategories": []
+              },
+              {
+                "id": 5050,
+                "name": "TV/Other",
+                "subCategories": []
+              }
+            ]
+          },
+          {
+            "id": 100404,
+            "name": "Documentaries(记录片)",
+            "subCategories": []
+          },
+          {
+            "id": 3000,
+            "name": "Audio",
+            "subCategories": []
+          },
+          {
+            "id": 100414,
+            "name": "Music(音乐)",
+            "subCategories": []
+          },
+          {
+            "id": 100405,
+            "name": "Animations(动漫)",
+            "subCategories": []
+          },
+          {
+            "id": 100403,
+            "name": "TV Shows(电视节目)",
+            "subCategories": []
+          },
+          {
+            "id": 100402,
+            "name": "TV Series(电视剧)",
+            "subCategories": []
+          },
+          {
+            "id": 100401,
+            "name": "Movies(电影)",
+            "subCategories": []
+          }
+        ],
+        "limitsDefault": 100,
+        "limitsMax": 100,
+        "movieSearchParams": [
+          "q",
+          "imdbId"
+        ],
+        "musicSearchParams": [
+          "q"
+        ],
+        "searchParams": [
+          "q",
+          "q"
+        ],
+        "supportsRawSearch": false,
+        "tvSearchParams": [
+          "q",
+          "season",
+          "ep",
+          "imdbId"
+        ]
+      },
+      "configContract": "CardigannSettings",
+      "definitionName": "ptsbao-api",
+      "description": "PTSBAO (烧包) is a CHINESE Private Torrent Tracker for HD MOVIES / TV",
+      "downloadClientId": 0,
+      "enable": true,
+      "fields": [
+        {
+          "advanced": false,
+          "hidden": "hidden",
+          "isFloat": false,
+          "name": "definitionFile",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "ptsbao-api"
+        },
+        {
+          "advanced": false,
+          "helpText": "Select which base url Prowlarr will use for requests to the site",
+          "isFloat": false,
+          "label": "Base Url",
+          "name": "baseUrl",
+          "order": 1,
+          "privacy": "normal",
+          "selectOptionsProviderAction": "getUrls",
+          "type": "select"
+        },
+        {
+          "advanced": true,
+          "helpText": "The number of max queries as specified by the respective unit that Prowlarr will allow to the site",
+          "isFloat": false,
+          "label": "Query Limit",
+          "name": "baseSettings.queryLimit",
+          "order": 2,
+          "privacy": "normal",
+          "type": "number"
+        },
+        {
+          "advanced": true,
+          "helpText": "The number of max grabs as specified by the respective unit that Prowlarr will allow to the site",
+          "isFloat": false,
+          "label": "Grab Limit",
+          "name": "baseSettings.grabLimit",
+          "order": 3,
+          "privacy": "normal",
+          "type": "number"
+        },
+        {
+          "advanced": true,
+          "helpText": "The unit of time for counting limits per indexer",
+          "isFloat": false,
+          "label": "Limits Unit",
+          "name": "baseSettings.limitsUnit",
+          "order": 4,
+          "privacy": "normal",
+          "selectOptions": [
+            {
+              "hint": "(0)",
+              "name": "Day",
+              "order": 0,
+              "value": 0
+            },
+            {
+              "hint": "(1)",
+              "name": "Hour",
+              "order": 1,
+              "value": 1
+            }
+          ],
+          "type": "select",
+          "value": 0
+        },
+        {
+          "advanced": true,
+          "helpText": "How long to wait for a response from this indexer before giving up. Leave empty to use the default (100 seconds)",
+          "isFloat": false,
+          "label": "Query Timeout",
+          "name": "baseSettings.queryTimeout",
+          "order": 5,
+          "privacy": "normal",
+          "type": "number",
+          "unit": "seconds"
+        },
+        {
+          "advanced": true,
+          "helpText": "Minimum seeders required by the Applications for the indexer to grab, empty is Sync profile's default",
+          "isFloat": false,
+          "label": "Apps Minimum Seeders",
+          "name": "torrentBaseSettings.appMinimumSeeders",
+          "order": 6,
+          "privacy": "normal",
+          "type": "number"
+        },
+        {
+          "advanced": false,
+          "helpText": "The ratio a torrent should reach before stopping, empty uses the download client's default. Ratio should be at least 1.0 and follow the indexers rules",
+          "isFloat": true,
+          "label": "Seed Ratio",
+          "name": "torrentBaseSettings.seedRatio",
+          "order": 7,
+          "privacy": "normal",
+          "type": "number"
+        },
+        {
+          "advanced": true,
+          "helpText": "The time a torrent should be seeded before stopping, empty uses the download client's default",
+          "isFloat": false,
+          "label": "Seed Time",
+          "name": "torrentBaseSettings.seedTime",
+          "order": 8,
+          "privacy": "normal",
+          "type": "number",
+          "unit": "minutes"
+        },
+        {
+          "advanced": true,
+          "helpText": "The time a pack (season or discography) torrent should be seeded before stopping, empty is app's default",
+          "isFloat": false,
+          "label": "Pack Seed Time",
+          "name": "torrentBaseSettings.packSeedTime",
+          "order": 9,
+          "privacy": "normal",
+          "type": "number",
+          "unit": "minutes"
+        },
+        {
+          "advanced": true,
+          "helpText": "When enabled, this indexer will prefer the use of magnet URLs for grabs with fallback to torrent links",
+          "isFloat": false,
+          "label": "Prefer Magnet URL",
+          "name": "torrentBaseSettings.preferMagnetUrl",
+          "order": 10,
+          "privacy": "normal",
+          "type": "checkbox",
+          "value": false
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "API Token",
+          "name": "apikey",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "About your API Token",
+          "name": "info_apikey",
+          "order": 1,
+          "privacy": "normal",
+          "type": "info",
+          "value": "Find/Generate an API token from your <a href=\"https://ptsbao.club/usercp.php\" target=\"_blank\">PTSBAO</a> account control panel."
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Passkey",
+          "name": "passkey",
+          "order": 2,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "About your Passkey",
+          "name": "info_passkey",
+          "order": 3,
+          "privacy": "normal",
+          "type": "info",
+          "value": "Find the Passkey from your account control panel."
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Filter freeleech only",
+          "name": "freeleech",
+          "order": 4,
+          "privacy": "normal",
+          "type": "checkbox",
+          "value": false
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Sort requested from site",
+          "name": "sort",
+          "order": 5,
+          "privacy": "normal",
+          "selectOptions": [
+            {
+              "name": "created",
+              "order": 0,
+              "value": 0
+            },
+            {
+              "name": "seeders",
+              "order": 0,
+              "value": 1
+            },
+            {
+              "name": "size",
+              "order": 0,
+              "value": 2
+            },
+            {
+              "name": "grabs",
+              "order": 0,
+              "value": 3
+            }
+          ],
+          "type": "select",
+          "value": 0
+        }
+      ],
+      "implementation": "Cardigann",
+      "implementationName": "Cardigann",
+      "indexerUrls": [
+        "https://ptsbao.club/"
+      ],
+      "infoLink": "https://wiki.servarr.com/prowlarr/supported-indexers#ptsbao-api",
+      "language": "zh-CN",
+      "legacyUrls": [],
+      "name": "PTSBAO (API)",
+      "presets": [],
+      "priority": 25,
+      "privacy": "private",
+      "protocol": "torrent",
+      "redirect": false,
+      "sortName": "ptsbao api",
       "supportsPagination": false,
       "supportsRedirect": false,
       "supportsRss": true,
@@ -207928,12 +208172,11 @@
       "implementation": "Cardigann",
       "implementationName": "Cardigann",
       "indexerUrls": [
-        "https://torrenttip254.top/"
+        "https://torrenttip255.top/"
       ],
       "infoLink": "https://wiki.servarr.com/prowlarr/supported-indexers#torrenttip",
       "language": "ko-KR",
       "legacyUrls": [
-        "https://torrenttip239.top/",
         "https://torrenttip240.top/",
         "https://torrenttip241.top/",
         "https://torrenttip242.top/",
@@ -207947,7 +208190,8 @@
         "https://torrenttip250.top/",
         "https://torrenttip251.top/",
         "https://torrenttip252.top/",
-        "https://torrenttip253.top/"
+        "https://torrenttip253.top/",
+        "https://torrenttip254.top/"
       ],
       "name": "Torrenttip",
       "presets": [],
@@ -211040,13 +211284,28 @@
         "bookSearchParams": [],
         "categories": [
           {
+            "id": 8000,
+            "name": "Other",
+            "subCategories": []
+          },
+          {
+            "id": 100424,
+            "name": "Limit(限制)",
+            "subCategories": []
+          },
+          {
+            "id": 100409,
+            "name": "Misc(其他)",
+            "subCategories": []
+          },
+          {
             "id": 2000,
             "name": "Movies",
             "subCategories": []
           },
           {
-            "id": 100401,
-            "name": "Movies(电影)",
+            "id": 100423,
+            "name": "Movies Original(原创)",
             "subCategories": []
           },
           {
@@ -211054,8 +211313,8 @@
             "name": "TV",
             "subCategories": [
               {
-                "id": 5050,
-                "name": "TV/Other",
+                "id": 5080,
+                "name": "TV/Documentary",
                 "subCategories": []
               },
               {
@@ -211064,25 +211323,15 @@
                 "subCategories": []
               },
               {
-                "id": 5080,
-                "name": "TV/Documentary",
+                "id": 5050,
+                "name": "TV/Other",
                 "subCategories": []
               }
             ]
           },
           {
-            "id": 100402,
-            "name": "TV Series(电视剧)",
-            "subCategories": []
-          },
-          {
-            "id": 100403,
-            "name": "TV Shows(电视节目)",
-            "subCategories": []
-          },
-          {
-            "id": 100405,
-            "name": "Animations(动漫)",
+            "id": 100404,
+            "name": "Documentaries(记录片)",
             "subCategories": []
           },
           {
@@ -211096,28 +211345,23 @@
             "subCategories": []
           },
           {
-            "id": 100404,
-            "name": "Documentaries(记录片)",
+            "id": 100405,
+            "name": "Animations(动漫)",
             "subCategories": []
           },
           {
-            "id": 100423,
-            "name": "Movies Original(原创)",
+            "id": 100403,
+            "name": "TV Shows(电视节目)",
             "subCategories": []
           },
           {
-            "id": 8000,
-            "name": "Other",
+            "id": 100402,
+            "name": "TV Series(电视剧)",
             "subCategories": []
           },
           {
-            "id": 100409,
-            "name": "Misc(其他)",
-            "subCategories": []
-          },
-          {
-            "id": 100424,
-            "name": "Limit(限制)",
+            "id": 100401,
+            "name": "Movies(电影)",
             "subCategories": []
           }
         ],
@@ -213680,83 +213924,38 @@
             ]
           },
           {
-            "id": 100029,
-            "name": "Movie Packs",
+            "id": 102000,
+            "name": "Movies",
             "subCategories": []
           },
           {
-            "id": 100030,
-            "name": "V.I.P",
+            "id": 102050,
+            "name": "Movies/BluRay",
             "subCategories": []
           },
           {
-            "id": 100013,
-            "name": "BD-25/BD-50",
+            "id": 102040,
+            "name": "Movies/HD",
             "subCategories": []
           },
           {
-            "id": 100032,
-            "name": "1080p BluRay",
+            "id": 102070,
+            "name": "Movies/DVD",
             "subCategories": []
           },
           {
-            "id": 100033,
-            "name": "BDRip / 720p",
+            "id": 102080,
+            "name": "Movies/WEB-DL",
             "subCategories": []
           },
           {
-            "id": 100011,
-            "name": "DVD-R/DVD-DL",
+            "id": 102020,
+            "name": "Movies/Other",
             "subCategories": []
           },
           {
-            "id": 100022,
-            "name": "Encoded DVDs",
-            "subCategories": []
-          },
-          {
-            "id": 100017,
-            "name": "WEB-DL/DTH",
-            "subCategories": []
-          },
-          {
-            "id": 100014,
-            "name": "DVD-Rips",
-            "subCategories": []
-          },
-          {
-            "id": 100015,
-            "name": "DTH/HD-Rip",
-            "subCategories": []
-          },
-          {
-            "id": 100045,
-            "name": "AI Encodes",
-            "subCategories": []
-          },
-          {
-            "id": 100020,
-            "name": "VHS/TV-Rip",
-            "subCategories": []
-          },
-          {
-            "id": 100021,
-            "name": "Video CDs",
-            "subCategories": []
-          },
-          {
-            "id": 100019,
-            "name": "Pre Releases ",
-            "subCategories": []
-          },
-          {
-            "id": 100042,
-            "name": "Dubbed Movies",
-            "subCategories": []
-          },
-          {
-            "id": 100044,
-            "name": "TmG Special",
+            "id": 102030,
+            "name": "Movies/SD",
             "subCategories": []
           },
           {
@@ -213771,18 +213970,13 @@
             ]
           },
           {
-            "id": 100027,
-            "name": "MP3/FLAC/WAV",
+            "id": 103000,
+            "name": "Audio",
             "subCategories": []
           },
           {
-            "id": 100023,
-            "name": "Music Videos",
-            "subCategories": []
-          },
-          {
-            "id": 100037,
-            "name": "Music Packs",
+            "id": 103020,
+            "name": "Audio/Video",
             "subCategories": []
           },
           {
@@ -213803,27 +213997,32 @@
                 "id": 5070,
                 "name": "TV/Anime",
                 "subCategories": []
+              },
+              {
+                "id": 5010,
+                "name": "TV/WEB-DL",
+                "subCategories": []
               }
             ]
           },
           {
-            "id": 100040,
-            "name": "TV Shows",
+            "id": 105000,
+            "name": "TV",
             "subCategories": []
           },
           {
-            "id": 100028,
-            "name": "TV Series",
+            "id": 105060,
+            "name": "TV/Sport",
             "subCategories": []
           },
           {
-            "id": 100025,
-            "name": "Sports",
+            "id": 105080,
+            "name": "TV/Documentary",
             "subCategories": []
           },
           {
-            "id": 100026,
-            "name": "Documentary",
+            "id": 105070,
+            "name": "TV/Anime",
             "subCategories": []
           },
           {
@@ -213834,22 +214033,22 @@
                 "id": 7020,
                 "name": "Books/EBook",
                 "subCategories": []
+              },
+              {
+                "id": 7050,
+                "name": "Books/Other",
+                "subCategories": []
               }
             ]
           },
           {
-            "id": 100038,
-            "name": "E-Books",
+            "id": 107000,
+            "name": "Books",
             "subCategories": []
           },
           {
-            "id": 100034,
-            "name": "Guides / Tutorials",
-            "subCategories": []
-          },
-          {
-            "id": 100005,
-            "name": "Anime",
+            "id": 107020,
+            "name": "Books/EBook",
             "subCategories": []
           },
           {
@@ -213858,13 +214057,168 @@
             "subCategories": []
           },
           {
-            "id": 100039,
-            "name": "Religious",
+            "id": 108000,
+            "name": "Other",
             "subCategories": []
           },
           {
-            "id": 100043,
-            "name": "Other",
+            "id": 200001,
+            "name": "Movies",
+            "subCategories": []
+          },
+          {
+            "id": 200029,
+            "name": "Movies / Movie Packs",
+            "subCategories": []
+          },
+          {
+            "id": 200013,
+            "name": "Movies / BD-25/BD-50",
+            "subCategories": []
+          },
+          {
+            "id": 200032,
+            "name": "Movies / 1080p BluRay",
+            "subCategories": []
+          },
+          {
+            "id": 200040,
+            "name": "Television / TV Shows",
+            "subCategories": []
+          },
+          {
+            "id": 200033,
+            "name": "Movies / BDRip / 720p",
+            "subCategories": []
+          },
+          {
+            "id": 200011,
+            "name": "Movies / DVD-R/DVD-DL",
+            "subCategories": []
+          },
+          {
+            "id": 200022,
+            "name": "Movies / Encoded DVDs",
+            "subCategories": []
+          },
+          {
+            "id": 200017,
+            "name": "Movies / WEB-DL/DTH",
+            "subCategories": []
+          },
+          {
+            "id": 200014,
+            "name": "Movies / DVD-Rips",
+            "subCategories": []
+          },
+          {
+            "id": 200015,
+            "name": "Movies / DTH/WEB-Rip",
+            "subCategories": []
+          },
+          {
+            "id": 200045,
+            "name": "Movies / AI Encodes",
+            "subCategories": []
+          },
+          {
+            "id": 200020,
+            "name": "Movies / VHS/TV-Rip",
+            "subCategories": []
+          },
+          {
+            "id": 200021,
+            "name": "Movies / Video CDs",
+            "subCategories": []
+          },
+          {
+            "id": 200019,
+            "name": "Movies / Pre Releases ",
+            "subCategories": []
+          },
+          {
+            "id": 200042,
+            "name": "Movies / Dubbed Movies",
+            "subCategories": []
+          },
+          {
+            "id": 200044,
+            "name": "Movies / TmG Special",
+            "subCategories": []
+          },
+          {
+            "id": 200002,
+            "name": "Music",
+            "subCategories": []
+          },
+          {
+            "id": 200027,
+            "name": "Music / MP3/FLAC/WAV",
+            "subCategories": []
+          },
+          {
+            "id": 200023,
+            "name": "Music / Music Videos",
+            "subCategories": []
+          },
+          {
+            "id": 200037,
+            "name": "Music / Music Packs",
+            "subCategories": []
+          },
+          {
+            "id": 200024,
+            "name": "Television",
+            "subCategories": []
+          },
+          {
+            "id": 200028,
+            "name": "Television / TV/WEB Series",
+            "subCategories": []
+          },
+          {
+            "id": 200025,
+            "name": "Television / Sports",
+            "subCategories": []
+          },
+          {
+            "id": 200026,
+            "name": "Television / Documentary",
+            "subCategories": []
+          },
+          {
+            "id": 200006,
+            "name": "Books",
+            "subCategories": []
+          },
+          {
+            "id": 200038,
+            "name": "Books / E-Books",
+            "subCategories": []
+          },
+          {
+            "id": 200034,
+            "name": "Books / Guides / Tutorials",
+            "subCategories": []
+          },
+          {
+            "id": 200004,
+            "name": "Others",
+            "subCategories": []
+          },
+          {
+            "id": 200005,
+            "name": "Others / Anime",
+            "subCategories": []
+          },
+          {
+            "id": 200039,
+            "name": "Others / Religious",
+            "subCategories": []
+          },
+          {
+            "id": 200043,
+            "name": "Others / Other",
             "subCategories": []
           }
         ],
@@ -214028,8 +214382,8 @@
         {
           "advanced": false,
           "isFloat": false,
-          "label": "Username",
-          "name": "username",
+          "label": "API Key",
+          "name": "apikey",
           "order": 0,
           "privacy": "normal",
           "type": "textbox"
@@ -214037,114 +214391,12 @@
         {
           "advanced": false,
           "isFloat": false,
-          "label": "Password",
-          "name": "password",
+          "label": "About your API Key",
+          "name": "info_key",
           "order": 1,
           "privacy": "normal",
-          "type": "password"
-        },
-        {
-          "advanced": false,
-          "isFloat": false,
-          "label": "Results Per Page",
-          "name": "info_tpp",
-          "order": 2,
-          "privacy": "normal",
           "type": "info",
-          "value": "For best results, change the <b>Torrents per page:</b> setting to <b>100</b> on your account profile. Default is 30."
-        },
-        {
-          "advanced": false,
-          "isFloat": false,
-          "label": "Search results",
-          "name": "info_grabs",
-          "order": 3,
-          "privacy": "normal",
-          "type": "info",
-          "value": "Note that torrents that you have previously downloaded will not be included in results.<br /> You are not allowed to download a torrent twice without informing admin."
-        },
-        {
-          "advanced": false,
-          "isFloat": false,
-          "label": "Thank You Comment",
-          "name": "thankyou",
-          "order": 4,
-          "privacy": "normal",
-          "type": "textbox"
-        },
-        {
-          "advanced": false,
-          "isFloat": false,
-          "label": "Thank you comment",
-          "name": "info",
-          "order": 5,
-          "privacy": "normal",
-          "type": "info",
-          "value": "This site requires you to leave a Thank You comment before you can download.<br /> Enter your personalised comment above, at least 8 characters long."
-        },
-        {
-          "advanced": false,
-          "isFloat": false,
-          "label": "Search freeleech only",
-          "name": "freeleech",
-          "order": 6,
-          "privacy": "normal",
-          "type": "checkbox",
-          "value": false
-        },
-        {
-          "advanced": false,
-          "isFloat": false,
-          "label": "Sort requested from site",
-          "name": "sort",
-          "order": 7,
-          "privacy": "normal",
-          "selectOptions": [
-            {
-              "name": "title",
-              "order": 0,
-              "value": 0
-            },
-            {
-              "name": "created",
-              "order": 0,
-              "value": 1
-            },
-            {
-              "name": "size",
-              "order": 0,
-              "value": 2
-            },
-            {
-              "name": "seeders",
-              "order": 0,
-              "value": 3
-            }
-          ],
-          "type": "select",
-          "value": 1
-        },
-        {
-          "advanced": false,
-          "isFloat": false,
-          "label": "Order requested from site",
-          "name": "type",
-          "order": 8,
-          "privacy": "normal",
-          "selectOptions": [
-            {
-              "name": "asc",
-              "order": 0,
-              "value": 0
-            },
-            {
-              "name": "desc",
-              "order": 0,
-              "value": 1
-            }
-          ],
-          "type": "select",
-          "value": 1
+          "value": "You can find/generate your API Key by accessing your <a href=\"https://tmghub.org/index.php?page=feeds\" target=\"_blank\"TmGHuB Prowlarr & RSS</a> page."
         }
       ],
       "implementation": "Cardigann",
@@ -215395,6 +215647,16 @@
           {
             "id": 100033,
             "name": "Movies/Pack",
+            "subCategories": []
+          },
+          {
+            "id": 100034,
+            "name": "Classic Cartoons",
+            "subCategories": []
+          },
+          {
+            "id": 100035,
+            "name": "Classic Cartoons/Pack",
             "subCategories": []
           },
           {
@@ -287897,6 +288159,11 @@
             "subCategories": []
           },
           {
+            "id": 100101,
+            "name": "D3MON Release",
+            "subCategories": []
+          },
+          {
             "id": 5000,
             "name": "TV",
             "subCategories": [
@@ -319297,7 +319564,7 @@
       "tags": []
     }
   ],
-  "recordedAt": "2026-12-02T19:22:41Z",
+  "recordedAt": "2026-12-09T11:00:04Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/indexer/schema"
