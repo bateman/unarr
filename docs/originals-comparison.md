@@ -966,6 +966,38 @@ about two minutes idle:
 Not measured: identification and fingerprinting at work, which need the
 import pipeline of the second half.
 
+### Lidarr's import at work (milestone 6c, second half)
+
+Measured by hand on 2026-12-09 in the cloud session: the original
+3.1.6.5079 by `scripts/lidarr-fixture.sh shell`, then Unarr's release
+build at `398b693` (`lidarr/phase-6c-import-rename`) with
+`--personalities lidarr`, `UNARR_METADATA_UPSTREAM` and the original's own
+`fpcalc`, each on the fixture in the tree with `scripts/mock-servarr.py`
+on 18989 and `/music` and `/downloads` emptied. On each side the process
+idled two minutes, then the requests of `golden-import` were replayed
+(`scripts/record-golden.py`): the tagged download imported, the upgrade
+and the untagged download refused, the manual import, the rename and
+retag previews, the disk scan, the notifications; both ended with the
+same track files. CPU is the process's user and system time over the
+replay, whose 100 s are mostly its pauses. Memory from
+`/proc/<pid>/smaps_rollup`, in MiB:
+
+| | Lidarr 3.1.6 | Unarr |
+|---|--:|--:|
+| Idle, after two minutes: RSS / anonymous | 255 / 120 | 37 / 13 |
+| After the replay: RSS / anonymous | 371 / 208 | 47 / 20 |
+| CPU over the replay, s | 7.47 | 0.34 |
+
+| Command, seconds as the command reports them | Lidarr 3.1.6 | Unarr |
+|---|--:|--:|
+| `RefreshMonitoredDownloads`, four tagged tracks imported | 0.029 | 0.005 |
+| `RefreshMonitoredDownloads`, the upgrade refused | 0.013 | 0.003 |
+| `RefreshMonitoredDownloads`, the untagged clips fingerprinted and refused | 0.014 | 0.004 |
+| `ManualImport`, four tracks | 0.049 | 0.004 |
+| `RescanFolders`, one artist | 0.394 | 0.021 |
+
+Not measured: a run repeated, and a library larger than the fixture.
+
 ### Memory peaks of a sync and a search
 
 `make memory-peak` (#87): one `unarrd` with the three personalities
@@ -1149,6 +1181,7 @@ idle CPU of each side.
 
 | Date | Library | Unarr | Runs | Originals: idle RSS / CPU | Unarr: idle RSS / CPU | Note |
 |---|---|---|--:|--:|--:|---|
+| 2026-12-09 | Lidarr fixture | `398b693` | 1 | 255 MiB / not measured | 37 MiB / not measured | milestone 6c, second half, by hand: the import replay, 7.47 s of CPU against 0.34, every command faster (section "Lidarr's import at work") |
 | 2026-12-08 | Lidarr fixture | `32a2a4c` | 1 | 268 MiB / not measured | 37 MiB / not measured | milestone 6c, first half, by hand: `trackfile/{id}` reads tags on both sides, 3.7 ms against 0.95 at the median (section "Lidarr's tag reading") |
 | 2026-12-08 | Lidarr fixture | `2d2936c` | 1 | 302 MiB / not measured | 41 MiB / not measured | milestone 6b, by hand: Lidarr 3.1.6.5079 against Unarr's Lidarr at work, an RSS sync, an album and an artist search, 6.06 s of CPU against 0.17; `/queue` 5 ms against 4 (section "Lidarr at work") |
 | 2026-12-08 | Lidarr fixture and whole backup | `d74c33d` | 1 | 274 MiB, 281 on the backup / not measured | 30 MiB alone, 74 MiB with the four personalities (68 with three) / not measured | milestone 6a, by hand (the script does not cover Lidarr): Lidarr 3.1.6.5079 against Unarr's read-only Lidarr; the section above |
