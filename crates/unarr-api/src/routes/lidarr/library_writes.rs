@@ -914,6 +914,20 @@ pub async fn artist_update(
         })
         .await?;
     music_event(&state, MusicImportEvent::ArtistUpdated { artist_id: id });
+    // `ArtistEditedService`: a new metadata profile changes which albums
+    // the artist has, so it is refreshed (the editor's bulk update
+    // publishes no such event).
+    if body["metadataProfileId"].as_i64().unwrap_or(0) != existing.metadata_profile_id {
+        push(
+            &state,
+            CommandBody::RefreshArtist {
+                artist_ids: vec![id],
+                is_new_artist: false,
+            },
+            CommandTrigger::Unspecified,
+        )
+        .await?;
+    }
     let Json(out) = super::library::artist(State(state.clone()), Path(id)).await?;
     state
         .hub()
@@ -953,6 +967,31 @@ fn emit_deleted(state: &AppState, deleted: &Deleted) {
     state.check_health_after(unarr_core::health::CheckSet::RootFolders);
 }
 
+/// The artists as they were before a deletion, for its notifications.
+async fn artists_before(state: &AppState, ids: Vec<i64>) -> Vec<Artist> {
+    state
+        .db()
+        .call(move |conn| {
+            let mut out = Vec::new();
+            for id in ids {
+                out.extend(store::get_artist(conn, id)?);
+            }
+            Ok(out)
+        })
+        .await
+        .unwrap_or_default()
+}
+
+/// `NotificationService.Handle(ArtistsDeletedEvent)`.
+async fn notify_artists_deleted(state: &AppState, artists: &[Artist], delete_files: bool) {
+    let Ok(runtime) = state.commands() else { return };
+    if let Some(notifier) = runtime.music_notifier() {
+        for a in artists {
+            notifier.on_artist_delete(a, delete_files, state.now()).await;
+        }
+    }
+}
+
 /// `DELETE /artist/{id}?deleteFiles=&addImportListExclusion=`.
 pub async fn artist_delete(
     State(state): State<AppState>,
@@ -964,6 +1003,7 @@ pub async fn artist_delete(
         p.bool("deleteFiles", false),
         p.bool("addImportListExclusion", false),
     );
+    let before = artists_before(&state, vec![id]).await;
     let deleted = state
         .db()
         .call(move |conn| {
@@ -981,6 +1021,7 @@ pub async fn artist_delete(
         )));
     };
     after_deletion(&state, deleted).await;
+    notify_artists_deleted(&state, &before, delete_files).await;
     Ok(StatusCode::OK.into_response())
 }
 
@@ -1135,6 +1176,7 @@ pub async fn artist_editor_delete(
     let ids = ints(&body["artistIds"]);
     let delete_files = body["deleteFiles"].as_bool().unwrap_or(false);
     let exclusion = body["addImportListExclusion"].as_bool().unwrap_or(false);
+    let before = artists_before(&state, ids.clone()).await;
     let deleted = state
         .db()
         .call(move |conn| {
@@ -1149,6 +1191,7 @@ pub async fn artist_editor_delete(
         })
         .await?;
     after_deletion(&state, deleted).await;
+    notify_artists_deleted(&state, &before, delete_files).await;
     Ok(Json(json!({})).into_response())
 }
 
@@ -1246,6 +1289,14 @@ pub async fn album_update(
             let Some(album) = store::get_album(conn, id)? else {
                 return Ok(None);
             };
+            let old_monitored: std::collections::BTreeSet<i64> = conn
+                .prepare("SELECT id FROM album_releases WHERE album_id = ?1 AND monitored = 1")?
+                .query_map([id], |r| r.get(0))?
+                .collect::<Result<_, _>>()?;
+            let old_any_release_ok: bool =
+                conn.query_row("SELECT any_release_ok FROM albums WHERE id = ?1", [id], |r| {
+                    r.get(0)
+                })?;
             conn.execute(
                 "UPDATE albums SET monitored = ?2, any_release_ok = ?3, profile_id = coalesce(?4, profile_id)
                   WHERE id = ?1",
@@ -1271,14 +1322,48 @@ pub async fn album_update(
                     rusqlite::params![id, monitored[0]],
                 )?;
             }
-            Ok(Some(album.artist_id))
+            // `AlbumEditedService`: another monitored release, or any
+            // release allowed where it was not, unlinks the album's track
+            // files and rescans the artist's folder to match them again.
+            // Only when the resource lists its releases, as the original
+            // needs them loaded on both sides.
+            let new_monitored: std::collections::BTreeSet<i64> = monitored.iter().copied().collect();
+            let any_release_ok = b["anyReleaseOk"].as_bool().unwrap_or(false);
+            let rematch = b["releases"].is_array()
+                && (new_monitored != old_monitored || (!old_any_release_ok && any_release_ok));
+            if rematch {
+                conn.execute(
+                    "UPDATE tracks SET track_file_id = 0
+                      WHERE album_release_id IN (SELECT id FROM album_releases WHERE album_id = ?1)",
+                    [id],
+                )?;
+            }
+            let path = rematch
+                .then(|| store::get_artist(conn, album.artist_id))
+                .transpose()?
+                .flatten()
+                .map(|a| a.path);
+            Ok(Some((album.artist_id, path)))
         })
         .await?;
-    let Some(artist_id) = found else {
+    let Some((artist_id, rescan)) = found else {
         return Err(ApiError::ModelNotFound(format!(
             "Album with ID {id} does not exist"
         )));
     };
+    if let Some(path) = rescan {
+        push(
+            &state,
+            CommandBody::RescanFolders {
+                folders: Some(vec![path]),
+                filter: "matched".into(),
+                add_new_artists: false,
+                artist_ids: None,
+            },
+            CommandTrigger::Unspecified,
+        )
+        .await?;
+    }
     music_event(&state, MusicImportEvent::AlbumUpdated { album_id: id });
     if artist_id > 0 {
         music_event(&state, MusicImportEvent::ArtistUpdated { artist_id });
@@ -1334,6 +1419,15 @@ pub async fn album_delete(
         p.bool("deleteFiles", false),
         p.bool("addImportListExclusion", false),
     );
+    let album_before = state
+        .db()
+        .call(move |conn| {
+            let Some(album) = store::get_album(conn, id)? else {
+                return Ok(None);
+            };
+            Ok(store::get_artist(conn, album.artist_id)?.map(|a| (album, a)))
+        })
+        .await?;
     let outcome = state
         .db()
         .call(move |conn| {
@@ -1350,6 +1444,14 @@ pub async fn album_delete(
         )));
     };
     after_deletion(&state, deleted).await;
+    // `NotificationService.Handle(AlbumDeletedEvent)`.
+    if let (Some((album, artist)), Ok(runtime)) = (album_before, state.commands()) {
+        if let Some(notifier) = runtime.music_notifier() {
+            notifier
+                .on_album_delete(&album, &artist, delete_files, state.now())
+                .await;
+        }
+    }
     if artist_id > 0 {
         music_event(&state, MusicImportEvent::ArtistUpdated { artist_id });
     }

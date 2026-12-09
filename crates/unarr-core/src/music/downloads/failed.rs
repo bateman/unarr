@@ -187,6 +187,10 @@ async fn publish_event(
     now: DateTime<Utc>,
 ) -> anyhow::Result<Option<AlbumDownloadFailed>> {
     let message = message.to_string();
+    let tracked = match &origin {
+        Origin::Tracked(t) => Some(t.clone()),
+        Origin::History(_) => None,
+    };
     let event = downloads
         .db()
         .call(move |conn| {
@@ -351,18 +355,72 @@ async fn publish_event(
                 )?;
             }
             tx.commit()?;
-            Ok(Some(AlbumDownloadFailed {
-                artist_id: item.artist_id,
-                album_ids,
-                skip_redownload,
-                interactive: text("releaseSource").as_deref() == Some("InteractiveSearch"),
-            }))
+            // `NotificationService.Handle(DownloadFailedEvent)` reads the
+            // tracked download's artist.
+            let notice = crate::music::notifications::DownloadFailedInfo {
+                artist_id: remote.and_then(|r| r.artist.as_ref()).map(|a| a.id),
+                download_id: item.download_id.clone(),
+                download_client: text("downloadClient"),
+                quality: crate::music::decision::quality_of(
+                    &serde_json::from_str(&item.quality).unwrap_or(Value::Null),
+                ),
+                source_title: item.source_title.clone(),
+                message: message.clone(),
+            };
+            Ok(Some((
+                AlbumDownloadFailed {
+                    artist_id: item.artist_id,
+                    album_ids,
+                    skip_redownload,
+                    interactive: text("releaseSource").as_deref() == Some("InteractiveSearch"),
+                },
+                notice,
+            )))
         })
         .await?;
+    let (event, notice) = match event {
+        Some((event, notice)) => (Some(event), Some(notice)),
+        None => (None, None),
+    };
+    if let (Some(notice), Some(notifier)) = (&notice, downloads.notifier()) {
+        notifier.on_download_failure(notice, now).await;
+    }
+    // `DownloadEventHub.Handle(DownloadFailedEvent)`: a tracked item not
+    // yet removed goes from its client when the client says so.
+    if let (Some(_), Some(t)) = (&event, &tracked) {
+        if !t.item.removed && t.item.can_be_removed {
+            remove_failed_from_client(downloads, t, now).await;
+        }
+    }
     if let Some(event) = &event {
         redownload(downloads, event, now).await;
     }
     Ok(event)
+}
+
+/// `RemoveFromDownloadClient`, when the client's `RemoveFailedDownloads`
+/// is on; a failure is logged.
+async fn remove_failed_from_client(downloads: &MusicDownloads, t: &TrackedAlbumDownload, now: DateTime<Utc>) {
+    let clients = downloads.clients();
+    let definition = match clients.find(t.download_client).await {
+        Ok(Some(d)) if d.remove_failed_downloads => d,
+        Ok(_) => return,
+        Err(e) => {
+            tracing::warn!(error = %e, "unable to read the download client of a failed download");
+            return;
+        }
+    };
+    let context = match clients.context(now).await {
+        Ok(c) => c,
+        Err(e) => {
+            tracing::warn!(error = %e, "unable to reach the download client of a failed download");
+            return;
+        }
+    };
+    let client = crate::downloadclients::Client::new(&definition, &context);
+    if let Err(e) = client.remove(&t.item, true).await {
+        tracing::warn!(title = %t.item.title, error = %e.exception(), "Couldn't remove item from client");
+    }
 }
 
 /// `RedownloadFailedDownloadService.Handle(DownloadFailedEvent)`.

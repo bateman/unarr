@@ -393,6 +393,8 @@ pub fn api_router() -> Router<AppState> {
         .route("/queue/status", get(queue::status))
         .route("/queue/details", get(queue::details))
         .route("/queue/bulk", delete(queue::remove_many))
+        .route("/queue/grab/bulk", post(queue::grab_many))
+        .route("/queue/grab/{id}", post(queue::grab))
         .route("/queue/{id}", delete(queue::remove))
         .route("/mediacover/artist/{id}/{filename}", get(catalog::artist_cover))
         .route("/mediacover/album/{id}/{filename}", get(catalog::album_cover));

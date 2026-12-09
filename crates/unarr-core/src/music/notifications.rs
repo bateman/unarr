@@ -8,8 +8,10 @@
 //! The events handled are the grab (`AlbumGrabbedEvent`), the import
 //! (`AlbumImportedEvent`, upgrades included), the import that left tracks
 //! behind (`AlbumImportIncompleteEvent`) and the rename
-//! (`ArtistRenamedEvent`). A Plex update is queued per server and sent on
-//! `ProcessQueue`.
+//! (`ArtistRenamedEvent`), the failed download (`DownloadFailedEvent`), the
+//! artist added (`ArtistAddCompletedEvent`) and the artist or album deleted
+//! (`ArtistsDeletedEvent`, `AlbumDeletedEvent`). A Plex update is queued per
+//! server and sent on `ProcessQueue`.
 
 use crate::sync::Recover;
 use std::collections::HashMap;
@@ -37,6 +39,7 @@ const COLOR_SUCCESS: i64 = 2605644;
 const COLOR_WARNING: i64 = 16753920;
 const COLOR_STANDARD: i64 = 16761392;
 const COLOR_UPGRADE: i64 = 4089856;
+const COLOR_DANGER: i64 = 15749200;
 
 /// The `on*` attributes Lidarr's notification resource carries, in the
 /// original's order.
@@ -133,6 +136,46 @@ struct Library {
     artist: Artist,
     albums: Vec<Album>,
     tag_labels: Vec<String>,
+}
+
+/// The labels of an artist's tags, sorted.
+fn tag_labels(conn: &rusqlite::Connection, artist: &Artist) -> anyhow::Result<Vec<String>> {
+    let mut labels: Vec<String> = crate::store::catalog::list_tags(conn)?
+        .into_iter()
+        .filter(|t| artist.tags.contains(&t.id) && !t.label.trim().is_empty())
+        .map(|t| t.label)
+        .collect();
+    labels.sort();
+    Ok(labels)
+}
+
+/// A deleted artist's message: the artist as it was, its tags' labels as
+/// they are.
+async fn library_of(notifier: &Notifier, artist: &Artist) -> Library {
+    let a = artist.clone();
+    let labels = notifier
+        .db()
+        .call(move |conn| tag_labels(conn, &a))
+        .await
+        .unwrap_or_default();
+    Library {
+        artist: artist.clone(),
+        albums: Vec::new(),
+        tag_labels: labels,
+    }
+}
+
+/// What `DownloadFailedMessage` carries, and the artist the failure's
+/// tracked download maps to (none when it was marked failed from the
+/// history: the original's handler then fails on it and sends nothing).
+#[derive(Debug, Clone)]
+pub struct DownloadFailedInfo {
+    pub artist_id: Option<i64>,
+    pub download_id: Option<String>,
+    pub download_client: Option<String>,
+    pub quality: QualityModel,
+    pub source_title: String,
+    pub message: String,
 }
 
 async fn load(notifier: &Notifier, artist_id: i64, album_ids: Vec<i64>) -> Option<Library> {
@@ -913,6 +956,207 @@ impl MusicNotifier {
             self.base
                 .deliver_to(def.id, &def.name, "OnRename", now, result)
                 .await;
+        }
+    }
+
+    /// `Handle(DownloadFailedEvent)`.
+    pub async fn on_download_failure(&self, info: &DownloadFailedInfo, now: DateTime<Utc>) {
+        let Some(artist_id) = info.artist_id else {
+            // `message.TrackedDownload.RemoteAlbum.Artist` with no tracked
+            // download: each enabled connection records a failure.
+            for def in self.available(now).await {
+                if def.flag("onDownloadFailure") {
+                    self.base
+                        .deliver_to(
+                            def.id,
+                            &def.name,
+                            "OnDownloadFailure",
+                            now,
+                            Err("Object reference not set to an instance of an object.".into()),
+                        )
+                        .await;
+                }
+            }
+            return;
+        };
+        let Some(lib) = load(&self.base, artist_id, Vec::new()).await else {
+            return;
+        };
+        let application_url = self.application_url().await;
+        for def in self.available(now).await {
+            if !def.flag("onDownloadFailure") || !def.handles(&lib.artist) {
+                continue;
+            }
+            let result = match def.kind() {
+                Some(Kind::Discord) => {
+                    let settings = base_discord::Settings::from_value(&def.settings);
+                    let name = if settings.author.trim().is_empty() {
+                        self.base.identity().instance_name
+                    } else {
+                        settings.author.clone()
+                    };
+                    let e = json!({
+                        "author": {"name": name, "icon_url": ICON_URL},
+                        "description": info.message,
+                        "title": info.source_title,
+                        "text": info.message,
+                        "color": COLOR_DANGER,
+                    });
+                    let content = format!("Download Failed: {}", info.message);
+                    let p = payload(&settings, Some(&content), Some(vec![e]));
+                    send(self.base.http(), &settings, &p)
+                        .await
+                        .map_err(send_error_message)
+                }
+                Some(Kind::Webhook) => {
+                    let settings = base_webhook::Settings::from_value(&def.settings);
+                    let mut o = webhook_base("DownloadFailure", &self.base, &application_url);
+                    o.set("quality", json!(quality_name(&info.quality)));
+                    o.set("qualityVersion", json!(info.quality.version));
+                    o.set("releaseTitle", json!(info.source_title));
+                    o.opt("downloadClient", info.download_client.clone());
+                    o.opt("downloadId", info.download_id.clone());
+                    base_webhook::send(self.base.http(), &settings, &o.done())
+                        .await
+                        .map_err(base_webhook::send_error_message)
+                }
+                _ => Ok(()),
+            };
+            self.base
+                .deliver_to(def.id, &def.name, "OnDownloadFailure", now, result)
+                .await;
+        }
+    }
+
+    /// `Handle(ArtistAddCompletedEvent)`: the artist's name as the message.
+    pub async fn on_artist_add(&self, artist_id: i64, now: DateTime<Utc>) {
+        let Some(lib) = load(&self.base, artist_id, Vec::new()).await else {
+            return;
+        };
+        let name = lib.artist.metadata.name.clone();
+        self.on_artist_message(
+            &lib,
+            "onArtistAdd",
+            "OnArtistAdd",
+            "Artist Added",
+            &name,
+            None,
+            now,
+        )
+        .await;
+        self.process_queue(now).await;
+    }
+
+    /// `Handle(ArtistsDeletedEvent)`, for an artist read before its rows
+    /// went.
+    pub async fn on_artist_delete(&self, artist: &Artist, deleted_files: bool, now: DateTime<Utc>) {
+        let lib = library_of(&self.base, artist).await;
+        let message = if deleted_files {
+            "Artist removed and all files were deleted"
+        } else {
+            "Artist removed, files were not deleted"
+        };
+        self.on_artist_message(
+            &lib,
+            "onArtistDelete",
+            "OnArtistDelete",
+            "Artist Deleted",
+            message,
+            Some((None, deleted_files)),
+            now,
+        )
+        .await;
+        self.process_queue(now).await;
+    }
+
+    /// `Handle(AlbumDeletedEvent)`, for an album and its artist read before
+    /// the album's rows went.
+    pub async fn on_album_delete(
+        &self,
+        album: &Album,
+        artist: &Artist,
+        deleted_files: bool,
+        now: DateTime<Utc>,
+    ) {
+        let lib = library_of(&self.base, artist).await;
+        let message = if deleted_files {
+            "Album removed and all files were deleted"
+        } else {
+            "Album removed, files were not deleted"
+        };
+        self.on_artist_message(
+            &lib,
+            "onAlbumDelete",
+            "OnAlbumDelete",
+            "Album Deleted",
+            message,
+            Some((Some(album), deleted_files)),
+            now,
+        )
+        .await;
+        self.process_queue(now).await;
+    }
+
+    /// The three artist events: a Discord embed of the name (or the
+    /// album's title) and the message, the webhook's artist (and album),
+    /// Plex updated (on a delete, only when the files went).
+    #[allow(clippy::too_many_arguments)]
+    async fn on_artist_message(
+        &self,
+        lib: &Library,
+        flag: &str,
+        event: &str,
+        content: &str,
+        message: &str,
+        deleted: Option<(Option<&Album>, bool)>,
+        now: DateTime<Utc>,
+    ) {
+        let application_url = self.application_url().await;
+        for def in self.available(now).await {
+            if !def.flag(flag) || !def.handles(&lib.artist) {
+                continue;
+            }
+            let album = deleted.and_then(|(a, _)| a);
+            let result = match def.kind() {
+                Some(Kind::Discord) => {
+                    let settings = base_discord::Settings::from_value(&def.settings);
+                    let title = album.map_or(lib.artist.metadata.name.as_str(), |a| a.title.as_str());
+                    // `Embed.Color` is an int: 0 when not set.
+                    let e = json!({"title": title, "description": message, "color": 0});
+                    let p = payload(&settings, Some(content), Some(vec![e]));
+                    send(self.base.http(), &settings, &p)
+                        .await
+                        .map_err(send_error_message)
+                }
+                Some(Kind::Webhook) => {
+                    let settings = base_webhook::Settings::from_value(&def.settings);
+                    let identity = self.base.identity();
+                    let kind = match (deleted, album) {
+                        (None, _) => "ArtistAdd",
+                        (Some(_), None) => "ArtistDelete",
+                        (Some(_), Some(_)) => "AlbumDelete",
+                    };
+                    let mut o = webhook_base(kind, &self.base, &application_url);
+                    o.set("artist", webhook_artist(lib, &identity));
+                    if let Some(a) = album {
+                        o.set("album", webhook_album(a, &identity));
+                    }
+                    if let Some((_, files)) = deleted {
+                        o.set("deletedFiles", json!(files));
+                    }
+                    base_webhook::send(self.base.http(), &settings, &o.done())
+                        .await
+                        .map_err(base_webhook::send_error_message)
+                }
+                Some(Kind::PlexServer) => {
+                    if deleted.is_none_or(|(_, files)| files) {
+                        self.plex_update_if_enabled(&def, &lib.artist).await;
+                    }
+                    Ok(())
+                }
+                None => Ok(()),
+            };
+            self.base.deliver_to(def.id, &def.name, event, now, result).await;
         }
     }
 

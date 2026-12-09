@@ -1,6 +1,7 @@
 //! Lidarr's `HousekeepingService`: the daily clean-up of rows nothing
-//! refers to any more, then a `VACUUM`. One housekeeper failing does not
-//! stop the others.
+//! refers to any more, then a `VACUUM` (`compact`), which runs on a
+//! connection of its own so that the API is not held behind it. One
+//! housekeeper failing does not stop the others.
 //!
 //! Ported from Lidarr's `NzbDrone.Core/Housekeeping/Housekeepers`, those
 //! that have a table here, in the order of their names as the original
@@ -40,7 +41,7 @@ const HOUSEKEEPERS: [(&str, Housekeeper); 14] = [
     ("FixFutureRunScheduledTasks", future_task_runs),
 ];
 
-/// Run every housekeeper, then compact the database.
+/// Run every housekeeper; `compact` follows, off the database thread.
 pub fn run(conn: &Connection, now: DateTime<Utc>) -> Report {
     tracing::info!("Running housecleaning tasks");
     let mut report = Report::new();
@@ -54,11 +55,16 @@ pub fn run(conn: &Connection, now: DateTime<Utc>) -> Report {
             Err(e) => tracing::error!(error = %e, "Error running housekeeping task: {name}"),
         }
     }
+    report
+}
+
+/// `DatabaseMaintenance.Vacuum`, after the housekeepers: on a connection
+/// of its own (`Db::vacuum_aside`), so that the API's reads go on.
+pub fn compact(db: &crate::db::Db) {
     tracing::debug!("Compressing main database after housekeeping");
-    if let Err(e) = conn.execute_batch("VACUUM") {
+    if let Err(e) = db.vacuum_aside() {
         tracing::error!(error = %e, "Could not compress the database");
     }
-    report
 }
 
 /// Albums whose artist is not in the library.

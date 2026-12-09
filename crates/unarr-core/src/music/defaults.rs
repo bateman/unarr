@@ -19,6 +19,24 @@ fn empty(conn: &Connection, sql: &str) -> anyhow::Result<bool> {
     Ok(conn.query_row(sql, [], |r| r.get::<_, i64>(0))? == 0)
 }
 
+/// The audio qualities' default definitions, as `(quality, title, min,
+/// max, preferred)`: what `ResetQualityDefinitions` puts back.
+pub fn quality_definitions() -> anyhow::Result<Vec<(i64, String, Option<f64>, Option<f64>, Option<f64>)>> {
+    let blank: Value = serde_json::from_str(BLANK)?;
+    Ok(rows(&blank, "qualityDefinitions")
+        .iter()
+        .map(|d| {
+            (
+                d["Quality"].as_i64().unwrap_or(0),
+                d["Title"].as_str().unwrap_or("").to_string(),
+                d["MinSize"].as_f64(),
+                d["MaxSize"].as_f64(),
+                d["PreferredSize"].as_f64(),
+            )
+        })
+        .collect())
+}
+
 /// Fill what a blank start fills, where nothing is.
 pub fn ensure(conn: &Connection) -> anyhow::Result<()> {
     let blank: Value = serde_json::from_str(BLANK)?;

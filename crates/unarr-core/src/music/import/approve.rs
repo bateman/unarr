@@ -646,6 +646,9 @@ fn upgrade_track_file(
     tracing::debug!("Moving track file: {source} to {}", plan.destination);
     transfer::transfer_file(Path::new(&source), Path::new(&plan.destination), transfer_mode)?;
     file.path = plan.destination.clone();
+    // `TrackFileMovingService.TransferFile`: the file's date, then the
+    // artist folder's.
+    super::filedate::change_file_date(db, config, &file.path, file.album_id);
     transfer::set_last_write_time(Path::new(&plan.artist.path), now);
     transfer::set_permissions(config, Path::new(&plan.destination));
     Ok(())

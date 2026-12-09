@@ -31,7 +31,7 @@
       "RemoteIndexerName": null
     }
   ],
-  "recordedAt": "2026-12-09T14:28:35Z",
+  "recordedAt": "2026-12-09T14:34:03Z",
   "request": {
     "method": "SQL",
     "path": "SELECT AppId, IndexerId, RemoteIndexerId, RemoteIndexerName FROM ApplicationIndexerMapping WHERE AppId = 3 ORDER BY IndexerId"

@@ -145,25 +145,62 @@ pub fn rename_files(
     artist_id: i64,
     file_ids: &[i64],
 ) -> (Vec<MusicImportEvent>, Vec<String>) {
+    rename(env, artist_id, Some(file_ids))
+}
+
+/// `Execute(RenameArtistCommand)`: every file of each artist, as
+/// Artist index > Select > Organize asks.
+pub fn rename_artists(env: &DecisionEnv, artist_ids: &[i64]) -> (Vec<MusicImportEvent>, Vec<String>) {
+    let mut events = Vec::new();
+    let mut messages = Vec::new();
+    for id in artist_ids {
+        let (e, m) = rename(env, *id, None);
+        events.extend(e);
+        messages.extend(m);
+    }
+    (events, messages)
+}
+
+/// The files given (`RenameFilesCommand`), or all of the artist's
+/// (`RenameArtistCommand`, `None`), with the command's messages.
+fn rename(
+    env: &DecisionEnv,
+    artist_id: i64,
+    file_ids: Option<&[i64]>,
+) -> (Vec<MusicImportEvent>, Vec<String>) {
+    let whole_artist = file_ids.is_none();
     let db = &env.db;
     let now = env.now;
-    let ids = file_ids.to_vec();
+    let ids = file_ids.map(<[i64]>::to_vec);
     let loaded = db.call_blocking(move |conn| {
-        let artist = store::get_artist(conn, artist_id)?;
+        let Some(artist) = store::get_artist(conn, artist_id)? else {
+            return Ok((None, Vec::new()));
+        };
+        let ids = match ids {
+            Some(ids) => ids,
+            // `GetFilesByArtist`: the files of the artist's albums.
+            None => conn
+                .prepare(
+                    "SELECT f.id FROM track_files f JOIN albums b ON b.id = f.album_id
+                      WHERE b.artist_metadata_id = ?1 ORDER BY f.id",
+                )?
+                .query_map([artist.metadata.id], |r| r.get::<_, i64>(0))?
+                .collect::<Result<_, _>>()?,
+        };
         let mut files = Vec::new();
         for id in &ids {
             files.extend(store::get_track_file(conn, *id)?);
         }
-        Ok((artist, files))
+        Ok((Some(artist), files))
     });
     let Ok((Some(artist), files)) = loaded else {
         return (Vec::new(), Vec::new());
     };
-    let mut messages = vec![format!(
-        "Renaming {} files for {}",
-        files.len(),
-        artist.metadata.name
-    )];
+    let mut messages = vec![if whole_artist {
+        format!("Renaming all files in artist: {}", artist.metadata.name)
+    } else {
+        format!("Renaming {} files for {}", files.len(), artist.metadata.name)
+    }];
     let mut events = Vec::new();
     let mut renamed: Vec<(TrackFile, String)> = Vec::new();
     for mut file in files {
@@ -201,6 +238,7 @@ pub fn rename_files(
             }
         }
         file.path = new_path;
+        super::filedate::change_file_date(db, &env.config, &file.path, file.album_id);
         let (f, prev, artist_id) = (file.clone(), previous.clone(), artist.id);
         let written = db.call_blocking(move |conn| {
             let tx = conn.transaction()?;
@@ -258,8 +296,9 @@ pub fn rename_files(
         });
     }
     messages.push(format!(
-        "{} selected track files renamed for {}",
+        "{} {}track files renamed for {}",
         renamed.len(),
+        if whole_artist { "" } else { "selected " },
         artist.metadata.name
     ));
     (events, messages)

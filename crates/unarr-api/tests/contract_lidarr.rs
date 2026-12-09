@@ -826,6 +826,45 @@ fn clients_mode(name: &str) -> Mode {
     }
 }
 
+/// How each answer of the held releases' recording is compared.
+fn pending_mode(name: &str) -> Mode {
+    match name {
+        // The replay's clock keeps whole seconds.
+        n if n.starts_with("push") => Mode::Exact(&["age", "ageHours", "ageMinutes"]),
+        n if n.ends_with("-missing") => Mode::Exact(&["description"]),
+        // The grabbed download's clocks are the mock client's.
+        "pending-queue-after" => Mode::Unordered(&[
+            "timeleft",
+            "added",
+            "lastSearchTime",
+            "downloadId",
+            "estimatedCompletionTime",
+        ]),
+        // How long is left is the replay's clock against the original's;
+        // when a held release will be grabbed is compared.
+        n if n.contains("queue") || n.contains("details") => {
+            Mode::Unordered(&["timeleft", "added", "lastSearchTime", "downloadId"])
+        }
+        n if n.contains("history") || n.contains("blocklist") => Mode::Exact(&[
+            "date",
+            "age",
+            "ageHours",
+            "ageMinutes",
+            "publishedDate",
+            "downloadId",
+        ]),
+        n if n.starts_with("downloadclient-create") => Mode::Exact(&[]),
+        _ => Mode::Exact(&[]),
+    }
+}
+
+/// Milestone 6d, second half: releases a delay profile holds, in the
+/// queue, grabbed and removed from it (`tests/fixtures/lidarr/golden-pending`).
+#[tokio::test]
+async fn lidarr_pending_goldens_match() {
+    replay_music_goldens("golden-pending", None).await;
+}
+
 /// Milestone 6d, second half: what the homelab's clients ask (Unpackerr,
 /// its import hook, check-downloads, Cleanuparr), `parse`, the history's
 /// "Mark as failed" and the track file editor, with the hub, replayed
@@ -1246,6 +1285,7 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
             "golden-settings" => settings_mode(&g.name),
             "golden-library" => library_mode(&g.name),
             "golden-clients" => clients_mode(&g.name),
+            "golden-pending" => pending_mode(&g.name),
             _ => import_mode(&g.name),
         };
         let (mut want, mut body) = (g.body.clone(), body);

@@ -784,7 +784,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if path == "/transmission/rpc":
                 return self.transmission(body)
             if path.startswith("/mock/"):
-                return self.control(path[len("/mock/"):], q)
+                return self.control(path[len("/mock/"):], q, body)
             if path == "/identity" or path.startswith("/library/"):
                 return self.plex(path, q, body)
             if path.startswith("/discord/"):
@@ -826,7 +826,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     # --- control
 
-    def control(self, rest: str, q: dict[str, str]) -> None:
+    def control(self, rest: str, q: dict[str, str], body: bytes = b"") -> None:
         if rest == "reset":
             STATE.reset()
             return self.json({"ok": True}, "mock/reset")
@@ -841,14 +841,22 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.json(sorted(STATE.lidarr.values(), key=lambda i: i["id"]), "mock/lidarr")
         if rest.startswith("app/"):
             # `GET /mock/app/<host>/<path>`: what a forwarded application
-            # holds, asked with the fixtures' API key.
+            # holds, asked with the fixtures' API key; another method is
+            # passed on with its JSON body (a command posted to the real
+            # Lidarr while Prowlarr records, milestone 6d).
             import http.client
             host, _, tail = rest[len("app/"):].partition("/")
             if host not in FORWARDS:
                 return self.json({"error": f"{host} is not forwarded"}, "mock/app", 404)
             addr, port = FORWARDS[host]
+            query = urllib.parse.urlparse(self.path).query
+            if query:
+                tail = f"{tail}?{query}"
             conn = http.client.HTTPConnection(addr, port, timeout=60)
-            conn.request("GET", "/" + tail, headers={"X-Api-Key": API_KEY, "Accept": "application/json"})
+            headers = {"X-Api-Key": API_KEY, "Accept": "application/json"}
+            if body:
+                headers["Content-Type"] = "application/json"
+            conn.request(self.command, "/" + tail, body=body or None, headers=headers)
             response = conn.getresponse()
             answer = json.loads(response.read() or b"null")
             conn.close()

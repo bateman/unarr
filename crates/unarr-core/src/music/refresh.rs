@@ -35,6 +35,9 @@ pub enum LibraryEvent {
     /// images the server gave the artist (the row may have lost them to
     /// the album credits' metadata since).
     ArtistRefreshed(i64, serde_json::Value),
+    /// `AlbumInfoRefreshedEvent`'s added albums: the artist and the
+    /// albums the refresh found new.
+    AlbumsAdded(i64, Vec<i64>),
 }
 
 /// What a refresh reads and where it reports.
@@ -1097,15 +1100,16 @@ pub async fn refresh_artist(
             // `localChildren.All`: up to date, added, updated, merged,
             // deleted; each refreshed when forced or due.
             let mut all: Vec<(i64, bool)> = Vec::new();
-            for id in new_albums {
-                all.push((id, true));
+            for id in &new_albums {
+                all.push((*id, true));
             }
             for a in kept.iter().chain(merged.iter()).chain(deleted.iter()) {
                 all.push((a.id, force_albums || album_should_refresh(a, now)));
             }
-            Ok((updated, all))
+            Ok((updated, (all, new_albums)))
         })
         .await?;
+    let (to_refresh, new_albums) = to_refresh;
     for (id, refresh) in to_refresh {
         if !refresh {
             continue;
@@ -1114,6 +1118,9 @@ pub async fn refresh_artist(
             Ok(changed) => updated |= changed,
             Err(e) => tracing::error!("Couldn't refresh info for Album {id}: {e:#}"),
         }
+    }
+    if !new_albums.is_empty() {
+        events.push(LibraryEvent::AlbumsAdded(artist_id, new_albums));
     }
     if updated {
         events.push(LibraryEvent::ArtistUpdated(artist_id));

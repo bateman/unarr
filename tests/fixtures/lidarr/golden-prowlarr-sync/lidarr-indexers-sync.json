@@ -796,7 +796,7 @@
       "tags": []
     }
   ],
-  "recordedAt": "2026-12-09T14:27:49Z",
+  "recordedAt": "2026-12-09T14:32:16Z",
   "request": {
     "method": "GET",
     "path": "/mock/app/lidarr.test/api/v1/indexer",

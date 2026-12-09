@@ -41,6 +41,17 @@ wait /api/v1/command/{id:sync-forced} 900
 mock exchanges-sync-forced GET /mock/exchanges
 mock - POST /mock/exchanges/clear
 
+# Lidarr's own searches through the indexers Prowlarr synced: an RSS sync
+# and an album search (Tonight: Franz Ferdinand) asked of the real Lidarr.
+# What Lidarr asks Prowlarr here is what Prowlarr's goldens replay as
+# Lidarr's requests (tests/fixtures/prowlarr/golden, `served-lidarr-*`).
+mock lidarr-rsssync POST /mock/app/lidarr.test/api/v1/command bodies/lidarr-rsssync.json
+sleep 30
+mock lidarr-album-search POST /mock/app/lidarr.test/api/v1/command bodies/lidarr-album-search.json
+sleep 30
+mock exchanges-lidarr-searches GET /mock/exchanges
+mock - POST /mock/exchanges/clear
+
 # The application's test.
 app-test-lidarr POST /api/v1/applications/test bodies/app-test-lidarr.json
 mock exchanges-test GET /mock/exchanges

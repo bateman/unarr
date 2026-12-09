@@ -623,7 +623,7 @@
       3
     ]
   },
-  "recordedAt": "2026-12-09T14:27:30Z",
+  "recordedAt": "2026-12-09T14:31:59Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/applications/3"

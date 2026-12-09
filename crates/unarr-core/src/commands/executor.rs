@@ -1461,6 +1461,7 @@ impl Runtime {
             | CommandBody::ManualImportTracks { .. }
             | CommandBody::RescanFolders { .. }
             | CommandBody::RenameTrackFiles { .. }
+            | CommandBody::RenameArtist { .. }
             | CommandBody::RetagFiles { .. }
             | CommandBody::RetagArtist { .. }
             | CommandBody::RefreshArtist { .. }
@@ -1688,13 +1689,30 @@ impl Runtime {
                 self.db
                     .call(move |conn| Ok(crate::music::housekeeping::run(conn, now)))
                     .await?;
+                let db = self.db.clone();
+                tokio::task::spawn_blocking(move || crate::music::housekeeping::compact(&db)).await?;
+                return Ok(());
+            }
+            CommandBody::RenameArtist { artist_ids } => {
+                let env = self.music_decision_env(side).await?;
+                let artist_ids = artist_ids.clone();
+                let (events, messages) = tokio::task::spawn_blocking(move || {
+                    crate::music::import::rename::rename_artists(&env, &artist_ids)
+                })
+                .await?;
+                for m in messages {
+                    progress(m);
+                }
+                self.emit_music_import_events(side, events).await;
                 return Ok(());
             }
             CommandBody::ClearBlocklist
             | CommandBody::ClearLog
             | CommandBody::DeleteLogFiles
             | CommandBody::DeleteUpdateLogFiles
-            | CommandBody::ResetApiKey => return self.run_shared(model, id, trigger).await,
+            | CommandBody::ResetApiKey
+            | CommandBody::ResetQualityDefinitions { .. }
+            | CommandBody::ApplicationUpdateCheck { .. } => return self.run_shared(model, id, trigger).await,
             _ => anyhow::bail!("{} is not a command of this application", model.name()),
         };
         if outcome.pending_changed {

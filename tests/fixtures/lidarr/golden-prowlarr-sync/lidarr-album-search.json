@@ -1,0 +1,38 @@
+{
+  "body": {
+    "body": {
+      "albumIds": [
+        470
+      ],
+      "isExclusive": false,
+      "isLongRunning": false,
+      "isTypeExclusive": false,
+      "name": "AlbumSearch",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Album Search",
+    "id": 522740,
+    "name": "AlbumSearch",
+    "priority": "normal",
+    "queued": "2026-12-09T14:32:47Z",
+    "result": "unknown",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-09T14:32:47Z",
+    "stateChangeTime": "2026-12-09T14:32:47Z",
+    "status": "started",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-09T14:32:47Z",
+  "request": {
+    "body": "bodies/lidarr-album-search.json",
+    "method": "POST",
+    "path": "/mock/app/lidarr.test/api/v1/command",
+    "target": "mock"
+  },
+  "status": 201
+}

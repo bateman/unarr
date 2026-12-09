@@ -103,6 +103,9 @@ type Job = Box<dyn FnOnce(&mut Connection) + Send + 'static>;
 #[derive(Clone)]
 pub struct Db {
     tx: mpsc::Sender<Job>,
+    /// The file, for the work done on a connection of its own (`VACUUM`
+    /// off the thread); none for an in-memory database.
+    path: Option<std::sync::Arc<std::path::PathBuf>>,
 }
 
 impl std::fmt::Debug for Db {
@@ -119,7 +122,28 @@ impl Db {
         conn.pragma_update(None, "journal_mode", "WAL")?;
         conn.pragma_update(None, "synchronous", "NORMAL")?;
         conn.busy_timeout(std::time::Duration::from_secs(5))?;
-        Self::start(conn, personality)
+        let mut db = Self::start(conn, personality)?;
+        db.path = Some(std::sync::Arc::new(path.to_path_buf()));
+        Ok(db)
+    }
+
+    /// `VACUUM` on a connection of its own, off the database thread, for
+    /// the housekeeping. In WAL mode the thread's reads go on meanwhile
+    /// (they read the last commit); its writes wait for the lock, as they
+    /// would have waited behind a `VACUUM` run on the thread. Measured on
+    /// a Lidarr library of 255,920 tracks (190 MB): 0.6 to 0.9 s on the
+    /// cloud session's machine, during which every API request queued
+    /// behind it; on a NAS some seconds. An in-memory database has no
+    /// second connection: it is compacted on the thread.
+    pub fn vacuum_aside(&self) -> anyhow::Result<()> {
+        let Some(path) = &self.path else {
+            return self.call_blocking(|conn| Ok(conn.execute_batch("VACUUM")?));
+        };
+        let conn = Connection::open(path.as_ref())?;
+        // A write of the thread's that holds the lock is waited for.
+        conn.busy_timeout(std::time::Duration::from_secs(60))?;
+        conn.execute_batch("VACUUM")?;
+        Ok(())
     }
 
     /// A private in-memory database with Sonarr's schema applied. For tests
@@ -161,7 +185,7 @@ impl Db {
                 }
             }
         })?;
-        Ok(Db { tx })
+        Ok(Db { tx, path: None })
     }
 
     /// Run `f` on the database thread and await its result.

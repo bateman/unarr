@@ -13,7 +13,7 @@
       "body": null,
       "method": "GET",
       "path": "/0/api?t=music&cat=3000,3010,3030,3040,3050,3060&extended=1&apikey=0123456789abcdef0123456789abcdef&offset=0&limit=100",
-      "response": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"1.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:newznab=\"http://www.newznab.com/DTD/2010/feeds/attributes/\">\n  <channel>\n    <atom:link rel=\"self\" type=\"application/rss+xml\" />\n    <title>Prowlarr</title>\n    <item>\n      <title>Test Release</title>\n      <description />\n      <guid>https://prowlarr.com</guid>\n      <prowlarrindexer id=\"0\" type=\"public\" />\n      <pubDate>Wed, 09 Dec 2026 14:27:50 +0000</pubDate>\n      <size />\n      <link>https://prowlarr.com</link>\n      <enclosure url=\"https://prowlarr.com\" type=\"application/x-nzb\" />\n      <newznab:attr name=\"genre\" value=\"\" />\n    </item>\n  </channel>\n</rss>",
+      "response": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"1.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:newznab=\"http://www.newznab.com/DTD/2010/feeds/attributes/\">\n  <channel>\n    <atom:link rel=\"self\" type=\"application/rss+xml\" />\n    <title>Prowlarr</title>\n    <item>\n      <title>Test Release</title>\n      <description />\n      <guid>https://prowlarr.com</guid>\n      <prowlarrindexer id=\"0\" type=\"public\" />\n      <pubDate>Wed, 09 Dec 2026 14:33:18 +0000</pubDate>\n      <size />\n      <link>https://prowlarr.com</link>\n      <enclosure url=\"https://prowlarr.com\" type=\"application/x-nzb\" />\n      <newznab:attr name=\"genre\" value=\"\" />\n    </item>\n  </channel>\n</rss>",
       "status": 200
     },
     {
@@ -78,7 +78,7 @@
       "status": 200
     }
   ],
-  "recordedAt": "2026-12-09T14:27:50Z",
+  "recordedAt": "2026-12-09T14:33:18Z",
   "request": {
     "method": "GET",
     "path": "/mock/exchanges",

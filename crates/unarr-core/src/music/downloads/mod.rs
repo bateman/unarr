@@ -362,7 +362,11 @@ impl MusicDownloads {
         }
         let mut failed = None;
         if options.blocklist {
-            failed = failed::mark_as_failed(self, tracked, options.skip_redownload, now).await?;
+            // `DownloadItem.Removed`: what the client already dropped is
+            // not removed again by the failure's handler.
+            let mut tracked = tracked.clone();
+            tracked.item.removed |= options.remove_from_client;
+            failed = failed::mark_as_failed(self, &tracked, options.skip_redownload, now).await?;
         }
         if !options.remove_from_client && !options.blocklist && !options.change_category {
             failed::ignore_download(self, tracked, now).await?;

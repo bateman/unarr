@@ -1790,7 +1790,7 @@
       "tags": []
     }
   ],
-  "recordedAt": "2026-12-09T14:27:30Z",
+  "recordedAt": "2026-12-09T14:31:59Z",
   "request": {
     "method": "GET",
     "path": "/mock/app/lidarr.test/api/v1/indexer",

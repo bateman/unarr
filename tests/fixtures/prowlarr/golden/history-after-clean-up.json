@@ -6,109 +6,109 @@
       {
         "data": {
           "cached": "0",
-          "categories": "5000,5050,5040,5045",
-          "elapsedTime": "1044",
-          "host": "sonarr",
+          "categories": "2000,2020,2040,2060,2030,2045",
+          "elapsedTime": "285",
+          "host": "radarr",
           "limit": "100",
           "offset": "0",
           "query": "",
           "queryResults": "50",
-          "queryType": "tvsearch",
-          "source": "Sonarr",
+          "queryType": "movie",
+          "source": "Radarr",
           "url": "https://apibay.org/precompiled/data_top100_recent.json"
         },
-        "date": "2026-11-02T19:23:34Z",
+        "date": "2026-11-09T15:17:11Z",
         "eventType": "indexerRss",
-        "id": 358728,
+        "id": 361494,
         "indexerId": 11,
         "successful": true
       },
       {
         "data": {
           "cached": "0",
-          "categories": "5000,5050,5070",
-          "elapsedTime": "1094",
-          "host": "sonarr",
-          "limit": "100",
-          "offset": "0",
-          "query": "",
-          "queryResults": "60",
-          "queryType": "tvsearch",
-          "source": "Sonarr",
-          "url": "https://www.torrentdownload.info/"
-        },
-        "date": "2026-11-02T19:23:34Z",
-        "eventType": "indexerRss",
-        "id": 358729,
-        "indexerId": 9,
-        "successful": true
-      },
-      {
-        "data": {
-          "cached": "0",
-          "categories": "5000",
-          "elapsedTime": "428",
-          "host": "sonarr",
+          "categories": "2000",
+          "elapsedTime": "276",
+          "host": "radarr",
           "limit": "100",
           "offset": "0",
           "query": "",
           "queryResults": "50",
-          "queryType": "tvsearch",
-          "source": "Sonarr",
-          "url": "https://kickasst.net/new/"
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://kickasstorrents.id/new/"
         },
-        "date": "2026-11-02T19:23:34Z",
+        "date": "2026-11-09T15:17:11Z",
         "eventType": "indexerRss",
-        "id": 358730,
+        "id": 361495,
         "indexerId": 17,
         "successful": true
       },
       {
         "data": {
           "cached": "0",
-          "categories": "5000,5040,5030,5045,5020,5050,5070",
-          "elapsedTime": "513",
-          "host": "sonarr",
+          "categories": "2000",
+          "elapsedTime": "323",
+          "host": "radarr",
           "limit": "100",
           "offset": "0",
           "query": "",
-          "queryResults": "70",
-          "queryType": "tvsearch",
-          "source": "Sonarr",
-          "url": "https://api.knaben.org/v1"
+          "queryResults": "64",
+          "queryType": "movie",
+          "source": "Radarr",
+          "url": "https://www.torrentdownload.info/"
         },
-        "date": "2026-11-02T19:23:35Z",
+        "date": "2026-11-09T15:17:11Z",
         "eventType": "indexerRss",
-        "id": 358731,
-        "indexerId": 13,
+        "id": 361496,
+        "indexerId": 9,
         "successful": true
       },
       {
         "data": {
           "cached": "0",
-          "categories": "5000,5020,5030,5040,5045,5050,5070",
-          "elapsedTime": "1138",
-          "host": "sonarr",
+          "categories": "2000,2060,2050,2080,2010,2040,2020,2030,2045",
+          "elapsedTime": "345",
+          "host": "radarr",
           "limit": "100",
           "offset": "0",
           "query": "",
           "queryResults": "100",
           "queryType": "search",
-          "source": "Sonarr",
-          "url": "https://api.nzbgeek.info/api"
+          "source": "Radarr",
+          "url": "https://api.nzbplanet.net/api"
         },
-        "date": "2026-11-02T19:23:35Z",
+        "date": "2026-11-09T15:17:11Z",
         "eventType": "indexerRss",
-        "id": 358732,
-        "indexerId": 1,
+        "id": 361500,
+        "indexerId": 3,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000,2060,2050,2010,2040,2020,2030,2045",
+          "elapsedTime": "324",
+          "host": "radarr",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "100",
+          "queryType": "search",
+          "source": "Radarr",
+          "url": "https://api.althub.co.za/api"
+        },
+        "date": "2026-11-09T15:17:11Z",
+        "eventType": "indexerRss",
+        "id": 361497,
+        "indexerId": 24,
         "successful": true
       }
     ],
     "sortDirection": "ascending",
     "sortKey": "date",
-    "totalRecords": 18657
+    "totalRecords": 15929
   },
-  "recordedAt": "2026-12-02T19:23:33Z",
+  "recordedAt": "2026-12-09T14:35:28Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/history?page=1&pageSize=5&sortKey=date&sortDirection=ascending"

@@ -11,9 +11,9 @@
           "source": "Other",
           "url": "magnet:?xt=urn:btih:3B1F8A6E2C9D4F7A1B5E8C0D2F4A6B8C9E1D3F5A&dn=Nightmare+Alley+2021+1080p+BluRay+x264"
         },
-        "date": "2026-12-02T23:15:17Z",
+        "date": "2026-12-09T14:36:12Z",
         "eventType": "releaseGrabbed",
-        "id": 379831,
+        "id": 379833,
         "indexerId": 11,
         "successful": true
       },
@@ -26,9 +26,9 @@
           "source": "Other",
           "url": "https://itorrents.net/torrent/0A2B4C6D8E0F1A3B5C7D9E1F3A5B7C9D1E3F5A7B.torrent"
         },
-        "date": "2026-12-02T23:15:17Z",
+        "date": "2026-12-09T14:36:12Z",
         "eventType": "releaseGrabbed",
-        "id": 379830,
+        "id": 379832,
         "indexerId": 13,
         "successful": true
       },
@@ -41,9 +41,9 @@
           "source": "Other",
           "url": "https://itorrents.net/torrent/3B1F8A6E2C9D4F7A1B5E8C0D2F4A6B8C9E1D3F5A.torrent"
         },
-        "date": "2026-12-02T23:15:15Z",
+        "date": "2026-12-09T14:36:10Z",
         "eventType": "releaseGrabbed",
-        "id": 379829,
+        "id": 379831,
         "indexerId": 20,
         "successful": true
       },
@@ -55,9 +55,9 @@
           "source": "Other",
           "url": "https://www.torrentdownload.info/3B1F8A6E2C9D4F7A1B5E8C0D2F4A6B8C9E1D3F5A/Nightmare-Alley-2021-1080p-BluRay-x264"
         },
-        "date": "2026-12-02T23:15:15Z",
+        "date": "2026-12-09T14:36:10Z",
         "eventType": "releaseGrabbed",
-        "id": 379828,
+        "id": 379830,
         "indexerId": 9,
         "successful": true
       },
@@ -69,9 +69,9 @@
           "source": "Other",
           "url": "https://www.limetorrents.fun/Nightmare-Alley-2021-1080p-BluRay-x264-torrent-17112233.html"
         },
-        "date": "2026-12-02T23:15:15Z",
+        "date": "2026-12-09T14:36:10Z",
         "eventType": "releaseGrabbed",
-        "id": 379827,
+        "id": 379829,
         "indexerId": 22,
         "successful": true
       },
@@ -79,7 +79,7 @@
         "data": {
           "cached": "0",
           "categories": "2000",
-          "elapsedTime": "4",
+          "elapsedTime": "3",
           "host": "localhost",
           "limit": "100",
           "offset": "0",
@@ -89,30 +89,10 @@
           "source": "Prowlarr",
           "url": "https://apibay.org/q.php?q=nightmare.alley&cat=200%2C201%2C202%2C204%2C207%2C209%2C210%2C211%2C299"
         },
-        "date": "2026-12-02T23:15:15Z",
+        "date": "2026-12-09T14:36:10Z",
         "eventType": "indexerQuery",
-        "id": 379826,
+        "id": 379828,
         "indexerId": 11,
-        "successful": true
-      },
-      {
-        "data": {
-          "cached": "0",
-          "categories": "2000",
-          "elapsedTime": "2",
-          "host": "localhost",
-          "limit": "100",
-          "offset": "0",
-          "query": "Nightmare Alley",
-          "queryResults": "3",
-          "queryType": "movie",
-          "source": "Prowlarr",
-          "url": "https://ilcorsaroblu.org/index.php?page=torrents&search=Nightmare+Alley&category=46%3B11%3B13%3B14%3B15%3B17%3B21%3B25%3B28%3B36%3B38%3B39%3B&options=0&active=0&order=3&by=2"
-        },
-        "date": "2026-12-02T23:15:13Z",
-        "eventType": "indexerQuery",
-        "id": 379825,
-        "indexerId": 20,
         "successful": true
       },
       {
@@ -129,17 +109,37 @@
           "source": "Prowlarr",
           "url": "https://api.knaben.org/v1"
         },
-        "date": "2026-12-02T23:15:13Z",
+        "date": "2026-12-09T14:36:10Z",
         "eventType": "indexerQuery",
-        "id": 379824,
+        "id": 379827,
         "indexerId": 13,
         "successful": true
       },
       {
         "data": {
           "cached": "0",
-          "categories": "",
+          "categories": "2000",
           "elapsedTime": "4",
+          "host": "localhost",
+          "limit": "100",
+          "offset": "0",
+          "query": "Nightmare Alley",
+          "queryResults": "3",
+          "queryType": "movie",
+          "source": "Prowlarr",
+          "url": "https://ilcorsaroblu.org/index.php?page=torrents&search=Nightmare+Alley&category=46%3B11%3B13%3B14%3B15%3B17%3B21%3B25%3B28%3B36%3B38%3B39%3B&options=0&active=0&order=3&by=2"
+        },
+        "date": "2026-12-09T14:36:10Z",
+        "eventType": "indexerQuery",
+        "id": 379826,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "",
+          "elapsedTime": "5",
           "host": "localhost",
           "limit": "100",
           "offset": "0",
@@ -149,9 +149,9 @@
           "source": "Prowlarr",
           "url": "https://apibay.org/q.php?q=nightmare.alley&cat="
         },
-        "date": "2026-12-02T23:15:13Z",
+        "date": "2026-12-09T14:36:08Z",
         "eventType": "indexerQuery",
-        "id": 379823,
+        "id": 379825,
         "indexerId": 11,
         "successful": true
       },
@@ -159,7 +159,47 @@
         "data": {
           "cached": "0",
           "categories": "",
-          "elapsedTime": "7",
+          "elapsedTime": "0",
+          "host": "localhost",
+          "limit": "100",
+          "offset": "0",
+          "query": "Nightmare Alley",
+          "queryResults": "2",
+          "queryType": "search",
+          "source": "Prowlarr",
+          "url": "https://api.knaben.org/v1"
+        },
+        "date": "2026-12-09T14:36:08Z",
+        "eventType": "indexerQuery",
+        "id": 379824,
+        "indexerId": 13,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "",
+          "elapsedTime": "5",
+          "host": "localhost",
+          "limit": "100",
+          "offset": "0",
+          "query": "Nightmare Alley",
+          "queryResults": "3",
+          "queryType": "search",
+          "source": "Prowlarr",
+          "url": "https://ilcorsaroblu.org/index.php?page=torrents&search=Nightmare+Alley&category=0&options=0&active=0&order=3&by=2"
+        },
+        "date": "2026-12-09T14:36:08Z",
+        "eventType": "indexerQuery",
+        "id": 379823,
+        "indexerId": 20,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "",
+          "elapsedTime": "3",
           "host": "localhost",
           "limit": "100",
           "offset": "0",
@@ -169,9 +209,9 @@
           "source": "Prowlarr",
           "url": "https://eztvx.to/search/Nightmare-Alley"
         },
-        "date": "2026-12-02T23:15:11Z",
+        "date": "2026-12-09T14:36:08Z",
         "eventType": "indexerQuery",
-        "id": 379820,
+        "id": 379822,
         "indexerId": 21,
         "successful": true
       },
@@ -179,7 +219,7 @@
         "data": {
           "cached": "0",
           "categories": "",
-          "elapsedTime": "4",
+          "elapsedTime": "5",
           "host": "localhost",
           "limit": "100",
           "offset": "0",
@@ -189,7 +229,7 @@
           "source": "Prowlarr",
           "url": "https://www.limetorrents.fun/search/all/Nightmare%20Alley/date/1/"
         },
-        "date": "2026-12-02T23:15:11Z",
+        "date": "2026-12-09T14:36:08Z",
         "eventType": "indexerQuery",
         "id": 379821,
         "indexerId": 22,
@@ -207,31 +247,11 @@
           "queryResults": "3",
           "queryType": "search",
           "source": "Prowlarr",
-          "url": "https://ilcorsaroblu.org/index.php?page=torrents&search=Nightmare+Alley&category=0&options=0&active=0&order=3&by=2"
-        },
-        "date": "2026-12-02T23:15:11Z",
-        "eventType": "indexerQuery",
-        "id": 379819,
-        "indexerId": 20,
-        "successful": true
-      },
-      {
-        "data": {
-          "cached": "0",
-          "categories": "",
-          "elapsedTime": "5",
-          "host": "localhost",
-          "limit": "100",
-          "offset": "0",
-          "query": "Nightmare Alley",
-          "queryResults": "3",
-          "queryType": "search",
-          "source": "Prowlarr",
           "url": "https://kkickass.com/usearch/Nightmare%20Alley/?field=time_add&sorder=desc"
         },
-        "date": "2026-12-02T23:15:11Z",
+        "date": "2026-12-09T14:36:06Z",
         "eventType": "indexerQuery",
-        "id": 379822,
+        "id": 379820,
         "indexerId": 17,
         "successful": true
       },
@@ -249,9 +269,9 @@
           "source": "Prowlarr",
           "url": "https://uindex.org/search.php?search=Nightmare+Alley&c=0"
         },
-        "date": "2026-12-02T23:15:11Z",
+        "date": "2026-12-09T14:36:06Z",
         "eventType": "indexerQuery",
-        "id": 379818,
+        "id": 379819,
         "indexerId": 18,
         "successful": true
       },
@@ -259,27 +279,7 @@
         "data": {
           "cached": "0",
           "categories": "",
-          "elapsedTime": "1",
-          "host": "localhost",
-          "limit": "100",
-          "offset": "0",
-          "query": "Nightmare Alley",
-          "queryResults": "2",
-          "queryType": "search",
-          "source": "Prowlarr",
-          "url": "https://api.knaben.org/v1"
-        },
-        "date": "2026-12-02T23:15:11Z",
-        "eventType": "indexerQuery",
-        "id": 379817,
-        "indexerId": 13,
-        "successful": true
-      },
-      {
-        "data": {
-          "cached": "0",
-          "categories": "",
-          "elapsedTime": "3",
+          "elapsedTime": "2",
           "host": "localhost",
           "limit": "100",
           "offset": "0",
@@ -289,9 +289,9 @@
           "source": "Prowlarr",
           "url": "https://www.torrentdownload.info/searchd?q=Nightmare%20Alley"
         },
-        "date": "2026-12-02T23:15:11Z",
+        "date": "2026-12-09T14:36:06Z",
         "eventType": "indexerQuery",
-        "id": 379816,
+        "id": 379818,
         "indexerId": 9,
         "successful": true
       },
@@ -299,7 +299,7 @@
         "data": {
           "cached": "0",
           "categories": "",
-          "elapsedTime": "4",
+          "elapsedTime": "3",
           "host": "localhost",
           "query": "nomatch",
           "queryResults": "0",
@@ -307,9 +307,9 @@
           "source": "Other",
           "url": "https://apibay.org/q.php?q=nomatch&cat="
         },
-        "date": "2026-12-02T23:15:11Z",
+        "date": "2026-12-09T14:36:06Z",
         "eventType": "indexerQuery",
-        "id": 379815,
+        "id": 379817,
         "indexerId": 11,
         "successful": true
       },
@@ -329,30 +329,30 @@
           "source": "Other",
           "url": "https://api.knaben.org/v1"
         },
-        "date": "2026-12-02T23:15:09Z",
+        "date": "2026-12-09T14:36:06Z",
         "eventType": "indexerQuery",
-        "id": 379814,
+        "id": 379816,
         "indexerId": 13,
         "successful": true
       },
       {
         "data": {
           "cached": "0",
-          "categories": "3000",
-          "elapsedTime": "6",
+          "categories": "3000,3010",
+          "elapsedTime": "3",
           "host": "localhost",
           "limit": "100",
           "offset": "0",
-          "query": "Daft Punk",
-          "queryResults": "2",
+          "query": "",
+          "queryResults": "3",
           "queryType": "music",
           "source": "Other",
-          "url": "https://apibay.org/q.php?q=daft.punk&cat=100%2C101%2C102%2C103%2C104%2C199%2C203"
+          "url": "https://ilcorsaroblu.org/index.php?page=torrents&category=48%3B49%3B2%3B&options=0&active=0&order=3&by=2"
         },
-        "date": "2026-12-02T23:15:09Z",
-        "eventType": "indexerQuery",
-        "id": 379813,
-        "indexerId": 11,
+        "date": "2026-12-09T14:36:06Z",
+        "eventType": "indexerRss",
+        "id": 379815,
+        "indexerId": 20,
         "successful": true
       },
       {
@@ -371,9 +371,9 @@
           "source": "Other",
           "url": "https://eztvx.to/search/The-Pitt-S01E02"
         },
-        "date": "2026-12-02T23:15:09Z",
+        "date": "2026-12-09T14:36:06Z",
         "eventType": "indexerQuery",
-        "id": 379812,
+        "id": 379814,
         "indexerId": 21,
         "successful": true
       },
@@ -381,7 +381,7 @@
         "data": {
           "cached": "0",
           "categories": "2000",
-          "elapsedTime": "6",
+          "elapsedTime": "4",
           "host": "localhost",
           "limit": "100",
           "offset": "0",
@@ -391,9 +391,9 @@
           "source": "Other",
           "url": "https://www.limetorrents.fun/search/all/Nightmare%20Alley/date/1/"
         },
-        "date": "2026-12-02T23:15:09Z",
+        "date": "2026-12-09T14:36:06Z",
         "eventType": "indexerQuery",
-        "id": 379811,
+        "id": 379813,
         "indexerId": 22,
         "successful": true
       },
@@ -401,6 +401,26 @@
         "data": {
           "cached": "0",
           "categories": "2000,8000",
+          "elapsedTime": "5",
+          "host": "localhost",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "4",
+          "queryType": "movie",
+          "source": "Other",
+          "url": "https://www.limetorrents.fun/latest100"
+        },
+        "date": "2026-12-09T14:36:04Z",
+        "eventType": "indexerRss",
+        "id": 379812,
+        "indexerId": 22,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "2000",
           "elapsedTime": "2",
           "host": "localhost",
           "limit": "100",
@@ -411,29 +431,9 @@
           "source": "Other",
           "url": "https://www.limetorrents.fun/latest100"
         },
-        "date": "2026-12-02T23:15:07Z",
+        "date": "2026-12-09T14:36:02Z",
         "eventType": "indexerRss",
-        "id": 379810,
-        "indexerId": 22,
-        "successful": true
-      },
-      {
-        "data": {
-          "cached": "0",
-          "categories": "2000",
-          "elapsedTime": "3",
-          "host": "localhost",
-          "limit": "100",
-          "offset": "0",
-          "query": "",
-          "queryResults": "4",
-          "queryType": "movie",
-          "source": "Other",
-          "url": "https://www.limetorrents.fun/latest100"
-        },
-        "date": "2026-12-02T23:15:05Z",
-        "eventType": "indexerRss",
-        "id": 379809,
+        "id": 379811,
         "indexerId": 22,
         "successful": true
       },
@@ -441,7 +441,7 @@
         "data": {
           "cached": "0",
           "categories": "",
-          "elapsedTime": "4",
+          "elapsedTime": "5",
           "host": "localhost",
           "query": "Nightmare Alley",
           "queryResults": "1",
@@ -449,9 +449,9 @@
           "source": "Other",
           "url": "https://eztvx.to/search/Nightmare-Alley"
         },
-        "date": "2026-12-02T23:15:05Z",
+        "date": "2026-12-09T14:36:02Z",
         "eventType": "indexerQuery",
-        "id": 379808,
+        "id": 379810,
         "indexerId": 21,
         "successful": true
       },
@@ -459,7 +459,7 @@
         "data": {
           "cached": "0",
           "categories": "",
-          "elapsedTime": "4",
+          "elapsedTime": "3",
           "host": "localhost",
           "query": "",
           "queryResults": "2",
@@ -467,9 +467,9 @@
           "source": "Other",
           "url": "https://eztvx.to/home"
         },
-        "date": "2026-12-02T23:15:03Z",
+        "date": "2026-12-09T14:36:00Z",
         "eventType": "indexerRss",
-        "id": 379807,
+        "id": 379809,
         "indexerId": 21,
         "successful": true
       },
@@ -485,9 +485,9 @@
           "source": "Other",
           "url": "https://ilcorsaroblu.org/index.php?page=torrents&search=Nightmare+Alley&category=0&options=0&active=0&order=3&by=2"
         },
-        "date": "2026-12-02T23:15:01Z",
+        "date": "2026-12-09T14:35:58Z",
         "eventType": "indexerQuery",
-        "id": 379806,
+        "id": 379808,
         "indexerId": 20,
         "successful": true
       },
@@ -503,28 +503,10 @@
           "source": "Other",
           "url": "https://ilcorsaroblu.org/index.php?page=torrents&category=0&options=0&active=0&order=3&by=2"
         },
-        "date": "2026-12-02T23:14:59Z",
+        "date": "2026-12-09T14:35:56Z",
         "eventType": "indexerRss",
-        "id": 379805,
+        "id": 379807,
         "indexerId": 20,
-        "successful": true
-      },
-      {
-        "data": {
-          "cached": "0",
-          "categories": "",
-          "elapsedTime": "3",
-          "host": "localhost",
-          "query": "Nightmare Alley",
-          "queryResults": "3",
-          "queryType": "search",
-          "source": "Other",
-          "url": "https://uindex.org/search.php?search=Nightmare+Alley&c=0"
-        },
-        "date": "2026-12-02T23:14:47Z",
-        "eventType": "indexerQuery",
-        "id": 379804,
-        "indexerId": 18,
         "successful": true
       },
       {
@@ -533,15 +515,33 @@
           "categories": "",
           "elapsedTime": "4",
           "host": "localhost",
+          "query": "Nightmare Alley",
+          "queryResults": "3",
+          "queryType": "search",
+          "source": "Other",
+          "url": "https://uindex.org/search.php?search=Nightmare+Alley&c=0"
+        },
+        "date": "2026-12-09T14:35:44Z",
+        "eventType": "indexerQuery",
+        "id": 379806,
+        "indexerId": 18,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "",
+          "elapsedTime": "3",
+          "host": "localhost",
           "query": "",
           "queryResults": "3",
           "queryType": "search",
           "source": "Other",
           "url": "https://uindex.org/search.php?search=&c=0"
         },
-        "date": "2026-12-02T23:14:45Z",
+        "date": "2026-12-09T14:35:42Z",
         "eventType": "indexerRss",
-        "id": 379803,
+        "id": 379805,
         "indexerId": 18,
         "successful": true
       },
@@ -557,9 +557,9 @@
           "source": "Other",
           "url": "https://kkickass.com/usearch/Nightmare%20Alley/?field=time_add&sorder=desc"
         },
-        "date": "2026-12-02T23:14:43Z",
+        "date": "2026-12-09T14:35:40Z",
         "eventType": "indexerQuery",
-        "id": 379802,
+        "id": 379804,
         "indexerId": 17,
         "successful": true
       },
@@ -567,7 +567,7 @@
         "data": {
           "cached": "0",
           "categories": "",
-          "elapsedTime": "4",
+          "elapsedTime": "3",
           "host": "localhost",
           "query": "",
           "queryResults": "3",
@@ -575,9 +575,9 @@
           "source": "Other",
           "url": "https://kkickass.com/new/?field=time_add&sorder=desc"
         },
-        "date": "2026-12-02T23:14:41Z",
+        "date": "2026-12-09T14:35:38Z",
         "eventType": "indexerRss",
-        "id": 379801,
+        "id": 379803,
         "indexerId": 17,
         "successful": true
       },
@@ -593,9 +593,9 @@
           "source": "Other",
           "url": "https://api.knaben.org/v1"
         },
-        "date": "2026-12-02T23:14:41Z",
+        "date": "2026-12-09T14:35:38Z",
         "eventType": "indexerQuery",
-        "id": 379800,
+        "id": 379802,
         "indexerId": 13,
         "successful": true
       },
@@ -603,7 +603,7 @@
         "data": {
           "cached": "0",
           "categories": "",
-          "elapsedTime": "3",
+          "elapsedTime": "4",
           "host": "localhost",
           "query": "",
           "queryResults": "2",
@@ -611,9 +611,9 @@
           "source": "Other",
           "url": "https://api.knaben.org/v1"
         },
-        "date": "2026-12-02T23:14:39Z",
+        "date": "2026-12-09T14:35:36Z",
         "eventType": "indexerRss",
-        "id": 379799,
+        "id": 379801,
         "indexerId": 13,
         "successful": true
       },
@@ -621,7 +621,7 @@
         "data": {
           "cached": "0",
           "categories": "",
-          "elapsedTime": "5",
+          "elapsedTime": "8",
           "host": "localhost",
           "query": "Nightmare Alley",
           "queryResults": "2",
@@ -629,9 +629,9 @@
           "source": "Other",
           "url": "https://apibay.org/q.php?q=nightmare.alley&cat="
         },
-        "date": "2026-12-02T23:14:39Z",
+        "date": "2026-12-09T14:35:36Z",
         "eventType": "indexerQuery",
-        "id": 379798,
+        "id": 379800,
         "indexerId": 11,
         "successful": true
       },
@@ -647,9 +647,9 @@
           "source": "Other",
           "url": "https://apibay.org/precompiled/data_top100_recent.json"
         },
-        "date": "2026-12-02T23:14:37Z",
+        "date": "2026-12-09T14:35:34Z",
         "eventType": "indexerRss",
-        "id": 379797,
+        "id": 379799,
         "indexerId": 11,
         "successful": true
       },
@@ -665,9 +665,9 @@
           "source": "Other",
           "url": "https://www.torrentdownload.info/searchd?q=Nightmare%20Alley"
         },
-        "date": "2026-12-02T23:14:37Z",
+        "date": "2026-12-09T14:35:34Z",
         "eventType": "indexerQuery",
-        "id": 379796,
+        "id": 379798,
         "indexerId": 9,
         "successful": true
       },
@@ -675,7 +675,7 @@
         "data": {
           "cached": "0",
           "categories": "",
-          "elapsedTime": "4",
+          "elapsedTime": "3",
           "host": "localhost",
           "query": "",
           "queryResults": "3",
@@ -683,9 +683,9 @@
           "source": "Other",
           "url": "https://www.torrentdownload.info/"
         },
-        "date": "2026-12-02T23:14:35Z",
+        "date": "2026-12-09T14:35:32Z",
         "eventType": "indexerRss",
-        "id": 379795,
+        "id": 379797,
         "indexerId": 9,
         "successful": true
       },
@@ -701,9 +701,9 @@
           "source": "Other",
           "url": "https://www.limetorrents.fun/search/all/Nightmare%20Alley/date/1/"
         },
-        "date": "2026-12-02T23:14:33Z",
+        "date": "2026-12-09T14:35:30Z",
         "eventType": "indexerQuery",
-        "id": 379794,
+        "id": 379796,
         "indexerId": 22,
         "successful": true
       },
@@ -711,7 +711,7 @@
         "data": {
           "cached": "0",
           "categories": "",
-          "elapsedTime": "6",
+          "elapsedTime": "4",
           "host": "localhost",
           "query": "",
           "queryResults": "4",
@@ -719,9 +719,9 @@
           "source": "Other",
           "url": "https://www.limetorrents.fun/latest100"
         },
-        "date": "2026-12-02T23:14:31Z",
+        "date": "2026-12-09T14:35:28Z",
         "eventType": "indexerRss",
-        "id": 379793,
+        "id": 379795,
         "indexerId": 22,
         "successful": true
       },
@@ -737,9 +737,9 @@
           "source": "Other",
           "url": "http://127.0.0.1:18989/torznab/download/b2a4d3e5f6c7b8d9e0f1a2b3c4d5e6f7.torrent"
         },
-        "date": "2026-12-02T23:14:11Z",
+        "date": "2026-12-09T14:35:07Z",
         "eventType": "releaseGrabbed",
-        "id": 379792,
+        "id": 379794,
         "indexerId": 23,
         "successful": true
       },
@@ -755,9 +755,9 @@
           "source": "Other",
           "url": "http://127.0.0.1:18989/torznab/download/a1f3c2d4e5b6a7c8d9e0f1a2b3c4d5e6.torrent"
         },
-        "date": "2026-12-02T23:14:09Z",
+        "date": "2026-12-09T14:35:05Z",
         "eventType": "releaseGrabbed",
-        "id": 379791,
+        "id": 379793,
         "indexerId": 23,
         "successful": true
       },
@@ -773,9 +773,9 @@
           "source": "Other",
           "url": "http://127.0.0.1:18989/newznab/download/a1f3c2d4e5b6a7c8d9e0f1a2b3c4d5e6.nzb"
         },
-        "date": "2026-12-02T23:14:09Z",
+        "date": "2026-12-09T14:35:05Z",
         "eventType": "releaseGrabbed",
-        "id": 379790,
+        "id": 379792,
         "indexerId": 1,
         "successful": true
       },
@@ -783,7 +783,7 @@
         "data": {
           "cached": "0",
           "categories": "5000",
-          "elapsedTime": "1",
+          "elapsedTime": "2",
           "host": "localhost",
           "query": "The Pitt",
           "queryResults": "0",
@@ -791,9 +791,9 @@
           "source": "Prowlarr",
           "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=fb936f49bdfe436178175b9080ce2be2&q=The+Pitt"
         },
-        "date": "2026-12-02T23:14:09Z",
+        "date": "2026-12-09T14:35:05Z",
         "eventType": "indexerQuery",
-        "id": 379789,
+        "id": 379791,
         "indexerId": 1,
         "successful": true
       },
@@ -801,7 +801,7 @@
         "data": {
           "cached": "0",
           "categories": "5000",
-          "elapsedTime": "1",
+          "elapsedTime": "0",
           "host": "localhost",
           "query": "The Pitt",
           "queryResults": "0",
@@ -809,9 +809,9 @@
           "source": "Prowlarr",
           "url": "https://treasure-maps.com/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=5a1d3b331bc2c5376978b529f3e9d915&q=The+Pitt"
         },
-        "date": "2026-12-02T23:14:07Z",
+        "date": "2026-12-09T14:35:03Z",
         "eventType": "indexerQuery",
-        "id": 379787,
+        "id": 379790,
         "indexerId": 33,
         "successful": true
       },
@@ -827,9 +827,9 @@
           "source": "Prowlarr",
           "url": "https://drunkenslug.com/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=6a66a10d2390c9f3be1c56312a1563bc&q=The+Pitt"
         },
-        "date": "2026-12-02T23:14:07Z",
+        "date": "2026-12-09T14:35:03Z",
         "eventType": "indexerQuery",
-        "id": 379786,
+        "id": 379789,
         "indexerId": 30,
         "successful": true
       },
@@ -837,7 +837,7 @@
         "data": {
           "cached": "0",
           "categories": "5000",
-          "elapsedTime": "1",
+          "elapsedTime": "0",
           "host": "localhost",
           "query": "The Pitt",
           "queryResults": "0",
@@ -845,9 +845,9 @@
           "source": "Prowlarr",
           "url": "https://www.nzbnoob.com/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=176b74ffe851c1538f98f259d1aab0d4&q=The+Pitt"
         },
-        "date": "2026-12-02T23:14:07Z",
+        "date": "2026-12-09T14:35:03Z",
         "eventType": "indexerQuery",
-        "id": 379785,
+        "id": 379788,
         "indexerId": 29,
         "successful": true
       },
@@ -863,9 +863,9 @@
           "source": "Prowlarr",
           "url": "https://www.usenet-crawler.com/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=fa2395cd0447c47e2cac4aca5db7204f&q=The+Pitt"
         },
-        "date": "2026-12-02T23:14:07Z",
+        "date": "2026-12-09T14:35:03Z",
         "eventType": "indexerQuery",
-        "id": 379788,
+        "id": 379787,
         "indexerId": 28,
         "successful": true
       },
@@ -873,7 +873,7 @@
         "data": {
           "cached": "0",
           "categories": "5000",
-          "elapsedTime": "0",
+          "elapsedTime": "1",
           "host": "localhost",
           "query": "The Pitt",
           "queryResults": "0",
@@ -881,9 +881,9 @@
           "source": "Prowlarr",
           "url": "https://www.miatrix.com/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=fcba36bb0668236782bb03e6966f9bf7&q=The+Pitt"
         },
-        "date": "2026-12-02T23:14:07Z",
+        "date": "2026-12-09T14:35:03Z",
         "eventType": "indexerQuery",
-        "id": 379783,
+        "id": 379785,
         "indexerId": 25,
         "successful": true
       },
@@ -899,9 +899,9 @@
           "source": "Prowlarr",
           "url": "https://api.althub.co.za/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=1b92f63f128ae818cffa653c77873357&q=The+Pitt"
         },
-        "date": "2026-12-02T23:14:07Z",
+        "date": "2026-12-09T14:35:03Z",
         "eventType": "indexerQuery",
-        "id": 379782,
+        "id": 379784,
         "indexerId": 24,
         "successful": true
       },
@@ -909,7 +909,7 @@
         "data": {
           "cached": "0",
           "categories": "5000",
-          "elapsedTime": "1",
+          "elapsedTime": "0",
           "host": "localhost",
           "query": "The Pitt",
           "queryResults": "0",
@@ -917,9 +917,9 @@
           "source": "Prowlarr",
           "url": "https://api.nzbplanet.net/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=591da274d9cef0723a8ad310e1c4f962&q=The+Pitt"
         },
-        "date": "2026-12-02T23:14:07Z",
+        "date": "2026-12-09T14:35:03Z",
         "eventType": "indexerQuery",
-        "id": 379781,
+        "id": 379783,
         "indexerId": 3,
         "successful": true
       },
@@ -935,9 +935,9 @@
           "source": "Prowlarr",
           "url": "https://nzbfinder.ws/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=80dc800c27d6882a23376ffff25d38a5&q=The+Pitt"
         },
-        "date": "2026-12-02T23:14:07Z",
+        "date": "2026-12-09T14:35:03Z",
         "eventType": "indexerQuery",
-        "id": 379780,
+        "id": 379782,
         "indexerId": 2,
         "successful": true
       },
@@ -954,9 +954,9 @@
           "source": "Prowlarr",
           "url": "https://api.nzbgeek.info/api?t=movie&extended=1&cat=2040,2000&apikey=fb936f49bdfe436178175b9080ce2be2&imdbid=14849194"
         },
-        "date": "2026-12-02T23:14:07Z",
+        "date": "2026-12-09T14:35:03Z",
         "eventType": "indexerQuery",
-        "id": 379779,
+        "id": 379781,
         "indexerId": 1,
         "successful": true
       },
@@ -964,28 +964,7 @@
         "data": {
           "cached": "0",
           "categories": "",
-          "elapsedTime": "6",
-          "episode": "1",
-          "host": "localhost",
-          "query": "",
-          "queryResults": "5",
-          "queryType": "tvsearch",
-          "season": "1",
-          "source": "Prowlarr",
-          "tvdbId": "448176",
-          "url": "https://api.nzbgeek.info/api?t=tvsearch&extended=1&apikey=fb936f49bdfe436178175b9080ce2be2&tvdbid=448176&season=1&ep=1"
-        },
-        "date": "2026-12-02T23:14:05Z",
-        "eventType": "indexerQuery",
-        "id": 379778,
-        "indexerId": 1,
-        "successful": true
-      },
-      {
-        "data": {
-          "cached": "0",
-          "categories": "",
-          "elapsedTime": "2",
+          "elapsedTime": "3",
           "episode": "1",
           "host": "localhost",
           "query": "",
@@ -996,10 +975,31 @@
           "tvdbId": "448176",
           "url": "https://therarbg.com/api/torznab/api?t=tvsearch&extended=1&tvdbid=448176&season=1&ep=1"
         },
-        "date": "2026-12-02T23:14:05Z",
+        "date": "2026-12-09T14:35:01Z",
         "eventType": "indexerQuery",
-        "id": 379777,
+        "id": 379780,
         "indexerId": 23,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "",
+          "elapsedTime": "3",
+          "episode": "1",
+          "host": "localhost",
+          "query": "",
+          "queryResults": "5",
+          "queryType": "tvsearch",
+          "season": "1",
+          "source": "Prowlarr",
+          "tvdbId": "448176",
+          "url": "https://api.nzbgeek.info/api?t=tvsearch&extended=1&apikey=fb936f49bdfe436178175b9080ce2be2&tvdbid=448176&season=1&ep=1"
+        },
+        "date": "2026-12-09T14:35:01Z",
+        "eventType": "indexerQuery",
+        "id": 379779,
+        "indexerId": 1,
         "successful": true
       },
       {
@@ -1016,9 +1016,9 @@
           "source": "Prowlarr",
           "url": "https://therarbg.com/api/torznab/api?t=search&extended=1&cat=5030,5040,5045,5070,5000,100001&q=The+Pitt&limit=100&offset=0"
         },
-        "date": "2026-12-02T23:14:03Z",
+        "date": "2026-12-09T14:34:59Z",
         "eventType": "indexerQuery",
-        "id": 379776,
+        "id": 379778,
         "indexerId": 23,
         "successful": true
       },
@@ -1036,9 +1036,9 @@
           "source": "Prowlarr",
           "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=fb936f49bdfe436178175b9080ce2be2&q=The+Pitt&limit=100&offset=0"
         },
-        "date": "2026-12-02T23:14:03Z",
+        "date": "2026-12-09T14:34:59Z",
         "eventType": "indexerQuery",
-        "id": 379775,
+        "id": 379777,
         "indexerId": 1,
         "successful": true
       },
@@ -1050,9 +1050,9 @@
           "source": "Other",
           "url": "http://127.0.0.1:18989/newznab/download/a1f3c2d4e5b6a7c8d9e0f1a2b3c4d5e6.nzb"
         },
-        "date": "2026-12-02T23:14:01Z",
+        "date": "2026-12-09T14:34:57Z",
         "eventType": "releaseGrabbed",
-        "id": 379774,
+        "id": 379776,
         "indexerId": 29,
         "successful": true
       },
@@ -1064,9 +1064,9 @@
           "source": "Other",
           "url": "magnet:?xt=urn:btih:a1f3c2d4e5b6a7c8d9e0f1a2b3c4d5e6a1f3c2d4&dn=The.Pitt"
         },
-        "date": "2026-12-02T23:14:01Z",
+        "date": "2026-12-09T14:34:57Z",
         "eventType": "releaseGrabbed",
-        "id": 379773,
+        "id": 379775,
         "indexerId": 23,
         "successful": true
       },
@@ -1079,9 +1079,9 @@
           "source": "Other",
           "url": "http://127.0.0.1:18989/torznab/download/a1f3c2d4e5b6a7c8d9e0f1a2b3c4d5e6.torrent"
         },
-        "date": "2026-12-02T23:14:01Z",
+        "date": "2026-12-09T14:34:57Z",
         "eventType": "releaseGrabbed",
-        "id": 379772,
+        "id": 379774,
         "indexerId": 23,
         "successful": true
       },
@@ -1093,9 +1093,9 @@
           "source": "Other",
           "url": "http://127.0.0.1:18989/newznab/download/b2a4d3e5f6c7b8d9e0f1a2b3c4d5e6f7.nzb"
         },
-        "date": "2026-12-02T23:14:01Z",
+        "date": "2026-12-09T14:34:57Z",
         "eventType": "releaseGrabbed",
-        "id": 379771,
+        "id": 379773,
         "indexerId": 3,
         "successful": true
       },
@@ -1107,9 +1107,9 @@
           "source": "Other",
           "url": "http://127.0.0.1:18989/newznab/download/a1f3c2d4e5b6a7c8d9e0f1a2b3c4d5e6.nzb"
         },
-        "date": "2026-12-02T23:14:01Z",
+        "date": "2026-12-09T14:34:57Z",
         "eventType": "releaseGrabbed",
-        "id": 379770,
+        "id": 379772,
         "indexerId": 1,
         "successful": true
       },
@@ -1128,9 +1128,9 @@
           "tvdbId": "448176",
           "url": "https://api.nzbgeek.info/api?t=tvsearch&extended=1&cat=5020,5030,5040,5045,5050,5070,5080,5000&apikey=fb936f49bdfe436178175b9080ce2be2&tvdbid=448176&season=1&ep=1&maxage=36500&minsize=2000000000"
         },
-        "date": "2026-12-02T23:14:00Z",
+        "date": "2026-12-09T14:34:57Z",
         "eventType": "indexerQuery",
-        "id": 379769,
+        "id": 379771,
         "indexerId": 1,
         "successful": true
       },
@@ -1138,7 +1138,7 @@
         "data": {
           "cached": "0",
           "categories": "",
-          "elapsedTime": "2",
+          "elapsedTime": "1",
           "host": "localhost",
           "query": "{tvdbid:448176}{season:1}{episode:1}",
           "queryResults": "0",
@@ -1146,10 +1146,50 @@
           "source": "Other",
           "url": "https://api.nzbgeek.info/api?t=search&extended=1&apikey=fb936f49bdfe436178175b9080ce2be2&q=%7Btvdbid%3A448176%7D%7Bseason%3A1%7D%7Bepisode%3A1%7D"
         },
-        "date": "2026-12-02T23:13:58Z",
+        "date": "2026-12-09T14:34:55Z",
         "eventType": "indexerQuery",
-        "id": 379768,
+        "id": 379770,
         "indexerId": 1,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3040,3050",
+          "elapsedTime": "4",
+          "host": "localhost",
+          "limit": "100",
+          "offset": "0",
+          "query": "Franz Ferdinand Tonight Franz Ferdinand",
+          "queryResults": "2",
+          "queryType": "search",
+          "source": "Other",
+          "url": "https://apibay.org/q.php?q=franz.ferdinand.tonight.franz.ferdinand&cat=100%2C101%2C102%2C103%2C104%2C199%2C203"
+        },
+        "date": "2026-12-09T14:34:55Z",
+        "eventType": "indexerQuery",
+        "id": 379769,
+        "indexerId": 11,
+        "successful": true
+      },
+      {
+        "data": {
+          "cached": "0",
+          "categories": "3000,3030,3040,3050",
+          "elapsedTime": "9",
+          "host": "localhost",
+          "limit": "100",
+          "offset": "0",
+          "query": "",
+          "queryResults": "3",
+          "queryType": "music",
+          "source": "Other",
+          "url": "https://apibay.org/precompiled/data_top100_recent.json"
+        },
+        "date": "2026-12-09T14:34:53Z",
+        "eventType": "indexerRss",
+        "id": 379768,
+        "indexerId": 11,
         "successful": true
       },
       {
@@ -1166,7 +1206,7 @@
           "source": "Other",
           "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=2040,2000&apikey=fb936f49bdfe436178175b9080ce2be2&q=Nightmare+Alley+2021&limit=100&offset=0"
         },
-        "date": "2026-12-02T23:13:56Z",
+        "date": "2026-12-09T14:34:53Z",
         "eventType": "indexerQuery",
         "id": 379767,
         "indexerId": 1,
@@ -1176,7 +1216,7 @@
         "data": {
           "cached": "0",
           "categories": "2000,2040",
-          "elapsedTime": "1",
+          "elapsedTime": "3",
           "host": "localhost",
           "imdbId": "tt14849194",
           "limit": "100",
@@ -1188,7 +1228,7 @@
           "tmdbId": "840430",
           "url": "https://api.nzbgeek.info/api?t=movie&extended=1&cat=2040,2000&apikey=fb936f49bdfe436178175b9080ce2be2&tmdbid=840430&imdbid=14849194&limit=100&offset=0"
         },
-        "date": "2026-12-02T23:13:54Z",
+        "date": "2026-12-09T14:34:51Z",
         "eventType": "indexerQuery",
         "id": 379766,
         "indexerId": 1,
@@ -1198,7 +1238,7 @@
         "data": {
           "cached": "0",
           "categories": "2000,2040",
-          "elapsedTime": "1",
+          "elapsedTime": "0",
           "host": "localhost",
           "limit": "100",
           "offset": "0",
@@ -1208,7 +1248,7 @@
           "source": "Other",
           "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=2040,2000&apikey=fb936f49bdfe436178175b9080ce2be2&limit=100&offset=0"
         },
-        "date": "2026-12-02T23:13:52Z",
+        "date": "2026-12-09T14:34:49Z",
         "eventType": "indexerRss",
         "id": 379765,
         "indexerId": 1,
@@ -1231,7 +1271,7 @@
           "tvdbId": "448176",
           "url": "https://www.miatrix.com/api?t=tvsearch&extended=1&apikey=fcba36bb0668236782bb03e6966f9bf7&tvdbid=448176&season=1&ep=2&limit=100&offset=0"
         },
-        "date": "2026-12-02T23:13:52Z",
+        "date": "2026-12-09T14:34:49Z",
         "eventType": "indexerQuery",
         "id": 379764,
         "indexerId": 25,
@@ -1241,7 +1281,7 @@
         "data": {
           "cached": "0",
           "categories": "5000",
-          "elapsedTime": "1",
+          "elapsedTime": "2",
           "episode": "1",
           "host": "localhost",
           "imdbId": "tt14849194",
@@ -1254,7 +1294,7 @@
           "source": "Other",
           "url": "https://therarbg.com/api/torznab/api?t=tvsearch&extended=1&cat=5030,5040,5045,5070,5000,100001&imdbid=14849194&season=1&ep=1&limit=100&offset=0"
         },
-        "date": "2026-12-02T23:13:52Z",
+        "date": "2026-12-09T14:34:49Z",
         "eventType": "indexerQuery",
         "id": 379763,
         "indexerId": 23,
@@ -1264,7 +1304,7 @@
         "data": {
           "cached": "0",
           "categories": "5030,5040",
-          "elapsedTime": "1",
+          "elapsedTime": "2",
           "episode": "1",
           "host": "localhost",
           "limit": "100",
@@ -1277,7 +1317,7 @@
           "tvdbId": "448176",
           "url": "https://therarbg.com/api/torznab/api?t=tvsearch&extended=1&cat=5030,5040&tvdbid=448176&season=1&ep=1&limit=100&offset=0"
         },
-        "date": "2026-12-02T23:13:50Z",
+        "date": "2026-12-09T14:34:47Z",
         "eventType": "indexerQuery",
         "id": 379762,
         "indexerId": 23,
@@ -1297,7 +1337,7 @@
           "source": "Other",
           "url": "https://therarbg.com/api/torznab/api?t=search&extended=1&cat=5030,5040&limit=100&offset=0"
         },
-        "date": "2026-12-02T23:13:48Z",
+        "date": "2026-12-09T14:34:45Z",
         "eventType": "indexerRss",
         "id": 379761,
         "indexerId": 23,
@@ -1317,7 +1357,7 @@
           "source": "Other",
           "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=5030,5040&apikey=fb936f49bdfe436178175b9080ce2be2&q=The+Pitt&limit=100&offset=0"
         },
-        "date": "2026-12-02T23:13:48Z",
+        "date": "2026-12-09T14:34:45Z",
         "eventType": "indexerQuery",
         "id": 379760,
         "indexerId": 1,
@@ -1339,7 +1379,7 @@
           "source": "Other",
           "url": "https://api.althub.co.za/api?t=tvsearch&extended=1&cat=5030,5040&apikey=1b92f63f128ae818cffa653c77873357&season=1&ep=1&q=The+Pitt&limit=100&offset=0"
         },
-        "date": "2026-12-02T23:13:46Z",
+        "date": "2026-12-09T14:34:43Z",
         "eventType": "indexerQuery",
         "id": 379759,
         "indexerId": 24,
@@ -1361,7 +1401,7 @@
           "tvdbId": "448176",
           "url": "https://api.nzbplanet.net/api?t=tvsearch&extended=1&cat=5030,5040&apikey=591da274d9cef0723a8ad310e1c4f962&tvdbid=448176&season=1&limit=100&offset=0"
         },
-        "date": "2026-12-02T23:13:46Z",
+        "date": "2026-12-09T14:34:43Z",
         "eventType": "indexerQuery",
         "id": 379758,
         "indexerId": 3,
@@ -1384,7 +1424,7 @@
           "tvdbId": "448176",
           "url": "https://api.nzbgeek.info/api?t=tvsearch&extended=1&cat=5030,5040&apikey=fb936f49bdfe436178175b9080ce2be2&tvdbid=448176&season=1&ep=1&limit=100&offset=0"
         },
-        "date": "2026-12-02T23:13:46Z",
+        "date": "2026-12-09T14:34:43Z",
         "eventType": "indexerQuery",
         "id": 379757,
         "indexerId": 1,
@@ -1404,7 +1444,7 @@
           "source": "Other",
           "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=5030,5040&apikey=fb936f49bdfe436178175b9080ce2be2&limit=100&offset=100"
         },
-        "date": "2026-12-02T23:13:44Z",
+        "date": "2026-12-09T14:34:41Z",
         "eventType": "indexerRss",
         "id": 379756,
         "indexerId": 1,
@@ -1424,7 +1464,7 @@
           "source": "Other",
           "url": "https://api.nzbgeek.info/api?t=search&extended=1&cat=5030,5040&apikey=fb936f49bdfe436178175b9080ce2be2&limit=100&offset=0"
         },
-        "date": "2026-12-02T23:13:42Z",
+        "date": "2026-12-09T14:34:39Z",
         "eventType": "indexerRss",
         "id": 379755,
         "indexerId": 1,
@@ -1869,53 +1909,13 @@
         "id": 379731,
         "indexerId": 18,
         "successful": true
-      },
-      {
-        "data": {
-          "cached": "0",
-          "categories": "2000",
-          "elapsedTime": "114",
-          "host": "unarr",
-          "limit": "100",
-          "offset": "0",
-          "query": "Demoni 1985",
-          "queryResults": "8",
-          "queryType": "search",
-          "source": "Radarr",
-          "url": "https://www.torrentdownload.info/searchd"
-        },
-        "date": "2026-12-01T19:08:36Z",
-        "eventType": "indexerQuery",
-        "id": 379730,
-        "indexerId": 9,
-        "successful": true
-      },
-      {
-        "data": {
-          "cached": "0",
-          "categories": "2000,2070,2040,2060,2020,2045",
-          "elapsedTime": "827",
-          "host": "unarr",
-          "limit": "100",
-          "offset": "0",
-          "query": "Demons 1985",
-          "queryResults": "1",
-          "queryType": "search",
-          "source": "Radarr",
-          "url": "https://ilcorsaroblu.org/index.php"
-        },
-        "date": "2026-12-01T19:08:35Z",
-        "eventType": "indexerQuery",
-        "id": 379728,
-        "indexerId": 20,
-        "successful": true
       }
     ],
     "sortDirection": "descending",
     "sortKey": "date",
-    "totalRecords": 18624
+    "totalRecords": 15968
   },
-  "recordedAt": "2026-12-02T23:15:23Z",
+  "recordedAt": "2026-12-09T14:36:18Z",
   "request": {
     "method": "GET",
     "path": "/api/v1/history?page=1&pageSize=100&sortKey=date&sortDirection=descending&eventType=1&eventType=2&eventType=3"

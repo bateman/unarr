@@ -3,6 +3,8 @@
 //! refresh (the covers, the rescan, the actions after an artist was
 //! added).
 
+use rusqlite::OptionalExtension;
+
 use super::{CommandBody, CommandPriority, CommandTrigger, Event, Runtime};
 use crate::music::import::events::MusicImportEvent;
 use crate::music::import::retag::TagSettings;
@@ -44,6 +46,10 @@ impl Runtime {
                 }
                 LibraryEvent::AlbumDeleted(album_id) => MusicImportEvent::AlbumDeleted { album_id },
                 LibraryEvent::ArtistDeleted(artist_id) => MusicImportEvent::ArtistDeleted { artist_id },
+                LibraryEvent::AlbumsAdded(artist_id, added) => {
+                    self.remember_added_albums(artist_id, added).await;
+                    continue;
+                }
                 LibraryEvent::ArtistRefreshed(artist_id, images) => {
                     // `MediaCoverService.HandleAsync(ArtistRefreshCompleteEvent)`.
                     if self.ensure_artist_covers(artist_id, &images).await {
@@ -421,16 +427,41 @@ impl Runtime {
     /// monitoring its add asked for, its search when asked, and loses its
     /// add options.
     pub(super) async fn after_artist_scanned(&self, artist_ids: &[i64]) -> anyhow::Result<()> {
+        // `UpdateTrackFileService.Handle(ArtistScannedEvent)`: the files'
+        // dates, as the settings ask.
+        let config = self
+            .db
+            .call(|c| crate::store::config::MediaManagementConfig::load(c))
+            .await?;
+        if config.file_date != crate::store::config::FileDateType::None {
+            let (db, ids) = (self.db.clone(), artist_ids.to_vec());
+            tokio::task::spawn_blocking(move || {
+                for id in ids {
+                    crate::music::import::filedate::handle_scanned(&db, &config, id);
+                }
+            })
+            .await?;
+        }
         for &artist_id in artist_ids {
             let now = self.now();
             let search = self
                 .db
                 .call(move |conn| crate::music::manage::apply_add_options(conn, artist_id, now))
                 .await?;
-            let Some(search) = search else { continue };
+            let Some(search) = search else {
+                // `AlbumAddedService.SearchForRecentlyAdded`: an artist
+                // with no add options searches the albums flagged on add
+                // and those its last refresh found already released.
+                self.search_recently_added(artist_id).await?;
+                continue;
+            };
             self.emit(Event::MusicImport(Box::new(MusicImportEvent::ArtistUpdated {
                 artist_id,
             })));
+            // `ArtistAddCompletedEvent`.
+            if let Some(notifier) = &self.music_notifier {
+                notifier.on_artist_add(artist_id, self.now()).await;
+            }
             if search {
                 self.queue
                     .push(
@@ -444,6 +475,103 @@ impl Runtime {
                     .await?;
             }
         }
+        Ok(())
+    }
+
+    /// `AlbumAddedService.Handle(AlbumInfoRefreshedEvent)`: for a monitored
+    /// artist with no add options, the new albums that are monitored and
+    /// out (released before tomorrow), kept until the artist is scanned.
+    async fn remember_added_albums(&self, artist_id: i64, added: Vec<i64>) {
+        let tomorrow = self.now() + chrono::Duration::days(1);
+        let found = self
+            .db
+            .call(move |conn| {
+                let artist: Option<(bool, Option<String>)> = conn
+                    .query_row(
+                        "SELECT monitored, add_options FROM artists WHERE id = ?1",
+                        [artist_id],
+                        |r| Ok((r.get(0)?, r.get(1)?)),
+                    )
+                    .optional()?;
+                let Some((monitored, options)) = artist else {
+                    return Ok(Vec::new());
+                };
+                let has_options = options.is_some_and(|o| !o.trim().is_empty() && o.trim() != "null");
+                if has_options || !monitored {
+                    return Ok(Vec::new());
+                }
+                let mut out = Vec::new();
+                for id in added {
+                    let row: Option<(bool, Option<String>)> = conn
+                        .query_row(
+                            "SELECT monitored, release_date FROM albums WHERE id = ?1",
+                            [id],
+                            |r| Ok((r.get(0)?, r.get(1)?)),
+                        )
+                        .optional()?;
+                    let Some((true, Some(date))) = row else { continue };
+                    if crate::music::decision::parse_date(&date).is_some_and(|d| d < tomorrow) {
+                        out.push(id);
+                    }
+                }
+                Ok(out)
+            })
+            .await
+            .unwrap_or_default();
+        if !found.is_empty() {
+            if let Ok(mut cache) = self.refreshed_search.lock() {
+                cache.insert(artist_id, found);
+            }
+        }
+    }
+
+    /// `AlbumAddedService.SearchForRecentlyAdded`: the albums flagged
+    /// `searchForNewAlbum` (their flag cleared) and those the last refresh
+    /// remembered, searched in one `AlbumSearch`.
+    async fn search_recently_added(&self, artist_id: i64) -> anyhow::Result<()> {
+        let mut ids = self
+            .db
+            .call(move |conn| {
+                let flagged: Vec<(i64, String)> = conn
+                    .prepare(
+                        "SELECT b.id, b.add_options FROM albums b JOIN artists a ON a.artist_metadata_id = b.artist_metadata_id
+                          WHERE a.id = ?1 AND b.add_options IS NOT NULL ORDER BY b.id",
+                    )?
+                    .query_map([artist_id], |r| Ok((r.get(0)?, r.get(1)?)))?
+                    .collect::<Result<_, _>>()?;
+                let mut out = Vec::new();
+                for (id, options) in flagged {
+                    let Ok(mut v) = serde_json::from_str::<serde_json::Value>(&options) else { continue };
+                    if v["searchForNewAlbum"].as_bool() == Some(true) {
+                        v["searchForNewAlbum"] = serde_json::json!(false);
+                        conn.execute(
+                            "UPDATE albums SET add_options = ?2 WHERE id = ?1",
+                            rusqlite::params![id, v.to_string()],
+                        )?;
+                        out.push(id);
+                    }
+                }
+                Ok(out)
+            })
+            .await?;
+        let remembered = self
+            .refreshed_search
+            .lock()
+            .ok()
+            .and_then(|mut cache| cache.remove(&artist_id))
+            .unwrap_or_default();
+        ids.extend(remembered);
+        if ids.is_empty() {
+            return Ok(());
+        }
+        self.queue
+            .push(
+                CommandBody::AlbumSearch { album_ids: ids },
+                CommandPriority::Normal,
+                CommandTrigger::Unspecified,
+                self.now(),
+            )
+            .await?;
         Ok(())
     }
 

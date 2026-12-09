@@ -4,7 +4,7 @@ NAME  ?= unarr
 IMAGE ?= ghcr.io/bateman/unarr
 TAG   ?= dev
 
-.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-lidarr golden-lidarr-acquisition golden-lidarr-import golden-lidarr-rename golden-lidarr-settings golden-lidarr-library golden-lidarr-manualimport golden-lidarr-retag golden-lidarr-trackfile golden-lidarr-clients golden-lidarr-prowlarr-sync golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr lidarr prowlarr ui ui-sonarr ui-radarr ui-lidarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
+.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-lidarr golden-lidarr-acquisition golden-lidarr-import golden-lidarr-rename golden-lidarr-settings golden-lidarr-library golden-lidarr-manualimport golden-lidarr-retag golden-lidarr-trackfile golden-lidarr-clients golden-lidarr-pending golden-lidarr-prowlarr-sync golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr lidarr prowlarr ui ui-sonarr ui-radarr ui-lidarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
 	upstream-plan-sonarr upstream-plan-radarr upstream-plan-prowlarr upstream-announce-sonarr upstream-announce-radarr upstream-announce-prowlarr \
 	upstream-assemble-sonarr upstream-assemble-radarr upstream-assemble-prowlarr upstream-pr-sonarr upstream-pr-radarr upstream-pr-prowlarr \
 	upstream-apply-sonarr upstream-apply-radarr upstream-apply-prowlarr upstream-prowlarr-definitions upstream-prowlarr-definitions-issue \
@@ -13,13 +13,14 @@ TAG   ?= dev
 UNARR_URL ?= http://127.0.0.1:8989
 RADARR_URL ?= http://127.0.0.1:7878
 PROWLARR_URL ?= http://127.0.0.1:9696
+LIDARR_URL ?= http://127.0.0.1:8686
 UNARR_API_KEY ?= 0123456789abcdef0123456789abcdef
 OUT ?= .cache/anonymized
 APP ?= sonarr
-# http-audit: Radarr unless AUDIT_APP=sonarr (asks UNARR_URL) or prowlarr
-# (asks PROWLARR_URL), each replaying its own list.
+# http-audit: Radarr unless AUDIT_APP=sonarr (asks UNARR_URL), prowlarr
+# (asks PROWLARR_URL) or lidarr (asks LIDARR_URL), each replaying its own list.
 AUDIT_APP ?= radarr
-AUDIT_URL = $(if $(filter sonarr,$(AUDIT_APP)),$(UNARR_URL),$(if $(filter prowlarr,$(AUDIT_APP)),$(PROWLARR_URL),$(RADARR_URL)))
+AUDIT_URL = $(if $(filter sonarr,$(AUDIT_APP)),$(UNARR_URL),$(if $(filter prowlarr,$(AUDIT_APP)),$(PROWLARR_URL),$(if $(filter lidarr,$(AUDIT_APP)),$(LIDARR_URL),$(RADARR_URL))))
 AUDIT_REQUESTS = $(or $(REQUESTS),tests/fixtures/$(AUDIT_APP)/golden/requests.txt)
 # ui-smoke: the personalities to open, and where its Python packages live.
 SMOKE_APP ?= sonarr,radarr,prowlarr,lidarr
@@ -162,6 +163,10 @@ golden-lidarr-retag: ## Re-record tests/fixtures/lidarr/golden-retag (tag writin
 golden-lidarr-clients: ## Re-record tests/fixtures/lidarr/golden-clients (the homelab clients' requests, parse, history/failed, the track file editor) from the real Lidarr on the fixture
 	@GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-clients/requests.txt \
 		GOLDEN_OUT=tests/fixtures/lidarr/golden-clients scripts/lidarr-fixture.sh golden
+
+golden-lidarr-pending: ## Re-record tests/fixtures/lidarr/golden-pending (releases a delay profile holds, in the queue, grabbed and removed from it) from the real Lidarr on the fixture
+	@GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-pending/requests.txt \
+		GOLDEN_OUT=tests/fixtures/lidarr/golden-pending scripts/lidarr-fixture.sh golden
 
 golden-lidarr-prowlarr-sync: ## Re-record tests/fixtures/lidarr/golden-prowlarr-sync: the original Prowlarr syncing its indexers into the real Lidarr (beside it, on the Lidarr fixture)
 	@GOLDEN_LIDARR=1 GOLDEN_SETUP=tests/fixtures/lidarr/golden-prowlarr-sync/setup.sh GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-prowlarr-sync/requests.txt \
@@ -358,7 +363,7 @@ recyclarr: ## Replay the recorded Recyclarr sync into Sonarr (tests/fixtures/rec
 recyclarr-radarr: ## Replay the recorded Recyclarr sync into Radarr against a running unarrd on a fresh fixture (RADARR_URL, UNARR_API_KEY)
 	@python3 -I scripts/recyclarr-replay.py --app radarr --base-url $(RADARR_URL) --api-key $(UNARR_API_KEY)
 
-http-audit: ## Compare status and headers of the original and of unarrd, both running on one fixture (ORIGINAL_URL, AUDIT_APP=radarr|sonarr|prowlarr, RADARR_URL, UNARR_URL or PROWLARR_URL, REQUESTS)
+http-audit: ## Compare status and headers of the original and of unarrd, both running on one fixture (ORIGINAL_URL, AUDIT_APP=radarr|sonarr|prowlarr|lidarr, RADARR_URL, UNARR_URL, PROWLARR_URL or LIDARR_URL, REQUESTS)
 	@test -n "$(ORIGINAL_URL)" || { echo "usage: make http-audit ORIGINAL_URL=http://127.0.0.1:7880 [AUDIT_APP=sonarr|prowlarr] [RADARR_URL=...|UNARR_URL=...|PROWLARR_URL=...] [REQUESTS=...]"; exit 2; }
 	@python3 -I scripts/http-audit.py --app $(AUDIT_APP) --original $(ORIGINAL_URL) --unarr $(AUDIT_URL) --requests $(AUDIT_REQUESTS)
 

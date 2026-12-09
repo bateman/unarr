@@ -9,7 +9,8 @@ plus probes of the edges (no key, a wrong key, an unknown route, a method
 the route does not take, a body that is not JSON, a preflight, an
 ``Accept`` without JSON). ``--app``
 says whose routes the probes ask for (``radarr``, the default,
-``sonarr``, or ``prowlarr``, whose probes add the GET paths its UI reads).
+``sonarr``, ``prowlarr`` or ``lidarr``; Prowlarr's and Lidarr's probes add
+the GET paths their UI reads).
 
     scripts/radarr-fixture.sh shell &                 # the original on 7878
     unarrd --personalities radarr ...                  # Unarr on another port
@@ -74,6 +75,20 @@ PROWLARR_UI_GETS = [
 ]
 
 
+# The GET paths Lidarr's UI asks for (its `frontend/src` at the pin) that
+# the golden list does not already read, each compared as a probe.
+LIDARR_UI_GETS = [
+    "delayprofile/schema", "parse?title=Artist%20-%20Album%20(2001)%20FLAC", "metadataprofile/schema",
+    "qualityprofile/schema", "releaseprofile", "customformat/schema", "autotagging/schema",
+    "importlist/schema", "importlistexclusion", "metadata/schema", "notification/schema",
+    "downloadclient/schema", "indexer/schema", "indexerflag", "language", "localization",
+    "system/routes", "system/backup", "update", "log/file", "log/file/update",
+    "wanted/missing?page=1&pageSize=20", "wanted/cutoff?page=1&pageSize=20", "history?page=1&pageSize=20",
+    "queue?page=1&pageSize=20", "queue/status", "queue/details", "blocklist?page=1&pageSize=20",
+    "calendar", "artist/lookup?term=", "album/lookup?term=", "search?term=",
+]
+
+
 def prowlarr_probes(api: str) -> list[tuple[str, str, str, dict[str, str], bytes | None]]:
     """Prowlarr's edges: the shared ones that apply, its served feed, and
     the UI's reads."""
@@ -134,7 +149,9 @@ def probes(api: str, app: str) -> list[tuple[str, str, str, dict[str, str], byte
     key = {"X-Api-Key": API_KEY}
     json = {"X-Api-Key": API_KEY, "Content-Type": "application/json"}
     # The resource a library is made of, and the name of the calendar feed.
-    item, feed = {"sonarr": ("series", "Sonarr"), "radarr": ("movie", "Radarr")}[app]
+    item, feed = {"sonarr": ("series", "Sonarr"), "radarr": ("movie", "Radarr"), "lidarr": ("artist", "Lidarr")}[app]
+    feed_version = "v1" if app == "lidarr" else "v3"
+    extra = [(f"ui-{path}", "GET", f"{api}/{path}", key, None) for path in LIDARR_UI_GETS] if app == "lidarr" else []
     return [
         ("no-key", "GET", f"{api}/system/status", {}, None),
         ("wrong-key", "GET", f"{api}/system/status", {"X-Api-Key": "nope"}, None),
@@ -165,8 +182,8 @@ def probes(api: str, app: str) -> list[tuple[str, str, str, dict[str, str], byte
         ("root", "GET", "/", {}, None),
         ("login-page", "GET", "/login", {}, None),
         ("initialize", "GET", "/initialize.json", {}, None),
-        ("feed-no-key", "GET", f"/feed/v3/calendar/{feed}.ics", {}, None),
-    ] + [
+        ("feed-no-key", "GET", f"/feed/{feed_version}/calendar/{feed}.ics", {}, None),
+    ] + extra + [
         # A query value a paged list cannot bind (issues #64, #66): a 400 in
         # plain JSON, where a body's refusal says `problem+json`.
         (f"unbound-{name}", "GET", f"{api}/{path}", key, None)
@@ -180,7 +197,7 @@ def probes(api: str, app: str) -> list[tuple[str, str, str, dict[str, str], byte
             ("protocol", "queue?protocol=3"),
             ("status", "queue?status=x"),
             ("protocols", "blocklist?protocols=1,2"),
-            ("exclusions", {"sonarr": "importlistexclusion/paged", "radarr": "exclusions/paged"}[app] + "?page=x"),
+            ("exclusions", {"sonarr": "importlistexclusion/paged", "radarr": "exclusions/paged", "lidarr": "importlistexclusion"}[app] + "?page=x"),
         ]
     ] + [
         # What the same lists take: blank where nullable, hex, names in any case.
@@ -268,9 +285,9 @@ def main() -> int:
     parser.add_argument("--unarr", required=True, help="base URL of Unarr")
     parser.add_argument("--requests", type=Path, help="a golden request list; its GET lines are replayed")
     parser.add_argument("--api", help="the API's prefix: /api/v3, /api/v1 for Prowlarr")
-    parser.add_argument("--app", choices=["sonarr", "radarr", "prowlarr"], default="radarr", help="whose routes the probes ask for")
+    parser.add_argument("--app", choices=["sonarr", "radarr", "prowlarr", "lidarr"], default="radarr", help="whose routes the probes ask for")
     args = parser.parse_args()
-    args.api = args.api or ("/api/v1" if args.app == "prowlarr" else "/api/v3")
+    args.api = args.api or ("/api/v1" if args.app in ("prowlarr", "lidarr") else "/api/v3")
 
     if args.app == "prowlarr":
         problem = confinement_problem(args.unarr, args.api)
