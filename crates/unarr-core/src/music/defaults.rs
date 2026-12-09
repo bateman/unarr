@@ -19,20 +19,27 @@ fn empty(conn: &Connection, sql: &str) -> anyhow::Result<bool> {
     Ok(conn.query_row(sql, [], |r| r.get::<_, i64>(0))? == 0)
 }
 
-/// The audio qualities' default definitions, as `(quality, title, min,
-/// max, preferred)`: what `ResetQualityDefinitions` puts back.
-pub fn quality_definitions() -> anyhow::Result<Vec<(i64, String, Option<f64>, Option<f64>, Option<f64>)>> {
+/// A default quality definition, as the blank start records it.
+pub struct DefaultDefinition {
+    pub quality_id: i64,
+    pub title: String,
+    pub min_size: Option<f64>,
+    pub max_size: Option<f64>,
+    pub preferred_size: Option<f64>,
+}
+
+/// The audio qualities' default definitions: what
+/// `ResetQualityDefinitions` puts back.
+pub fn quality_definitions() -> anyhow::Result<Vec<DefaultDefinition>> {
     let blank: Value = serde_json::from_str(BLANK)?;
     Ok(rows(&blank, "qualityDefinitions")
         .iter()
-        .map(|d| {
-            (
-                d["Quality"].as_i64().unwrap_or(0),
-                d["Title"].as_str().unwrap_or("").to_string(),
-                d["MinSize"].as_f64(),
-                d["MaxSize"].as_f64(),
-                d["PreferredSize"].as_f64(),
-            )
+        .map(|d| DefaultDefinition {
+            quality_id: d["Quality"].as_i64().unwrap_or(0),
+            title: d["Title"].as_str().unwrap_or("").to_string(),
+            min_size: d["MinSize"].as_f64(),
+            max_size: d["MaxSize"].as_f64(),
+            preferred_size: d["PreferredSize"].as_f64(),
         })
         .collect())
 }

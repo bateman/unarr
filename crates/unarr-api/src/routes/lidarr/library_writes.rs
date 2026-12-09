@@ -1591,21 +1591,6 @@ pub async fn track_file_bulk_delete(
     Ok(Json(json!({})).into_response())
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn an_mbid_query_names_a_guid_or_nothing() {
-        assert_eq!(
-            mbid_query("lidarr:FF3E88B3-7354-4f30-967c-1a61ebc8c642"),
-            Some(Some("ff3e88b3-7354-4f30-967c-1a61ebc8c642".into()))
-        );
-        assert_eq!(mbid_query("lidarr:not-an-id"), Some(None));
-        assert_eq!(mbid_query("the la's"), None);
-    }
-}
-
 /// The quality a track file editor sends, as `track_files.quality`
 /// stores it: the quality's id and the revision.
 fn stored_quality(q: &Value) -> Option<Value> {
@@ -1731,4 +1716,19 @@ pub async fn track_file_editor(
         })
         .collect();
     Ok(accepted(Value::Array(out)))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_mbid_query_names_a_guid_or_nothing() {
+        assert_eq!(
+            mbid_query("lidarr:FF3E88B3-7354-4f30-967c-1a61ebc8c642"),
+            Some(Some("ff3e88b3-7354-4f30-967c-1a61ebc8c642".into()))
+        );
+        assert_eq!(mbid_query("lidarr:not-an-id"), Some(None));
+        assert_eq!(mbid_query("the la's"), None);
+    }
 }
