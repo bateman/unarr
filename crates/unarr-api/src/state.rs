@@ -491,6 +491,15 @@ impl AppState {
                             crate::routes::radarr::movies::broadcast_collection(&state, collection_id, action)
                                 .await
                         }
+                        // Radarr's movie events are told on their own task:
+                        // the marker goes there after them.
+                        Ok(Event::Flushed(told)) => {
+                            if state.personality() != Personality::Radarr
+                                || movie_events.send(HubMovieEvent::Flushed(told.clone())).is_err()
+                            {
+                                told.notify_one();
+                            }
+                        }
                         Err(_) => {}
                     }
                 });
