@@ -85,6 +85,9 @@ pub enum Event {
         collection_id: i64,
         action: CollectionAction,
     },
+    /// No event of the originals: a marker the relay answers once it has
+    /// told everything sent before it ([`Runtime::flush_events`]).
+    Flushed(Arc<tokio::sync::Notify>),
 }
 
 /// What happened to a collection.
@@ -150,6 +153,10 @@ pub struct Runtime {
     is_docker: bool,
     /// Set at shutdown: the workers take no further command.
     stopping: std::sync::atomic::AtomicBool,
+    /// Commands between their start and the end of what follows it (the
+    /// hub told, the scheduled task's run recorded): the queue already
+    /// reads them as ended while that runs.
+    executing: std::sync::atomic::AtomicUsize,
     /// How many commands may wait on another command at once: one worker
     /// fewer than there are, so that the command waited for can run.
     waiting_on_commands: tokio::sync::Semaphore,
@@ -377,6 +384,7 @@ impl Runtime {
             health_statuses: Mutex::new(None),
             is_docker: std::path::Path::new("/.dockerenv").exists(),
             stopping: std::sync::atomic::AtomicBool::new(false),
+            executing: std::sync::atomic::AtomicUsize::new(0),
             waiting_on_commands: tokio::sync::Semaphore::new(WORKERS - 1),
             notifier,
             movie_notifier,
@@ -787,19 +795,40 @@ impl Runtime {
         }
     }
 
-    /// Wait until no command is queued or started and no health run is in
-    /// flight. For tests and the contract replay.
+    /// Wait until no command is queued, started or still ending and no
+    /// health run is in flight. For tests and the contract replay.
     pub async fn wait_idle(&self) {
+        use std::sync::atomic::Ordering;
         loop {
             self.queue.wait_idle().await;
+            while self.executing.load(Ordering::SeqCst) > 0 {
+                tokio::select! {
+                    _ = self.queue.changed() => {}
+                    _ = tokio::time::sleep(std::time::Duration::from_millis(50)) => {}
+                }
+            }
             let runs: Vec<tokio::task::JoinHandle<()>> =
                 std::mem::take(&mut *self.health_runs.lock().recover());
-            if runs.is_empty() {
-                return;
-            }
             for run in runs {
                 let _ = run.await;
             }
+            if !self.queue.is_busy()
+                && self.executing.load(Ordering::SeqCst) == 0
+                && self.health_runs.lock().recover().is_empty()
+            {
+                return;
+            }
+        }
+    }
+
+    /// Wait until whoever relays the events (the API's hub relay) has told
+    /// every event sent before this call. For tests and the contract
+    /// replay: the relay reads what it sends, so it can trail the queue.
+    /// Returns at once when nobody listens.
+    pub async fn flush_events(&self) {
+        let told = Arc::new(tokio::sync::Notify::new());
+        if self.events.send(Event::Flushed(told.clone())).is_ok() {
+            told.notified().await;
         }
     }
 
@@ -978,6 +1007,16 @@ impl Runtime {
     /// `ExecuteCommand`: a started command run to its end, the result
     /// recorded, the scheduled task updated.
     pub async fn execute(&self, model: CommandModel) {
+        /// The command counted in [`Runtime::wait_idle`] until it returns.
+        struct Executing<'a>(&'a Runtime);
+        impl Drop for Executing<'_> {
+            fn drop(&mut self) {
+                self.0.executing.fetch_sub(1, std::sync::atomic::Ordering::SeqCst);
+                self.0.queue.notify();
+            }
+        }
+        self.executing.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        let _executing = Executing(self);
         let id = model.id;
         let name = model.name();
         tracing::trace!(name, id, "command started");
