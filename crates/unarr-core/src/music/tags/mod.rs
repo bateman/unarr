@@ -338,7 +338,7 @@ fn estimate_bitrate(size: u64, duration: Ticks) -> i32 {
     // and goes on). Out of range values saturate here.
     // .NET on x64 gives int.MinValue for any value out of range, an
     // infinity or NaN among them.
-    if !v.is_finite() || v >= 2147483648.0 || v < -2147483648.0 {
+    if !v.is_finite() || !(-2147483648.0..2147483648.0).contains(&v) {
         return i32::MIN;
     }
     v as i32
