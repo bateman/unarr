@@ -125,8 +125,12 @@ pub struct ClientState {
     /// The same when a test moved it away from `movies`
     /// (`POST /mock/plex/sections?movies=<path>`).
     pub plex_movies: Option<String>,
+    /// The music library location Plex reports.
+    pub music: String,
     /// `tests/fixtures/media`, the clips `complete` copies.
     pub media: PathBuf,
+    /// `tests/fixtures/music`, Lidarr's audio clips (`music=`).
+    pub music_clips: PathBuf,
     seq: i64,
     initialised: bool,
 }
@@ -145,7 +149,9 @@ impl Default for ClientState {
             tv: "/tv".into(),
             movies: "/movies".into(),
             plex_movies: None,
+            music: "/music".into(),
             media: crate::fixtures_dir().join("media"),
+            music_clips: crate::fixtures_dir().join("music"),
             seq: 0,
             initialised: false,
         }
@@ -161,19 +167,23 @@ impl ClientState {
 
     /// Forget every item and notification; the directories stay.
     pub fn reset(&mut self) {
-        let (downloads, owned, tv, movies, media) = (
+        let (downloads, owned, tv, movies, music, media, music_clips) = (
             std::mem::take(&mut self.downloads),
             std::mem::take(&mut self.owned),
             std::mem::take(&mut self.tv),
             std::mem::take(&mut self.movies),
+            std::mem::take(&mut self.music),
             std::mem::take(&mut self.media),
+            std::mem::take(&mut self.music_clips),
         );
         *self = ClientState {
             downloads,
             owned,
             tv,
             movies,
+            music,
             media,
+            music_clips,
             ..ClientState::default()
         };
         self.qbittorrent_categories.insert("tv".into(), String::new());
@@ -235,6 +245,18 @@ impl ClientState {
             return;
         }
         let target = PathBuf::from(folder);
+        if let Some(spec) = query.get("music") {
+            for source in self.music_clip_files(spec) {
+                let Some(name) = source.file_name() else { continue };
+                let dest = target.join(name);
+                let _ = std::fs::create_dir_all(&target);
+                match std::fs::copy(&source, &dest) {
+                    Ok(n) => tracing::debug!(path = %dest.display(), bytes = n, "mock wrote a download file"),
+                    Err(e) => tracing::warn!(clip = %source.display(), error = %e, "no clip to copy"),
+                }
+            }
+            return;
+        }
         let mut files = vec![(
             query.get("clip").cloned().unwrap_or_else(|| "episode".into()),
             format!("{title}.mkv"),
@@ -267,6 +289,35 @@ impl ClientState {
                 }
             }
         }
+    }
+
+    /// The audio clips `music=` names: folders whole (sorted), or single
+    /// files, all under `tests/fixtures/music` and nowhere else.
+    pub fn music_clip_files(&self, spec: &str) -> Vec<PathBuf> {
+        let mut clips = Vec::new();
+        for item in spec.split(',').filter(|i| !i.is_empty()) {
+            if item.starts_with('/') || item.split('/').any(|part| part == "..") {
+                tracing::warn!(item, "music clip refused");
+                continue;
+            }
+            let source = self.music_clips.join(item);
+            if source.is_dir() {
+                let mut files: Vec<PathBuf> = std::fs::read_dir(&source)
+                    .map(|entries| {
+                        entries
+                            .filter_map(Result::ok)
+                            .map(|e| e.path())
+                            .filter(|p| p.is_file())
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                files.sort();
+                clips.extend(files);
+            } else {
+                clips.push(source);
+            }
+        }
+        clips
     }
 
     fn next_seq(&mut self) -> i64 {
@@ -674,8 +725,17 @@ fn control(state: &mut ClientState, rest: &str, query: &BTreeMap<String, String>
             );
         }
         if rest == "fs/write" {
-            let clip = query.get("clip").cloned().unwrap_or_else(|| "episode".into());
-            let source = state.media.join(format!("{clip}.mkv"));
+            let source = match query.get("music") {
+                Some(spec) => state
+                    .music_clip_files(spec)
+                    .into_iter()
+                    .next()
+                    .unwrap_or_else(|| state.music_clips.join(spec)),
+                None => {
+                    let clip = query.get("clip").cloned().unwrap_or_else(|| "episode".into());
+                    state.media.join(format!("{clip}.mkv"))
+                }
+            };
             if let Some(parent) = std::path::Path::new(&path).parent() {
                 let _ = std::fs::create_dir_all(parent);
             }
@@ -781,9 +841,10 @@ fn plex(
     if path == "/library/sections" {
         return json_reply(
             StatusCode::OK,
-            json!({"MediaContainer": {"size": 2, "allowSync": false, "title1": "Plex Library", "Directory": [
+            json!({"MediaContainer": {"size": 3, "allowSync": false, "title1": "Plex Library", "Directory": [
                 {"allowSync": true, "art": "/:/resources/show-fanart.jpg", "composite": "/library/sections/2/composite/1736478720", "filters": true, "refreshing": false, "thumb": "/:/resources/show.png", "key": "2", "type": "show", "title": "TV Shows", "agent": "tv.plex.agents.series", "scanner": "Plex TV Series", "language": "en-US", "uuid": "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0", "updatedAt": 1736478720, "createdAt": 1736478720, "scannedAt": 1736478720, "content": true, "directory": true, "contentChangedAt": 1, "hidden": 0, "Location": [{"id": 2, "path": state.tv}]},
                 {"allowSync": true, "art": "/:/resources/movie-fanart.jpg", "composite": "/library/sections/1/composite/1736478720", "filters": true, "refreshing": false, "thumb": "/:/resources/movie.png", "key": "1", "type": "movie", "title": "Movies", "agent": "tv.plex.agents.movie", "scanner": "Plex Movie", "language": "en-US", "uuid": "1a2b3c4d-5e6f-7081-92a3-b4c5d6e7f809", "updatedAt": 1736478720, "createdAt": 1736478720, "scannedAt": 1736478720, "content": true, "directory": true, "contentChangedAt": 1, "hidden": 0, "Location": [{"id": 1, "path": state.plex_movies.clone().unwrap_or_else(|| state.movies.clone())}]},
+                {"allowSync": true, "art": "/:/resources/artist-fanart.jpg", "composite": "/library/sections/3/composite/1736478720", "filters": true, "refreshing": false, "thumb": "/:/resources/artist.png", "key": "3", "type": "artist", "title": "Music", "agent": "tv.plex.agents.music", "scanner": "Plex Music", "language": "en-US", "uuid": "2b3c4d5e-6f70-8192-a3b4-c5d6e7f8091a", "updatedAt": 1736478720, "createdAt": 1736478720, "scannedAt": 1736478720, "content": true, "directory": true, "contentChangedAt": 1, "hidden": 0, "Location": [{"id": 3, "path": state.music}]},
             ]}}),
             "plex/sections",
         );

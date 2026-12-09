@@ -1,0 +1,47 @@
+{
+  "onGrab": true,
+  "onReleaseImport": true,
+  "onUpgrade": true,
+  "onRename": true,
+  "onArtistAdd": false,
+  "onArtistDelete": false,
+  "onAlbumDelete": false,
+  "onHealthIssue": false,
+  "onHealthRestored": false,
+  "onDownloadFailure": false,
+  "onImportFailure": true,
+  "onTrackRetag": true,
+  "onApplicationUpdate": false,
+  "includeHealthWarnings": false,
+  "tags": [],
+  "name": "Mock Webhook",
+  "implementation": "Webhook",
+  "configContract": "WebhookSettings",
+  "fields": [
+    {
+      "name": "url",
+      "value": "http://127.0.0.1:18989/webhook"
+    },
+    {
+      "name": "method",
+      "value": 1
+    },
+    {
+      "name": "username",
+      "value": "hook"
+    },
+    {
+      "name": "password",
+      "value": "secret"
+    },
+    {
+      "name": "headers",
+      "value": [
+        {
+          "key": "X-Fixture",
+          "value": "yes"
+        }
+      ]
+    }
+  ]
+}

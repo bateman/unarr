@@ -1,0 +1,103 @@
+# Milestone 6c, second half: Lidarr's import, recorded from the real
+# Lidarr on the fixture against the mock's music indexers, qBittorrent and
+# notification targets (scripts/mock-servarr.py), and replayed by
+# tests/contract_lidarr.rs. A list of its own, recorded in one run:
+# `make golden-lidarr-import`.
+#
+# Format as ../golden/requests.txt. The releases are pushed as torrents
+# from the mock's Torznab, so their download ids are the info hashes of the
+# mock's synthetic torrents and their folders are named by the guids
+# (/downloads/music/<guid>); `mock ... complete ... music=` puts Lidarr's
+# audio clips there (tests/fixtures/music). The fixture's own three
+# clients are disabled and its two notifications point at hosts that do
+# not resolve.
+
+# The client and the notification targets.
+downloadclient-create-qbittorrent POST /api/v1/downloadclient bodies/downloadclient-create-qbittorrent.json
+downloadclient-disable-others PUT /api/v1/downloadclient/bulk bodies/downloadclient-disable-others.json
+notification-create-discord POST /api/v1/notification bodies/notification-create-discord.json
+notification-create-webhook POST /api/v1/notification bodies/notification-create-webhook.json
+notification-create-plex POST /api/v1/notification bodies/notification-create-plex.json
+notification-after-create GET /api/v1/notification
+mock notifications-after-create GET /mock/notifications
+mock - POST /mock/notifications/clear
+
+# Remixes, with the tagged clips: grabbed, then imported by the refresh.
+import-push-tagged POST /api/v1/release/push bodies/import-push-tagged.json
+sleep 8
+import-queue-grabbed GET /api/v1/queue/details?albumIds=1344
+mock grab-notifications GET /mock/notifications
+mock - POST /mock/notifications/clear
+mock - POST /mock/qbittorrent/complete?title=remixes-tagged&music=tagged
+import-refresh-1 POST /api/v1/command bodies/command-refresh-downloads.json
+sleep 15
+import-refresh-1-get GET /api/v1/command/{id:import-refresh-1}
+import-queue-1 GET /api/v1/queue?page=1&pageSize=20&sortKey=timeleft&sortDirection=ascending&includeUnknownArtistItems=true&includeArtist=false&includeAlbum=true
+import-trackfiles-1344 GET /api/v1/trackfile?albumId=1344
+import-tracks-1344 GET /api/v1/track?albumId=1344
+import-album-1344 GET /api/v1/album/1344
+import-artist-27 GET /api/v1/artist/27
+import-history GET /api/v1/history?page=1&pageSize=12&sortKey=date&sortDirection=descending&includeArtist=false&includeAlbum=false
+import-history-album-1344 GET /api/v1/history/artist?artistId=27&albumId=1344
+import-wanted-missing GET /api/v1/wanted/missing?page=1&pageSize=5&sortKey=releaseDate&sortDirection=descending&monitored=true
+mock import-notifications GET /mock/notifications
+mock - POST /mock/notifications/clear
+
+# An upgrade: a FLAC release of Remixes holding track 1 alone.
+upgrade-push POST /api/v1/release/push bodies/upgrade-push.json
+sleep 8
+mock - POST /mock/qbittorrent/complete?title=remixes-flac&music=formats/01.flac
+upgrade-refresh POST /api/v1/command bodies/command-refresh-downloads.json
+sleep 15
+upgrade-refresh-get GET /api/v1/command/{id:upgrade-refresh}
+upgrade-queue GET /api/v1/queue?page=1&pageSize=20&sortKey=timeleft&sortDirection=ascending&includeUnknownArtistItems=true&includeArtist=false&includeAlbum=true
+upgrade-trackfiles-1344 GET /api/v1/trackfile?albumId=1344
+upgrade-history GET /api/v1/history?page=1&pageSize=12&sortKey=date&sortDirection=descending&includeArtist=false&includeAlbum=false
+mock upgrade-notifications GET /mock/notifications
+mock - POST /mock/notifications/clear
+
+# Always Ascending, with the untagged clips: refused by the refresh, then
+# imported by hand to its first four tracks, as the UI and Unpackerr's
+# hook script do.
+untagged-push POST /api/v1/release/push bodies/untagged-push.json
+sleep 8
+mock - POST /mock/qbittorrent/complete?title=ascending-untagged&music=untagged
+untagged-refresh POST /api/v1/command bodies/command-refresh-downloads.json
+sleep 15
+untagged-refresh-get GET /api/v1/command/{id:untagged-refresh}
+untagged-queue GET /api/v1/queue?page=1&pageSize=20&sortKey=timeleft&sortDirection=ascending&includeUnknownArtistItems=true&includeArtist=false&includeAlbum=true
+untagged-queue-details GET /api/v1/queue/details?albumIds=471
+untagged-history GET /api/v1/history?page=1&pageSize=12&sortKey=date&sortDirection=descending&includeArtist=false&includeAlbum=false
+mock untagged-notifications GET /mock/notifications
+mock - POST /mock/notifications/clear
+manualimport-download GET /api/v1/manualimport?downloadId=1E80FC7CE25682AF0F763F00935EB1F31570F6C3&artistId=27&filterExistingFiles=false&replaceExistingFiles=false
+manualimport-folder GET /api/v1/manualimport?folder=/downloads/music/ascending-untagged&filterExistingFiles=true
+manualimport-missing-folder GET /api/v1/manualimport?folder=/downloads/nothing-here&filterExistingFiles=true
+command-manual-import POST /api/v1/command bodies/command-manual-import.json
+sleep 15
+command-manual-import-get GET /api/v1/command/{id:command-manual-import}
+manualimport-queue-after GET /api/v1/queue?page=1&pageSize=20&sortKey=timeleft&sortDirection=ascending&includeUnknownArtistItems=true&includeArtist=false&includeAlbum=true
+manualimport-trackfiles-471 GET /api/v1/trackfile?albumId=471
+manualimport-album-471 GET /api/v1/album/471
+manualimport-history GET /api/v1/history?page=1&pageSize=12&sortKey=date&sortDirection=descending&includeArtist=false&includeAlbum=false
+mock manualimport-notifications GET /mock/notifications
+mock - POST /mock/notifications/clear
+
+# The previews: what a rename and a retag would change.
+rename-preview-27 GET /api/v1/rename?artistId=27
+rename-preview-1344 GET /api/v1/rename?artistId=27&albumId=1344
+rename-preview-missing GET /api/v1/rename?artistId=999999
+retag-preview-1344 GET /api/v1/retag?artistId=27&albumId=1344
+retag-preview-471 GET /api/v1/retag?artistId=27&albumId=471
+
+# A disk scan of the artist's folder: a file removed from Remixes, its row
+# dropped, with those of the fixture's files that are not on this disk.
+mock - POST /mock/fs/remove?path=/music/Franz%20Ferdinand/Franz%20Ferdinand%20-%20Remixes%20-%2004%20-%20Outsiders%20%28Remixed%20by%20Isol%C3%A9e%29.mp3
+command-rescan-folders POST /api/v1/command bodies/command-rescan-folders.json
+sleep 15
+command-rescan-folders-get GET /api/v1/command/{id:command-rescan-folders}
+rescan-trackfiles-1344 GET /api/v1/trackfile?albumId=1344
+rescan-album-1344 GET /api/v1/album/1344
+rescan-history GET /api/v1/history?page=1&pageSize=12&sortKey=date&sortDirection=descending&includeArtist=false&includeAlbum=false
+mock rescan-notifications GET /mock/notifications
+mock - POST /mock/notifications/clear

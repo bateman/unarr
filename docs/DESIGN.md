@@ -3604,3 +3604,53 @@ could not settle it. What changed, and what was decided on the way:
   Three cases no longer give the release they name, for reasons of the
   data, not of the port (two exact ties, one new release); the test says
   which release the original's rules pick and why.
+
+## 31. Decisions taken in phase 6c (second half)
+
+- **The import follows the original's classes** (`music::import`):
+  `ImportDecisionMaker` with its album and track specifications in the
+  order of their source files, `ImportApprovedTracks` with the upgrade
+  and the move, `CompletedDownloadService`, `ManualImportService`,
+  `DiskScanService`, `RenameTrackFileService`, and the retag preview of
+  `AudioTagService`. The history and download history rows the original's
+  event handlers write are written with the import; the events that are
+  left (`MusicImportEvent`) feed the hub and the notifications.
+- **Identification off the database thread.** It may wait on AcoustID, so
+  it runs on a blocking worker and reads the library one query at a time
+  (`import::library::DbLibrary`), releases kept for the import as the
+  original's lazy loads keep them.
+- **`ImportFailed` is a state of its own.** Lidarr fails an import that
+  leaves tracks behind, with its messages, where Sonarr and Radarr block
+  it; the shared `TrackedDownloadState` gains Lidarr's `ImportFailed`, and
+  a download whose last download history is `DownloadImportIncomplete`
+  comes back failed, with its messages, after a restart.
+- **Rename with the naming settings, renaming off by default.** The
+  fixture and the maintainer's Lidarr keep the files' own names
+  (`RenameTracks` off): a file goes into the artist's folder under its
+  name, as recorded. The track format is ported (`music::naming`) on the
+  shared token machinery, with Lidarr's tokens and cleaning, and checked
+  by `golden-rename`, recorded on a copy of the fixture with renaming on,
+  and by the original's two naming fixtures. Titles are cut in UTF-8
+  bytes, as the originals' `Truncate` counts them, for Sonarr's episode
+  titles as well.
+- **A move never replaces a file**: a link then an unlink, as .NET's
+  `File.Move` does on Unix, so two moves to one destination cannot
+  overwrite each other; a rename where links are not supported.
+- **A move that fails costs nothing**: the folders are checked and made
+  before an upgrade recycles the old files, a recycle that fails keeps
+  the file's row, and a rename whose row cannot be written puts the file
+  back.
+- **The retag preview reads, never writes** (decision 5): the file's tags
+  against those the library gives, diffed as `AudioTag.Diff` does. No
+  cover is embedded, as none is on disk for the original either.
+- **Notifications in Lidarr's words**: Discord and the webhook on grab,
+  import (upgrades included), import failure and rename; Plex on import
+  and rename, by the artist's folder in the music sections. The
+  transports, the status and the back-off are the series side's.
+- **Disk scans drop the rows of files gone without history**, as
+  recorded: the original unlinks their tracks before its history handler
+  reads them.
+- **Not done here, for 6d**: `config/naming/examples` and the
+  reprocessing `POST /manualimport`; possibly also extras (lyrics, other
+  files), root folder watching, `DownloadedAlbumsScan` and the metadata
+  server in scans that add artists (`AddNewArtists`).

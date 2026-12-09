@@ -1,0 +1,867 @@
+[
+  {
+    "after": "notification-create-discord",
+    "messages": [
+      {
+        "body": {
+          "version": "3.1.6.5079"
+        },
+        "name": "version"
+      },
+      {
+        "body": {
+          "action": "created",
+          "resource": {
+            "configContract": "DiscordSettings",
+            "fields": [
+              {
+                "advanced": false,
+                "helpText": "Discord channel webhook url",
+                "isFloat": false,
+                "label": "Webhook URL",
+                "name": "webHookUrl",
+                "order": 0,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "http://127.0.0.1:18989/discord/api/webhooks/100/fixturetoken"
+              },
+              {
+                "advanced": false,
+                "helpText": "The username to post as, defaults to Discord webhook default",
+                "isFloat": false,
+                "label": "Username",
+                "name": "username",
+                "order": 1,
+                "privacy": "userName",
+                "type": "textbox",
+                "value": "Unarr fixture"
+              },
+              {
+                "advanced": false,
+                "helpText": "Change the avatar that is used for messages from this integration",
+                "isFloat": false,
+                "label": "Avatar",
+                "name": "avatar",
+                "order": 2,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": ""
+              },
+              {
+                "advanced": true,
+                "helpText": "Override the Host that shows for this notification, Blank is machine name",
+                "isFloat": false,
+                "label": "Host",
+                "name": "author",
+                "order": 3,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": ""
+              },
+              {
+                "advanced": true,
+                "helpText": "Change the fields that are passed in for this 'on grab' notification",
+                "isFloat": false,
+                "label": "On Grab Fields",
+                "name": "grabFields",
+                "order": 4,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "name": "Overview",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "name": "Rating",
+                    "order": 1,
+                    "value": 1
+                  },
+                  {
+                    "name": "Genres",
+                    "order": 2,
+                    "value": 2
+                  },
+                  {
+                    "name": "Quality",
+                    "order": 3,
+                    "value": 3
+                  },
+                  {
+                    "name": "Group",
+                    "order": 4,
+                    "value": 4
+                  },
+                  {
+                    "name": "Size",
+                    "order": 5,
+                    "value": 5
+                  },
+                  {
+                    "name": "Links",
+                    "order": 6,
+                    "value": 6
+                  },
+                  {
+                    "name": "Release",
+                    "order": 7,
+                    "value": 7
+                  },
+                  {
+                    "name": "Poster",
+                    "order": 8,
+                    "value": 8
+                  },
+                  {
+                    "name": "Fanart",
+                    "order": 9,
+                    "value": 9
+                  },
+                  {
+                    "name": "Indexer",
+                    "order": 10,
+                    "value": 10
+                  },
+                  {
+                    "name": "CustomFormats",
+                    "order": 11,
+                    "value": 11
+                  },
+                  {
+                    "name": "CustomFormatScore",
+                    "order": 12,
+                    "value": 12
+                  }
+                ],
+                "type": "select",
+                "value": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12
+                ]
+              },
+              {
+                "advanced": true,
+                "helpText": "Change the fields that are passed for this 'on import' notification",
+                "isFloat": false,
+                "label": "On Import Fields",
+                "name": "importFields",
+                "order": 5,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "name": "Overview",
+                    "order": 0,
+                    "value": 0
+                  },
+                  {
+                    "name": "Rating",
+                    "order": 1,
+                    "value": 1
+                  },
+                  {
+                    "name": "Genres",
+                    "order": 2,
+                    "value": 2
+                  },
+                  {
+                    "name": "Quality",
+                    "order": 3,
+                    "value": 3
+                  },
+                  {
+                    "name": "Group",
+                    "order": 4,
+                    "value": 4
+                  },
+                  {
+                    "name": "Size",
+                    "order": 5,
+                    "value": 5
+                  },
+                  {
+                    "name": "Links",
+                    "order": 6,
+                    "value": 6
+                  },
+                  {
+                    "name": "Release",
+                    "order": 7,
+                    "value": 7
+                  },
+                  {
+                    "name": "Poster",
+                    "order": 8,
+                    "value": 8
+                  },
+                  {
+                    "name": "Fanart",
+                    "order": 9,
+                    "value": 9
+                  }
+                ],
+                "type": "select",
+                "value": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ]
+              }
+            ],
+            "id": 3,
+            "implementation": "Discord",
+            "implementationName": "Discord",
+            "includeHealthWarnings": false,
+            "infoLink": "https://wiki.servarr.com/lidarr/supported#discord",
+            "name": "Mock Discord",
+            "onAlbumDelete": false,
+            "onApplicationUpdate": false,
+            "onArtistAdd": false,
+            "onArtistDelete": false,
+            "onDownloadFailure": false,
+            "onGrab": true,
+            "onHealthIssue": false,
+            "onHealthRestored": false,
+            "onImportFailure": true,
+            "onReleaseImport": true,
+            "onRename": true,
+            "onTrackRetag": false,
+            "onUpgrade": true,
+            "supportsOnAlbumDelete": true,
+            "supportsOnApplicationUpdate": true,
+            "supportsOnArtistAdd": true,
+            "supportsOnArtistDelete": true,
+            "supportsOnDownloadFailure": true,
+            "supportsOnGrab": true,
+            "supportsOnHealthIssue": true,
+            "supportsOnHealthRestored": true,
+            "supportsOnImportFailure": true,
+            "supportsOnReleaseImport": true,
+            "supportsOnRename": true,
+            "supportsOnTrackRetag": true,
+            "supportsOnUpgrade": true,
+            "tags": []
+          }
+        },
+        "name": "notification"
+      }
+    ]
+  },
+  {
+    "after": "notification-create-webhook",
+    "messages": [
+      {
+        "body": {
+          "action": "created",
+          "resource": {
+            "configContract": "WebhookSettings",
+            "fields": [
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "URL",
+                "name": "url",
+                "order": 0,
+                "privacy": "normal",
+                "type": "url",
+                "value": "http://127.0.0.1:18989/webhook"
+              },
+              {
+                "advanced": false,
+                "helpText": "Which HTTP method to use submit to the Webservice",
+                "isFloat": false,
+                "label": "Method",
+                "name": "method",
+                "order": 1,
+                "privacy": "normal",
+                "selectOptions": [
+                  {
+                    "name": "POST",
+                    "order": 1,
+                    "value": 1
+                  },
+                  {
+                    "name": "PUT",
+                    "order": 2,
+                    "value": 2
+                  }
+                ],
+                "type": "select",
+                "value": 1
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Username",
+                "name": "username",
+                "order": 2,
+                "privacy": "userName",
+                "type": "textbox",
+                "value": "hook"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Password",
+                "name": "password",
+                "order": 3,
+                "privacy": "password",
+                "type": "password",
+                "value": "********"
+              },
+              {
+                "advanced": true,
+                "isFloat": false,
+                "label": "Headers",
+                "name": "headers",
+                "order": 4,
+                "privacy": "normal",
+                "type": "keyValueList",
+                "value": [
+                  {
+                    "key": "X-Fixture",
+                    "value": "yes"
+                  }
+                ]
+              }
+            ],
+            "id": 4,
+            "implementation": "Webhook",
+            "implementationName": "Webhook",
+            "includeHealthWarnings": false,
+            "infoLink": "https://wiki.servarr.com/lidarr/supported#webhook",
+            "name": "Mock Webhook",
+            "onAlbumDelete": false,
+            "onApplicationUpdate": false,
+            "onArtistAdd": false,
+            "onArtistDelete": false,
+            "onDownloadFailure": false,
+            "onGrab": true,
+            "onHealthIssue": false,
+            "onHealthRestored": false,
+            "onImportFailure": true,
+            "onReleaseImport": true,
+            "onRename": true,
+            "onTrackRetag": true,
+            "onUpgrade": true,
+            "supportsOnAlbumDelete": true,
+            "supportsOnApplicationUpdate": true,
+            "supportsOnArtistAdd": true,
+            "supportsOnArtistDelete": true,
+            "supportsOnDownloadFailure": true,
+            "supportsOnGrab": true,
+            "supportsOnHealthIssue": true,
+            "supportsOnHealthRestored": true,
+            "supportsOnImportFailure": true,
+            "supportsOnReleaseImport": true,
+            "supportsOnRename": true,
+            "supportsOnTrackRetag": true,
+            "supportsOnUpgrade": true,
+            "tags": []
+          }
+        },
+        "name": "notification"
+      }
+    ]
+  },
+  {
+    "after": "notification-create-plex",
+    "messages": [
+      {
+        "body": {
+          "action": "created",
+          "resource": {
+            "configContract": "PlexServerSettings",
+            "fields": [
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Host",
+                "name": "host",
+                "order": 0,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": "127.0.0.1"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Port",
+                "name": "port",
+                "order": 1,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": 18989
+              },
+              {
+                "advanced": false,
+                "helpText": "Connect to Plex over HTTPS instead of HTTP",
+                "isFloat": false,
+                "label": "Use SSL",
+                "name": "useSsl",
+                "order": 2,
+                "privacy": "normal",
+                "type": "checkbox",
+                "value": false
+              },
+              {
+                "advanced": true,
+                "helpText": "Adds a prefix to the Plex url, such as http://[host]:[port]/[urlBase]/plex",
+                "isFloat": false,
+                "label": "URL Base",
+                "name": "urlBase",
+                "order": 3,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": ""
+              },
+              {
+                "advanced": true,
+                "isFloat": false,
+                "label": "Auth Token",
+                "name": "authToken",
+                "order": 4,
+                "privacy": "apiKey",
+                "type": "textbox",
+                "value": "********"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Authenticate with Plex.tv",
+                "name": "signIn",
+                "order": 5,
+                "privacy": "normal",
+                "type": "oAuth",
+                "value": "startOAuth"
+              },
+              {
+                "advanced": false,
+                "isFloat": false,
+                "label": "Update Library",
+                "name": "updateLibrary",
+                "order": 6,
+                "privacy": "normal",
+                "type": "checkbox",
+                "value": true
+              },
+              {
+                "advanced": true,
+                "helpText": "Lidarr path, used to modify series paths when Plex sees library path location differently from Lidarr (Requires 'Update Library')",
+                "isFloat": false,
+                "label": "Map Paths From",
+                "name": "mapFrom",
+                "order": 7,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": ""
+              },
+              {
+                "advanced": true,
+                "helpText": "Plex path, used to modify series paths when Plex sees library path location differently from Lidarr (Requires 'Update Library')",
+                "isFloat": false,
+                "label": "Map Paths To",
+                "name": "mapTo",
+                "order": 8,
+                "privacy": "normal",
+                "type": "textbox",
+                "value": ""
+              }
+            ],
+            "id": 5,
+            "implementation": "PlexServer",
+            "implementationName": "Plex Media Server",
+            "includeHealthWarnings": false,
+            "infoLink": "https://wiki.servarr.com/lidarr/supported#plexserver",
+            "name": "Mock Plex",
+            "onAlbumDelete": false,
+            "onApplicationUpdate": false,
+            "onArtistAdd": false,
+            "onArtistDelete": false,
+            "onDownloadFailure": false,
+            "onGrab": false,
+            "onHealthIssue": false,
+            "onHealthRestored": false,
+            "onImportFailure": false,
+            "onReleaseImport": true,
+            "onRename": true,
+            "onTrackRetag": false,
+            "onUpgrade": true,
+            "supportsOnAlbumDelete": true,
+            "supportsOnApplicationUpdate": false,
+            "supportsOnArtistAdd": true,
+            "supportsOnArtistDelete": true,
+            "supportsOnDownloadFailure": false,
+            "supportsOnGrab": false,
+            "supportsOnHealthIssue": false,
+            "supportsOnHealthRestored": false,
+            "supportsOnImportFailure": false,
+            "supportsOnReleaseImport": true,
+            "supportsOnRename": true,
+            "supportsOnTrackRetag": true,
+            "supportsOnUpgrade": true,
+            "tags": []
+          }
+        },
+        "name": "notification"
+      }
+    ]
+  },
+  {
+    "after": "command-rename-files",
+    "messages": [
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "body": {
+              "artistId": 56,
+              "files": [
+                18610,
+                43787,
+                43797,
+                43814,
+                43823,
+                43832,
+                43841,
+                43850,
+                43860,
+                43869
+              ],
+              "isExclusive": false,
+              "isLongRunning": false,
+              "isTypeExclusive": false,
+              "name": "RenameFiles",
+              "requiresDiskAccess": true,
+              "sendUpdatesToClient": true,
+              "suppressMessages": false,
+              "trigger": "manual",
+              "updateScheduledTask": true
+            },
+            "commandName": "Rename Files",
+            "id": 522739,
+            "message": "Renaming 10 files for Porno for Pyros",
+            "name": "RenameFiles",
+            "priority": "normal",
+            "queued": "2026-12-09T04:02:46Z",
+            "result": "unknown",
+            "sendUpdatesToClient": true,
+            "started": "2026-12-09T04:02:46Z",
+            "stateChangeTime": "2026-12-09T04:02:46Z",
+            "status": "started",
+            "trigger": "manual",
+            "updateScheduledTask": true
+          }
+        },
+        "name": "command"
+      },
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "added": "2026-03-07T15:37:19Z",
+            "artistName": "Porno for Pyros",
+            "artistType": "Group",
+            "cleanName": "pornoforpyros",
+            "disambiguation": "",
+            "discogsId": 0,
+            "ended": true,
+            "foreignArtistId": "211ee5ca-67e3-4845-8313-6e6cbab95b1b",
+            "genres": [],
+            "id": 56,
+            "images": [],
+            "lastAlbum": {
+              "albumType": "Album",
+              "anyReleaseOk": true,
+              "artist": {
+                "added": "2026-03-07T15:37:19Z",
+                "artistName": "Porno for Pyros",
+                "artistType": "Group",
+                "cleanName": "pornoforpyros",
+                "disambiguation": "",
+                "discogsId": 0,
+                "ended": true,
+                "foreignArtistId": "211ee5ca-67e3-4845-8313-6e6cbab95b1b",
+                "genres": [],
+                "id": 56,
+                "images": [],
+                "lastAlbum": null,
+                "links": [
+                  {
+                    "name": "discogs",
+                    "url": "https://www.discogs.com/artist/252152"
+                  },
+                  {
+                    "name": "wikidata",
+                    "url": "https://www.wikidata.org/wiki/Q932429"
+                  },
+                  {
+                    "name": "allmusic",
+                    "url": "https://www.allmusic.com/artist/mn0000355208"
+                  },
+                  {
+                    "name": "rateyourmusic",
+                    "url": "https://rateyourmusic.com/artist/porno_for_pyros"
+                  },
+                  {
+                    "name": "spotify",
+                    "url": "https://open.spotify.com/artist/58etTNn7xmsQZhjnfjpAXL"
+                  },
+                  {
+                    "name": "apple",
+                    "url": "https://music.apple.com/gb/artist/175963"
+                  },
+                  {
+                    "name": "tidal",
+                    "url": "https://tidal.com/artist/13897"
+                  },
+                  {
+                    "name": "deezer",
+                    "url": "https://www.deezer.com/artist/266682"
+                  }
+                ],
+                "metadataProfileId": 1,
+                "monitorNewItems": "all",
+                "monitored": false,
+                "nextAlbum": null,
+                "path": "/music/Porno for Pyros",
+                "qualityProfileId": 2,
+                "ratings": {
+                  "value": 8.0,
+                  "votes": 1
+                },
+                "sortName": "porno for pyros",
+                "status": "ended",
+                "tadbId": 0,
+                "tags": []
+              },
+              "artistId": 56,
+              "disambiguation": "",
+              "duration": 2316000,
+              "foreignAlbumId": "0ef41724-84e2-4418-bf6e-d85ab6b0dc19",
+              "genres": [],
+              "id": 1608,
+              "images": [
+                {
+                  "coverType": "cover",
+                  "extension": ".jpg",
+                  "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/8252d38c-8d61-49dd-9e9c-3d9f231df8b1/40465792989-1200.jpg"
+                }
+              ],
+              "links": [],
+              "media": [
+                {
+                  "mediumFormat": "Vinyl",
+                  "mediumName": "",
+                  "mediumNumber": 1
+                }
+              ],
+              "mediumCount": 1,
+              "monitored": true,
+              "overview": "",
+              "profileId": 2,
+              "ratings": {
+                "value": 0,
+                "votes": 0
+              },
+              "releaseDate": "2024-10-25T00:00:00Z",
+              "releases": [
+                {
+                  "albumId": 1608,
+                  "country": [
+                    "United States"
+                  ],
+                  "disambiguation": "",
+                  "duration": 2316000,
+                  "foreignReleaseId": "8252d38c-8d61-49dd-9e9c-3d9f231df8b1",
+                  "format": "Vinyl",
+                  "id": 14300,
+                  "label": [
+                    "Rhino Vinyl"
+                  ],
+                  "media": [
+                    {
+                      "mediumFormat": "Vinyl",
+                      "mediumName": "",
+                      "mediumNumber": 1
+                    }
+                  ],
+                  "mediumCount": 1,
+                  "monitored": true,
+                  "status": "Official",
+                  "title": "Pyrotechnics: Porno for Pyros' Latest & Greatest",
+                  "trackCount": 10
+                },
+                {
+                  "albumId": 1608,
+                  "country": [
+                    "[Worldwide]"
+                  ],
+                  "disambiguation": "",
+                  "duration": 2323000,
+                  "foreignReleaseId": "5bda0e87-5c4f-4671-8e85-e5bd8fe5f765",
+                  "format": "Digital Media",
+                  "id": 14301,
+                  "label": [
+                    "Rhino",
+                    "Warner Records"
+                  ],
+                  "media": [
+                    {
+                      "mediumFormat": "Digital Media",
+                      "mediumName": "",
+                      "mediumNumber": 1
+                    }
+                  ],
+                  "mediumCount": 1,
+                  "monitored": false,
+                  "status": "Official",
+                  "title": "Pyrotechnics: Porno For Pyros' Latest & Greatest",
+                  "trackCount": 10
+                }
+              ],
+              "secondaryTypes": [
+                "Compilation"
+              ],
+              "title": "Pyrotechnics: Porno for Pyros' Latest & Greatest"
+            },
+            "links": [
+              {
+                "name": "discogs",
+                "url": "https://www.discogs.com/artist/252152"
+              },
+              {
+                "name": "wikidata",
+                "url": "https://www.wikidata.org/wiki/Q932429"
+              },
+              {
+                "name": "allmusic",
+                "url": "https://www.allmusic.com/artist/mn0000355208"
+              },
+              {
+                "name": "rateyourmusic",
+                "url": "https://rateyourmusic.com/artist/porno_for_pyros"
+              },
+              {
+                "name": "spotify",
+                "url": "https://open.spotify.com/artist/58etTNn7xmsQZhjnfjpAXL"
+              },
+              {
+                "name": "apple",
+                "url": "https://music.apple.com/gb/artist/175963"
+              },
+              {
+                "name": "tidal",
+                "url": "https://tidal.com/artist/13897"
+              },
+              {
+                "name": "deezer",
+                "url": "https://www.deezer.com/artist/266682"
+              }
+            ],
+            "metadataProfileId": 1,
+            "monitorNewItems": "all",
+            "monitored": false,
+            "nextAlbum": null,
+            "path": "/music/Porno for Pyros",
+            "qualityProfileId": 2,
+            "ratings": {
+              "value": 8.0,
+              "votes": 1
+            },
+            "rootFolderPath": "/music",
+            "sortName": "porno for pyros",
+            "statistics": {
+              "albumCount": 3,
+              "percentOfTracks": 32.25806451612903,
+              "sizeOnDisk": 45746372,
+              "totalTrackCount": 31,
+              "trackCount": 31,
+              "trackFileCount": 10
+            },
+            "status": "ended",
+            "tadbId": 0,
+            "tags": []
+          }
+        },
+        "name": "artist"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "system/task"
+      },
+      {
+        "body": {
+          "action": "updated",
+          "resource": {
+            "body": {
+              "artistId": 56,
+              "files": [
+                18610,
+                43787,
+                43797,
+                43814,
+                43823,
+                43832,
+                43841,
+                43850,
+                43860,
+                43869
+              ],
+              "isExclusive": false,
+              "isLongRunning": false,
+              "isTypeExclusive": false,
+              "name": "RenameFiles",
+              "requiresDiskAccess": true,
+              "sendUpdatesToClient": true,
+              "suppressMessages": false,
+              "trigger": "manual",
+              "updateScheduledTask": true
+            },
+            "commandName": "Rename Files",
+            "duration": "00:00:00.2109013",
+            "ended": "2026-12-09T04:02:47Z",
+            "id": 522739,
+            "message": "10 selected track files renamed for Porno for Pyros",
+            "name": "RenameFiles",
+            "priority": "normal",
+            "queued": "2026-12-09T04:02:46Z",
+            "result": "successful",
+            "sendUpdatesToClient": true,
+            "started": "2026-12-09T04:02:46Z",
+            "stateChangeTime": "2026-12-09T04:02:46Z",
+            "status": "completed",
+            "trigger": "manual",
+            "updateScheduledTask": true
+          }
+        },
+        "name": "command"
+      },
+      {
+        "body": {
+          "action": "sync"
+        },
+        "name": "health"
+      }
+    ]
+  }
+]

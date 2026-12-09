@@ -67,6 +67,8 @@ pub enum Event {
     /// Lidarr's `AlbumGrabbedEvent`: the albums of a release sent to a
     /// client.
     AlbumsGrabbed { album_ids: Vec<i64> },
+    /// What Lidarr's import raised.
+    MusicImport(Box<crate::music::import::events::MusicImportEvent>),
     /// `SeriesUpdatedEvent` and `MediaCoversUpdatedEvent` with a change:
     /// the series resource the UI holds is stale.
     SeriesUpdated { series_id: i64 },
@@ -154,6 +156,8 @@ pub struct Runtime {
     notifier: Arc<Notifier>,
     /// Radarr's notifications, over the same connections and transports.
     movie_notifier: Option<Arc<crate::movies::notifications::MovieNotifier>>,
+    /// Lidarr's notifications, over the series side's.
+    music_notifier: Option<Arc<crate::music::notifications::MusicNotifier>>,
     /// When the runtime came up, for the health checks' startup grace.
     started_at: DateTime<Utc>,
     /// `_hasRunHealthChecksAfterGracePeriod`: health verdicts reach the
@@ -320,6 +324,11 @@ impl Runtime {
             side.downloads.set_notifier(movie_notifier.clone());
             movie_notifier
         });
+        let music_notifier = music.as_ref().map(|side| {
+            let n = Arc::new(crate::music::notifications::MusicNotifier::new(notifier.clone()));
+            side.downloads.set_notifier(n.clone());
+            n
+        });
         // Room for a scan of the whole library, which raises an event per
         // file gone: a listener that falls behind loses the oldest, and the
         // UI would never hear of them.
@@ -371,6 +380,7 @@ impl Runtime {
             waiting_on_commands: tokio::sync::Semaphore::new(WORKERS - 1),
             notifier,
             movie_notifier,
+            music_notifier,
             started_at: now,
             health_armed: std::sync::atomic::AtomicBool::new(false),
             metadata: std::sync::RwLock::new(Arc::new(crate::metadata::Skyhook::new(
@@ -514,6 +524,11 @@ impl Runtime {
 
     pub fn notifier(&self) -> &Arc<Notifier> {
         &self.notifier
+    }
+
+    /// Lidarr's notifications; `None` for the other runtimes.
+    pub fn music_notifier(&self) -> Option<&Arc<crate::music::notifications::MusicNotifier>> {
+        self.music_notifier.as_ref()
     }
 
     /// Radarr's notifications; `None` for Sonarr's runtime.
@@ -1403,6 +1418,9 @@ impl Runtime {
             | CommandBody::ArtistSearch { .. }
             | CommandBody::MissingAlbumSearch { .. }
             | CommandBody::CutoffUnmetAlbumSearch { .. }
+            | CommandBody::ManualImportTracks { .. }
+            | CommandBody::RescanFolders { .. }
+            | CommandBody::RenameTrackFiles { .. }
             | CommandBody::RenameMovieFolder { .. }
             | CommandBody::MoviesSearch { .. }
             | CommandBody::MissingMoviesSearch { .. }
@@ -1477,8 +1495,68 @@ impl Runtime {
                 return Ok(());
             }
             CommandBody::ProcessMonitoredDownloads => {
-                // Importing is milestone 6c's: the queue is only told.
+                let env = self.music_decision_env(side).await?;
+                let events =
+                    crate::music::import::completed::process_monitored_downloads(&side.downloads, env)
+                        .await?;
+                self.emit_music_import_events(side, events).await;
+                // `DownloadsProcessedEvent` -> the queue.
                 self.emit(Event::QueueUpdated);
+                return Ok(());
+            }
+            CommandBody::ManualImportTracks {
+                files,
+                import_mode,
+                replace_existing_files,
+            } => {
+                let env = self.music_decision_env(side).await?;
+                let (downloads, files, mode, replace) = (
+                    side.downloads.clone(),
+                    files.clone(),
+                    *import_mode,
+                    *replace_existing_files,
+                );
+                let (_, events, message) = tokio::task::spawn_blocking(move || {
+                    crate::music::import::manual::execute(&env, &downloads, &files, mode, replace)
+                })
+                .await?;
+                self.emit_music_import_events(side, events).await;
+                side.downloads.rebuild_queue_now(self.now());
+                self.emit(Event::QueueUpdated);
+                progress(message);
+                return Ok(());
+            }
+            CommandBody::RescanFolders {
+                folders,
+                filter,
+                add_new_artists,
+                artist_ids,
+            } => {
+                let env = self.music_decision_env(side).await?;
+                let options = crate::music::import::scan::ScanOptions {
+                    folders: folders.clone(),
+                    filter: crate::music::import::scan::parse_filter(filter),
+                    add_new_artists: *add_new_artists,
+                    artist_ids: artist_ids.clone().unwrap_or_default(),
+                };
+                let (events, message) =
+                    tokio::task::spawn_blocking(move || crate::music::import::scan::scan(&env, &options))
+                        .await?;
+                self.emit_music_import_events(side, events).await;
+                progress(message);
+                return Ok(());
+            }
+            CommandBody::RenameTrackFiles { artist_id, files } => {
+                let env = self.music_decision_env(side).await?;
+                let (artist_id, files) = (*artist_id, files.clone());
+                let (events, messages) = tokio::task::spawn_blocking(move || {
+                    crate::music::import::rename::rename_files(&env, artist_id, &files)
+                })
+                .await?;
+                for m in messages {
+                    progress(m);
+                }
+                self.emit_music_import_events(side, events).await;
                 return Ok(());
             }
             CommandBody::MessagingCleanup => return self.queue.clean(now).await,
@@ -1497,6 +1575,58 @@ impl Runtime {
             self.emit(Event::QueueUpdated);
         }
         Ok(())
+    }
+
+    /// What Lidarr's import decisions read: the settings, `fpcalc` and
+    /// AcoustID, the clock.
+    async fn music_decision_env(
+        &self,
+        side: &crate::music::commands::MusicSide,
+    ) -> anyhow::Result<crate::music::import::decide::DecisionEnv> {
+        let (config, allow) = self
+            .db
+            .call(|conn| {
+                Ok((
+                    crate::store::config::MediaManagementConfig::load(conn)?,
+                    crate::music::fingerprint::AllowFingerprinting::load(conn)?,
+                ))
+            })
+            .await?;
+        Ok(crate::music::import::decide::DecisionEnv {
+            db: self.db.clone(),
+            acoustid: Some(crate::music::fingerprint::AcoustIdClient {
+                client: side.http.clone().unwrap_or_else(|| crate::http::shared().clone()),
+                upstreams: self.augment().upstreams().clone(),
+            }),
+            fpcalc: crate::music::fingerprint::detected(),
+            allow_fingerprinting: allow,
+            config,
+            now: self.now(),
+        })
+    }
+
+    /// [`Self::music_decision_env`] for Lidarr's side, for the API's
+    /// manual import.
+    pub async fn music_env(&self) -> anyhow::Result<crate::music::import::decide::DecisionEnv> {
+        let side = self.music.as_ref().ok_or_else(|| anyhow::anyhow!("not Lidarr"))?;
+        self.music_decision_env(side).await
+    }
+
+    /// What Lidarr's import raised: told to the hub, and to the
+    /// notifications.
+    async fn emit_music_import_events(
+        &self,
+        side: &crate::music::commands::MusicSide,
+        events: Vec<crate::music::import::events::MusicImportEvent>,
+    ) {
+        if let Some(notifier) = &self.music_notifier {
+            notifier
+                .on_import_events(&events, &side.downloads, self.now())
+                .await;
+        }
+        for e in events {
+            self.emit(Event::MusicImport(Box::new(e)));
+        }
     }
 
     /// Radarr's commands: the ones about movies done by its side, the

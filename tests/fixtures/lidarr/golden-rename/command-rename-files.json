@@ -1,0 +1,47 @@
+{
+  "body": {
+    "body": {
+      "artistId": 56,
+      "files": [
+        18610,
+        43787,
+        43797,
+        43814,
+        43823,
+        43832,
+        43841,
+        43850,
+        43860,
+        43869
+      ],
+      "isExclusive": false,
+      "isLongRunning": false,
+      "isTypeExclusive": false,
+      "name": "RenameFiles",
+      "requiresDiskAccess": true,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Rename Files",
+    "id": 522739,
+    "name": "RenameFiles",
+    "priority": "normal",
+    "queued": "2026-12-09T04:02:46Z",
+    "result": "unknown",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-09T04:02:46Z",
+    "stateChangeTime": "2026-12-09T04:02:46Z",
+    "status": "started",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-09T04:02:46Z",
+  "request": {
+    "body": "bodies/command-rename-files.json",
+    "method": "POST",
+    "path": "/api/v1/command"
+  },
+  "status": 201
+}

@@ -386,6 +386,7 @@ async fn lidarr_acquisition_goldens_match() {
             downloads: None,
             tv: None,
             movies: None,
+            music: None,
         },
     )
     .await
@@ -502,6 +503,402 @@ async fn lidarr_acquisition_goldens_match() {
     assert!(
         failures.is_empty(),
         "{} of {checked} acquisition goldens differ:\n{}",
+        failures.len(),
+        failures.join("\n")
+    );
+}
+
+/// How each answer of the import recording is compared.
+fn import_mode(name: &str) -> Mode {
+    const CLOCKS: &[&str] = &[
+        "queued",
+        "started",
+        "ended",
+        "duration",
+        "stateChangeTime",
+        "lastExecutionTime",
+        "id",
+    ];
+    match name {
+        // A command just posted may or may not have started.
+        "import-refresh-1"
+        | "upgrade-refresh"
+        | "untagged-refresh"
+        | "command-manual-import"
+        | "command-rescan-folders"
+        | "command-rename-files" => Mode::Exact(&[
+            "queued",
+            "started",
+            "ended",
+            "duration",
+            "stateChangeTime",
+            "lastExecutionTime",
+            "id",
+            "status",
+            "message",
+        ]),
+        n if n.ends_with("-get") => Mode::Exact(CLOCKS),
+        // The replay's clock keeps whole seconds.
+        n if n.contains("-push") => Mode::Exact(&["age", "ageHours", "ageMinutes"]),
+        // The test's message names the mock's address, the replay's port.
+        n if n.starts_with("notification-create") || n.starts_with("downloadclient-create") => {
+            Mode::Exact(&[])
+        }
+        // The clients' clocks.
+        // Ties on the sort key come out in any order.
+        n if n.contains("queue") => {
+            Mode::Unordered(&["timeleft", "estimatedCompletionTime", "added", "lastSearchTime"])
+        }
+        n if n.contains("history") => {
+            Mode::Exact(&["date", "age", "ageHours", "ageMinutes", "publishedDate"])
+        }
+        n if n.contains("trackfiles") => Mode::Exact(&["dateAdded"]),
+        // The original lists a folder in the order the disk enumerates it.
+        // Its ids hash the path, the replay's folder here.
+        n if n.starts_with("manualimport") && !n.contains("-album") => Mode::Multiset(&["id"]),
+        "rename-preview-missing" => Mode::Exact(&["description"]),
+        // What the targets received: when it was sent, and the files' clocks.
+        n if n.ends_with("notifications") => Mode::Exact(&["timestamp", "dateAdded"]),
+        n if n.starts_with("import-album")
+            || n.starts_with("rescan-album")
+            || n.starts_with("manualimport-album") =>
+        {
+            Mode::Exact(&["lastSearchTime"])
+        }
+        _ => Mode::Exact(&[]),
+    }
+}
+
+/// A stand-in `fpcalc` answering as the original's does for the clips,
+/// by the track number in the file's name (`tests/fixtures/music/fingerprints.json`).
+fn fpcalc_stand_in(dir: &Path) -> PathBuf {
+    let known: Value = serde_json::from_str(
+        &std::fs::read_to_string(fixture_dir().join("../music/fingerprints.json"))
+            .expect("the clips' fingerprints"),
+    )
+    .expect("fingerprints.json");
+    let mut cases = String::new();
+    for n in ["01", "02", "03", "04"] {
+        let fp = &known[n];
+        cases.push_str(&format!(
+            "  *{n}*) echo '{{\"duration\": {}, \"fingerprint\": \"{}\"}}' ;;\n",
+            fp["duration"],
+            fp["fingerprint"].as_str().expect("a fingerprint")
+        ));
+    }
+    let script = dir.join("fpcalc");
+    std::fs::write(
+        &script,
+        format!(
+            "#!/bin/sh\nif [ \"$1\" = -version ]; then echo 'fpcalc version 1.6.0'; exit 0; fi\nfor f; do :; done\ncase \"$(basename \"$f\")\" in\n{cases}  *) exit 2 ;;\nesac\n"
+        ),
+    )
+    .expect("the stand-in");
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755)).expect("executable");
+    script
+}
+
+/// A hub message's key: the name, the action and the resource's id; a
+/// command by its name and last message once it ended; `None` for the
+/// rest.
+fn import_hub_key(message: &Value) -> Option<String> {
+    let name = message["name"].as_str()?;
+    let body = &message["body"];
+    let action = body["action"].as_str().unwrap_or("");
+    let resource = body["resource"].as_object()?;
+    match name {
+        "queue/status" | "version" => None,
+        "command" => (resource.get("status")? == "completed").then(|| {
+            format!(
+                "command {} ended",
+                resource.get("name").map(|v| v.to_string()).unwrap_or_default()
+            )
+        }),
+        _ => Some(format!(
+            "{name} {action} id={}",
+            resource.get("id").map(|v| v.to_string()).unwrap_or_default()
+        )),
+    }
+}
+
+/// Milestone 6c, second half: downloads of the clips imported by the
+/// refresh (with tags), refused (an upgrade with missing tracks, the
+/// untagged clips) and imported by hand, the previews of a rename and a
+/// retag, and a disk scan, with the history, the hub and what Discord, the
+/// webhook and Plex received, replayed against the Rust mock as the real
+/// Lidarr was recorded against the Python one
+/// (`tests/fixtures/lidarr/golden-import`).
+#[tokio::test]
+async fn lidarr_import_goldens_match() {
+    replay_music_goldens("golden-import", None).await;
+}
+
+/// Milestone 6c, second half: the rename previews of the nine artists and
+/// a `RenameFiles` of one, on the fixture with renaming on, with the
+/// history, the hub and what the three targets received
+/// (`tests/fixtures/lidarr/golden-rename`).
+#[tokio::test]
+async fn lidarr_rename_goldens_match() {
+    replay_music_goldens(
+        "golden-rename",
+        Some("UPDATE naming_config SET rename_tracks = 1"),
+    )
+    .await;
+}
+
+/// Replays a set of music goldens recorded on the fixture (with `setup`
+/// run on the library first, as the recording's `setup.sh` changed the
+/// copy) against the Rust mock, the files under a folder of its own.
+async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
+    let golden_dir = fixture_dir().join(set);
+    let root = std::env::temp_dir().join(format!("unarr-lidarr-{set}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    let downloads = root.join("downloads");
+    let music = root.join("music");
+    std::fs::create_dir_all(&downloads).expect("downloads dir");
+    std::fs::create_dir_all(&music).expect("music dir");
+    std::fs::write(music.join(".unarr-fixture"), "").expect("the marker");
+    let mappings: Vec<(String, &str)> = vec![
+        (downloads.to_string_lossy().into_owned(), "/downloads"),
+        (music.to_string_lossy().into_owned(), "/music"),
+    ];
+    // The stand-in is process-wide: only the set that fingerprints sets
+    // it, so that the sets can run side by side.
+    let fingerprints = set == "golden-import";
+    if fingerprints {
+        let fpcalc = fpcalc_stand_in(&root);
+        unarr_core::music::fingerprint::set_fpcalc_path(Some(fpcalc));
+    }
+    let mock = unarr_mock::Mock::start_with(
+        unarr_mock::fixtures_dir(),
+        0,
+        unarr_mock::MockDirs {
+            downloads: Some(downloads.clone()),
+            tv: None,
+            movies: None,
+            music: Some(music.clone()),
+        },
+    )
+    .await
+    .expect("a mock on a free port");
+    let state = build_state(&root);
+    state.set_metadata_upstreams(unarr_core::metadata::Upstreams::mock(&mock.url()));
+    let music_text = music.to_string_lossy().into_owned();
+    state
+        .db()
+        .call(move |conn| {
+            for table in ["root_folders", "artists", "track_files"] {
+                conn.execute(
+                    &format!("UPDATE {table} SET path = ?1 || substr(path, 7) WHERE path LIKE '/music%'"),
+                    [&music_text],
+                )?;
+            }
+            if let Some(sql) = setup {
+                conn.execute_batch(sql)?;
+            }
+            Ok(())
+        })
+        .await
+        .expect("the library under the replay's folder");
+    let goldens = load_goldens(&golden_dir);
+    let start = goldens
+        .iter()
+        .filter_map(|g| g.recorded_at)
+        .min()
+        .expect("a recording time");
+    state
+        .db()
+        .call(move |conn| {
+            let ids: Vec<i64> = conn
+                .prepare("SELECT id FROM scheduled_tasks")?
+                .query_map([], |r| r.get(0))?
+                .collect::<Result<_, _>>()?;
+            for id in ids {
+                unarr_core::store::providers::set_scheduled_task_execution(conn, id, start, start)?;
+            }
+            Ok(())
+        })
+        .await
+        .expect("freeze the scheduled tasks");
+    state.set_now(Some(start));
+    state.start_runtime().await.expect("the runtime");
+    let mut hub = state.hub().subscribe();
+    let app = unarr_api::router(state.clone());
+    let session = login_cookie(&app).await;
+    let only: Vec<String> = std::env::var("UNARR_CONTRACT_ONLY")
+        .map(|v| v.split(',').map(str::to_string).collect())
+        .unwrap_or_default();
+    let dump: Vec<String> = std::env::var("UNARR_CONTRACT_DUMP")
+        .map(|v| v.split(',').map(str::to_string).collect())
+        .unwrap_or_default();
+    let mut ids = std::collections::HashMap::new();
+    let mut failures = Vec::new();
+    let mut checked = 0;
+    let mut stretches: Vec<std::collections::BTreeSet<String>> = vec![Default::default()];
+    let heard = |hub: &mut tokio::sync::broadcast::Receiver<Value>,
+                 stretches: &mut Vec<std::collections::BTreeSet<String>>| {
+        while let Ok(m) = hub.try_recv() {
+            let m = unmap_paths(&m, &mappings);
+            if let Some(k) = import_hub_key(&m) {
+                stretches.last_mut().unwrap().insert(k);
+            }
+        }
+    };
+    for g in &goldens {
+        heard(&mut hub, &mut stretches);
+        if g.method == "sleep" {
+            let seconds: i64 = g.path.parse().expect("sleep seconds");
+            state.set_now(Some(state.now() + chrono::Duration::seconds(seconds)));
+            tokio::time::timeout(
+                std::time::Duration::from_secs(60),
+                state.commands().expect("the runtime").wait_idle(),
+            )
+            .await
+            .expect("commands finish within a minute");
+            tokio::time::sleep(std::time::Duration::from_millis(300)).await;
+            heard(&mut hub, &mut stretches);
+            stretches.push(Default::default());
+            continue;
+        }
+        state.set_now(g.recorded_at);
+        let mut sent = g.clone();
+        sent.path = substitute_ids(&g.path, &ids);
+        if g.to_mock {
+            let mut path = sent.path.clone();
+            for (replay, recorded) in &mappings {
+                path = path.replace(&format!("path={recorded}"), &format!("path={replay}"));
+            }
+            let (status, bytes) = mock.call(&g.method, &path, b"");
+            if g.name == "-" {
+                if !status.is_success() {
+                    failures.push(format!("mock {} {path}: {status}", g.method));
+                }
+                continue;
+            }
+            if !only.is_empty() && !only.iter().any(|p| g.name.starts_with(p.as_str())) {
+                continue;
+            }
+            checked += 1;
+            let mut body: Value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
+            body = unmap_paths(&body, &mappings);
+            swap_mock_port(&mut body, mock.port(), RECORDED_MOCK_PORT);
+            if dump.contains(&g.name) {
+                eprintln!(
+                    "--- {} (mock):\n{}",
+                    g.name,
+                    serde_json::to_string_pretty(&body).unwrap_or_default()
+                );
+            }
+            let problems = compare(import_mode(&g.name), &g.body, &body);
+            if !problems.is_empty() {
+                failures.push(format!("{} (mock):\n    {}", g.name, problems.join("\n    ")));
+            }
+            continue;
+        }
+        if let Some(body) = &g.request_body {
+            let mut json: Value = serde_json::from_str(&map_paths(body, &mappings)).expect("a JSON body");
+            swap_mock_port(&mut json, RECORDED_MOCK_PORT, mock.port());
+            sent.request_body = Some(json.to_string());
+        }
+        sent.path = map_paths(&sent.path, &mappings);
+        let (status, body) = send(&app, &sent, &session).await;
+        let mut body = unmap_paths(&body, &mappings);
+        swap_mock_port(&mut body, mock.port(), RECORDED_MOCK_PORT);
+        if let Some(id) = body
+            .get("id")
+            .or_else(|| body.get(0).and_then(|first| first.get("id")))
+            .and_then(Value::as_i64)
+        {
+            ids.insert(g.name.clone(), id);
+        }
+        if dump.contains(&g.name) {
+            eprintln!(
+                "--- {} answered {status}:\n{}",
+                g.name,
+                serde_json::to_string_pretty(&body).unwrap_or_default()
+            );
+        }
+        if !only.is_empty() && !only.iter().any(|p| g.name.starts_with(p.as_str())) {
+            continue;
+        }
+        checked += 1;
+        if status.as_u16() != g.status {
+            failures.push(format!(
+                "{}: status {} expected, {status} got: {}",
+                g.name,
+                g.status,
+                short(&body)
+            ));
+            continue;
+        }
+        let problems = compare(import_mode(&g.name), &g.body, &body);
+        if !problems.is_empty() {
+            failures.push(format!(
+                "{} ({} {}):\n    {}",
+                g.name,
+                g.method,
+                g.path,
+                problems.join("\n    ")
+            ));
+        }
+    }
+    heard(&mut hub, &mut stretches);
+    if only.is_empty() {
+        // The hub, stretch by stretch, as sets of keys.
+        let recorded: Vec<Value> = serde_json::from_str(
+            &std::fs::read_to_string(golden_dir.join("signalr.json")).expect("signalr.json"),
+        )
+        .expect("signalr.json");
+        let mut stretch_of = std::collections::HashMap::new();
+        let mut at = 0;
+        for (index, g) in goldens.iter().enumerate() {
+            if g.method == "sleep" {
+                at += 1;
+                continue;
+            }
+            let step = if g.name == "-" {
+                format!("#{}", index + 1)
+            } else {
+                g.name.clone()
+            };
+            stretch_of.insert(step, at);
+        }
+        let mut wanted: Vec<std::collections::BTreeSet<String>> = vec![Default::default(); at + 1];
+        for step in &recorded {
+            let after = step["after"].as_str().unwrap_or("");
+            let Some(&i) = stretch_of.get(after) else {
+                failures.push(format!(
+                    "signalr.json names a step the list does not have: {after}"
+                ));
+                continue;
+            };
+            for m in step["messages"].as_array().into_iter().flatten() {
+                if let Some(k) = import_hub_key(m) {
+                    wanted[i].insert(k);
+                }
+            }
+        }
+        for (i, want) in wanted.iter().enumerate() {
+            let empty = Default::default();
+            let got = stretches.get(i).unwrap_or(&empty);
+            for k in want.difference(got) {
+                failures.push(format!("hub, stretch {i}: the original sent, Unarr did not: {k}"));
+            }
+            for k in got.difference(want) {
+                failures.push(format!("hub, stretch {i}: Unarr sent, the original did not: {k}"));
+            }
+        }
+    }
+    if fingerprints {
+        unarr_core::music::fingerprint::set_fpcalc_path(None);
+    }
+    drop(mock);
+    let _ = std::fs::remove_dir_all(&root);
+    assert!(checked > 0, "no goldens checked");
+    assert!(
+        failures.is_empty(),
+        "{} of {checked} {set} goldens differ:\n{}",
         failures.len(),
         failures.join("\n")
     );

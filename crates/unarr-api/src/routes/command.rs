@@ -114,7 +114,9 @@ pub async fn start(
     // The originals push manual imports ahead of the rest.
     let priority = if matches!(
         command,
-        CommandBody::ManualImport { .. } | CommandBody::ManualImportMovies { .. }
+        CommandBody::ManualImport { .. }
+            | CommandBody::ManualImportMovies { .. }
+            | CommandBody::ManualImportTracks { .. }
     ) {
         CommandPriority::High
     } else {

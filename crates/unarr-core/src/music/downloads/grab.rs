@@ -146,6 +146,16 @@ pub async fn download_report(
     if let Err(e) = record_grab(downloads, remote, &definition, download_id.as_deref(), now).await {
         tracing::error!(title = %release.title, error = %format!("{e:#}"), "the grab was sent to the client but its history could not be written");
     }
+    // `NotificationService.Handle(AlbumGrabbedEvent)`.
+    if let Some(notifier) = downloads.notifier() {
+        let grab = crate::music::notifications::GrabInfo {
+            remote,
+            client_name: &definition.name,
+            client_type: definition.kind.display_name(),
+            download_id: download_id.as_deref(),
+        };
+        notifier.on_grab(&grab, now).await;
+    }
     downloads.grabbed(remote.album_ids());
     // `PendingReleaseService.Handle(AlbumGrabbedEvent)`.
     let grabbed = remote.clone();
@@ -291,7 +301,8 @@ pub fn grab_history_data(
     {
         data["releaseHash"] = json!(hash);
     }
-    if release.protocol == Protocol::Torrent {
+    // `release is TorrentInfo`: a pushed release is a plain `ReleaseInfo`.
+    if release.protocol == Protocol::Torrent && !release.guid.starts_with("PUSH-") {
         data["torrentInfoHash"] = json!(release.info_hash);
     }
     data

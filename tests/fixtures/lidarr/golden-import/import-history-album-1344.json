@@ -1,0 +1,313 @@
+{
+  "body": [
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "releaseGroup": "FLAC"
+      },
+      "date": "2026-12-09T02:03:37Z",
+      "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+      "eventType": "downloadImported",
+      "id": 761,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "remixes-tagged",
+      "trackId": 0
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Mock qBittorrent",
+        "droppedPath": "/downloads/music/remixes-tagged/Franz Ferdinand - Remixes - 04 - Outsiders (Remixed by Isolée).mp3",
+        "fileId": "43924",
+        "importedPath": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 04 - Outsiders (Remixed by Isolée).mp3",
+        "indexerFlags": "0",
+        "releaseGroup": null,
+        "size": "98918"
+      },
+      "date": "2026-12-09T02:03:37Z",
+      "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+      "eventType": "trackFileImported",
+      "id": 760,
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "Franz Ferdinand - Remixes - 04 - Outsiders (Remixed by Isolée)",
+      "trackId": 229238
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Mock qBittorrent",
+        "droppedPath": "/downloads/music/remixes-tagged/Franz Ferdinand - Remixes - 03 - Do You Want To (Erol Alkan’s Glam Racket).mp3",
+        "fileId": "43923",
+        "importedPath": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 03 - Do You Want To (Erol Alkan’s Glam Racket).mp3",
+        "indexerFlags": "0",
+        "releaseGroup": null,
+        "size": "98931"
+      },
+      "date": "2026-12-09T02:03:37Z",
+      "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+      "eventType": "trackFileImported",
+      "id": 759,
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "Franz Ferdinand - Remixes - 03 - Do You Want To (Erol Alkan’s Glam Racket)",
+      "trackId": 229237
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Mock qBittorrent",
+        "droppedPath": "/downloads/music/remixes-tagged/Franz Ferdinand - Remixes - 02 - I’m Your Villain (Remixed by Lindstrom).mp3",
+        "fileId": "43922",
+        "importedPath": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 02 - I’m Your Villain (Remixed by Lindstrom).mp3",
+        "indexerFlags": "0",
+        "releaseGroup": null,
+        "size": "98929"
+      },
+      "date": "2026-12-09T02:03:37Z",
+      "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+      "eventType": "trackFileImported",
+      "id": 758,
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "Franz Ferdinand - Remixes - 02 - I’m Your Villain (Remixed by Lindstrom)",
+      "trackId": 229236
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Mock qBittorrent",
+        "droppedPath": "/downloads/music/remixes-tagged/Franz Ferdinand - Remixes - 01 - The Fallen (Ruined by Justice).mp3",
+        "fileId": "43921",
+        "importedPath": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 01 - The Fallen (Ruined by Justice).mp3",
+        "indexerFlags": "0",
+        "releaseGroup": null,
+        "size": "98918"
+      },
+      "date": "2026-12-09T02:03:37Z",
+      "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+      "eventType": "trackFileImported",
+      "id": 757,
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "Franz Ferdinand - Remixes - 01 - The Fallen (Ruined by Justice)",
+      "trackId": 229235
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "age": "3",
+        "ageHours": "86.05808635436111",
+        "ageMinutes": "5163.485181631667",
+        "customFormatScore": "0",
+        "downloadClient": "qBittorrent",
+        "downloadForced": "False",
+        "downloadUrl": "http://127.0.0.1:18989/music/torznab/download/remixes-tagged.torrent",
+        "guid": "PUSH-http://127.0.0.1:18989/music/torznab/download/remixes-tagged.torrent",
+        "indexer": "Pushed",
+        "indexerFlags": "0",
+        "nzbInfoUrl": null,
+        "protocol": "TorrentDownloadProtocol",
+        "publishedDate": "2026-12-05T12:00:00Z",
+        "releaseGroup": "FLAC",
+        "releaseSource": "Rss",
+        "size": "120000000"
+      },
+      "date": "2026-12-09T02:03:29Z",
+      "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+      "eventType": "grabbed",
+      "id": 756,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Franz Ferdinand - Remixes (2006) [FLAC]",
+      "trackId": 0
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "indexer": "Indexer",
+        "message": "redacted",
+        "releaseGroup": "BLOOM",
+        "size": "528798057"
+      },
+      "date": "2026-04-12T10:00:07Z",
+      "downloadId": "e2606a245b8c2a19e702cb324800ced5",
+      "eventType": "downloadFailed",
+      "id": 49,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Franz.Ferdinand-Some.Remixes.of.Hooked.2025.WEB.FLAC.24bit-44.1kHz.Ep-BLOOM",
+      "trackId": 0
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "releaseGroup": "BLOOM",
+        "statusMessages": "redacted"
+      },
+      "date": "2026-04-12T09:15:40Z",
+      "downloadId": "e2606a245b8c2a19e702cb324800ced5",
+      "eventType": "albumImportIncomplete",
+      "id": 48,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Franz.Ferdinand-Some.Remixes.of.Hooked.2025.WEB.FLAC.24bit-44.1kHz.Ep-BLOOM",
+      "trackId": 0
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "age": "92",
+        "ageHours": "2222.4652003793058",
+        "ageMinutes": "133347.91202319833",
+        "customFormatScore": "0",
+        "downloadClient": "Download client",
+        "downloadForced": "False",
+        "downloadUrl": "http://indexer.invalid/d39f35e2d354",
+        "guid": "2202d40edfb38e47a71edf56ddc09c4ec5038a72611dc2fd960b15704b590faa2202d40ed",
+        "indexer": "Indexer",
+        "indexerFlags": "0",
+        "nzbInfoUrl": "http://indexer.invalid/05b3479c4db1",
+        "protocol": "1",
+        "publishedDate": "2026-01-09T18:44:40Z",
+        "releaseGroup": "BLOOM",
+        "releaseSource": "Search",
+        "size": "528798000"
+      },
+      "date": "2026-04-12T09:12:34Z",
+      "downloadId": "e2606a245b8c2a19e702cb324800ced5",
+      "eventType": "grabbed",
+      "id": 47,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Franz.Ferdinand-Some.Remixes.of.Hooked.2025.WEB.FLAC.24bit-44.1kHz.Ep-BLOOM",
+      "trackId": 0
+    }
+  ],
+  "recordedAt": "2026-12-09T02:03:52Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history/artist?artistId=27&albumId=1344"
+  },
+  "status": 200
+}

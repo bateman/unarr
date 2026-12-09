@@ -574,6 +574,7 @@ async fn health_checks_follow_the_providers_and_the_library() {
             downloads: Some(downloads.clone()),
             tv: None,
             movies: None,
+            music: None,
         },
     )
     .await

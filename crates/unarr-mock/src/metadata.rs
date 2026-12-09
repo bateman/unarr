@@ -183,6 +183,24 @@ mod tests {
     }
 
     #[test]
+    fn a_fingerprint_search_is_named_by_its_body() {
+        let body = r#"["685ad532-33a1-403e-9790-2d800c72c64b","295d16bc-d21c-49b3-9795-2b83cfe5ac9a","81d260e3-995c-49be-b28b-6a5f82b084ec","e42610ac-c8f6-4302-9fa2-987c1410c2b6"]"#;
+        let reply = handle(
+            &crate::fixtures_dir(),
+            "/api.lidarr.audio/api/v0.4/search/fingerprint",
+            body,
+        )
+        .expect("a metadata host");
+        assert_eq!(
+            reply.status,
+            StatusCode::OK,
+            "{}",
+            String::from_utf8_lossy(&reply.body)
+        );
+        assert!(reply.body.starts_with(b"["));
+    }
+
+    #[test]
     fn the_servarr_services_answer_whatever_version_asks() {
         let fixtures = crate::fixtures_dir();
         for (path, name) in [

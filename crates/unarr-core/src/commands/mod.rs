@@ -329,6 +329,25 @@ pub enum CommandBody {
         files: Vec<crate::movies::import::manual::ManualImportFile>,
         import_mode: crate::mediafiles::ImportMode,
     },
+    /// Lidarr's `ManualImportCommand`: the same name as Sonarr's, about
+    /// track files.
+    ManualImportTracks {
+        files: Vec<crate::music::import::manual::ManualImportFile>,
+        import_mode: crate::mediafiles::ImportMode,
+        replace_existing_files: bool,
+    },
+    /// Lidarr's `RescanFoldersCommand`: the root folders, or these.
+    RescanFolders {
+        folders: Option<Vec<String>>,
+        filter: String,
+        add_new_artists: bool,
+        artist_ids: Option<Vec<i64>>,
+    },
+    /// Lidarr's `RenameFilesCommand`: an artist's files.
+    RenameTrackFiles {
+        artist_id: i64,
+        files: Vec<i64>,
+    },
     /// Radarr's `RenameMovieCommand`: every file of each movie.
     RenameMovie {
         movie_ids: Vec<i64>,
@@ -506,6 +525,10 @@ const NAMES: &[(&str, &str)] = &[
     (
         "RescanMovie",
         "NzbDrone.Core.MediaFiles.Commands.RescanMovieCommand",
+    ),
+    (
+        "RescanFolders",
+        "NzbDrone.Core.MediaFiles.Commands.RescanFoldersCommand",
     ),
     (
         "DownloadedMoviesScan",
@@ -731,6 +754,44 @@ impl CommandBody {
                     .unwrap_or_default(),
             });
         }
+        let lidarr = personality == crate::Personality::Lidarr;
+        if lidarr && name.eq_ignore_ascii_case("ManualImport") {
+            return Some(CommandBody::ManualImportTracks {
+                files: body["files"]
+                    .as_array()
+                    .map(|a| {
+                        a.iter()
+                            .map(crate::music::import::manual::ManualImportFile::from_json)
+                            .collect()
+                    })
+                    .unwrap_or_default(),
+                import_mode: body["importMode"]
+                    .as_str()
+                    .map(crate::mediafiles::ImportMode::parse)
+                    .unwrap_or_default(),
+                replace_existing_files: body["replaceExistingFiles"].as_bool().unwrap_or(false),
+            });
+        }
+        if lidarr && name.eq_ignore_ascii_case("RescanFolders") {
+            let strings = |v: &Value| {
+                v.as_array()
+                    .map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect())
+            };
+            return Some(CommandBody::RescanFolders {
+                folders: strings(&body["folders"]),
+                filter: body["filter"].as_str().unwrap_or("known").to_ascii_lowercase(),
+                add_new_artists: body["addNewArtists"].as_bool().unwrap_or(true),
+                artist_ids: body["artistIds"]
+                    .as_array()
+                    .map(|a| a.iter().filter_map(Value::as_i64).collect()),
+            });
+        }
+        if lidarr && name.eq_ignore_ascii_case("RenameFiles") {
+            return Some(CommandBody::RenameTrackFiles {
+                artist_id: body["artistId"].as_i64().unwrap_or(0),
+                files: ints(&body["files"]),
+            });
+        }
         Self::parse(name, body).filter(|command| command.runs_in(personality))
     }
 
@@ -809,6 +870,9 @@ impl CommandBody {
                     | CommandBody::ArtistSearch { .. }
                     | CommandBody::MissingAlbumSearch { .. }
                     | CommandBody::CutoffUnmetAlbumSearch { .. }
+                    | CommandBody::ManualImportTracks { .. }
+                    | CommandBody::RescanFolders { .. }
+                    | CommandBody::RenameTrackFiles { .. }
                     | CommandBody::ClearBlocklist
                     | CommandBody::ClearLog
                     | CommandBody::DeleteLogFiles
@@ -1058,6 +1122,13 @@ impl CommandBody {
             "CutoffUnmetAlbumSearch" => CommandBody::CutoffUnmetAlbumSearch {
                 artist_id: body["artistId"].as_i64(),
             },
+            // Lidarr's scheduled scan of the root folders.
+            "RescanFolders" => CommandBody::RescanFolders {
+                folders: None,
+                filter: "known".into(),
+                add_new_artists: true,
+                artist_ids: None,
+            },
             _ => unreachable!("every name in NAMES is handled"),
         }
     }
@@ -1109,6 +1180,9 @@ impl CommandBody {
             CommandBody::BulkMoveMovie { .. } => "BulkMoveMovie",
             CommandBody::RenameMovieFiles { .. } => "RenameFiles",
             CommandBody::ManualImportMovies { .. } => "ManualImport",
+            CommandBody::ManualImportTracks { .. } => "ManualImport",
+            CommandBody::RescanFolders { .. } => "RescanFolders",
+            CommandBody::RenameTrackFiles { .. } => "RenameFiles",
             CommandBody::RenameMovie { .. } => "RenameMovie",
             CommandBody::MoviesSearch { .. } => "MoviesSearch",
             CommandBody::MissingMoviesSearch { .. } => "MissingMoviesSearch",
@@ -1175,6 +1249,7 @@ impl CommandBody {
         matches!(
             self,
             CommandBody::RssSync
+                | CommandBody::RescanFolders { .. }
                 | CommandBody::RefreshSeries { .. }
                 | CommandBody::RefreshMovie { .. }
                 | CommandBody::RefreshCollections { .. }
@@ -1199,6 +1274,9 @@ impl CommandBody {
                 | CommandBody::RenameSeries { .. }
                 | CommandBody::RenameMovieFiles { .. }
                 | CommandBody::ManualImportMovies { .. }
+                | CommandBody::ManualImportTracks { .. }
+                | CommandBody::RescanFolders { .. }
+                | CommandBody::RenameTrackFiles { .. }
                 | CommandBody::RenameMovie { .. }
                 | CommandBody::MoveSeries { .. }
                 | CommandBody::BulkMoveSeries { .. }
@@ -1358,6 +1436,37 @@ impl CommandBody {
                     Value::Array(files.iter().map(manual_import_movie_file_json).collect()),
                 );
                 m.insert("importMode".into(), json!(import_mode.as_str()));
+            }
+            CommandBody::ManualImportTracks {
+                files,
+                import_mode,
+                replace_existing_files,
+            } => {
+                m.insert(
+                    "files".into(),
+                    Value::Array(files.iter().map(|f| f.to_json()).collect()),
+                );
+                m.insert("importMode".into(), json!(import_mode.as_str()));
+                m.insert("replaceExistingFiles".into(), json!(replace_existing_files));
+            }
+            CommandBody::RescanFolders {
+                folders,
+                filter,
+                add_new_artists,
+                artist_ids,
+            } => {
+                if let Some(f) = folders {
+                    m.insert("folders".into(), json!(f));
+                }
+                m.insert("filter".into(), json!(filter));
+                m.insert("addNewArtists".into(), json!(add_new_artists));
+                if let Some(ids) = artist_ids {
+                    m.insert("artistIds".into(), json!(ids));
+                }
+            }
+            CommandBody::RenameTrackFiles { artist_id, files } => {
+                m.insert("artistId".into(), json!(artist_id));
+                m.insert("files".into(), json!(files));
             }
             CommandBody::RenameMovieFiles { movie_id, files } => {
                 m.insert("movieId".into(), json!(movie_id));

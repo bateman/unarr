@@ -1,0 +1,377 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 12,
+    "records": [
+      {
+        "albumId": 197,
+        "artistId": 56,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 10 - Bali Eyes.m4a",
+          "releaseGroup": null,
+          "size": "4196920",
+          "sourcePath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 10 - Bali Eyes.m4a"
+        },
+        "date": "2026-12-09T04:02:46Z",
+        "eventType": "trackFileRenamed",
+        "id": 765,
+        "quality": {
+          "quality": {
+            "id": 12,
+            "name": "AAC-VBR"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 10 - Bali Eyes.m4a",
+        "trackId": 36011
+      },
+      {
+        "albumId": 197,
+        "artistId": 56,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 09 - Freeway.m4a",
+          "releaseGroup": null,
+          "size": "5093587",
+          "sourcePath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 09 - Freeway.m4a"
+        },
+        "date": "2026-12-09T04:02:46Z",
+        "eventType": "trackFileRenamed",
+        "id": 764,
+        "quality": {
+          "quality": {
+            "id": 12,
+            "name": "AAC-VBR"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 09 - Freeway.m4a",
+        "trackId": 36010
+      },
+      {
+        "albumId": 197,
+        "artistId": 56,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 08 - dogs rule the night.m4a",
+          "releaseGroup": null,
+          "size": "4124983",
+          "sourcePath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 08 - dogs rule the night.m4a"
+        },
+        "date": "2026-12-09T04:02:46Z",
+        "eventType": "trackFileRenamed",
+        "id": 763,
+        "quality": {
+          "quality": {
+            "id": 12,
+            "name": "AAC-VBR"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 08 - dogs rule the night.m4a",
+        "trackId": 36009
+      },
+      {
+        "albumId": 197,
+        "artistId": 56,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 07 - Wishing Well.m4a",
+          "releaseGroup": null,
+          "size": "4401189",
+          "sourcePath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 07 - Wishing Well.m4a"
+        },
+        "date": "2026-12-09T04:02:46Z",
+        "eventType": "trackFileRenamed",
+        "id": 762,
+        "quality": {
+          "quality": {
+            "id": 12,
+            "name": "AAC-VBR"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 07 - Wishing Well.m4a",
+        "trackId": 36008
+      },
+      {
+        "albumId": 197,
+        "artistId": 56,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 06 - Good God's-++Urge!.m4a",
+          "releaseGroup": null,
+          "size": "4601019",
+          "sourcePath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 06 - Good God's-++Urge!.m4a"
+        },
+        "date": "2026-12-09T04:02:46Z",
+        "eventType": "trackFileRenamed",
+        "id": 761,
+        "quality": {
+          "quality": {
+            "id": 12,
+            "name": "AAC-VBR"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 06 - Good God's-++Urge!.m4a",
+        "trackId": 36007
+      },
+      {
+        "albumId": 197,
+        "artistId": 56,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 05 - Thick of It All.m4a",
+          "releaseGroup": null,
+          "size": "5426799",
+          "sourcePath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 05 - Thick of It All.m4a"
+        },
+        "date": "2026-12-09T04:02:46Z",
+        "eventType": "trackFileRenamed",
+        "id": 760,
+        "quality": {
+          "quality": {
+            "id": 12,
+            "name": "AAC-VBR"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 05 - Thick of It All.m4a",
+        "trackId": 36006
+      },
+      {
+        "albumId": 197,
+        "artistId": 56,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 04 - Kimberly Austin.m4a",
+          "releaseGroup": null,
+          "size": "3971308",
+          "sourcePath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 04 - Kimberly Austin.m4a"
+        },
+        "date": "2026-12-09T04:02:46Z",
+        "eventType": "trackFileRenamed",
+        "id": 759,
+        "quality": {
+          "quality": {
+            "id": 12,
+            "name": "AAC-VBR"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 04 - Kimberly Austin.m4a",
+        "trackId": 36005
+      },
+      {
+        "albumId": 197,
+        "artistId": 56,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 02 - 100 Ways.m4a",
+          "releaseGroup": null,
+          "size": "4446940",
+          "sourcePath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 02 - 100 Ways.m4a"
+        },
+        "date": "2026-12-09T04:02:46Z",
+        "eventType": "trackFileRenamed",
+        "id": 758,
+        "quality": {
+          "quality": {
+            "id": 12,
+            "name": "AAC-VBR"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 02 - 100 Ways.m4a",
+        "trackId": 36003
+      },
+      {
+        "albumId": 197,
+        "artistId": 56,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 01 - Porpoise Head.m4a",
+          "releaseGroup": null,
+          "size": "4962636",
+          "sourcePath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 01 - Porpoise Head.m4a"
+        },
+        "date": "2026-12-09T04:02:46Z",
+        "eventType": "trackFileRenamed",
+        "id": 757,
+        "quality": {
+          "quality": {
+            "id": 12,
+            "name": "AAC-VBR"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 01 - Porpoise Head.m4a",
+        "trackId": 36002
+      },
+      {
+        "albumId": 197,
+        "artistId": 56,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 03 - Tahitian Moon.m4a",
+          "releaseGroup": null,
+          "size": "4520991",
+          "sourcePath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 03 - Tahitian Moon.m4a"
+        },
+        "date": "2026-12-09T04:02:46Z",
+        "eventType": "trackFileRenamed",
+        "id": 756,
+        "quality": {
+          "quality": {
+            "id": 12,
+            "name": "AAC-VBR"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 03 - Tahitian Moon.m4a",
+        "trackId": 36004
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "releaseGroup": "AUD"
+        },
+        "date": "2026-11-05T18:08:59Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "downloadImported",
+        "id": 635,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Royal Blood-Dead Company-16BIT-WEB-FLAC-2026-ENViED-AUD",
+        "trackId": 0
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/10-royal_blood-the_closer-baa04490.flac",
+          "fileId": "39621",
+          "importedPath": "/music/Royal Blood/10-royal_blood-the_closer-baa04490.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "28477817"
+        },
+        "date": "2026-11-05T18:08:58Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 634,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "10-royal_blood-the_closer-baa04490",
+        "trackId": 247802
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 130
+  },
+  "recordedAt": "2026-12-09T04:02:57Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history?page=1&pageSize=12&sortKey=date&sortDirection=descending&includeArtist=false&includeAlbum=false"
+  },
+  "status": 200
+}

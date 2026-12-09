@@ -1,0 +1,9 @@
+{
+  "body": [],
+  "recordedAt": "2026-12-09T04:02:45Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/rename?artistId=16"
+  },
+  "status": 200
+}

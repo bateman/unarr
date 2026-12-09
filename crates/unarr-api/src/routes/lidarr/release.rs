@@ -135,7 +135,9 @@ pub fn release_resource(decision: &MusicDecision, release_weight: i64, now: Date
     set("releaseWeight", json!(release_weight));
     set("customFormats", json!([]));
     set("customFormatScore", json!(remote.custom_format_score));
-    if release.protocol == Protocol::Torrent {
+    // A pushed release is a plain `ReleaseInfo` (`ReleaseResource.ToModel`),
+    // whatever its protocol: none of `TorrentInfo`'s fields.
+    if release.protocol == Protocol::Torrent && !release.guid.starts_with("PUSH-") {
         set("magnetUrl", json!(release.magnet_url.clone().unwrap_or_default()));
         set("infoHash", json!(release.info_hash));
         set("seeders", json!(release.seeders));

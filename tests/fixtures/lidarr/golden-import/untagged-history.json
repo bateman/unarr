@@ -1,0 +1,420 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 12,
+    "records": [
+      {
+        "albumId": 471,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "releaseGroup": "FLAC",
+          "statusMessages": "[\n  {\n    \"title\": \"One or more tracks expected in this release were not imported or missing from the release\",\n    \"messages\": []\n  },\n  {\n    \"title\": \"track01.mp3\",\n    \"messages\": [\n      \"Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]\"\n    ]\n  },\n  {\n    \"title\": \"track02.mp3\",\n    \"messages\": [\n      \"Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]\"\n    ]\n  },\n  {\n    \"title\": \"track03.mp3\",\n    \"messages\": [\n      \"Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]\"\n    ]\n  },\n  {\n    \"title\": \"track04.mp3\",\n    \"messages\": [\n      \"Album match is not close enough: 40.2 % vs 80 % [artist, album, tracks]\"\n    ]\n  }\n]"
+        },
+        "date": "2026-12-09T02:04:23Z",
+        "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+        "eventType": "albumImportIncomplete",
+        "id": 765,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "ascending-untagged",
+        "trackId": 0
+      },
+      {
+        "albumId": 471,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "3",
+          "ageHours": "86.07097468527778",
+          "ageMinutes": "5164.258481281667",
+          "customFormatScore": "0",
+          "downloadClient": "qBittorrent",
+          "downloadForced": "False",
+          "downloadUrl": "http://127.0.0.1:18989/music/torznab/download/ascending-untagged.torrent",
+          "guid": "PUSH-http://127.0.0.1:18989/music/torznab/download/ascending-untagged.torrent",
+          "indexer": "Pushed",
+          "indexerFlags": "0",
+          "nzbInfoUrl": null,
+          "protocol": "TorrentDownloadProtocol",
+          "publishedDate": "2026-12-05T12:00:00Z",
+          "releaseGroup": "FLAC",
+          "releaseSource": "Rss",
+          "size": "300000000"
+        },
+        "date": "2026-12-09T02:04:15Z",
+        "downloadId": "1E80FC7CE25682AF0F763F00935EB1F31570F6C3",
+        "eventType": "grabbed",
+        "id": 764,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Franz Ferdinand - Always Ascending (2018) [FLAC]",
+        "trackId": 0
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "indexerFlags": "0",
+          "releaseGroup": null,
+          "statusMessages": "[\n  {\n    \"title\": \"One or more tracks expected in this release were not imported or missing from the release\",\n    \"messages\": []\n  },\n  {\n    \"title\": \"01.flac\",\n    \"messages\": [\n      \"Has missing tracks\"\n    ]\n  }\n]"
+        },
+        "date": "2026-12-09T02:04:00Z",
+        "downloadId": "4097B07ADB2EED7375E506280C19DDC24503CE6F",
+        "eventType": "albumImportIncomplete",
+        "id": 763,
+        "quality": {
+          "quality": {
+            "id": 21,
+            "name": "FLAC 24bit"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "remixes-flac",
+        "trackId": 0
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "3",
+          "ageHours": "86.06456113155555",
+          "ageMinutes": "5163.873667995",
+          "customFormatScore": "0",
+          "downloadClient": "qBittorrent",
+          "downloadForced": "False",
+          "downloadUrl": "http://127.0.0.1:18989/music/torznab/download/remixes-flac.torrent",
+          "guid": "PUSH-http://127.0.0.1:18989/music/torznab/download/remixes-flac.torrent",
+          "indexer": "Pushed",
+          "indexerFlags": "0",
+          "nzbInfoUrl": null,
+          "protocol": "TorrentDownloadProtocol",
+          "publishedDate": "2026-12-05T12:00:00Z",
+          "releaseGroup": null,
+          "releaseSource": "Rss",
+          "size": "240000000"
+        },
+        "date": "2026-12-09T02:03:52Z",
+        "downloadId": "4097B07ADB2EED7375E506280C19DDC24503CE6F",
+        "eventType": "grabbed",
+        "id": 762,
+        "quality": {
+          "quality": {
+            "id": 21,
+            "name": "FLAC 24bit"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Franz Ferdinand - Remixes (2006) [FLAC 24bit]",
+        "trackId": 0
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "releaseGroup": "FLAC"
+        },
+        "date": "2026-12-09T02:03:37Z",
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "eventType": "downloadImported",
+        "id": 761,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "remixes-tagged",
+        "trackId": 0
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Mock qBittorrent",
+          "droppedPath": "/downloads/music/remixes-tagged/Franz Ferdinand - Remixes - 04 - Outsiders (Remixed by Isolée).mp3",
+          "fileId": "43924",
+          "importedPath": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 04 - Outsiders (Remixed by Isolée).mp3",
+          "indexerFlags": "0",
+          "releaseGroup": null,
+          "size": "98918"
+        },
+        "date": "2026-12-09T02:03:37Z",
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "eventType": "trackFileImported",
+        "id": 760,
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "Franz Ferdinand - Remixes - 04 - Outsiders (Remixed by Isolée)",
+        "trackId": 229238
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Mock qBittorrent",
+          "droppedPath": "/downloads/music/remixes-tagged/Franz Ferdinand - Remixes - 03 - Do You Want To (Erol Alkan’s Glam Racket).mp3",
+          "fileId": "43923",
+          "importedPath": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 03 - Do You Want To (Erol Alkan’s Glam Racket).mp3",
+          "indexerFlags": "0",
+          "releaseGroup": null,
+          "size": "98931"
+        },
+        "date": "2026-12-09T02:03:37Z",
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "eventType": "trackFileImported",
+        "id": 759,
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "Franz Ferdinand - Remixes - 03 - Do You Want To (Erol Alkan’s Glam Racket)",
+        "trackId": 229237
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Mock qBittorrent",
+          "droppedPath": "/downloads/music/remixes-tagged/Franz Ferdinand - Remixes - 02 - I’m Your Villain (Remixed by Lindstrom).mp3",
+          "fileId": "43922",
+          "importedPath": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 02 - I’m Your Villain (Remixed by Lindstrom).mp3",
+          "indexerFlags": "0",
+          "releaseGroup": null,
+          "size": "98929"
+        },
+        "date": "2026-12-09T02:03:37Z",
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "eventType": "trackFileImported",
+        "id": 758,
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "Franz Ferdinand - Remixes - 02 - I’m Your Villain (Remixed by Lindstrom)",
+        "trackId": 229236
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Mock qBittorrent",
+          "droppedPath": "/downloads/music/remixes-tagged/Franz Ferdinand - Remixes - 01 - The Fallen (Ruined by Justice).mp3",
+          "fileId": "43921",
+          "importedPath": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 01 - The Fallen (Ruined by Justice).mp3",
+          "indexerFlags": "0",
+          "releaseGroup": null,
+          "size": "98918"
+        },
+        "date": "2026-12-09T02:03:37Z",
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "eventType": "trackFileImported",
+        "id": 757,
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "Franz Ferdinand - Remixes - 01 - The Fallen (Ruined by Justice)",
+        "trackId": 229235
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "3",
+          "ageHours": "86.05808635436111",
+          "ageMinutes": "5163.485181631667",
+          "customFormatScore": "0",
+          "downloadClient": "qBittorrent",
+          "downloadForced": "False",
+          "downloadUrl": "http://127.0.0.1:18989/music/torznab/download/remixes-tagged.torrent",
+          "guid": "PUSH-http://127.0.0.1:18989/music/torznab/download/remixes-tagged.torrent",
+          "indexer": "Pushed",
+          "indexerFlags": "0",
+          "nzbInfoUrl": null,
+          "protocol": "TorrentDownloadProtocol",
+          "publishedDate": "2026-12-05T12:00:00Z",
+          "releaseGroup": "FLAC",
+          "releaseSource": "Rss",
+          "size": "120000000"
+        },
+        "date": "2026-12-09T02:03:29Z",
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "eventType": "grabbed",
+        "id": 756,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Franz Ferdinand - Remixes (2006) [FLAC]",
+        "trackId": 0
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "releaseGroup": "AUD"
+        },
+        "date": "2026-11-05T18:08:59Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "downloadImported",
+        "id": 635,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Royal Blood-Dead Company-16BIT-WEB-FLAC-2026-ENViED-AUD",
+        "trackId": 0
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/10-royal_blood-the_closer-baa04490.flac",
+          "fileId": "39621",
+          "importedPath": "/music/Royal Blood/10-royal_blood-the_closer-baa04490.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "28477817"
+        },
+        "date": "2026-11-05T18:08:58Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 634,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "10-royal_blood-the_closer-baa04490",
+        "trackId": 247802
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 130
+  },
+  "recordedAt": "2026-12-09T02:04:38Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history?page=1&pageSize=12&sortKey=date&sortDirection=descending&includeArtist=false&includeAlbum=false"
+  },
+  "status": 200
+}

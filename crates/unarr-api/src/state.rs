@@ -469,6 +469,9 @@ impl AppState {
                             crate::routes::lidarr::queue::broadcast_albums(&state, &album_ids).await
                         }
                         Ok(Event::Import(e)) => crate::relay::relay_import(&state, &e).await,
+                        Ok(Event::MusicImport(e)) => {
+                            crate::routes::lidarr::import::broadcast_import(&state, &e).await
+                        }
                         Ok(Event::MovieImport(e)) => {
                             let _ = movie_events.send(HubMovieEvent::Import(e));
                         }

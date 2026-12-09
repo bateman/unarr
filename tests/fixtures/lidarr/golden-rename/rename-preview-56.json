@@ -1,0 +1,110 @@
+{
+  "body": [
+    {
+      "albumId": 197,
+      "artistId": 56,
+      "existingPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 10 - Bali Eyes.m4a",
+      "newPath": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 10 - Bali Eyes.m4a",
+      "trackFileId": 43869,
+      "trackNumbers": [
+        10
+      ]
+    },
+    {
+      "albumId": 197,
+      "artistId": 56,
+      "existingPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 09 - Freeway.m4a",
+      "newPath": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 09 - Freeway.m4a",
+      "trackFileId": 43860,
+      "trackNumbers": [
+        9
+      ]
+    },
+    {
+      "albumId": 197,
+      "artistId": 56,
+      "existingPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 08 - dogs rule the night.m4a",
+      "newPath": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 08 - dogs rule the night.m4a",
+      "trackFileId": 43850,
+      "trackNumbers": [
+        8
+      ]
+    },
+    {
+      "albumId": 197,
+      "artistId": 56,
+      "existingPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 07 - Wishing Well.m4a",
+      "newPath": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 07 - Wishing Well.m4a",
+      "trackFileId": 43841,
+      "trackNumbers": [
+        7
+      ]
+    },
+    {
+      "albumId": 197,
+      "artistId": 56,
+      "existingPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 06 - Good God's-++Urge!.m4a",
+      "newPath": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 06 - Good God's-++Urge!.m4a",
+      "trackFileId": 43832,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 197,
+      "artistId": 56,
+      "existingPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 05 - Thick of It All.m4a",
+      "newPath": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 05 - Thick of It All.m4a",
+      "trackFileId": 43823,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 197,
+      "artistId": 56,
+      "existingPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 04 - Kimberly Austin.m4a",
+      "newPath": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 04 - Kimberly Austin.m4a",
+      "trackFileId": 43814,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 197,
+      "artistId": 56,
+      "existingPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 03 - Tahitian Moon.m4a",
+      "newPath": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 03 - Tahitian Moon.m4a",
+      "trackFileId": 18610,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 197,
+      "artistId": 56,
+      "existingPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 02 - 100 Ways.m4a",
+      "newPath": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 02 - 100 Ways.m4a",
+      "trackFileId": 43797,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 197,
+      "artistId": 56,
+      "existingPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 01 - Porpoise Head.m4a",
+      "newPath": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 01 - Porpoise Head.m4a",
+      "trackFileId": 43787,
+      "trackNumbers": [
+        1
+      ]
+    }
+  ],
+  "recordedAt": "2026-12-09T04:02:46Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/rename?artistId=56"
+  },
+  "status": 200
+}

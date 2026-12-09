@@ -1,0 +1,115 @@
+{
+  "body": {
+    "configContract": "WebhookSettings",
+    "fields": [
+      {
+        "advanced": false,
+        "isFloat": false,
+        "label": "URL",
+        "name": "url",
+        "order": 0,
+        "privacy": "normal",
+        "type": "url",
+        "value": "http://127.0.0.1:18989/webhook"
+      },
+      {
+        "advanced": false,
+        "helpText": "Which HTTP method to use submit to the Webservice",
+        "isFloat": false,
+        "label": "Method",
+        "name": "method",
+        "order": 1,
+        "privacy": "normal",
+        "selectOptions": [
+          {
+            "name": "POST",
+            "order": 1,
+            "value": 1
+          },
+          {
+            "name": "PUT",
+            "order": 2,
+            "value": 2
+          }
+        ],
+        "type": "select",
+        "value": 1
+      },
+      {
+        "advanced": false,
+        "isFloat": false,
+        "label": "Username",
+        "name": "username",
+        "order": 2,
+        "privacy": "userName",
+        "type": "textbox",
+        "value": "hook"
+      },
+      {
+        "advanced": false,
+        "isFloat": false,
+        "label": "Password",
+        "name": "password",
+        "order": 3,
+        "privacy": "password",
+        "type": "password",
+        "value": "********"
+      },
+      {
+        "advanced": true,
+        "isFloat": false,
+        "label": "Headers",
+        "name": "headers",
+        "order": 4,
+        "privacy": "normal",
+        "type": "keyValueList",
+        "value": [
+          {
+            "key": "X-Fixture",
+            "value": "yes"
+          }
+        ]
+      }
+    ],
+    "id": 4,
+    "implementation": "Webhook",
+    "implementationName": "Webhook",
+    "includeHealthWarnings": false,
+    "infoLink": "https://wiki.servarr.com/lidarr/supported#webhook",
+    "name": "Mock Webhook",
+    "onAlbumDelete": false,
+    "onApplicationUpdate": false,
+    "onArtistAdd": false,
+    "onArtistDelete": false,
+    "onDownloadFailure": false,
+    "onGrab": true,
+    "onHealthIssue": false,
+    "onHealthRestored": false,
+    "onImportFailure": true,
+    "onReleaseImport": true,
+    "onRename": true,
+    "onTrackRetag": true,
+    "onUpgrade": true,
+    "supportsOnAlbumDelete": true,
+    "supportsOnApplicationUpdate": true,
+    "supportsOnArtistAdd": true,
+    "supportsOnArtistDelete": true,
+    "supportsOnDownloadFailure": true,
+    "supportsOnGrab": true,
+    "supportsOnHealthIssue": true,
+    "supportsOnHealthRestored": true,
+    "supportsOnImportFailure": true,
+    "supportsOnReleaseImport": true,
+    "supportsOnRename": true,
+    "supportsOnTrackRetag": true,
+    "supportsOnUpgrade": true,
+    "tags": []
+  },
+  "recordedAt": "2026-12-09T04:02:45Z",
+  "request": {
+    "body": "bodies/notification-create-webhook.json",
+    "method": "POST",
+    "path": "/api/v1/notification"
+  },
+  "status": 201
+}
