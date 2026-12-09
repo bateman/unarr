@@ -13,7 +13,7 @@ The method of audits 8 and 10, applied to Lidarr, by machine where it could be:
 | Settings stored but not applied | each key of `config/host`, `config/ui`, `config/mediamanagement`, `config/naming`, `config/metadataprovider`, `config/downloadclient`, `config/indexer` against its readers | 60 settings | 3 medium (one is the held releases), closed; 4 low |
 | Commands the original has | its 39 `*Command` classes against `CommandBody` | 39 commands | 3 medium, closed; 3 low |
 | Event handlers | its `IHandle<T>` and `IHandleAsync<T>` about music, each against what Unarr does at that point | 37 events handled | 6 medium, closed; 7 low |
-| The server outside the API bodies | `make http-audit AUDIT_APP=lidarr`, both running on one fixture, through the mock | HTTP_AUDIT_TOTAL requests | HTTP_AUDIT_RESULT |
+| The server outside the API bodies | `make http-audit AUDIT_APP=lidarr`, both running on one fixture, through the mock | 208 requests | 6 before, all low; 2 after, low (below) |
 
 No finding is high.
 
@@ -82,6 +82,13 @@ Events (medium: a silent gap):
     tracks are now unlinked and the artist's folder rescanned to match
     them again (`AlbumEditedService`).
 
+The server outside the bodies (low):
+
+17. **`config/host` and `config/naming`**, asked with `Accept: text/json`
+    or `text/*`, answered 406 where the original writes `text/json`: their
+    actions have no `[Produces]`, as Sonarr's (issue #62). Marked as
+    Sonarr's are, with the naming examples and the two `PUT`s.
+
 Found by the replays of this milestone, not by the static reading:
 
 14. **A manual import whose `downloadId` is no longer tracked** (Unpackerr's
@@ -108,6 +115,13 @@ Found by the replays of this milestone, not by the static reading:
 
 ## Open, and why
 
+- **`GET /system/routes`** (Settings > Development, not in the menu)
+  answers 404: the routes listing of Prowlarr's is not wired for Lidarr.
+  Low.
+- **`GET /search?term=`** with an empty term: both servers asked the
+  metadata server, and the mock has no answer for an empty search; the
+  original then fails on a null (500), Unarr reports the server's error
+  (503). The UI never sends an empty term. Low.
 - **The id-less forms**: the `DELETE`s of every resource, `PUT` and
   `DELETE /notification/bulk` and `/metadata/bulk`, `POST
   /metadata/action/{name}`, `GET /system/routes` and its `duplicate`: the

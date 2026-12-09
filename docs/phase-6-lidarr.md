@@ -1066,3 +1066,131 @@ Not done in this half:
 - **The optional points**: root folder watching, `DownloadedAlbumsScan`,
   extras (lyrics and other files), the metadata server in scans that add
   artists (`AddNewArtists` adds no artist yet).
+
+## Status of 6d, December 2026 (second half)
+
+Branch `lidarr/phase-6d-homelab`: points 6 to 8 of 6d, the preparation
+of point 9, and a static `fpcalc` for linux-arm64. The run on the NAS
+itself is the maintainer's, with the main session (below).
+
+| Exit criterion | Status |
+|----------------|--------|
+| The audit's high and medium findings are closed | Yes: no high finding, sixteen medium ones closed (`docs/audit/11-lidarr.md`). What is left is low, said why. `make http-audit AUDIT_APP=lidarr` against the original: 208 requests, 6 differences, all low, 2 left (`system/routes`, an empty search). |
+| The homelab's clients work unchanged | Yes, as far as a replay shows it: `golden-clients` (55 answers and the hub) records what Unpackerr, its import hook, `check-downloads` and Cleanuparr ask, written as each client sends it (from their sources), against the real Lidarr, and `contract_lidarr` replays it. `assess-logs` reads `lidarr.txt`, whose name and line format (`date|Level|Logger|message`) are the original's. |
+| Prowlarr's Lidarr sync replays | Yes: `golden-prowlarr-sync` (`make golden-lidarr-prowlarr-sync`) keeps every exchange of the original Prowlarr with the real Lidarr (the syncs, the application's test, an indexer added and deleted, Lidarr's own requests to Prowlarr); the 54 requests Prowlarr sent are answered by Unarr's Lidarr as by the real one, and Lidarr then holds the same indexers. |
+| The recorded Lidarr searches replace 5b's hand-written ones | Yes: the real Lidarr's RSS sync and album search through the indexers Prowlarr synced into it, recorded in the same set, replace `served-lidarr-rss`, `served-lidarr-artist` and `served-tpb-lidarr`; the real Lidarr asks `t=search&q=` for an album on these indexers, not 5b's `t=music&artist=&album=`. Four later Prowlarr answers (history, statistics) follow the new requests' counts. No other Prowlarr golden changed. |
+| `parse`, `history/failed` and the acquisition's hub replay as the original's | Yes: both are in `golden-clients`; the acquisition replay now compares the hub stretch by stretch, as the import replays do. |
+| On the homelab, Unarr replaces Lidarr | Not run here: the maintainer runs it with the main session, after this branch is merged (the checklist below). |
+| No Sonarr or Radarr golden changed; `docs/originals-comparison.md`, Lidarr only | Yes. |
+
+What the second half delivered:
+
+1. **The audit** (`docs/audit/11-lidarr.md`): `route-audit.py` and
+   `http-audit.py` cover Lidarr. Closed: `GET /parse`,
+   `POST /history/failed/{id}`, `GET /delayprofile/schema`, the track
+   file editor, `RenameArtist`, `ResetQualityDefinitions`,
+   `ApplicationUpdateCheck`, `FileDate = albumReleaseDate`,
+   `RemoveFailedDownloads` on automatic failures, the notifications on a
+   failed download and on an artist added or deleted or an album deleted,
+   the searches for an album added with "search" and for the albums a
+   refresh finds, the refresh after a new metadata profile, the rematch
+   after another monitored release, held releases in the queue (grab and
+   removal included; `golden-pending`). Found by the replays: a manual
+   import whose download is no longer tracked fails as the original's
+   does, and a failure marked from the queue names its indexer.
+2. **Measurements** (`docs/originals-comparison.md`, "Lidarr's homelab
+   clients and housekeeping"): the four personalities idle in one
+   process, the clients' replay on both sides, housekeeping on a library
+   of the maintainer's size. Housekeeping's `VACUUM` held Unarr's
+   database thread, and every request behind it, for 0.6 to 0.9 s on
+   255,920 tracks here, some seconds on the NAS's Cortex-A72: it now runs
+   on a connection of its own, and the API's reads go on.
+3. **The homelab clients** (decision 10): `golden-clients`, above. Unpackerr
+   1.1.0's queue request (golift.io/starr 1.4.1) and its manual import of a
+   split FLAC; the hook script's five requests; `check-downloads`'
+   `history/since`; Cleanuparr's reads, its removal of a stalled download
+   with a blocklist entry and its search again. Running the clients
+   themselves was not possible here; their requests are written as their
+   sources build them.
+4. **6b's leftovers**: Prowlarr's sync into Lidarr and the recorded
+   `t=music` searches (above); `parse` and `history/failed`; the hub of
+   `golden-acquisition`.
+5. **A static `fpcalc` for linux-arm64** (`make fpcalc-arm64`,
+   `scripts/fpcalc-arm64.sh`): chromaprint 1.6.0 and FFmpeg 8.0 (the one
+   chromaprint's release links, with the same audio-only configuration),
+   cross-compiled with zig 0.13.0 against musl and linked statically,
+   2.9 MB. `make fpcalc-arm64-check`: no dynamic section, no interpreter,
+   and under qemu the same fingerprints as the x86_64 release on the
+   eleven test clips. `upstream/fpcalc.pin` has an entry per architecture,
+   the arm64 one the binary's SHA-256 and the recipe. Decision 2 is
+   unchanged: `fpcalc` is mounted, not bundled. Publishing: the `fpcalc`
+   workflow builds and checks it on every pull request that changes the
+   recipe (the pinned hash required, so the build is shown reproducible),
+   and, run by hand (`workflow_dispatch`), attaches it and its `.sha256`
+   to the GitHub release `fpcalc-1.6.0`. It was not run from here.
+6. **Homelab preparation** (point 9): the README's move section has the
+   `lidarr` alias, the import folder, port 8686 and the `fpcalc` mount;
+   the checklist below.
+
+### Replacing Lidarr on the NAS
+
+No homelab data is in this repository: names below are placeholders.
+
+Before:
+
+1. **Check the NAS Lidarr's settings that Unarr does not implement**, in
+   its UI or its backup: Settings > Media Management > *Watch Root
+   Folders for file changes* (root folder watching) and *Import Extra
+   Files* (lyrics and other files), and Settings > Metadata (Kodi, WDTV,
+   Roksbox, off on the NAS). If watching is on, new files dropped into
+   the library are found by the next scheduled rescan instead; if extra
+   files are on, they stay in the download folder. Also: plugins (none),
+   *Write Audio Tags* (No on the NAS; Unarr writes FLAC and MP3 only).
+2. **`fpcalc`**: fetch the arm64 binary (the `fpcalc-1.6.0` release asset,
+   or `make fpcalc-arm64` on any Linux machine with Python 3, cmake and
+   make), check `sha256sum fpcalc` against `arm64.sha256` in
+   `upstream/fpcalc.pin`, `chmod 755`, and mount it at
+   `/usr/local/bin/fpcalc` read-only. `docker exec <unarr> fpcalc -version`
+   must say 1.6.0.
+3. **Backups**: stop Lidarr, keep a copy of its config folder (`lidarr.db`,
+   `config.xml`); Unarr imports it read-only and changes nothing in it.
+
+The switch:
+
+4. Add `lidarr` to `UNARR_PERSONALITIES`, its config folder to
+   `UNARR_IMPORT_FROM` (mounted `:ro`), port 8686, the `lidarr` network
+   alias, the music library and downloads at the paths Lidarr saw, and the
+   `fpcalc` mount (the README's example). Remove or stop the Lidarr
+   container, so that the alias resolves to Unarr alone.
+5. Start Unarr. Its log says `imported legacy database ... migration=81`
+   with the artist, album, track and file counts of the backup (96,
+   1,520, 251,915, 4,726 on the backup of 6 December).
+
+Verify:
+
+6. The UI on 8686 with the same login; System > Status says 3.1.6.5079;
+   System > Health has no `fpcalc` warning and no root folder or client
+   error the original did not have.
+7. Prowlarr: Settings > Apps > Lidarr > Test, then Sync App Indexers;
+   Lidarr's Settings > Indexers lists the synced ones, and a test of one
+   passes.
+8. The clients, unchanged: Unpackerr's log polls Lidarr's queue without
+   error; `check-downloads` and Cleanuparr run without error against it;
+   `assess-logs` reads `lidarr.txt` (Unarr's file is at
+   `/config/lidarr/logs/lidarr.txt`: if `assess-logs` reads the path of
+   the old container's volume, point it there).
+9. An album end to end, as 6d's exit asks: a search (interactive or
+   `AlbumSearch`), a grab to the client, the download completing, the
+   import identified (fingerprinted when untagged), renamed as the naming
+   settings say, with History, the Activity page's hub updates and the
+   Discord and Plex notifications as the original sends them. If Unpackerr
+   extracts it, the hook script's import too. One thing to look at there:
+   when the hook removes the queue entry before its `ManualImport` and
+   passes the `downloadId`, the original's import fails
+   (`NullReferenceException`, nothing imported), and Unarr's fails the
+   same way (`docs/audit/11-lidarr.md`, finding 14).
+10. Housekeeping (System > Tasks > Housekeeping) runs, and the UI stays
+    responsive while it compacts the database.
+
+The way back: stop Unarr, start the original Lidarr on its untouched
+config folder.

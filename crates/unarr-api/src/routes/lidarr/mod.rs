@@ -21,6 +21,7 @@ pub mod release;
 pub mod resources;
 pub mod system;
 
+use axum::handler::Handler;
 use axum::middleware::map_response;
 use axum::response::{IntoResponse, Response};
 use axum::routing::{delete, get, post, put};
@@ -143,13 +144,18 @@ pub fn api_router() -> Router<AppState> {
         .route("/log/file/{filename}", get(backup::log_file))
         .route("/update", get(shared_system::update))
         .route("/localization", get(localization))
+        // Lidarr's host and naming actions have no `[Produces]`: their JSON
+        // is also written as `text/json`, as Sonarr's (issue #62).
         .route(
             "/config/host",
-            get(shared_config::host).layer(map_response(through_mvc)),
+            get(shared_config::host.layer(map_response(crate::http::formatter_chooses)))
+                .layer(map_response(through_mvc)),
         )
         .route(
             "/config/host/{id}",
-            get(shared_config::host).put(crate::routes::settings_writes::host),
+            get(shared_config::host).put(
+                crate::routes::settings_writes::host.layer(map_response(crate::http::formatter_chooses)),
+            ),
         )
         .route("/config/ui", get(config::ui))
         .route("/config/ui/{id}", get(config::ui).put(config_writes::ui))
@@ -173,11 +179,18 @@ pub fn api_router() -> Router<AppState> {
             "/config/metadataprovider/{id}",
             get(config::metadata_provider).put(config_writes::metadata_provider),
         )
-        .route("/config/naming", get(config::naming))
-        .route("/config/naming/examples", get(config_writes::naming_examples))
+        .route(
+            "/config/naming",
+            get(config::naming.layer(map_response(crate::http::formatter_chooses))),
+        )
+        .route(
+            "/config/naming/examples",
+            get(config_writes::naming_examples.layer(map_response(crate::http::formatter_chooses))),
+        )
         .route(
             "/config/naming/{id}",
-            get(config::naming).put(config_writes::naming),
+            get(config::naming)
+                .put(config_writes::naming.layer(map_response(crate::http::formatter_chooses))),
         )
         .route(
             "/tag",
