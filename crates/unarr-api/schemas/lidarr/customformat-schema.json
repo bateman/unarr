@@ -1,0 +1,155 @@
+[
+ {
+  "fields": [
+   {
+    "advanced": false,
+    "helpText": "Custom Format RegEx is Case Insensitive",
+    "isFloat": false,
+    "label": "Regular Expression",
+    "name": "value",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox"
+   }
+  ],
+  "implementation": "ReleaseTitleSpecification",
+  "implementationName": "Release Title",
+  "infoLink": "https://wiki.servarr.com/lidarr/settings#custom-formats-2",
+  "negate": false,
+  "presets": [
+   {
+    "fields": [
+     {
+      "advanced": false,
+      "helpText": "Custom Format RegEx is Case Insensitive",
+      "isFloat": false,
+      "label": "Regular Expression",
+      "name": "value",
+      "order": 0,
+      "privacy": "normal",
+      "type": "textbox",
+      "value": "\\b(SPARKS|Framestor)\\b"
+     }
+    ],
+    "implementation": "ReleaseTitleSpecification",
+    "implementationName": "Release Title",
+    "infoLink": "https://wiki.servarr.com/lidarr/settings#custom-formats-2",
+    "name": "Preferred Words",
+    "negate": false,
+    "required": false
+   }
+  ],
+  "required": false
+ },
+ {
+  "fields": [
+   {
+    "advanced": false,
+    "isFloat": false,
+    "label": "Flag",
+    "name": "value",
+    "order": 0,
+    "privacy": "normal",
+    "selectOptions": [
+     {
+      "name": "Freeleech",
+      "order": 1,
+      "value": 1
+     },
+     {
+      "name": "Halfleech",
+      "order": 2,
+      "value": 2
+     },
+     {
+      "name": "DoubleUpload",
+      "order": 4,
+      "value": 4
+     },
+     {
+      "name": "Internal",
+      "order": 8,
+      "value": 8
+     },
+     {
+      "name": "Scene",
+      "order": 16,
+      "value": 16
+     },
+     {
+      "name": "Freeleech75",
+      "order": 32,
+      "value": 32
+     },
+     {
+      "name": "Freeleech25",
+      "order": 64,
+      "value": 64
+     }
+    ],
+    "type": "select",
+    "value": 0
+   }
+  ],
+  "implementation": "IndexerFlagSpecification",
+  "implementationName": "Indexer Flag",
+  "infoLink": "https://wiki.servarr.com/lidarr/settings#custom-formats-2",
+  "negate": false,
+  "presets": [],
+  "required": false
+ },
+ {
+  "fields": [
+   {
+    "advanced": false,
+    "helpText": "Release must be greater than this size",
+    "isFloat": true,
+    "label": "Minimum Size",
+    "name": "min",
+    "order": 0,
+    "privacy": "normal",
+    "type": "number",
+    "unit": "GB",
+    "value": 0
+   },
+   {
+    "advanced": false,
+    "helpText": "Release must be less than or equal to this size",
+    "isFloat": true,
+    "label": "Maximum Size",
+    "name": "max",
+    "order": 1,
+    "privacy": "normal",
+    "type": "number",
+    "unit": "GB",
+    "value": 0
+   }
+  ],
+  "implementation": "SizeSpecification",
+  "implementationName": "Size",
+  "infoLink": "https://wiki.servarr.com/lidarr/settings#custom-formats-2",
+  "negate": false,
+  "presets": [],
+  "required": false
+ },
+ {
+  "fields": [
+   {
+    "advanced": false,
+    "helpText": "Custom Format RegEx is Case Insensitive",
+    "isFloat": false,
+    "label": "Regular Expression",
+    "name": "value",
+    "order": 0,
+    "privacy": "normal",
+    "type": "textbox"
+   }
+  ],
+  "implementation": "ReleaseGroupSpecification",
+  "implementationName": "Release Group",
+  "infoLink": "https://wiki.servarr.com/lidarr/settings#custom-formats-2",
+  "negate": false,
+  "presets": [],
+  "required": false
+ }
+]

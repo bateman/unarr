@@ -1,0 +1,39 @@
+{
+  "body": {
+    "body": {
+      "addNewArtists": true,
+      "filter": "known",
+      "folders": [
+        "/music/Franz Ferdinand"
+      ],
+      "isExclusive": false,
+      "isLongRunning": true,
+      "isTypeExclusive": false,
+      "name": "RescanFolders",
+      "requiresDiskAccess": true,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Rescan Folders",
+    "id": 522756,
+    "name": "RescanFolders",
+    "priority": "normal",
+    "queued": "2026-12-09T02:04:54Z",
+    "result": "unknown",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-09T02:04:54Z",
+    "stateChangeTime": "2026-12-09T02:04:54Z",
+    "status": "started",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-09T02:04:54Z",
+  "request": {
+    "body": "bodies/command-rescan-folders.json",
+    "method": "POST",
+    "path": "/api/v1/command"
+  },
+  "status": 201
+}

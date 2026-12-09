@@ -1,0 +1,12 @@
+{
+  "body": {
+    "content": "artistId, albumId, trackFileIds or unmapped must be provided",
+    "message": "BadRequest: artistId, albumId, trackFileIds or unmapped must be provided"
+  },
+  "recordedAt": "2026-12-08T11:24:03Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/trackfile"
+  },
+  "status": 400
+}

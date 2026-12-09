@@ -1,0 +1,23 @@
+{
+  "body": [
+    {
+      "attemptedValue": "Mock Newznab (music)",
+      "errorCode": "PredicateValidator",
+      "errorMessage": "Should be unique",
+      "formattedMessageArguments": [],
+      "formattedMessagePlaceholderValues": {
+        "propertyName": "Name",
+        "propertyValue": "Mock Newznab (music)"
+      },
+      "propertyName": "Name",
+      "severity": "error"
+    }
+  ],
+  "recordedAt": "2026-12-08T19:08:16Z",
+  "request": {
+    "body": "bodies/indexer-create.json",
+    "method": "POST",
+    "path": "/api/v1/indexer"
+  },
+  "status": 400
+}

@@ -1,0 +1,24 @@
+{
+  "body": [
+    {
+      "contentsUrl": "/api/v1//lidarr.debug.txt",
+      "downloadUrl": "/logfile/lidarr.debug.txt",
+      "filename": "lidarr.debug.txt",
+      "id": 1,
+      "lastWriteTime": "2026-12-08T11:24:03Z"
+    },
+    {
+      "contentsUrl": "/api/v1//lidarr.txt",
+      "downloadUrl": "/logfile/lidarr.txt",
+      "filename": "lidarr.txt",
+      "id": 2,
+      "lastWriteTime": "2026-12-08T11:24:03Z"
+    }
+  ],
+  "recordedAt": "2026-12-08T11:24:03Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/log/file"
+  },
+  "status": 200
+}

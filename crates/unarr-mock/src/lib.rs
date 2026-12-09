@@ -11,6 +11,7 @@
 //! (see [`capture`]); the metadata hosts answer under `/<host>/` (see
 //! [`metadata`]).
 
+pub mod acoustid;
 pub mod capture;
 pub mod clients;
 pub mod metadata;
@@ -90,6 +91,8 @@ pub struct MockDirs {
     pub tv: Option<PathBuf>,
     /// The movie library location Plex reports; `/movies` when `None`.
     pub movies: Option<PathBuf>,
+    /// The music library location Plex reports; `/music` when `None`.
+    pub music: Option<PathBuf>,
 }
 
 impl Mock {
@@ -104,6 +107,7 @@ impl Mock {
     pub async fn start_with(fixtures: PathBuf, port: u16, dirs: MockDirs) -> anyhow::Result<Mock> {
         let mut state = clients::ClientState::default();
         state.media = fixtures.join("media");
+        state.music_clips = fixtures.join("music");
         if let Some(d) = &dirs.downloads {
             state.downloads = d.to_string_lossy().trim_end_matches('/').to_string();
             state.owned.push(state.downloads.clone());
@@ -115,6 +119,10 @@ impl Mock {
         if let Some(d) = &dirs.movies {
             state.movies = d.to_string_lossy().trim_end_matches('/').to_string();
             state.owned.push(state.movies.clone());
+        }
+        if let Some(d) = &dirs.music {
+            state.music = d.to_string_lossy().trim_end_matches('/').to_string();
+            state.owned.push(state.music.clone());
         }
         let shared = Shared {
             fixtures,
@@ -212,7 +220,17 @@ pub fn result_file(q: &BTreeMap<String, String>) -> String {
         }
     }
     let mut name = None;
-    if get("t") == Some("movie") {
+    if get("t") == Some("music") {
+        // Lidarr's searches: by artist, and album when it names one; its
+        // RSS names neither.
+        if let Some(artist) = get("artist") {
+            let mut n = format!("music-{}", slug(artist));
+            if let Some(album) = get("album") {
+                n.push_str(&format!("-{}", slug(album)));
+            }
+            name = Some(n);
+        }
+    } else if get("t") == Some("movie") {
         // Radarr's searches: by TMDB id, else by IMDb id; its RSS has neither.
         for key in ["tmdbid", "imdbid"] {
             if let Some(v) = get(key) {
@@ -234,7 +252,7 @@ pub fn result_file(q: &BTreeMap<String, String>) -> String {
         }
     }
     let mut name = name.unwrap_or_else(|| {
-        if matches!(get("t"), Some("tvsearch" | "movie")) {
+        if matches!(get("t"), Some("tvsearch" | "movie" | "music")) {
             "rss"
         } else {
             "empty"
@@ -357,6 +375,9 @@ async fn handle(
             "movies/newznab",
             "movies/torznab",
             "movies/empty",
+            "music/newznab",
+            "music/torznab",
+            "music/empty",
         ] {
             if path == format!("/{kind}/api") {
                 break 'route indexer(&shared, kind, &query).into();
@@ -378,7 +399,17 @@ async fn handle(
         if let Some(reply) = trackers::handle(&shared.fixtures, &method, &path, &query, &headers, &body) {
             break 'route reply;
         }
-        if let Some(reply) = metadata::handle(&shared.fixtures, &path, uri.query().unwrap_or("")) {
+        if let Some(reply) = acoustid::handle(&shared.fixtures, &method, &path, &headers, &body) {
+            break 'route reply;
+        }
+        // A POST (Lidarr's `search/fingerprint`) is named by its body, as
+        // the Python mock names it.
+        let metadata_query = if method == axum::http::Method::POST && !body.is_empty() {
+            String::from_utf8_lossy(&body).into_owned()
+        } else {
+            uri.query().unwrap_or("").to_string()
+        };
+        if let Some(reply) = metadata::handle(&shared.fixtures, &path, &metadata_query) {
             break 'route reply;
         }
         if let Some(reply) = capture::handle(&shared.fixtures, &method, &path, &query, &headers, &body) {

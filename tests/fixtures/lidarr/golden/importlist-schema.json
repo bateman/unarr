@@ -1,0 +1,774 @@
+{
+  "body": [
+    {
+      "configContract": "CustomSettings",
+      "enableAutomaticAdd": false,
+      "fields": [
+        {
+          "advanced": false,
+          "helpText": "The URL for the artist list",
+          "isFloat": false,
+          "label": "List URL",
+          "name": "baseUrl",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": ""
+        }
+      ],
+      "implementation": "CustomImport",
+      "implementationName": "Custom List",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#customimport",
+      "listOrder": 4,
+      "listType": "advanced",
+      "metadataProfileId": 0,
+      "minRefreshInterval": "06:00:00",
+      "monitorNewItems": "all",
+      "presets": [],
+      "qualityProfileId": 0,
+      "shouldMonitor": "none",
+      "shouldMonitorExisting": false,
+      "shouldSearch": false,
+      "tags": []
+    },
+    {
+      "configContract": "HeadphonesImportSettings",
+      "enableAutomaticAdd": true,
+      "fields": [
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Headphones URL",
+          "name": "baseUrl",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "http://localhost:8181/"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "API Key",
+          "name": "apiKey",
+          "order": 1,
+          "privacy": "normal",
+          "type": "textbox"
+        }
+      ],
+      "implementation": "HeadphonesImport",
+      "implementationName": "Headphones",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#headphonesimport",
+      "listOrder": 3,
+      "listType": "other",
+      "metadataProfileId": 0,
+      "minRefreshInterval": "01:00:00",
+      "monitorNewItems": "all",
+      "presets": [],
+      "qualityProfileId": 0,
+      "shouldMonitor": "none",
+      "shouldMonitorExisting": false,
+      "shouldSearch": false,
+      "tags": []
+    },
+    {
+      "configContract": "LastFmTagSettings",
+      "enableAutomaticAdd": false,
+      "fields": [
+        {
+          "advanced": false,
+          "helpText": "Tag to pull artists from",
+          "isFloat": false,
+          "label": "Last.fm Tag",
+          "name": "tagId",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": false,
+          "helpText": "Number of results to pull from list (Max 1000)",
+          "isFloat": false,
+          "label": "Count",
+          "name": "count",
+          "order": 1,
+          "privacy": "normal",
+          "type": "number",
+          "value": 25
+        }
+      ],
+      "implementation": "LastFmTag",
+      "implementationName": "Last.fm Tag",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#lastfmtag",
+      "listOrder": 2,
+      "listType": "lastFm",
+      "metadataProfileId": 0,
+      "minRefreshInterval": "12:00:00",
+      "monitorNewItems": "all",
+      "presets": [],
+      "qualityProfileId": 0,
+      "shouldMonitor": "none",
+      "shouldMonitorExisting": false,
+      "shouldSearch": false,
+      "tags": []
+    },
+    {
+      "configContract": "LastFmUserSettings",
+      "enableAutomaticAdd": false,
+      "fields": [
+        {
+          "advanced": false,
+          "helpText": "Last.fm UserId to pull artists from",
+          "isFloat": false,
+          "label": "Last.fm UserID",
+          "name": "userId",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "List",
+          "name": "method",
+          "order": 1,
+          "privacy": "normal",
+          "selectOptions": [
+            {
+              "hint": "(0)",
+              "name": "Top Artists",
+              "order": 52,
+              "value": 0
+            },
+            {
+              "hint": "(1)",
+              "name": "Top Albums",
+              "order": 54,
+              "value": 1
+            }
+          ],
+          "type": "select",
+          "value": 0
+        },
+        {
+          "advanced": false,
+          "helpText": "The time period over which to retrieve top artists for",
+          "isFloat": false,
+          "label": "Period",
+          "name": "period",
+          "order": 2,
+          "privacy": "normal",
+          "selectOptions": [
+            {
+              "hint": "(0)",
+              "name": "Overall",
+              "order": 60,
+              "value": 0
+            },
+            {
+              "hint": "(1)",
+              "name": "Last Week",
+              "order": 62,
+              "value": 1
+            },
+            {
+              "hint": "(2)",
+              "name": "Last Month",
+              "order": 64,
+              "value": 2
+            },
+            {
+              "hint": "(3)",
+              "name": "Last 3 Months",
+              "order": 66,
+              "value": 3
+            },
+            {
+              "hint": "(4)",
+              "name": "Last 6 Months",
+              "order": 68,
+              "value": 4
+            },
+            {
+              "hint": "(5)",
+              "name": "Last 12 Months",
+              "order": 70,
+              "value": 5
+            }
+          ],
+          "type": "select",
+          "value": 0
+        },
+        {
+          "advanced": false,
+          "helpText": "Number of results to pull from list (Max 1000)",
+          "isFloat": false,
+          "label": "Count",
+          "name": "count",
+          "order": 3,
+          "privacy": "normal",
+          "type": "number",
+          "value": 25
+        }
+      ],
+      "implementation": "LastFmUser",
+      "implementationName": "Last.fm User",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#lastfmuser",
+      "listOrder": 2,
+      "listType": "lastFm",
+      "metadataProfileId": 0,
+      "minRefreshInterval": "12:00:00",
+      "monitorNewItems": "all",
+      "presets": [],
+      "qualityProfileId": 0,
+      "shouldMonitor": "none",
+      "shouldMonitorExisting": false,
+      "shouldSearch": false,
+      "tags": []
+    },
+    {
+      "configContract": "LidarrSettings",
+      "enableAutomaticAdd": false,
+      "fields": [
+        {
+          "advanced": false,
+          "helpText": "URL, including port, of the Lidarr instance to import from",
+          "isFloat": false,
+          "label": "Full URL",
+          "name": "baseUrl",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": ""
+        },
+        {
+          "advanced": false,
+          "helpText": "Apikey of the Lidarr instance to import from",
+          "isFloat": false,
+          "label": "API Key",
+          "name": "apiKey",
+          "order": 1,
+          "privacy": "apiKey",
+          "type": "textbox",
+          "value": ""
+        },
+        {
+          "advanced": false,
+          "helpText": "Profiles from the source instance to import from",
+          "isFloat": false,
+          "label": "Profiles",
+          "name": "profileIds",
+          "order": 2,
+          "privacy": "normal",
+          "selectOptionsProviderAction": "getProfiles",
+          "type": "select",
+          "value": []
+        },
+        {
+          "advanced": false,
+          "helpText": "Tags from the source instance to import from",
+          "isFloat": false,
+          "label": "Tags",
+          "name": "tagIds",
+          "order": 3,
+          "privacy": "normal",
+          "selectOptionsProviderAction": "getTags",
+          "type": "select",
+          "value": []
+        },
+        {
+          "advanced": false,
+          "helpText": "Root Folders from the source instance to import from",
+          "isFloat": false,
+          "label": "Root Folders",
+          "name": "rootFolderPaths",
+          "order": 4,
+          "privacy": "normal",
+          "selectOptionsProviderAction": "getRootFolders",
+          "type": "select",
+          "value": []
+        }
+      ],
+      "implementation": "LidarrImport",
+      "implementationName": "Lidarr",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#lidarrimport",
+      "listOrder": 0,
+      "listType": "program",
+      "metadataProfileId": 0,
+      "minRefreshInterval": "00:15:00",
+      "monitorNewItems": "all",
+      "presets": [],
+      "qualityProfileId": 0,
+      "shouldMonitor": "none",
+      "shouldMonitorExisting": false,
+      "shouldSearch": false,
+      "tags": []
+    },
+    {
+      "configContract": "LidarrListsSettings",
+      "enableAutomaticAdd": false,
+      "fields": [
+        {
+          "advanced": true,
+          "isFloat": false,
+          "label": "List Id",
+          "name": "listId",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox"
+        }
+      ],
+      "implementation": "LidarrLists",
+      "implementationName": "Lidarr Lists",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#lidarrlists",
+      "listOrder": 3,
+      "listType": "other",
+      "metadataProfileId": 0,
+      "minRefreshInterval": "00:15:00",
+      "monitorNewItems": "all",
+      "name": "",
+      "presets": [
+        {
+          "configContract": "LidarrListsSettings",
+          "enableAutomaticAdd": false,
+          "fields": [
+            {
+              "advanced": true,
+              "isFloat": false,
+              "label": "List Id",
+              "name": "listId",
+              "order": 0,
+              "privacy": "normal",
+              "type": "textbox",
+              "value": "itunes/album/top"
+            }
+          ],
+          "implementation": "LidarrLists",
+          "infoLink": "https://wiki.servarr.com/lidarr/supported#lidarrlists",
+          "listOrder": 0,
+          "listType": "program",
+          "metadataProfileId": 0,
+          "minRefreshInterval": "00:00:00",
+          "monitorNewItems": "all",
+          "name": "iTunes Top Albums",
+          "qualityProfileId": 0,
+          "shouldMonitor": "none",
+          "shouldMonitorExisting": false,
+          "shouldSearch": false,
+          "tags": []
+        },
+        {
+          "configContract": "LidarrListsSettings",
+          "enableAutomaticAdd": false,
+          "fields": [
+            {
+              "advanced": true,
+              "isFloat": false,
+              "label": "List Id",
+              "name": "listId",
+              "order": 0,
+              "privacy": "normal",
+              "type": "textbox",
+              "value": "itunes/album/new"
+            }
+          ],
+          "implementation": "LidarrLists",
+          "infoLink": "https://wiki.servarr.com/lidarr/supported#lidarrlists",
+          "listOrder": 0,
+          "listType": "program",
+          "metadataProfileId": 0,
+          "minRefreshInterval": "00:00:00",
+          "monitorNewItems": "all",
+          "name": "iTunes New Albums",
+          "qualityProfileId": 0,
+          "shouldMonitor": "none",
+          "shouldMonitorExisting": false,
+          "shouldSearch": false,
+          "tags": []
+        },
+        {
+          "configContract": "LidarrListsSettings",
+          "enableAutomaticAdd": false,
+          "fields": [
+            {
+              "advanced": true,
+              "isFloat": false,
+              "label": "List Id",
+              "name": "listId",
+              "order": 0,
+              "privacy": "normal",
+              "type": "textbox",
+              "value": "apple-music/album/top"
+            }
+          ],
+          "implementation": "LidarrLists",
+          "infoLink": "https://wiki.servarr.com/lidarr/supported#lidarrlists",
+          "listOrder": 0,
+          "listType": "program",
+          "metadataProfileId": 0,
+          "minRefreshInterval": "00:00:00",
+          "monitorNewItems": "all",
+          "name": "Apple Music Top Albums",
+          "qualityProfileId": 0,
+          "shouldMonitor": "none",
+          "shouldMonitorExisting": false,
+          "shouldSearch": false,
+          "tags": []
+        },
+        {
+          "configContract": "LidarrListsSettings",
+          "enableAutomaticAdd": false,
+          "fields": [
+            {
+              "advanced": true,
+              "isFloat": false,
+              "label": "List Id",
+              "name": "listId",
+              "order": 0,
+              "privacy": "normal",
+              "type": "textbox",
+              "value": "apple-music/album/new"
+            }
+          ],
+          "implementation": "LidarrLists",
+          "infoLink": "https://wiki.servarr.com/lidarr/supported#lidarrlists",
+          "listOrder": 0,
+          "listType": "program",
+          "metadataProfileId": 0,
+          "minRefreshInterval": "00:00:00",
+          "monitorNewItems": "all",
+          "name": "Apple Music New Albums",
+          "qualityProfileId": 0,
+          "shouldMonitor": "none",
+          "shouldMonitorExisting": false,
+          "shouldSearch": false,
+          "tags": []
+        },
+        {
+          "configContract": "LidarrListsSettings",
+          "enableAutomaticAdd": false,
+          "fields": [
+            {
+              "advanced": true,
+              "isFloat": false,
+              "label": "List Id",
+              "name": "listId",
+              "order": 0,
+              "privacy": "normal",
+              "type": "textbox",
+              "value": "billboard/album/top"
+            }
+          ],
+          "implementation": "LidarrLists",
+          "infoLink": "https://wiki.servarr.com/lidarr/supported#lidarrlists",
+          "listOrder": 0,
+          "listType": "program",
+          "metadataProfileId": 0,
+          "minRefreshInterval": "00:00:00",
+          "monitorNewItems": "all",
+          "name": "Billboard Top Albums",
+          "qualityProfileId": 0,
+          "shouldMonitor": "none",
+          "shouldMonitorExisting": false,
+          "shouldSearch": false,
+          "tags": []
+        },
+        {
+          "configContract": "LidarrListsSettings",
+          "enableAutomaticAdd": false,
+          "fields": [
+            {
+              "advanced": true,
+              "isFloat": false,
+              "label": "List Id",
+              "name": "listId",
+              "order": 0,
+              "privacy": "normal",
+              "type": "textbox",
+              "value": "billboard/artist/top"
+            }
+          ],
+          "implementation": "LidarrLists",
+          "infoLink": "https://wiki.servarr.com/lidarr/supported#lidarrlists",
+          "listOrder": 0,
+          "listType": "program",
+          "metadataProfileId": 0,
+          "minRefreshInterval": "00:00:00",
+          "monitorNewItems": "all",
+          "name": "Billboard Top Artists",
+          "qualityProfileId": 0,
+          "shouldMonitor": "none",
+          "shouldMonitorExisting": false,
+          "shouldSearch": false,
+          "tags": []
+        },
+        {
+          "configContract": "LidarrListsSettings",
+          "enableAutomaticAdd": false,
+          "fields": [
+            {
+              "advanced": true,
+              "isFloat": false,
+              "label": "List Id",
+              "name": "listId",
+              "order": 0,
+              "privacy": "normal",
+              "type": "textbox",
+              "value": "lastfm/artist/top"
+            }
+          ],
+          "implementation": "LidarrLists",
+          "infoLink": "https://wiki.servarr.com/lidarr/supported#lidarrlists",
+          "listOrder": 0,
+          "listType": "program",
+          "metadataProfileId": 0,
+          "minRefreshInterval": "00:00:00",
+          "monitorNewItems": "all",
+          "name": "Last.fm Top Artists",
+          "qualityProfileId": 0,
+          "shouldMonitor": "none",
+          "shouldMonitorExisting": false,
+          "shouldSearch": false,
+          "tags": []
+        }
+      ],
+      "qualityProfileId": 0,
+      "shouldMonitor": "none",
+      "shouldMonitorExisting": false,
+      "shouldSearch": false,
+      "tags": []
+    },
+    {
+      "configContract": "MusicBrainzSeriesSettings",
+      "enableAutomaticAdd": true,
+      "fields": [
+        {
+          "advanced": false,
+          "helpText": "The GUID at the end of the MusicBrainz URL (e.g. 4b5f2897-9b05-4799-b895-6620e27143e7)",
+          "isFloat": false,
+          "label": "Series Id",
+          "name": "seriesId",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox"
+        }
+      ],
+      "implementation": "MusicBrainzSeries",
+      "implementationName": "MusicBrainz Series",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#musicbrainzseries",
+      "listOrder": 3,
+      "listType": "other",
+      "message": {
+        "message": "MusicBrainz Series only supports release groups within series, other types of member will not be picked up by Lidarr",
+        "type": "warning"
+      },
+      "metadataProfileId": 0,
+      "minRefreshInterval": "12:00:00",
+      "monitorNewItems": "all",
+      "presets": [],
+      "qualityProfileId": 0,
+      "shouldMonitor": "none",
+      "shouldMonitorExisting": false,
+      "shouldSearch": false,
+      "tags": []
+    },
+    {
+      "configContract": "SpotifyFollowedArtistsSettings",
+      "enableAutomaticAdd": false,
+      "fields": [
+        {
+          "advanced": false,
+          "hidden": "hidden",
+          "isFloat": false,
+          "label": "Access Token",
+          "name": "accessToken",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": false,
+          "hidden": "hidden",
+          "isFloat": false,
+          "label": "Refresh Token",
+          "name": "refreshToken",
+          "order": 1,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": false,
+          "hidden": "hidden",
+          "isFloat": false,
+          "label": "Expires",
+          "name": "expires",
+          "order": 2,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "0001-01-01T00:00:00Z"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Authenticate with Spotify",
+          "name": "signIn",
+          "order": 3,
+          "privacy": "normal",
+          "type": "oAuth",
+          "value": "startOAuth"
+        }
+      ],
+      "implementation": "SpotifyFollowedArtists",
+      "implementationName": "Spotify Followed Artists",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#spotifyfollowedartists",
+      "listOrder": 1,
+      "listType": "spotify",
+      "metadataProfileId": 0,
+      "minRefreshInterval": "12:00:00",
+      "monitorNewItems": "all",
+      "presets": [],
+      "qualityProfileId": 0,
+      "shouldMonitor": "none",
+      "shouldMonitorExisting": false,
+      "shouldSearch": false,
+      "tags": []
+    },
+    {
+      "configContract": "SpotifyPlaylistSettings",
+      "enableAutomaticAdd": false,
+      "fields": [
+        {
+          "advanced": false,
+          "hidden": "hidden",
+          "isFloat": false,
+          "label": "Access Token",
+          "name": "accessToken",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": false,
+          "hidden": "hidden",
+          "isFloat": false,
+          "label": "Refresh Token",
+          "name": "refreshToken",
+          "order": 1,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": false,
+          "hidden": "hidden",
+          "isFloat": false,
+          "label": "Expires",
+          "name": "expires",
+          "order": 2,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "0001-01-01T00:00:00Z"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Playlists",
+          "name": "playlistIds",
+          "order": 3,
+          "privacy": "normal",
+          "type": "playlist",
+          "value": []
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Authenticate with Spotify",
+          "name": "signIn",
+          "order": 4,
+          "privacy": "normal",
+          "type": "oAuth",
+          "value": "startOAuth"
+        }
+      ],
+      "implementation": "SpotifyPlaylist",
+      "implementationName": "Spotify Playlists",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#spotifyplaylist",
+      "listOrder": 1,
+      "listType": "spotify",
+      "metadataProfileId": 0,
+      "minRefreshInterval": "12:00:00",
+      "monitorNewItems": "all",
+      "presets": [],
+      "qualityProfileId": 0,
+      "shouldMonitor": "none",
+      "shouldMonitorExisting": false,
+      "shouldSearch": false,
+      "tags": []
+    },
+    {
+      "configContract": "SpotifySavedAlbumsSettings",
+      "enableAutomaticAdd": false,
+      "fields": [
+        {
+          "advanced": false,
+          "hidden": "hidden",
+          "isFloat": false,
+          "label": "Access Token",
+          "name": "accessToken",
+          "order": 0,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": false,
+          "hidden": "hidden",
+          "isFloat": false,
+          "label": "Refresh Token",
+          "name": "refreshToken",
+          "order": 1,
+          "privacy": "normal",
+          "type": "textbox"
+        },
+        {
+          "advanced": false,
+          "hidden": "hidden",
+          "isFloat": false,
+          "label": "Expires",
+          "name": "expires",
+          "order": 2,
+          "privacy": "normal",
+          "type": "textbox",
+          "value": "0001-01-01T00:00:00Z"
+        },
+        {
+          "advanced": false,
+          "isFloat": false,
+          "label": "Authenticate with Spotify",
+          "name": "signIn",
+          "order": 3,
+          "privacy": "normal",
+          "type": "oAuth",
+          "value": "startOAuth"
+        }
+      ],
+      "implementation": "SpotifySavedAlbums",
+      "implementationName": "Spotify Saved Albums",
+      "infoLink": "https://wiki.servarr.com/lidarr/supported#spotifysavedalbums",
+      "listOrder": 1,
+      "listType": "spotify",
+      "metadataProfileId": 0,
+      "minRefreshInterval": "12:00:00",
+      "monitorNewItems": "all",
+      "presets": [],
+      "qualityProfileId": 0,
+      "shouldMonitor": "none",
+      "shouldMonitorExisting": false,
+      "shouldSearch": false,
+      "tags": []
+    }
+  ],
+  "recordedAt": "2026-12-08T11:24:06Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/importlist/schema"
+  },
+  "status": 200
+}

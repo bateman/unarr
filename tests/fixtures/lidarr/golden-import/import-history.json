@@ -1,0 +1,410 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 12,
+    "records": [
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "releaseGroup": "FLAC"
+        },
+        "date": "2026-12-09T02:03:37Z",
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "eventType": "downloadImported",
+        "id": 761,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "remixes-tagged",
+        "trackId": 0
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Mock qBittorrent",
+          "droppedPath": "/downloads/music/remixes-tagged/Franz Ferdinand - Remixes - 04 - Outsiders (Remixed by Isolée).mp3",
+          "fileId": "43924",
+          "importedPath": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 04 - Outsiders (Remixed by Isolée).mp3",
+          "indexerFlags": "0",
+          "releaseGroup": null,
+          "size": "98918"
+        },
+        "date": "2026-12-09T02:03:37Z",
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "eventType": "trackFileImported",
+        "id": 760,
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "Franz Ferdinand - Remixes - 04 - Outsiders (Remixed by Isolée)",
+        "trackId": 229238
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Mock qBittorrent",
+          "droppedPath": "/downloads/music/remixes-tagged/Franz Ferdinand - Remixes - 03 - Do You Want To (Erol Alkan’s Glam Racket).mp3",
+          "fileId": "43923",
+          "importedPath": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 03 - Do You Want To (Erol Alkan’s Glam Racket).mp3",
+          "indexerFlags": "0",
+          "releaseGroup": null,
+          "size": "98931"
+        },
+        "date": "2026-12-09T02:03:37Z",
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "eventType": "trackFileImported",
+        "id": 759,
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "Franz Ferdinand - Remixes - 03 - Do You Want To (Erol Alkan’s Glam Racket)",
+        "trackId": 229237
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Mock qBittorrent",
+          "droppedPath": "/downloads/music/remixes-tagged/Franz Ferdinand - Remixes - 02 - I’m Your Villain (Remixed by Lindstrom).mp3",
+          "fileId": "43922",
+          "importedPath": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 02 - I’m Your Villain (Remixed by Lindstrom).mp3",
+          "indexerFlags": "0",
+          "releaseGroup": null,
+          "size": "98929"
+        },
+        "date": "2026-12-09T02:03:37Z",
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "eventType": "trackFileImported",
+        "id": 758,
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "Franz Ferdinand - Remixes - 02 - I’m Your Villain (Remixed by Lindstrom)",
+        "trackId": 229236
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Mock qBittorrent",
+          "droppedPath": "/downloads/music/remixes-tagged/Franz Ferdinand - Remixes - 01 - The Fallen (Ruined by Justice).mp3",
+          "fileId": "43921",
+          "importedPath": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 01 - The Fallen (Ruined by Justice).mp3",
+          "indexerFlags": "0",
+          "releaseGroup": null,
+          "size": "98918"
+        },
+        "date": "2026-12-09T02:03:37Z",
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "eventType": "trackFileImported",
+        "id": 757,
+        "quality": {
+          "quality": {
+            "id": 22,
+            "name": "MP3-128"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": true,
+        "sourceTitle": "Franz Ferdinand - Remixes - 01 - The Fallen (Ruined by Justice)",
+        "trackId": 229235
+      },
+      {
+        "albumId": 1344,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "age": "3",
+          "ageHours": "86.05808635436111",
+          "ageMinutes": "5163.485181631667",
+          "customFormatScore": "0",
+          "downloadClient": "qBittorrent",
+          "downloadForced": "False",
+          "downloadUrl": "http://127.0.0.1:18989/music/torznab/download/remixes-tagged.torrent",
+          "guid": "PUSH-http://127.0.0.1:18989/music/torznab/download/remixes-tagged.torrent",
+          "indexer": "Pushed",
+          "indexerFlags": "0",
+          "nzbInfoUrl": null,
+          "protocol": "TorrentDownloadProtocol",
+          "publishedDate": "2026-12-05T12:00:00Z",
+          "releaseGroup": "FLAC",
+          "releaseSource": "Rss",
+          "size": "120000000"
+        },
+        "date": "2026-12-09T02:03:29Z",
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "eventType": "grabbed",
+        "id": 756,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Franz Ferdinand - Remixes (2006) [FLAC]",
+        "trackId": 0
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "releaseGroup": "AUD"
+        },
+        "date": "2026-11-05T18:08:59Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "downloadImported",
+        "id": 635,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Royal Blood-Dead Company-16BIT-WEB-FLAC-2026-ENViED-AUD",
+        "trackId": 0
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/10-royal_blood-the_closer-baa04490.flac",
+          "fileId": "39621",
+          "importedPath": "/music/Royal Blood/10-royal_blood-the_closer-baa04490.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "28477817"
+        },
+        "date": "2026-11-05T18:08:58Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 634,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "10-royal_blood-the_closer-baa04490",
+        "trackId": 247802
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/09-royal_blood-tapping_out-2338a219.flac",
+          "fileId": "39620",
+          "importedPath": "/music/Royal Blood/09-royal_blood-tapping_out-2338a219.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "22844262"
+        },
+        "date": "2026-11-05T18:08:57Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 633,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "09-royal_blood-tapping_out-2338a219",
+        "trackId": 247801
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/08-royal_blood-take_em_all-91a79e9b.flac",
+          "fileId": "39619",
+          "importedPath": "/music/Royal Blood/08-royal_blood-take_em_all-91a79e9b.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "24757370"
+        },
+        "date": "2026-11-05T18:08:57Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 632,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "08-royal_blood-take_em_all-91a79e9b",
+        "trackId": 247800
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/07-royal_blood-rear_view_mirror-03c5cf88.flac",
+          "fileId": "39618",
+          "importedPath": "/music/Royal Blood/07-royal_blood-rear_view_mirror-03c5cf88.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "21699207"
+        },
+        "date": "2026-11-05T18:08:57Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 631,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "07-royal_blood-rear_view_mirror-03c5cf88",
+        "trackId": 247799
+      },
+      {
+        "albumId": 1778,
+        "artistId": 65,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "downloadClient": "Download client",
+          "droppedPath": "/downloads/06-royal_blood-ride-449daf81.flac",
+          "fileId": "39617",
+          "importedPath": "/music/Royal Blood/06-royal_blood-ride-449daf81.flac",
+          "indexerFlags": "0",
+          "releaseGroup": "AUD",
+          "size": "27432095"
+        },
+        "date": "2026-11-05T18:08:57Z",
+        "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+        "eventType": "trackFileImported",
+        "id": 630,
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "06-royal_blood-ride-449daf81",
+        "trackId": 247798
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 126
+  },
+  "recordedAt": "2026-12-09T02:03:52Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history?page=1&pageSize=12&sortKey=date&sortDirection=descending&includeArtist=false&includeAlbum=false"
+  },
+  "status": 200
+}

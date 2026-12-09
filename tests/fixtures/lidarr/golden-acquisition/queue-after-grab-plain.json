@@ -1,0 +1,125 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 20,
+    "records": [
+      {
+        "added": "2026-12-08T19:08:23Z",
+        "albumId": 470,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "downloadClient": "Mock NZBGet",
+        "downloadClientHasPostImportCategory": false,
+        "downloadForced": false,
+        "downloadId": "d86d164ffced4afbbb007974ea7f006e",
+        "estimatedCompletionTime": "2026-12-08T19:08:29Z",
+        "id": 643144461,
+        "indexer": "Mock Newznab (music)",
+        "protocol": "UsenetDownloadProtocol",
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "size": 768000,
+        "sizeleft": 768000,
+        "status": "downloading",
+        "statusMessages": [],
+        "timeleft": "00:00:00",
+        "title": "Franz Ferdinand - Tonight Franz Ferdinand (2009) [FLAC]",
+        "trackFileCount": 32,
+        "trackHasFileCount": 0,
+        "trackedDownloadState": "downloading",
+        "trackedDownloadStatus": "ok"
+      },
+      {
+        "added": "2026-12-08T19:08:27Z",
+        "albumId": 95,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "downloadClient": "Mock NZBGet",
+        "downloadClientHasPostImportCategory": false,
+        "downloadForced": false,
+        "downloadId": "2bb7057a10e141e5bf310cb14c4ffda8",
+        "estimatedCompletionTime": "2026-12-08T19:08:30Z",
+        "id": 1237341633,
+        "indexer": "Pushed",
+        "protocol": "UsenetDownloadProtocol",
+        "quality": {
+          "quality": {
+            "id": 6,
+            "name": "FLAC"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "size": 768000,
+        "sizeleft": 768000,
+        "status": "downloading",
+        "statusMessages": [],
+        "timeleft": "00:00:01",
+        "title": "Franz Ferdinand - Franz Ferdinand (2004) [FLAC]",
+        "trackFileCount": 11,
+        "trackHasFileCount": 11,
+        "trackedDownloadState": "downloading",
+        "trackedDownloadStatus": "ok"
+      },
+      {
+        "added": "2026-12-08T19:08:25Z",
+        "albumId": 470,
+        "artistId": 27,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "downloadClient": "Mock qBittorrent",
+        "downloadClientHasPostImportCategory": false,
+        "downloadForced": false,
+        "downloadId": "D3C9951E04F7527A2ED3AD08D1A22863915AD489",
+        "estimatedCompletionTime": "2026-12-08T19:18:29Z",
+        "id": 251561580,
+        "indexer": "Mock Torznab (music)",
+        "protocol": "TorrentDownloadProtocol",
+        "quality": {
+          "quality": {
+            "id": 21,
+            "name": "FLAC 24bit"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "size": 768000,
+        "sizeleft": 768000,
+        "status": "downloading",
+        "statusMessages": [],
+        "timeleft": "00:10:00",
+        "title": "9e1a331d73e48b9109ea334d5cf0b7b6",
+        "trackFileCount": 32,
+        "trackHasFileCount": 0,
+        "trackedDownloadState": "downloading",
+        "trackedDownloadStatus": "ok"
+      }
+    ],
+    "sortDirection": "ascending",
+    "sortKey": "timeleft",
+    "totalRecords": 3
+  },
+  "recordedAt": "2026-12-08T19:08:40Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/queue?page=1&pageSize=20&sortKey=timeleft&sortDirection=ascending"
+  },
+  "status": 200
+}

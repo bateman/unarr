@@ -118,6 +118,48 @@ fn radarr_tasks(conn: &Connection) -> anyhow::Result<Vec<(String, i64)>> {
     .collect())
 }
 
+/// Lidarr's default tasks (its `TaskManager`), `(type name, interval in
+/// minutes)`: the commands of the later milestones (the artists' refresh,
+/// the folders' rescan, the import lists, housekeeping, backups) are
+/// listed and not run yet.
+fn lidarr_tasks(conn: &Connection) -> anyhow::Result<Vec<(String, i64)>> {
+    let sonarr = default_tasks(conn)?;
+    let interval_of = |body: CommandBody| {
+        sonarr
+            .iter()
+            .find(|(b, _, _)| b.type_name() == body.type_name())
+            .map(|(_, interval, _)| *interval)
+            .unwrap_or(0)
+    };
+    let backup = interval_of(CommandBody::Backup {
+        kind: super::BackupType::Scheduled,
+    });
+    Ok([
+        (
+            "NzbDrone.Core.Download.RefreshMonitoredDownloadsCommand",
+            interval_of(CommandBody::RefreshMonitoredDownloads),
+        ),
+        ("NzbDrone.Core.Messaging.Commands.MessagingCleanupCommand", 5),
+        (
+            "NzbDrone.Core.Update.Commands.ApplicationUpdateCheckCommand",
+            6 * 60,
+        ),
+        ("NzbDrone.Core.HealthCheck.CheckHealthCommand", 6 * 60),
+        ("NzbDrone.Core.Music.Commands.RefreshArtistCommand", 24 * 60),
+        ("NzbDrone.Core.MediaFiles.Commands.RescanFoldersCommand", 24 * 60),
+        ("NzbDrone.Core.Housekeeping.HousekeepingCommand", 24 * 60),
+        ("NzbDrone.Core.Backup.BackupCommand", backup),
+        ("NzbDrone.Core.ImportLists.ImportListSyncCommand", 5),
+        (
+            "NzbDrone.Core.Indexers.RssSyncCommand",
+            interval_of(CommandBody::RssSync),
+        ),
+    ]
+    .into_iter()
+    .map(|(name, interval)| (name.to_string(), interval))
+    .collect())
+}
+
 /// Prowlarr's default tasks (its `TaskManager`): those whose commands a
 /// later milestone brings (the definitions' update, the applications'
 /// sync) are listed and not run yet.
@@ -153,6 +195,7 @@ fn tasks_for(conn: &Connection, personality: crate::Personality) -> anyhow::Resu
     match personality {
         crate::Personality::Radarr => radarr_tasks(conn),
         crate::Personality::Prowlarr => prowlarr_tasks(conn),
+        crate::Personality::Lidarr => lidarr_tasks(conn),
         _ => Ok(default_tasks(conn)?
             .into_iter()
             .map(|(body, interval, _)| (body.type_name().to_string(), interval))

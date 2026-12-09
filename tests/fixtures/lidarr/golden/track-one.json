@@ -1,0 +1,114 @@
+{
+  "body": {
+    "absoluteTrackNumber": 1,
+    "albumId": 56,
+    "artist": {
+      "added": "2026-03-07T15:30:23Z",
+      "artistName": "Course of Nature",
+      "artistType": "Group",
+      "cleanName": "coursenature",
+      "disambiguation": "",
+      "discogsId": 0,
+      "ended": true,
+      "foreignArtistId": "cef7cb41-f001-45e7-9e07-335a78232c05",
+      "genres": [
+        "Alternative Rock"
+      ],
+      "id": 16,
+      "images": [],
+      "lastAlbum": null,
+      "links": [
+        {
+          "name": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Course_of_Nature"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/artist/course_of_nature"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/artist/mn0000782815"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/artist/1072899"
+        },
+        {
+          "name": "google",
+          "url": "https://play.google.com/store/music/artist?id=Awmfudstufp3w3cerlgr5d44a2e"
+        },
+        {
+          "name": "apple",
+          "url": "https://itunes.apple.com/us/artist/id150750"
+        }
+      ],
+      "metadataProfileId": 1,
+      "monitorNewItems": "all",
+      "monitored": false,
+      "nextAlbum": null,
+      "path": "/music/Course of Nature",
+      "qualityProfileId": 2,
+      "ratings": {
+        "value": 8.0,
+        "votes": 1
+      },
+      "sortName": "course nature",
+      "status": "ended",
+      "tadbId": 0,
+      "tags": []
+    },
+    "artistId": 16,
+    "duration": 242333,
+    "explicit": false,
+    "foreignRecordingId": "4dfa590c-f2c0-4cca-aa12-efd063c53379",
+    "foreignTrackId": "682b8451-3623-3d31-961f-19bef3be925d",
+    "hasFile": true,
+    "id": 9426,
+    "mediumNumber": 1,
+    "ratings": {
+      "value": 0,
+      "votes": 0
+    },
+    "title": "Wall of Shame",
+    "trackFile": {
+      "albumId": 56,
+      "artistId": 16,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-03-07T15:43:59Z",
+      "id": 207,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "319 kbps",
+        "audioBits": "",
+        "audioChannels": 2,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Course of Nature/Superkala (2002)/Course of Nature - Superkala - 01 - Wall of Shame.mp3",
+      "quality": {
+        "quality": {
+          "id": 2,
+          "name": "MP3-VBR-V0"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 20,
+      "size": 9719792
+    },
+    "trackFileId": 207,
+    "trackNumber": "1"
+  },
+  "recordedAt": "2026-12-08T11:24:03Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/track/9426"
+  },
+  "status": 200
+}

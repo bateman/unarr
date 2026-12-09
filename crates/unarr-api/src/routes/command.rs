@@ -114,7 +114,9 @@ pub async fn start(
     // The originals push manual imports ahead of the rest.
     let priority = if matches!(
         command,
-        CommandBody::ManualImport { .. } | CommandBody::ManualImportMovies { .. }
+        CommandBody::ManualImport { .. }
+            | CommandBody::ManualImportMovies { .. }
+            | CommandBody::ManualImportTracks { .. }
     ) {
         CommandPriority::High
     } else {
@@ -169,6 +171,10 @@ pub async fn list(State(state): State<AppState>) -> ApiResult<Json<Vec<Value>>> 
 pub async fn get(State(state): State<AppState>, Path(id): Path<i64>) -> ApiResult<Json<Value>> {
     match state.commands()?.queue().get(id).await? {
         Some(c) => Ok(Json(command_resource(state.personality(), &c))),
+        // Lidarr's repository names the missing model.
+        None if state.personality() == unarr_core::Personality::Lidarr => Err(ApiError::ModelNotFound(
+            format!("CommandModel with ID {id} does not exist"),
+        )),
         None => Err(ApiError::NotFound),
     }
 }

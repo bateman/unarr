@@ -19,23 +19,34 @@ The first version, to be cut as 0.1.0: a preview until the soak of issue
 | Original | Version | Port | API | Web UI |
 |---|---|--:|---|---|
 | Sonarr | 4.0.20.3014 | 8989 | `/api/v3` | the release's, embedded |
-| Radarr | 6.4.4.10685 | 7878 | `/api/v3` | the release's, embedded |
+| Radarr | 7.0.3.10918 | 7878 | `/api/v3` | the release's, embedded |
+| Prowlarr | 3.1.0.5799 | 9696 | `/api/v1` | the release's, embedded, with the indexer definitions of `Prowlarr/Indexers` at `e33e63b` |
+| Lidarr | 3.1.6.5079 | 8686 | `/api/v1` | the release's, embedded; the library read-only (milestone 6a of `docs/phase-6-lidarr.md`) |
 
-Both run in one process (`--personalities sonarr,radarr`), each with its own
-database, settings, API key and log files.
+All four run in one process (`--personalities sonarr,radarr,prowlarr,lidarr`),
+each with its own database, settings, API key and log files.
 
 **Imports**, at a personality's first start (`--import-from`): `sonarr.db`
-up to migration 240 and `radarr.db` up to 242, with their `config.xml`. The
-original's folder is read, never written: going back is starting the
-original again, which does not know what Unarr did meanwhile.
+at migrations 196 to 240, `radarr.db` at 208 to 243, `prowlarr.db` at
+37 to 44 and `lidarr.db` at 81, with their `config.xml`. An older level is refused; a newer one
+is imported with a warning, its unknown columns ignored. The
+original's data is never changed, and its folder can be mounted read-only
+(a `-wal` or `-journal` left by an original not stopped cleanly is then
+refused): going back is starting the original again, which does not know
+what Unarr did meanwhile.
 
 **Verified with**
 
 - Recyclarr 8.8.1: its exchange with each original recorded, and Recyclarr
   itself run against Unarr (`make recyclarr`, `make recyclarr-radarr`).
-- Prowlarr and Bazarr: the requests they send, replayed from their source
-  and from the maintainer's logs (Prowlarr 2.7.0.5723), not yet the programs
-  themselves.
+- Prowlarr 3.0.2 and Bazarr 1.6.2, run against Unarr's Sonarr and Radarr
+  on the maintainer's installation (#10): Prowlarr's indexer sync into
+  both, Bazarr's reads and its SignalR feed. Their requests are also
+  replayed in the tests.
+- Unarr's Prowlarr: the sync into the original Sonarr 4.0.20.3014 and
+  Radarr 7.0.3.10918 recorded and replayed, and into Unarr's own; run in
+  place of the original on the maintainer's installation since 4 December,
+  beside Sonarr and Radarr in one container (#12).
 - Download clients: NZBGet, qBittorrent and a qBittorrent-compatible client
   replayed from exchanges recorded on the maintainer's installation;
   SABnzbd 4.2.2 and Transmission 4.0.5 replayed from exchanges recorded
@@ -59,8 +70,8 @@ restart, a backup download is never kept by a cache (the originals let one
 keep it a year), notifications other than Discord, the webhook and Plex keep
 their settings and send nothing. Towards indexers, download clients and
 notification targets each personality sends the pinned original's user
-agent, `Sonarr/4.0.20.3014 (ubuntu 24.04)` or `Radarr/6.4.4.10685 (ubuntu
-24.04)`, as it already did towards the Servarr metadata servers: indexers
+agent, `Sonarr/4.0.20.3014 (ubuntu 24.04)`, `Radarr/7.0.3.10918 (ubuntu
+24.04)` or `Prowlarr/3.1.0.5799 (ubuntu 24.04)`, as it already did towards the Servarr metadata servers: indexers
 and Prowlarr see the application Unarr replaces (`docs/DESIGN.md`, section
 21.13).
 
@@ -74,7 +85,7 @@ the webhook were not told, and Plex was not asked to refresh the folder of
 a movie deleted with its files, so the movie stayed in Plex (On Deck
 included) until Plex's own next scan. Both are sent as the original sends
 them now, the webhook's `addMethod` and `movieFolderSize` included, as
-recorded from Radarr 6.4.4 (`tests/fixtures/radarr/golden-notifications`).
+recorded from Radarr 7.0.3.10918 (`tests/fixtures/radarr/golden-notifications`).
 
 *On Application Update* sent nothing on either personality: Unarr is not
 updated by the originals' updater, and nothing recorded the version a start

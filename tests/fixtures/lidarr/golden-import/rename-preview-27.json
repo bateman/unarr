@@ -1,0 +1,660 @@
+{
+  "body": [
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 13 - Outsiders.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - You Could Have It So Much Better - 13 - Outsiders.flac",
+      "trackFileId": 3699,
+      "trackNumbers": [
+        13
+      ]
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 12 - Fade Together.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - You Could Have It So Much Better - 12 - Fade Together.flac",
+      "trackFileId": 3534,
+      "trackNumbers": [
+        12
+      ]
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 11 - You Could Have It So Much Better.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - You Could Have It So Much Better - 11 - You Could Have It So Much Better.flac",
+      "trackFileId": 3313,
+      "trackNumbers": [
+        11
+      ]
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 10 - I’m Your Villain.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - You Could Have It So Much Better - 10 - I’m Your Villain.flac",
+      "trackFileId": 3012,
+      "trackNumbers": [
+        10
+      ]
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 09 - What You Meant.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - You Could Have It So Much Better - 09 - What You Meant.flac",
+      "trackFileId": 2734,
+      "trackNumbers": [
+        9
+      ]
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 08 - Well That Was Easy.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - You Could Have It So Much Better - 08 - Well That Was Easy.flac",
+      "trackFileId": 2438,
+      "trackNumbers": [
+        8
+      ]
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 07 - Eleanor Put Your Boots On.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - You Could Have It So Much Better - 07 - Eleanor Put Your Boots On.flac",
+      "trackFileId": 2147,
+      "trackNumbers": [
+        7
+      ]
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 06 - You’re the Reason I’m Leaving.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - You Could Have It So Much Better - 06 - You’re the Reason I’m Leaving.flac",
+      "trackFileId": 1807,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 05 - Evil and a Heathen.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - You Could Have It So Much Better - 05 - Evil and a Heathen.flac",
+      "trackFileId": 1494,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 04 - Walk Away.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - You Could Have It So Much Better - 04 - Walk Away.flac",
+      "trackFileId": 1130,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 03 - This Boy.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - You Could Have It So Much Better - 03 - This Boy.flac",
+      "trackFileId": 813,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 02 - Do You Want To.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - You Could Have It So Much Better - 02 - Do You Want To.flac",
+      "trackFileId": 443,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 99,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/You Could Have It So Much Better (2005)/Franz Ferdinand - You Could Have It So Much Better - 01 - The Fallen.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - You Could Have It So Much Better - 01 - The Fallen.flac",
+      "trackFileId": 89,
+      "trackNumbers": [
+        1
+      ]
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 11 - The Birds.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - The Human Fear - 11 - The Birds.flac",
+      "trackFileId": 3267,
+      "trackNumbers": [
+        11
+      ]
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 10 - Bar Lonely.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - The Human Fear - 10 - Bar Lonely.flac",
+      "trackFileId": 2991,
+      "trackNumbers": [
+        10
+      ]
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 09 - Black Eyelashes.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - The Human Fear - 09 - Black Eyelashes.flac",
+      "trackFileId": 2698,
+      "trackNumbers": [
+        9
+      ]
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 08 - Cats.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - The Human Fear - 08 - Cats.flac",
+      "trackFileId": 2390,
+      "trackNumbers": [
+        8
+      ]
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 07 - Tell Me I Should Stay.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - The Human Fear - 07 - Tell Me I Should Stay.flac",
+      "trackFileId": 2067,
+      "trackNumbers": [
+        7
+      ]
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 06 - Night or Day.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - The Human Fear - 06 - Night or Day.flac",
+      "trackFileId": 1751,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 05 - Build It Up.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - The Human Fear - 05 - Build It Up.flac",
+      "trackFileId": 1422,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 04 - Hooked.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - The Human Fear - 04 - Hooked.flac",
+      "trackFileId": 1094,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 03 - The Doctor.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - The Human Fear - 03 - The Doctor.flac",
+      "trackFileId": 759,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 02 - Everydaydreamer.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - The Human Fear - 02 - Everydaydreamer.flac",
+      "trackFileId": 398,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 98,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/The Human Fear (2025)/Franz Ferdinand - The Human Fear - 01 - Audacious.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - The Human Fear - 01 - Audacious.flac",
+      "trackFileId": 57,
+      "trackNumbers": [
+        1
+      ]
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 10 - Goodbye Lovers and Friends.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 10 - Goodbye Lovers and Friends.flac",
+      "trackFileId": 2990,
+      "trackNumbers": [
+        10
+      ]
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 09 - Brief Encounters.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 09 - Brief Encounters.flac",
+      "trackFileId": 2696,
+      "trackNumbers": [
+        9
+      ]
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 08 - The Universe Expanded.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 08 - The Universe Expanded.flac",
+      "trackFileId": 2380,
+      "trackNumbers": [
+        8
+      ]
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 07 - Treason! Animals.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 07 - Treason! Animals.flac",
+      "trackFileId": 2068,
+      "trackNumbers": [
+        7
+      ]
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 06 - Bullet.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 06 - Bullet.flac",
+      "trackFileId": 1762,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 05 - Fresh Strawberries.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 05 - Fresh Strawberries.flac",
+      "trackFileId": 1418,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 04 - Stand on the Horizon.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 04 - Stand on the Horizon.flac",
+      "trackFileId": 1064,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 03 - Love Illumination.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 03 - Love Illumination.flac",
+      "trackFileId": 735,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 02 - Evil Eye.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 02 - Evil Eye.flac",
+      "trackFileId": 402,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 01 - Right Action.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 01 - Right Action.flac",
+      "trackFileId": 61,
+      "trackNumbers": [
+        1
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 20 - Billy Goodbye.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 20 - Billy Goodbye.flac",
+      "trackFileId": 4122,
+      "trackNumbers": [
+        20
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 19 - Curious.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 19 - Curious.flac",
+      "trackFileId": 4102,
+      "trackNumbers": [
+        19
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 18 - Glimpse of Love.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 18 - Glimpse of Love.flac",
+      "trackFileId": 4072,
+      "trackNumbers": [
+        18
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 17 - Always Ascending.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 17 - Always Ascending.flac",
+      "trackFileId": 4029,
+      "trackNumbers": [
+        17
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 16 - Stand on the Horizon.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 16 - Stand on the Horizon.flac",
+      "trackFileId": 3968,
+      "trackNumbers": [
+        16
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 15 - Love Illumination.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 15 - Love Illumination.flac",
+      "trackFileId": 3895,
+      "trackNumbers": [
+        15
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 14 - Evil Eye.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 14 - Evil Eye.flac",
+      "trackFileId": 3805,
+      "trackNumbers": [
+        14
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 13 - Right Action.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 13 - Right Action.flac",
+      "trackFileId": 3670,
+      "trackNumbers": [
+        13
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 12 - No You Girls.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 12 - No You Girls.flac",
+      "trackFileId": 3484,
+      "trackNumbers": [
+        12
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 11 - Ulysses.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 11 - Ulysses.flac",
+      "trackFileId": 3255,
+      "trackNumbers": [
+        11
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 10 - Lucid Dreams.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 10 - Lucid Dreams.flac",
+      "trackFileId": 2971,
+      "trackNumbers": [
+        10
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 09 - Outsiders.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 09 - Outsiders.flac",
+      "trackFileId": 2676,
+      "trackNumbers": [
+        9
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 08 - The Fallen.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 08 - The Fallen.flac",
+      "trackFileId": 2376,
+      "trackNumbers": [
+        8
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 07 - Walk Away.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 07 - Walk Away.flac",
+      "trackFileId": 2055,
+      "trackNumbers": [
+        7
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 06 - Do You Want To.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 06 - Do You Want To.flac",
+      "trackFileId": 1730,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 05 - This Fire.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 05 - This Fire.flac",
+      "trackFileId": 1395,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 04 - Michael.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 04 - Michael.flac",
+      "trackFileId": 1058,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 03 - The Dark of the Matinée.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 03 - The Dark of the Matinée.flac",
+      "trackFileId": 713,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 02 - Take Me Out.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 02 - Take Me Out.flac",
+      "trackFileId": 367,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 96,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Hits to the Head (2022)/Franz Ferdinand - Hits to the Head - 01 - Darts of Pleasure.flac",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Hits to the Head - 01 - Darts of Pleasure.flac",
+      "trackFileId": 35,
+      "trackNumbers": [
+        1
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 11 - 40′.mp3",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Franz Ferdinand - 11 - 40′.mp3",
+      "trackFileId": 3405,
+      "trackNumbers": [
+        11
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 10 - Come On Home.mp3",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Franz Ferdinand - 10 - Come On Home.mp3",
+      "trackFileId": 3142,
+      "trackNumbers": [
+        10
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 09 - Michael.mp3",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Franz Ferdinand - 09 - Michael.mp3",
+      "trackFileId": 2854,
+      "trackNumbers": [
+        9
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 08 - Darts of Pleasure.mp3",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Franz Ferdinand - 08 - Darts of Pleasure.mp3",
+      "trackFileId": 2587,
+      "trackNumbers": [
+        8
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 07 - This Fire.mp3",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Franz Ferdinand - 07 - This Fire.mp3",
+      "trackFileId": 2206,
+      "trackNumbers": [
+        7
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 06 - Cheating on You.mp3",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Franz Ferdinand - 06 - Cheating on You.mp3",
+      "trackFileId": 1974,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 05 - Auf Achse.mp3",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Franz Ferdinand - 05 - Auf Achse.mp3",
+      "trackFileId": 1560,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 04 - The Dark of the Matinée.mp3",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Franz Ferdinand - 04 - The Dark of the Matinée.mp3",
+      "trackFileId": 1234,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 03 - Take Me Out.mp3",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Franz Ferdinand - 03 - Take Me Out.mp3",
+      "trackFileId": 895,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 02 - Tell Her Tonight.mp3",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Franz Ferdinand - 02 - Tell Her Tonight.mp3",
+      "trackFileId": 655,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 95,
+      "artistId": 27,
+      "existingPath": "/music/Franz Ferdinand/Franz Ferdinand (2004)/Franz Ferdinand - Franz Ferdinand - 01 - Jacqueline.mp3",
+      "newPath": "/music/Franz Ferdinand/Franz Ferdinand - Franz Ferdinand - 01 - Jacqueline.mp3",
+      "trackFileId": 219,
+      "trackNumbers": [
+        1
+      ]
+    }
+  ],
+  "recordedAt": "2026-12-09T02:04:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/rename?artistId=27"
+  },
+  "status": 200
+}

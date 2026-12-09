@@ -263,6 +263,7 @@ fn checks(set: CheckSet) -> Vec<(&'static str, Condition, Check)> {
             }
             if set == CheckSet::All {
                 out.extend([
+                    ("FpcalcCheck", Always, check!(fpcalc)),
                     ("RootFolderCheck", Always, check!(root_folder)),
                     (
                         "MovieCollectionRootFolderCheck",
@@ -423,6 +424,12 @@ pub async fn run(ctx: &Context<'_>, sets: &[CheckSet], standing: &[HealthCheck])
                     if ctx.personality == crate::Personality::Prowlarr {
                         result.wiki_url = result.wiki_url.replace("/sonarr/", "/prowlarr/");
                     }
+                    if ctx.personality == crate::Personality::Lidarr {
+                        result.wiki_url = result
+                            .wiki_url
+                            .replace("/sonarr/", "/lidarr/")
+                            .replace("-sonarr-", "-lidarr-");
+                    }
                     if ctx.personality == crate::Personality::Radarr {
                         // The same pages under the other application's name.
                         result.wiki_url = result
@@ -460,6 +467,8 @@ fn runs_for(personality: crate::Personality, source: &str) -> bool {
                 | "DownloadClientStatusCheck"
                 | "NotificationStatusCheck"
         ),
+        // Fingerprinting is Lidarr's alone.
+        _ if source == "FpcalcCheck" => personality == crate::Personality::Lidarr,
         // The definitions are Prowlarr's alone.
         _ if matches!(source, "IndexerNoDefinitionCheck" | "OutdatedDefinitionCheck") => false,
         // Import lists are Radarr's with a later milestone.
@@ -509,6 +518,10 @@ fn library_paths(
         crate::Personality::Radarr => crate::movies::store::list_movies(conn)?
             .into_iter()
             .map(|m| m.path)
+            .collect(),
+        crate::Personality::Lidarr => crate::music::store::list_artists(conn)?
+            .into_iter()
+            .map(|a| a.path)
             .collect(),
         _ => store::series::list(conn)?.into_iter().map(|s| s.path).collect(),
     })
@@ -1512,14 +1525,15 @@ async fn mount(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
         return Ok(HealthCheck::ok(SOURCE));
     }
     let (what, fragment) = match ctx.personality {
-        crate::Personality::Radarr => ("movie", "#movies-mount-ro"),
-        _ => ("series", "#series-mount-ro"),
+        crate::Personality::Radarr => ("a movie", "#movies-mount-ro"),
+        crate::Personality::Lidarr => ("an artist", "#artist-mount-is-read-only"),
+        _ => ("a series", "#series-mount-ro"),
     };
     Ok(HealthCheck::new(
         SOURCE,
         HealthType::Error,
         format!(
-            "Mount containing a {what} path is mounted read-only: {}",
+            "Mount containing {what} path is mounted read-only: {}",
             found.join(", ")
         ),
         fragment,
@@ -1717,6 +1731,24 @@ fn back_off_verdict(
         format!("{some_text}{}", names(backed_off.into_iter())),
         fragment,
     )
+}
+
+/// Lidarr's `FpcalcCheck`: `fpcalc` found and recent enough, unless
+/// fingerprinting is off.
+async fn fpcalc(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
+    const SOURCE: &str = "FpcalcCheck";
+    use crate::music::fingerprint;
+    let setting = ctx
+        .db
+        .call(|conn| fingerprint::AllowFingerprinting::load(conn))
+        .await?;
+    let found = fingerprint::detected();
+    Ok(match fingerprint::health_message(setting, found.as_ref()) {
+        None => HealthCheck::ok(SOURCE),
+        Some((message, fragment)) => {
+            HealthCheck::new(SOURCE, HealthType::Warning, message.to_string(), fragment)
+        }
+    })
 }
 
 /// `ApiKeyValidationCheck`.

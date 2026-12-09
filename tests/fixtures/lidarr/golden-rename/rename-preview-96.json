@@ -1,0 +1,550 @@
+{
+  "body": [
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/11. Fontaines D.C. - Intimate.flac",
+      "newPath": "/music/Fontaines D.C/Dopamine Chamber (2026)/Fontaines D.C. - Dopamine Chamber - 11 - Intimate.flac",
+      "trackFileId": 36655,
+      "trackNumbers": [
+        11
+      ]
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/10. Fontaines D.C. - Japan.flac",
+      "newPath": "/music/Fontaines D.C/Dopamine Chamber (2026)/Fontaines D.C. - Dopamine Chamber - 10 - Japan.flac",
+      "trackFileId": 36654,
+      "trackNumbers": [
+        10
+      ]
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/09. Fontaines D.C. - You Miss Me.flac",
+      "newPath": "/music/Fontaines D.C/Dopamine Chamber (2026)/Fontaines D.C. - Dopamine Chamber - 09 - You Miss Me.flac",
+      "trackFileId": 36653,
+      "trackNumbers": [
+        9
+      ]
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/08. Fontaines D.C. - Where Is Gone.flac",
+      "newPath": "/music/Fontaines D.C/Dopamine Chamber (2026)/Fontaines D.C. - Dopamine Chamber - 08 - Where Is Gone.flac",
+      "trackFileId": 36652,
+      "trackNumbers": [
+        8
+      ]
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/07. Fontaines D.C. - One Man.flac",
+      "newPath": "/music/Fontaines D.C/Dopamine Chamber (2026)/Fontaines D.C. - Dopamine Chamber - 07 - One Man.flac",
+      "trackFileId": 36651,
+      "trackNumbers": [
+        7
+      ]
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/06. Fontaines D.C. - Tongue.flac",
+      "newPath": "/music/Fontaines D.C/Dopamine Chamber (2026)/Fontaines D.C. - Dopamine Chamber - 06 - Tongue.flac",
+      "trackFileId": 36650,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/05. Fontaines D.C. - Demolition.flac",
+      "newPath": "/music/Fontaines D.C/Dopamine Chamber (2026)/Fontaines D.C. - Dopamine Chamber - 05 - Demolition.flac",
+      "trackFileId": 36649,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/04. Fontaines D.C. - Happy For You.flac",
+      "newPath": "/music/Fontaines D.C/Dopamine Chamber (2026)/Fontaines D.C. - Dopamine Chamber - 04 - Happy for You.flac",
+      "trackFileId": 36648,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/03. Fontaines D.C. - Mimesis.flac",
+      "newPath": "/music/Fontaines D.C/Dopamine Chamber (2026)/Fontaines D.C. - Dopamine Chamber - 03 - Mimesis.flac",
+      "trackFileId": 36647,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/02. Fontaines D.C. - Marianne.flac",
+      "newPath": "/music/Fontaines D.C/Dopamine Chamber (2026)/Fontaines D.C. - Dopamine Chamber - 02 - Marianne.flac",
+      "trackFileId": 36646,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/01. Fontaines D.C. - Six Shot Morning.flac",
+      "newPath": "/music/Fontaines D.C/Dopamine Chamber (2026)/Fontaines D.C. - Dopamine Chamber - 01 - Six Shot Morning.flac",
+      "trackFileId": 36645,
+      "trackNumbers": [
+        1
+      ]
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/11-fontaines_d.c.-favourite.flac",
+      "newPath": "/music/Fontaines D.C/Romance (2024)/Fontaines D.C. - Romance - 11 - Favourite.flac",
+      "trackFileId": 32203,
+      "trackNumbers": [
+        11
+      ]
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/10-fontaines_d.c.-death_kink.flac",
+      "newPath": "/music/Fontaines D.C/Romance (2024)/Fontaines D.C. - Romance - 10 - Death Kink.flac",
+      "trackFileId": 32202,
+      "trackNumbers": [
+        10
+      ]
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/09-fontaines_d.c.-horseness_is_the_whatness.flac",
+      "newPath": "/music/Fontaines D.C/Romance (2024)/Fontaines D.C. - Romance - 09 - Horseness Is the Whatness.flac",
+      "trackFileId": 32201,
+      "trackNumbers": [
+        9
+      ]
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/08-fontaines_d.c.-sundowner.flac",
+      "newPath": "/music/Fontaines D.C/Romance (2024)/Fontaines D.C. - Romance - 08 - Sundowner.flac",
+      "trackFileId": 32200,
+      "trackNumbers": [
+        8
+      ]
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/07-fontaines_d.c.-motorcycle_boy.flac",
+      "newPath": "/music/Fontaines D.C/Romance (2024)/Fontaines D.C. - Romance - 07 - Motorcycle Boy.flac",
+      "trackFileId": 32199,
+      "trackNumbers": [
+        7
+      ]
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/06-fontaines_d.c.-bug.flac",
+      "newPath": "/music/Fontaines D.C/Romance (2024)/Fontaines D.C. - Romance - 06 - Bug.flac",
+      "trackFileId": 32198,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/05-fontaines_d.c.-in_the_modern_world.flac",
+      "newPath": "/music/Fontaines D.C/Romance (2024)/Fontaines D.C. - Romance - 05 - In the Modern World.flac",
+      "trackFileId": 32197,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/04-fontaines_d.c.-desire.flac",
+      "newPath": "/music/Fontaines D.C/Romance (2024)/Fontaines D.C. - Romance - 04 - Desire.flac",
+      "trackFileId": 32196,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/03-fontaines_d.c.-heres_the_thing.flac",
+      "newPath": "/music/Fontaines D.C/Romance (2024)/Fontaines D.C. - Romance - 03 - Here’s the Thing.flac",
+      "trackFileId": 32195,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/02-fontaines_d.c.-starburster.flac",
+      "newPath": "/music/Fontaines D.C/Romance (2024)/Fontaines D.C. - Romance - 02 - Starburster.flac",
+      "trackFileId": 32194,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/01-fontaines_d.c.-romance.flac",
+      "newPath": "/music/Fontaines D.C/Romance (2024)/Fontaines D.C. - Romance - 01 - Romance.flac",
+      "trackFileId": 32193,
+      "trackNumbers": [
+        1
+      ]
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/10-fontaines_d.c.-nabokov.flac",
+      "newPath": "/music/Fontaines D.C/Skinty Fia (2022)/Fontaines D.C. - Skinty Fia - 10 - Nabokov.flac",
+      "trackFileId": 32192,
+      "trackNumbers": [
+        10
+      ]
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/09-fontaines_d.c.-i_love_you.flac",
+      "newPath": "/music/Fontaines D.C/Skinty Fia (2022)/Fontaines D.C. - Skinty Fia - 09 - I Love You.flac",
+      "trackFileId": 32191,
+      "trackNumbers": [
+        9
+      ]
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/08-fontaines_d.c.-skinty_fia.flac",
+      "newPath": "/music/Fontaines D.C/Skinty Fia (2022)/Fontaines D.C. - Skinty Fia - 08 - Skinty Fia.flac",
+      "trackFileId": 32190,
+      "trackNumbers": [
+        8
+      ]
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/07-fontaines_d.c.-the_coupla_across_the_way.flac",
+      "newPath": "/music/Fontaines D.C/Skinty Fia (2022)/Fontaines D.C. - Skinty Fia - 07 - The Couple Across the Way.flac",
+      "trackFileId": 32189,
+      "trackNumbers": [
+        7
+      ]
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/06-fontaines_d.c.-roman_holiday.flac",
+      "newPath": "/music/Fontaines D.C/Skinty Fia (2022)/Fontaines D.C. - Skinty Fia - 06 - Roman Holiday.flac",
+      "trackFileId": 32188,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/05-fontaines_d.c.-bloomsday.flac",
+      "newPath": "/music/Fontaines D.C/Skinty Fia (2022)/Fontaines D.C. - Skinty Fia - 05 - Bloomsday.flac",
+      "trackFileId": 32187,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/04-fontaines_d.c.-jackie_down_the_line.flac",
+      "newPath": "/music/Fontaines D.C/Skinty Fia (2022)/Fontaines D.C. - Skinty Fia - 04 - Jackie Down the Line.flac",
+      "trackFileId": 32186,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/03-fontaines_d.c.-how_cold_love_is.flac",
+      "newPath": "/music/Fontaines D.C/Skinty Fia (2022)/Fontaines D.C. - Skinty Fia - 03 - How Cold Love Is.flac",
+      "trackFileId": 32185,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/02-fontaines_d.c.-big_shot.flac",
+      "newPath": "/music/Fontaines D.C/Skinty Fia (2022)/Fontaines D.C. - Skinty Fia - 02 - Big Shot.flac",
+      "trackFileId": 32184,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/01-fontaines_d.c.-in_ar_gcroithe_go_deo.flac",
+      "newPath": "/music/Fontaines D.C/Skinty Fia (2022)/Fontaines D.C. - Skinty Fia - 01 - In ár gCroíthe go deo.flac",
+      "trackFileId": 32183,
+      "trackNumbers": [
+        1
+      ]
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/11-fontaines_d.c.-no.flac",
+      "newPath": "/music/Fontaines D.C/A Hero’s Death (2020)/Fontaines D.C. - A Hero’s Death - 11 - No.flac",
+      "trackFileId": 32182,
+      "trackNumbers": [
+        11
+      ]
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/10-fontaines_d.c.-sunny.flac",
+      "newPath": "/music/Fontaines D.C/A Hero’s Death (2020)/Fontaines D.C. - A Hero’s Death - 10 - Sunny.flac",
+      "trackFileId": 32181,
+      "trackNumbers": [
+        10
+      ]
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/09-fontaines_d.c.-i_was_not_born.flac",
+      "newPath": "/music/Fontaines D.C/A Hero’s Death (2020)/Fontaines D.C. - A Hero’s Death - 09 - I Was Not Born.flac",
+      "trackFileId": 32180,
+      "trackNumbers": [
+        9
+      ]
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/08-fontaines_d.c.-living_in_america.flac",
+      "newPath": "/music/Fontaines D.C/A Hero’s Death (2020)/Fontaines D.C. - A Hero’s Death - 08 - Living in America.flac",
+      "trackFileId": 32179,
+      "trackNumbers": [
+        8
+      ]
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/07-fontaines_d.c.-a_heros_death.flac",
+      "newPath": "/music/Fontaines D.C/A Hero’s Death (2020)/Fontaines D.C. - A Hero’s Death - 07 - A Hero’s Death.flac",
+      "trackFileId": 32178,
+      "trackNumbers": [
+        7
+      ]
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/06-fontaines_d.c.-oh_such_a_spring.flac",
+      "newPath": "/music/Fontaines D.C/A Hero’s Death (2020)/Fontaines D.C. - A Hero’s Death - 06 - Oh Such a Spring.flac",
+      "trackFileId": 32177,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/05-fontaines_d.c.-you_said.flac",
+      "newPath": "/music/Fontaines D.C/A Hero’s Death (2020)/Fontaines D.C. - A Hero’s Death - 05 - You Said.flac",
+      "trackFileId": 32176,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/04-fontaines_d.c.-a_lucid_dream.flac",
+      "newPath": "/music/Fontaines D.C/A Hero’s Death (2020)/Fontaines D.C. - A Hero’s Death - 04 - A Lucid Dream.flac",
+      "trackFileId": 32175,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/03-fontaines_d.c.-televised_mind.flac",
+      "newPath": "/music/Fontaines D.C/A Hero’s Death (2020)/Fontaines D.C. - A Hero’s Death - 03 - Televised Mind.flac",
+      "trackFileId": 32174,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/02-fontaines_d.c.-love_is_the_main_thing.flac",
+      "newPath": "/music/Fontaines D.C/A Hero’s Death (2020)/Fontaines D.C. - A Hero’s Death - 02 - Love Is the Main Thing.flac",
+      "trackFileId": 32173,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/01-fontaines_d.c.-i_dont_belong.flac",
+      "newPath": "/music/Fontaines D.C/A Hero’s Death (2020)/Fontaines D.C. - A Hero’s Death - 01 - I Don’t Belong.flac",
+      "trackFileId": 32172,
+      "trackNumbers": [
+        1
+      ]
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/11-fontaines_d.c.-dublin_city_sky.flac",
+      "newPath": "/music/Fontaines D.C/Dogrel (2019)/Fontaines D.C. - Dogrel - 11 - Dublin City Sky.flac",
+      "trackFileId": 36948,
+      "trackNumbers": [
+        11
+      ]
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/10-fontaines_d.c.-boys_in_the_better_land.flac",
+      "newPath": "/music/Fontaines D.C/Dogrel (2019)/Fontaines D.C. - Dogrel - 10 - Boys in the Better Land.flac",
+      "trackFileId": 36947,
+      "trackNumbers": [
+        10
+      ]
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/09-fontaines_d.c.-liberty_belle.flac",
+      "newPath": "/music/Fontaines D.C/Dogrel (2019)/Fontaines D.C. - Dogrel - 09 - Liberty Belle.flac",
+      "trackFileId": 36946,
+      "trackNumbers": [
+        9
+      ]
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/08-fontaines_d.c.-chequeless_reckless.flac",
+      "newPath": "/music/Fontaines D.C/Dogrel (2019)/Fontaines D.C. - Dogrel - 08 - Chequeless Reckless.flac",
+      "trackFileId": 36945,
+      "trackNumbers": [
+        8
+      ]
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/07-fontaines_d.c.-the_lotts.flac",
+      "newPath": "/music/Fontaines D.C/Dogrel (2019)/Fontaines D.C. - Dogrel - 07 - The Lotts.flac",
+      "trackFileId": 36944,
+      "trackNumbers": [
+        7
+      ]
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/06-fontaines_d.c.-roys_tune.flac",
+      "newPath": "/music/Fontaines D.C/Dogrel (2019)/Fontaines D.C. - Dogrel - 06 - Roy’s Tune.flac",
+      "trackFileId": 36943,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/05-fontaines_d.c.-hurricane_laughter.flac",
+      "newPath": "/music/Fontaines D.C/Dogrel (2019)/Fontaines D.C. - Dogrel - 05 - Hurricane Laughter.flac",
+      "trackFileId": 36942,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/04-fontaines_d.c.-television_screens.flac",
+      "newPath": "/music/Fontaines D.C/Dogrel (2019)/Fontaines D.C. - Dogrel - 04 - Television Screens.flac",
+      "trackFileId": 36941,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/03-fontaines_d.c.-too_real.flac",
+      "newPath": "/music/Fontaines D.C/Dogrel (2019)/Fontaines D.C. - Dogrel - 03 - Too Real.flac",
+      "trackFileId": 36940,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/02-fontaines_d.c.-sha_sha_sha.flac",
+      "newPath": "/music/Fontaines D.C/Dogrel (2019)/Fontaines D.C. - Dogrel - 02 - Sha Sha Sha.flac",
+      "trackFileId": 36939,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "existingPath": "/music/Fontaines D.C/01-fontaines_d.c.-big.flac",
+      "newPath": "/music/Fontaines D.C/Dogrel (2019)/Fontaines D.C. - Dogrel - 01 - Big.flac",
+      "trackFileId": 36938,
+      "trackNumbers": [
+        1
+      ]
+    }
+  ],
+  "recordedAt": "2026-12-09T04:02:46Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/rename?artistId=96"
+  },
+  "status": 200
+}

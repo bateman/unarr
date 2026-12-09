@@ -1,0 +1,19 @@
+{
+  "_comment": "What the original's fpcalc (1.5.1, shipped in its tarball) prints for the clips of this folder (`fpcalc -json <file>`): the same tone gives the same fingerprint whatever the format and tags, so the replay's stand-in answers by the track number in the file name. Regenerate with the clips.",
+  "01": {
+    "duration": 6.03,
+    "fingerprint": "AQAAG5ESLUmiTE1wBDgA_MBxwMeB9BAAIAAAmcGwTIEA"
+  },
+  "02": {
+    "duration": 6.03,
+    "fingerprint": "AQAAG020ZJSm4AB-A8dxADhy_NBxHQBwAAEOViBo1zIogBPQAA"
+  },
+  "03": {
+    "duration": 6.03,
+    "fingerprint": "AQAAG4mSSEoSURNw4AAA_MCPXziOEwAA4AAAQygRwRlCDQw"
+  },
+  "04": {
+    "duration": 6.03,
+    "fingerprint": "AQAAG8kSLUmiRIqBA8CBG8AB7MABAACwAzKu9eYD"
+  }
+}

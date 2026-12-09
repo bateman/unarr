@@ -1,0 +1,37 @@
+{
+  "body": {
+    "body": {
+      "artistId": 51,
+      "isExclusive": false,
+      "isLongRunning": false,
+      "isTypeExclusive": false,
+      "name": "ArtistSearch",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Artist Search",
+    "duration": "00:00:02.0228342",
+    "ended": "2026-12-08T19:09:06Z",
+    "id": 522747,
+    "message": "Artist search completed. 0 reports downloaded.",
+    "name": "ArtistSearch",
+    "priority": "normal",
+    "queued": "2026-12-08T19:09:04Z",
+    "result": "successful",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-08T19:09:04Z",
+    "stateChangeTime": "2026-12-08T19:09:04Z",
+    "status": "completed",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-08T19:09:12Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/command/522747"
+  },
+  "status": 200
+}

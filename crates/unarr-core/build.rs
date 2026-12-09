@@ -11,6 +11,7 @@ const PINS: &[(&str, &str)] = &[
     ("sonarr", "SONARR"),
     ("radarr", "RADARR"),
     ("prowlarr", "PROWLARR"),
+    ("lidarr", "LIDARR"),
 ];
 
 fn main() {

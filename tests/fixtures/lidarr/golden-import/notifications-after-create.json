@@ -1,0 +1,71 @@
+{
+  "body": [
+    {
+      "body": {
+        "content": "Test message from Lidarr posted at 12/09/2026 02:03:28",
+        "username": "Unarr fixture"
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "method": "POST",
+      "path": "/discord/api/webhooks/100/fixturetoken",
+      "query": {},
+      "service": "discord"
+    },
+    {
+      "body": {
+        "albums": [
+          {
+            "id": 123,
+            "title": "Test title"
+          }
+        ],
+        "applicationUrl": "",
+        "artist": {
+          "id": 1,
+          "mbId": "aaaaa-aaa-aaaa-aaaaaa",
+          "name": "Test Name",
+          "path": "C:\\testpath",
+          "tags": [
+            "test-tag"
+          ]
+        },
+        "eventType": "Test",
+        "instanceName": "Lidarr"
+      },
+      "headers": {
+        "authorization": "Basic aG9vazpzZWNyZXQ=",
+        "content-type": "application/json",
+        "x-fixture": "yes"
+      },
+      "method": "POST",
+      "path": "/webhook",
+      "query": {},
+      "service": "webhook"
+    },
+    {
+      "body": null,
+      "headers": {},
+      "method": "GET",
+      "path": "/library/sections",
+      "query": {
+        "X-Plex-Client-Identifier": "cf422572-7aa0-49f7-b159-c2681c2e7870",
+        "X-Plex-Device-Name": "Lidarr",
+        "X-Plex-Platform": "Windows",
+        "X-Plex-Platform-Version": "7",
+        "X-Plex-Product": "Lidarr",
+        "X-Plex-Token": "mock-plex-token",
+        "X-Plex-Version": "3.1.6.5079"
+      },
+      "service": "plex"
+    }
+  ],
+  "recordedAt": "2026-12-09T02:03:28Z",
+  "request": {
+    "method": "GET",
+    "path": "/mock/notifications",
+    "target": "mock"
+  },
+  "status": 200
+}

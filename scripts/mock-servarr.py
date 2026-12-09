@@ -9,6 +9,8 @@ One process, one port, several services told apart by path prefix:
     /movies/newznab/..., /movies/torznab/...   the same two with movie
                       feeds (tests/fixtures/indexers/movies/), for Radarr
     /movies/empty/api a Newznab indexer that has caps and no release at all
+    /music/newznab/..., /music/torznab/..., /music/empty/api   the same three
+                      with music feeds (tests/fixtures/indexers/music/), for Lidarr
     /sabnzbd/api          SABnzbd 4.4       (api key below, or ma_username=mock&ma_password=mock)
     /nzbget/jsonrpc       NZBGet 24         (basic auth mock:mock)
     /qbittorrent/api/v2/  qBittorrent 5.1   (Bearer api key, or the login form mock/mock)
@@ -35,6 +37,9 @@ Routing, by the `t` query parameter (missing files answer `empty.xml`):
     t=movie&tmdbid=N[&imdbid=M]           movie-tmdbid{N}.xml
     t=movie&imdbid=M                      movie-imdbid{M}.xml
     t=movie with no id                    rss.xml
+    t=music&artist=A&album=B              music-{slug(A)}-{slug(B)}.xml
+    t=music&artist=A                      music-{slug(A)}.xml
+    t=music with no artist                rss.xml
     offset=N>0                            the same name with `-offset{N}`, else empty.xml
 
 `slug` lower-cases, replaces every run of non-alphanumerics with `-` and
@@ -64,6 +69,9 @@ recorder creates for real), and `complete` copies a clip from
 picks the clip (`episode` by default; `episode-dual`, `sample`), and
 `extras=<clip>:<relative name>,...` adds more files under the folder, with
 `{title}` replaced by the item's title (`extras=sample:Sample/{title}.sample.mkv`).
+`music=<folder>[,<folder>/<file>...]` copies Lidarr's audio clips from
+`tests/fixtures/music/` instead, under their own names: a whole folder
+(`music=tagged`) or single files (`music=formats/01.flac`).
 
 The Plex, Discord and webhook stand-ins keep every request they receive,
 with method, path, query, the headers that matter and the parsed body:
@@ -74,16 +82,18 @@ with method, path, query, the headers that matter and the parsed body:
 
 Plex answers one TV section whose location is `--tv DIR` (`/tv` by default,
 the Sonarr fixture's root folder) and one movie section at `--movies DIR`
-(`/movies`, the Radarr fixture's), accepts the token `mock-plex-token` and rejects
+(`/movies`, the Radarr fixture's) and one music section at `--music DIR`
+(`/music`, the Lidarr fixture's), accepts the token `mock-plex-token` and rejects
 any other with 401, as a real server does.
 
 A removal that asks for the data to go (SABnzbd `del_files=1`, NZBGet
 `GroupFinalDelete`, qBittorrent `deleteFiles=true`, Transmission
 `delete-local-data`) deletes the item's folder, as the real clients do. Two
 more control endpoints put files on disk for the disk-scan and drop-folder
-flows, under the downloads, TV or movies directory only:
+flows, under the downloads, TV, movies or music directory only:
 
     POST /mock/fs/write?path=<absolute>&clip=<name>   copy a clip there (parents created)
+    POST /mock/fs/write?path=<absolute>&music=<folder>/<file>   the same with an audio clip
     POST /mock/fs/remove?path=<absolute>              delete that file or folder
 
 Metadata upstreams. The originals call Skyhook, the Servarr services, XEM
@@ -166,6 +176,7 @@ PLEX_VERSION = "1.41.0.8992-8e6b099a8"
 DOWNLOADS = "/downloads"
 TV = "/tv"
 MOVIES = "/movies"
+MUSIC = "/music"
 # The movie section's location as Plex reports it, when a recording moves
 # it away from MOVIES (`POST /mock/plex/sections?movies=<path>`).
 PLEX_MOVIES = None
@@ -177,6 +188,8 @@ LIDARR_HOSTS: set[str] = set()
 LIDARR_VERSION = "2.14.5.4836"
 # The clips `complete` copies into the download folders.
 MEDIA = Path("tests/fixtures/media")
+# Lidarr's audio clips (tests/fixtures/music/README.md).
+MUSIC_CLIPS = Path("tests/fixtures/music")
 
 
 def dl(rest: str = "") -> str:
@@ -215,6 +228,16 @@ METADATA_HOSTS = (
     # indexers.prowlarr.com, is refused on purpose: the original then reads
     # the definitions of its data folder, the fixture's pinned copy.
     "prowlarr.servarr.com",
+    # Lidarr's: its metadata server, the Servarr services and the cover
+    # image hosts its metadata answers name, and AcoustID, answered by
+    # fingerprint from hand-made answers (see `acoustid` below).
+    "api.lidarr.audio",
+    "api.acoustid.org",
+    "lidarr.servarr.com",
+    "imagecache.lidarr.audio",
+    "images.lidarr.audio",
+    "coverartarchive.org",
+    "assets.fanart.tv",
 )
 # The Newznab and Torznab indexers of the Prowlarr fixture, at the hosts
 # its anonymised settings keep (decision 4 of docs/phase-5-prowlarr.md: the
@@ -281,10 +304,10 @@ def request_cookies(headers) -> dict[str, str]:
 
 
 # The hosts that serve images: answered with a stand-in, never fetched.
-ARTWORK_HOSTS = ("artworks.thetvdb.com", "image.tmdb.org")
+ARTWORK_HOSTS = ("artworks.thetvdb.com", "image.tmdb.org", "imagecache.lidarr.audio", "images.lidarr.audio", "coverartarchive.org", "assets.fanart.tv")
 # The Servarr services, whose `v1/time` is answered with the clock and
 # whose other answers are named without the query.
-SERVICES_HOSTS = ("services.sonarr.tv", "radarr.servarr.com", "prowlarr.servarr.com")
+SERVICES_HOSTS = ("services.sonarr.tv", "radarr.servarr.com", "prowlarr.servarr.com", "lidarr.servarr.com")
 # Hosts whose fixtures are hand-made: a request for a missing one is never
 # passed on, since it would carry an account's token.
 NEVER_RECORDED = ("api.simkl.com",)
@@ -339,7 +362,14 @@ def result_file(q: dict[str, str]) -> str:
         if ep:
             suffix += f"E{ep}"
     name = None
-    if t == "movie":
+    if t == "music":
+        # Lidarr's searches: by artist, and album when it names one; its
+        # RSS names neither.
+        if q.get("artist"):
+            name = f"music-{slug(q['artist'])}"
+            if q.get("album"):
+                name += f"-{slug(q['album'])}"
+    elif t == "movie":
         # Radarr's searches: by TMDB id, else by IMDb id; its RSS has neither.
         for key in ("tmdbid", "imdbid"):
             if q.get(key):
@@ -353,7 +383,7 @@ def result_file(q: dict[str, str]) -> str:
     if name is None and q.get("q"):
         name = f"search-{slug(q['q'])}{suffix}"
     if name is None:
-        name = "rss" if t in ("tvsearch", "movie") else "empty"
+        name = "rss" if t in ("tvsearch", "movie", "music") else "empty"
     offset = q.get("offset", "0")
     if offset not in ("", "0"):
         name += f"-offset{offset}"
@@ -488,7 +518,7 @@ class ClientState:
         self.sab: list[dict] = []
         self.nzbget: list[dict] = []
         self.qbit: list[dict] = []
-        self.qbit_categories: dict[str, str] = {"tv": "", "movies": dl("/movies")}
+        self.qbit_categories: dict[str, str] = {"tv": "", "movies": dl("/movies"), "music": dl("/music")}
         self.notifications: list[dict] = []
         self.transmission: list[dict] = []
         self.seq = 0
@@ -545,7 +575,7 @@ def inside_mock_dirs(path: str) -> bool:
     """Only the mock's own directories are written to or deleted from."""
     if not path.startswith("/") or "/../" in path + "/":
         return False
-    return any(path == d or path.startswith(d + "/") for d in (DOWNLOADS, TV, MOVIES))
+    return any(path == d or path.startswith(d + "/") for d in (DOWNLOADS, TV, MOVIES, MUSIC))
 
 
 def remove_path(path: str) -> bool:
@@ -573,10 +603,32 @@ def qbit_save_path(t: dict) -> str:
     return dl(f"/{t['category']}/") if t["category"] else dl("/")
 
 
+def music_clips(spec: str) -> list[Path]:
+    """The audio clips `music=` names: folders whole, or single files, all
+    under tests/fixtures/music and nowhere else."""
+    clips: list[Path] = []
+    for item in filter(None, spec.split(",")):
+        if item.startswith("/") or ".." in item.split("/"):
+            log(f"music clip {item} refused")
+            continue
+        source = MUSIC_CLIPS / item
+        clips.extend(sorted(p for p in source.iterdir() if p.is_file()) if source.is_dir() else [source])
+    return clips
+
+
 def materialise(folder: str, title: str, q: dict[str, str]) -> None:
     """Copy the fixture clips into `folder` as the download's files."""
     target = Path(folder)
     target.mkdir(parents=True, exist_ok=True)
+    if q.get("music"):
+        for source in music_clips(q["music"]):
+            if not source.is_file():
+                log(f"no clip {source}; not written")
+                continue
+            dest = target / source.name
+            dest.write_bytes(source.read_bytes())
+            log(f"wrote {dest} ({dest.stat().st_size} bytes)")
+        return
     files = [(q.get("clip") or "episode", f"{title}.mkv")]
     for extra in filter(None, (q.get("extras") or "").split(",")):
         clip, _, name = extra.partition(":")
@@ -700,8 +752,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         q = dict(urllib.parse.parse_qsl(parsed.query, keep_blank_values=True))
         path = parsed.path
         host, _, rest = path[1:].partition("/")
+        if host == "api.acoustid.org":
+            return self.acoustid(body)
         if host in METADATA_HOSTS:
-            return self.metadata(host, "/" + rest, parsed.query)
+            return self.metadata(host, "/" + rest, parsed.query, body if self.command == "POST" else None)
         if host in tracker_hosts():
             return self.tracker(host, "/" + rest, parsed.query, body)
         if host in INDEXER_HOSTS:
@@ -714,7 +768,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.indexer(kind, q, any_key=True, host=host)
         # The indexers Radarr is pointed at live under /movies, with their
         # own caps and feeds, so Sonarr's answers never change with them.
-        for kind in ("newznab", "torznab", "movies/newznab", "movies/torznab", "movies/empty"):
+        for kind in ("newznab", "torznab", "movies/newznab", "movies/torznab", "movies/empty", "music/newznab", "music/torznab", "music/empty"):
             prefix = f"/{kind}"
             if path == f"{prefix}/api":
                 return self.indexer(kind, q)
@@ -815,9 +869,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if rest in ("fs/write", "fs/remove"):
             path = q.get("path", "")
             if not inside_mock_dirs(path):
-                return self.json({"ok": False, "error": f"{path} is not under {DOWNLOADS}, {TV} or {MOVIES}"}, f"mock/{rest}", 400)
+                return self.json({"ok": False, "error": f"{path} is not under {DOWNLOADS}, {TV}, {MOVIES} or {MUSIC}"}, f"mock/{rest}", 400)
             if rest == "fs/write":
-                source = MEDIA / f"{q.get('clip') or 'episode'}.mkv"
+                source = (music_clips(q["music"]) or [MUSIC_CLIPS / q["music"]])[0] if q.get("music") else MEDIA / f"{q.get('clip') or 'episode'}.mkv"
                 if not source.is_file():
                     return self.json({"ok": False, "error": f"no clip {source}"}, "mock/fs/write", 404)
                 Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -938,9 +992,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if path == "/identity":
             return self.json({"MediaContainer": {"size": 0, "claimed": True, "machineIdentifier": "6d0f2a9c1b3e4d5f8a7b6c5d4e3f2a1b0c9d8e7f", "version": PLEX_VERSION}}, "plex/identity")
         if path == "/library/sections":
-            return self.json({"MediaContainer": {"size": 2, "allowSync": False, "title1": "Plex Library", "Directory": [
+            return self.json({"MediaContainer": {"size": 3, "allowSync": False, "title1": "Plex Library", "Directory": [
                 {"allowSync": True, "art": "/:/resources/show-fanart.jpg", "composite": "/library/sections/2/composite/1736478720", "filters": True, "refreshing": False, "thumb": "/:/resources/show.png", "key": "2", "type": "show", "title": "TV Shows", "agent": "tv.plex.agents.series", "scanner": "Plex TV Series", "language": "en-US", "uuid": "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0", "updatedAt": 1736478720, "createdAt": 1736478720, "scannedAt": 1736478720, "content": True, "directory": True, "contentChangedAt": 1, "hidden": 0, "Location": [{"id": 2, "path": TV}]},
                 {"allowSync": True, "art": "/:/resources/movie-fanart.jpg", "composite": "/library/sections/1/composite/1736478720", "filters": True, "refreshing": False, "thumb": "/:/resources/movie.png", "key": "1", "type": "movie", "title": "Movies", "agent": "tv.plex.agents.movie", "scanner": "Plex Movie", "language": "en-US", "uuid": "1a2b3c4d-5e6f-7081-92a3-b4c5d6e7f809", "updatedAt": 1736478720, "createdAt": 1736478720, "scannedAt": 1736478720, "content": True, "directory": True, "contentChangedAt": 1, "hidden": 0, "Location": [{"id": 1, "path": PLEX_MOVIES or MOVIES}]},
+                {"allowSync": True, "art": "/:/resources/artist-fanart.jpg", "composite": "/library/sections/3/composite/1736478720", "filters": True, "refreshing": False, "thumb": "/:/resources/artist.png", "key": "3", "type": "artist", "title": "Music", "agent": "tv.plex.agents.music", "scanner": "Plex Music", "language": "en-US", "uuid": "2b3c4d5e-6f70-8192-a3b4-c5d6e7f8091a", "updatedAt": 1736478720, "createdAt": 1736478720, "scannedAt": 1736478720, "content": True, "directory": True, "contentChangedAt": 1, "hidden": 0, "Location": [{"id": 3, "path": MUSIC}]},
             ]}}, "plex/sections")
         m = re.fullmatch(r"/library/sections/(\d+)/refresh", path)
         if m:
@@ -1115,6 +1170,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 ("AppendCategoryDir", "yes"), ("KeepHistory", "7"),
                 ("Category1.Name", "tv"), ("Category1.DestDir", ""), ("Category1.Unpack", "yes"), ("Category1.DefScript", ""), ("Category1.Aliases", ""),
                 ("Category2.Name", "movies"), ("Category2.DestDir", dl("/movies")), ("Category2.Unpack", "yes"), ("Category2.DefScript", ""), ("Category2.Aliases", ""),
+                ("Category3.Name", "music"), ("Category3.DestDir", dl("/music")), ("Category3.Unpack", "yes"), ("Category3.DefScript", ""), ("Category3.Aliases", ""),
             ]
             return ok([{"Name": k, "Value": v} for k, v in cfg], "config")
         if method == "status":
@@ -1320,7 +1376,40 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     # --- Metadata upstreams
 
-    def metadata(self, host: str, path: str, query: str) -> None:
+    def acoustid(self, body: bytes) -> None:
+        """AcoustID's lookup (Lidarr's FingerprintingService): a form, gzip
+        compressed, of `fingerprint.<i>` and `duration.<i>`. Each
+        fingerprint is answered from tests/fixtures/metadata/api.acoustid.org/
+        fingerprints.json, hand-made in AcoustID's shape (decision 12 of
+        docs/phase-6-lidarr.md: AcoustID knows no generated tone); an
+        unknown one gets no result. The form is logged whole, so that a
+        clip's fingerprint can be read from a recording."""
+        if self.headers.get("Content-Encoding", "").lower() == "gzip":
+            import gzip
+
+            body = gzip.decompress(body)
+        form = dict(urllib.parse.parse_qsl(body.decode("utf-8", "replace"), keep_blank_values=True))
+        log(f"acoustid lookup: {json.dumps(form)}")
+        if self.logfile:
+            with self.logfile.open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"acoustidForm": form}, ensure_ascii=False) + "\n")
+        stored = self.fixtures / "metadata" / "api.acoustid.org" / "fingerprints.json"
+        known = json.loads(stored.read_text(encoding="utf-8")) if stored.exists() else {}
+        answers = []
+        i = 0
+        while f"fingerprint.{i}" in form:
+            if f"duration.{i}" not in form:
+                return self.json(
+                    {"error": {"code": 2, "message": f'missing required parameter "duration.{i}"'}, "status": "error"},
+                    "acoustid error",
+                )
+            entry = known.get(form[f"fingerprint.{i}"])
+            results = [] if entry is None else [entry]
+            answers.append({"index": i, "results": results})
+            i += 1
+        return self.json({"fingerprints": answers, "status": "ok"}, f"acoustid {i} fingerprints")
+
+    def metadata(self, host: str, path: str, query: str, body: bytes | None = None) -> None:
         if host in ARTWORK_HOSTS:
             name = artwork_file(path)
             image = self.fixtures / "metadata" / "artwork" / name
@@ -1335,19 +1424,25 @@ class Handler(http.server.BaseHTTPRequestHandler):
         # runtime in the query: one recording answers every version, so a
         # bump records from the new original with what the old one recorded.
         name = metadata_name(path, "" if host in SERVICES_HOSTS else query)
+        if body is not None:
+            # A POST (Lidarr's `search/fingerprint`): named by its body.
+            name = metadata_name(path, body.decode("utf-8", "replace"))
         stored = self.fixtures / "metadata" / host / f"{name}.json"
         status_file = stored.with_suffix(".status")
         if not stored.is_file() and Handler.record_metadata and host not in NEVER_RECORDED:
-            self.fetch_upstream(host, path, query, stored)
+            self.fetch_upstream(host, path, query, stored, body)
         if not stored.is_file():
             return self.json({"message": "NotFound", "description": f"no fixture {host}/{name}.json"}, f"{host}/{name} (missing)", 404)
         status = int(status_file.read_text()) if status_file.is_file() else 200
         self.reply(status, stored.read_bytes(), "application/json; charset=utf-8", f"{host}/{name}")
 
-    def fetch_upstream(self, host: str, path: str, query: str, stored: Path) -> None:
+    def fetch_upstream(self, host: str, path: str, query: str, stored: Path, body: bytes | None = None) -> None:
         """Ask the real host once and keep the answer as the fixture."""
         url = f"https://{host}{path}" + (f"?{query}" if query else "")
-        request = urllib.request.Request(url, headers={"User-Agent": self.headers.get("User-Agent", ""), "Accept": "application/json"})
+        headers = {"User-Agent": self.headers.get("User-Agent", ""), "Accept": "application/json"}
+        if body is not None:
+            headers["Content-Type"] = self.headers.get("Content-Type", "application/json")
+        request = urllib.request.Request(url, data=body, headers=headers)
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
                 status, body = response.status, response.read()
@@ -1473,7 +1568,7 @@ class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
 
 
 def main() -> None:
-    global DOWNLOADS, TV, MOVIES, MEDIA
+    global DOWNLOADS, TV, MOVIES, MUSIC, MEDIA, MUSIC_CLIPS
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--listen", default="127.0.0.1:18989")
     ap.add_argument("--fixtures", default="tests/fixtures", type=Path)
@@ -1481,6 +1576,7 @@ def main() -> None:
     ap.add_argument("--downloads", default=DOWNLOADS, help="the directory the download clients report and fill (default /downloads)")
     ap.add_argument("--tv", default=TV, help="the TV library location Plex reports (default /tv)")
     ap.add_argument("--movies", default=MOVIES, help="the movie library location Plex reports (default /movies)")
+    ap.add_argument("--music", default=MUSIC, help="the music library location Plex reports (default /music)")
     ap.add_argument("--tls-cert", type=Path, help="certificate for the metadata hosts' CONNECT tunnels")
     ap.add_argument("--tls-key", type=Path, help="its private key")
     ap.add_argument("--record-metadata", action="store_true", help="fetch a missing metadata fixture from the real host and keep it")
@@ -1504,7 +1600,9 @@ def main() -> None:
     DOWNLOADS = args.downloads.rstrip("/") or "/"
     TV = args.tv.rstrip("/") or "/"
     MOVIES = args.movies.rstrip("/") or "/"
+    MUSIC = args.music.rstrip("/") or "/"
     MEDIA = args.fixtures / "media"
+    MUSIC_CLIPS = args.fixtures / "music"
     STATE.reset()
     host, _, port = args.listen.rpartition(":")
     Handler.fixtures = args.fixtures

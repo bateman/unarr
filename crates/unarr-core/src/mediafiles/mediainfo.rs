@@ -36,9 +36,10 @@ pub const RADARR_MINIMUM_MEDIA_INFO_SCHEMA_REVISION: i64 = 16;
 pub fn current_schema_revision(personality: Personality) -> i64 {
     match personality {
         Personality::Radarr => RADARR_CURRENT_MEDIA_INFO_SCHEMA_REVISION,
-        Personality::Sonarr | Personality::Lidarr | Personality::Prowlarr => {
-            CURRENT_MEDIA_INFO_SCHEMA_REVISION
-        }
+        Personality::Sonarr | Personality::Prowlarr => CURRENT_MEDIA_INFO_SCHEMA_REVISION,
+        // Lidarr reads no ffprobe: its media info comes from the tags
+        // (milestone 6c), and this revision is never asked for it.
+        Personality::Lidarr => CURRENT_MEDIA_INFO_SCHEMA_REVISION,
     }
 }
 

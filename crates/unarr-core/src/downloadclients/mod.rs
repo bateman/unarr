@@ -70,11 +70,11 @@ pub struct App {
 }
 
 impl App {
-    /// The application a personality emulates. Lidarr's download client
-    /// settings are not ported; nothing asks for them yet.
+    /// The application a personality emulates.
     pub fn of(personality: crate::Personality) -> App {
         match personality {
-            crate::Personality::Sonarr | crate::Personality::Lidarr => SONARR,
+            crate::Personality::Sonarr => SONARR,
+            crate::Personality::Lidarr => LIDARR,
             crate::Personality::Prowlarr => PROWLARR,
             crate::Personality::Radarr => RADARR,
         }
@@ -95,6 +95,24 @@ pub const SONARR: App = App {
     torrent_category: "tv-sonarr",
     qbittorrent_conflict_rejects: false,
     transmission_full_labels: false,
+    qbittorrent_root_path: false,
+};
+
+/// Lidarr's clients: `musicCategory` and its priorities.
+pub const LIDARR: App = App {
+    name: "Lidarr",
+    category_key: "musicCategory",
+    imported_category_key: "musicImportedCategory",
+    directory_key: "musicDirectory",
+    recent_priority_key: "recentMusicPriority",
+    older_priority_key: "olderMusicPriority",
+    category_property: "MusicCategory",
+    imported_category_property: "MusicImportedCategory",
+    sabnzbd_category: "music",
+    nzbget_category: "Music",
+    torrent_category: "lidarr",
+    qbittorrent_conflict_rejects: false,
+    transmission_full_labels: true,
     qbittorrent_root_path: false,
 };
 

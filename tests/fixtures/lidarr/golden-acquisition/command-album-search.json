@@ -1,0 +1,37 @@
+{
+  "body": {
+    "body": {
+      "albumIds": [
+        1342
+      ],
+      "isExclusive": false,
+      "isLongRunning": false,
+      "isTypeExclusive": false,
+      "name": "AlbumSearch",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Album Search",
+    "id": 522744,
+    "name": "AlbumSearch",
+    "priority": "normal",
+    "queued": "2026-12-08T19:08:52Z",
+    "result": "unknown",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-08T19:08:52Z",
+    "stateChangeTime": "2026-12-08T19:08:52Z",
+    "status": "started",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-08T19:08:52Z",
+  "request": {
+    "body": "bodies/command-album-search.json",
+    "method": "POST",
+    "path": "/api/v1/command"
+  },
+  "status": 201
+}

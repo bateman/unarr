@@ -11,10 +11,13 @@ pub mod engine;
 pub mod formats;
 pub mod lookup;
 pub mod mapping;
+pub mod prioritize;
 pub mod scene;
 pub mod specs;
 pub mod testing;
 pub mod upgradable;
+
+use std::sync::Arc;
 
 use chrono::{DateTime, Utc};
 
@@ -231,8 +234,11 @@ pub struct RemoteEpisode {
     pub parsed: Option<ParsedEpisodeInfo>,
     pub scene_mapping: Option<SceneMapping>,
     pub mapped_season_number: i64,
-    pub series: Option<Series>,
-    pub episodes: Vec<Episode>,
+    /// Shared: every decision of a batch about one series, and every
+    /// release the interactive search keeps for a later grab, holds the
+    /// same copy.
+    pub series: Option<Arc<Series>>,
+    pub episodes: Arc<[Episode]>,
     pub episode_requested: bool,
     pub download_allowed: bool,
     pub seed_configuration: Option<SeedConfiguration>,
@@ -251,7 +257,7 @@ impl RemoteEpisode {
             scene_mapping: None,
             mapped_season_number: 0,
             series: None,
-            episodes: Vec::new(),
+            episodes: Arc::from([]),
             episode_requested: false,
             download_allowed: false,
             seed_configuration: None,

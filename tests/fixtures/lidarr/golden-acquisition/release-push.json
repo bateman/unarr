@@ -1,0 +1,49 @@
+{
+  "body": {
+    "age": 3,
+    "ageHours": 79.14108282338889,
+    "ageMinutes": 4748.464969418334,
+    "albumTitle": "Franz Ferdinand",
+    "approved": true,
+    "artistName": "Franz Ferdinand",
+    "customFormatScore": 0,
+    "customFormats": [],
+    "discography": false,
+    "downloadAllowed": true,
+    "downloadUrl": "http://127.0.0.1:18989/music/newznab/download/pushed-ff-2004.nzb",
+    "guid": "PUSH-http://127.0.0.1:18989/music/newznab/download/pushed-ff-2004.nzb",
+    "indexer": "Pushed",
+    "indexerFlags": 0,
+    "indexerId": 0,
+    "protocol": "UsenetDownloadProtocol",
+    "publishDate": "2026-12-05T12:00:00Z",
+    "quality": {
+      "quality": {
+        "id": 6,
+        "name": "FLAC"
+      },
+      "revision": {
+        "isRepack": false,
+        "real": 0,
+        "version": 1
+      }
+    },
+    "qualityWeight": 601,
+    "rejected": false,
+    "rejections": [],
+    "releaseGroup": "FLAC",
+    "releaseHash": "",
+    "releaseWeight": 0,
+    "sceneSource": false,
+    "size": 280000000,
+    "temporarilyRejected": false,
+    "title": "Franz Ferdinand - Franz Ferdinand (2004) [FLAC]"
+  },
+  "recordedAt": "2026-12-08T19:08:27Z",
+  "request": {
+    "body": "bodies/release-push.json",
+    "method": "POST",
+    "path": "/api/v1/release/push"
+  },
+  "status": 200
+}

@@ -1,7 +1,8 @@
 //! Field schemas of pluggable implementations (indexers, download clients,
 //! notifications, import lists, metadata, custom format and auto-tagging
-//! specifications), recorded from the real Sonarr's and Radarr's `*/schema`
-//! endpoints by `make golden` and `make golden-radarr` and embedded here,
+//! specifications), recorded from the real Sonarr's, Radarr's and Lidarr's
+//! `*/schema` endpoints by `make golden`, `make golden-radarr` and
+//! `make golden-lidarr` and embedded here,
 //! seven documents per application, each parsed when first asked for. They
 //! supply the labels, help texts and select options the API returns next to
 //! every stored `settings` value.
@@ -52,6 +53,19 @@ const RADARR: Sources = Sources {
     indexer_proxy: "[]",
 };
 
+/// Lidarr's, recorded from the pinned original by `make golden-lidarr`.
+const LIDARR: Sources = Sources {
+    indexer: include_str!("../schemas/lidarr/indexer-schema.json"),
+    download_client: include_str!("../schemas/lidarr/downloadclient-schema.json"),
+    notification: include_str!("../schemas/lidarr/notification-schema.json"),
+    import_list: include_str!("../schemas/lidarr/importlist-schema.json"),
+    metadata: include_str!("../schemas/lidarr/metadata-schema.json"),
+    custom_format: include_str!("../schemas/lidarr/customformat-schema.json"),
+    auto_tagging: include_str!("../schemas/lidarr/autotagging-schema.json"),
+    application: "[]",
+    indexer_proxy: "[]",
+};
+
 /// Prowlarr's: its indexers' schema is built from the definitions
 /// (`unarr_core::prowlarr`), not recorded; it has no import lists, metadata
 /// consumers, custom formats or auto tagging.
@@ -92,8 +106,7 @@ fn place(sources: &Sources, kind: SchemaKind) -> (usize, &'static str) {
 }
 
 /// All schema entries of a kind, as the `*/schema` endpoints return them,
-/// for the application a personality stands for (Lidarr has none recorded
-/// yet and shows Sonarr's). Each kind is parsed on its first use and kept,
+/// for the application a personality stands for. Each kind is parsed on its first use and kept,
 /// on its own: parsed, the seven documents of the two applications weigh
 /// some 7 MiB, most of it the indexers' and the custom formats', and the
 /// start, which asks for the metadata schemas only (the consumers a
@@ -103,8 +116,10 @@ pub fn all(personality: Personality, kind: SchemaKind) -> &'static [Value] {
     static SONARR_PARSED: Parsed = [const { OnceLock::new() }; 9];
     static RADARR_PARSED: Parsed = [const { OnceLock::new() }; 9];
     static PROWLARR_PARSED: Parsed = [const { OnceLock::new() }; 9];
+    static LIDARR_PARSED: Parsed = [const { OnceLock::new() }; 9];
     let (parsed, sources) = match personality {
-        Personality::Sonarr | Personality::Lidarr => (&SONARR_PARSED, &SONARR),
+        Personality::Sonarr => (&SONARR_PARSED, &SONARR),
+        Personality::Lidarr => (&LIDARR_PARSED, &LIDARR),
         Personality::Radarr => (&RADARR_PARSED, &RADARR),
         Personality::Prowlarr => (&PROWLARR_PARSED, &PROWLARR),
     };
@@ -137,9 +152,13 @@ pub fn render_fields(schema: &Value, settings: &Value) -> Vec<Value> {
                         let name = obj.get("name").and_then(Value::as_str).unwrap_or("").to_string();
                         let privacy = obj.get("privacy").and_then(Value::as_str).unwrap_or("normal");
                         match lookup_path(settings, &name) {
-                            Some(Value::Null) | None => {
+                            Some(Value::Null) => {
                                 obj.remove("value");
                             }
+                            // A setting the stored document lacks is its
+                            // class's default, which is what the schema
+                            // shows (a newer field, a row written before it).
+                            None => {}
                             Some(v)
                                 if matches!(privacy, "apiKey" | "password")
                                     && v.as_str().is_some_and(|s| !s.is_empty()) =>

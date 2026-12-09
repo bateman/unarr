@@ -23,6 +23,8 @@ pub enum TrackedDownloadState {
     ImportPending,
     Importing,
     Imported,
+    /// Lidarr's: a download whose import left tracks behind.
+    ImportFailed,
     FailedPending,
     Failed,
     Ignored,
@@ -36,6 +38,7 @@ impl TrackedDownloadState {
             TrackedDownloadState::ImportPending => "importPending",
             TrackedDownloadState::Importing => "importing",
             TrackedDownloadState::Imported => "imported",
+            TrackedDownloadState::ImportFailed => "importFailed",
             TrackedDownloadState::FailedPending => "failedPending",
             TrackedDownloadState::Failed => "failed",
             TrackedDownloadState::Ignored => "ignored",
@@ -205,8 +208,8 @@ pub fn track(
                     ids
                 };
                 let mut remote = RemoteEpisode::new(release_for(&tracked.item.title));
-                remote.series = lookup.series_by_id(first.series_id);
-                remote.episodes = store::episodes::list_episodes_by_ids(conn, &episode_ids)?;
+                remote.series = lookup.series_by_id(first.series_id).map(std::sync::Arc::new);
+                remote.episodes = store::episodes::list_episodes_by_ids(conn, &episode_ids)?.into();
                 remote.parsed = Some(p.clone());
                 parsed = Some(p);
                 tracked.remote = Some(remote);

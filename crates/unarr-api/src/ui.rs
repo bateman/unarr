@@ -43,14 +43,19 @@ struct RadarrAssets;
 #[exclude = ".gitkeep"]
 struct ProwlarrAssets;
 
-/// A file of the frontend a personality serves. Lidarr's is not embedded
-/// yet.
+#[derive(Embed)]
+#[folder = "ui/lidarr/"]
+#[exclude = "*.map"]
+#[exclude = ".gitkeep"]
+struct LidarrAssets;
+
+/// A file of the frontend a personality serves.
 fn asset(personality: Personality, path: &str) -> Option<rust_embed::EmbeddedFile> {
     let file = match personality {
         Personality::Sonarr => SonarrAssets::get(path),
         Personality::Radarr => RadarrAssets::get(path),
         Personality::Prowlarr => ProwlarrAssets::get(path),
-        Personality::Lidarr => None,
+        Personality::Lidarr => LidarrAssets::get(path),
     }?;
     // A debug build reads the files from the disk, where a file system
     // that ignores case (macOS, Windows) finds `STYLES.CSS` for
@@ -68,7 +73,7 @@ fn exact_name(personality: Personality, path: &str) -> bool {
         Personality::Sonarr => SonarrAssets::iter().any(|name| name == path),
         Personality::Radarr => RadarrAssets::iter().any(|name| name == path),
         Personality::Prowlarr => ProwlarrAssets::iter().any(|name| name == path),
-        Personality::Lidarr => false,
+        Personality::Lidarr => LidarrAssets::iter().any(|name| name == path),
     }
 }
 
@@ -100,8 +105,10 @@ fn serve_asset(personality: Personality, path: &str) -> Option<Response> {
 /// turns into problem details, `problem+json` in both originals.
 pub fn static_not_found(personality: Personality) -> Response {
     let document = match personality {
-        Personality::Radarr | Personality::Prowlarr => crate::error::NOT_FOUND_TYPE_RFC9110,
-        Personality::Sonarr | Personality::Lidarr => crate::error::NOT_FOUND_TYPE_RFC7231,
+        Personality::Radarr | Personality::Prowlarr | Personality::Lidarr => {
+            crate::error::NOT_FOUND_TYPE_RFC9110
+        }
+        Personality::Sonarr => crate::error::NOT_FOUND_TYPE_RFC7231,
     };
     crate::error::not_found_problem(document, "application/problem+json; charset=utf-8")
 }
@@ -1040,12 +1047,11 @@ mod tests {
     /// system makes of case.
     #[test]
     fn a_bundle_file_is_found_by_its_exact_name() {
-        for personality in [Personality::Sonarr, Personality::Radarr] {
+        for personality in [Personality::Sonarr, Personality::Radarr, Personality::Lidarr] {
             assert!(exact_name(personality, "index.html"), "make ui first");
             assert!(!exact_name(personality, "INDEX.HTML"));
             assert!(asset(personality, "Index.html").is_none());
         }
-        assert!(!exact_name(Personality::Lidarr, "index.html"));
     }
 
     #[test]

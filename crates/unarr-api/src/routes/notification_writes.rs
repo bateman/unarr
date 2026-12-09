@@ -115,6 +115,7 @@ fn to_model(
     let mut attributes = Map::new();
     let flags = match personality {
         Personality::Radarr => movie_notifications::FLAGS,
+        Personality::Lidarr => unarr_core::music::notifications::FLAGS,
         _ => notifications::FLAGS,
     };
     for name in flags {
@@ -154,6 +155,14 @@ fn definition(personality: Personality, p: &Provider) -> Definition {
                 settings_failures: def.validate_settings(),
             }
         }
+        Personality::Lidarr => {
+            let def = unarr_core::music::notifications::MusicNotificationDefinition::from_provider(p);
+            Definition {
+                enabled: def.enabled(),
+                // The settings classes and their rules are the series side's.
+                settings_failures: NotificationDefinition::from_provider(p).validate_settings(),
+            }
+        }
         _ => {
             let def = NotificationDefinition::from_provider(p);
             Definition {
@@ -167,13 +176,21 @@ fn definition(personality: Personality, p: &Provider) -> Definition {
 /// `_notificationFactory.Test(definition)`.
 async fn test_provider(state: &AppState, p: &Provider) -> ApiResult<Vec<ValidationFailure>> {
     let runtime = state.commands()?;
-    let outcome = match runtime.movie_notifier() {
-        Some(movies) => {
+    let outcome = match (runtime.movie_notifier(), runtime.music_notifier()) {
+        (_, Some(music)) => {
+            music
+                .test(
+                    &unarr_core::music::notifications::MusicNotificationDefinition::from_provider(p),
+                    state.now(),
+                )
+                .await
+        }
+        (Some(movies), _) => {
             movies
                 .test(&MovieNotificationDefinition::from_provider(p), state.now())
                 .await
         }
-        None => {
+        (None, None) => {
             runtime
                 .notifier()
                 .test(&NotificationDefinition::from_provider(p), state.now())
@@ -224,7 +241,12 @@ pub async fn create(State(state): State<AppState>, uri: Uri, Json(body): Json<Va
         .await?;
     let resource = provider_resource(state.personality(), &stored);
     broadcast(&state, "created", resource.clone());
-    let location = format!("{}/api/v3/notification/{}", state.settings().url_base, stored.id);
+    let location = format!(
+        "{}{}/notification/{}",
+        state.settings().url_base,
+        state.personality().api_prefix(),
+        stored.id
+    );
     Ok((
         StatusCode::CREATED,
         [(header::LOCATION, location)],

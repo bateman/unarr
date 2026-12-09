@@ -1,0 +1,103 @@
+{
+  "body": [
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-12-09T02:03:37Z",
+      "id": 43921,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "128 kbps",
+        "audioBits": "",
+        "audioChannels": 1,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 01 - The Fallen (Ruined by Justice).mp3",
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 14,
+      "size": 98918
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-12-09T02:03:37Z",
+      "id": 43922,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "128 kbps",
+        "audioBits": "",
+        "audioChannels": 1,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 02 - I’m Your Villain (Remixed by Lindstrom).mp3",
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 14,
+      "size": 98929
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-12-09T02:03:37Z",
+      "id": 43923,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "128 kbps",
+        "audioBits": "",
+        "audioChannels": 1,
+        "audioCodec": "MP3",
+        "audioSampleRate": "44.1kHz"
+      },
+      "path": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 03 - Do You Want To (Erol Alkan’s Glam Racket).mp3",
+      "quality": {
+        "quality": {
+          "id": 22,
+          "name": "MP3-128"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "qualityWeight": 14,
+      "size": 98931
+    }
+  ],
+  "recordedAt": "2026-12-09T02:05:09Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/trackfile?albumId=1344"
+  },
+  "status": 200
+}

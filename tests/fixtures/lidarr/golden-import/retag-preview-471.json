@@ -1,0 +1,282 @@
+{
+  "body": [
+    {
+      "albumId": 471,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Title",
+          "newValue": "Always Ascending"
+        },
+        {
+          "field": "Artist",
+          "newValue": "Franz Ferdinand"
+        },
+        {
+          "field": "Album",
+          "newValue": "Always Ascending"
+        },
+        {
+          "field": "Album Artist",
+          "newValue": "Franz Ferdinand"
+        },
+        {
+          "field": "Track",
+          "newValue": "1",
+          "oldValue": "0"
+        },
+        {
+          "field": "Track Count",
+          "newValue": "11",
+          "oldValue": "0"
+        },
+        {
+          "field": "Disc",
+          "newValue": "1",
+          "oldValue": "0"
+        },
+        {
+          "field": "Disc Count",
+          "newValue": "1",
+          "oldValue": "0"
+        },
+        {
+          "field": "Media Format",
+          "newValue": "CD"
+        },
+        {
+          "field": "Date",
+          "newValue": "2018-02-09"
+        },
+        {
+          "field": "Original Release Date",
+          "newValue": "2018-02-09"
+        },
+        {
+          "field": "Label",
+          "newValue": "Domino"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Alternative Dance / Dance-Punk / Indie Rock / New Wave / Rock / Synth-Pop",
+          "oldValue": ""
+        }
+      ],
+      "path": "/music/Franz Ferdinand/track01.mp3",
+      "trackFileId": 43925,
+      "trackNumbers": [
+        1
+      ]
+    },
+    {
+      "albumId": 471,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Title",
+          "newValue": "Lazy Boy"
+        },
+        {
+          "field": "Artist",
+          "newValue": "Franz Ferdinand"
+        },
+        {
+          "field": "Album",
+          "newValue": "Always Ascending"
+        },
+        {
+          "field": "Album Artist",
+          "newValue": "Franz Ferdinand"
+        },
+        {
+          "field": "Track",
+          "newValue": "2",
+          "oldValue": "0"
+        },
+        {
+          "field": "Track Count",
+          "newValue": "11",
+          "oldValue": "0"
+        },
+        {
+          "field": "Disc",
+          "newValue": "1",
+          "oldValue": "0"
+        },
+        {
+          "field": "Disc Count",
+          "newValue": "1",
+          "oldValue": "0"
+        },
+        {
+          "field": "Media Format",
+          "newValue": "CD"
+        },
+        {
+          "field": "Date",
+          "newValue": "2018-02-09"
+        },
+        {
+          "field": "Original Release Date",
+          "newValue": "2018-02-09"
+        },
+        {
+          "field": "Label",
+          "newValue": "Domino"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Alternative Dance / Dance-Punk / Indie Rock / New Wave / Rock / Synth-Pop",
+          "oldValue": ""
+        }
+      ],
+      "path": "/music/Franz Ferdinand/track02.mp3",
+      "trackFileId": 43926,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 471,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Title",
+          "newValue": "Paper Cages"
+        },
+        {
+          "field": "Artist",
+          "newValue": "Franz Ferdinand"
+        },
+        {
+          "field": "Album",
+          "newValue": "Always Ascending"
+        },
+        {
+          "field": "Album Artist",
+          "newValue": "Franz Ferdinand"
+        },
+        {
+          "field": "Track",
+          "newValue": "3",
+          "oldValue": "0"
+        },
+        {
+          "field": "Track Count",
+          "newValue": "11",
+          "oldValue": "0"
+        },
+        {
+          "field": "Disc",
+          "newValue": "1",
+          "oldValue": "0"
+        },
+        {
+          "field": "Disc Count",
+          "newValue": "1",
+          "oldValue": "0"
+        },
+        {
+          "field": "Media Format",
+          "newValue": "CD"
+        },
+        {
+          "field": "Date",
+          "newValue": "2018-02-09"
+        },
+        {
+          "field": "Original Release Date",
+          "newValue": "2018-02-09"
+        },
+        {
+          "field": "Label",
+          "newValue": "Domino"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Alternative Dance / Dance-Punk / Indie Rock / New Wave / Rock / Synth-Pop",
+          "oldValue": ""
+        }
+      ],
+      "path": "/music/Franz Ferdinand/track03.mp3",
+      "trackFileId": 43927,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 471,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Title",
+          "newValue": "Finally"
+        },
+        {
+          "field": "Artist",
+          "newValue": "Franz Ferdinand"
+        },
+        {
+          "field": "Album",
+          "newValue": "Always Ascending"
+        },
+        {
+          "field": "Album Artist",
+          "newValue": "Franz Ferdinand"
+        },
+        {
+          "field": "Track",
+          "newValue": "4",
+          "oldValue": "0"
+        },
+        {
+          "field": "Track Count",
+          "newValue": "11",
+          "oldValue": "0"
+        },
+        {
+          "field": "Disc",
+          "newValue": "1",
+          "oldValue": "0"
+        },
+        {
+          "field": "Disc Count",
+          "newValue": "1",
+          "oldValue": "0"
+        },
+        {
+          "field": "Media Format",
+          "newValue": "CD"
+        },
+        {
+          "field": "Date",
+          "newValue": "2018-02-09"
+        },
+        {
+          "field": "Original Release Date",
+          "newValue": "2018-02-09"
+        },
+        {
+          "field": "Label",
+          "newValue": "Domino"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Alternative Dance / Dance-Punk / Indie Rock / New Wave / Rock / Synth-Pop",
+          "oldValue": ""
+        }
+      ],
+      "path": "/music/Franz Ferdinand/track04.mp3",
+      "trackFileId": 43928,
+      "trackNumbers": [
+        4
+      ]
+    }
+  ],
+  "recordedAt": "2026-12-09T02:04:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/retag?artistId=27&albumId=471"
+  },
+  "status": 200
+}

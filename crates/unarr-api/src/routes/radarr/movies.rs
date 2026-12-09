@@ -524,6 +524,9 @@ pub enum HubMovieEvent {
     Updated(i64),
     /// `MoviesDeletedEvent`, for one movie.
     Deleted(i64),
+    /// [`unarr_core::commands::executor::Event::Flushed`]: answered once
+    /// the events before it are told.
+    Flushed(std::sync::Arc<tokio::sync::Notify>),
 }
 
 /// The movie events on the hub, in the order they were raised, on a task
@@ -543,6 +546,10 @@ pub async fn relay_movie_events(
     const CONTEXT_LIFETIME: std::time::Duration = std::time::Duration::from_secs(2);
     let mut ctx: Option<(MovieContext, std::time::Instant)> = None;
     while let Some(event) = events.recv().await {
+        if let HubMovieEvent::Flushed(told) = event {
+            told.notify_one();
+            continue;
+        }
         // A panic while one event is told costs that event, as in the
         // relay this one is fed by.
         let told = unarr_core::panics::catch(relay_movie_event(&state, &mut ctx, event, CONTEXT_LIFETIME));
@@ -585,7 +592,7 @@ async fn relay_movie_event(
         match event {
             HubMovieEvent::Grabbed(movie_id) => broadcast_movie_change(state, ctx, movie_id, true).await,
             HubMovieEvent::Import(e) => relay_import(state, ctx, &e).await,
-            HubMovieEvent::Deleted(_) => {}
+            HubMovieEvent::Deleted(_) | HubMovieEvent::Flushed(_) => {}
             // `MovieController`'s own handler: the movie as it reads,
             // root folder included, under its own name alone.
             HubMovieEvent::Updated(movie_id) => {

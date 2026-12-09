@@ -35,6 +35,41 @@ pub enum TransferError {
     Io(#[from] io::Error),
 }
 
+/// A move that never replaces a file, as .NET's `File.Move` on Unix: a
+/// link, which fails when the target exists even if another move got
+/// there after the check, then the source unlinked. On another file
+/// system, a verified copy; where links are not supported, a rename.
+fn move_no_replace(source: &Path, target: &Path) -> Result<(), TransferError> {
+    match fs::hard_link(source, target) {
+        Ok(()) => {
+            if let Err(e) = fs::remove_file(source) {
+                // Leave the source as it was.
+                let _ = fs::remove_file(target);
+                return Err(e.into());
+            }
+            Ok(())
+        }
+        Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {
+            Err(TransferError::DestinationExists(target.display().to_string()))
+        }
+        Err(e) if e.raw_os_error() == Some(libc::EXDEV) => {
+            // Another filesystem: copy, verify the size, then delete.
+            copy_verified(source, target)?;
+            fs::remove_file(source)?;
+            Ok(())
+        }
+        Err(_) => match fs::rename(source, target) {
+            Ok(()) => Ok(()),
+            Err(e) if e.raw_os_error() == Some(libc::EXDEV) => {
+                copy_verified(source, target)?;
+                fs::remove_file(source)?;
+                Ok(())
+            }
+            Err(e) => Err(e.into()),
+        },
+    }
+}
+
 /// `TransferFile(source, target, mode)`: the target's folder exists when
 /// this is called. A move across filesystems copies then deletes; a
 /// hardlink that fails falls back to a copy; the result says what happened.
@@ -54,15 +89,7 @@ pub fn transfer_file(
     }
     match mode {
         TransferMode::Move => {
-            match fs::rename(source, target) {
-                Ok(()) => {}
-                Err(e) if e.raw_os_error() == Some(libc::EXDEV) => {
-                    // Another filesystem: copy, verify the size, then delete.
-                    copy_verified(source, target)?;
-                    fs::remove_file(source)?;
-                }
-                Err(e) => return Err(e.into()),
-            }
+            move_no_replace(source, target)?;
             Ok(TransferMode::Move)
         }
         TransferMode::Copy => {

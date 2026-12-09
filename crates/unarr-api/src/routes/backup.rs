@@ -52,8 +52,8 @@ async fn find(state: &AppState, id: i64) -> ApiResult<BackupFile> {
     let missing = match state.personality() {
         unarr_core::Personality::Radarr => ApiError::NotFound,
         unarr_core::Personality::Sonarr
-        | unarr_core::Personality::Lidarr
-        | unarr_core::Personality::Prowlarr => ApiError::NotFoundException,
+        | unarr_core::Personality::Prowlarr
+        | unarr_core::Personality::Lidarr => ApiError::NotFoundException,
     };
     backups(state)
         .await?

@@ -47,6 +47,10 @@ jobs:
             .cache/prowlarr/*.tar.gz
             .cache/prowlarr/Indexers
           key: prowlarr-release-${{ hashFiles('scripts/prowlarr-fixture.sh', 'upstream/prowlarr.pin', 'upstream/prowlarr-definitions.pin') }}
+      - uses: actions/cache@v4
+        with:
+          path: .cache/lidarr/*.tar.gz
+          key: lidarr-release-${{ hashFiles('scripts/lidarr-fixture.sh', 'upstream/lidarr.pin') }}
       - run: make ui
       # The Radarr goldens' FreeSpace rule needs ~9 GB free on /, more than
       # the runner has left after the build: drop toolchains nothing here uses.
@@ -108,7 +112,7 @@ jobs:
     permissions: { contents: read, packages: write }
     steps:
       - uses: actions/checkout@v4
-      # The UIs are part of the build context: the image embeds the three.
+      # The UIs are part of the build context: the image embeds the four.
       - uses: actions/cache@v4
         with:
           path: .cache/sonarr/*.tar.gz
@@ -123,6 +127,10 @@ jobs:
             .cache/prowlarr/*.tar.gz
             .cache/prowlarr/Indexers
           key: prowlarr-release-${{ hashFiles('scripts/prowlarr-fixture.sh', 'upstream/prowlarr.pin', 'upstream/prowlarr-definitions.pin') }}
+      - uses: actions/cache@v4
+        with:
+          path: .cache/lidarr/*.tar.gz
+          key: lidarr-release-${{ hashFiles('scripts/lidarr-fixture.sh', 'upstream/lidarr.pin') }}
       - run: make ui
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3

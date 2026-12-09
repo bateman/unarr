@@ -1,0 +1,249 @@
+{
+  "body": [
+    {
+      "body": {
+        "embeds": [
+          {
+            "author": {
+              "icon_url": "https://raw.githubusercontent.com/lidarr/Lidarr/develop/Logo/256.png",
+              "name": "Lidarr"
+            },
+            "color": 2605644,
+            "description": "Album Imported",
+            "fields": [
+              {
+                "inline": false,
+                "name": "Rating",
+                "value": "0"
+              },
+              {
+                "inline": false,
+                "name": "Genres",
+                "value": "Glitch, Electronic, House, Indie Rock, Rock"
+              },
+              {
+                "inline": true,
+                "name": "Quality",
+                "value": "MP3-128"
+              },
+              {
+                "inline": true,
+                "name": "Size",
+                "value": "386.4 KB"
+              },
+              {
+                "inline": false,
+                "name": "Links",
+                "value": "[MusicBrainz](https://musicbrainz.org/artist/aa7a2827-f74b-473c-bd79-03d065835cf7)"
+              }
+            ],
+            "image": {},
+            "thumbnail": {
+              "url": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/cc7536ba-7325-44cc-9240-14b73721a167/37912157336-1200.jpg"
+            },
+            "timestamp": "2026-12-09T02:03:37.6165271Z",
+            "title": "Franz Ferdinand - Remixes",
+            "url": "https://musicbrainz.org/artist/aa7a2827-f74b-473c-bd79-03d065835cf7"
+          }
+        ],
+        "username": "Unarr fixture"
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "method": "POST",
+      "path": "/discord/api/webhooks/100/fixturetoken",
+      "query": {},
+      "service": "discord"
+    },
+    {
+      "body": {
+        "album": {
+          "albumType": "Album",
+          "disambiguation": "",
+          "genres": [
+            "Glitch",
+            "Electronic",
+            "House",
+            "Indie Rock",
+            "Rock"
+          ],
+          "id": 1344,
+          "images": [
+            {
+              "coverType": "cover",
+              "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/cc7536ba-7325-44cc-9240-14b73721a167/37912157336-1200.jpg",
+              "url": "/MediaCover/Albums/1344/cover.jpg"
+            }
+          ],
+          "mbId": "9c03cd1a-4bde-30ca-b06a-e62dfc066b11",
+          "overview": "",
+          "releaseDate": "2006-01-01T00:00:00Z",
+          "secondaryAlbumTypes": [
+            "Compilation",
+            "Remix"
+          ],
+          "title": "Remixes"
+        },
+        "applicationUrl": "",
+        "artist": {
+          "disambiguation": "Scottish rock band",
+          "genres": [
+            "Indie Rock",
+            "Post-Punk Revival",
+            "Dance-Punk",
+            "Art Rock",
+            "Alternative Dance",
+            "Alternative Rock",
+            "Post-Punk",
+            "New Wave",
+            "Rock",
+            "Indietronica",
+            "Dance-Rock",
+            "Indie Pop",
+            "Britpop",
+            "Pop"
+          ],
+          "id": 27,
+          "images": [],
+          "mbId": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+          "name": "Franz Ferdinand",
+          "path": "/music/Franz Ferdinand",
+          "tags": [],
+          "type": "Group"
+        },
+        "downloadClient": "Mock qBittorrent",
+        "downloadClientType": "qBittorrent",
+        "downloadId": "BF427C385D8B89824CACC3FE082DC783FF2A18B9",
+        "eventType": "Download",
+        "instanceName": "Lidarr",
+        "isUpgrade": false,
+        "trackFiles": [
+          {
+            "dateAdded": "2026-12-09T02:03:37.5148896Z",
+            "id": 43921,
+            "path": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 01 - The Fallen (Ruined by Justice).mp3",
+            "quality": "MP3-128",
+            "qualityVersion": 1,
+            "size": 98918
+          },
+          {
+            "dateAdded": "2026-12-09T02:03:37.5412695Z",
+            "id": 43922,
+            "path": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 02 - I’m Your Villain (Remixed by Lindstrom).mp3",
+            "quality": "MP3-128",
+            "qualityVersion": 1,
+            "size": 98929
+          },
+          {
+            "dateAdded": "2026-12-09T02:03:37.5452947Z",
+            "id": 43923,
+            "path": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 03 - Do You Want To (Erol Alkan’s Glam Racket).mp3",
+            "quality": "MP3-128",
+            "qualityVersion": 1,
+            "size": 98931
+          },
+          {
+            "dateAdded": "2026-12-09T02:03:37.548859Z",
+            "id": 43924,
+            "path": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 04 - Outsiders (Remixed by Isolée).mp3",
+            "quality": "MP3-128",
+            "qualityVersion": 1,
+            "size": 98918
+          }
+        ],
+        "tracks": [
+          {
+            "id": 229235,
+            "qualityVersion": 0,
+            "title": "The Fallen (Ruined by Justice)",
+            "trackNumber": "1"
+          },
+          {
+            "id": 229236,
+            "qualityVersion": 0,
+            "title": "I’m Your Villain (Remixed by Lindstrom)",
+            "trackNumber": "2"
+          },
+          {
+            "id": 229237,
+            "qualityVersion": 0,
+            "title": "Do You Want To (Erol Alkan’s Glam Racket)",
+            "trackNumber": "3"
+          },
+          {
+            "id": 229238,
+            "qualityVersion": 0,
+            "title": "Outsiders (Remixed by Isolée)",
+            "trackNumber": "4"
+          }
+        ]
+      },
+      "headers": {
+        "authorization": "Basic aG9vazpzZWNyZXQ=",
+        "content-type": "application/json",
+        "x-fixture": "yes"
+      },
+      "method": "POST",
+      "path": "/webhook",
+      "query": {},
+      "service": "webhook"
+    },
+    {
+      "body": null,
+      "headers": {},
+      "method": "GET",
+      "path": "/identity",
+      "query": {
+        "X-Plex-Client-Identifier": "cf422572-7aa0-49f7-b159-c2681c2e7870",
+        "X-Plex-Device-Name": "Lidarr",
+        "X-Plex-Platform": "Windows",
+        "X-Plex-Platform-Version": "7",
+        "X-Plex-Product": "Lidarr",
+        "X-Plex-Token": "mock-plex-token",
+        "X-Plex-Version": "3.1.6.5079"
+      },
+      "service": "plex"
+    },
+    {
+      "body": null,
+      "headers": {},
+      "method": "GET",
+      "path": "/library/sections",
+      "query": {
+        "X-Plex-Client-Identifier": "cf422572-7aa0-49f7-b159-c2681c2e7870",
+        "X-Plex-Device-Name": "Lidarr",
+        "X-Plex-Platform": "Windows",
+        "X-Plex-Platform-Version": "7",
+        "X-Plex-Product": "Lidarr",
+        "X-Plex-Token": "mock-plex-token",
+        "X-Plex-Version": "3.1.6.5079"
+      },
+      "service": "plex"
+    },
+    {
+      "body": null,
+      "headers": {},
+      "method": "GET",
+      "path": "/library/sections/3/refresh",
+      "query": {
+        "X-Plex-Client-Identifier": "cf422572-7aa0-49f7-b159-c2681c2e7870",
+        "X-Plex-Device-Name": "Lidarr",
+        "X-Plex-Platform": "Windows",
+        "X-Plex-Platform-Version": "7",
+        "X-Plex-Product": "Lidarr",
+        "X-Plex-Token": "mock-plex-token",
+        "X-Plex-Version": "3.1.6.5079",
+        "path": "/music/Franz Ferdinand"
+      },
+      "service": "plex"
+    }
+  ],
+  "recordedAt": "2026-12-09T02:03:52Z",
+  "request": {
+    "method": "GET",
+    "path": "/mock/notifications",
+    "target": "mock"
+  },
+  "status": 200
+}

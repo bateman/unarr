@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:torznab="http://torznab.com/schemas/2015/feed">
+  <channel>
+    <atom:link href="http://127.0.0.1:18989/music/torznab/api" rel="self" type="application/rss+xml"/>
+    <title>Fixture Torznab (music)</title>
+    <description>Unarr test indexer</description>
+    <link>http://127.0.0.1:18989/music/torznab/</link>
+    <language>en-gb</language>
+    <item>
+      <title>Franz Ferdinand - Tonight: Franz Ferdinand (2009) [FLAC 24bit]</title>
+      <guid>http://127.0.0.1:18989/music/torznab/details/9e1a331d73e48b9109ea334d5cf0b7b6</guid>
+      <link>http://127.0.0.1:18989/music/torznab/download/9e1a331d73e48b9109ea334d5cf0b7b6.torrent</link>
+      <comments>http://127.0.0.1:18989/music/torznab/details/9e1a331d73e48b9109ea334d5cf0b7b6#comments</comments>
+      <pubDate>Tue, 01 Dec 2026 09:30:00 +0000</pubDate>
+      <size>948961280</size>
+      <description>Franz Ferdinand - Tonight: Franz Ferdinand (2009) [FLAC 24bit]</description>
+      <category>3000</category>
+      <category>3040</category>
+      <enclosure url="http://127.0.0.1:18989/music/torznab/download/9e1a331d73e48b9109ea334d5cf0b7b6.torrent" length="948961280" type="application/x-bittorrent"/>
+      <torznab:attr name="category" value="3000"/>
+      <torznab:attr name="category" value="3040"/>
+      <torznab:attr name="size" value="948961280"/>
+      <torznab:attr name="seeders" value="25"/>
+      <torznab:attr name="peers" value="28"/>
+      <torznab:attr name="infohash" value="6d78e336f26775350625b118cfa5eee3b60c88c9"/>
+      <torznab:attr name="downloadvolumefactor" value="1"/>
+      <torznab:attr name="uploadvolumefactor" value="1"/>
+    </item>
+    <item>
+      <title>Franz Ferdinand - Tonight Franz Ferdinand 2009 FLAC</title>
+      <guid>http://127.0.0.1:18989/music/torznab/details/a7d3e838f2aa2e5a029e13c6eeccff03</guid>
+      <link>http://127.0.0.1:18989/music/torznab/download/a7d3e838f2aa2e5a029e13c6eeccff03.torrent</link>
+      <comments>http://127.0.0.1:18989/music/torznab/details/a7d3e838f2aa2e5a029e13c6eeccff03#comments</comments>
+      <pubDate>Wed, 25 Nov 2026 09:30:00 +0000</pubDate>
+      <size>356515840</size>
+      <description>Franz Ferdinand - Tonight Franz Ferdinand 2009 FLAC</description>
+      <category>3000</category>
+      <category>3040</category>
+      <enclosure url="http://127.0.0.1:18989/music/torznab/download/a7d3e838f2aa2e5a029e13c6eeccff03.torrent" length="356515840" type="application/x-bittorrent"/>
+      <torznab:attr name="category" value="3000"/>
+      <torznab:attr name="category" value="3040"/>
+      <torznab:attr name="size" value="356515840"/>
+      <torznab:attr name="seeders" value="0"/>
+      <torznab:attr name="peers" value="3"/>
+      <torznab:attr name="infohash" value="a00bb6795b0cf41aa1d0a94ba1850e2a72635e1e"/>
+      <torznab:attr name="downloadvolumefactor" value="1"/>
+      <torznab:attr name="uploadvolumefactor" value="1"/>
+    </item>
+  </channel>
+</rss>

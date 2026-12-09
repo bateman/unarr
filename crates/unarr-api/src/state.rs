@@ -160,6 +160,10 @@ struct Inner {
     downloads: Arc<Downloads>,
     /// The same for Radarr, whose downloads are of movies.
     movie_downloads: Arc<unarr_core::movies::downloads::MovieDownloads>,
+    /// The same for Lidarr, whose downloads are of albums.
+    music_downloads: Arc<unarr_core::music::downloads::MusicDownloads>,
+    /// `ReleaseController`'s cache for Lidarr.
+    music_releases: Mutex<HashMap<String, (unarr_core::music::decision::RemoteAlbum, DateTime<Utc>)>>,
     /// The command queue, its workers and the scheduler, once started.
     commands: OnceLock<Arc<Runtime>>,
     /// Prowlarr's indexer definitions, found on first use.
@@ -258,9 +262,8 @@ impl AppState {
         // settings saved for one never reach another's requests.
         let http = match personality {
             Personality::Sonarr => unarr_core::http::Clients::process(),
-            Personality::Radarr | Personality::Lidarr | Personality::Prowlarr => {
-                unarr_core::http::Clients::new(personality)
-            }
+            Personality::Radarr | Personality::Prowlarr => unarr_core::http::Clients::new(personality),
+            Personality::Lidarr => unarr_core::http::Clients::new(personality),
         };
         let clients = DownloadClientService::with_client(
             db.clone(),
@@ -269,6 +272,15 @@ impl AppState {
         )
         .with_no_redirect(http.no_redirect.clone());
         let movie_downloads = Arc::new(unarr_core::movies::downloads::MovieDownloads::new(
+            db.clone(),
+            DownloadClientService::with_client(
+                db.clone(),
+                http.client.clone(),
+                unarr_core::downloadclients::App::of(personality),
+            )
+            .with_no_redirect(http.no_redirect.clone()),
+        ));
+        let music_downloads = Arc::new(unarr_core::music::downloads::MusicDownloads::new(
             db.clone(),
             DownloadClientService::with_client(
                 db.clone(),
@@ -292,6 +304,8 @@ impl AppState {
             personality,
             downloads,
             movie_downloads,
+            music_downloads,
+            music_releases: Mutex::new(HashMap::new()),
             db,
             settings: std::sync::RwLock::new(Arc::new(settings)),
             runtime,
@@ -347,6 +361,17 @@ impl AppState {
                     http: Some(self.http().client.clone()),
                 };
                 Runtime::new_radarr(self.db().clone(), side, clock, identity).await?
+            }
+            // Lidarr: the same, the commands about music done by its own
+            // downloads and searches.
+            Personality::Lidarr => {
+                let side = unarr_core::music::commands::MusicSide {
+                    downloads: self.music_downloads().clone(),
+                    search: self.music_search(),
+                    indexers: self.indexer_service(),
+                    http: Some(self.http().client.clone()),
+                };
+                Runtime::new_lidarr(self.db().clone(), side, clock, identity).await?
             }
             // Prowlarr: its own commands and tasks, no media.
             Personality::Prowlarr => Runtime::new_prowlarr(self.db().clone(), clock, identity).await?,
@@ -416,6 +441,7 @@ impl AppState {
                         }
                         Ok(Event::QueueUpdated) => match state.personality() {
                             Personality::Radarr => crate::routes::radarr::queue::broadcast_queue(&state),
+                            Personality::Lidarr => crate::routes::lidarr::queue::broadcast_queue(&state),
                             _ => crate::routes::queue::broadcast_queue(&state),
                         },
                         Ok(Event::HealthChanged) => {
@@ -439,7 +465,13 @@ impl AppState {
                         Ok(Event::MovieGrabbed { movie_id }) => {
                             let _ = movie_events.send(HubMovieEvent::Grabbed(movie_id));
                         }
+                        Ok(Event::AlbumsGrabbed { album_ids }) => {
+                            crate::routes::lidarr::queue::broadcast_albums(&state, &album_ids).await
+                        }
                         Ok(Event::Import(e)) => crate::relay::relay_import(&state, &e).await,
+                        Ok(Event::MusicImport(e)) => {
+                            crate::routes::lidarr::import::broadcast_import(&state, &e).await
+                        }
                         Ok(Event::MovieImport(e)) => {
                             let _ = movie_events.send(HubMovieEvent::Import(e));
                         }
@@ -458,6 +490,15 @@ impl AppState {
                         }) => {
                             crate::routes::radarr::movies::broadcast_collection(&state, collection_id, action)
                                 .await
+                        }
+                        // Radarr's movie events are told on their own task:
+                        // the marker goes there after them.
+                        Ok(Event::Flushed(told)) => {
+                            if state.personality() != Personality::Radarr
+                                || movie_events.send(HubMovieEvent::Flushed(told.clone())).is_err()
+                            {
+                                told.notify_one();
+                            }
                         }
                         Err(_) => {}
                     }
@@ -683,6 +724,35 @@ impl AppState {
     pub fn movie_search(&self) -> unarr_core::movies::search::MovieSearchService {
         unarr_core::movies::search::MovieSearchService::new(self.db().clone(), self.indexer_service())
             .with_queue(self.movie_downloads().queue_source())
+    }
+
+    /// Lidarr's searches, on this personality's indexers.
+    pub fn music_search(&self) -> unarr_core::music::search::MusicSearchService {
+        unarr_core::music::search::MusicSearchService::new(self.db().clone(), self.indexer_service())
+            .with_queue(self.music_downloads().queue_source())
+    }
+
+    /// Lidarr's grabs, tracked downloads and queue.
+    pub fn music_downloads(&self) -> &Arc<unarr_core::music::downloads::MusicDownloads> {
+        &self.0.music_downloads
+    }
+
+    /// `ReleaseController`'s cache for Lidarr: a release a search listed,
+    /// kept half an hour for a grab.
+    pub fn cache_music_release(&self, key: String, remote: unarr_core::music::decision::RemoteAlbum) {
+        let now = self.now();
+        let mut cache = self.0.music_releases.lock().recover();
+        cache.retain(|_, (_, at)| now - *at < RELEASE_CACHE_TTL);
+        cache.insert(key, (remote, now));
+    }
+
+    pub fn cached_music_release(&self, key: &str) -> Option<unarr_core::music::decision::RemoteAlbum> {
+        let now = self.now();
+        let cache = self.0.music_releases.lock().recover();
+        cache
+            .get(key)
+            .filter(|(_, at)| now - *at < RELEASE_CACHE_TTL)
+            .map(|(r, _)| r.clone())
     }
 
     /// Radarr's grabs, tracked downloads and queue.

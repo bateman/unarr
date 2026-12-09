@@ -61,10 +61,10 @@ unarrd  ──┬── personality Sonarr    :8989  /api/v3  /signalr
           └── personality Lidarr    :8686  /api/v1  /signalr
                      │
         ┌────────────┴────────────┐
-        │        unarr-core       │  domain: media, quality, custom formats,
-        │                         │  parser, decision engine, indexers and
-        │                         │  their definitions, download clients,
-        │                         │  history, scheduler
+        │        unarr-core       │  domain: series, movies, music, quality,
+        │                         │  custom formats, parser, decision engine,
+        │                         │  indexers and their definitions,
+        │                         │  download clients, history, scheduler
         └────────────┬────────────┘
                      │
              SQLite (WAL), one file per personality
@@ -86,7 +86,12 @@ The personalities:
 | Sonarr      | 8989 | `/api/v3`  | `sonarr.db`         | `unarr-sonarr.db`   | phase 1 |
 | Radarr      | 7878 | `/api/v3`  | `radarr.db`         | `unarr-radarr.db`   | phase 4 |
 | Prowlarr    | 9696 | `/api/v1`  | `prowlarr.db`       | `unarr-prowlarr.db` | phase 5 |
-| Lidarr      | 8686 | `/api/v1`  | `lidarr.db`         | `unarr-lidarr.db`   | phase 6; today a name only, with Sonarr's tables |
+| Lidarr      | 8686 | `/api/v1`  | `lidarr.db`         | `unarr-lidarr.db`   | phase 6 (Lidarr 3, from milestone 6a) |
+
+Lidarr is the music personality: a library three levels deep (artists,
+albums with their releases, tracks and track files), in a `music` family
+of `unarr-core` beside the series and the movies, and `routes/lidarr`
+beside `routes/radarr` (docs/phase-6-lidarr.md).
 
 Prowlarr also answers outside its prefix, keyed by `apikey`: `/{id}/api`
 and `/{id}/download`, the Newznab and Torznab feeds the applications'
@@ -342,6 +347,11 @@ case.
    Expected at phase 2's size or above; the most divergent personality.
    The maintainer runs Lidarr, so the phase has what the others had: his
    installation, anonymised, as the fixture, and a run on his NAS to close.
+   Mapped on 7 December 2026 against Lidarr 3.1.6.5079: the metadata
+   server is `api.lidarr.audio` (or the user's `MetadataSource`), not
+   MusicBrainz; fingerprints are `fpcalc` and AcoustID; music needs no
+   ffprobe. Four milestones, 35 to 45 thousand lines, near Radarr's size.
+   See `docs/phase-6-lidarr.md`.
 
 Not phases, and not decided: doing inside Unarr what Recyclarr (the sync
 of guide profiles and custom formats) and Cleanuparr (cleaning the queue)
@@ -847,7 +857,8 @@ been 20 MB since 20 November 2026 (section 21.11).
 
 ## 10. Naming and distribution
 
-- Project: **Unarr**. The name collides with an unrelated C decompression
+- Project: **Unarr**. It reads as *un arr* ("one arr" in Italian) and
+  *un-arr*. The name collides with an unrelated C decompression
   library packaged as `unarr`/`libunarr` in most distributions, and with an
   unrelated commercial product at unarr.app. Accepted knowingly.
 - Binary: **`unarrd`**, to avoid clashing with the `unarr` executable shipped
@@ -2002,9 +2013,9 @@ been 20 MB since 20 November 2026 (section 21.11).
   rest keep their settings and are skipped. A list saved or added is
   synced at once; the sync of every list waits for the twelve hours the
   original's interval names, the sync of one list does not.
-- **Simkl's user watchlist is fetched for Radarr too** (issue #49, after
-  4d): the maintainer keeps movies there as well. The requests, the
-  sign-in and the renewal of the token are Sonarr's code
+- **Simkl's user watchlist is fetched for Radarr too** (#56, after 4d):
+  the maintainer keeps movies there as well. The requests, the sign-in
+  and the renewal of the token are Sonarr's code
   (`importlists/simkl.rs`), given Radarr's application at Simkl and its
   relay (`simkl::RADARR`); what is Radarr's alone, the parser of movies,
   is in `movies/simkl.rs`. Each movie is mapped as `MapMovieToTmdbMovie`
@@ -3463,3 +3474,183 @@ could not settle it. What changed, and what was decided on the way:
   client asks them to (`socks5h`); an HTTP or SOCKS proxy of an
   indexer's tags with no host fails the request instead of letting it
   go out directly.
+
+## 28. Decisions taken in phase 6a
+
+- **The oracle is the Lidarr the maintainer runs**, 3.1.6.5079
+  (`upstream/lidarr.pin`, migration 81), run by `scripts/lidarr-fixture.sh`,
+  the twin of Radarr's: no Docker, tasks frozen, the mock its only way out
+  for `golden` and, unlike Radarr's, for `shell` too (`SHELL_DIRECT=1`
+  lets it out): the fixture keeps the maintainer's indexers and clients,
+  anonymised. `lidarr.servarr.com`'s answers are hand-made in the shape
+  of the other Servarr services' recorded ones, since no session of 6a may
+  reach the host; `api.lidarr.audio`, its image hosts and AcoustID are
+  refused until 6c records or hand-makes their answers.
+- **The pin makes Lidarr speak as Lidarr** everywhere the identity is
+  read: `system/status`, `X-Application-Version`, and, under section 7's
+  rule as it stands, the user agent towards its metadata server and the
+  Servarr services. Nothing about the user agents was decided: the rule
+  is applied as it is to the fourth pin.
+- **The anonymiser fails closed**, as Prowlarr's (decision 11): an
+  allowlist over the provider settings, the `Config` table and History's
+  data, the refusal kept; the library is public MusicBrainz data and
+  kept, under `/music`. Every text column of migration 81 is reviewed in
+  `LIDARR_TEXT_COLUMNS`. The anonymiser refuses a table with rows that
+  the list does not name, and a text column with values that it does not
+  name, such as a later migration's. The user's own words (tag labels,
+  profile, filter and format names, release profile terms) are replaced,
+  unless they are the original's defaults. A naming format must hold only
+  tokens and separators. History data is scrubbed at any depth.
+  `--keep-artists N` trims the anonymised copy to a
+  few artists with everything that hangs from them, for the tree; the
+  whole copy stays under `.cache`.
+- **Lidarr's tables keep the original's columns.** The music side
+  (`migrations/lidarr/0001_music.sql`) mirrors Lidarr's tables in Unarr's
+  spelling, the embedded documents as the JSON the original wrote, the
+  timestamps with their fraction of a second (history rows of one second
+  sort as the original's). The importer copies each music table with one
+  `INSERT … SELECT` from the attached original, so no table is held in
+  memory, the quarter of a million tracks of the NAS included. It
+  accepts migration 81 alone, the one checked; an older database is
+  refused with what to do.
+- **Resources are built per request** from the rows, as the original's
+  mappers build them; statistics, next and last albums, the wanted lists
+  and the calendar are SQL over indexed columns, nothing cached. A blank
+  start gets the rows the original writes at its first start, recorded
+  from it (`music/lidarr-blank.json`) rather than ported.
+- **No command runtime yet**, as Radarr in 4a and Prowlarr in 5a: `command`
+  and `health` answer empty, `system/task` shows the imported rows,
+  nothing runs in the background, and a write answers 405.
+- **Deliberate differences.** An unknown sort key of a paged list falls
+  back to the list's default, where the original answers a 500 with
+  SQLite's error. A track file's `audioTags`, which the original reads
+  from the file on disk, gives the defaults of a file that cannot be read,
+  with the quality its extension names for the lossless formats: the tag
+  readers are 6c's.
+
+## 29. Decisions taken in phase 6b
+
+- **The music parser is a port, checked by the original's vectors.**
+  `music::parser` follows Lidarr's `Parser.cs` and `QualityParser.cs` on
+  the shared .NET regex layer (`parser::netregex`); the original's
+  `ParserTests` are the vectors (`tests/vectors/lidarr/parser`). Four
+  methods are skipped, the reason in the test: three are `[Ignore]` in
+  the original, and `should_not_parse_random` feeds it random input. The decision
+  specifications pass the seven `DecisionEngineTests` fixtures driven by
+  test cases (`music::decision::specs`, 60 cases).
+- **One engine per personality, the shared parts shared.** Lidarr's
+  specifications, prioritisation and mapping are a module of their own
+  (`music::decision`), beside Sonarr's and Radarr's: the order is the
+  original's (the folder's files, then `RssSync/`, then `Search/`; `Disk`
+  after the rest), the rejections plain strings as Lidarr writes them. The
+  indexer catalogue, the Newznab and Torznab consumer, the download
+  clients and the command queue are the shared ones, with Lidarr's
+  settings (`musicCategory`, the `Music` category of NZBGet, qBittorrent's
+  `lidarr`).
+- **A batch reads the library once.** Every release of an RSS sync is
+  mapped by artist name: the artists and their aliases are read at the
+  first release of a batch and kept for its rest (`StoreMusicLookup`), as
+  the original caches them. A search's albums and a decision's albums are
+  shared (`Arc`), and a tracked download shares its `RemoteAlbum` with the
+  queue items made of it, as #87 did for Sonarr.
+- **What Lidarr writes, as it writes it.** A release's guid is prefixed by
+  its indexer's id (`CleanupReleases`); history rows carry Lidarr's data
+  map (camelCase keys, the protocol's class name); the queue has one item
+  per album, its id the original's hash of client, download and album.
+  A pushed release keeps the source `Rss`, as the original records it.
+- **The acquisition is replayed from a recording of its own.**
+  `golden-acquisition` (52 answers, `make golden-lidarr-acquisition`) is
+  recorded from the real Lidarr against the mock's music indexers and
+  clients, as Radarr's hub list is, so the read goldens of 6a are not
+  recorded again. The replay runs the command runtime against the Rust
+  mock; the clocks of the commands and the clients, and the download ids
+  the clients make up, are not compared.
+- **Left out on purpose.** Lidarr's custom formats are not ported: their
+  score is 0 and the list empty, the specification accepts. A completed
+  download waits for the import (6c) as `ImportPending`. The pending
+  releases are kept and processed, not listed in the queue.
+
+## 30. Decisions taken in phase 6c (first half)
+
+- **Tag readers of Unarr's own** (decision 3, A). `music::tags` reads
+  MP3 (ID3v2.2 to 2.4, ID3v1, APE), FLAC (Vorbis comments, pictures),
+  WMA (ASF), WavPack (APEv2) and M4A (iTunes atoms), ported from the
+  TagLibSharp fork Lidarr ships, quirks included: the combined tag's first
+  value wins, the 2.3 date frames are folded into `TDRC` as `yyyy-dd-MM`,
+  only `Xing` (not `Info`) marks an MPEG file VBR, and a WMA's duration
+  takes the preroll off twice. Any other format reads as a file TagLib
+  refuses: no tags, the quality from the name. The test is the original's
+  reading of the clips (`tests/fixtures/lidarr/tags`, `manualimport`).
+- **`fpcalc` external, AcoustID with Lidarr's key** (decisions 2 and 6,
+  A). Found as ffprobe is (`--fpcalc`, `UNARR_FPCALC`, the `PATH`); the
+  pinned binary is chromaprint's static 1.6.0 (`upstream/fpcalc.pin`).
+  The original's tarball ships a static `fpcalc` of its own, so the
+  oracle fingerprints: both mocks answer AcoustID's gzip lookup from
+  hand-made answers keyed by the clips' fingerprints, read from the
+  mock's log of the original's lookups.
+- **The metadata server read as the original reads it** (decision 4, A):
+  `album/{id}`, the album search and `search/fingerprint`, mapped by
+  `SkyHookProxy`'s rules, keys read in any case as Json.NET reads them.
+  Only a root folder scan that adds artists asks it; a download or a
+  manual import never does.
+- **Identification behind two traits.** `Library` (the database, or a
+  library in memory) and `RemoteAlbums` (the server) answer the
+  candidates; fingerprints and the aggregators are traits too, so the
+  service runs alike in the tests and the import. Munkres keeps the
+  original's step order: ties fall the same way.
+- **The vectors on recorded metadata.** The original's seven cases fetch
+  their artists live and run only by hand. Their answers are recorded once
+  and trimmed to what a case can reach (`scripts/identification-vectors.py`).
+  Three cases no longer give the release they name, for reasons of the
+  data, not of the port (two exact ties, one new release); the test says
+  which release the original's rules pick and why.
+
+## 31. Decisions taken in phase 6c (second half)
+
+- **The import follows the original's classes** (`music::import`):
+  `ImportDecisionMaker` with its album and track specifications in the
+  order of their source files, `ImportApprovedTracks` with the upgrade
+  and the move, `CompletedDownloadService`, `ManualImportService`,
+  `DiskScanService`, `RenameTrackFileService`, and the retag preview of
+  `AudioTagService`. The history and download history rows the original's
+  event handlers write are written with the import; the events that are
+  left (`MusicImportEvent`) feed the hub and the notifications.
+- **Identification off the database thread.** It may wait on AcoustID, so
+  it runs on a blocking worker and reads the library one query at a time
+  (`import::library::DbLibrary`), releases kept for the import as the
+  original's lazy loads keep them.
+- **`ImportFailed` is a state of its own.** Lidarr fails an import that
+  leaves tracks behind, with its messages, where Sonarr and Radarr block
+  it; the shared `TrackedDownloadState` gains Lidarr's `ImportFailed`, and
+  a download whose last download history is `DownloadImportIncomplete`
+  comes back failed, with its messages, after a restart.
+- **Rename with the naming settings, renaming off by default.** The
+  fixture and the maintainer's Lidarr keep the files' own names
+  (`RenameTracks` off): a file goes into the artist's folder under its
+  name, as recorded. The track format is ported (`music::naming`) on the
+  shared token machinery, with Lidarr's tokens and cleaning, and checked
+  by `golden-rename`, recorded on a copy of the fixture with renaming on,
+  and by the original's two naming fixtures. Titles are cut in UTF-8
+  bytes, as the originals' `Truncate` counts them, for Sonarr's episode
+  titles as well.
+- **A move never replaces a file**: a link then an unlink, as .NET's
+  `File.Move` does on Unix, so two moves to one destination cannot
+  overwrite each other; a rename where links are not supported.
+- **A move that fails costs nothing**: the folders are checked and made
+  before an upgrade recycles the old files, a recycle that fails keeps
+  the file's row, and a rename whose row cannot be written puts the file
+  back.
+- **The retag preview reads, never writes** (decision 5): the file's tags
+  against those the library gives, diffed as `AudioTag.Diff` does. No
+  cover is embedded, as none is on disk for the original either.
+- **Notifications in Lidarr's words**: Discord and the webhook on grab,
+  import (upgrades included), import failure and rename; Plex on import
+  and rename, by the artist's folder in the music sections. The
+  transports, the status and the back-off are the series side's.
+- **Disk scans drop the rows of files gone without history**, as
+  recorded: the original unlinks their tracks before its history handler
+  reads them.
+- **Not done here, for 6d**: `config/naming/examples` and the
+  reprocessing `POST /manualimport`; possibly also extras (lyrics, other
+  files), root folder watching, `DownloadedAlbumsScan` and the metadata
+  server in scans that add artists (`AddNewArtists`).

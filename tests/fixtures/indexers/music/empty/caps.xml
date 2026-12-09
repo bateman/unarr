@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<caps>
+  <server version="1.0" title="Fixture Newznab (music, empty)" strapline="Unarr test indexer" email="fixture@fixture.invalid" url="http://127.0.0.1:18989/music/empty/" image="http://127.0.0.1:18989/music/empty/logo.png"/>
+  <limits max="100" default="100"/>
+  <retention days="4000"/>
+  <registration available="no" open="no"/>
+  <searching>
+    <search available="yes" supportedParams="q"/>
+    <tv-search available="no" supportedParams="q"/>
+    <movie-search available="no" supportedParams="q"/>
+    <music-search available="yes" supportedParams="q,artist,album"/>
+    <audio-search available="yes" supportedParams="q,artist,album"/>
+    <book-search available="no" supportedParams="q"/>
+  </searching>
+  <categories>
+    <category id="3000" name="Audio">
+      <subcat id="3010" name="MP3"/>
+      <subcat id="3030" name="Audiobook"/>
+      <subcat id="3040" name="Lossless"/>
+    </category>
+  </categories>
+</caps>

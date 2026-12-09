@@ -78,6 +78,8 @@ impl IndexerClient {
     fn recent_requests(&self, generator: &RequestGenerator<'_>) -> RequestChain {
         if self.movies() {
             crate::movies::request::recent_requests(generator)
+        } else if self.personality == Personality::Lidarr {
+            crate::music::request::recent_requests(generator)
         } else {
             generator.recent_requests()
         }
@@ -362,7 +364,7 @@ impl IndexerClient {
             }
         }
         Ok(RecentFetch {
-            releases: cleanup(definition, releases),
+            releases: cleanup(self.personality, definition, releases),
             fully_updated,
         })
     }
@@ -407,6 +409,28 @@ impl IndexerClient {
             .releases)
     }
 
+    /// `Fetch(AlbumSearchCriteria)` and `Fetch(ArtistSearchCriteria)`:
+    /// Lidarr's searches.
+    pub async fn search_music(
+        &self,
+        definition: &IndexerDefinition,
+        criteria: &crate::music::request::MusicSearchCriteria,
+    ) -> Result<Vec<ReleaseInfo>, IndexerError> {
+        let caps = self.capabilities(&definition.settings).await?;
+        let generator = self.generator(&definition.settings, &caps);
+        let chain = crate::music::request::search_requests(&generator, criteria);
+        Ok(self
+            .fetch_chain(
+                definition,
+                &chain,
+                caps.page_size_for(self.personality),
+                None,
+                false,
+            )
+            .await?
+            .releases)
+    }
+
     /// `Fetch(criteria)`: a search.
     pub async fn search(
         &self,
@@ -430,14 +454,21 @@ impl IndexerClient {
 }
 
 /// `IndexerBase.CleanupReleases`: distinct by GUID, indexer details filled
-/// in, the indexer's multi languages applied to `MULTi` releases.
-fn cleanup(definition: &IndexerDefinition, releases: Vec<ReleaseInfo>) -> Vec<ReleaseInfo> {
+/// in, the indexer's multi languages applied to `MULTi` releases. Lidarr's
+/// has no languages and prefixes each GUID with the indexer's id.
+fn cleanup(
+    personality: Personality,
+    definition: &IndexerDefinition,
+    releases: Vec<ReleaseInfo>,
+) -> Vec<ReleaseInfo> {
     let mut seen = std::collections::HashSet::new();
     releases
         .into_iter()
         .filter(|r| seen.insert(r.guid.clone()))
         .map(|mut r| {
-            if r.languages.is_empty()
+            if personality == Personality::Lidarr {
+                r.guid = format!("{}_{}", definition.id, r.guid);
+            } else if r.languages.is_empty()
                 && !definition.settings.multi_languages.is_empty()
                 && crate::parser::language::has_multiple_languages(&r.title)
             {

@@ -4,12 +4,12 @@ NAME  ?= unarr
 IMAGE ?= ghcr.io/bateman/unarr
 TAG   ?= dev
 
-.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr prowlarr ui ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
+.PHONY: help build run run-both test panic-test fmt lint check deny release-notes clean docker check-name golden golden-radarr golden-lidarr golden-lidarr-acquisition golden-lidarr-import golden-lidarr-rename golden-prowlarr golden-prowlarr-engine golden-prowlarr-natives golden-prowlarr-sync golden-prowlarr-writes sonarr radarr lidarr prowlarr ui ui-sonarr ui-radarr ui-lidarr ui-prowlarr prowlarr-definitions ui-present bazarr bazarr-radarr prowlarr-sync prowlarr-sync-radarr recyclarr recyclarr-radarr http-audit anonymize scale-fixture compare-originals compare-prowlarr memory-peak route-percentiles test-scripts upstream-sonarr upstream-radarr upstream-prowlarr bump-sonarr bump-radarr bump-prowlarr ui-smoke \
 	upstream-plan-sonarr upstream-plan-radarr upstream-plan-prowlarr upstream-announce-sonarr upstream-announce-radarr upstream-announce-prowlarr \
 	upstream-assemble-sonarr upstream-assemble-radarr upstream-assemble-prowlarr upstream-pr-sonarr upstream-pr-radarr upstream-pr-prowlarr \
 	upstream-apply-sonarr upstream-apply-radarr upstream-apply-prowlarr upstream-prowlarr-definitions upstream-prowlarr-definitions-issue \
 	upstream-plan-prowlarr-definitions bump-prowlarr-definitions upstream-assemble-prowlarr-definitions \
-	upstream-apply-prowlarr-definitions upstream-pr-prowlarr-definitions metadata-check metadata-check-issue
+	upstream-apply-prowlarr-definitions upstream-pr-prowlarr-definitions metadata-check metadata-check-issue music-clips
 UNARR_URL ?= http://127.0.0.1:8989
 RADARR_URL ?= http://127.0.0.1:7878
 PROWLARR_URL ?= http://127.0.0.1:9696
@@ -22,8 +22,9 @@ AUDIT_APP ?= radarr
 AUDIT_URL = $(if $(filter sonarr,$(AUDIT_APP)),$(UNARR_URL),$(if $(filter prowlarr,$(AUDIT_APP)),$(PROWLARR_URL),$(RADARR_URL)))
 AUDIT_REQUESTS = $(or $(REQUESTS),tests/fixtures/$(AUDIT_APP)/golden/requests.txt)
 # ui-smoke: the personalities to open, and where its Python packages live.
-SMOKE_APP ?= sonarr,radarr,prowlarr
+SMOKE_APP ?= sonarr,radarr,prowlarr,lidarr
 UI_SMOKE_VENV ?= $(or $(UNARR_CACHE),.cache)/ui-smoke-venv
+MUSIC_CLIPS_VENV ?= $(or $(UNARR_CACHE),.cache)/music-clips-venv
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-14s %s\n", $$1, $$2}'
@@ -34,10 +35,10 @@ build: ## Build unarrd in release mode
 run: ## Run unarrd from source on the Sonarr fixture (RUST_LOG=debug for verbose output)
 	cargo run --bin unarrd -- --data .cache/unarr --import-from tests/fixtures/sonarr --bind 127.0.0.1
 
-run-both: ## Run unarrd from source on the fixtures, Sonarr on 8989, Radarr on 7878 and Prowlarr on 9696
-	@for app in sonarr radarr prowlarr; do mkdir -p .cache/unarr-both/$$app; \
+run-both: ## Run unarrd from source on the fixtures, Sonarr on 8989, Radarr on 7878, Prowlarr on 9696 and Lidarr on 8686
+	@for app in sonarr radarr prowlarr lidarr; do mkdir -p .cache/unarr-both/$$app; \
 		test -f .cache/unarr-both/$$app/config.xml || cp tests/fixtures/$$app/config.xml tests/fixtures/$$app/$$app.db .cache/unarr-both/$$app/; done
-	cargo run --bin unarrd -- --data .cache/unarr-both --personalities sonarr,radarr,prowlarr --bind 127.0.0.1
+	cargo run --bin unarrd -- --data .cache/unarr-both --personalities sonarr,radarr,prowlarr,lidarr --bind 127.0.0.1
 
 test: ui-present ## Run all tests (needs the web UI: make ui)
 	cargo test --workspace
@@ -46,7 +47,7 @@ panic-test: ui-present ## What a panic costs, on a release build with the test-o
 	cargo test --release --target-dir target/panic-switch -p unarrd --features panic-switch --test panic
 
 ui-present:
-	@for app in sonarr radarr prowlarr; do test -f crates/unarr-api/ui/$$app/index.html || { echo "the $$app web UI is not embedded yet: run 'make ui' first (the login page tests need it)"; exit 1; }; done
+	@for app in sonarr radarr prowlarr lidarr; do test -f crates/unarr-api/ui/$$app/index.html || { echo "the $$app web UI is not embedded yet: run 'make ui' first (the login page tests need it)"; exit 1; }; done
 	@test -f crates/unarr-core/definitions/prowlarr/COMMIT || { echo "Prowlarr's indexer definitions are not there yet: run 'make ui' first (the Prowlarr tests read them)"; exit 1; }
 
 fmt: ## Format the code
@@ -61,12 +62,20 @@ check: ## fmt check + lint + test + the scripts' tests, what CI runs
 	$(MAKE) test
 	$(MAKE) test-scripts
 
-ui-smoke: ui-present $(UI_SMOKE_VENV)/.installed ## Open every page of the embedded UIs in a headless browser over unarrd on a copy of the fixtures; fails on console errors, 4xx/5xx, pages left loading (SMOKE_APP=sonarr|radarr|prowlarr, UI_SMOKE_CHANNEL=chrome; report in .cache/ui-smoke)
+ui-smoke: ui-present $(UI_SMOKE_VENV)/.installed ## Open every page of the embedded UIs in a headless browser over unarrd on a copy of the fixtures; fails on console errors, 4xx/5xx, pages left loading (SMOKE_APP=sonarr|radarr|prowlarr|lidarr, UI_SMOKE_CHANNEL=chrome; report in .cache/ui-smoke)
 	@$(UI_SMOKE_VENV)/bin/python -I scripts/ui-smoke.py --app $(SMOKE_APP)
 
 $(UI_SMOKE_VENV)/.installed: scripts/ui-smoke-requirements.txt
 	python3 -m venv $(UI_SMOKE_VENV)
 	$(UI_SMOKE_VENV)/bin/pip install -q -r $<
+	@touch $@
+
+music-clips: $(MUSIC_CLIPS_VENV)/.installed ## Regenerate Lidarr's audio clips in tests/fixtures/music (ffmpeg, mutagen); re-record tests/fixtures/lidarr/tags after
+	@$(MUSIC_CLIPS_VENV)/bin/python -I scripts/music-clips.py
+
+$(MUSIC_CLIPS_VENV)/.installed: scripts/music-clips-requirements.txt
+	python3 -m venv $(MUSIC_CLIPS_VENV)
+	$(MUSIC_CLIPS_VENV)/bin/pip install -q -r $<
 	@touch $@
 
 # The metadata servers' check (issue #9, section 7; .github/workflows/metadata-servers.yml):
@@ -107,6 +116,24 @@ golden-radarr: ## Re-record tests/fixtures/radarr/golden from the real Radarr on
 radarr: ## Run the real Radarr on a copy of the fixture, for manual comparison
 	@scripts/radarr-fixture.sh shell
 
+golden-lidarr: ## Re-record tests/fixtures/lidarr/golden from the real Lidarr on the fixture
+	@scripts/lidarr-fixture.sh golden
+
+golden-lidarr-acquisition: ## Re-record tests/fixtures/lidarr/golden-acquisition (searches, grabs, queue) from the real Lidarr on the fixture
+	@GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-acquisition/requests.txt \
+		GOLDEN_OUT=tests/fixtures/lidarr/golden-acquisition scripts/lidarr-fixture.sh golden
+
+golden-lidarr-import: ## Re-record tests/fixtures/lidarr/golden-import (import, manual import, previews, disk scan, notifications) from the real Lidarr on the fixture
+	@GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-import/requests.txt \
+		GOLDEN_OUT=tests/fixtures/lidarr/golden-import scripts/lidarr-fixture.sh golden
+
+golden-lidarr-rename: ## Re-record tests/fixtures/lidarr/golden-rename (rename previews and RenameFiles, renaming on) from the real Lidarr on the fixture
+	@GOLDEN_SETUP=tests/fixtures/lidarr/golden-rename/setup.sh GOLDEN_REQUESTS=tests/fixtures/lidarr/golden-rename/requests.txt \
+		GOLDEN_OUT=tests/fixtures/lidarr/golden-rename scripts/lidarr-fixture.sh golden
+
+lidarr: ## Run the real Lidarr on a copy of the fixture, for manual comparison (LIDARR_PORT moves it off 8686)
+	@scripts/lidarr-fixture.sh shell
+
 golden-prowlarr: ## Re-record tests/fixtures/prowlarr/golden from the real Prowlarr on the fixture
 	@scripts/prowlarr-fixture.sh golden
 
@@ -131,7 +158,7 @@ golden-prowlarr-writes: ## Re-record tests/fixtures/prowlarr/writes/golden: the 
 prowlarr: ## Run the real Prowlarr on a copy of the fixture, for manual comparison; the mock is its only way out (SHELL_DIRECT=1 lets it out, with a warning)
 	@scripts/prowlarr-fixture.sh shell
 
-ui: ui-sonarr ui-radarr ui-prowlarr prowlarr-definitions ## Fetch the official web UIs into crates/unarr-api/ui for embedding, and Prowlarr's pinned indexer definitions
+ui: ui-sonarr ui-radarr ui-prowlarr ui-lidarr prowlarr-definitions ## Fetch the official web UIs into crates/unarr-api/ui for embedding, and Prowlarr's pinned indexer definitions
 
 ui-sonarr: ## Fetch the official Sonarr web UI into crates/unarr-api/ui/sonarr
 	@scripts/sonarr-fixture.sh ui
@@ -139,15 +166,19 @@ ui-sonarr: ## Fetch the official Sonarr web UI into crates/unarr-api/ui/sonarr
 ui-radarr: ## Fetch the official Radarr web UI into crates/unarr-api/ui/radarr
 	@scripts/radarr-fixture.sh ui
 
+ui-lidarr: ## Fetch the official Lidarr web UI into crates/unarr-api/ui/lidarr
+	@scripts/lidarr-fixture.sh ui
+
 ui-prowlarr: ## Fetch the official Prowlarr web UI into crates/unarr-api/ui/prowlarr
 	@scripts/prowlarr-fixture.sh ui
 
 prowlarr-definitions: ## Copy Prowlarr's indexer definitions pinned in upstream/prowlarr-definitions.pin into crates/unarr-core/definitions/prowlarr
 	@scripts/prowlarr-fixture.sh definitions
 
-scale-fixture: ## Grow the fixtures to 950 series and 2,123 movies with 50,000 history rows each in .cache/scaled, for measurements
+scale-fixture: ## Grow the fixtures to 950 series, 2,123 movies and twenty times Lidarr's artists, with 50,000 history rows each, in .cache/scaled, for measurements
 	@python3 -I scripts/scale-fixture.py --out .cache/scaled/sonarr
 	@python3 -I scripts/scale-fixture.py --app radarr --out .cache/scaled/radarr
+	@python3 -I scripts/scale-fixture.py --app lidarr --out .cache/scaled/lidarr
 
 compare-originals: ## Measure RAM, CPU and latency of the original Sonarr and Radarr beside Unarr (LIBRARY=real|scaled, REPEAT=n; about an hour a run; needs make ui, and make scale-fixture for scaled)
 	@python3 -I scripts/compare-originals.py --library $(or $(LIBRARY),real) --repeat $(or $(REPEAT),1)
@@ -155,7 +186,7 @@ compare-originals: ## Measure RAM, CPU and latency of the original Sonarr and Ra
 compare-prowlarr: ## Measure the original Prowlarr, Sonarr and Radarr beside Unarr's three: idle, a sync, a search fanned out to every indexer (needs make ui and a release build of unarrd)
 	@python3 -I scripts/compare-prowlarr.py
 
-memory-peak: ## Peak RSS of an RSS sync of ~1,100 releases and of an interactive search of ~1,500 through Prowlarr, split Prowlarr / Sonarr or Radarr, and what the allocator keeps (mocks only; needs make ui; musl build with jemalloc, as the image; REPEAT=n; report in .cache/memory-peak)
+memory-peak: ## Peak RSS of an RSS sync of ~1,100 releases and of interactive searches of a Radarr movie and a Sonarr episode through Prowlarr, split Prowlarr / Sonarr or Radarr, and what the allocator keeps (mocks only; needs make ui; musl build with jemalloc, as the image; REPEAT=n; report in .cache/memory-peak)
 	cargo build --release --target x86_64-unknown-linux-musl --bin unarrd
 	@python3 -I scripts/memory-peak.py --repeat $(or $(REPEAT),3)
 
@@ -295,8 +326,8 @@ http-audit: ## Compare status and headers of the original and of unarrd, both ru
 	@test -n "$(ORIGINAL_URL)" || { echo "usage: make http-audit ORIGINAL_URL=http://127.0.0.1:7880 [AUDIT_APP=sonarr|prowlarr] [RADARR_URL=...|UNARR_URL=...|PROWLARR_URL=...] [REQUESTS=...]"; exit 2; }
 	@python3 -I scripts/http-audit.py --app $(AUDIT_APP) --original $(ORIGINAL_URL) --unarr $(AUDIT_URL) --requests $(AUDIT_REQUESTS)
 
-anonymize: ## Anonymised copy of a Sonarr, Radarr or Prowlarr backup zip or config dir (FROM=..., APP=sonarr, OUT=.cache/anonymized)
-	@test -n "$(FROM)" || { echo "usage: make anonymize FROM=backup.zip [APP=radarr|prowlarr] [OUT=dir]"; exit 2; }
+anonymize: ## Anonymised copy of a Sonarr, Radarr, Prowlarr or Lidarr backup zip or config dir (FROM=..., APP=sonarr, OUT=.cache/anonymized)
+	@test -n "$(FROM)" || { echo "usage: make anonymize FROM=backup.zip [APP=radarr|prowlarr|lidarr] [OUT=dir]"; exit 2; }
 	@python3 scripts/arr-anonymize.py --app $(APP) --from "$(FROM)" --out "$(OUT)"
 
 check-name: ## Check a project name on crates.io, PyPI, npm, Docker Hub, brew, AUR, Repology, domains, GitHub (NAME=foo)

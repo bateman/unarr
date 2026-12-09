@@ -1,0 +1,43 @@
+# Milestone 6c, second half: Lidarr's rename, recorded from the real
+# Lidarr on a copy of the fixture with renaming on (setup.sh,
+# `make golden-lidarr-rename`) and replayed by tests/contract_lidarr.rs on
+# the same change. The previews of the nine artists (311 files, among them
+# the two-disc release 3420 and titles beyond ASCII), then the files of
+# Porno for Pyros put on disk and renamed, with the history, the hub and
+# what Discord, the webhook and Plex received.
+
+notification-create-discord POST /api/v1/notification bodies/notification-create-discord.json
+notification-create-webhook POST /api/v1/notification bodies/notification-create-webhook.json
+notification-create-plex POST /api/v1/notification bodies/notification-create-plex.json
+mock - POST /mock/notifications/clear
+
+# The previews.
+rename-preview-16 GET /api/v1/rename?artistId=16
+rename-preview-27 GET /api/v1/rename?artistId=27
+rename-preview-39 GET /api/v1/rename?artistId=39
+rename-preview-51 GET /api/v1/rename?artistId=51
+rename-preview-56 GET /api/v1/rename?artistId=56
+rename-preview-65 GET /api/v1/rename?artistId=65
+rename-preview-82 GET /api/v1/rename?artistId=82
+rename-preview-92 GET /api/v1/rename?artistId=92
+rename-preview-96 GET /api/v1/rename?artistId=96
+rename-preview-album-271 GET /api/v1/rename?artistId=82&albumId=271
+
+# The files of Porno for Pyros on disk, then renamed.
+mock - POST /mock/fs/write?path=/music/Porno%20for%20Pyros/Good%20God%27s%20Urge%20%281996%29/Porno%20for%20Pyros%20-%20Good%20God%27s%20Urge%20-%2003%20-%20Tahitian%20Moon.m4a&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2001%20-%20The%20Fallen%20%28Ruined%20by%20Justice%29.mp3
+mock - POST /mock/fs/write?path=/music/Porno%20for%20Pyros/Good%20God%27s%20Urge%20%281996%29/Porno%20for%20Pyros%20-%20Good%20God%27s%20Urge%20-%2001%20-%20Porpoise%20Head.m4a&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2001%20-%20The%20Fallen%20%28Ruined%20by%20Justice%29.mp3
+mock - POST /mock/fs/write?path=/music/Porno%20for%20Pyros/Good%20God%27s%20Urge%20%281996%29/Porno%20for%20Pyros%20-%20Good%20God%27s%20Urge%20-%2002%20-%20100%20Ways.m4a&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2001%20-%20The%20Fallen%20%28Ruined%20by%20Justice%29.mp3
+mock - POST /mock/fs/write?path=/music/Porno%20for%20Pyros/Good%20God%27s%20Urge%20%281996%29/Porno%20for%20Pyros%20-%20Good%20God%27s%20Urge%20-%2004%20-%20Kimberly%20Austin.m4a&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2001%20-%20The%20Fallen%20%28Ruined%20by%20Justice%29.mp3
+mock - POST /mock/fs/write?path=/music/Porno%20for%20Pyros/Good%20God%27s%20Urge%20%281996%29/Porno%20for%20Pyros%20-%20Good%20God%27s%20Urge%20-%2005%20-%20Thick%20of%20It%20All.m4a&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2001%20-%20The%20Fallen%20%28Ruined%20by%20Justice%29.mp3
+mock - POST /mock/fs/write?path=/music/Porno%20for%20Pyros/Good%20God%27s%20Urge%20%281996%29/Porno%20for%20Pyros%20-%20Good%20God%27s%20Urge%20-%2006%20-%20Good%20God%27s-%2B%2BUrge%21.m4a&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2001%20-%20The%20Fallen%20%28Ruined%20by%20Justice%29.mp3
+mock - POST /mock/fs/write?path=/music/Porno%20for%20Pyros/Good%20God%27s%20Urge%20%281996%29/Porno%20for%20Pyros%20-%20Good%20God%27s%20Urge%20-%2007%20-%20Wishing%20Well.m4a&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2001%20-%20The%20Fallen%20%28Ruined%20by%20Justice%29.mp3
+mock - POST /mock/fs/write?path=/music/Porno%20for%20Pyros/Good%20God%27s%20Urge%20%281996%29/Porno%20for%20Pyros%20-%20Good%20God%27s%20Urge%20-%2008%20-%20dogs%20rule%20the%20night.m4a&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2001%20-%20The%20Fallen%20%28Ruined%20by%20Justice%29.mp3
+mock - POST /mock/fs/write?path=/music/Porno%20for%20Pyros/Good%20God%27s%20Urge%20%281996%29/Porno%20for%20Pyros%20-%20Good%20God%27s%20Urge%20-%2009%20-%20Freeway.m4a&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2001%20-%20The%20Fallen%20%28Ruined%20by%20Justice%29.mp3
+mock - POST /mock/fs/write?path=/music/Porno%20for%20Pyros/Good%20God%27s%20Urge%20%281996%29/Porno%20for%20Pyros%20-%20Good%20God%27s%20Urge%20-%2010%20-%20Bali%20Eyes.m4a&music=tagged/Franz%20Ferdinand%20-%20Remixes%20-%2001%20-%20The%20Fallen%20%28Ruined%20by%20Justice%29.mp3
+command-rename-files POST /api/v1/command bodies/command-rename-files.json
+sleep 10
+command-rename-files-get GET /api/v1/command/{id:command-rename-files}
+rename-trackfiles-56 GET /api/v1/trackfile?artistId=56
+rename-preview-56-after GET /api/v1/rename?artistId=56
+rename-history GET /api/v1/history?page=1&pageSize=12&sortKey=date&sortDirection=descending&includeArtist=false&includeAlbum=false
+mock rename-notifications GET /mock/notifications

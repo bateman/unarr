@@ -1,0 +1,280 @@
+{
+  "body": [
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/12. Nothing But Thieves - A Different Kind of Happiness.flac",
+      "newPath": "/music/Nothing But Thieves/Stray Dogs (2026)/Nothing But Thieves - Stray Dogs - 12 - A Different Kind of Happiness.flac",
+      "trackFileId": 34330,
+      "trackNumbers": [
+        12
+      ]
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/11. Nothing But Thieves - American Confidence.flac",
+      "newPath": "/music/Nothing But Thieves/Stray Dogs (2026)/Nothing But Thieves - Stray Dogs - 11 - American Confidence.flac",
+      "trackFileId": 34329,
+      "trackNumbers": [
+        11
+      ]
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/10. Nothing But Thieves - I Needed You Then, I Need You Now.flac",
+      "newPath": "/music/Nothing But Thieves/Stray Dogs (2026)/Nothing But Thieves - Stray Dogs - 10 - I Needed You Then, I Need You Now.flac",
+      "trackFileId": 34328,
+      "trackNumbers": [
+        10
+      ]
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/09. Nothing But Thieves - AI.Jesus.flac",
+      "newPath": "/music/Nothing But Thieves/Stray Dogs (2026)/Nothing But Thieves - Stray Dogs - 09 - AI.Jesus.flac",
+      "trackFileId": 34327,
+      "trackNumbers": [
+        9
+      ]
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/08. Nothing But Thieves - Baby Kool (Evelyn).flac",
+      "newPath": "/music/Nothing But Thieves/Stray Dogs (2026)/Nothing But Thieves - Stray Dogs - 08 - Baby Kool (Evelyn).flac",
+      "trackFileId": 34326,
+      "trackNumbers": [
+        8
+      ]
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/07. Nothing But Thieves - (Archive 76).flac",
+      "newPath": "/music/Nothing But Thieves/Stray Dogs (2026)/Nothing But Thieves - Stray Dogs - 07 - (Archive 76).flac",
+      "trackFileId": 34325,
+      "trackNumbers": [
+        7
+      ]
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/06. Nothing But Thieves - If You Don't Have Someone to Love.flac",
+      "newPath": "/music/Nothing But Thieves/Stray Dogs (2026)/Nothing But Thieves - Stray Dogs - 06 - If You Don’t Have Someone to Love.flac",
+      "trackFileId": 34324,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/05. Nothing But Thieves - #5.flac",
+      "newPath": "/music/Nothing But Thieves/Stray Dogs (2026)/Nothing But Thieves - Stray Dogs - 05 - #5.flac",
+      "trackFileId": 34323,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/04. Nothing But Thieves - Death in The Backseat.flac",
+      "newPath": "/music/Nothing But Thieves/Stray Dogs (2026)/Nothing But Thieves - Stray Dogs - 04 - Death in the Backseat.flac",
+      "trackFileId": 34322,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/03. Nothing But Thieves - Evolution.flac",
+      "newPath": "/music/Nothing But Thieves/Stray Dogs (2026)/Nothing But Thieves - Stray Dogs - 03 - Evolution.flac",
+      "trackFileId": 34321,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/02. Nothing But Thieves - Testosterone.flac",
+      "newPath": "/music/Nothing But Thieves/Stray Dogs (2026)/Nothing But Thieves - Stray Dogs - 02 - Testosterone.flac",
+      "trackFileId": 34320,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/01. Nothing But Thieves - Stray Dogs.flac",
+      "newPath": "/music/Nothing But Thieves/Stray Dogs (2026)/Nothing But Thieves - Stray Dogs - 01 - Stray Dogs.flac",
+      "trackFileId": 34319,
+      "trackNumbers": [
+        1
+      ]
+    },
+    {
+      "albumId": 158,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/Broken Machine (1)/Nothing But Thieves - Broken Machine - 15 - Particles (piano version).flac",
+      "newPath": "/music/Nothing But Thieves/Broken Machine (2017)/Nothing But Thieves - Broken Machine - 15 - Particles (piano version).flac",
+      "trackFileId": 3902,
+      "trackNumbers": [
+        15
+      ]
+    },
+    {
+      "albumId": 158,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/Broken Machine (1)/Nothing But Thieves - Broken Machine - 14 - Sorry (acoustic).flac",
+      "newPath": "/music/Nothing But Thieves/Broken Machine (2017)/Nothing But Thieves - Broken Machine - 14 - Sorry (acoustic).flac",
+      "trackFileId": 3809,
+      "trackNumbers": [
+        14
+      ]
+    },
+    {
+      "albumId": 158,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/Broken Machine (1)/Nothing But Thieves - Broken Machine - 13 - Number 13.flac",
+      "newPath": "/music/Nothing But Thieves/Broken Machine (2017)/Nothing But Thieves - Broken Machine - 13 - Number 13.flac",
+      "trackFileId": 3684,
+      "trackNumbers": [
+        13
+      ]
+    },
+    {
+      "albumId": 158,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/Broken Machine (1)/Nothing But Thieves - Broken Machine - 12 - Reset Me.flac",
+      "newPath": "/music/Nothing But Thieves/Broken Machine (2017)/Nothing But Thieves - Broken Machine - 12 - Reset Me.flac",
+      "trackFileId": 3492,
+      "trackNumbers": [
+        12
+      ]
+    },
+    {
+      "albumId": 158,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/Broken Machine (1)/Nothing But Thieves - Broken Machine - 11 - Afterlife.flac",
+      "newPath": "/music/Nothing But Thieves/Broken Machine (2017)/Nothing But Thieves - Broken Machine - 11 - Afterlife.flac",
+      "trackFileId": 3259,
+      "trackNumbers": [
+        11
+      ]
+    },
+    {
+      "albumId": 158,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/Broken Machine (1)/Nothing But Thieves - Broken Machine - 10 - Hell, Yeah.flac",
+      "newPath": "/music/Nothing But Thieves/Broken Machine (2017)/Nothing But Thieves - Broken Machine - 10 - Hell, Yeah.flac",
+      "trackFileId": 2997,
+      "trackNumbers": [
+        10
+      ]
+    },
+    {
+      "albumId": 158,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/Broken Machine (1)/Nothing But Thieves - Broken Machine - 09 - Get Better.flac",
+      "newPath": "/music/Nothing But Thieves/Broken Machine (2017)/Nothing But Thieves - Broken Machine - 09 - Get Better.flac",
+      "trackFileId": 2690,
+      "trackNumbers": [
+        9
+      ]
+    },
+    {
+      "albumId": 158,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/Broken Machine (1)/Nothing But Thieves - Broken Machine - 08 - Particles.flac",
+      "newPath": "/music/Nothing But Thieves/Broken Machine (2017)/Nothing But Thieves - Broken Machine - 08 - Particles.flac",
+      "trackFileId": 2384,
+      "trackNumbers": [
+        8
+      ]
+    },
+    {
+      "albumId": 158,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/Broken Machine (1)/Nothing But Thieves - Broken Machine - 07 - I’m Not Made by Design.flac",
+      "newPath": "/music/Nothing But Thieves/Broken Machine (2017)/Nothing But Thieves - Broken Machine - 07 - I’m Not Made by Design.flac",
+      "trackFileId": 2073,
+      "trackNumbers": [
+        7
+      ]
+    },
+    {
+      "albumId": 158,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/Broken Machine (1)/Nothing But Thieves - Broken Machine - 06 - Soda.flac",
+      "newPath": "/music/Nothing But Thieves/Broken Machine (2017)/Nothing But Thieves - Broken Machine - 06 - Soda.flac",
+      "trackFileId": 1747,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 158,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/Broken Machine (1)/Nothing But Thieves - Broken Machine - 05 - Live Like Animals.flac",
+      "newPath": "/music/Nothing But Thieves/Broken Machine (2017)/Nothing But Thieves - Broken Machine - 05 - Live Like Animals.flac",
+      "trackFileId": 1406,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 158,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/Broken Machine (1)/Nothing But Thieves - Broken Machine - 04 - Broken Machine.flac",
+      "newPath": "/music/Nothing But Thieves/Broken Machine (2017)/Nothing But Thieves - Broken Machine - 04 - Broken Machine.flac",
+      "trackFileId": 1070,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 158,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/Broken Machine (1)/Nothing But Thieves - Broken Machine - 03 - Sorry.flac",
+      "newPath": "/music/Nothing But Thieves/Broken Machine (2017)/Nothing But Thieves - Broken Machine - 03 - Sorry.flac",
+      "trackFileId": 738,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 158,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/Broken Machine (1)/Nothing But Thieves - Broken Machine - 02 - Amsterdam.flac",
+      "newPath": "/music/Nothing But Thieves/Broken Machine (2017)/Nothing But Thieves - Broken Machine - 02 - Amsterdam.flac",
+      "trackFileId": 385,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 158,
+      "artistId": 51,
+      "existingPath": "/music/Nothing But Thieves/Broken Machine (1)/Nothing But Thieves - Broken Machine - 01 - I Was Just a Kid.flac",
+      "newPath": "/music/Nothing But Thieves/Broken Machine (2017)/Nothing But Thieves - Broken Machine - 01 - I Was Just a Kid.flac",
+      "trackFileId": 42,
+      "trackNumbers": [
+        1
+      ]
+    }
+  ],
+  "recordedAt": "2026-12-09T04:02:46Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/rename?artistId=51"
+  },
+  "status": 200
+}

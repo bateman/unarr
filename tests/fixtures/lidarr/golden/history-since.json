@@ -1,0 +1,3954 @@
+{
+  "body": [
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "reason": "Manual",
+        "releaseGroup": null,
+        "size": "35052330"
+      },
+      "date": "2026-04-07T17:46:54Z",
+      "eventType": "trackFileDeleted",
+      "id": 34,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 11 - Bullet (live).flac",
+      "trackId": 16712
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "reason": "Manual",
+        "releaseGroup": null,
+        "size": "43406980"
+      },
+      "date": "2026-04-07T17:46:57Z",
+      "eventType": "trackFileDeleted",
+      "id": 35,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 12 - No You Girls (live).flac",
+      "trackId": 16713
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "reason": "Manual",
+        "releaseGroup": null,
+        "size": "37638576"
+      },
+      "date": "2026-04-07T17:46:59Z",
+      "eventType": "trackFileDeleted",
+      "id": 36,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 13 - Evil Eye (live).flac",
+      "trackId": 16714
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "reason": "Manual",
+        "releaseGroup": null,
+        "size": "40802465"
+      },
+      "date": "2026-04-07T17:47:01Z",
+      "eventType": "trackFileDeleted",
+      "id": 37,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 14 - Fresh Strawberries (live).flac",
+      "trackId": 16715
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "reason": "Manual",
+        "releaseGroup": null,
+        "size": "39639199"
+      },
+      "date": "2026-04-07T17:47:03Z",
+      "eventType": "trackFileDeleted",
+      "id": 38,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 15 - Right Action (live).flac",
+      "trackId": 16716
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "reason": "Manual",
+        "releaseGroup": null,
+        "size": "42968148"
+      },
+      "date": "2026-04-07T17:47:06Z",
+      "eventType": "trackFileDeleted",
+      "id": 39,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 16 - Goodbye Lovers and Friends (live).flac",
+      "trackId": 16717
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "reason": "Manual",
+        "releaseGroup": null,
+        "size": "75366560"
+      },
+      "date": "2026-04-07T17:47:08Z",
+      "eventType": "trackFileDeleted",
+      "id": 40,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 17 - Can’t Stop Feeling (live).flac",
+      "trackId": 16718
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "reason": "Manual",
+        "releaseGroup": null,
+        "size": "50911487"
+      },
+      "date": "2026-04-07T17:47:10Z",
+      "eventType": "trackFileDeleted",
+      "id": 41,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 18 - Treason! Animals. (live).flac",
+      "trackId": 16719
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "reason": "Manual",
+        "releaseGroup": null,
+        "size": "37172675"
+      },
+      "date": "2026-04-07T17:47:13Z",
+      "eventType": "trackFileDeleted",
+      "id": 42,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 19 - Love and Destroy (live).flac",
+      "trackId": 16720
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "reason": "Manual",
+        "releaseGroup": null,
+        "size": "54947922"
+      },
+      "date": "2026-04-07T17:47:15Z",
+      "eventType": "trackFileDeleted",
+      "id": 43,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 20 - Do You Want To (live).flac",
+      "trackId": 16721
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "reason": "Manual",
+        "releaseGroup": null,
+        "size": "36834606"
+      },
+      "date": "2026-04-07T17:47:18Z",
+      "eventType": "trackFileDeleted",
+      "id": 44,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 21 - Ulysses (live).flac",
+      "trackId": 16722
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "reason": "Manual",
+        "releaseGroup": null,
+        "size": "53090301"
+      },
+      "date": "2026-04-07T17:47:19Z",
+      "eventType": "trackFileDeleted",
+      "id": 45,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 22 - Love Illumination (live).flac",
+      "trackId": 16723
+    },
+    {
+      "albumId": 97,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "reason": "Manual",
+        "releaseGroup": null,
+        "size": "53154916"
+      },
+      "date": "2026-04-07T17:47:21Z",
+      "eventType": "trackFileDeleted",
+      "id": 46,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "/music/Franz Ferdinand/Right Thoughts, Right Words, Right Action (2013)/Franz Ferdinand - Right Thoughts, Right Words, Right Action - 23 - Stand on the Horizon (live).flac",
+      "trackId": 16724
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "age": "92",
+        "ageHours": "2222.4652003793058",
+        "ageMinutes": "133347.91202319833",
+        "customFormatScore": "0",
+        "downloadClient": "Download client",
+        "downloadForced": "False",
+        "downloadUrl": "http://indexer.invalid/d39f35e2d354",
+        "guid": "2202d40edfb38e47a71edf56ddc09c4ec5038a72611dc2fd960b15704b590faa2202d40ed",
+        "indexer": "Indexer",
+        "indexerFlags": "0",
+        "nzbInfoUrl": "http://indexer.invalid/05b3479c4db1",
+        "protocol": "1",
+        "publishedDate": "2026-01-09T18:44:40Z",
+        "releaseGroup": "BLOOM",
+        "releaseSource": "Search",
+        "size": "528798000"
+      },
+      "date": "2026-04-12T09:12:34Z",
+      "downloadId": "e2606a245b8c2a19e702cb324800ced5",
+      "eventType": "grabbed",
+      "id": 47,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Franz.Ferdinand-Some.Remixes.of.Hooked.2025.WEB.FLAC.24bit-44.1kHz.Ep-BLOOM",
+      "trackId": 0
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "releaseGroup": "BLOOM",
+        "statusMessages": "redacted"
+      },
+      "date": "2026-04-12T09:15:40Z",
+      "downloadId": "e2606a245b8c2a19e702cb324800ced5",
+      "eventType": "albumImportIncomplete",
+      "id": 48,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Franz.Ferdinand-Some.Remixes.of.Hooked.2025.WEB.FLAC.24bit-44.1kHz.Ep-BLOOM",
+      "trackId": 0
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "indexer": "Indexer",
+        "message": "redacted",
+        "releaseGroup": "BLOOM",
+        "size": "528798057"
+      },
+      "date": "2026-04-12T10:00:07Z",
+      "downloadId": "e2606a245b8c2a19e702cb324800ced5",
+      "eventType": "downloadFailed",
+      "id": 49,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Franz.Ferdinand-Some.Remixes.of.Hooked.2025.WEB.FLAC.24bit-44.1kHz.Ep-BLOOM",
+      "trackId": 0
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "age": "0",
+        "ageHours": "0.0084685975",
+        "ageMinutes": "0.5081163283333333",
+        "customFormatScore": "0",
+        "downloadClient": "Download client",
+        "downloadForced": "False",
+        "downloadUrl": "magnet:?xt=urn:btih:7d0e02a1dfee78a97bf43c90960496603dc271df",
+        "guid": "fa2f3e47298c29349f078f0a5c9c446bafd",
+        "indexer": "Indexer",
+        "indexerFlags": "0",
+        "nzbInfoUrl": null,
+        "protocol": "2",
+        "publishedDate": "2026-06-15T08:29:32Z",
+        "releaseGroup": null,
+        "releaseSource": "InteractiveSearch",
+        "size": "78190293",
+        "torrentInfoHash": "4c78dd6be712eb3f15e11980aaf6d1d1"
+      },
+      "date": "2026-06-15T08:30:02Z",
+      "downloadId": "2b9a1611a84c6ce3c1efec8919b89c63880ca6dc",
+      "eventType": "grabbed",
+      "id": 112,
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "Royal_Blood_-_Back_To_The_Water_Below_(2023)BY_MAN.rar",
+      "trackId": 0
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "age": "0",
+        "ageHours": "0.03427958827777778",
+        "ageMinutes": "2.0567754333333332",
+        "customFormatScore": "0",
+        "downloadClient": "Download client",
+        "downloadForced": "False",
+        "downloadUrl": "magnet:?xt=urn:btih:cd155cc18f22fd5a94e9718c9d963459c824ecf3",
+        "guid": "9a5c13d99592d8566c055501a2e449c68e6",
+        "indexer": "Indexer",
+        "indexerFlags": "0",
+        "nzbInfoUrl": null,
+        "protocol": "2",
+        "publishedDate": "2026-06-15T08:29:32Z",
+        "releaseGroup": null,
+        "releaseSource": "InteractiveSearch",
+        "size": "45854068",
+        "torrentInfoHash": "041bffa83a8febfeafdc30faf8c99206"
+      },
+      "date": "2026-06-15T08:31:35Z",
+      "downloadId": "c9fd7f3478537794fe7c0bbae4c506acc9294e15",
+      "eventType": "grabbed",
+      "id": 113,
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "Royal Blood - Back To The Water Below (Bonus Edition) (2023) Hi Res - [MP3].zip",
+      "trackId": 0
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "indexerFlags": "0",
+        "releaseGroup": null,
+        "statusMessages": "redacted"
+      },
+      "date": "2026-06-15T12:36:39Z",
+      "downloadId": "2b9a1611a84c6ce3c1efec8919b89c63880ca6dc",
+      "eventType": "albumImportIncomplete",
+      "id": 114,
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "Royal_Blood_-_Back_To_The_Water_Below_(2023)BY_MAN.rar",
+      "trackId": 0
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/01 - Mountains At Midnight.mp3",
+        "fileId": "19037",
+        "importedPath": "/music/Royal Blood/01 - Mountains At Midnight.mp3",
+        "indexerFlags": "0",
+        "releaseGroup": null,
+        "size": "7712759"
+      },
+      "date": "2026-06-15T12:39:47Z",
+      "downloadId": "2b9a1611a84c6ce3c1efec8919b89c63880ca6dc",
+      "eventType": "trackFileImported",
+      "id": 115,
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "01 - Mountains At Midnight",
+      "trackId": 135270
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/02 - Shiner In The Dark.mp3",
+        "fileId": "19038",
+        "importedPath": "/music/Royal Blood/02 - Shiner In The Dark.mp3",
+        "indexerFlags": "0",
+        "releaseGroup": null,
+        "size": "8578974"
+      },
+      "date": "2026-06-15T12:39:47Z",
+      "downloadId": "2b9a1611a84c6ce3c1efec8919b89c63880ca6dc",
+      "eventType": "trackFileImported",
+      "id": 116,
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "02 - Shiner In The Dark",
+      "trackId": 135271
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/03 - Pull Me Through.mp3",
+        "fileId": "19039",
+        "importedPath": "/music/Royal Blood/03 - Pull Me Through.mp3",
+        "indexerFlags": "0",
+        "releaseGroup": null,
+        "size": "7813057"
+      },
+      "date": "2026-06-15T12:39:47Z",
+      "downloadId": "2b9a1611a84c6ce3c1efec8919b89c63880ca6dc",
+      "eventType": "trackFileImported",
+      "id": 117,
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "03 - Pull Me Through",
+      "trackId": 135272
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/04 - The Firing Line.mp3",
+        "fileId": "19040",
+        "importedPath": "/music/Royal Blood/04 - The Firing Line.mp3",
+        "indexerFlags": "0",
+        "releaseGroup": null,
+        "size": "8371033"
+      },
+      "date": "2026-06-15T12:39:47Z",
+      "downloadId": "2b9a1611a84c6ce3c1efec8919b89c63880ca6dc",
+      "eventType": "trackFileImported",
+      "id": 118,
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "04 - The Firing Line",
+      "trackId": 135273
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/05 - Tell Me When It’s Too Late.mp3",
+        "fileId": "19041",
+        "importedPath": "/music/Royal Blood/05 - Tell Me When It’s Too Late.mp3",
+        "indexerFlags": "0",
+        "releaseGroup": null,
+        "size": "6834010"
+      },
+      "date": "2026-06-15T12:39:47Z",
+      "downloadId": "2b9a1611a84c6ce3c1efec8919b89c63880ca6dc",
+      "eventType": "trackFileImported",
+      "id": 119,
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "05 - Tell Me When It’s Too Late",
+      "trackId": 135274
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/06 - Triggers.mp3",
+        "fileId": "19042",
+        "importedPath": "/music/Royal Blood/06 - Triggers.mp3",
+        "indexerFlags": "0",
+        "releaseGroup": null,
+        "size": "7298954"
+      },
+      "date": "2026-06-15T12:39:47Z",
+      "downloadId": "2b9a1611a84c6ce3c1efec8919b89c63880ca6dc",
+      "eventType": "trackFileImported",
+      "id": 120,
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "06 - Triggers",
+      "trackId": 135275
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/07 - How Many More Times.mp3",
+        "fileId": "19043",
+        "importedPath": "/music/Royal Blood/07 - How Many More Times.mp3",
+        "indexerFlags": "0",
+        "releaseGroup": null,
+        "size": "7931139"
+      },
+      "date": "2026-06-15T12:39:47Z",
+      "downloadId": "2b9a1611a84c6ce3c1efec8919b89c63880ca6dc",
+      "eventType": "trackFileImported",
+      "id": 121,
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "07 - How Many More Times",
+      "trackId": 135276
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/08 - High Waters.mp3",
+        "fileId": "19044",
+        "importedPath": "/music/Royal Blood/08 - High Waters.mp3",
+        "indexerFlags": "0",
+        "releaseGroup": null,
+        "size": "6905033"
+      },
+      "date": "2026-06-15T12:39:47Z",
+      "downloadId": "2b9a1611a84c6ce3c1efec8919b89c63880ca6dc",
+      "eventType": "trackFileImported",
+      "id": 122,
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "08 - High Waters",
+      "trackId": 135277
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/09 - There Goes My Cool.mp3",
+        "fileId": "19045",
+        "importedPath": "/music/Royal Blood/09 - There Goes My Cool.mp3",
+        "indexerFlags": "0",
+        "releaseGroup": null,
+        "size": "7327186"
+      },
+      "date": "2026-06-15T12:39:47Z",
+      "downloadId": "2b9a1611a84c6ce3c1efec8919b89c63880ca6dc",
+      "eventType": "trackFileImported",
+      "id": 123,
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "09 - There Goes My Cool",
+      "trackId": 135278
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/10 - Waves.mp3",
+        "fileId": "19046",
+        "importedPath": "/music/Royal Blood/10 - Waves.mp3",
+        "indexerFlags": "0",
+        "releaseGroup": null,
+        "size": "9416957"
+      },
+      "date": "2026-06-15T12:39:47Z",
+      "downloadId": "2b9a1611a84c6ce3c1efec8919b89c63880ca6dc",
+      "eventType": "trackFileImported",
+      "id": 124,
+      "quality": {
+        "quality": {
+          "id": 4,
+          "name": "MP3-320"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "10 - Waves",
+      "trackId": 135279
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "releaseGroup": null
+      },
+      "date": "2026-06-15T12:39:47Z",
+      "downloadId": "2b9a1611a84c6ce3c1efec8919b89c63880ca6dc",
+      "eventType": "downloadImported",
+      "id": 125,
+      "quality": {
+        "quality": {
+          "id": 0,
+          "name": "Unknown"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": true,
+      "sourceTitle": "Royal_Blood_-_Back_To_The_Water_Below_(2023)BY_MAN.rar",
+      "trackId": 0
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "age": "1609",
+        "ageHours": "38625.79810745311",
+        "ageMinutes": "2317547.8864473035",
+        "customFormatScore": "0",
+        "downloadClient": "Download client",
+        "downloadForced": "False",
+        "downloadUrl": "http://indexer.invalid/c4cf1daf1f3b",
+        "guid": "ddf4a34dd7f3abc5dffebf6d7ec95916a23475c6aed9af336dace0329c3baa5cddf4a34dd",
+        "indexer": "Indexer",
+        "indexerFlags": "0",
+        "nzbInfoUrl": "http://indexer.invalid/fc6e53deda1e",
+        "protocol": "1",
+        "publishedDate": "2022-04-21T09:15:42Z",
+        "releaseGroup": "MOD",
+        "releaseSource": "UserInvokedSearch",
+        "size": "351261000"
+      },
+      "date": "2026-09-16T19:03:35Z",
+      "downloadId": "212fe87fdd80a589c4213f4faab991d2",
+      "eventType": "grabbed",
+      "id": 140,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Fontaines D.C.-Skinty Fia-CD-FLAC-2022-MOD",
+      "trackId": 0
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "age": "906",
+        "ageHours": "21766.861471755637",
+        "ageMinutes": "1306011.68830545",
+        "customFormatScore": "0",
+        "downloadClient": "Download client",
+        "downloadForced": "False",
+        "downloadUrl": "http://indexer.invalid/1f7eaf74b945",
+        "guid": "6f646cce5e2c4bb7514b0db92fbf91a7716e9df0ae19c83ec14b0ca59e9d4bc86f646cce5",
+        "indexer": "Indexer",
+        "indexerFlags": "0",
+        "nzbInfoUrl": "http://indexer.invalid/6a2234b498e7",
+        "protocol": "1",
+        "publishedDate": "2024-03-23T20:11:56Z",
+        "releaseGroup": "OBZEN",
+        "releaseSource": "UserInvokedSearch",
+        "size": "1113644000"
+      },
+      "date": "2026-09-16T19:03:37Z",
+      "downloadId": "d12860eb9ab8266238490662515f01b2",
+      "eventType": "grabbed",
+      "id": 141,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "FONTAINES D.C.-A Heros Death-24BIT-96KHZ-WEB-FLAC-2020-OBZEN",
+      "trackId": 0
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/01-fontaines_d.c.-i_dont_belong.flac",
+        "fileId": "32172",
+        "importedPath": "/music/Fontaines D.C/01-fontaines_d.c.-i_dont_belong.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "99878596"
+      },
+      "date": "2026-09-16T19:06:23Z",
+      "downloadId": "d12860eb9ab8266238490662515f01b2",
+      "eventType": "trackFileImported",
+      "id": 142,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "01-fontaines_d.c.-i_dont_belong",
+      "trackId": 249958
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/02-fontaines_d.c.-love_is_the_main_thing.flac",
+        "fileId": "32173",
+        "importedPath": "/music/Fontaines D.C/02-fontaines_d.c.-love_is_the_main_thing.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "86530862"
+      },
+      "date": "2026-09-16T19:06:23Z",
+      "downloadId": "d12860eb9ab8266238490662515f01b2",
+      "eventType": "trackFileImported",
+      "id": 143,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "02-fontaines_d.c.-love_is_the_main_thing",
+      "trackId": 249959
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/03-fontaines_d.c.-televised_mind.flac",
+        "fileId": "32174",
+        "importedPath": "/music/Fontaines D.C/03-fontaines_d.c.-televised_mind.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "93045053"
+      },
+      "date": "2026-09-16T19:06:24Z",
+      "downloadId": "d12860eb9ab8266238490662515f01b2",
+      "eventType": "trackFileImported",
+      "id": 144,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "03-fontaines_d.c.-televised_mind",
+      "trackId": 249960
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/04-fontaines_d.c.-a_lucid_dream.flac",
+        "fileId": "32175",
+        "importedPath": "/music/Fontaines D.C/04-fontaines_d.c.-a_lucid_dream.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "86354223"
+      },
+      "date": "2026-09-16T19:06:24Z",
+      "downloadId": "d12860eb9ab8266238490662515f01b2",
+      "eventType": "trackFileImported",
+      "id": 145,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "04-fontaines_d.c.-a_lucid_dream",
+      "trackId": 249961
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/05-fontaines_d.c.-you_said.flac",
+        "fileId": "32176",
+        "importedPath": "/music/Fontaines D.C/05-fontaines_d.c.-you_said.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "99896265"
+      },
+      "date": "2026-09-16T19:06:24Z",
+      "downloadId": "d12860eb9ab8266238490662515f01b2",
+      "eventType": "trackFileImported",
+      "id": 146,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "05-fontaines_d.c.-you_said",
+      "trackId": 249962
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/06-fontaines_d.c.-oh_such_a_spring.flac",
+        "fileId": "32177",
+        "importedPath": "/music/Fontaines D.C/06-fontaines_d.c.-oh_such_a_spring.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "51974651"
+      },
+      "date": "2026-09-16T19:06:24Z",
+      "downloadId": "d12860eb9ab8266238490662515f01b2",
+      "eventType": "trackFileImported",
+      "id": 147,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "06-fontaines_d.c.-oh_such_a_spring",
+      "trackId": 249963
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/07-fontaines_d.c.-a_heros_death.flac",
+        "fileId": "32178",
+        "importedPath": "/music/Fontaines D.C/07-fontaines_d.c.-a_heros_death.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "97434345"
+      },
+      "date": "2026-09-16T19:06:24Z",
+      "downloadId": "d12860eb9ab8266238490662515f01b2",
+      "eventType": "trackFileImported",
+      "id": 148,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "07-fontaines_d.c.-a_heros_death",
+      "trackId": 249964
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/08-fontaines_d.c.-living_in_america.flac",
+        "fileId": "32179",
+        "importedPath": "/music/Fontaines D.C/08-fontaines_d.c.-living_in_america.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "110522712"
+      },
+      "date": "2026-09-16T19:06:24Z",
+      "downloadId": "d12860eb9ab8266238490662515f01b2",
+      "eventType": "trackFileImported",
+      "id": 149,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "08-fontaines_d.c.-living_in_america",
+      "trackId": 249965
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/09-fontaines_d.c.-i_was_not_born.flac",
+        "fileId": "32180",
+        "importedPath": "/music/Fontaines D.C/09-fontaines_d.c.-i_was_not_born.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "84659942"
+      },
+      "date": "2026-09-16T19:06:24Z",
+      "downloadId": "d12860eb9ab8266238490662515f01b2",
+      "eventType": "trackFileImported",
+      "id": 150,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "09-fontaines_d.c.-i_was_not_born",
+      "trackId": 249966
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/10-fontaines_d.c.-sunny.flac",
+        "fileId": "32181",
+        "importedPath": "/music/Fontaines D.C/10-fontaines_d.c.-sunny.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "100589585"
+      },
+      "date": "2026-09-16T19:06:24Z",
+      "downloadId": "d12860eb9ab8266238490662515f01b2",
+      "eventType": "trackFileImported",
+      "id": 151,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "10-fontaines_d.c.-sunny",
+      "trackId": 249967
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/11-fontaines_d.c.-no.flac",
+        "fileId": "32182",
+        "importedPath": "/music/Fontaines D.C/11-fontaines_d.c.-no.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "99850807"
+      },
+      "date": "2026-09-16T19:06:24Z",
+      "downloadId": "d12860eb9ab8266238490662515f01b2",
+      "eventType": "trackFileImported",
+      "id": 152,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "11-fontaines_d.c.-no",
+      "trackId": 249968
+    },
+    {
+      "albumId": 1817,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "releaseGroup": "OBZEN"
+      },
+      "date": "2026-09-16T19:06:25Z",
+      "downloadId": "d12860eb9ab8266238490662515f01b2",
+      "eventType": "downloadImported",
+      "id": 153,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "FONTAINES D.C.-A Heros Death-24BIT-96KHZ-WEB-FLAC-2020-OBZEN",
+      "trackId": 0
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/01-fontaines_d.c.-in_ar_gcroithe_go_deo.flac",
+        "fileId": "32183",
+        "importedPath": "/music/Fontaines D.C/01-fontaines_d.c.-in_ar_gcroithe_go_deo.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "MOD",
+        "size": "43370255"
+      },
+      "date": "2026-09-16T19:06:26Z",
+      "downloadId": "212fe87fdd80a589c4213f4faab991d2",
+      "eventType": "trackFileImported",
+      "id": 154,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "01-fontaines_d.c.-in_ar_gcroithe_go_deo",
+      "trackId": 250051
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/02-fontaines_d.c.-big_shot.flac",
+        "fileId": "32184",
+        "importedPath": "/music/Fontaines D.C/02-fontaines_d.c.-big_shot.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "MOD",
+        "size": "32332724"
+      },
+      "date": "2026-09-16T19:06:26Z",
+      "downloadId": "212fe87fdd80a589c4213f4faab991d2",
+      "eventType": "trackFileImported",
+      "id": 155,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "02-fontaines_d.c.-big_shot",
+      "trackId": 250052
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/03-fontaines_d.c.-how_cold_love_is.flac",
+        "fileId": "32185",
+        "importedPath": "/music/Fontaines D.C/03-fontaines_d.c.-how_cold_love_is.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "MOD",
+        "size": "25027131"
+      },
+      "date": "2026-09-16T19:06:26Z",
+      "downloadId": "212fe87fdd80a589c4213f4faab991d2",
+      "eventType": "trackFileImported",
+      "id": 156,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "03-fontaines_d.c.-how_cold_love_is",
+      "trackId": 250053
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/04-fontaines_d.c.-jackie_down_the_line.flac",
+        "fileId": "32186",
+        "importedPath": "/music/Fontaines D.C/04-fontaines_d.c.-jackie_down_the_line.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "MOD",
+        "size": "31090286"
+      },
+      "date": "2026-09-16T19:06:26Z",
+      "downloadId": "212fe87fdd80a589c4213f4faab991d2",
+      "eventType": "trackFileImported",
+      "id": 157,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "04-fontaines_d.c.-jackie_down_the_line",
+      "trackId": 250054
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/05-fontaines_d.c.-bloomsday.flac",
+        "fileId": "32187",
+        "importedPath": "/music/Fontaines D.C/05-fontaines_d.c.-bloomsday.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "MOD",
+        "size": "30974654"
+      },
+      "date": "2026-09-16T19:06:26Z",
+      "downloadId": "212fe87fdd80a589c4213f4faab991d2",
+      "eventType": "trackFileImported",
+      "id": 158,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "05-fontaines_d.c.-bloomsday",
+      "trackId": 250055
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/06-fontaines_d.c.-roman_holiday.flac",
+        "fileId": "32188",
+        "importedPath": "/music/Fontaines D.C/06-fontaines_d.c.-roman_holiday.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "MOD",
+        "size": "31659422"
+      },
+      "date": "2026-09-16T19:06:26Z",
+      "downloadId": "212fe87fdd80a589c4213f4faab991d2",
+      "eventType": "trackFileImported",
+      "id": 159,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "06-fontaines_d.c.-roman_holiday",
+      "trackId": 250056
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/07-fontaines_d.c.-the_coupla_across_the_way.flac",
+        "fileId": "32189",
+        "importedPath": "/music/Fontaines D.C/07-fontaines_d.c.-the_coupla_across_the_way.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "MOD",
+        "size": "23014946"
+      },
+      "date": "2026-09-16T19:06:26Z",
+      "downloadId": "212fe87fdd80a589c4213f4faab991d2",
+      "eventType": "trackFileImported",
+      "id": 160,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "07-fontaines_d.c.-the_coupla_across_the_way",
+      "trackId": 250057
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/08-fontaines_d.c.-skinty_fia.flac",
+        "fileId": "32190",
+        "importedPath": "/music/Fontaines D.C/08-fontaines_d.c.-skinty_fia.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "MOD",
+        "size": "26951003"
+      },
+      "date": "2026-09-16T19:06:26Z",
+      "downloadId": "212fe87fdd80a589c4213f4faab991d2",
+      "eventType": "trackFileImported",
+      "id": 161,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "08-fontaines_d.c.-skinty_fia",
+      "trackId": 250058
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/09-fontaines_d.c.-i_love_you.flac",
+        "fileId": "32191",
+        "importedPath": "/music/Fontaines D.C/09-fontaines_d.c.-i_love_you.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "MOD",
+        "size": "34821288"
+      },
+      "date": "2026-09-16T19:06:26Z",
+      "downloadId": "212fe87fdd80a589c4213f4faab991d2",
+      "eventType": "trackFileImported",
+      "id": 162,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "09-fontaines_d.c.-i_love_you",
+      "trackId": 250059
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/10-fontaines_d.c.-nabokov.flac",
+        "fileId": "32192",
+        "importedPath": "/music/Fontaines D.C/10-fontaines_d.c.-nabokov.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "MOD",
+        "size": "38736031"
+      },
+      "date": "2026-09-16T19:06:26Z",
+      "downloadId": "212fe87fdd80a589c4213f4faab991d2",
+      "eventType": "trackFileImported",
+      "id": 163,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "10-fontaines_d.c.-nabokov",
+      "trackId": 250060
+    },
+    {
+      "albumId": 1818,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "releaseGroup": "MOD"
+      },
+      "date": "2026-09-16T19:06:27Z",
+      "downloadId": "212fe87fdd80a589c4213f4faab991d2",
+      "eventType": "downloadImported",
+      "id": 164,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Fontaines D.C.-Skinty Fia-CD-FLAC-2022-MOD",
+      "trackId": 0
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "age": "755",
+        "ageHours": "18124.158982747445",
+        "ageMinutes": "1087449.5389649684",
+        "customFormatScore": "0",
+        "downloadClient": "Download client",
+        "downloadForced": "False",
+        "downloadUrl": "http://indexer.invalid/fcbb2e45e43e",
+        "guid": "54472a0ac2f99c529e1ae06d50efc25c12d41e3c25af4a2035045f34271ac8bb5447",
+        "indexer": "Indexer",
+        "indexerFlags": "0",
+        "nzbInfoUrl": "http://indexer.invalid/7265c70d6f62",
+        "protocol": "1",
+        "publishedDate": "2024-08-22T14:57:56Z",
+        "releaseGroup": "OBZEN",
+        "releaseSource": "UserInvokedSearch",
+        "size": "502688339"
+      },
+      "date": "2026-09-16T19:07:28Z",
+      "downloadId": "7b16402cf99fa18baad984c02f410d74",
+      "eventType": "grabbed",
+      "id": 165,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "FONTAINES D.C.-Romance-24BIT-44KHZ-WEB-FLAC-2024-OBZEN",
+      "trackId": 0
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/01-fontaines_d.c.-romance.flac",
+        "fileId": "32193",
+        "importedPath": "/music/Fontaines D.C/01-fontaines_d.c.-romance.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "29504771"
+      },
+      "date": "2026-09-16T19:10:24Z",
+      "downloadId": "7b16402cf99fa18baad984c02f410d74",
+      "eventType": "trackFileImported",
+      "id": 166,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "01-fontaines_d.c.-romance",
+      "trackId": 250132
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/02-fontaines_d.c.-starburster.flac",
+        "fileId": "32194",
+        "importedPath": "/music/Fontaines D.C/02-fontaines_d.c.-starburster.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "45077855"
+      },
+      "date": "2026-09-16T19:10:24Z",
+      "downloadId": "7b16402cf99fa18baad984c02f410d74",
+      "eventType": "trackFileImported",
+      "id": 167,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "02-fontaines_d.c.-starburster",
+      "trackId": 250133
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/03-fontaines_d.c.-heres_the_thing.flac",
+        "fileId": "32195",
+        "importedPath": "/music/Fontaines D.C/03-fontaines_d.c.-heres_the_thing.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "35369300"
+      },
+      "date": "2026-09-16T19:10:25Z",
+      "downloadId": "7b16402cf99fa18baad984c02f410d74",
+      "eventType": "trackFileImported",
+      "id": 168,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "03-fontaines_d.c.-heres_the_thing",
+      "trackId": 250134
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/04-fontaines_d.c.-desire.flac",
+        "fileId": "32196",
+        "importedPath": "/music/Fontaines D.C/04-fontaines_d.c.-desire.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "45188419"
+      },
+      "date": "2026-09-16T19:10:25Z",
+      "downloadId": "7b16402cf99fa18baad984c02f410d74",
+      "eventType": "trackFileImported",
+      "id": 169,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "04-fontaines_d.c.-desire",
+      "trackId": 250135
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/05-fontaines_d.c.-in_the_modern_world.flac",
+        "fileId": "32197",
+        "importedPath": "/music/Fontaines D.C/05-fontaines_d.c.-in_the_modern_world.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "53518291"
+      },
+      "date": "2026-09-16T19:10:25Z",
+      "downloadId": "7b16402cf99fa18baad984c02f410d74",
+      "eventType": "trackFileImported",
+      "id": 170,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "05-fontaines_d.c.-in_the_modern_world",
+      "trackId": 250136
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/06-fontaines_d.c.-bug.flac",
+        "fileId": "32198",
+        "importedPath": "/music/Fontaines D.C/06-fontaines_d.c.-bug.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "38740930"
+      },
+      "date": "2026-09-16T19:10:25Z",
+      "downloadId": "7b16402cf99fa18baad984c02f410d74",
+      "eventType": "trackFileImported",
+      "id": 171,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "06-fontaines_d.c.-bug",
+      "trackId": 250137
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/07-fontaines_d.c.-motorcycle_boy.flac",
+        "fileId": "32199",
+        "importedPath": "/music/Fontaines D.C/07-fontaines_d.c.-motorcycle_boy.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "46102579"
+      },
+      "date": "2026-09-16T19:10:25Z",
+      "downloadId": "7b16402cf99fa18baad984c02f410d74",
+      "eventType": "trackFileImported",
+      "id": 172,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "07-fontaines_d.c.-motorcycle_boy",
+      "trackId": 250138
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/08-fontaines_d.c.-sundowner.flac",
+        "fileId": "32200",
+        "importedPath": "/music/Fontaines D.C/08-fontaines_d.c.-sundowner.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "43156550"
+      },
+      "date": "2026-09-16T19:10:25Z",
+      "downloadId": "7b16402cf99fa18baad984c02f410d74",
+      "eventType": "trackFileImported",
+      "id": 173,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "08-fontaines_d.c.-sundowner",
+      "trackId": 250139
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/09-fontaines_d.c.-horseness_is_the_whatness.flac",
+        "fileId": "32201",
+        "importedPath": "/music/Fontaines D.C/09-fontaines_d.c.-horseness_is_the_whatness.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "38451305"
+      },
+      "date": "2026-09-16T19:10:25Z",
+      "downloadId": "7b16402cf99fa18baad984c02f410d74",
+      "eventType": "trackFileImported",
+      "id": 174,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "09-fontaines_d.c.-horseness_is_the_whatness",
+      "trackId": 250140
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/10-fontaines_d.c.-death_kink.flac",
+        "fileId": "32202",
+        "importedPath": "/music/Fontaines D.C/10-fontaines_d.c.-death_kink.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "31201389"
+      },
+      "date": "2026-09-16T19:10:25Z",
+      "downloadId": "7b16402cf99fa18baad984c02f410d74",
+      "eventType": "trackFileImported",
+      "id": 175,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "10-fontaines_d.c.-death_kink",
+      "trackId": 250141
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/11-fontaines_d.c.-favourite.flac",
+        "fileId": "32203",
+        "importedPath": "/music/Fontaines D.C/11-fontaines_d.c.-favourite.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "56335143"
+      },
+      "date": "2026-09-16T19:10:25Z",
+      "downloadId": "7b16402cf99fa18baad984c02f410d74",
+      "eventType": "trackFileImported",
+      "id": 176,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "11-fontaines_d.c.-favourite",
+      "trackId": 250142
+    },
+    {
+      "albumId": 1819,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "releaseGroup": "OBZEN"
+      },
+      "date": "2026-09-16T19:10:26Z",
+      "downloadId": "7b16402cf99fa18baad984c02f410d74",
+      "eventType": "downloadImported",
+      "id": 177,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "FONTAINES D.C.-Romance-24BIT-44KHZ-WEB-FLAC-2024-OBZEN",
+      "trackId": 0
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "age": "0",
+        "ageHours": "7.968310675972222",
+        "ageMinutes": "478.09864101833335",
+        "customFormatScore": "0",
+        "downloadClient": "Download client",
+        "downloadForced": "False",
+        "downloadUrl": "http://indexer.invalid/9a5c57cc4874",
+        "guid": "dedfb84f71caa8a7c32b9cc1a6622d6ff09768701dc29d6f6bc0f345663fc",
+        "indexer": "Indexer",
+        "indexerFlags": "Freeleech",
+        "nzbInfoUrl": "http://indexer.invalid/76053633e7bf",
+        "protocol": "2",
+        "publishedDate": "2026-10-01T21:41:00Z",
+        "releaseGroup": null,
+        "releaseSource": "Rss",
+        "size": "907154554",
+        "torrentInfoHash": "922d324324be91f020aea12d82606531b8a7df2a"
+      },
+      "date": "2026-10-02T05:39:05Z",
+      "downloadId": "922d324324be91f020aea12d82606531b8a7df2a",
+      "eventType": "grabbed",
+      "id": 178,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Nothing But Thieves - Stray Dogs (2026 Alternative and indie) [FLAC 24-96]",
+      "trackId": 0
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/01. Nothing But Thieves - Stray Dogs.flac",
+        "fileId": "34319",
+        "importedPath": "/music/Nothing But Thieves/01. Nothing But Thieves - Stray Dogs.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "110587161"
+      },
+      "date": "2026-10-02T05:42:32Z",
+      "downloadId": "922d324324be91f020aea12d82606531b8a7df2a",
+      "eventType": "trackFileImported",
+      "id": 179,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "01. Nothing But Thieves - Stray Dogs",
+      "trackId": 244892
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/02. Nothing But Thieves - Testosterone.flac",
+        "fileId": "34320",
+        "importedPath": "/music/Nothing But Thieves/02. Nothing But Thieves - Testosterone.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "70686797"
+      },
+      "date": "2026-10-02T05:42:34Z",
+      "downloadId": "922d324324be91f020aea12d82606531b8a7df2a",
+      "eventType": "trackFileImported",
+      "id": 180,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "02. Nothing But Thieves - Testosterone",
+      "trackId": 250754
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/03. Nothing But Thieves - Evolution.flac",
+        "fileId": "34321",
+        "importedPath": "/music/Nothing But Thieves/03. Nothing But Thieves - Evolution.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "89453835"
+      },
+      "date": "2026-10-02T05:42:36Z",
+      "downloadId": "922d324324be91f020aea12d82606531b8a7df2a",
+      "eventType": "trackFileImported",
+      "id": 181,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "03. Nothing But Thieves - Evolution",
+      "trackId": 242628
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/04. Nothing But Thieves - Death in The Backseat.flac",
+        "fileId": "34322",
+        "importedPath": "/music/Nothing But Thieves/04. Nothing But Thieves - Death in The Backseat.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "65825859"
+      },
+      "date": "2026-10-02T05:42:36Z",
+      "downloadId": "922d324324be91f020aea12d82606531b8a7df2a",
+      "eventType": "trackFileImported",
+      "id": 182,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "04. Nothing But Thieves - Death in The Backseat",
+      "trackId": 250755
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/05. Nothing But Thieves - #5.flac",
+        "fileId": "34323",
+        "importedPath": "/music/Nothing But Thieves/05. Nothing But Thieves - #5.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "85010168"
+      },
+      "date": "2026-10-02T05:42:39Z",
+      "downloadId": "922d324324be91f020aea12d82606531b8a7df2a",
+      "eventType": "trackFileImported",
+      "id": 183,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "05. Nothing But Thieves - #5",
+      "trackId": 250756
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/06. Nothing But Thieves - If You Don't Have Someone to Love.flac",
+        "fileId": "34324",
+        "importedPath": "/music/Nothing But Thieves/06. Nothing But Thieves - If You Don't Have Someone to Love.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "76086690"
+      },
+      "date": "2026-10-02T05:42:45Z",
+      "downloadId": "922d324324be91f020aea12d82606531b8a7df2a",
+      "eventType": "trackFileImported",
+      "id": 184,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "06. Nothing But Thieves - If You Don't Have Someone to Love",
+      "trackId": 250757
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/07. Nothing But Thieves - (Archive 76).flac",
+        "fileId": "34325",
+        "importedPath": "/music/Nothing But Thieves/07. Nothing But Thieves - (Archive 76).flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "5739745"
+      },
+      "date": "2026-10-02T05:42:45Z",
+      "downloadId": "922d324324be91f020aea12d82606531b8a7df2a",
+      "eventType": "trackFileImported",
+      "id": 185,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "07. Nothing But Thieves - (Archive 76)",
+      "trackId": 250758
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/08. Nothing But Thieves - Baby Kool (Evelyn).flac",
+        "fileId": "34326",
+        "importedPath": "/music/Nothing But Thieves/08. Nothing But Thieves - Baby Kool (Evelyn).flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "81813330"
+      },
+      "date": "2026-10-02T05:42:46Z",
+      "downloadId": "922d324324be91f020aea12d82606531b8a7df2a",
+      "eventType": "trackFileImported",
+      "id": 186,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "08. Nothing But Thieves - Baby Kool (Evelyn)",
+      "trackId": 247256
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/09. Nothing But Thieves - AI.Jesus.flac",
+        "fileId": "34327",
+        "importedPath": "/music/Nothing But Thieves/09. Nothing But Thieves - AI.Jesus.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "71116836"
+      },
+      "date": "2026-10-02T05:42:48Z",
+      "downloadId": "922d324324be91f020aea12d82606531b8a7df2a",
+      "eventType": "trackFileImported",
+      "id": 187,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "09. Nothing But Thieves - AI.Jesus",
+      "trackId": 250759
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/10. Nothing But Thieves - I Needed You Then, I Need You Now.flac",
+        "fileId": "34328",
+        "importedPath": "/music/Nothing But Thieves/10. Nothing But Thieves - I Needed You Then, I Need You Now.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "85087281"
+      },
+      "date": "2026-10-02T05:42:49Z",
+      "downloadId": "922d324324be91f020aea12d82606531b8a7df2a",
+      "eventType": "trackFileImported",
+      "id": 188,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "10. Nothing But Thieves - I Needed You Then, I Need You Now",
+      "trackId": 250760
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/11. Nothing But Thieves - American Confidence.flac",
+        "fileId": "34329",
+        "importedPath": "/music/Nothing But Thieves/11. Nothing But Thieves - American Confidence.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "79996259"
+      },
+      "date": "2026-10-02T05:42:51Z",
+      "downloadId": "922d324324be91f020aea12d82606531b8a7df2a",
+      "eventType": "trackFileImported",
+      "id": 189,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "11. Nothing But Thieves - American Confidence",
+      "trackId": 250761
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/12. Nothing But Thieves - A Different Kind of Happiness.flac",
+        "fileId": "34330",
+        "importedPath": "/music/Nothing But Thieves/12. Nothing But Thieves - A Different Kind of Happiness.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "85432892"
+      },
+      "date": "2026-10-02T05:42:54Z",
+      "downloadId": "922d324324be91f020aea12d82606531b8a7df2a",
+      "eventType": "trackFileImported",
+      "id": 190,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "12. Nothing But Thieves - A Different Kind of Happiness",
+      "trackId": 249890
+    },
+    {
+      "albumId": 1607,
+      "artistId": 51,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "releaseGroup": null
+      },
+      "date": "2026-10-02T05:42:57Z",
+      "downloadId": "922d324324be91f020aea12d82606531b8a7df2a",
+      "eventType": "downloadImported",
+      "id": 191,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Nothing But Thieves - Stray Dogs (2026 Alternative and indie) [FLAC 24-96]",
+      "trackId": 0
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "age": "0",
+        "ageHours": "16.800522650944444",
+        "ageMinutes": "1008.03135935",
+        "customFormatScore": "0",
+        "downloadClient": "Download client",
+        "downloadForced": "False",
+        "downloadUrl": "http://indexer.invalid/4e53481eea66",
+        "guid": "4ee002b4abad09ea487d038a09fe4757f1bad5d4224f767a41bad1e04dc6c1084ee002b4abad09ea487d038a09fe4757f1bad5d4224f767a41bad1e04dc6c1084ee002b4abad09ea487d038a09fe4757f1bad5d4224f767a41bad1e04dc6c1084ee002b4abad09ea487d038a09fe4757f1bad5d4224f767a41bad1e04dc6c108",
+        "indexer": "Indexer",
+        "indexerFlags": "Freeleech",
+        "nzbInfoUrl": "http://indexer.invalid/af15e273efbf",
+        "protocol": "2",
+        "publishedDate": "2026-10-16T02:33:55Z",
+        "releaseGroup": null,
+        "releaseSource": "UserInvokedSearch",
+        "size": "943057797",
+        "torrentInfoHash": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6"
+      },
+      "date": "2026-10-16T19:21:56Z",
+      "downloadId": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6",
+      "eventType": "grabbed",
+      "id": 302,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "FONTAINES D.C. - Dopamine Chamber (2026 Alternative and indie) [FLAC 24-96]",
+      "trackId": 0
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/01. Fontaines D.C. - Six Shot Morning.flac",
+        "fileId": "36645",
+        "importedPath": "/music/Fontaines D.C/01. Fontaines D.C. - Six Shot Morning.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "104531171"
+      },
+      "date": "2026-10-16T19:23:54Z",
+      "downloadId": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6",
+      "eventType": "trackFileImported",
+      "id": 303,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "01. Fontaines D.C. - Six Shot Morning",
+      "trackId": 250190
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/02. Fontaines D.C. - Marianne.flac",
+        "fileId": "36646",
+        "importedPath": "/music/Fontaines D.C/02. Fontaines D.C. - Marianne.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "83267001"
+      },
+      "date": "2026-10-16T19:23:54Z",
+      "downloadId": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6",
+      "eventType": "trackFileImported",
+      "id": 304,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "02. Fontaines D.C. - Marianne",
+      "trackId": 250191
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/03. Fontaines D.C. - Mimesis.flac",
+        "fileId": "36647",
+        "importedPath": "/music/Fontaines D.C/03. Fontaines D.C. - Mimesis.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "83513797"
+      },
+      "date": "2026-10-16T19:23:54Z",
+      "downloadId": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6",
+      "eventType": "trackFileImported",
+      "id": 305,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "03. Fontaines D.C. - Mimesis",
+      "trackId": 250192
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/04. Fontaines D.C. - Happy For You.flac",
+        "fileId": "36648",
+        "importedPath": "/music/Fontaines D.C/04. Fontaines D.C. - Happy For You.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "80718727"
+      },
+      "date": "2026-10-16T19:23:54Z",
+      "downloadId": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6",
+      "eventType": "trackFileImported",
+      "id": 306,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "04. Fontaines D.C. - Happy For You",
+      "trackId": 250193
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/05. Fontaines D.C. - Demolition.flac",
+        "fileId": "36649",
+        "importedPath": "/music/Fontaines D.C/05. Fontaines D.C. - Demolition.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "71846491"
+      },
+      "date": "2026-10-16T19:23:54Z",
+      "downloadId": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6",
+      "eventType": "trackFileImported",
+      "id": 307,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "05. Fontaines D.C. - Demolition",
+      "trackId": 250194
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/06. Fontaines D.C. - Tongue.flac",
+        "fileId": "36650",
+        "importedPath": "/music/Fontaines D.C/06. Fontaines D.C. - Tongue.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "68973817"
+      },
+      "date": "2026-10-16T19:23:54Z",
+      "downloadId": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6",
+      "eventType": "trackFileImported",
+      "id": 308,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "06. Fontaines D.C. - Tongue",
+      "trackId": 250195
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/07. Fontaines D.C. - One Man.flac",
+        "fileId": "36651",
+        "importedPath": "/music/Fontaines D.C/07. Fontaines D.C. - One Man.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "105524886"
+      },
+      "date": "2026-10-16T19:23:55Z",
+      "downloadId": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6",
+      "eventType": "trackFileImported",
+      "id": 309,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "07. Fontaines D.C. - One Man",
+      "trackId": 250196
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/08. Fontaines D.C. - Where Is Gone.flac",
+        "fileId": "36652",
+        "importedPath": "/music/Fontaines D.C/08. Fontaines D.C. - Where Is Gone.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "110559493"
+      },
+      "date": "2026-10-16T19:23:55Z",
+      "downloadId": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6",
+      "eventType": "trackFileImported",
+      "id": 310,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "08. Fontaines D.C. - Where Is Gone",
+      "trackId": 250197
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/09. Fontaines D.C. - You Miss Me.flac",
+        "fileId": "36653",
+        "importedPath": "/music/Fontaines D.C/09. Fontaines D.C. - You Miss Me.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "76764715"
+      },
+      "date": "2026-10-16T19:23:55Z",
+      "downloadId": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6",
+      "eventType": "trackFileImported",
+      "id": 311,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "09. Fontaines D.C. - You Miss Me",
+      "trackId": 250198
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/10. Fontaines D.C. - Japan.flac",
+        "fileId": "36654",
+        "importedPath": "/music/Fontaines D.C/10. Fontaines D.C. - Japan.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "70779504"
+      },
+      "date": "2026-10-16T19:23:55Z",
+      "downloadId": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6",
+      "eventType": "trackFileImported",
+      "id": 312,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "10. Fontaines D.C. - Japan",
+      "trackId": 250199
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/11. Fontaines D.C. - Intimate.flac",
+        "fileId": "36655",
+        "importedPath": "/music/Fontaines D.C/11. Fontaines D.C. - Intimate.flac",
+        "indexerFlags": "Freeleech",
+        "releaseGroup": null,
+        "size": "86394232"
+      },
+      "date": "2026-10-16T19:23:55Z",
+      "downloadId": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6",
+      "eventType": "trackFileImported",
+      "id": 313,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "11. Fontaines D.C. - Intimate",
+      "trackId": 250200
+    },
+    {
+      "albumId": 1820,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "releaseGroup": null
+      },
+      "date": "2026-10-16T19:23:56Z",
+      "downloadId": "892129fbc9ad42ccf84a23a9b80a31d3567d64a6",
+      "eventType": "downloadImported",
+      "id": 314,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "FONTAINES D.C. - Dopamine Chamber (2026 Alternative and indie) [FLAC 24-96] [ UIndex.org ]",
+      "trackId": 0
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "age": "938",
+        "ageHours": "22533.444009445473",
+        "ageMinutes": "1352006.6405669968",
+        "customFormatScore": "0",
+        "downloadClient": "Download client",
+        "downloadForced": "False",
+        "downloadUrl": "http://indexer.invalid/c4569763ecdb",
+        "guid": "8537e37eee5858576d13cab2bd02458b70d2e65ffcb3d7854504a7ebd351f6718537e37ee",
+        "indexer": "Indexer",
+        "indexerFlags": "0",
+        "nzbInfoUrl": "http://indexer.invalid/b81047b0d219",
+        "protocol": "1",
+        "publishedDate": "2024-03-23T20:21:48Z",
+        "releaseGroup": "OBZEN",
+        "releaseSource": "UserInvokedSearch",
+        "size": "992111000"
+      },
+      "date": "2026-10-18T17:48:26Z",
+      "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+      "eventType": "grabbed",
+      "id": 315,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "FONTAINES D.C.-Dogrel-24BIT-96KHZ-WEB-FLAC-2019-OBZEN",
+      "trackId": 0
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/01-fontaines_d.c.-big.flac",
+        "fileId": "36938",
+        "importedPath": "/music/Fontaines D.C/01-fontaines_d.c.-big.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "40838304"
+      },
+      "date": "2026-10-18T17:51:16Z",
+      "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+      "eventType": "trackFileImported",
+      "id": 316,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "01-fontaines_d.c.-big",
+      "trackId": 249914
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/02-fontaines_d.c.-sha_sha_sha.flac",
+        "fileId": "36939",
+        "importedPath": "/music/Fontaines D.C/02-fontaines_d.c.-sha_sha_sha.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "56231849"
+      },
+      "date": "2026-10-18T17:51:17Z",
+      "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+      "eventType": "trackFileImported",
+      "id": 317,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "02-fontaines_d.c.-sha_sha_sha",
+      "trackId": 249915
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/03-fontaines_d.c.-too_real.flac",
+        "fileId": "36940",
+        "importedPath": "/music/Fontaines D.C/03-fontaines_d.c.-too_real.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "94500069"
+      },
+      "date": "2026-10-18T17:51:17Z",
+      "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+      "eventType": "trackFileImported",
+      "id": 318,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "03-fontaines_d.c.-too_real",
+      "trackId": 249916
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/04-fontaines_d.c.-television_screens.flac",
+        "fileId": "36941",
+        "importedPath": "/music/Fontaines D.C/04-fontaines_d.c.-television_screens.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "88609702"
+      },
+      "date": "2026-10-18T17:51:17Z",
+      "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+      "eventType": "trackFileImported",
+      "id": 319,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "04-fontaines_d.c.-television_screens",
+      "trackId": 249917
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/05-fontaines_d.c.-hurricane_laughter.flac",
+        "fileId": "36942",
+        "importedPath": "/music/Fontaines D.C/05-fontaines_d.c.-hurricane_laughter.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "113367664"
+      },
+      "date": "2026-10-18T17:51:17Z",
+      "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+      "eventType": "trackFileImported",
+      "id": 320,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "05-fontaines_d.c.-hurricane_laughter",
+      "trackId": 249918
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/06-fontaines_d.c.-roys_tune.flac",
+        "fileId": "36943",
+        "importedPath": "/music/Fontaines D.C/06-fontaines_d.c.-roys_tune.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "67471679"
+      },
+      "date": "2026-10-18T17:51:17Z",
+      "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+      "eventType": "trackFileImported",
+      "id": 321,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "06-fontaines_d.c.-roys_tune",
+      "trackId": 249919
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/07-fontaines_d.c.-the_lotts.flac",
+        "fileId": "36944",
+        "importedPath": "/music/Fontaines D.C/07-fontaines_d.c.-the_lotts.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "109959686"
+      },
+      "date": "2026-10-18T17:51:17Z",
+      "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+      "eventType": "trackFileImported",
+      "id": 322,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "07-fontaines_d.c.-the_lotts",
+      "trackId": 249920
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/08-fontaines_d.c.-chequeless_reckless.flac",
+        "fileId": "36945",
+        "importedPath": "/music/Fontaines D.C/08-fontaines_d.c.-chequeless_reckless.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "51034431"
+      },
+      "date": "2026-10-18T17:51:17Z",
+      "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+      "eventType": "trackFileImported",
+      "id": 323,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "08-fontaines_d.c.-chequeless_reckless",
+      "trackId": 249921
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/09-fontaines_d.c.-liberty_belle.flac",
+        "fileId": "36946",
+        "importedPath": "/music/Fontaines D.C/09-fontaines_d.c.-liberty_belle.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "56882834"
+      },
+      "date": "2026-10-18T17:51:17Z",
+      "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+      "eventType": "trackFileImported",
+      "id": 324,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "09-fontaines_d.c.-liberty_belle",
+      "trackId": 249922
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/10-fontaines_d.c.-boys_in_the_better_land.flac",
+        "fileId": "36947",
+        "importedPath": "/music/Fontaines D.C/10-fontaines_d.c.-boys_in_the_better_land.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "117033845"
+      },
+      "date": "2026-10-18T17:51:17Z",
+      "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+      "eventType": "trackFileImported",
+      "id": 325,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "10-fontaines_d.c.-boys_in_the_better_land",
+      "trackId": 249923
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/11-fontaines_d.c.-dublin_city_sky.flac",
+        "fileId": "36948",
+        "importedPath": "/music/Fontaines D.C/11-fontaines_d.c.-dublin_city_sky.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "OBZEN",
+        "size": "105156631"
+      },
+      "date": "2026-10-18T17:51:17Z",
+      "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+      "eventType": "trackFileImported",
+      "id": 326,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "11-fontaines_d.c.-dublin_city_sky",
+      "trackId": 249924
+    },
+    {
+      "albumId": 1816,
+      "artistId": 96,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "releaseGroup": "OBZEN"
+      },
+      "date": "2026-10-18T17:51:18Z",
+      "downloadId": "184e6fedb925a7e32e6089395c80fbb5",
+      "eventType": "downloadImported",
+      "id": 327,
+      "quality": {
+        "quality": {
+          "id": 21,
+          "name": "FLAC 24bit"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "FONTAINES D.C.-Dogrel-24BIT-96KHZ-WEB-FLAC-2019-OBZEN",
+      "trackId": 0
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "age": "0",
+        "ageHours": "1.8986631002777778",
+        "ageMinutes": "113.91978688333333",
+        "customFormatScore": "0",
+        "downloadClient": "Download client",
+        "downloadForced": "False",
+        "downloadUrl": "http://indexer.invalid/3cd07c753cc1",
+        "guid": "82d32385c38268859e34e5f267482ab8e8a5784efe4dce01d7fc0b4c6bfde38782d3",
+        "indexer": "Indexer",
+        "indexerFlags": "0",
+        "nzbInfoUrl": "http://indexer.invalid/c802a3976f58",
+        "protocol": "UsenetDownloadProtocol",
+        "publishedDate": "2026-11-05T16:13:30Z",
+        "releaseGroup": "AUD",
+        "releaseSource": "Rss",
+        "size": "275947386"
+      },
+      "date": "2026-11-05T18:07:25Z",
+      "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+      "eventType": "grabbed",
+      "id": 624,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Royal Blood-Dead Company-16BIT-WEB-FLAC-2026-ENViED-AUD",
+      "trackId": 0
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/01-royal_blood-dead_company-d6a74db2.flac",
+        "fileId": "39612",
+        "importedPath": "/music/Royal Blood/01-royal_blood-dead_company-d6a74db2.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "AUD",
+        "size": "26328272"
+      },
+      "date": "2026-11-05T18:08:56Z",
+      "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+      "eventType": "trackFileImported",
+      "id": 625,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "01-royal_blood-dead_company-d6a74db2",
+      "trackId": 247793
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/02-royal_blood-swallow_the_bomb-56dcb7c7.flac",
+        "fileId": "39613",
+        "importedPath": "/music/Royal Blood/02-royal_blood-swallow_the_bomb-56dcb7c7.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "AUD",
+        "size": "25787582"
+      },
+      "date": "2026-11-05T18:08:56Z",
+      "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+      "eventType": "trackFileImported",
+      "id": 626,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "02-royal_blood-swallow_the_bomb-56dcb7c7",
+      "trackId": 247794
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/03-royal_blood-ten_over_ten-8be26a0b.flac",
+        "fileId": "39614",
+        "importedPath": "/music/Royal Blood/03-royal_blood-ten_over_ten-8be26a0b.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "AUD",
+        "size": "25665746"
+      },
+      "date": "2026-11-05T18:08:57Z",
+      "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+      "eventType": "trackFileImported",
+      "id": 627,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "03-royal_blood-ten_over_ten-8be26a0b",
+      "trackId": 247795
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/04-royal_blood-mother_never_told_you-4b9de545.flac",
+        "fileId": "39615",
+        "importedPath": "/music/Royal Blood/04-royal_blood-mother_never_told_you-4b9de545.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "AUD",
+        "size": "23250800"
+      },
+      "date": "2026-11-05T18:08:57Z",
+      "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+      "eventType": "trackFileImported",
+      "id": 628,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "04-royal_blood-mother_never_told_you-4b9de545",
+      "trackId": 247796
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/05-royal_blood-nowhere_all_along-1167dde1.flac",
+        "fileId": "39616",
+        "importedPath": "/music/Royal Blood/05-royal_blood-nowhere_all_along-1167dde1.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "AUD",
+        "size": "27577183"
+      },
+      "date": "2026-11-05T18:08:57Z",
+      "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+      "eventType": "trackFileImported",
+      "id": 629,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "05-royal_blood-nowhere_all_along-1167dde1",
+      "trackId": 247797
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/06-royal_blood-ride-449daf81.flac",
+        "fileId": "39617",
+        "importedPath": "/music/Royal Blood/06-royal_blood-ride-449daf81.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "AUD",
+        "size": "27432095"
+      },
+      "date": "2026-11-05T18:08:57Z",
+      "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+      "eventType": "trackFileImported",
+      "id": 630,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "06-royal_blood-ride-449daf81",
+      "trackId": 247798
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/07-royal_blood-rear_view_mirror-03c5cf88.flac",
+        "fileId": "39618",
+        "importedPath": "/music/Royal Blood/07-royal_blood-rear_view_mirror-03c5cf88.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "AUD",
+        "size": "21699207"
+      },
+      "date": "2026-11-05T18:08:57Z",
+      "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+      "eventType": "trackFileImported",
+      "id": 631,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "07-royal_blood-rear_view_mirror-03c5cf88",
+      "trackId": 247799
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/08-royal_blood-take_em_all-91a79e9b.flac",
+        "fileId": "39619",
+        "importedPath": "/music/Royal Blood/08-royal_blood-take_em_all-91a79e9b.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "AUD",
+        "size": "24757370"
+      },
+      "date": "2026-11-05T18:08:57Z",
+      "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+      "eventType": "trackFileImported",
+      "id": 632,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "08-royal_blood-take_em_all-91a79e9b",
+      "trackId": 247800
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/09-royal_blood-tapping_out-2338a219.flac",
+        "fileId": "39620",
+        "importedPath": "/music/Royal Blood/09-royal_blood-tapping_out-2338a219.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "AUD",
+        "size": "22844262"
+      },
+      "date": "2026-11-05T18:08:57Z",
+      "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+      "eventType": "trackFileImported",
+      "id": 633,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "09-royal_blood-tapping_out-2338a219",
+      "trackId": 247801
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "downloadClient": "Download client",
+        "droppedPath": "/downloads/10-royal_blood-the_closer-baa04490.flac",
+        "fileId": "39621",
+        "importedPath": "/music/Royal Blood/10-royal_blood-the_closer-baa04490.flac",
+        "indexerFlags": "0",
+        "releaseGroup": "AUD",
+        "size": "28477817"
+      },
+      "date": "2026-11-05T18:08:58Z",
+      "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+      "eventType": "trackFileImported",
+      "id": 634,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "10-royal_blood-the_closer-baa04490",
+      "trackId": 247802
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "data": {
+        "releaseGroup": "AUD"
+      },
+      "date": "2026-11-05T18:08:59Z",
+      "downloadId": "d593bdc9a06e10766a4d6453c8c087b5",
+      "eventType": "downloadImported",
+      "id": 635,
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "sourceTitle": "Royal Blood-Dead Company-16BIT-WEB-FLAC-2026-ENViED-AUD",
+      "trackId": 0
+    }
+  ],
+  "recordedAt": "2026-12-08T11:24:05Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/history/since?date=2026-01-01T00:00:00Z"
+  },
+  "status": 200
+}

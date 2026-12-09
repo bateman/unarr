@@ -71,6 +71,11 @@ struct Args {
     #[arg(long, env = "UNARR_FFPROBE")]
     ffprobe: Option<PathBuf>,
 
+    /// The fpcalc binary for Lidarr's audio fingerprints; `fpcalc` on the
+    /// PATH when unset.
+    #[arg(long, env = "UNARR_FPCALC")]
+    fpcalc: Option<PathBuf>,
+
     #[command(subcommand)]
     command: Option<Command>,
 }
@@ -572,7 +577,16 @@ fn open_database(
                     );
                 }
                 Personality::Lidarr => {
-                    tracing::warn!("import not implemented yet for {}", personality.app_name())
+                    let report = unarr_import::lidarr::import(&source, &db)?;
+                    tracing::info!(
+                        from = %src.display(),
+                        migration = report.migration_version,
+                        artists = report.counts.get("Artists").copied().unwrap_or(0),
+                        albums = report.counts.get("Albums").copied().unwrap_or(0),
+                        tracks = report.counts.get("Tracks").copied().unwrap_or(0),
+                        files = report.counts.get("TrackFiles").copied().unwrap_or(0),
+                        "imported legacy database"
+                    );
                 }
             }
         }
@@ -588,7 +602,9 @@ fn open_database(
         Personality::Prowlarr => {
             db.call_blocking(|conn| unarr_core::store::prowlarr::ensure_default_app_sync_profile(conn))?
         }
-        Personality::Lidarr => {}
+        // The audio qualities, the quality and metadata profiles, the delay
+        // profile and the metadata writers of a blank start.
+        Personality::Lidarr => db.call_blocking(|conn| unarr_core::music::defaults::ensure(conn))?,
     }
     // `ProviderFactory.Handle(ApplicationStartedEvent)`: the providers of
     // every kind whose implementation is gone are removed, then
@@ -600,7 +616,7 @@ fn open_database(
             unarr_api::routes::metadata_writes::insert_missing_consumers(conn, personality)
         })?;
     }
-    if personality == Personality::Prowlarr {
+    if matches!(personality, Personality::Prowlarr | Personality::Lidarr) {
         db.call_blocking(move |conn| {
             unarr_api::routes::providers::remove_missing_implementations(conn, personality).map(|_| ())
         })?;
@@ -1084,6 +1100,7 @@ fn main() -> anyhow::Result<()> {
         .map(|name| parse_personality(name))
         .collect::<anyhow::Result<_>>()?;
     unarr_core::mediafiles::mediainfo::set_ffprobe_path(args.ffprobe.clone());
+    unarr_core::music::fingerprint::set_fpcalc_path(args.fpcalc.clone());
     match unarr_core::mediafiles::mediainfo::ffprobe_version() {
         Some(v) => tracing::info!(ffprobe = %v, "media info enabled"),
         None => tracing::warn!(

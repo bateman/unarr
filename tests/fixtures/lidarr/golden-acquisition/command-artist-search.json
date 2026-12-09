@@ -1,0 +1,33 @@
+{
+  "body": {
+    "body": {
+      "artistId": 51,
+      "isExclusive": false,
+      "isLongRunning": false,
+      "isTypeExclusive": false,
+      "name": "ArtistSearch",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Artist Search",
+    "id": 522747,
+    "name": "ArtistSearch",
+    "priority": "normal",
+    "queued": "2026-12-08T19:09:04Z",
+    "result": "unknown",
+    "sendUpdatesToClient": true,
+    "status": "queued",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-08T19:09:04Z",
+  "request": {
+    "body": "bodies/command-artist-search.json",
+    "method": "POST",
+    "path": "/api/v1/command"
+  },
+  "status": 201
+}

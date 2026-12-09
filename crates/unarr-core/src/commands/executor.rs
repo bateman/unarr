@@ -64,6 +64,11 @@ pub enum Event {
     /// The same for Radarr: `MovieFileImportedEvent`,
     /// `MovieFileDeletedEvent`, `DownloadCompletedEvent` and the rest.
     MovieImport(Box<crate::movies::import::events::MovieImportEvent>),
+    /// Lidarr's `AlbumGrabbedEvent`: the albums of a release sent to a
+    /// client.
+    AlbumsGrabbed { album_ids: Vec<i64> },
+    /// What Lidarr's import raised.
+    MusicImport(Box<crate::music::import::events::MusicImportEvent>),
     /// `SeriesUpdatedEvent` and `MediaCoversUpdatedEvent` with a change:
     /// the series resource the UI holds is stale.
     SeriesUpdated { series_id: i64 },
@@ -80,6 +85,9 @@ pub enum Event {
         collection_id: i64,
         action: CollectionAction,
     },
+    /// No event of the originals: a marker the relay answers once it has
+    /// told everything sent before it ([`Runtime::flush_events`]).
+    Flushed(Arc<tokio::sync::Notify>),
 }
 
 /// What happened to a collection.
@@ -122,6 +130,8 @@ pub struct Runtime {
     /// Radarr's downloads, searches and indexers, when the application is
     /// Radarr; the series side below is then never asked.
     movies: Option<MovieSide>,
+    /// Lidarr's, when the application is Lidarr.
+    music: Option<crate::music::commands::MusicSide>,
     db: Db,
     queue: Arc<CommandQueue>,
     downloads: Arc<Downloads>,
@@ -143,12 +153,18 @@ pub struct Runtime {
     is_docker: bool,
     /// Set at shutdown: the workers take no further command.
     stopping: std::sync::atomic::AtomicBool,
+    /// Commands between their start and the end of what follows it (the
+    /// hub told, the scheduled task's run recorded): the queue already
+    /// reads them as ended while that runs.
+    executing: std::sync::atomic::AtomicUsize,
     /// How many commands may wait on another command at once: one worker
     /// fewer than there are, so that the command waited for can run.
     waiting_on_commands: tokio::sync::Semaphore,
     notifier: Arc<Notifier>,
     /// Radarr's notifications, over the same connections and transports.
     movie_notifier: Option<Arc<crate::movies::notifications::MovieNotifier>>,
+    /// Lidarr's notifications, over the series side's.
+    music_notifier: Option<Arc<crate::music::notifications::MusicNotifier>>,
     /// When the runtime came up, for the health checks' startup grace.
     started_at: DateTime<Utc>,
     /// `_hasRunHealthChecksAfterGracePeriod`: health verdicts reach the
@@ -231,6 +247,30 @@ impl Runtime {
         .await
     }
 
+    /// Lidarr's runtime: the same queue, workers and scheduler, with the
+    /// commands about music done by `side`.
+    pub async fn new_lidarr(
+        db: Db,
+        side: crate::music::commands::MusicSide,
+        clock: Clock,
+        identity: Identity,
+    ) -> anyhow::Result<Arc<Runtime>> {
+        let downloads = Arc::new(Downloads::new(
+            db.clone(),
+            crate::downloadclients::DownloadClientService::new(db.clone()),
+        ));
+        Self::new_full(
+            crate::Personality::Lidarr,
+            None,
+            Some(side),
+            db,
+            downloads,
+            clock,
+            identity,
+        )
+        .await
+    }
+
     /// Prowlarr's runtime: the same queue, workers and scheduler, with
     /// Prowlarr's commands and tasks; the series side is built and left
     /// alone.
@@ -251,6 +291,18 @@ impl Runtime {
         clock: Clock,
         identity: Identity,
     ) -> anyhow::Result<Arc<Runtime>> {
+        Self::new_full(personality, movies, None, db, downloads, clock, identity).await
+    }
+
+    async fn new_full(
+        personality: crate::Personality,
+        movies: Option<MovieSide>,
+        music: Option<crate::music::commands::MusicSide>,
+        db: Db,
+        downloads: Arc<Downloads>,
+        clock: Clock,
+        identity: Identity,
+    ) -> anyhow::Result<Arc<Runtime>> {
         crate::time::process_start();
         let queue = Arc::new(CommandQueue::open_for(db.clone(), personality).await?);
         let now = clock();
@@ -260,9 +312,16 @@ impl Runtime {
         if let Some(side) = &movies {
             side.downloads.set_commands(queue.clone());
         }
+        if let Some(side) = &music {
+            side.downloads.set_commands(queue.clone());
+        }
         // Radarr's Discord, webhook and Plex go out through Radarr's proxy
         // and certificate settings, not through Sonarr's.
-        let notifier = Arc::new(match movies.as_ref().and_then(|side| side.http.clone()) {
+        let own_http = movies
+            .as_ref()
+            .and_then(|side| side.http.clone())
+            .or_else(|| music.as_ref().and_then(|side| side.http.clone()));
+        let notifier = Arc::new(match own_http.clone() {
             Some(http) => Notifier::with_client(db.clone(), http, identity, now),
             None => Notifier::new(db.clone(), identity, now),
         });
@@ -271,6 +330,11 @@ impl Runtime {
             let movie_notifier = Arc::new(crate::movies::notifications::MovieNotifier::new(notifier.clone()));
             side.downloads.set_notifier(movie_notifier.clone());
             movie_notifier
+        });
+        let music_notifier = music.as_ref().map(|side| {
+            let n = Arc::new(crate::music::notifications::MusicNotifier::new(notifier.clone()));
+            side.downloads.set_notifier(n.clone());
+            n
         });
         // Room for a scan of the whole library, which raises an event per
         // file gone: a listener that falls behind loses the oldest, and the
@@ -288,21 +352,26 @@ impl Runtime {
                 let _ = events.send(Event::MovieGrabbed { movie_id });
             }));
         }
+        if let Some(side) = &music {
+            let events: broadcast::Sender<Event> = events.clone();
+            side.downloads.set_grab_listener(Box::new(move |album_ids| {
+                let _ = events.send(Event::AlbumsGrabbed { album_ids });
+            }));
+        }
         // Radarr's covers and metadata go out through its own client,
         // that is through its own proxy and certificate settings, from
         // the start: `set_upstreams` is only called to redirect them.
-        let metadata_client = movies
-            .as_ref()
-            .and_then(|side| side.http.clone())
-            .unwrap_or_else(|| crate::http::shared().clone());
+        let metadata_client = own_http.unwrap_or_else(|| crate::http::shared().clone());
         let runtime = Arc::new(Runtime {
             personality,
             search: SearchService::new(db.clone()).with_queue(downloads.queue_source()),
-            indexers: match &movies {
-                Some(side) => side.indexers.clone(),
-                None => IndexerService::new(db.clone()),
+            indexers: match (&movies, &music) {
+                (Some(side), _) => side.indexers.clone(),
+                (None, Some(side)) => side.indexers.clone(),
+                (None, None) => IndexerService::new(db.clone()),
             },
             movies,
+            music,
             db,
             queue,
             downloads,
@@ -315,9 +384,11 @@ impl Runtime {
             health_statuses: Mutex::new(None),
             is_docker: std::path::Path::new("/.dockerenv").exists(),
             stopping: std::sync::atomic::AtomicBool::new(false),
+            executing: std::sync::atomic::AtomicUsize::new(0),
             waiting_on_commands: tokio::sync::Semaphore::new(WORKERS - 1),
             notifier,
             movie_notifier,
+            music_notifier,
             started_at: now,
             health_armed: std::sync::atomic::AtomicBool::new(false),
             metadata: std::sync::RwLock::new(Arc::new(crate::metadata::Skyhook::new(
@@ -463,6 +534,11 @@ impl Runtime {
         &self.notifier
     }
 
+    /// Lidarr's notifications; `None` for the other runtimes.
+    pub fn music_notifier(&self) -> Option<&Arc<crate::music::notifications::MusicNotifier>> {
+        self.music_notifier.as_ref()
+    }
+
     /// Radarr's notifications; `None` for Sonarr's runtime.
     pub fn movie_notifier(&self) -> Option<&Arc<crate::movies::notifications::MovieNotifier>> {
         self.movie_notifier.as_ref()
@@ -508,9 +584,10 @@ impl Runtime {
     /// `HealthCheckCompleteEvent`.
     async fn check_health_sets(&self, sets: &[(CheckSet, Option<ImportFailure>)]) -> bool {
         let now = self.now();
-        let clients = match &self.movies {
-            Some(side) => side.downloads.clients(),
-            None => self.downloads.clients(),
+        let clients = match (&self.movies, &self.music) {
+            (Some(side), _) => side.downloads.clients(),
+            (None, Some(side)) => side.downloads.clients(),
+            (None, None) => self.downloads.clients(),
         };
         let failure = sets.iter().find_map(|(_, f)| f.clone());
         let ctx = health::Context {
@@ -718,19 +795,40 @@ impl Runtime {
         }
     }
 
-    /// Wait until no command is queued or started and no health run is in
-    /// flight. For tests and the contract replay.
+    /// Wait until no command is queued, started or still ending and no
+    /// health run is in flight. For tests and the contract replay.
     pub async fn wait_idle(&self) {
+        use std::sync::atomic::Ordering;
         loop {
             self.queue.wait_idle().await;
+            while self.executing.load(Ordering::SeqCst) > 0 {
+                tokio::select! {
+                    _ = self.queue.changed() => {}
+                    _ = tokio::time::sleep(std::time::Duration::from_millis(50)) => {}
+                }
+            }
             let runs: Vec<tokio::task::JoinHandle<()>> =
                 std::mem::take(&mut *self.health_runs.lock().recover());
-            if runs.is_empty() {
-                return;
-            }
             for run in runs {
                 let _ = run.await;
             }
+            if !self.queue.is_busy()
+                && self.executing.load(Ordering::SeqCst) == 0
+                && self.health_runs.lock().recover().is_empty()
+            {
+                return;
+            }
+        }
+    }
+
+    /// Wait until whoever relays the events (the API's hub relay) has told
+    /// every event sent before this call. For tests and the contract
+    /// replay: the relay reads what it sends, so it can trail the queue.
+    /// Returns at once when nobody listens.
+    pub async fn flush_events(&self) {
+        let told = Arc::new(tokio::sync::Notify::new());
+        if self.events.send(Event::Flushed(told.clone())).is_ok() {
+            told.notified().await;
         }
     }
 
@@ -909,6 +1007,16 @@ impl Runtime {
     /// `ExecuteCommand`: a started command run to its end, the result
     /// recorded, the scheduled task updated.
     pub async fn execute(&self, model: CommandModel) {
+        /// The command counted in [`Runtime::wait_idle`] until it returns.
+        struct Executing<'a>(&'a Runtime);
+        impl Drop for Executing<'_> {
+            fn drop(&mut self) {
+                self.0.executing.fetch_sub(1, std::sync::atomic::Ordering::SeqCst);
+                self.0.queue.notify();
+            }
+        }
+        self.executing.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        let _executing = Executing(self);
         let id = model.id;
         let name = model.name();
         tracing::trace!(name, id, "command started");
@@ -1072,6 +1180,9 @@ impl Runtime {
         };
         if let Some(side) = &self.movies {
             return self.run_radarr(side, model, trigger).await;
+        }
+        if let Some(side) = &self.music {
+            return self.run_lidarr(side, model, trigger).await;
         }
         if self.personality == crate::Personality::Prowlarr {
             return self.run_prowlarr(model, id, trigger).await;
@@ -1342,7 +1453,14 @@ impl Runtime {
                 self.progress(id, "No update available".into());
                 Ok(())
             }
-            CommandBody::RenameMovieFolder { .. }
+            CommandBody::AlbumSearch { .. }
+            | CommandBody::ArtistSearch { .. }
+            | CommandBody::MissingAlbumSearch { .. }
+            | CommandBody::CutoffUnmetAlbumSearch { .. }
+            | CommandBody::ManualImportTracks { .. }
+            | CommandBody::RescanFolders { .. }
+            | CommandBody::RenameTrackFiles { .. }
+            | CommandBody::RenameMovieFolder { .. }
             | CommandBody::MoviesSearch { .. }
             | CommandBody::MissingMoviesSearch { .. }
             | CommandBody::CutoffUnmetMoviesSearch { .. }
@@ -1357,6 +1475,196 @@ impl Runtime {
             | CommandBody::RefreshMovie { .. } => {
                 anyhow::bail!("{} is not a command of this application", model.name())
             }
+        }
+    }
+
+    /// Lidarr's commands: the ones about music done by its side, the ones
+    /// with no media in them as for the others.
+    async fn run_lidarr(
+        &self,
+        side: &crate::music::commands::MusicSide,
+        model: &CommandModel,
+        trigger: Trigger,
+    ) -> anyhow::Result<()> {
+        use crate::music::commands;
+        let id = model.id;
+        let now = self.now();
+        let progress = |message: String| self.progress(id, message);
+        let outcome = match &model.body {
+            CommandBody::RssSync => commands::rss_sync(side, &self.db, now, &progress).await?,
+            CommandBody::AlbumSearch { album_ids } => {
+                commands::album_search(side, album_ids, trigger.user_invoked, now, &progress).await?
+            }
+            CommandBody::ArtistSearch { artist_id } => {
+                commands::artist_search(side, *artist_id, trigger.user_invoked, now, &progress).await?
+            }
+            CommandBody::MissingAlbumSearch { artist_id } => {
+                commands::missing_album_search(
+                    side,
+                    &self.db,
+                    *artist_id,
+                    trigger.user_invoked,
+                    now,
+                    &progress,
+                )
+                .await?
+            }
+            CommandBody::CutoffUnmetAlbumSearch { artist_id } => {
+                commands::cutoff_unmet_album_search(
+                    side,
+                    &self.db,
+                    *artist_id,
+                    trigger.user_invoked,
+                    now,
+                    &progress,
+                )
+                .await?
+            }
+            CommandBody::RefreshMonitoredDownloads => {
+                side.downloads.refresh(now).await?;
+                self.emit(Event::QueueUpdated);
+                self.queue
+                    .push(
+                        CommandBody::ProcessMonitoredDownloads,
+                        CommandPriority::High,
+                        CommandTrigger::Unspecified,
+                        now,
+                    )
+                    .await?;
+                return Ok(());
+            }
+            CommandBody::ProcessMonitoredDownloads => {
+                let env = self.music_decision_env(side).await?;
+                let events =
+                    crate::music::import::completed::process_monitored_downloads(&side.downloads, env)
+                        .await?;
+                self.emit_music_import_events(side, events).await;
+                // `DownloadsProcessedEvent` -> the queue.
+                self.emit(Event::QueueUpdated);
+                return Ok(());
+            }
+            CommandBody::ManualImportTracks {
+                files,
+                import_mode,
+                replace_existing_files,
+            } => {
+                let env = self.music_decision_env(side).await?;
+                let (downloads, files, mode, replace) = (
+                    side.downloads.clone(),
+                    files.clone(),
+                    *import_mode,
+                    *replace_existing_files,
+                );
+                let (_, events, message) = tokio::task::spawn_blocking(move || {
+                    crate::music::import::manual::execute(&env, &downloads, &files, mode, replace)
+                })
+                .await?;
+                self.emit_music_import_events(side, events).await;
+                side.downloads.rebuild_queue_now(self.now());
+                self.emit(Event::QueueUpdated);
+                progress(message);
+                return Ok(());
+            }
+            CommandBody::RescanFolders {
+                folders,
+                filter,
+                add_new_artists,
+                artist_ids,
+            } => {
+                let env = self.music_decision_env(side).await?;
+                let options = crate::music::import::scan::ScanOptions {
+                    folders: folders.clone(),
+                    filter: crate::music::import::scan::parse_filter(filter),
+                    add_new_artists: *add_new_artists,
+                    artist_ids: artist_ids.clone().unwrap_or_default(),
+                };
+                let (events, message) =
+                    tokio::task::spawn_blocking(move || crate::music::import::scan::scan(&env, &options))
+                        .await?;
+                self.emit_music_import_events(side, events).await;
+                progress(message);
+                return Ok(());
+            }
+            CommandBody::RenameTrackFiles { artist_id, files } => {
+                let env = self.music_decision_env(side).await?;
+                let (artist_id, files) = (*artist_id, files.clone());
+                let (events, messages) = tokio::task::spawn_blocking(move || {
+                    crate::music::import::rename::rename_files(&env, artist_id, &files)
+                })
+                .await?;
+                for m in messages {
+                    progress(m);
+                }
+                self.emit_music_import_events(side, events).await;
+                return Ok(());
+            }
+            CommandBody::MessagingCleanup => return self.queue.clean(now).await,
+            CommandBody::CheckHealth => {
+                self.check_health(CheckSet::All).await;
+                return Ok(());
+            }
+            CommandBody::ClearBlocklist
+            | CommandBody::ClearLog
+            | CommandBody::DeleteLogFiles
+            | CommandBody::DeleteUpdateLogFiles
+            | CommandBody::ResetApiKey => return self.run_shared(model, id, trigger).await,
+            _ => anyhow::bail!("{} is not a command of this application", model.name()),
+        };
+        if outcome.pending_changed {
+            self.emit(Event::QueueUpdated);
+        }
+        Ok(())
+    }
+
+    /// What Lidarr's import decisions read: the settings, `fpcalc` and
+    /// AcoustID, the clock.
+    async fn music_decision_env(
+        &self,
+        side: &crate::music::commands::MusicSide,
+    ) -> anyhow::Result<crate::music::import::decide::DecisionEnv> {
+        let (config, allow) = self
+            .db
+            .call(|conn| {
+                Ok((
+                    crate::store::config::MediaManagementConfig::load(conn)?,
+                    crate::music::fingerprint::AllowFingerprinting::load(conn)?,
+                ))
+            })
+            .await?;
+        Ok(crate::music::import::decide::DecisionEnv {
+            db: self.db.clone(),
+            acoustid: Some(crate::music::fingerprint::AcoustIdClient {
+                client: side.http.clone().unwrap_or_else(|| crate::http::shared().clone()),
+                upstreams: self.augment().upstreams().clone(),
+            }),
+            fpcalc: crate::music::fingerprint::detected(),
+            allow_fingerprinting: allow,
+            config,
+            now: self.now(),
+        })
+    }
+
+    /// [`Self::music_decision_env`] for Lidarr's side, for the API's
+    /// manual import.
+    pub async fn music_env(&self) -> anyhow::Result<crate::music::import::decide::DecisionEnv> {
+        let side = self.music.as_ref().ok_or_else(|| anyhow::anyhow!("not Lidarr"))?;
+        self.music_decision_env(side).await
+    }
+
+    /// What Lidarr's import raised: told to the hub, and to the
+    /// notifications.
+    async fn emit_music_import_events(
+        &self,
+        side: &crate::music::commands::MusicSide,
+        events: Vec<crate::music::import::events::MusicImportEvent>,
+    ) {
+        if let Some(notifier) = &self.music_notifier {
+            notifier
+                .on_import_events(&events, &side.downloads, self.now())
+                .await;
+        }
+        for e in events {
+            self.emit(Event::MusicImport(Box::new(e)));
         }
     }
 
@@ -2816,7 +3124,7 @@ impl Runtime {
                     &env,
                     &path,
                     import_mode,
-                    series.as_ref(),
+                    series.as_deref(),
                     item.as_ref(),
                     now,
                 );

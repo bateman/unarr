@@ -1,0 +1,210 @@
+{
+  "body": [
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/10-royal_blood-the_closer-baa04490.flac",
+      "newPath": "/music/Royal Blood/Dead Company (2026)/Royal Blood - Dead Company - 10 - The Closer.flac",
+      "trackFileId": 39621,
+      "trackNumbers": [
+        10
+      ]
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/09-royal_blood-tapping_out-2338a219.flac",
+      "newPath": "/music/Royal Blood/Dead Company (2026)/Royal Blood - Dead Company - 09 - Tapping Out.flac",
+      "trackFileId": 39620,
+      "trackNumbers": [
+        9
+      ]
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/08-royal_blood-take_em_all-91a79e9b.flac",
+      "newPath": "/music/Royal Blood/Dead Company (2026)/Royal Blood - Dead Company - 08 - Take ’Em All.flac",
+      "trackFileId": 39619,
+      "trackNumbers": [
+        8
+      ]
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/07-royal_blood-rear_view_mirror-03c5cf88.flac",
+      "newPath": "/music/Royal Blood/Dead Company (2026)/Royal Blood - Dead Company - 07 - Rear View Mirror.flac",
+      "trackFileId": 39618,
+      "trackNumbers": [
+        7
+      ]
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/06-royal_blood-ride-449daf81.flac",
+      "newPath": "/music/Royal Blood/Dead Company (2026)/Royal Blood - Dead Company - 06 - Ride.flac",
+      "trackFileId": 39617,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/05-royal_blood-nowhere_all_along-1167dde1.flac",
+      "newPath": "/music/Royal Blood/Dead Company (2026)/Royal Blood - Dead Company - 05 - Nowhere All Along.flac",
+      "trackFileId": 39616,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/04-royal_blood-mother_never_told_you-4b9de545.flac",
+      "newPath": "/music/Royal Blood/Dead Company (2026)/Royal Blood - Dead Company - 04 - Mother Never Told You.flac",
+      "trackFileId": 39615,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/03-royal_blood-ten_over_ten-8be26a0b.flac",
+      "newPath": "/music/Royal Blood/Dead Company (2026)/Royal Blood - Dead Company - 03 - Ten Over Ten.flac",
+      "trackFileId": 39614,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/02-royal_blood-swallow_the_bomb-56dcb7c7.flac",
+      "newPath": "/music/Royal Blood/Dead Company (2026)/Royal Blood - Dead Company - 02 - Swallow the Bomb.flac",
+      "trackFileId": 39613,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 1778,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/01-royal_blood-dead_company-d6a74db2.flac",
+      "newPath": "/music/Royal Blood/Dead Company (2026)/Royal Blood - Dead Company - 01 - Dead Company.flac",
+      "trackFileId": 39612,
+      "trackNumbers": [
+        1
+      ]
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/10 - Waves.mp3",
+      "newPath": "/music/Royal Blood/Back to the Water Below (2023)/Royal Blood - Back to the Water Below - 10 - Waves.mp3",
+      "trackFileId": 19046,
+      "trackNumbers": [
+        10
+      ]
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/09 - There Goes My Cool.mp3",
+      "newPath": "/music/Royal Blood/Back to the Water Below (2023)/Royal Blood - Back to the Water Below - 09 - There Goes My Cool.mp3",
+      "trackFileId": 19045,
+      "trackNumbers": [
+        9
+      ]
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/08 - High Waters.mp3",
+      "newPath": "/music/Royal Blood/Back to the Water Below (2023)/Royal Blood - Back to the Water Below - 08 - High Waters.mp3",
+      "trackFileId": 19044,
+      "trackNumbers": [
+        8
+      ]
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/07 - How Many More Times.mp3",
+      "newPath": "/music/Royal Blood/Back to the Water Below (2023)/Royal Blood - Back to the Water Below - 07 - How Many More Times.mp3",
+      "trackFileId": 19043,
+      "trackNumbers": [
+        7
+      ]
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/06 - Triggers.mp3",
+      "newPath": "/music/Royal Blood/Back to the Water Below (2023)/Royal Blood - Back to the Water Below - 06 - Triggers.mp3",
+      "trackFileId": 19042,
+      "trackNumbers": [
+        6
+      ]
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/05 - Tell Me When It’s Too Late.mp3",
+      "newPath": "/music/Royal Blood/Back to the Water Below (2023)/Royal Blood - Back to the Water Below - 05 - Tell Me When It’s Too Late.mp3",
+      "trackFileId": 19041,
+      "trackNumbers": [
+        5
+      ]
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/04 - The Firing Line.mp3",
+      "newPath": "/music/Royal Blood/Back to the Water Below (2023)/Royal Blood - Back to the Water Below - 04 - The Firing Line.mp3",
+      "trackFileId": 19040,
+      "trackNumbers": [
+        4
+      ]
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/03 - Pull Me Through.mp3",
+      "newPath": "/music/Royal Blood/Back to the Water Below (2023)/Royal Blood - Back to the Water Below - 03 - Pull Me Through.mp3",
+      "trackFileId": 19039,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/02 - Shiner In The Dark.mp3",
+      "newPath": "/music/Royal Blood/Back to the Water Below (2023)/Royal Blood - Back to the Water Below - 02 - Shiner in the Dark.mp3",
+      "trackFileId": 19038,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 659,
+      "artistId": 65,
+      "existingPath": "/music/Royal Blood/01 - Mountains At Midnight.mp3",
+      "newPath": "/music/Royal Blood/Back to the Water Below (2023)/Royal Blood - Back to the Water Below - 01 - Mountains at Midnight.mp3",
+      "trackFileId": 19037,
+      "trackNumbers": [
+        1
+      ]
+    }
+  ],
+  "recordedAt": "2026-12-09T04:02:46Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/rename?artistId=65"
+  },
+  "status": 200
+}

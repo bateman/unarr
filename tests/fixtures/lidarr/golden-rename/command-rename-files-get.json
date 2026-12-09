@@ -1,0 +1,49 @@
+{
+  "body": {
+    "body": {
+      "artistId": 56,
+      "files": [
+        18610,
+        43787,
+        43797,
+        43814,
+        43823,
+        43832,
+        43841,
+        43850,
+        43860,
+        43869
+      ],
+      "isExclusive": false,
+      "isLongRunning": false,
+      "isTypeExclusive": false,
+      "name": "RenameFiles",
+      "requiresDiskAccess": true,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Rename Files",
+    "duration": "00:00:00.2109013",
+    "ended": "2026-12-09T04:02:47Z",
+    "id": 522739,
+    "message": "10 selected track files renamed for Porno for Pyros",
+    "name": "RenameFiles",
+    "priority": "normal",
+    "queued": "2026-12-09T04:02:46Z",
+    "result": "successful",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-09T04:02:46Z",
+    "stateChangeTime": "2026-12-09T04:02:46Z",
+    "status": "completed",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  },
+  "recordedAt": "2026-12-09T04:02:56Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/command/522739"
+  },
+  "status": 200
+}

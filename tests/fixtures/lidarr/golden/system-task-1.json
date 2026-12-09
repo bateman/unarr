@@ -1,0 +1,18 @@
+{
+  "body": {
+    "id": 1,
+    "interval": 1,
+    "lastDuration": "2.01:24:41.6379193",
+    "lastExecution": "2026-12-08T11:23:59Z",
+    "lastStartTime": "2026-12-06T09:59:17Z",
+    "name": "Refresh Monitored Downloads",
+    "nextExecution": "2026-12-08T11:24:59Z",
+    "taskName": "RefreshMonitoredDownloads"
+  },
+  "recordedAt": "2026-12-08T11:24:02Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/system/task/1"
+  },
+  "status": 200
+}

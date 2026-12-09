@@ -1,0 +1,126 @@
+{
+  "body": [
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Media Format",
+          "newValue": "Unknown",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Label",
+          "oldValue": "Domino"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Glitch / Electronic / House / Indie Rock / Rock",
+          "oldValue": "Indie Rock"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 01 - The Fallen (Ruined by Justice).mp3",
+      "trackFileId": 43921,
+      "trackNumbers": [
+        1
+      ]
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Media Format",
+          "newValue": "Unknown",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Label",
+          "oldValue": "Domino"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Glitch / Electronic / House / Indie Rock / Rock",
+          "oldValue": "Indie Rock"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 02 - I’m Your Villain (Remixed by Lindstrom).mp3",
+      "trackFileId": 43922,
+      "trackNumbers": [
+        2
+      ]
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Media Format",
+          "newValue": "Unknown",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Label",
+          "oldValue": "Domino"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Glitch / Electronic / House / Indie Rock / Rock",
+          "oldValue": "Indie Rock"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 03 - Do You Want To (Erol Alkan’s Glam Racket).mp3",
+      "trackFileId": 43923,
+      "trackNumbers": [
+        3
+      ]
+    },
+    {
+      "albumId": 1344,
+      "artistId": 27,
+      "changes": [
+        {
+          "field": "Media Format",
+          "newValue": "Unknown",
+          "oldValue": "Digital Media"
+        },
+        {
+          "field": "Date",
+          "oldValue": "2006-01-01"
+        },
+        {
+          "field": "Label",
+          "oldValue": "Domino"
+        },
+        {
+          "field": "Genres",
+          "newValue": "Glitch / Electronic / House / Indie Rock / Rock",
+          "oldValue": "Indie Rock"
+        }
+      ],
+      "path": "/music/Franz Ferdinand/Franz Ferdinand - Remixes - 04 - Outsiders (Remixed by Isolée).mp3",
+      "trackFileId": 43924,
+      "trackNumbers": [
+        4
+      ]
+    }
+  ],
+  "recordedAt": "2026-12-09T02:04:54Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/retag?artistId=27&albumId=1344"
+  },
+  "status": 200
+}

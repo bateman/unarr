@@ -1,0 +1,198 @@
+{
+  "body": [
+    {
+      "body": {
+        "content": "Renamed",
+        "embeds": [
+          {
+            "color": 0,
+            "title": "Porno for Pyros"
+          }
+        ],
+        "username": "Unarr fixture"
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "method": "POST",
+      "path": "/discord/api/webhooks/100/fixturetoken",
+      "query": {},
+      "service": "discord"
+    },
+    {
+      "body": {
+        "applicationUrl": "",
+        "artist": {
+          "disambiguation": "",
+          "genres": [],
+          "id": 56,
+          "images": [],
+          "mbId": "211ee5ca-67e3-4845-8313-6e6cbab95b1b",
+          "name": "Porno for Pyros",
+          "path": "/music/Porno for Pyros",
+          "tags": [],
+          "type": "Group"
+        },
+        "eventType": "Rename",
+        "instanceName": "Lidarr",
+        "renamedTrackFiles": [
+          {
+            "dateAdded": "2026-06-14T10:04:54.2347144Z",
+            "id": 18610,
+            "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 03 - Tahitian Moon.m4a",
+            "previousPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 03 - Tahitian Moon.m4a",
+            "quality": "AAC-VBR",
+            "qualityVersion": 1,
+            "size": 4520991
+          },
+          {
+            "dateAdded": "2026-12-05T12:22:36.1505271Z",
+            "id": 43787,
+            "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 01 - Porpoise Head.m4a",
+            "previousPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 01 - Porpoise Head.m4a",
+            "quality": "AAC-VBR",
+            "qualityVersion": 1,
+            "size": 4962636
+          },
+          {
+            "dateAdded": "2026-12-05T12:22:38.0324182Z",
+            "id": 43797,
+            "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 02 - 100 Ways.m4a",
+            "previousPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 02 - 100 Ways.m4a",
+            "quality": "AAC-VBR",
+            "qualityVersion": 1,
+            "size": 4446940
+          },
+          {
+            "dateAdded": "2026-12-05T12:22:40.3870041Z",
+            "id": 43814,
+            "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 04 - Kimberly Austin.m4a",
+            "previousPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 04 - Kimberly Austin.m4a",
+            "quality": "AAC-VBR",
+            "qualityVersion": 1,
+            "size": 3971308
+          },
+          {
+            "dateAdded": "2026-12-05T12:22:41.8304645Z",
+            "id": 43823,
+            "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 05 - Thick of It All.m4a",
+            "previousPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 05 - Thick of It All.m4a",
+            "quality": "AAC-VBR",
+            "qualityVersion": 1,
+            "size": 5426799
+          },
+          {
+            "dateAdded": "2026-12-05T12:22:43.0744037Z",
+            "id": 43832,
+            "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 06 - Good God's-++Urge!.m4a",
+            "previousPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 06 - Good God's-++Urge!.m4a",
+            "quality": "AAC-VBR",
+            "qualityVersion": 1,
+            "size": 4601019
+          },
+          {
+            "dateAdded": "2026-12-05T12:22:43.9937524Z",
+            "id": 43841,
+            "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 07 - Wishing Well.m4a",
+            "previousPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 07 - Wishing Well.m4a",
+            "quality": "AAC-VBR",
+            "qualityVersion": 1,
+            "size": 4401189
+          },
+          {
+            "dateAdded": "2026-12-05T12:22:44.9461556Z",
+            "id": 43850,
+            "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 08 - dogs rule the night.m4a",
+            "previousPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 08 - dogs rule the night.m4a",
+            "quality": "AAC-VBR",
+            "qualityVersion": 1,
+            "size": 4124983
+          },
+          {
+            "dateAdded": "2026-12-05T12:22:46.3004224Z",
+            "id": 43860,
+            "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 09 - Freeway.m4a",
+            "previousPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 09 - Freeway.m4a",
+            "quality": "AAC-VBR",
+            "qualityVersion": 1,
+            "size": 5093587
+          },
+          {
+            "dateAdded": "2026-12-05T12:22:47.300203Z",
+            "id": 43869,
+            "path": "/music/Porno for Pyros/Good God’s Urge (1996)/Porno for Pyros - Good God’s Urge - 10 - Bali Eyes.m4a",
+            "previousPath": "/music/Porno for Pyros/Good God's Urge (1996)/Porno for Pyros - Good God's Urge - 10 - Bali Eyes.m4a",
+            "quality": "AAC-VBR",
+            "qualityVersion": 1,
+            "size": 4196920
+          }
+        ]
+      },
+      "headers": {
+        "authorization": "Basic aG9vazpzZWNyZXQ=",
+        "content-type": "application/json",
+        "x-fixture": "yes"
+      },
+      "method": "POST",
+      "path": "/webhook",
+      "query": {},
+      "service": "webhook"
+    },
+    {
+      "body": null,
+      "headers": {},
+      "method": "GET",
+      "path": "/identity",
+      "query": {
+        "X-Plex-Client-Identifier": "cf422572-7aa0-49f7-b159-c2681c2e7870",
+        "X-Plex-Device-Name": "Lidarr",
+        "X-Plex-Platform": "Windows",
+        "X-Plex-Platform-Version": "7",
+        "X-Plex-Product": "Lidarr",
+        "X-Plex-Token": "mock-plex-token",
+        "X-Plex-Version": "3.1.6.5079"
+      },
+      "service": "plex"
+    },
+    {
+      "body": null,
+      "headers": {},
+      "method": "GET",
+      "path": "/library/sections",
+      "query": {
+        "X-Plex-Client-Identifier": "cf422572-7aa0-49f7-b159-c2681c2e7870",
+        "X-Plex-Device-Name": "Lidarr",
+        "X-Plex-Platform": "Windows",
+        "X-Plex-Platform-Version": "7",
+        "X-Plex-Product": "Lidarr",
+        "X-Plex-Token": "mock-plex-token",
+        "X-Plex-Version": "3.1.6.5079"
+      },
+      "service": "plex"
+    },
+    {
+      "body": null,
+      "headers": {},
+      "method": "GET",
+      "path": "/library/sections/3/refresh",
+      "query": {
+        "X-Plex-Client-Identifier": "cf422572-7aa0-49f7-b159-c2681c2e7870",
+        "X-Plex-Device-Name": "Lidarr",
+        "X-Plex-Platform": "Windows",
+        "X-Plex-Platform-Version": "7",
+        "X-Plex-Product": "Lidarr",
+        "X-Plex-Token": "mock-plex-token",
+        "X-Plex-Version": "3.1.6.5079",
+        "path": "/music/Porno for Pyros"
+      },
+      "service": "plex"
+    }
+  ],
+  "recordedAt": "2026-12-09T04:02:57Z",
+  "request": {
+    "method": "GET",
+    "path": "/mock/notifications",
+    "target": "mock"
+  },
+  "status": 200
+}

@@ -1,0 +1,16 @@
+{
+  "body": {
+    "page": 1,
+    "pageSize": 10,
+    "records": [],
+    "sortDirection": "descending",
+    "sortKey": "timeleft",
+    "totalRecords": 0
+  },
+  "recordedAt": "2026-12-08T11:24:05Z",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/queue"
+  },
+  "status": 200
+}
