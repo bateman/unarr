@@ -1,9 +1,0 @@
-{
-  "body": null,
-  "recordedAt": "2026-12-09T14:22:20Z",
-  "request": {
-    "method": "DELETE",
-    "path": "/api/v1/queue/994098234?removeFromClient=true&blocklist=false&skipRedownload=true"
-  },
-  "status": 200
-}

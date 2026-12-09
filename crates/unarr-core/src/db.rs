@@ -98,6 +98,11 @@ fn migrations(personality: Personality) -> &'static [&'static str] {
 
 type Job = Box<dyn FnOnce(&mut Connection) + Send + 'static>;
 
+/// How long a write waits for the lock another connection holds: the
+/// housekeeping's `VACUUM` (`Db::vacuum_aside`), which lasts some seconds
+/// on a NAS.
+const VACUUM_WAIT: std::time::Duration = std::time::Duration::from_secs(60);
+
 /// Handle to a database thread. Cheap to clone; the thread exits when the
 /// last handle is dropped.
 #[derive(Clone)]
@@ -121,7 +126,9 @@ impl Db {
         let conn = Connection::open(path)?;
         conn.pragma_update(None, "journal_mode", "WAL")?;
         conn.pragma_update(None, "synchronous", "NORMAL")?;
-        conn.busy_timeout(std::time::Duration::from_secs(5))?;
+        // As long as the housekeeping's `VACUUM` may last (`vacuum_aside`):
+        // a write that comes meanwhile waits for it instead of failing.
+        conn.busy_timeout(VACUUM_WAIT)?;
         let mut db = Self::start(conn, personality)?;
         db.path = Some(std::sync::Arc::new(path.to_path_buf()));
         Ok(db)
@@ -129,19 +136,22 @@ impl Db {
 
     /// `VACUUM` on a connection of its own, off the database thread, for
     /// the housekeeping. In WAL mode the thread's reads go on meanwhile
-    /// (they read the last commit); its writes wait for the lock, as they
-    /// would have waited behind a `VACUUM` run on the thread. Measured on
-    /// a Lidarr library of 255,920 tracks (190 MB): 0.6 to 0.9 s on the
-    /// cloud session's machine, during which every API request queued
-    /// behind it; on a NAS some seconds. An in-memory database has no
-    /// second connection: it is compacted on the thread.
+    /// (they read the last commit). A write holds the thread until the
+    /// `VACUUM` ends (up to `VACUUM_WAIT`, the busy timeout of both
+    /// connections), and the calls queued behind it wait with it, as they
+    /// would all have waited behind a `VACUUM` run on the thread. The
+    /// thread's transactions are immediate (`start`), so a write never
+    /// fails for having read before the `VACUUM` committed. Measured on a
+    /// Lidarr library of 255,920 tracks (190 MB): 0.6 to 0.9 s on the
+    /// cloud session's machine; on a NAS some seconds. An in-memory
+    /// database has no second connection: it is compacted on the thread.
     pub fn vacuum_aside(&self) -> anyhow::Result<()> {
         let Some(path) = &self.path else {
             return self.call_blocking(|conn| Ok(conn.execute_batch("VACUUM")?));
         };
         let conn = Connection::open(path.as_ref())?;
         // A write of the thread's that holds the lock is waited for.
-        conn.busy_timeout(std::time::Duration::from_secs(60))?;
+        conn.busy_timeout(VACUUM_WAIT)?;
         conn.execute_batch("VACUUM")?;
         Ok(())
     }
@@ -159,6 +169,11 @@ impl Db {
 
     fn start(mut conn: Connection, personality: Personality) -> anyhow::Result<Db> {
         conn.pragma_update(None, "foreign_keys", "ON")?;
+        // The lock is taken at `BEGIN`, where the busy timeout waits for
+        // it. A deferred transaction that read before another connection's
+        // commit (`vacuum_aside`) would fail at its first write, without
+        // waiting. The thread is the only writer otherwise: nothing is lost.
+        conn.set_transaction_behavior(rusqlite::TransactionBehavior::Immediate);
         refuse_another_personality(&conn, personality)?;
         migrate(&mut conn, personality)?;
         let (tx, rx) = mpsc::channel::<Job>();
@@ -629,5 +644,117 @@ mod tests {
             .call_blocking(|conn| Ok(conn.query_row("SELECT 2 + 2", [], |r| r.get(0))?))
             .unwrap();
         assert_eq!(m, 4);
+    }
+
+    /// A file database of its own, removed with its WAL when dropped.
+    struct TempDb(std::path::PathBuf);
+    impl TempDb {
+        fn new(test: &str) -> TempDb {
+            let path = std::env::temp_dir().join(format!("unarr-db-{}-{test}.db", std::process::id()));
+            let me = TempDb(path);
+            me.remove();
+            me
+        }
+        fn remove(&self) {
+            for suffix in ["", "-wal", "-shm"] {
+                let _ = std::fs::remove_file(format!("{}{suffix}", self.0.display()));
+            }
+        }
+    }
+    impl Drop for TempDb {
+        fn drop(&mut self) {
+            self.remove();
+        }
+    }
+
+    /// A write the thread makes while `vacuum_aside` runs is waited for
+    /// and lands; the `VACUUM` ends too.
+    #[test]
+    fn a_write_during_the_vacuum_aside_succeeds() {
+        let file = TempDb::new("vacuum-write");
+        let db = Db::open(&file.0, Personality::Lidarr).unwrap();
+        // Enough pages for the VACUUM to last a while.
+        db.call_blocking(|conn| {
+            let tx = conn.transaction()?;
+            for i in 0..20_000 {
+                tx.execute(
+                    "INSERT INTO tags (label) VALUES (?1)",
+                    [format!("tag-{i:06}-{}", "x".repeat(200))],
+                )?;
+            }
+            tx.execute("DELETE FROM tags WHERE id % 2 = 0", [])?;
+            tx.commit()?;
+            Ok(())
+        })
+        .unwrap();
+        let aside = db.clone();
+        let vacuum = std::thread::spawn(move || aside.vacuum_aside());
+        let mut written = 0;
+        while !vacuum.is_finished() || written == 0 {
+            db.call_blocking(|conn| {
+                let tx = conn.transaction()?;
+                let n: i64 = tx.query_row("SELECT COUNT(*) FROM tags", [], |r| r.get(0))?;
+                tx.execute("INSERT INTO tags (label) VALUES (?1)", [format!("during-{n}")])?;
+                tx.commit()?;
+                Ok(())
+            })
+            .unwrap();
+            conn_write(&db);
+            written += 1;
+        }
+        vacuum.join().unwrap().unwrap();
+        let during: i64 = db
+            .call_blocking(|conn| {
+                Ok(conn.query_row(
+                    "SELECT COUNT(*) FROM tags WHERE label LIKE 'during-%' OR label LIKE 'plain-%'",
+                    [],
+                    |r| r.get(0),
+                )?)
+            })
+            .unwrap();
+        assert_eq!(during, 2 * written);
+    }
+
+    fn conn_write(db: &Db) {
+        db.call_blocking(|conn| {
+            Ok(conn.execute(
+                "INSERT INTO tags (label) VALUES ('plain-' || hex(randomblob(8)))",
+                [],
+            )?)
+        })
+        .unwrap();
+    }
+
+    /// The thread's transaction that reads and then writes, while another
+    /// connection holds the lock and then commits, waits for it instead of
+    /// failing on a stale snapshot, as a deferred one would.
+    #[test]
+    fn a_transaction_waits_for_another_connections_commit() {
+        let file = TempDb::new("immediate");
+        let db = Db::open(&file.0, Personality::Lidarr).unwrap();
+        let other = Connection::open(&file.0).unwrap();
+        other
+            .execute_batch("BEGIN IMMEDIATE; INSERT INTO tags (label) VALUES ('other');")
+            .unwrap();
+        let (begun_tx, begun_rx) = std::sync::mpsc::channel();
+        let release = std::thread::spawn(move || {
+            begun_rx.recv().unwrap();
+            std::thread::sleep(std::time::Duration::from_millis(300));
+            other.execute_batch("COMMIT").unwrap();
+        });
+        begun_tx.send(()).unwrap();
+        let seen = db
+            .call_blocking(|conn| {
+                let tx = conn.transaction()?;
+                let n: i64 = tx.query_row("SELECT COUNT(*) FROM tags WHERE label = 'other'", [], |r| {
+                    r.get(0)
+                })?;
+                tx.execute("INSERT INTO tags (label) VALUES ('mine')", [])?;
+                tx.commit()?;
+                Ok(n)
+            })
+            .unwrap();
+        release.join().unwrap();
+        assert_eq!(seen, 1, "the transaction began after the other commit");
     }
 }
