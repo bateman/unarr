@@ -1283,69 +1283,7 @@ pub async fn album_update(
 ) -> ApiResult<Response> {
     let id = body["id"].as_i64().filter(|i| *i > 0).unwrap_or(id);
     let b = body.clone();
-    let found = state
-        .db()
-        .call(move |conn| {
-            let Some(album) = store::get_album(conn, id)? else {
-                return Ok(None);
-            };
-            let old_monitored: std::collections::BTreeSet<i64> = conn
-                .prepare("SELECT id FROM album_releases WHERE album_id = ?1 AND monitored = 1")?
-                .query_map([id], |r| r.get(0))?
-                .collect::<Result<_, _>>()?;
-            let old_any_release_ok: bool =
-                conn.query_row("SELECT any_release_ok FROM albums WHERE id = ?1", [id], |r| {
-                    r.get(0)
-                })?;
-            conn.execute(
-                "UPDATE albums SET monitored = ?2, any_release_ok = ?3, profile_id = coalesce(?4, profile_id)
-                  WHERE id = ?1",
-                rusqlite::params![
-                    id,
-                    b["monitored"].as_bool().unwrap_or(false),
-                    b["anyReleaseOk"].as_bool().unwrap_or(false),
-                    b["profileId"].as_i64(),
-                ],
-            )?;
-            // `AlbumService.UpdateAlbum`: the release the resource marks
-            // monitored becomes the album's.
-            let monitored: Vec<i64> = b["releases"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .filter(|r| r["monitored"].as_bool() == Some(true))
-                .filter_map(|r| r["id"].as_i64())
-                .collect();
-            if monitored.len() == 1 {
-                conn.execute(
-                    "UPDATE album_releases SET monitored = (id = ?2) WHERE album_id = ?1",
-                    rusqlite::params![id, monitored[0]],
-                )?;
-            }
-            // `AlbumEditedService`: another monitored release, or any
-            // release allowed where it was not, unlinks the album's track
-            // files and rescans the artist's folder to match them again.
-            // Only when the resource lists its releases, as the original
-            // needs them loaded on both sides.
-            let new_monitored: std::collections::BTreeSet<i64> = monitored.iter().copied().collect();
-            let any_release_ok = b["anyReleaseOk"].as_bool().unwrap_or(false);
-            let rematch = b["releases"].is_array()
-                && (new_monitored != old_monitored || (!old_any_release_ok && any_release_ok));
-            if rematch {
-                conn.execute(
-                    "UPDATE tracks SET track_file_id = 0
-                      WHERE album_release_id IN (SELECT id FROM album_releases WHERE album_id = ?1)",
-                    [id],
-                )?;
-            }
-            let path = rematch
-                .then(|| store::get_artist(conn, album.artist_id))
-                .transpose()?
-                .flatten()
-                .map(|a| a.path);
-            Ok(Some((album.artist_id, path)))
-        })
-        .await?;
+    let found = state.db().call(move |conn| save_album_edit(conn, id, &b)).await?;
     let Some((artist_id, rescan)) = found else {
         return Err(ApiError::ModelNotFound(format!(
             "Album with ID {id} does not exist"
@@ -1370,6 +1308,76 @@ pub async fn album_update(
     }
     let Json(out) = super::library::album(State(state.clone()), Path(id)).await?;
     Ok(accepted(out))
+}
+
+/// What `PUT /album/{id}` saves, and the rematch `AlbumEditedService`
+/// makes of it: the album's artist, and the artist's folder to rescan when
+/// the tracks were unlinked. `None` when the album does not exist.
+fn save_album_edit(
+    conn: &rusqlite::Connection,
+    id: i64,
+    b: &Value,
+) -> anyhow::Result<Option<(i64, Option<String>)>> {
+    let Some(album) = store::get_album(conn, id)? else {
+        return Ok(None);
+    };
+    let old_monitored: std::collections::BTreeSet<i64> = conn
+        .prepare("SELECT id FROM album_releases WHERE album_id = ?1 AND monitored = 1")?
+        .query_map([id], |r| r.get(0))?
+        .collect::<Result<_, _>>()?;
+    let old_any_release_ok: bool =
+        conn.query_row("SELECT any_release_ok FROM albums WHERE id = ?1", [id], |r| {
+            r.get(0)
+        })?;
+    conn.execute(
+        "UPDATE albums SET monitored = ?2, any_release_ok = ?3, profile_id = coalesce(?4, profile_id)
+          WHERE id = ?1",
+        rusqlite::params![
+            id,
+            b["monitored"].as_bool().unwrap_or(false),
+            b["anyReleaseOk"].as_bool().unwrap_or(false),
+            b["profileId"].as_i64(),
+        ],
+    )?;
+    // `AlbumService.UpdateAlbum`: the release the resource marks
+    // monitored becomes the album's.
+    let monitored: Vec<i64> = b["releases"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|r| r["monitored"].as_bool() == Some(true))
+        .filter_map(|r| r["id"].as_i64())
+        .collect();
+    if monitored.len() == 1 {
+        conn.execute(
+            "UPDATE album_releases SET monitored = (id = ?2) WHERE album_id = ?1",
+            rusqlite::params![id, monitored[0]],
+        )?;
+    }
+    // `AlbumEditedService`: another monitored release, or any
+    // release allowed where it was not, unlinks the album's track
+    // files and rescans the artist's folder to match them again.
+    // Only when the resource lists its releases, as the original
+    // needs them loaded on both sides. Its `GetTracksByAlbum` reads
+    // the tracks of the monitored release before the controller
+    // saves the new choice: those of the release monitored until
+    // now. The other releases' links stay.
+    let new_monitored: std::collections::BTreeSet<i64> = monitored.iter().copied().collect();
+    let any_release_ok = b["anyReleaseOk"].as_bool().unwrap_or(false);
+    let rematch = b["releases"].is_array()
+        && (new_monitored != old_monitored || (!old_any_release_ok && any_release_ok));
+    if rematch {
+        let mut unlink = conn.prepare("UPDATE tracks SET track_file_id = 0 WHERE album_release_id = ?1")?;
+        for release in &old_monitored {
+            unlink.execute([release])?;
+        }
+    }
+    let path = rematch
+        .then(|| store::get_artist(conn, album.artist_id))
+        .transpose()?
+        .flatten()
+        .map(|a| a.path);
+    Ok(Some((album.artist_id, path)))
 }
 
 /// `PUT /album/monitor`: the albums named (un)monitored; the albums as
@@ -1730,5 +1738,75 @@ mod tests {
         );
         assert_eq!(mbid_query("lidarr:not-an-id"), Some(None));
         assert_eq!(mbid_query("the la's"), None);
+    }
+    /// The fixture's library, in memory.
+    fn fixture_db() -> unarr_core::Db {
+        let db = unarr_core::Db::open_in_memory_for(unarr_core::Personality::Lidarr).unwrap();
+        let fixture =
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/lidarr/lidarr.db");
+        unarr_import::lidarr::import(&fixture, &db).unwrap();
+        db
+    }
+
+    /// `AlbumEditedService`: monitoring another release unlinks the tracks
+    /// of the release monitored until then, and only those, and asks for
+    /// the artist's folder to be rescanned.
+    #[test]
+    fn an_album_edit_unlinks_only_the_release_monitored_until_then() {
+        let db = fixture_db();
+        db.call_blocking(|conn| {
+            // An album with three releases or more, its tracks on every
+            // release linked to a file.
+            let album: i64 = conn.query_row(
+                "SELECT album_id FROM album_releases GROUP BY album_id HAVING COUNT(*) >= 3 ORDER BY album_id LIMIT 1",
+                [],
+                |r| r.get(0),
+            )?;
+            let releases: Vec<i64> = conn
+                .prepare("SELECT id FROM album_releases WHERE album_id = ?1 ORDER BY id")?
+                .query_map([album], |r| r.get(0))?
+                .collect::<Result<_, _>>()?;
+            let (old, new, other) = (releases[0], releases[1], releases[2]);
+            conn.execute("UPDATE album_releases SET monitored = (id = ?1) WHERE album_id = ?2", [old, album])?;
+            conn.execute(
+                "INSERT INTO track_files (album_id, path, size, date_added, modified, quality)
+                 VALUES (?1, '/music/linked.flac', 1, '2024-01-01T00:00:00Z', '2024-01-01T00:00:00Z', '{}')",
+                [album],
+            )?;
+            let file = conn.last_insert_rowid();
+            conn.execute(
+                "UPDATE tracks SET track_file_id = ?1
+                  WHERE album_release_id IN (SELECT id FROM album_releases WHERE album_id = ?2)",
+                [file, album],
+            )?;
+            let linked = |release: i64| -> rusqlite::Result<i64> {
+                conn.query_row(
+                    "SELECT COUNT(*) FROM tracks WHERE album_release_id = ?1 AND track_file_id != 0",
+                    [release],
+                    |r| r.get(0),
+                )
+            };
+            let (old_linked, new_linked, other_linked) = (linked(old)?, linked(new)?, linked(other)?);
+            assert!(old_linked > 0 && new_linked > 0 && other_linked > 0);
+
+            let body = serde_json::json!({
+                "id": album,
+                "monitored": true,
+                "anyReleaseOk": false,
+                "releases": releases.iter().map(|r| serde_json::json!({"id": r, "monitored": *r == new})).collect::<Vec<_>>(),
+            });
+            let (_, rescan) = save_album_edit(conn, album, &body)?.unwrap();
+            assert!(rescan.is_some(), "the artist's folder is rescanned");
+            assert_eq!(linked(old)?, 0, "the release monitored until then is unlinked");
+            assert_eq!(linked(new)?, new_linked, "the release monitored now keeps its links");
+            assert_eq!(linked(other)?, other_linked, "a release never monitored keeps its links");
+
+            // The same release again: nothing changes, nothing is rescanned.
+            let (_, rescan) = save_album_edit(conn, album, &body)?.unwrap();
+            assert!(rescan.is_none());
+            assert_eq!(linked(new)?, new_linked);
+            Ok(())
+        })
+        .unwrap();
     }
 }

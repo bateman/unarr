@@ -178,10 +178,15 @@ fn rename(
         };
         let ids = match ids {
             Some(ids) => ids,
-            // `GetFilesByArtist`: the files of the artist's albums.
+            // `GetFilesByArtist`: the files with a track on a monitored
+            // release of the artist's albums. A file without one keeps
+            // its place, as in the previews: named from its own title,
+            // it would land at the artist's root.
             None => conn
                 .prepare(
-                    "SELECT f.id FROM track_files f JOIN albums b ON b.id = f.album_id
+                    "SELECT DISTINCT f.id FROM track_files f JOIN albums b ON b.id = f.album_id
+                       JOIN tracks t ON t.track_file_id = f.id
+                       JOIN album_releases r ON r.id = t.album_release_id AND r.monitored = 1
                       WHERE b.artist_metadata_id = ?1 ORDER BY f.id",
                 )?
                 .query_map([artist.metadata.id], |r| r.get::<_, i64>(0))?
@@ -302,4 +307,90 @@ fn rename(
         artist.metadata.name
     ));
     (events, messages)
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::PathBuf;
+
+    use super::*;
+    use crate::db::Db;
+    use crate::music::fingerprint::AllowFingerprinting;
+    use crate::store::config::MediaManagementConfig;
+    use crate::Personality;
+
+    /// `RenameArtistCommand` moves the files with a track of the monitored
+    /// release; a file without one stays where it is, as in the previews.
+    #[test]
+    fn renaming_an_artist_leaves_a_file_without_tracks_in_place() {
+        let root = std::env::temp_dir().join(format!("unarr-music-rename-artist-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let artist = root.join("Artist");
+        std::fs::create_dir_all(artist.join("Album")).unwrap();
+        let (tracked, trackless) = (artist.join("Album/one.mp3"), artist.join("Album/two.mp3"));
+        std::fs::write(&tracked, b"one").unwrap();
+        std::fs::write(&trackless, b"two").unwrap();
+        let db = Db::open_in_memory_for(Personality::Lidarr).unwrap();
+        let artist_path = artist.to_string_lossy().into_owned();
+        let paths = [
+            tracked.to_string_lossy().into_owned(),
+            trackless.to_string_lossy().into_owned(),
+        ];
+        db.call_blocking(move |conn| {
+            conn.execute_batch(
+                "INSERT INTO artist_metadata (id, foreign_artist_id, name) VALUES (1, 'a', 'Artist');
+                 INSERT INTO albums (id, foreign_album_id, artist_metadata_id, title, clean_title, album_type)
+                   VALUES (1, 'b', 1, 'Album', 'album', 'Album');
+                 INSERT INTO album_releases (id, foreign_release_id, album_id, title, status, media, track_count, monitored)
+                   VALUES (1, 'r', 1, 'Album', 'Official', '[{\"number\": 1, \"name\": \"\", \"format\": \"CD\"}]', 1, 1);
+                 INSERT INTO tracks (id, foreign_track_id, foreign_recording_id, album_release_id, artist_metadata_id,
+                                     title, track_file_id, medium_number, absolute_track_number)
+                   VALUES (1, 't', 't', 1, 1, 'Track', 1, 1, 1);",
+            )?;
+            conn.execute(
+                "INSERT INTO artists (id, artist_metadata_id, clean_name, path) VALUES (1, 1, 'artist', ?1)",
+                [&artist_path],
+            )?;
+            for (id, path) in paths.iter().enumerate() {
+                conn.execute(
+                    "INSERT INTO track_files (id, album_id, path, size, quality, date_added, modified)
+                     VALUES (?1, 1, ?2, 3, '{\"quality\": 3, \"revision\": {\"version\": 1, \"real\": 0, \"isRepack\": false}}',
+                             '2020-01-01T00:00:00Z', '2020-01-01T00:00:00Z')",
+                    params![id as i64 + 1, path],
+                )?;
+            }
+            Ok(())
+        })
+        .unwrap();
+        let env = DecisionEnv {
+            db: db.clone(),
+            acoustid: None,
+            fpcalc: None,
+            allow_fingerprinting: AllowFingerprinting::Never,
+            config: MediaManagementConfig::default(),
+            tags: Default::default(),
+            now: chrono::Utc::now(),
+        };
+
+        rename_artists(&env, &[1]);
+
+        let rows: Vec<String> = db
+            .call_blocking(|conn| {
+                Ok(conn
+                    .prepare("SELECT path FROM track_files ORDER BY id")?
+                    .query_map([], |r| r.get(0))?
+                    .collect::<Result<_, _>>()?)
+            })
+            .unwrap();
+        let moved = PathBuf::from(&rows[0]);
+        assert_ne!(moved, tracked, "the file with a track is renamed");
+        assert!(moved.is_file() && !tracked.exists());
+        assert_eq!(
+            PathBuf::from(&rows[1]),
+            trackless,
+            "the file without tracks keeps its row"
+        );
+        assert!(trackless.is_file(), "and its place");
+        let _ = std::fs::remove_dir_all(&root);
+    }
 }
