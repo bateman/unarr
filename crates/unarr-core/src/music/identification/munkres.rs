@@ -44,9 +44,9 @@ impl Munkres {
     /// `Solution`: the starred cells within the original matrix.
     pub fn solution(&self) -> Vec<(usize, usize)> {
         let mut out = Vec::new();
-        for r in 0..self.nrow {
-            for c in 0..self.ncol {
-                if self.m[r][c] == 1 {
+        for (r, row) in self.m.iter().enumerate().take(self.nrow) {
+            for (c, v) in row.iter().enumerate().take(self.ncol) {
+                if *v == 1 {
                     out.push((r, c));
                 }
             }
@@ -74,15 +74,15 @@ impl Munkres {
     }
 
     fn step_one(&mut self) -> u8 {
-        for r in 0..self.n {
-            let mut min = self.c[r][0];
-            for c in 0..self.n {
-                if self.c[r][c] < min {
-                    min = self.c[r][c];
+        for row in &mut self.c {
+            let mut min = row[0];
+            for v in row.iter() {
+                if *v < min {
+                    min = *v;
                 }
             }
-            for c in 0..self.n {
-                self.c[r][c] -= min;
+            for v in row.iter_mut() {
+                *v -= min;
             }
         }
         2
