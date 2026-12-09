@@ -25,7 +25,9 @@ on:
 
 permissions: {}
 
-concurrency: { group: fpcalc-${{ github.ref }}, cancel-in-progress: true }
+concurrency:
+  group: fpcalc-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
