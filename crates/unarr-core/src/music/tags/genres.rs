@@ -192,3 +192,13 @@ pub fn parse_uint(text: &str) -> Option<u32> {
     }
     t.parse().ok()
 }
+
+/// `Genres.AudioToIndex`: the index of a name in the list, 255 when it is
+/// not one of them.
+pub fn audio_to_index(name: &str) -> u8 {
+    AUDIO
+        .iter()
+        .position(|g| *g == name)
+        .and_then(|i| u8::try_from(i).ok())
+        .unwrap_or(255)
+}

@@ -18,6 +18,7 @@ pub mod mpeg;
 pub mod source;
 pub mod wavpack;
 pub mod write;
+mod write_id3;
 pub mod xiph;
 
 use std::path::Path;

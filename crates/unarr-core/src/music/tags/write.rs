@@ -19,7 +19,7 @@ use super::{corrupt, AudioTag, TagError, TagResult};
 
 /// Whether Unarr writes the tags of a file of this name.
 pub fn supports(path: &Path) -> bool {
-    matches!(extension(path).as_str(), "flac")
+    matches!(extension(path).as_str(), "flac" | "mp3")
 }
 
 fn extension(path: &Path) -> String {
@@ -38,6 +38,7 @@ pub fn write(path: &Path, tag: &AudioTag, image: Option<&Path>, scrub: bool) -> 
     };
     match extension(path).as_str() {
         "flac" => write_flac(path, tag, picture, scrub),
+        "mp3" => super::write_id3::write_mpeg(path, tag, picture, scrub),
         other => Err(TagError::Unsupported(format!("no tag writer for .{other}"))),
     }
 }
@@ -282,15 +283,15 @@ fn day(d: Option<NaiveDate>) -> Option<String> {
 /// `TagLib.Picture` as `new Picture(path)` makes it, or as a FLAC
 /// `PICTURE` block holds it.
 #[derive(Debug, Clone)]
-struct Picture {
-    kind: u32,
-    mime: String,
-    description: String,
+pub(super) struct Picture {
+    pub(super) kind: u32,
+    pub(super) mime: String,
+    pub(super) description: String,
     width: u32,
     height: u32,
     depth: u32,
     colors: u32,
-    data: Vec<u8>,
+    pub(super) data: Vec<u8>,
 }
 
 impl Picture {
@@ -520,7 +521,7 @@ fn write_flac(path: &Path, tag: &AudioTag, picture: Option<Picture>, scrub: bool
         metadata.extend_from_slice(&len.to_be_bytes()[1..]);
         metadata.extend_from_slice(&b.data);
     }
-    replace_range(path, &file, start, end, &metadata)
+    replace_range(path, &file, start, end, &metadata, false)
 }
 
 /// Whether the bytes after the stream end with an ID3v1 or APE tag.
@@ -530,10 +531,30 @@ fn has_end_tag(tail: &[u8]) -> bool {
         || (n >= 32 && &tail[n - 32..n - 24] == super::ape::IDENTIFIER)
 }
 
+/// The whole file rewritten, in place when only bytes change, else
+/// through a file beside it renamed over it.
+pub(super) fn replace_whole(path: &Path, new: &[u8]) -> TagResult<()> {
+    let old_len = std::fs::metadata(path)?.len() as usize;
+    if old_len == new.len() {
+        let mut f = std::fs::OpenOptions::new().write(true).open(path)?;
+        f.write_all(new)?;
+        f.flush()?;
+        return Ok(());
+    }
+    replace_range(path, new, 0, new.len(), new, true)
+}
+
 /// `File.Insert(data, start, replace)`: in place when the length holds,
 /// else through a file beside it renamed over it.
-fn replace_range(path: &Path, file: &[u8], start: usize, end: usize, data: &[u8]) -> TagResult<()> {
-    if data.len() == end - start {
+fn replace_range(
+    path: &Path,
+    file: &[u8],
+    start: usize,
+    end: usize,
+    data: &[u8],
+    whole: bool,
+) -> TagResult<()> {
+    if !whole && data.len() == end - start {
         let mut f = std::fs::OpenOptions::new().write(true).open(path)?;
         use std::io::{Seek, SeekFrom};
         f.seek(SeekFrom::Start(start as u64))?;
@@ -548,9 +569,13 @@ fn replace_range(path: &Path, file: &[u8], start: usize, end: usize, data: &[u8]
     let temp = path.with_file_name(format!(".{name}.unarr-tags"));
     let written = (|| -> std::io::Result<()> {
         let mut f = std::fs::File::create(&temp)?;
-        f.write_all(&file[..start])?;
-        f.write_all(data)?;
-        f.write_all(&file[end..])?;
+        if whole {
+            f.write_all(data)?;
+        } else {
+            f.write_all(&file[..start])?;
+            f.write_all(data)?;
+            f.write_all(&file[end..])?;
+        }
         f.sync_all()?;
         if let Ok(meta) = std::fs::metadata(path) {
             let _ = std::fs::set_permissions(&temp, meta.permissions());
