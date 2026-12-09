@@ -150,6 +150,11 @@ async fn a_change_from_outside_scans_the_root_folder_once_and_unarrs_own_import_
     let artist = music.join("Franz Ferdinand");
     std::fs::create_dir_all(&artist).unwrap();
     std::fs::create_dir_all(&downloads).unwrap();
+    // A file the library does not know, so that the root folder is never
+    // empty: the original's scan of an empty folder stops there ("Scan
+    // folder … is empty.") and drops no row.
+    std::fs::create_dir_all(music.join("Other")).unwrap();
+    std::fs::write(music.join("Other/placeholder.mp3"), b"not audio").unwrap();
     let mock = unarr_mock::Mock::start_with(
         unarr_mock::fixtures_dir(),
         0,
@@ -297,7 +302,9 @@ async fn a_change_from_outside_scans_the_root_folder_once_and_unarrs_own_import_
         .count();
     assert_eq!(ended, 1, "{keys:?}");
     for want in [
-        "trackfile created".to_string(),
+        // `TrackFileAddedEvent` is broadcast as `updated` by the original.
+        "trackfile updated".to_string(),
+        format!("track updated id={TRACK}"),
         format!("album updated id={ALBUM}"),
         format!("artist updated id={ARTIST}"),
     ] {
