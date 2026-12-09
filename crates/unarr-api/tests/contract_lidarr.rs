@@ -652,6 +652,9 @@ async fn lidarr_rename_goldens_match() {
 /// How a settings golden compares.
 fn settings_mode(name: &str) -> Mode {
     match name {
+        // The message names the user the process runs as, the
+        // recording machine's or the replay's.
+        "config-mediamanagement-put-bin-missing" => Mode::Exact(&["errorMessage", "user"]),
         // An exception's description names its stack.
         n if n.ends_with("-missing")
             || n.ends_with("-used")
@@ -662,9 +665,6 @@ fn settings_mode(name: &str) -> Mode {
         {
             Mode::Exact(&["description"])
         }
-        // The message names the user the process runs as, the
-        // recording machine's or the replay's.
-        "config-mediamanagement-put-bin-missing" => Mode::Exact(&["errorMessage", "user"]),
         // The disk's free space moves while the replay runs.
         n if n.starts_with("rootfolder") => Mode::Exact(&["freeSpace", "totalSpace"]),
         // `UpdateMany` leaves the five-second cache as it was: the
