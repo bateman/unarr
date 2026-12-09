@@ -38,6 +38,9 @@ FFMPEG_VERSION=8.0
 FFMPEG_URL="https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz"
 FFMPEG_SHA256=b2751fccb6cc4c77708113cd78b561059b6fa904b24162fa0be2d60273d27b8e
 ZIG_VERSION=0.13.0
+# PyPI's SHA-256 of its Linux wheels, x86_64 and aarch64: pip installs
+# no other bytes. A new ZIG_VERSION needs its own.
+ZIG_WHEELS="--hash=sha256:3ce0c9f16547e5d61b32e0d226926e9a2552ef4b91fccf7ab5ea1a623a77824b --hash=sha256:5714a4d46f9246ba6180a0930e23df2bc8bc26e62b5fe0dc798b4afca1903308"
 TARGET=aarch64-linux-musl
 
 log() { printf '\e[1;34m[fpcalc]\e[0m %s\n' "$*" >&2; }
@@ -51,10 +54,15 @@ fetch() { # url sha256 file
 # zig cc wrappers: configure scripts want one word for each tool.
 toolchain() {
     local venv="$CACHE/zig-venv" bin="$CACHE/bin"
-    if ! "$venv/bin/python3" -c 'import ziglang' 2>/dev/null; then
+    # A venv of another version, or a broken one, is made again.
+    if [ "$(cat "$venv/.zig-version" 2>/dev/null)" != "$ZIG_VERSION" ] ||
+        ! "$venv/bin/python3" -c 'import ziglang' 2>/dev/null; then
         log "installing zig $ZIG_VERSION into $venv"
+        rm -rf "$venv"
         python3 -m venv "$venv"
-        "$venv/bin/pip" install --quiet "ziglang==$ZIG_VERSION"
+        printf 'ziglang==%s %s\n' "$ZIG_VERSION" "$ZIG_WHEELS" >"$venv/requirements.txt"
+        "$venv/bin/pip" install --quiet --require-hashes -r "$venv/requirements.txt"
+        echo "$ZIG_VERSION" >"$venv/.zig-version"
     fi
     mkdir -p "$bin"
     local zig="\"$venv/bin/python3\" -m ziglang"

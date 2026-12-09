@@ -7,8 +7,9 @@
 #            x86_64 release's under qemu, and requires the pinned SHA-256
 #   publish  on request only (workflow_dispatch): the same, then the binary
 #            and its .sha256 as assets of the release `fpcalc-<version>`,
-#            created if missing; an asset already there is replaced only
-#            when its bytes differ, which the pin check rules out
+#            created if missing; an asset already there is replaced
+#            (--clobber), and the pin check makes the new bytes the
+#            pinned ones
 #
 # Kept apart from ci.yml: it needs no Rust and runs for minutes, on the
 # recipe's changes only. Nothing of Unarr's image changes: fpcalc stays
