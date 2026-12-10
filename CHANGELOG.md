@@ -21,7 +21,7 @@ The first version, to be cut as 0.1.0: a preview until the soak of issue
 | Sonarr | 4.0.20.3014 | 8989 | `/api/v3` | the release's, embedded |
 | Radarr | 7.0.3.10918 | 7878 | `/api/v3` | the release's, embedded |
 | Prowlarr | 3.1.0.5799 | 9696 | `/api/v1` | the release's, embedded, with the indexer definitions of `Prowlarr/Indexers` at `e33e63b` |
-| Lidarr | 3.1.6.5079 | 8686 | `/api/v1` | the release's, embedded; the library read-only (milestone 6a of `docs/phase-6-lidarr.md`) |
+| Lidarr | 3.1.6.5079 | 8686 | `/api/v1` | the release's, embedded |
 
 All four run in one process (`--personalities sonarr,radarr,prowlarr,lidarr`),
 each with its own database, settings, API key and log files.
@@ -47,6 +47,10 @@ what Unarr did meanwhile.
   Radarr 7.0.3.10918 recorded and replayed, and into Unarr's own; run in
   place of the original on the maintainer's installation since 4 December,
   beside Sonarr and Radarr in one container (#12).
+- Unarr's Lidarr: run in place of the original on the maintainer's
+  installation since 10 December, beside the other three in one container
+  (#13). Prowlarr's sync into it, Unpackerr 1.1.0 and its import hook,
+  and Cleanuparr recorded against the original Lidarr and replayed.
 - Download clients: NZBGet, qBittorrent and a qBittorrent-compatible client
   replayed from exchanges recorded on the maintainer's installation;
   SABnzbd 4.2.2 and Transmission 4.0.5 replayed from exchanges recorded
@@ -68,10 +72,14 @@ the decisions with their options. In short: import scripts are not run
 is in English only, allowed hosts and trusted networks apply without a
 restart, a backup download is never kept by a cache (the originals let one
 keep it a year), notifications other than Discord, the webhook and Plex keep
-their settings and send nothing. Towards indexers, download clients and
+their settings and send nothing. Lidarr does not import extra files
+(lyrics and the like), run `DownloadedAlbumsScan`, add the artists a scan
+finds, write tags other than FLAC and MP3, or load plugins
+(`docs/phase-6-lidarr.md`). Towards indexers, download clients and
 notification targets each personality sends the pinned original's user
 agent, `Sonarr/4.0.20.3014 (ubuntu 24.04)`, `Radarr/7.0.3.10918 (ubuntu
-24.04)` or `Prowlarr/3.1.0.5799 (ubuntu 24.04)`, as it already did towards the Servarr metadata servers: indexers
+24.04)`, `Prowlarr/3.1.0.5799 (ubuntu 24.04)` or `Lidarr/3.1.6.5079 (ubuntu
+24.04)`, as it already did towards the Servarr metadata servers: indexers
 and Prowlarr see the application Unarr replaces (`docs/DESIGN.md`, section
 21.13).
 

@@ -7,14 +7,12 @@
 [![CI](https://github.com/bateman/unarr/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/bateman/unarr/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
-Unarr is one small binary that replaces Sonarr, Radarr and Prowlarr: the
-same APIs, the official web UIs and the same API keys, with your existing
-databases imported at first start, so the tools around them keep working
-unchanged. Each application it replaces runs inside it as a
-*personality*, with its own port, database, settings and API key. Lidarr
-is on its way: its library is imported and browsed, read-only, and it
-searches, imports and writes nothing yet. The name reads as *un arr* ("one arr" in
-Italian) and *un-arr*.
+Unarr is one small binary that replaces Sonarr, Radarr, Prowlarr and
+Lidarr: the same APIs, the official web UIs and the same API keys, with
+your existing databases imported at first start, so the tools around them
+keep working unchanged. Each application it replaces runs inside it as a
+*personality*, with its own port, database, settings and API key. The
+name reads as *un arr* ("one arr" in Italian) and *un-arr*.
 
 It needs a fraction of the memory. At rest, each pair measured on the same
 machine ([docs/originals-comparison.md](docs/originals-comparison.md)):
@@ -45,10 +43,10 @@ The image is `ghcr.io/bateman/unarr`, for amd64 and arm64.
 | `0.1` | the newest patch of 0.1 |
 
 Each personality listens on the port of the application it replaces, read
-from its `config.xml`: Sonarr 8989, Radarr 7878, Prowlarr 9696 by default.
-`/config` holds Unarr's own data, one folder per personality. The container
-runs as user 65532: when `/config` is a host folder, set `user:` to its
-owner.
+from its `config.xml`: Sonarr 8989, Radarr 7878, Prowlarr 9696, Lidarr 8686
+by default. `/config` holds Unarr's own data, one folder per personality.
+The container runs as user 65532: when `/config` is a host folder, set
+`user:` to its owner.
 
 ### A fresh install
 
@@ -129,9 +127,10 @@ database read-only and changes none of its data.
    static one at `/usr/local/bin/fpcalc`. On x86_64, chromaprint's own
    release (`upstream/fpcalc.pin`, `x86_64.url`). On ARM64, whose
    chromaprint release needs a C library the image does not have, the
-   static build `make fpcalc-arm64` makes, or the asset of the GitHub
-   release `fpcalc-1.6.0`, which the `fpcalc` workflow publishes when it is
-   run; either way its SHA-256 is `arm64.sha256` in the pin. Without `fpcalc`, Lidarr's
+   static build `make fpcalc-arm64` makes, or the same binary attached to
+   the GitHub release
+   [`fpcalc-1.6.0`](https://github.com/bateman/unarr/releases/tag/fpcalc-1.6.0);
+   either way its SHA-256 is `arm64.sha256` in the pin. Without `fpcalc`, Lidarr's
    health page says so and imports go on without fingerprints.
 
    Each personality takes the folder that holds its database. A folder
@@ -185,7 +184,7 @@ health check.
 - Metadata files (Kodi, Emby and the like); import scripts.
 - HTTPS (put a reverse proxy in front); OIDC sign-in; a UI language other
   than English; PostgreSQL; its own updater (change the image tag).
-- For Lidarr: root folder watching, extra files (lyrics and the like),
+- For Lidarr: extra files (lyrics and the like),
   `DownloadedAlbumsScan`, artists added by a scan, tag writing of formats
   other than FLAC and MP3, and Lidarr's plugins: Lidarr 3 loads .NET
   assemblies from its data folder, which Unarr cannot. `system/plugins`
