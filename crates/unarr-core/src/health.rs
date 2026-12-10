@@ -1886,7 +1886,9 @@ mod tests {
                     "Enable Completed Download Handling"
                 )
             );
-            assert!(verdict.wiki_url.ends_with("#completed-download-handling-is-disabled"));
+            assert!(verdict
+                .wiki_url
+                .ends_with("#completed-download-handling-is-disabled"));
             store::config::set_config(conn, "EnableCompletedDownloadHandling", "True")?;
             assert!(lidarr_import_mechanism_verdict(conn)?.is_ok());
             Ok(())
