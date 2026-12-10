@@ -189,6 +189,12 @@ pub struct Fetched {
 struct SearchCache {
     ttl: StdDuration,
     entries: HashMap<(i64, String), (Fetched, Instant)>,
+    /// Bumped on each change of the indexer proxies or of Settings >
+    /// General's outbound settings ([`Service::proxies_changed`]), and on
+    /// each change of the Cardigann definitions: part of the key, so that
+    /// what was fetched before misses.
+    proxies: u64,
+    definitions: u64,
 }
 
 /// Why a request to an indexer failed.
@@ -352,6 +358,8 @@ impl Service {
             searches: Mutex::new(SearchCache {
                 ttl: StdDuration::from_secs(DEFAULT_SEARCH_TTL.load(std::sync::atomic::Ordering::Relaxed)),
                 entries: HashMap::new(),
+                proxies: 0,
+                definitions: 0,
             }),
             rate_limit: RwLock::new(StdDuration::from_secs(2)),
             last_request: Mutex::new(HashMap::new()),
@@ -382,9 +390,17 @@ impl Service {
         self.proxies_changed();
     }
 
-    /// An indexer proxy was saved or deleted: its clients are made anew.
+    /// An indexer proxy was saved or deleted: its clients are made anew,
+    /// and the searches kept before miss.
     pub fn proxies_changed(&self) {
         self.proxied.lock().recover().clear();
+        self.searches.lock().recover().proxies += 1;
+    }
+
+    /// The definitions changed: the searches of Cardigann indexers kept
+    /// before miss.
+    pub(crate) fn definitions_changed(&self) {
+        self.searches.lock().recover().definitions += 1;
     }
 
     /// The clients of an HTTP or SOCKS proxy, made on first use.
@@ -1191,10 +1207,21 @@ impl Service {
     /// an edit, even one saved while a search runs, misses what was kept
     /// before; so is every criterion that can change the answer, but who
     /// asked (`source`, `host`) and which indexers (the key carries one).
+    /// What else the fetch reads is in it too: the indexer's tags and the
+    /// proxies' generation (the proxy of its tags), and for a Cardigann
+    /// indexer the definitions' generation.
     fn search_key(&self, indexer: &NabIndexer, criteria: &Criteria) -> Option<String> {
-        if self.searches.lock().recover().ttl.is_zero() || criteria.is_rss() {
-            return None;
-        }
+        let (proxies, definitions) = {
+            let cache = self.searches.lock().recover();
+            if cache.ttl.is_zero() || criteria.is_rss() {
+                return None;
+            }
+            let definitions = match indexer.engine {
+                IndexerEngine::Cardigann { .. } => Some(cache.definitions),
+                _ => None,
+            };
+            (cache.proxies, definitions)
+        };
         let asked = Criteria {
             source: String::new(),
             host: String::new(),
@@ -1202,8 +1229,8 @@ impl Service {
             ..criteria.clone()
         };
         Some(format!(
-            "{} {} {} {} {asked:?}",
-            indexer.implementation, indexer.name, indexer.priority, indexer.settings_json
+            "{} {} {} {} {:?} {proxies} {definitions:?} {asked:?}",
+            indexer.implementation, indexer.name, indexer.priority, indexer.settings_json, indexer.tags
         ))
     }
 

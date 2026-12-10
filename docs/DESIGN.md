@@ -3017,9 +3017,17 @@ Asked by the maintainer on 10 December 2026.
   priority, and by every criterion of the search but who asked (`source`,
   `host`) and which indexers (the key carries one): type, query, ids,
   season and episode, artist and album, categories, offset and limit, ages
-  and sizes, interactive or not. An edited indexer, even one saved while a
-  search runs, so misses what was kept before; a deleted one is never
-  searched again. Never an RSS fetch, an indexer's test, nor a search any
+  and sizes, interactive or not. Also by what else the fetch reads: the
+  indexer's tags, a generation of the indexer proxies (bumped by
+  `Service::proxies_changed`, on each save or delete of a proxy and each
+  save of Settings > General) and, for a Cardigann indexer, a generation
+  of the definitions (bumped when they are set or updated, as the parsed
+  ones are forgotten). An edited indexer, even one saved while a search
+  runs, a changed proxy and updated definitions so miss what was kept
+  before, with no entry removed; a deleted indexer is never searched
+  again. A proxy change misses every indexer's entries, not only those of
+  its tags: proxies change seldom, and a counter costs nothing on a
+  search where reading the proxies would cost a query. Never an RSS fetch, an indexer's test, nor a search any
   request of which failed, timed out or could not be read. At most 256
   entries, the expired ones dropped on each insert, then the oldest.
 - **History and limits.** A hit is written to the history as the original

@@ -2,7 +2,8 @@
 //! indexer each time): a search repeated within its lifetime is answered
 //! without the indexer, and written to the history as cached; a search
 //! that differs, an RSS fetch, a failed answer, an expired entry, an
-//! edited indexer or a cache turned off go to the indexer.
+//! edited indexer, a changed indexer proxy, changed Cardigann definitions
+//! or a cache turned off go to the indexer.
 
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::Arc;
@@ -16,6 +17,7 @@ use axum::Router;
 use chrono::Utc;
 use serde_json::json;
 use unarr_core::model::{Provider, ProviderKind};
+use unarr_core::prowlarr::definitions::Definitions;
 use unarr_core::prowlarr::search::Criteria;
 use unarr_core::prowlarr::service::{NabIndexer, Service};
 use unarr_core::store;
@@ -288,4 +290,153 @@ async fn a_cached_answer_does_not_count_against_the_query_limit() {
     assert!(!f.service.at_query_limit(&indexer, Utc::now()).await);
     f.search(&query("The Bear")).await;
     assert!(f.service.at_query_limit(&indexer, Utc::now()).await);
+}
+
+#[tokio::test]
+async fn a_changed_proxy_misses_what_was_kept() {
+    let f = setup(TTL, json!({})).await;
+    let mut p =
+        f.db.call(|c| store::providers::get_provider(c, ProviderKind::Indexer, 1))
+            .await
+            .unwrap()
+            .unwrap();
+    p.tags = vec![1];
+    f.db.call(move |c| store::providers::update_provider(c, &p))
+        .await
+        .unwrap();
+    f.search(&query("The Pitt")).await;
+    f.search(&query("The Pitt")).await;
+    assert_eq!(f.feeds(), 1);
+    // A proxy of the indexer's tag is added (the API tells the service):
+    // the next search asks.
+    let proxy = Provider {
+        kind: ProviderKind::IndexerProxy,
+        id: 1,
+        name: "Solver".into(),
+        implementation: "FlareSolverr".into(),
+        config_contract: "FlareSolverrSettings".into(),
+        settings: json!({"host": "http://127.0.0.1:1/", "requestTimeout": 60}),
+        tags: vec![1],
+        attributes: json!({}),
+    };
+    f.db.call(move |c| store::providers::insert_provider(c, &proxy))
+        .await
+        .unwrap();
+    f.service.proxies_changed();
+    f.search(&query("The Pitt")).await;
+    assert_eq!(f.feeds(), 2, "a proxy change reused the old answer");
+    f.search(&query("The Pitt")).await;
+    assert_eq!(f.feeds(), 2);
+}
+
+/// A public Cardigann definition of one row, whose title is `title`.
+fn definition(title: &str) -> String {
+    format!(
+        r#"---
+id: unarr-cache
+name: Unarr Cache
+description: "Hand-made for Unarr's tests: a public page of one row"
+language: en-US
+type: public
+encoding: UTF-8
+links:
+  - https://cache.test/
+
+caps:
+  categories:
+    1: Movies
+  modes:
+    search: [q]
+
+settings: []
+
+search:
+  paths:
+    - path: index.php
+  inputs:
+    search: "{{{{ .Keywords }}}}"
+  rows:
+    selector: tr.row
+  fields:
+    title:
+      text: "{title}"
+    download:
+      selector: a
+      attribute: href
+    size:
+      text: "1 GB"
+    category:
+      text: 1
+    seeders:
+      text: 1
+    leechers:
+      text: 0
+"#
+    )
+}
+
+#[tokio::test]
+async fn changed_definitions_miss_what_was_kept() {
+    let pages = Arc::new(AtomicUsize::new(0));
+    let counted = pages.clone();
+    let app = Router::new().fallback(move || {
+        let counted = counted.clone();
+        async move {
+            counted.fetch_add(1, Ordering::SeqCst);
+            (
+                [(header::CONTENT_TYPE, "text/html; charset=UTF-8")],
+                "<html><body><table><tr class=\"row\"><td><a href=\"download.php?id=1\">dl</a></td></tr></table></body></html>",
+            )
+        }
+    });
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    let dir = std::path::Path::new(env!("CARGO_TARGET_TMPDIR")).join("prowlarr-search-cache-definitions");
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("unarr-cache.yml");
+    std::fs::write(&file, definition("Before")).unwrap();
+
+    let db = Db::open_in_memory_for(Personality::Prowlarr).unwrap();
+    let http = unarr_core::http::Clients::new(Personality::Prowlarr);
+    let service = Arc::new(Service::new(db.clone(), http.client, http.no_redirect));
+    service.set_rate_limit(StdDuration::ZERO);
+    service.set_upstream(Some(base));
+    service.set_definitions(Arc::new(Definitions::from_dir(&dir)));
+    service.set_search_cache(TTL);
+    let p = Provider {
+        kind: ProviderKind::Indexer,
+        id: 1,
+        name: "Unarr Cache".into(),
+        implementation: "Cardigann".into(),
+        config_contract: "CardigannSettings".into(),
+        settings: json!({"definitionFile": "unarr-cache", "extraFieldData": {}, "baseSettings": {}}),
+        tags: Vec::new(),
+        attributes: json!({"enable": true, "priority": 25, "redirect": false, "appProfileId": 1, "downloadClientId": 0}),
+    };
+    db.call(move |c| store::providers::insert_provider(c, &p))
+        .await
+        .unwrap();
+    let titles = || async {
+        service
+            .search(&query("Anything"), Utc::now())
+            .await
+            .unwrap()
+            .into_iter()
+            .map(|r| r.title)
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(titles().await, vec![Some("Before".to_string())]);
+    assert_eq!(titles().await, vec![Some("Before".to_string())]);
+    assert_eq!(pages.load(Ordering::SeqCst), 1);
+
+    // The definitions are updated (`IndexerDefinitionUpdate` rewrites the
+    // file, then forgets the parsed ones): the next search asks, with the
+    // new definition.
+    std::fs::write(&file, definition("After")).unwrap();
+    service.clear_definitions();
+    assert_eq!(titles().await, vec![Some("After".to_string())]);
+    assert_eq!(pages.load(Ordering::SeqCst), 2);
+    let _ = std::fs::remove_dir_all(&dir);
 }
