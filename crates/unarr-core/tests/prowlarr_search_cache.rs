@@ -163,14 +163,14 @@ async fn a_repeated_search_is_answered_from_the_cache_and_recorded_as_cached() {
 async fn searches_that_differ_in_any_parameter_miss() {
     let f = setup(TTL, json!({})).await;
     f.search(&query("The Pitt")).await;
-    let variants: Vec<Box<dyn Fn(&mut Criteria)>> = vec![
-        Box::new(|c| c.search_term = Some("The Bear".into())),
-        Box::new(|c| c.categories = vec![5000]),
-        Box::new(|c| c.offset = Some(100)),
-        Box::new(|c| c.limit = Some(50)),
-        Box::new(|c| c.season = Some(1)),
-        Box::new(|c| c.imdb_id = Some("tt1234567".into())),
-        Box::new(|c| c.interactive = true),
+    let variants: [fn(&mut Criteria); 7] = [
+        |c| c.search_term = Some("The Bear".into()),
+        |c| c.categories = vec![5000],
+        |c| c.offset = Some(100),
+        |c| c.limit = Some(50),
+        |c| c.season = Some(1),
+        |c| c.imdb_id = Some("tt1234567".into()),
+        |c| c.interactive = true,
     ];
     for (n, change) in variants.iter().enumerate() {
         let mut c = query("The Pitt");
