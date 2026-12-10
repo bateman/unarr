@@ -49,8 +49,11 @@ what Unarr did meanwhile.
   beside Sonarr and Radarr in one container (#12).
 - Unarr's Lidarr: run in place of the original on the maintainer's
   installation since 10 December, beside the other three in one container
-  (#13). Prowlarr's sync into it, Unpackerr 1.1.0 and its import hook,
-  and Cleanuparr recorded against the original Lidarr and replayed.
+  (#13), where Prowlarr, Unpackerr and Cleanuparr ran against it.
+  Prowlarr's sync recorded with the original Lidarr and replayed; the
+  requests of Unpackerr, its import hook and Cleanuparr, written from
+  their sources, recorded with the original Lidarr's answers and
+  replayed.
 - Download clients: NZBGet, qBittorrent and a qBittorrent-compatible client
   replayed from exchanges recorded on the maintainer's installation;
   SABnzbd 4.2.2 and Transmission 4.0.5 replayed from exchanges recorded

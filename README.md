@@ -14,13 +14,14 @@ keep working unchanged. Each application it replaces runs inside it as a
 *personality*, with its own port, database, settings and API key. The
 name reads as *un arr* ("one arr" in Italian) and *un-arr*.
 
-It needs a fraction of the memory. At rest, each pair measured on the same
+It needs a fraction of the memory. At rest, each set measured on the same
 machine ([docs/originals-comparison.md](docs/originals-comparison.md)):
 
 | | Originals | Unarr | Measured on |
 |---|--:|--:|---|
 | Sonarr and Radarr | 522 MiB | 40 MiB | a library of 38 series and 193 movies, 2026-12-07 |
 | Sonarr, Radarr and Prowlarr | 914 MiB | 50 MiB | Prowlarr's test fixture, 2026-12-03 |
+| Lidarr | 274 MiB | 30 MiB | Lidarr's test fixture, 2026-12-08 |
 
 In daily use, with the three personalities and their searches, imports and
 syncs, Unarr's memory had a daily median of 113 to 133 MiB over a week
@@ -139,13 +140,16 @@ database read-only and changes none of its data.
 
 What keeps working unchanged: every client holding an original's API key
 and address. Prowlarr, Bazarr and Recyclarr were run against Unarr's
-Sonarr and Radarr and needed no change; Prowlarr's sync, Unpackerr and its
-import hook, and Cleanuparr were replayed against Unarr's Lidarr as the
-real Lidarr answered them. The aliases keep the host names
+Sonarr and Radarr and needed no change; Prowlarr, Unpackerr and
+Cleanuparr were run against Unarr's Lidarr on the same installation and
+passed. The
+tests replay Prowlarr's sync as recorded with the real Lidarr, and the
+requests of Unpackerr, its import hook and Cleanuparr, written from their
+sources, as the real Lidarr answered them. The aliases keep the host names
 (`sonarr`, `radarr`, `prowlarr`, `lidarr`) your other containers already use, on the
 network they share: a network declared in this file without
 `external: true` would be a new one of its own. The indexers Prowlarr
-synced into Sonarr and Radarr keep working at the Prowlarr address they
+synced into Sonarr, Radarr and Lidarr keep working at the Prowlarr address they
 were given.
 
 **The way back**: stop Unarr and start the original on its own folder,
@@ -166,8 +170,8 @@ health check.
 - Download clients: SABnzbd, NZBGet, qBittorrent, Transmission.
 - Completed downloads imported and renamed, media info through `ffprobe`
   (not in the image: mount a static build at `/usr/local/bin/ffprobe`).
-- Series and movies looked up, added and refreshed from the originals'
-  metadata servers.
+- Series, movies, artists and albums looked up, added and refreshed from
+  the originals' metadata servers (`api.lidarr.audio` for Lidarr).
 - Notifications: Discord, webhook, Plex. Import lists: Simkl, and IMDb
   lists for Radarr.
 - Prowlarr: the Cardigann indexer definitions with their daily update, the

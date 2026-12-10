@@ -46,6 +46,9 @@ the first will be a preview until the soak of #10 is over
 - **Following the originals** ([#9](https://github.com/bateman/unarr/issues/9)):
   the versions Unarr answers as are pinned in `upstream/` and followed
   release by release, one assessed pull request per personality.
+- **Lidarr's deferred work**, assessed with each new pin:
+  [upstream/lidarr-wontport.md](upstream/lidarr-wontport.md), "Deferred,
+  and assessed as usual".
 - **Left out by decision** for Radarr, a map for later, not a plan:
   [docs/radarr-left-out.md](docs/radarr-left-out.md).
 
