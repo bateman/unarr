@@ -7,22 +7,21 @@
 [![CI](https://github.com/bateman/unarr/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/bateman/unarr/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
-Unarr is one small binary that replaces Sonarr, Radarr and Prowlarr: the
-same APIs, the official web UIs and the same API keys, with your existing
-databases imported at first start, so the tools around them keep working
-unchanged. Each application it replaces runs inside it as a
-*personality*, with its own port, database, settings and API key. Lidarr
-is on its way: its library is imported and browsed, read-only, and it
-searches, imports and writes nothing yet. The name reads as *un arr* ("one arr" in
-Italian) and *un-arr*.
+Unarr is one small binary that replaces Sonarr, Radarr, Prowlarr and
+Lidarr: the same APIs, the official web UIs and the same API keys, with
+your existing databases imported at first start, so the tools around them
+keep working unchanged. Each application it replaces runs inside it as a
+*personality*, with its own port, database, settings and API key. The
+name reads as *un arr* ("one arr" in Italian) and *un-arr*.
 
-It needs a fraction of the memory. At rest, each pair measured on the same
+It needs a fraction of the memory. At rest, each set measured on the same
 machine ([docs/originals-comparison.md](docs/originals-comparison.md)):
 
 | | Originals | Unarr | Measured on |
 |---|--:|--:|---|
 | Sonarr and Radarr | 522 MiB | 40 MiB | a library of 38 series and 193 movies, 2026-12-07 |
 | Sonarr, Radarr and Prowlarr | 914 MiB | 50 MiB | Prowlarr's test fixture, 2026-12-03 |
+| Lidarr | 274 MiB | 30 MiB | Lidarr's test fixture, 2026-12-08 |
 
 In daily use, with the three personalities and their searches, imports and
 syncs, Unarr's memory had a daily median of 113 to 133 MiB over a week
@@ -45,10 +44,10 @@ The image is `ghcr.io/bateman/unarr`, for amd64 and arm64.
 | `0.1` | the newest patch of 0.1 |
 
 Each personality listens on the port of the application it replaces, read
-from its `config.xml`: Sonarr 8989, Radarr 7878, Prowlarr 9696 by default.
-`/config` holds Unarr's own data, one folder per personality. The container
-runs as user 65532: when `/config` is a host folder, set `user:` to its
-owner.
+from its `config.xml`: Sonarr 8989, Radarr 7878, Prowlarr 9696, Lidarr 8686
+by default. `/config` holds Unarr's own data, one folder per personality.
+The container runs as user 65532: when `/config` is a host folder, set
+`user:` to its owner.
 
 ### A fresh install
 
@@ -129,9 +128,10 @@ database read-only and changes none of its data.
    static one at `/usr/local/bin/fpcalc`. On x86_64, chromaprint's own
    release (`upstream/fpcalc.pin`, `x86_64.url`). On ARM64, whose
    chromaprint release needs a C library the image does not have, the
-   static build `make fpcalc-arm64` makes, or the asset of the GitHub
-   release `fpcalc-1.6.0`, which the `fpcalc` workflow publishes when it is
-   run; either way its SHA-256 is `arm64.sha256` in the pin. Without `fpcalc`, Lidarr's
+   static build `make fpcalc-arm64` makes, or the same binary attached to
+   the GitHub release
+   [`fpcalc-1.6.0`](https://github.com/bateman/unarr/releases/tag/fpcalc-1.6.0);
+   either way its SHA-256 is `arm64.sha256` in the pin. Without `fpcalc`, Lidarr's
    health page says so and imports go on without fingerprints.
 
    Each personality takes the folder that holds its database. A folder
@@ -140,13 +140,16 @@ database read-only and changes none of its data.
 
 What keeps working unchanged: every client holding an original's API key
 and address. Prowlarr, Bazarr and Recyclarr were run against Unarr's
-Sonarr and Radarr and needed no change; Prowlarr's sync, Unpackerr and its
-import hook, and Cleanuparr were replayed against Unarr's Lidarr as the
-real Lidarr answered them. The aliases keep the host names
+Sonarr and Radarr and needed no change; Prowlarr, Unpackerr and
+Cleanuparr were run against Unarr's Lidarr on the maintainer's
+installation and passed. The tests replay Prowlarr's sync as recorded
+with the real Lidarr, and the requests of Unpackerr, its import hook and
+Cleanuparr, written from their sources, as the real Lidarr answered them.
+The aliases keep the host names
 (`sonarr`, `radarr`, `prowlarr`, `lidarr`) your other containers already use, on the
 network they share: a network declared in this file without
 `external: true` would be a new one of its own. The indexers Prowlarr
-synced into Sonarr and Radarr keep working at the Prowlarr address they
+synced into Sonarr, Radarr and Lidarr keep working at the Prowlarr address they
 were given.
 
 **The way back**: stop Unarr and start the original on its own folder,
@@ -167,8 +170,8 @@ health check.
 - Download clients: SABnzbd, NZBGet, qBittorrent, Transmission.
 - Completed downloads imported and renamed, media info through `ffprobe`
   (not in the image: mount a static build at `/usr/local/bin/ffprobe`).
-- Series and movies looked up, added and refreshed from the originals'
-  metadata servers.
+- Series, movies, artists and albums looked up, added and refreshed from
+  the originals' metadata servers (`api.lidarr.audio` for Lidarr).
 - Notifications: Discord, webhook, Plex. Import lists: Simkl, and IMDb
   lists for Radarr.
 - Prowlarr: the Cardigann indexer definitions with their daily update, the
@@ -185,7 +188,7 @@ health check.
 - Metadata files (Kodi, Emby and the like); import scripts.
 - HTTPS (put a reverse proxy in front); OIDC sign-in; a UI language other
   than English; PostgreSQL; its own updater (change the image tag).
-- For Lidarr: root folder watching, extra files (lyrics and the like),
+- For Lidarr: extra files (lyrics and the like),
   `DownloadedAlbumsScan`, artists added by a scan, tag writing of formats
   other than FLAC and MP3, and Lidarr's plugins: Lidarr 3 loads .NET
   assemblies from its data folder, which Unarr cannot. `system/plugins`

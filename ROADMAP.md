@@ -15,12 +15,13 @@ are in [docs/DESIGN.md](docs/DESIGN.md), section 8 for the phases.
 
 ## Where it stands, December 2026
 
-Sonarr, Radarr and Prowlarr are complete and audited against the
+Sonarr, Radarr, Prowlarr and Lidarr are complete and audited against the
 originals' source. Sonarr and Radarr have run in place of the originals on
 the maintainer's home server since November 2026, Prowlarr since 4
-December, the three in one process and one container
-([#10](https://github.com/bateman/unarr/issues/10),
-[#12](https://github.com/bateman/unarr/issues/12)). No version is cut yet:
+December, Lidarr since 10 December, the four in one process and one
+container ([#10](https://github.com/bateman/unarr/issues/10),
+[#12](https://github.com/bateman/unarr/issues/12),
+[#13](https://github.com/bateman/unarr/issues/13)). No version is cut yet:
 the first will be a preview until the soak of #10 is over
 ([#11](https://github.com/bateman/unarr/issues/11)).
 
@@ -32,7 +33,7 @@ the first will be a preview until the soak of #10 is over
 | 3b | Metadata, series management, settings writes, Recyclarr | Done, November 2026; run on the home server | [phase-3b-library.md](docs/phase-3b-library.md) |
 | 4 | Radarr, milestones 4a to 4d | Done, November 2026; run on the home server | [phase-4-radarr.md](docs/phase-4-radarr.md) |
 | 5 | Prowlarr, milestones 5a to 5e ([#12](https://github.com/bateman/unarr/issues/12)) | Done, December 2026; run on the home server | [phase-5-prowlarr.md](docs/phase-5-prowlarr.md) |
-| 6 | Lidarr: MusicBrainz, per-track matching, fingerprints ([#13](https://github.com/bateman/unarr/issues/13)) | Not started: a map, then a work order | |
+| 6 | Lidarr: MusicBrainz, per-track matching, fingerprints ([#13](https://github.com/bateman/unarr/issues/13)) | Done, December 2026; run on the home server | [phase-6-lidarr.md](docs/phase-6-lidarr.md) |
 
 ## Next
 
@@ -45,7 +46,9 @@ the first will be a preview until the soak of #10 is over
 - **Following the originals** ([#9](https://github.com/bateman/unarr/issues/9)):
   the versions Unarr answers as are pinned in `upstream/` and followed
   release by release, one assessed pull request per personality.
-- **Lidarr**, phase 6 ([#13](https://github.com/bateman/unarr/issues/13)).
+- **Lidarr's deferred work**, assessed with each new pin:
+  [upstream/lidarr-wontport.md](upstream/lidarr-wontport.md), "Deferred,
+  and assessed as usual".
 - **Left out by decision** for Radarr, a map for later, not a plan:
   [docs/radarr-left-out.md](docs/radarr-left-out.md).
 
