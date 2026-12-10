@@ -25,7 +25,7 @@ def run(port: int) -> dict:
     tail = [{"t": 1000 + t, "rss": 100 * co.MIB, "anon": 60 * co.MIB, "cpu": 10 + t / 100} for t in range(0, 301, 5)]
     peak = {"rss": 120 * co.MIB, "anon": 70 * co.MIB}
     return {
-        "versions": {str(port): "3.1.6.5079"},
+        "versions": {str(port): "9.9.9.9"},
         "warmup_cpu": [1.0, 1.0],
         "first": {str(port): 1.0},
         "idle": rows,
@@ -44,10 +44,10 @@ class Apps(unittest.TestCase):
             self.assertIn("<LogLevel>info</LogLevel>", (root / "lidarr/config.xml").read_text())
 
     def test_a_lidarr_report_names_lidarr_alone(self):
-        meta = {"library": "real", "unarr": "abc1234, sha256 0", "lidarr": "3.1.6.5079", "apps": ["lidarr"],
+        meta = {"library": "real", "unarr": "abc1234, sha256 0", "lidarr": "9.9.9.9", "apps": ["lidarr"],
                 "first": 300, "idle": 900, "tail": 300, "cap": True, "warmup": 5, "date": "2026-12-10"}
         text = co.report({"originals": [run(co.LIDARR_PORT)], "unarr": [run(co.LIDARR_PORT)]}, meta)
-        self.assertIn("; Lidarr 3.1.6.5079; ", text)
+        self.assertIn("; Lidarr 9.9.9.9; ", text)
         self.assertIn("| | Lidarr | Unarr | Less |", text)
         self.assertIn("| First answer on its port |", text)
         self.assertNotIn("Sonarr", text)
