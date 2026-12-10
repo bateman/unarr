@@ -23,10 +23,11 @@ run the comparison again and update this file in the same branch.
   (CLAUDE.md), in a folder of its own, and leaves the Sonarr and Radarr
   tables alone. Any set of the three can be given; the description below
   is of the default one, and holds for the others. Lidarr's reads are
-  those its UI and clients make: the artists, every album, a page of
+  those its UI and clients make: the artists, every album as the API
+  serves them, a page of
   history, of wanted (missing and cutoff unmet) and of the queue as the
-  UI asks them, a year of the calendar (a month holds no release in the
-  fixture), twenty times each; then the artist page of twenty artists
+  UI asks them, a year of the calendar (a month holds at most one release in
+  the fixture), twenty times each; then the artist page of twenty artists
   (nine on the fixture): their albums, tracks and track files. About 170
   requests on the fixture, 200 on the scaled library.
 - **The sides.** The originals are the official Sonarr and Radarr from

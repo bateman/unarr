@@ -70,8 +70,8 @@ MIB = 1 << 20
 # The caller's environment, without what would make one side work
 # differently from a plain start: the proxy, Unarr's log filter and its
 # UNARR_* settings (a bind address, an ffprobe, a metadata upstream), the
-# originals' own SONARR__* and RADARR__* settings (a log level, a key, a
-# port), the .NET runtime's knobs (the heap limit is set on purpose below; the
+# originals' own SONARR__*, RADARR__* and LIDARR__* settings (a log level,
+# a key, a port), the .NET runtime's knobs (the heap limit is set on purpose below; the
 # globalization switch is what lets .NET start without libicu).
 ENV = {
     k: v
@@ -384,9 +384,9 @@ READS = [
 
 
 # Lidarr's, as its UI and clients ask them: the artist index, every album
-# (what the album index and the homelab clients ask), a page of history,
+# (as the API serves them), a page of history,
 # wanted (missing and cutoff unmet) and queue as the UI pages them, a year
-# of the calendar (a month holds no release in the fixture), then the
+# of the calendar (a month holds at most one release in the fixture), then the
 # artist page of twenty artists: their albums, tracks and track files.
 LIDARR_READS = [
     (LIDARR_PORT, "/api/v1/artist", 20),
@@ -747,7 +747,7 @@ def main():
     ap.add_argument("--warmup", type=int, default=5,
                     help="unmeasured passes over the reads before the measured one, the same on both sides "
                          "(default 5: the originals' CPU per pass settles by the fourth or fifth)")
-    ap.add_argument("--out", type=Path, help="default .cache/compare/<library>")
+    ap.add_argument("--out", type=Path, help="default .cache/compare/<library> for sonarr,radarr, .cache/compare/<library>-<apps> for another set")
     ap.add_argument("--repeat", type=int, default=1,
                     help="runs per side, the order alternating between runs (default 1)")
     ap.add_argument("--unarrd", type=Path,
