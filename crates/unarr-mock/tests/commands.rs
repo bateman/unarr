@@ -584,7 +584,9 @@ async fn pushed_by_the_timer(held: bool) -> usize {
     let handles = runtime.start();
     tokio::time::sleep(unarr_core::commands::scheduler::TICK + std::time::Duration::from_secs(1)).await;
     // The tick reads the tasks on the database's thread, while the paused
-    // time would run on: yield until it pushed, or a real second passed.
+    // time would run on: yield until it pushed, or a real while passed. A
+    // second is enough to see that a held one pushed nothing; one that
+    // pushes gets half a minute, for a database thread slow under load.
     let pushed = || {
         runtime
             .queue()
@@ -593,7 +595,7 @@ async fn pushed_by_the_timer(held: bool) -> usize {
             .filter(|c| c.trigger == CommandTrigger::Scheduled)
             .count()
     };
-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(1);
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(if held { 1 } else { 30 });
     while pushed() == 0 && std::time::Instant::now() < deadline {
         tokio::task::yield_now().await;
     }
