@@ -37,6 +37,17 @@ pub use net::ProxyContext;
 const CAPS_TTL: StdDuration = StdDuration::from_secs(7 * 24 * 3600);
 /// A release found by Prowlarr's own search can be grabbed for half an hour.
 const RELEASE_TTL: StdDuration = StdDuration::from_secs(30 * 60);
+/// The most searches the search cache keeps: a household's load.
+const SEARCH_CACHE_ENTRIES: usize = 256;
+/// The search cache's lifetime a new `Service` starts with, in seconds:
+/// none (off) unless the daemon sets it (`--search-cache-minutes`).
+static DEFAULT_SEARCH_TTL: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// How long a `Service` made from now on keeps an indexer's answer to a
+/// search; zero turns the cache off.
+pub fn set_default_search_cache(ttl: StdDuration) {
+    DEFAULT_SEARCH_TTL.store(ttl.as_secs(), std::sync::atomic::Ordering::Relaxed);
+}
 /// `IndexerBaseSettings.MinQueryTimeout`, `MaxQueryTimeout`.
 const MIN_QUERY_TIMEOUT: i64 = 2;
 const MAX_QUERY_TIMEOUT: i64 = 600;
@@ -166,6 +177,18 @@ pub struct Fetched {
     pub queries: Vec<Query>,
     /// The search type the indexer was asked for.
     pub search_type: Option<String>,
+    /// Every request was answered and read (the indexer's success was
+    /// recorded): only such a fetch is kept by the search cache.
+    pub complete: bool,
+}
+
+/// Indexers' answers to searches, kept a while (a deviation: the original
+/// asks the indexer again each time). By indexer, then by what the
+/// criteria ask of it.
+#[derive(Default)]
+struct SearchCache {
+    ttl: StdDuration,
+    entries: HashMap<(i64, String), (Fetched, Instant)>,
 }
 
 /// Why a request to an indexer failed.
@@ -282,6 +305,7 @@ pub struct Service {
     upstream: RwLock<Option<String>>,
     caps: Mutex<HashMap<String, (Arc<Capabilities>, Instant)>>,
     releases: Mutex<HashMap<String, (Release, Instant)>>,
+    searches: Mutex<SearchCache>,
     /// `RateLimit` between two requests to one host, and when each host
     /// was last asked.
     rate_limit: RwLock<StdDuration>,
@@ -325,6 +349,10 @@ impl Service {
             upstream: RwLock::new(None),
             caps: Mutex::new(HashMap::new()),
             releases: Mutex::new(HashMap::new()),
+            searches: Mutex::new(SearchCache {
+                ttl: StdDuration::from_secs(DEFAULT_SEARCH_TTL.load(std::sync::atomic::Ordering::Relaxed)),
+                entries: HashMap::new(),
+            }),
             rate_limit: RwLock::new(StdDuration::from_secs(2)),
             last_request: Mutex::new(HashMap::new()),
             last_client: Mutex::new(HashMap::new()),
@@ -623,6 +651,7 @@ impl Service {
                     .into_iter()
                     .filter(|r| valid(r, criteria.interactive, &indexer.name))
                     .collect();
+                out.complete = true;
                 self.record_success(indexer.id).await;
             }
             Err(e) => {
@@ -824,6 +853,7 @@ impl Service {
         criteria: &Criteria,
         search_type: &str,
         query: &Query,
+        cached: bool,
         now: DateTime<Utc>,
     ) {
         let mut data = BTreeMap::new();
@@ -833,9 +863,14 @@ impl Service {
             }
         }
         let answer = query.answer.as_ref();
+        // A cached answer took no time (`ElapsedTime` 0, `Cached` 1).
         data.insert(
             "elapsedTime".into(),
-            answer.map(|a| a.elapsed_ms.to_string()).unwrap_or_default(),
+            if cached {
+                "0".into()
+            } else {
+                answer.map(|a| a.elapsed_ms.to_string()).unwrap_or_default()
+            },
         );
         data.insert("query".into(), criteria.search_term.clone().unwrap_or_default());
         data.insert("queryType".into(), search_type.to_string());
@@ -859,7 +894,7 @@ impl Service {
             },
         );
         data.insert("url".into(), answer.map(|a| a.url.clone()).unwrap_or_default());
-        data.insert("cached".into(), "0".into());
+        data.insert("cached".into(), if cached { "1" } else { "0" }.into());
         let event = if criteria.is_rss() {
             HistoryEventType::IndexerRss
         } else {
@@ -1072,15 +1107,30 @@ impl Service {
         if self.at_query_limit(indexer, now).await {
             return Vec::new();
         }
-        let fetched = match self.fetch(indexer, criteria, now).await {
-            Ok(f) => f,
+        let key = self.search_key(indexer, criteria);
+        let hit = key.as_ref().and_then(|k| self.cached_search(indexer.id, k));
+        let cached = hit.is_some();
+        let fetched = match hit {
+            Some(f) => {
+                tracing::debug!("{}: answered from the search cache", indexer.name);
+                Ok(f)
+            }
+            None => self.fetch(indexer, criteria, now).await,
+        };
+        let fetched = match fetched {
+            Ok(f) => {
+                if let Some(k) = key.filter(|_| !cached) {
+                    self.keep_search(indexer.id, k, f.clone());
+                }
+                f
+            }
             Err(e) => {
                 tracing::error!("Error while searching for {}: {}", indexer.name, e.message());
                 let empty = Query {
                     answer: None,
                     results: 0,
                 };
-                self.record_query(indexer.id, criteria, &criteria.search_type, &empty, now)
+                self.record_query(indexer.id, criteria, &criteria.search_type, &empty, false, now)
                     .await;
                 return Vec::new();
             }
@@ -1119,10 +1169,83 @@ impl Service {
             .clone()
             .unwrap_or_else(|| criteria.search_type.clone());
         for query in &fetched.queries {
-            self.record_query(indexer.id, criteria, &search_type, query, now)
+            self.record_query(indexer.id, criteria, &search_type, query, cached, now)
                 .await;
         }
         releases
+    }
+
+    // --- the search cache
+
+    /// How long an indexer's answer to a search is kept; zero turns the
+    /// cache off and empties it.
+    pub fn set_search_cache(&self, ttl: StdDuration) {
+        let mut cache = self.searches.lock().recover();
+        cache.ttl = ttl;
+        cache.entries.clear();
+    }
+
+    /// What the cache keys a search by, `None` when it is not kept: the
+    /// cache is off, or the search is an RSS fetch. The indexer's stored
+    /// settings, name and priority (baked into its releases) are in it, so
+    /// an edit, even one saved while a search runs, misses what was kept
+    /// before; so is every criterion that can change the answer, but who
+    /// asked (`source`, `host`) and which indexers (the key carries one).
+    fn search_key(&self, indexer: &NabIndexer, criteria: &Criteria) -> Option<String> {
+        if self.searches.lock().recover().ttl.is_zero() || criteria.is_rss() {
+            return None;
+        }
+        let asked = Criteria {
+            source: String::new(),
+            host: String::new(),
+            indexer_ids: Vec::new(),
+            ..criteria.clone()
+        };
+        Some(format!(
+            "{} {} {} {} {asked:?}",
+            indexer.implementation, indexer.name, indexer.priority, indexer.settings_json
+        ))
+    }
+
+    fn cached_search(&self, indexer_id: i64, key: &str) -> Option<Fetched> {
+        let cache = self.searches.lock().recover();
+        let ttl = cache.ttl;
+        cache
+            .entries
+            .get(&(indexer_id, key.to_string()))
+            .filter(|(_, at)| at.elapsed() < ttl)
+            .map(|(f, _)| f.clone())
+    }
+
+    /// Keep a fetch that every request of was answered and read; an error,
+    /// a time-out, a partial answer or a skipped search is not kept.
+    /// The answers' bodies are not kept: a hit's history reads only their
+    /// URL, status and count.
+    fn keep_search(&self, indexer_id: i64, key: String, mut fetched: Fetched) {
+        if !fetched.complete || fetched.queries.is_empty() {
+            return;
+        }
+        for answer in fetched.queries.iter_mut().filter_map(|q| q.answer.as_mut()) {
+            answer.body = String::new();
+        }
+        let mut cache = self.searches.lock().recover();
+        let ttl = cache.ttl;
+        if ttl.is_zero() {
+            return;
+        }
+        cache.entries.retain(|_, (_, at)| at.elapsed() < ttl);
+        while cache.entries.len() >= SEARCH_CACHE_ENTRIES {
+            let Some(oldest) = cache
+                .entries
+                .iter()
+                .min_by_key(|(_, (_, at))| *at)
+                .map(|(k, _)| k.clone())
+            else {
+                break;
+            };
+            cache.entries.remove(&oldest);
+        }
+        cache.entries.insert((indexer_id, key), (fetched, Instant::now()));
     }
 
     // --- the releases of Prowlarr's own search

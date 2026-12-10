@@ -252,6 +252,7 @@ class Unarr:
                     if not k.upper().startswith(("UNARR_", "RUST_LOG"))
                     and k.lower() not in ("https_proxy", "http_proxy", "all_proxy", "no_proxy")}
         self.env["UNARR_PERSONALITIES"] = ",".join(cp.PORTS)
+        self.env["UNARR_SEARCH_CACHE_MINUTES"] = "0"
         self.proc = None
 
     def snapshot(self):

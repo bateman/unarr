@@ -270,6 +270,7 @@ impl Service {
                     .into_iter()
                     .filter(|r| valid(r, criteria.interactive, &indexer.name))
                     .collect();
+                out.complete = true;
                 self.record_success(indexer.id).await;
             }
             Err(e) => {

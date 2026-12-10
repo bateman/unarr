@@ -853,6 +853,8 @@ def main():
         "date": time.strftime("%Y-%m-%d"),
     }
     env = dict(ENV)
+    # Unarr's search cache off: the originals ask the indexers every time.
+    env["UNARR_SEARCH_CACHE_MINUTES"] = "0"
     if without_icu():
         env.setdefault("DOTNET_SYSTEM_GLOBALIZATION_INVARIANT", "1")
         log("libicu not found: the originals run with invariant globalization")

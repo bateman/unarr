@@ -298,6 +298,8 @@ def unarr(unarrd: Path, idle: int, out: Path) -> dict:
     shutil.copy(unarrd, bin_copy)
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith(("UNARR_", "RUST_LOG")) and k.lower() not in ("https_proxy", "http_proxy", "all_proxy", "no_proxy")}
     env["UNARR_PERSONALITIES"] = ",".join(PORTS)
+    # The search cache off: each search reaches the mock, as the original's.
+    env["UNARR_SEARCH_CACHE_MINUTES"] = "0"
     # The proxy is the copies' own settings (confine-to-mock.py, above):
     # unarrd's clients carry them, and ignore the environment's proxy.
     cmd = [str(bin_copy), "--data", str(root / "data"), "--import-from", ",".join(str(src / a) for a in PORTS)]

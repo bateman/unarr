@@ -169,7 +169,10 @@ impl Service {
         }
         .await;
         match outcome {
-            Ok(()) => self.record_success(indexer.id).await,
+            Ok(()) => {
+                out.complete = true;
+                self.record_success(indexer.id).await
+            }
             Err(e) => {
                 if keeps_answer(&e) {
                     if let FetchError::Answered(answer, _) = &e {

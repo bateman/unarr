@@ -2997,6 +2997,49 @@ Decided by the maintainer on 1 December 2026.
   Lidarr runs (phase 6). The compose limit of `unarr` on the NAS (512M)
   is lowered once the four weeks of the soak are read.
 
+### 21.15 Prowlarr keeps an indexer's answer to a search for 15 minutes
+
+Asked by the maintainer on 10 December 2026.
+
+- **The question.** Every automatic or interactive search of Sonarr,
+  Radarr and Lidarr reached every indexer through Prowlarr anew, as with
+  the originals: an automatic search that grabs nothing followed by an
+  interactive one of the same item, or two automatic searches around a
+  change of quality profile, asked the indexers the same thing twice.
+- **Decision.** Unarr's Prowlarr keeps each indexer's answer to a search
+  for `--search-cache-minutes` (`UNARR_SEARCH_CACHE_MINUTES`, 15 by
+  default, 0 turns it off) and serves the same search from it, on the
+  Newznab and Torznab endpoints the applications call and on Prowlarr's own
+  search. What is kept is the indexer's releases, not an application's
+  decision: each application decides again, with its current profile.
+- **What is kept.** The releases and, of each answer, its URL, status
+  and count (not its body). By indexer, by its stored settings, name and
+  priority, and by every criterion of the search but who asked (`source`,
+  `host`) and which indexers (the key carries one): type, query, ids,
+  season and episode, artist and album, categories, offset and limit, ages
+  and sizes, interactive or not. An edited indexer, even one saved while a
+  search runs, so misses what was kept before; a deleted one is never
+  searched again. Never an RSS fetch, an indexer's test, nor a search any
+  request of which failed, timed out or could not be read. At most 256
+  entries, the expired ones dropped on each insert, then the oldest.
+- **History and limits.** A hit is written to the history as the original
+  writes an answer from its own cache: `cached` 1 and `elapsedTime` 0. The
+  statistics count it among the queries and leave it out of the average
+  response time, as `IndexerStatisticsService` does. It does not count
+  against the indexer's query limit (`AtQueryLimit` counts the rows not
+  cached), and it neither waits for the rate limit nor changes the
+  indexer's status. A limit reached still refuses the search before the
+  cache is looked at.
+- **Cost.** A release an indexer publishes within the lifetime of an
+  entry is seen only once the entry expires. A cached row imported from
+  the original is not counted against the limit either.
+- **How it is done.** `prowlarr::service::Service::dispatch_one` looks up
+  and fills the cache around `fetch`; `Fetched::complete` says the indexer
+  answered every request. `make compare-prowlarr` and `make
+  compare-originals` run with the cache off, so their figures are
+  unchanged; the tests' services start with it off unless a test turns it
+  on (`crates/unarr-core/tests/prowlarr_search_cache.rs`).
+
 ## 22. The server outside the API, as the originals' pipeline
 
 The low rows of `docs/audit/2-http.md` left open or partial by the triage
