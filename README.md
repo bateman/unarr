@@ -141,11 +141,11 @@ database read-only and changes none of its data.
 What keeps working unchanged: every client holding an original's API key
 and address. Prowlarr, Bazarr and Recyclarr were run against Unarr's
 Sonarr and Radarr and needed no change; Prowlarr, Unpackerr and
-Cleanuparr were run against Unarr's Lidarr on the same installation and
-passed. The
-tests replay Prowlarr's sync as recorded with the real Lidarr, and the
-requests of Unpackerr, its import hook and Cleanuparr, written from their
-sources, as the real Lidarr answered them. The aliases keep the host names
+Cleanuparr were run against Unarr's Lidarr on the maintainer's
+installation and passed. The tests replay Prowlarr's sync as recorded
+with the real Lidarr, and the requests of Unpackerr, its import hook and
+Cleanuparr, written from their sources, as the real Lidarr answered them.
+The aliases keep the host names
 (`sonarr`, `radarr`, `prowlarr`, `lidarr`) your other containers already use, on the
 network they share: a network declared in this file without
 `external: true` would be a new one of its own. The indexers Prowlarr
