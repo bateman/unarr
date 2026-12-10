@@ -146,8 +146,14 @@ async fn a_repeated_search_is_answered_from_the_cache_and_recorded_as_cached() {
     let history = f.history().await;
     assert_eq!(history.len(), 2);
     let cached: Vec<_> = history.iter().map(|h| h.data_value("cached")).collect();
-    assert!(cached.contains(&Some("0")) && cached.contains(&Some("1")), "{cached:?}");
-    let hit = history.iter().find(|h| h.data_value("cached") == Some("1")).unwrap();
+    assert!(
+        cached.contains(&Some("0")) && cached.contains(&Some("1")),
+        "{cached:?}"
+    );
+    let hit = history
+        .iter()
+        .find(|h| h.data_value("cached") == Some("1"))
+        .unwrap();
     assert_eq!(hit.data_value("elapsedTime"), Some("0"));
     assert_eq!(hit.data_value("queryResults"), Some("1"));
     assert!(hit.successful);
@@ -189,12 +195,11 @@ async fn rss_is_never_cached() {
 #[tokio::test]
 async fn the_indexer_test_bypasses_the_cache() {
     let f = setup(TTL, json!({})).await;
-    let p = f
-        .db
-        .call(|c| store::providers::get_provider(c, ProviderKind::Indexer, 1))
-        .await
-        .unwrap()
-        .unwrap();
+    let p =
+        f.db.call(|c| store::providers::get_provider(c, ProviderKind::Indexer, 1))
+            .await
+            .unwrap()
+            .unwrap();
     let indexer = NabIndexer::from_provider(&p).unwrap();
     // The test's own search is a plain query: whatever is kept, it asks.
     f.search(&Criteria {
@@ -230,11 +235,10 @@ async fn a_failed_answer_is_not_cached_and_a_hit_leaves_the_status_alone() {
     let before = f.feeds();
     assert_eq!(f.search(&query("The Pitt")).await, 1);
     assert_eq!(f.feeds(), before);
-    let status = f
-        .db
-        .call(|c| store::provider_status::provider_status(c, ProviderKind::Indexer, 1))
-        .await
-        .unwrap();
+    let status =
+        f.db.call(|c| store::provider_status::provider_status(c, ProviderKind::Indexer, 1))
+            .await
+            .unwrap();
     assert_eq!(status.escalation_level, 0);
     assert_eq!(status.disabled_till, None);
 }
@@ -268,18 +272,21 @@ async fn zero_turns_the_cache_off() {
     f.search(&query("The Pitt")).await;
     f.search(&query("The Pitt")).await;
     assert_eq!(f.feeds(), 2);
-    assert!(f.history().await.iter().all(|h| h.data_value("cached") == Some("0")));
+    assert!(f
+        .history()
+        .await
+        .iter()
+        .all(|h| h.data_value("cached") == Some("0")));
 }
 
 #[tokio::test]
 async fn a_cached_answer_does_not_count_against_the_query_limit() {
     let f = setup(TTL, json!({"queryLimit": 2})).await;
-    let p = f
-        .db
-        .call(|c| store::providers::get_provider(c, ProviderKind::Indexer, 1))
-        .await
-        .unwrap()
-        .unwrap();
+    let p =
+        f.db.call(|c| store::providers::get_provider(c, ProviderKind::Indexer, 1))
+            .await
+            .unwrap()
+            .unwrap();
     let indexer = NabIndexer::from_provider(&p).unwrap();
     f.search(&query("The Pitt")).await;
     f.search(&query("The Pitt")).await;
