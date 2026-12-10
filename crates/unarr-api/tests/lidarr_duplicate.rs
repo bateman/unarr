@@ -237,6 +237,36 @@ async fn a_copy_of_a_mapped_file_does_not_take_its_track() {
     assert_eq!(track_file_of(&state).await.as_deref(), Some(original.as_str()));
     assert!(unmapped_rows(&state).await.is_empty());
 
+    // The other way round: the original deleted, the copy kept. The scan
+    // that drops the original's row reads the copy again, and it takes
+    // the track.
+    let copy = Path::new(&original).with_file_name("01 - The Fallen (copy).mp3");
+    std::fs::copy(&original, &copy).unwrap();
+    rescan(&app, &state, &music_text).await;
+    assert_eq!(track_file_of(&state).await.as_deref(), Some(original.as_str()));
+    std::fs::remove_file(&original).unwrap();
+    rescan(&app, &state, &music_text).await;
+    assert_eq!(
+        track_file_of(&state).await.as_deref(),
+        Some(copy.to_string_lossy().as_ref())
+    );
+    assert!(unmapped_rows(&state).await.is_empty());
+    std::fs::rename(&copy, &original).unwrap();
+    rescan(&app, &state, &music_text).await;
+    assert_eq!(track_file_of(&state).await.as_deref(), Some(original.as_str()));
+
+    // A better file of the same track put next to it is not a copy: it
+    // takes the track, as in Lidarr.
+    let flac = Path::new(&original).with_file_name("01 - The Fallen.flac");
+    std::fs::copy(fixture_dir().join("music/formats/01.flac"), &flac).unwrap();
+    rescan(&app, &state, &music_text).await;
+    assert_eq!(
+        track_file_of(&state).await.as_deref(),
+        Some(flac.to_string_lossy().as_ref())
+    );
+    std::fs::remove_file(&flac).unwrap();
+    rescan(&app, &state, &music_text).await;
+
     // A rename from outside is not a copy: the old path is gone, and the
     // file under its new name takes the track.
     let renamed = Path::new(&original).with_file_name("01 - The Fallen.mp3");
