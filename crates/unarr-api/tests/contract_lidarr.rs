@@ -425,6 +425,7 @@ async fn lidarr_acquisition_goldens_match() {
         .expect("freeze the scheduled tasks");
     state.set_now(Some(start));
     state.start_runtime().await.expect("the runtime");
+    hold_scheduler(&state);
     hold_root_folder_watching(&state);
     // The hub, as Radarr's acquisition replay compares it: stretch by
     // stretch between the list's sleeps.
@@ -1175,6 +1176,7 @@ async fn replay_music_goldens(set: &str, setup: Option<&'static str>) {
         .expect("freeze the scheduled tasks");
     state.set_now(Some(start));
     state.start_runtime().await.expect("the runtime");
+    hold_scheduler(&state);
     hold_root_folder_watching(&state);
     let mut hub = state.hub().subscribe();
     let app = unarr_api::router(state.clone());

@@ -516,6 +516,7 @@ async fn golden_responses_match() {
             .expect("freeze the scheduled tasks");
     }
     state.start_runtime().await.expect("the command runtime");
+    hold_scheduler(&state);
     // The recording's one NZBGet grab got this drone id from the originals'
     // random GUID; the queue and history goldens name it.
     unarr_core::downloadclients::nzbget::pin_drone_ids(&["c1f3d59699f34d3f9a741dc24d577172"]);
@@ -1001,6 +1002,7 @@ async fn backup_downloads_and_restores_from_an_upload() {
     let dirs = ReplayDirs::create_named("backup");
     let state = build_state_in(Some(&dirs), |_| {});
     state.start_runtime().await.expect("the command runtime");
+    hold_scheduler(&state);
     let app = unarr_api::router(state.clone());
     let app_data = state.runtime().app_data.clone();
     let api = |method: &str, uri: &str| {
@@ -1351,6 +1353,7 @@ async fn changing_the_series_type_queues_a_refresh() {
     // where it is sent.
     state.set_metadata_upstreams(unarr_core::metadata::Upstreams::mock("http://127.0.0.1:1"));
     state.start_runtime().await.expect("the command runtime");
+    hold_scheduler(&state);
     let app = unarr_api::router(state.clone());
     let api = |method: &str, path: &str| {
         Request::builder()
@@ -1413,6 +1416,7 @@ async fn saves_ask_for_the_health_checks_tied_to_them() {
     // The list sync a list's save queues must reach no host.
     state.set_metadata_upstreams(unarr_core::metadata::Upstreams::mock("http://127.0.0.1:1"));
     state.start_runtime().await.expect("the command runtime");
+    hold_scheduler(&state);
     let app = unarr_api::router(state.clone());
     let runtime = state.commands().unwrap().clone();
     let call = |method: &'static str, path: String, body: Option<Value>| {
@@ -1736,6 +1740,7 @@ async fn the_hub_tells_other_tabs_what_the_original_tells_them() {
         .expect("freeze the scheduled tasks");
     state.set_now(Some(start));
     state.start_runtime().await.expect("the command runtime");
+    hold_scheduler(&state);
     let mut hub = state.hub().subscribe();
     let app = unarr_api::router(state.clone());
     let session = login_cookie(&app).await;
@@ -2242,6 +2247,7 @@ async fn the_audit_goldens_match() {
         .expect("freeze the scheduled tasks");
     state.set_now(Some(start));
     state.start_runtime().await.expect("the command runtime");
+    hold_scheduler(&state);
     let app = unarr_api::router(state.clone());
     let session = login_cookie(&app).await;
     let mut ids: std::collections::HashMap<String, i64> = std::collections::HashMap::new();
@@ -2373,6 +2379,7 @@ async fn replay_with_own_mock(list: &str) -> Replayed {
     let _logging =
         tracing::subscriber::set_default(tracing_subscriber::registry().with(state.logs().clone()));
     state.start_runtime().await.expect("the command runtime");
+    hold_scheduler(&state);
     let app = unarr_api::router(state.clone());
     let session = login_cookie(&app).await;
     let mut ids: std::collections::HashMap<String, i64> = std::collections::HashMap::new();
@@ -2532,6 +2539,7 @@ async fn the_plex_actions_answer_as_sonarrs() {
     let state = build_state();
     state.set_metadata_upstreams(unarr_core::metadata::Upstreams::mock(&mock.url()));
     state.start_runtime().await.expect("the command runtime");
+    hold_scheduler(&state);
     let app = unarr_api::router(state.clone());
     plex_actions_answer_as_the_originals(&app, "Sonarr", unarr_core::pin::SONARR.version).await;
 }

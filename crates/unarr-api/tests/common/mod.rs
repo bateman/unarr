@@ -962,3 +962,10 @@ pub fn require_originals_ffprobe() {
         clip.display()
     );
 }
+
+/// A replay pins the clock to each golden's recording time while the
+/// scheduler's timer runs on the wall clock: a tick on a slow run would
+/// push a due task at an unpredictable step. The replays run no schedule.
+pub fn hold_scheduler(state: &unarr_api::AppState) {
+    state.commands().expect("the runtime").hold_scheduler();
+}

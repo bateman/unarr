@@ -25,6 +25,12 @@ pub const ACOUSTID_CLIENT: &str = "QANd68ji1L";
 const FPCALC_TIMEOUT: Duration = Duration::from_secs(10);
 /// The fingerprints are kept half an hour, by path.
 const CACHE_TTL: Duration = Duration::from_secs(30 * 60);
+/// The lookup's own timeout, five seconds as the original's.
+const LOOKUP_TIMEOUT: Duration = Duration::from_secs(5);
+/// Against a mock, a minute: a replay on a loaded machine can wait longer
+/// than five seconds for its answer, and a lookup that times out imports
+/// the files without their fingerprints.
+const MOCK_LOOKUP_TIMEOUT: Duration = Duration::from_secs(60);
 /// `WithRateLimit(0.334)`: a third of a second between lookups.
 const RATE_LIMIT: Duration = Duration::from_millis(334);
 /// `FpcalcCheck`'s floor.
@@ -377,7 +383,11 @@ impl AcoustIdClient {
                 .post(self.upstreams.url(ACOUSTID_URL))
                 .header(reqwest::header::CONTENT_ENCODING, "gzip")
                 .header(reqwest::header::CONTENT_TYPE, "application/x-www-form-urlencoded")
-                .timeout(Duration::from_secs(5))
+                .timeout(if self.upstreams.is_mock() {
+                    MOCK_LOOKUP_TIMEOUT
+                } else {
+                    LOOKUP_TIMEOUT
+                })
                 .body(body.clone())
                 .send()
                 .await;

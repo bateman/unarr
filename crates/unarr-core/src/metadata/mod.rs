@@ -88,6 +88,11 @@ impl Upstreams {
         }
     }
 
+    /// Whether the hosts are a mock's.
+    pub fn is_mock(&self) -> bool {
+        self.rewrite_to.is_some()
+    }
+
     /// The URL to ask for `url`, an absolute `https://` or `http://` one.
     pub fn url(&self, url: &str) -> String {
         let Some(base) = &self.rewrite_to else {

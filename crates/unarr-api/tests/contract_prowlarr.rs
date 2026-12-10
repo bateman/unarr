@@ -527,6 +527,7 @@ async fn replay(suite: &Suite) -> (Vec<String>, usize) {
             .expect("freeze the scheduled tasks");
     }
     state.start_runtime().await.expect("the runtime");
+    hold_scheduler(&state);
     // The recording's port; a natives suite, which reaches no download
     // client, can take another (`UNARR_CONTRACT_MOCK_PORT`), so that two
     // replays run side by side.
