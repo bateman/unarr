@@ -1,0 +1,21 @@
+name: Feature request
+description: Something Unarr does not do yet.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Check README.md, *What it does not do*, first.
+  - type: dropdown
+    id: personality
+    attributes:
+      label: Personality
+      options: [all, sonarr, radarr, prowlarr, lidarr]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+      description: What Unarr should do, and what it would let you do.
+    validations:
+      required: true

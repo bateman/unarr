@@ -1,0 +1,56 @@
+name: Differs from the original
+description: Unarr answers or behaves differently from the pinned original application.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Some differences are deliberate. Check first whether this one is listed:
+        - CHANGELOG.md, *Differs from the originals*;
+        - README.md, *What it does not do*;
+        - `upstream/<personality>-wontport.md`;
+        - `docs/radarr-left-out.md` (Radarr).
+
+        Redact API keys, passwords and host names from everything below.
+  - type: dropdown
+    id: personality
+    attributes:
+      label: Personality
+      options: [sonarr, radarr, prowlarr, lidarr]
+    validations:
+      required: true
+  - type: input
+    id: original
+    attributes:
+      label: Version of the original compared
+      description: >-
+        Unarr answers as the version pinned in `upstream/<personality>.pin`
+        (CHANGELOG.md, *Answers as*). Say if you compared with another one.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Unarr version
+      description: "*Package Version* in System → Status, or the image's `org.opencontainers.image.revision` label."
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Request or screen
+      description: The API request (method, path, body) or the web UI screen and action.
+    validations:
+      required: true
+  - type: textarea
+    id: original-does
+    attributes:
+      label: What the original answers or does
+    validations:
+      required: true
+  - type: textarea
+    id: unarr-does
+    attributes:
+      label: What Unarr answers or does
+    validations:
+      required: true
