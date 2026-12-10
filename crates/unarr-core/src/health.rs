@@ -1896,6 +1896,40 @@ mod tests {
         .unwrap();
     }
 
+    /// Through Lidarr's runtime, a save with the setting never saved and
+    /// no client leaves no `ImportMechanismCheck` verdict, where Sonarr's
+    /// migration helper would warn.
+    #[tokio::test]
+    async fn lidarr_runtime_has_no_import_mechanism_warning_by_default() {
+        use crate::downloadclients::DownloadClientService;
+        use crate::indexers::IndexerService;
+        use crate::music::commands::MusicSide;
+        use crate::music::downloads::MusicDownloads;
+        use crate::music::search::MusicSearchService;
+        use std::sync::Arc;
+
+        let db = crate::db::Db::open_in_memory_for(crate::Personality::Lidarr).unwrap();
+        let side = MusicSide {
+            downloads: Arc::new(MusicDownloads::new(
+                db.clone(),
+                DownloadClientService::new(db.clone()),
+            )),
+            search: MusicSearchService::new(db.clone(), IndexerService::new(db.clone())),
+            indexers: IndexerService::new(db.clone()),
+            http: None,
+        };
+        let clock: crate::commands::executor::Clock = Arc::new(chrono::Utc::now);
+        let runtime = crate::commands::Runtime::new_lidarr(db, side, clock, Default::default())
+            .await
+            .unwrap();
+        runtime.check_health(CheckSet::ConfigSaved).await;
+        let health = runtime.health();
+        assert!(
+            !health.iter().any(|h| h.source == "ImportMechanismCheck"),
+            "{health:?}"
+        );
+    }
+
     /// The `CheckOn` attributes of Sonarr 4.0.20's checks for the events
     /// of a save, as its assembly declares them.
     #[test]
