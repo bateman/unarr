@@ -415,7 +415,6 @@ pub async fn update(
         .call(move |c| store::providers::update_provider(c, &model))
         .await?;
     state.prowlarr().clear_capabilities();
-    state.prowlarr().forget_searches(id);
     let resource = resource(&state, id).await?;
     broadcast(&state, "updated", resource.clone());
     // `ProviderUpdatedEvent<IIndexer>`: the applications at full sync.
@@ -443,7 +442,6 @@ async fn delete_ids(state: &AppState, ids: Vec<i64>, event: bool) -> ApiResult<(
         })
         .await?;
     for id in ids {
-        state.prowlarr().forget_searches(id);
         // `ProviderDeletedEvent` is what the controller relays; the bulk
         // event it does not.
         if event {
@@ -550,9 +548,6 @@ pub async fn bulk_update(State(state): State<AppState>, request: Request) -> Api
             Ok(())
         })
         .await?;
-    for id in &ids {
-        state.prowlarr().forget_searches(*id);
-    }
     // `ProviderBulkUpdatedEvent<IIndexer>`.
     let now = state.now();
     let bulk = ids.clone();

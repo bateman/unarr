@@ -1107,7 +1107,7 @@ impl Service {
         if self.at_query_limit(indexer, now).await {
             return Vec::new();
         }
-        let key = self.search_key(criteria);
+        let key = self.search_key(indexer, criteria);
         let hit = key.as_ref().and_then(|k| self.cached_search(indexer.id, k));
         let cached = hit.is_some();
         let fetched = match hit {
@@ -1120,7 +1120,7 @@ impl Service {
         let fetched = match fetched {
             Ok(f) => {
                 if let Some(k) = key.filter(|_| !cached) {
-                    self.keep_search(indexer.id, k, &f);
+                    self.keep_search(indexer.id, k, f.clone());
                 }
                 f
             }
@@ -1185,20 +1185,13 @@ impl Service {
         cache.entries.clear();
     }
 
-    /// Forget an indexer's kept answers: it was edited or deleted.
-    pub fn forget_searches(&self, indexer_id: i64) {
-        self.searches
-            .lock()
-            .recover()
-            .entries
-            .retain(|(id, _), _| *id != indexer_id);
-    }
-
     /// What the cache keys a search by, `None` when it is not kept: the
-    /// cache is off, or the search is an RSS fetch. Every criterion that
-    /// can change the indexer's answer is in it; who asked (`source`,
-    /// `host`) and which indexers (the key carries one) are not.
-    fn search_key(&self, criteria: &Criteria) -> Option<String> {
+    /// cache is off, or the search is an RSS fetch. The indexer's stored
+    /// settings, name and priority (baked into its releases) are in it, so
+    /// an edit, even one saved while a search runs, misses what was kept
+    /// before; so is every criterion that can change the answer, but who
+    /// asked (`source`, `host`) and which indexers (the key carries one).
+    fn search_key(&self, indexer: &NabIndexer, criteria: &Criteria) -> Option<String> {
         if self.searches.lock().recover().ttl.is_zero() || criteria.is_rss() {
             return None;
         }
@@ -1208,7 +1201,10 @@ impl Service {
             indexer_ids: Vec::new(),
             ..criteria.clone()
         };
-        Some(format!("{asked:?}"))
+        Some(format!(
+            "{} {} {} {} {asked:?}",
+            indexer.implementation, indexer.name, indexer.priority, indexer.settings_json
+        ))
     }
 
     fn cached_search(&self, indexer_id: i64, key: &str) -> Option<Fetched> {
@@ -1223,9 +1219,14 @@ impl Service {
 
     /// Keep a fetch that every request of was answered and read; an error,
     /// a time-out, a partial answer or a skipped search is not kept.
-    fn keep_search(&self, indexer_id: i64, key: String, fetched: &Fetched) {
+    /// The answers' bodies are not kept: a hit's history reads only their
+    /// URL, status and count.
+    fn keep_search(&self, indexer_id: i64, key: String, mut fetched: Fetched) {
         if !fetched.complete || fetched.queries.is_empty() {
             return;
+        }
+        for answer in fetched.queries.iter_mut().filter_map(|q| q.answer.as_mut()) {
+            answer.body = String::new();
         }
         let mut cache = self.searches.lock().recover();
         let ttl = cache.ttl;
@@ -1244,9 +1245,7 @@ impl Service {
             };
             cache.entries.remove(&oldest);
         }
-        cache
-            .entries
-            .insert((indexer_id, key), (fetched.clone(), Instant::now()));
+        cache.entries.insert((indexer_id, key), (fetched, Instant::now()));
     }
 
     // --- the releases of Prowlarr's own search

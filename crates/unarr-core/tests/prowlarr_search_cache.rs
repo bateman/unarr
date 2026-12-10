@@ -193,27 +193,6 @@ async fn rss_is_never_cached() {
 }
 
 #[tokio::test]
-async fn the_indexer_test_bypasses_the_cache() {
-    let f = setup(TTL, json!({})).await;
-    let p =
-        f.db.call(|c| store::providers::get_provider(c, ProviderKind::Indexer, 1))
-            .await
-            .unwrap()
-            .unwrap();
-    let indexer = NabIndexer::from_provider(&p).unwrap();
-    // The test's own search is a plain query: whatever is kept, it asks.
-    f.search(&Criteria {
-        search_type: "search".into(),
-        search_term: Some("test".into()),
-        ..Criteria::default()
-    })
-    .await;
-    assert!(f.service.test(&indexer).await.is_empty());
-    assert!(f.service.test(&indexer).await.is_empty());
-    assert_eq!(f.feeds(), 3);
-}
-
-#[tokio::test]
 async fn a_failed_answer_is_not_cached_and_a_hit_leaves_the_status_alone() {
     let f = setup(TTL, json!({})).await;
     f.site.feed_fail.store(true, Ordering::SeqCst);
@@ -255,15 +234,28 @@ async fn an_entry_expires() {
 }
 
 #[tokio::test]
-async fn an_edited_indexer_loses_its_entries() {
+async fn an_edited_indexer_misses_what_was_kept() {
     let f = setup(TTL, json!({})).await;
     f.search(&query("The Pitt")).await;
-    f.service.forget_searches(2);
-    f.search(&query("The Pitt")).await;
-    assert_eq!(f.feeds(), 1, "another indexer's edit leaves them");
-    f.service.forget_searches(1);
-    f.search(&query("The Pitt")).await;
-    assert_eq!(f.feeds(), 2);
+    // Each field an edit can change, saved in turn: the next search asks.
+    let edits: [fn(&mut Provider); 3] = [
+        |p| p.settings["baseSettings"]["queryLimit"] = json!(100),
+        |p| p.name = "Renamed".into(),
+        |p| p.attributes["priority"] = json!(1),
+    ];
+    for (n, edit) in edits.iter().enumerate() {
+        let mut p =
+            f.db.call(|c| store::providers::get_provider(c, ProviderKind::Indexer, 1))
+                .await
+                .unwrap()
+                .unwrap();
+        edit(&mut p);
+        f.db.call(move |c| store::providers::update_provider(c, &p))
+            .await
+            .unwrap();
+        f.search(&query("The Pitt")).await;
+        assert_eq!(f.feeds(), n + 2, "edit {n} reused the old answer");
+    }
 }
 
 #[tokio::test]

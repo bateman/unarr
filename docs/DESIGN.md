@@ -3012,14 +3012,16 @@ Asked by the maintainer on 10 December 2026.
   Newznab and Torznab endpoints the applications call and on Prowlarr's own
   search. What is kept is the indexer's releases, not an application's
   decision: each application decides again, with its current profile.
-- **What is kept.** By indexer and by every criterion of the search but
-  who asked (`source`, `host`) and which indexers (the key carries one):
-  type, query, ids, season and episode, artist and album, categories,
-  offset and limit, ages and sizes, interactive or not. Never an RSS fetch,
-  an indexer's test, nor a search any request of which failed, timed out
-  or could not be read. An indexer's entries go when it is edited (alone
-  or in bulk) or deleted. At most 256 entries, the expired ones dropped on
-  each insert.
+- **What is kept.** The releases and, of each answer, its URL, status
+  and count (not its body). By indexer, by its stored settings, name and
+  priority, and by every criterion of the search but who asked (`source`,
+  `host`) and which indexers (the key carries one): type, query, ids,
+  season and episode, artist and album, categories, offset and limit, ages
+  and sizes, interactive or not. An edited indexer, even one saved while a
+  search runs, so misses what was kept before; a deleted one is never
+  searched again. Never an RSS fetch, an indexer's test, nor a search any
+  request of which failed, timed out or could not be read. At most 256
+  entries, the expired ones dropped on each insert, then the oldest.
 - **History and limits.** A hit is written to the history as the original
   writes an answer from its own cache: `cached` 1 and `elapsedTime` 0. The
   statistics count it among the queries and leave it out of the average
