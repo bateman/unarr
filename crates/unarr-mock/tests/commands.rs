@@ -560,6 +560,60 @@ async fn the_scheduler_pushes_due_tasks_and_records_their_runs() {
     assert_eq!(runtime.tick_scheduler().await.unwrap(), 0);
 }
 
+/// How many scheduled commands the scheduler's own timer pushed in one
+/// tick, the clock pinned where the download monitor is due, as a replay
+/// pins it: the timer runs on the wall clock, not on the pinned one.
+async fn pushed_by_the_timer(held: bool) -> usize {
+    let mock = Mock::start(fixtures_dir(), 0).await.unwrap();
+    let clock = Clock::new();
+    let db = fixture_db(&mock, vec![]).await;
+    let now = clock.now();
+    db.call(move |conn| {
+        for task in store::providers::list_scheduled_tasks(conn)? {
+            store::providers::set_scheduled_task_execution(conn, task.id, now, now)?;
+        }
+        Ok(())
+    })
+    .await
+    .unwrap();
+    let runtime = runtime(&db, &clock).await;
+    clock.advance(Duration::minutes(2));
+    if held {
+        runtime.hold_scheduler();
+    }
+    let handles = runtime.start();
+    tokio::time::sleep(unarr_core::commands::scheduler::TICK + std::time::Duration::from_secs(1)).await;
+    // The tick reads the tasks on the database's thread, while the paused
+    // time would run on: yield until it pushed, or a real second passed.
+    let pushed = || {
+        runtime
+            .queue()
+            .all()
+            .iter()
+            .filter(|c| c.trigger == CommandTrigger::Scheduled)
+            .count()
+    };
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(1);
+    while pushed() == 0 && std::time::Instant::now() < deadline {
+        tokio::task::yield_now().await;
+    }
+    let pushed = pushed();
+    for handle in handles {
+        handle.abort();
+    }
+    pushed
+}
+
+#[tokio::test(start_paused = true)]
+async fn the_timer_pushes_a_task_due_at_the_pinned_clock() {
+    assert_eq!(pushed_by_the_timer(false).await, 1);
+}
+
+#[tokio::test(start_paused = true)]
+async fn a_held_scheduler_pushes_nothing_at_its_ticks() {
+    assert_eq!(pushed_by_the_timer(true).await, 0);
+}
+
 #[tokio::test]
 async fn health_checks_follow_the_providers_and_the_library() {
     // The library and the client's folder are under a directory that does

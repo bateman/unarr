@@ -556,6 +556,7 @@ async fn radarr_golden_responses_match() {
             .expect("freeze the scheduled tasks");
     }
     state.start_runtime().await.expect("the runtime");
+    hold_scheduler(&state);
     let app = unarr_api::router(state.clone());
     let session = login_cookie(&app).await;
     let mut failures = Vec::new();
@@ -939,6 +940,7 @@ async fn the_hub_and_the_refresh_after_a_scan_are_the_originals() {
         .expect("freeze the scheduled tasks");
     state.set_now(Some(start));
     state.start_runtime().await.expect("the runtime");
+    hold_scheduler(&state);
     let mut hub = state.hub().subscribe();
     let app = unarr_api::router(state.clone());
     let session = login_cookie(&app).await;
@@ -1073,6 +1075,7 @@ async fn live_app(name: &str) -> (ReplayDirs, unarr_mock::Mock, AppState, axum::
     let state = build_state(&dirs);
     state.set_metadata_upstreams(unarr_core::metadata::Upstreams::mock(&mock.url()));
     state.start_runtime().await.expect("the runtime");
+    hold_scheduler(&state);
     let app = unarr_api::router(state.clone());
     (dirs, mock, state, app)
 }
@@ -1476,6 +1479,7 @@ async fn replay_list(list: &'static str, mode: fn(&str) -> Mode, excused_hub: &[
         tracing::subscriber::set_default(tracing_subscriber::registry().with(state.logs().clone()))
     };
     state.start_runtime().await.expect("the runtime");
+    hold_scheduler(&state);
     // The checks of the start, which the original ran five seconds in,
     // before the list reads the health: now, not five seconds from now.
     let runtime = state.commands().expect("the runtime").clone();

@@ -154,6 +154,9 @@ pub struct Runtime {
     is_docker: bool,
     /// Set at shutdown: the workers take no further command.
     stopping: std::sync::atomic::AtomicBool,
+    /// Set by a replay at a pinned clock: the timer's ticks push nothing,
+    /// so no task falls due at a step the wall time picks.
+    scheduler_held: std::sync::atomic::AtomicBool,
     /// Commands between their start and the end of what follows it (the
     /// hub told, the scheduled task's run recorded): the queue already
     /// reads them as ended while that runs.
@@ -390,6 +393,7 @@ impl Runtime {
             health_statuses: Mutex::new(None),
             is_docker: std::path::Path::new("/.dockerenv").exists(),
             stopping: std::sync::atomic::AtomicBool::new(false),
+            scheduler_held: std::sync::atomic::AtomicBool::new(false),
             executing: std::sync::atomic::AtomicUsize::new(0),
             waiting_on_commands: tokio::sync::Semaphore::new(WORKERS - 1),
             notifier,
@@ -960,6 +964,15 @@ impl Runtime {
         }
     }
 
+    /// Keep the timer from pushing due tasks, for a replay whose clock is
+    /// pinned while the timer runs on the wall clock: a tick would push a
+    /// task at whichever step the wall time reached. `tick_scheduler`
+    /// still pushes them when called.
+    pub fn hold_scheduler(&self) {
+        self.scheduler_held
+            .store(true, std::sync::atomic::Ordering::SeqCst);
+    }
+
     pub fn is_stopping(&self) -> bool {
         self.stopping.load(std::sync::atomic::Ordering::SeqCst)
     }
@@ -988,6 +1001,9 @@ impl Runtime {
     async fn scheduler_loop(self: Arc<Self>) {
         loop {
             tokio::time::sleep(scheduler::TICK).await;
+            if self.scheduler_held.load(std::sync::atomic::Ordering::SeqCst) {
+                continue;
+            }
             if let Err(e) = self.tick_scheduler().await {
                 tracing::error!(error = %e, "scheduler tick failed");
             }
