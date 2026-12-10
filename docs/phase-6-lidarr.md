@@ -1290,3 +1290,42 @@ scan itself does is the `RescanFolders` already replayed in
 Not done: a scan that meets a folder of an artist not in the library
 adds no artist (`AddNewArtists`, above), as for every scan. `docs/originals-comparison.md` is unchanged: watching adds no idle CPU
 and its memory is the kernel's.
+
+## A copy of a mapped file, December 2026
+
+A deliberate deviation from Lidarr 3.1.6.5079, found on the NAS (issue
+#13, "The NAS run": "Bones" of "An End Has a Start" went 9/10 with its
+file still on disk).
+
+What the original does: a byte-identical copy of a mapped file put in
+the album's folder is scanned (`RescanFolders`, `filter: known`, as the
+root folder watcher queues it). Identification adds the album's files
+to the new one, the copy and the original tie for the track, and the
+tie goes to the copy, which comes first. The import then points the
+track at the copy and leaves the original's row with no track. Once the
+copy is deleted, the scan drops its row, and the `known` filter skips
+the original, unchanged: the track has no file until a full scan.
+
+What Unarr does, in two parts:
+
+- A file of the library (`existing_file`) is rejected, "Track already
+  has a copy of this file on disk", when a track it would take has a
+  file of the same size at another path, on disk, that this
+  identification gives no track. The copy stays a file with no track,
+  the original keeps it, and deleting the copy changes nothing. A file
+  of another size (a better one put next to it by hand, another
+  recording) is not a copy: it takes the track, as in Lidarr. Nor are
+  caught a file renamed or moved from outside (its old path is gone,
+  and the scan dropped its row first), two files that trade tracks,
+  each mapped in the same identification, or a download or a Manual
+  Import, which are not `existing_file`.
+- When the scan drops the row of a file gone that held a track, its
+  `known` filter becomes `matched`: the files of the library with no
+  track are read again too. So deleting the original and keeping the
+  copy gives the copy the track, as Lidarr's order of things did.
+
+Test: `tests/lidarr_duplicate.rs` maps the four tracks of the fixture's
+"Remixes" (durations set to the clips', so that the tie happens), then
+scans after each change: a copy of track 1's file made, then deleted; a
+copy made and the original deleted; a FLAC of the track added, then
+deleted; the original renamed.

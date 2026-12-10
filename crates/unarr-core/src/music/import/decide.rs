@@ -418,9 +418,15 @@ pub fn import_decisions(
             ));
         }
         for (items, rejections, _) in album_decisions {
+            // The files this identification gave a track.
+            let mapped: Vec<String> = items
+                .iter()
+                .filter(|i| i.local.track.is_some())
+                .map(|i| i.local.path.clone())
+                .collect();
             for item in items {
                 if rejections.is_empty() {
-                    decisions.push(track_decision(&ctx, item, download_client_item));
+                    decisions.push(track_decision(&ctx, item, &mapped, download_client_item));
                 } else {
                     decisions.push(TrackDecision::new(item, rejections.clone()));
                 }
@@ -444,6 +450,7 @@ fn describe_release(release: &LocalAlbumRelease) -> String {
 fn track_decision(
     ctx: &SpecContext<'_>,
     item: MusicLocalTrack,
+    mapped: &[String],
     download_client_item: Option<&DownloadClientItem>,
 ) -> TrackDecision {
     if item.local.track.is_none() {
@@ -454,7 +461,7 @@ fn track_decision(
         };
         return TrackDecision::new(item, vec![TrackRejection::permanent(reason)]);
     }
-    let rejections = track_specifications(ctx, &item, download_client_item);
+    let rejections = track_specifications(ctx, &item, mapped, download_client_item);
     if rejections.is_empty() {
         tracing::debug!("File accepted");
     } else {
@@ -529,34 +536,37 @@ impl<'e> SpecContext<'e> {
     }
 }
 
-/// The files and qualities of a release's tracks: `(track id, track file
-/// id, the file's quality)`.
-fn release_files(db: &Db, release_id: i64) -> Vec<(i64, i64, Option<QualityModel>)> {
+/// A track of a release and its file, if any.
+struct ReleaseFile {
+    track_id: i64,
+    /// 0 for none.
+    file_id: i64,
+    quality: Option<QualityModel>,
+    path: Option<String>,
+    size: i64,
+}
+
+/// The files of a release's tracks, with their qualities, paths and sizes.
+fn release_files(db: &Db, release_id: i64) -> Vec<ReleaseFile> {
     db.call_blocking(move |conn| {
         let mut stmt = conn.prepare_cached(
-            "SELECT t.id, t.track_file_id, f.quality FROM tracks t
+            "SELECT t.id, t.track_file_id, f.quality, f.path, f.size FROM tracks t
                LEFT JOIN track_files f ON f.id = t.track_file_id
               WHERE t.album_release_id = ?1 ORDER BY t.id",
         )?;
         let rows = stmt.query_map([release_id], |r| {
-            Ok((
-                r.get::<_, i64>(0)?,
-                r.get::<_, i64>(1)?,
-                r.get::<_, Option<String>>(2)?,
-            ))
-        })?;
-        let mut out = Vec::new();
-        for r in rows {
-            let (track, file, quality) = r?;
-            out.push((
-                track,
-                file,
-                quality
+            Ok(ReleaseFile {
+                track_id: r.get(0)?,
+                file_id: r.get(1)?,
+                quality: r
+                    .get::<_, Option<String>>(2)?
                     .and_then(|q| serde_json::from_str::<serde_json::Value>(&q).ok())
                     .map(|q| quality_of(&q)),
-            ));
-        }
-        Ok(out)
+                path: r.get(3)?,
+                size: r.get::<_, Option<i64>>(4)?.unwrap_or(0),
+            })
+        })?;
+        Ok(rows.collect::<Result<Vec<_>, _>>()?)
     })
     .unwrap_or_default()
 }
@@ -617,8 +627,8 @@ fn album_specifications(
             new.sort_by(|a, b| compare_model(profile, a, b));
             let mut existing: Vec<QualityModel> = current_files
                 .iter()
-                .filter(|(_, file, _)| *file != 0)
-                .filter_map(|(_, _, q)| *q)
+                .filter(|f| f.file_id != 0)
+                .filter_map(|f| f.quality)
                 .collect();
             existing.sort_by(|a, b| compare_model(profile, a, b));
             if let (Some(new_min), Some(existing_min)) = (new.first(), existing.first()) {
@@ -632,7 +642,7 @@ fn album_specifications(
     }
     // AlreadyImportedSpecification
     if let Some(dl) = download_client_item {
-        let release_has_file = release_files(db, release.id).iter().any(|(_, f, _)| *f != 0);
+        let release_has_file = release_files(db, release.id).iter().any(|f| f.file_id != 0);
         if release_has_file {
             if let Some(rejection) = already_imported(db, release.album_id, &dl.download_id) {
                 out.push(rejection);
@@ -698,7 +708,7 @@ fn album_specifications(
     }
     // MoreTracksSpecification
     if let Some(current) = current_release {
-        let existing = current_files.iter().filter(|(_, f, _)| *f != 0).count();
+        let existing = current_files.iter().filter(|f| f.file_id != 0).count();
         if release.id != current && item.track_count() < existing {
             out.push(TrackRejection::permanent(
                 "Has fewer tracks than existing release",
@@ -758,6 +768,7 @@ fn already_imported(db: &Db, album_id: i64, download_id: &str) -> Option<TrackRe
 fn track_specifications(
     ctx: &SpecContext<'_>,
     item: &MusicLocalTrack,
+    mapped: &[String],
     _download_client_item: Option<&DownloadClientItem>,
 ) -> Vec<TrackRejection> {
     let config = &ctx.env.config;
@@ -806,20 +817,20 @@ fn track_specifications(
         }
     }
     let tracks = item.tracks();
-    let files: Vec<(i64, i64, Option<QualityModel>)> = tracks
+    let files: Vec<ReleaseFile> = tracks
         .first()
         .map(|t| release_files(&ctx.env.db, t.album_release_id))
         .unwrap_or_default();
-    let with_files: Vec<&(i64, i64, Option<QualityModel>)> = files
+    let with_files: Vec<&ReleaseFile> = files
         .iter()
-        .filter(|(id, file, _)| *file != 0 && tracks.iter().any(|t| t.id == *id))
+        .filter(|f| f.file_id != 0 && tracks.iter().any(|t| t.id == f.track_id))
         .collect();
     // SameTracksImportSpecification: the file of these tracks holds no
     // track this file does not.
-    for (_, file, _) in &with_files {
+    for held in &with_files {
         let others = files
             .iter()
-            .filter(|(id, f, _)| f == file && !tracks.iter().any(|t| t.id == *id))
+            .filter(|f| f.file_id == held.file_id && !tracks.iter().any(|t| t.id == f.track_id))
             .count();
         if others > 0 {
             out.push(TrackRejection::permanent(
@@ -828,10 +839,27 @@ fn track_specifications(
             break;
         }
     }
+    // Not in Lidarr: a file of the library does not take a track whose
+    // file is a copy of it (same size, another path) still on disk and
+    // left without a track here. Lidarr lets the copy take the track, and
+    // loses it once the copy is deleted (`docs/phase-6-lidarr.md`, "A copy
+    // of a mapped file").
+    if item.local.existing_file
+        && with_files.iter().any(|f| {
+            f.size == item.local.size
+                && f.path.as_deref().is_some_and(|p| {
+                    p != item.path() && !mapped.iter().any(|m| m == p) && Path::new(p).exists()
+                })
+        })
+    {
+        out.push(TrackRejection::permanent(
+            "Track already has a copy of this file on disk",
+        ));
+    }
     // UpgradeSpecification
     if let Some(profile) = ctx.profile(item.artist.as_deref()) {
-        for (_, _, existing) in &with_files {
-            let Some(existing) = existing else { continue };
+        for held in &with_files {
+            let Some(existing) = &held.quality else { continue };
             let compare = crate::decision::upgradable::compare_quality(
                 profile,
                 item.quality.quality_id,

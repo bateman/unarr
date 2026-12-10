@@ -53,8 +53,10 @@ fn artist_of_album(env: &DecisionEnv, album_id: i64) -> i64 {
 
 /// `MediaFileTableCleanupService.Clean`: the rows of the folder's files
 /// that are not on the disk dropped. Their tracks are unlinked first, so
-/// no history is written for them, as the recording shows.
-fn clean(env: &DecisionEnv, folder: &str, on_disk: &[String], events: &mut Vec<MusicImportEvent>) {
+/// no history is written for them, as the recording shows. Returns
+/// whether a track lost its file.
+fn clean(env: &DecisionEnv, folder: &str, on_disk: &[String], events: &mut Vec<MusicImportEvent>) -> bool {
+    let mut unlinked = false;
     let on_disk: std::collections::HashSet<String> = on_disk.iter().map(|p| path_key(p)).collect();
     let missing: Vec<TrackFile> = files_with_base_path(env, folder)
         .into_iter()
@@ -72,12 +74,14 @@ fn clean(env: &DecisionEnv, folder: &str, on_disk: &[String], events: &mut Vec<M
         let artist_id = artist_of_album(env, f.album_id);
         let (file, now) = (f.clone(), env.now);
         let deleted = env.db.call_blocking(move |conn| {
-            conn.execute(
+            let tracks = conn.execute(
                 "UPDATE tracks SET track_file_id = 0 WHERE track_file_id = ?1",
                 [file.id],
             )?;
-            delete_track_file(conn, &file, artist_id, DeleteReason::MissingFromDisk, now)
+            delete_track_file(conn, &file, artist_id, DeleteReason::MissingFromDisk, now)?;
+            Ok(tracks > 0)
         });
+        unlinked |= deleted.as_ref().is_ok_and(|t| *t);
         if deleted.is_ok() && f.album_id > 0 {
             events.push(MusicImportEvent::TrackFileDeleted {
                 track_ids: Vec::new(),
@@ -87,6 +91,7 @@ fn clean(env: &DecisionEnv, folder: &str, on_disk: &[String], events: &mut Vec<M
             });
         }
     }
+    unlinked
 }
 
 /// `Scan(folders, filter, addNewArtists, artistIds)`. Returns the events
@@ -106,6 +111,7 @@ pub fn scan(env: &DecisionEnv, options: &ScanOptions) -> (Vec<MusicImportEvent>,
     };
     let mut message = String::new();
     let mut media_files: Vec<String> = Vec::new();
+    let mut unlinked = false;
     for folder in &folders {
         let root = {
             let folder = folder.clone();
@@ -129,7 +135,7 @@ pub fn scan(env: &DecisionEnv, options: &ScanOptions) -> (Vec<MusicImportEvent>,
                 return (events, message);
             }
             tracing::debug!("Specified scan folder ({folder}) doesn't exist.");
-            clean(env, folder, &[], &mut events);
+            unlinked |= clean(env, folder, &[], &mut events);
             continue;
         }
         message = format!("Scanning {folder}");
@@ -138,11 +144,20 @@ pub fn scan(env: &DecisionEnv, options: &ScanOptions) -> (Vec<MusicImportEvent>,
             tracing::warn!("Scan folder {folder} is empty.");
             continue;
         }
-        clean(env, folder, &files, &mut events);
+        unlinked |= clean(env, folder, &files, &mut events);
         media_files.extend(files);
     }
+    // Not in Lidarr: once a track lost its file, the files of the library
+    // with no track are read again too, so that a copy left of the file
+    // gone takes the track (`docs/phase-6-lidarr.md`, "A copy of a mapped
+    // file"). The `known` filter would skip it, unchanged.
+    let filter = if unlinked && options.filter == FilterFiles::Known {
+        FilterFiles::Matched
+    } else {
+        options.filter
+    };
     let config = DecisionConfig {
-        filter: options.filter,
+        filter,
         include_existing: true,
         add_new_artists: options.add_new_artists,
         ..Default::default()
