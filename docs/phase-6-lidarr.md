@@ -1290,3 +1290,33 @@ scan itself does is the `RescanFolders` already replayed in
 Not done: a scan that meets a folder of an artist not in the library
 adds no artist (`AddNewArtists`, above), as for every scan. `docs/originals-comparison.md` is unchanged: watching adds no idle CPU
 and its memory is the kernel's.
+
+## A copy of a mapped file, December 2026
+
+A deliberate deviation from Lidarr 3.1.6.5079, found on the NAS (issue
+#13, "The NAS run": "Bones" of "An End Has a Start" went 9/10 with its
+file still on disk).
+
+What the original does: a byte-identical copy of a mapped file put in
+the album's folder is scanned (`RescanFolders`, `filter: known`, as the
+root folder watcher queues it). Identification adds the album's files
+to the new one, the copy and the original tie for the track, and the
+tie goes to the copy, which comes first. The import then points the
+track at the copy and leaves the original's row with no track. Once the
+copy is deleted, the scan drops its row, and the `known` filter skips
+the original, unchanged: the track has no file until a full scan.
+
+What Unarr does: a file of the library (`existing_file`) is rejected,
+"Track already has a file on disk at another path", when a track it
+would take has a file at another path that is on disk and that this
+identification gives no track. The copy stays a file with no track, the
+original keeps it, and deleting the copy changes nothing. A file renamed
+or moved from outside is not caught (its old path is gone, and the scan
+dropped its row first); nor are two files that trade tracks, each
+mapped in the same identification; nor a download or a Manual Import,
+which are not `existing_file`.
+
+Test: `tests/lidarr_duplicate.rs` maps the four tracks of the fixture's
+"Remixes" (durations set to the clips', so that the tie happens), copies
+track 1's file next to it and scans, deletes the copy and scans, then
+renames the original and scans.

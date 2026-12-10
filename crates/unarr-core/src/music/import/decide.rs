@@ -418,9 +418,15 @@ pub fn import_decisions(
             ));
         }
         for (items, rejections, _) in album_decisions {
+            // The files this identification gave a track.
+            let mapped: Vec<String> = items
+                .iter()
+                .filter(|i| i.local.track.is_some())
+                .map(|i| i.local.path.clone())
+                .collect();
             for item in items {
                 if rejections.is_empty() {
-                    decisions.push(track_decision(&ctx, item, download_client_item));
+                    decisions.push(track_decision(&ctx, item, &mapped, download_client_item));
                 } else {
                     decisions.push(TrackDecision::new(item, rejections.clone()));
                 }
@@ -444,6 +450,7 @@ fn describe_release(release: &LocalAlbumRelease) -> String {
 fn track_decision(
     ctx: &SpecContext<'_>,
     item: MusicLocalTrack,
+    mapped: &[String],
     download_client_item: Option<&DownloadClientItem>,
 ) -> TrackDecision {
     if item.local.track.is_none() {
@@ -454,7 +461,7 @@ fn track_decision(
         };
         return TrackDecision::new(item, vec![TrackRejection::permanent(reason)]);
     }
-    let rejections = track_specifications(ctx, &item, download_client_item);
+    let rejections = track_specifications(ctx, &item, mapped, download_client_item);
     if rejections.is_empty() {
         tracing::debug!("File accepted");
     } else {
@@ -758,6 +765,7 @@ fn already_imported(db: &Db, album_id: i64, download_id: &str) -> Option<TrackRe
 fn track_specifications(
     ctx: &SpecContext<'_>,
     item: &MusicLocalTrack,
+    mapped: &[String],
     _download_client_item: Option<&DownloadClientItem>,
 ) -> Vec<TrackRejection> {
     let config = &ctx.env.config;
@@ -826,6 +834,33 @@ fn track_specifications(
                 "Track file on disk contains more tracks than this file contains",
             ));
             break;
+        }
+    }
+    // Not in Lidarr: a file of the library does not take a track whose
+    // file is another one still on disk and left without a track here.
+    // Lidarr lets a copy of a mapped file take its track, and then loses
+    // the track when the copy is deleted (`docs/phase-6-lidarr.md`, "A copy of a mapped file").
+    if item.local.existing_file {
+        let ids: Vec<i64> = with_files.iter().map(|(_, file, _)| *file).collect();
+        let held = ids.iter().any(|id| {
+            let id = *id;
+            let path: Option<String> = ctx
+                .env
+                .db
+                .call_blocking(move |conn| {
+                    use rusqlite::OptionalExtension;
+                    Ok(conn
+                        .query_row("SELECT path FROM track_files WHERE id = ?1", [id], |r| r.get(0))
+                        .optional()?)
+                })
+                .ok()
+                .flatten();
+            path.is_some_and(|p| p != item.path() && !mapped.contains(&p) && Path::new(&p).exists())
+        });
+        if held {
+            out.push(TrackRejection::permanent(
+                "Track already has a file on disk at another path",
+            ));
         }
     }
     // UpgradeSpecification
