@@ -125,6 +125,14 @@ Be concise, in the main conversation and in every session it opens: the
 outcome first, then only what the user needs to decide or to do. A handoff
 prompt says so, since it is all the new session knows.
 
+## Issues and pull requests
+
+An issue opened in this repository follows the matching form in
+`.github/ISSUE_TEMPLATE/` (bug, differs from the original, feature
+request): its headings, with every required field filled, also when it is
+opened through the API. A pull request body follows
+`.github/pull_request_template.md`.
+
 ## Commit authorship
 
 Every commit is authored and committed as

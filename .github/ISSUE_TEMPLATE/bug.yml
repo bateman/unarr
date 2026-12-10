@@ -1,0 +1,56 @@
+name: Bug
+description: Unarr fails, crashes or does something wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If Unarr answers differently from the original application, use **Differs from the original** instead.
+        Redact API keys, passwords and host names from everything below. Do not attach a database or `config.xml`: they hold credentials.
+  - type: input
+    id: version
+    attributes:
+      label: Unarr version
+      description: >-
+        *Package Version* in System → Status, or the image's revision:
+        `docker inspect -f '{{ index .Config.Labels "org.opencontainers.image.revision" }}' <image>`.
+    validations:
+      required: true
+  - type: dropdown
+    id: personality
+    attributes:
+      label: Personality
+      options: [sonarr, radarr, prowlarr, lidarr]
+    validations:
+      required: true
+  - type: dropdown
+    id: runs
+    attributes:
+      label: How Unarr runs
+      options: [image, binary]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Expected and actual behaviour
+      description: What you expected, and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines
+      description: >-
+        From `<config>/<personality>/logs/<personality>.txt` (`/config` in the image),
+        at debug or trace level if you can. Redacted.
+      render: text
