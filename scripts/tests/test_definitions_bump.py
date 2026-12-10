@@ -21,7 +21,7 @@ from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parent.parent
 REPO = SCRIPTS.parent
-REPO_SLUG = "bateman/unarr"
+REPO_SLUG = "unarr-hq/unarr"
 
 
 def load(name: str, file: str):
@@ -276,7 +276,7 @@ class PullRequest(unittest.TestCase):
         def call(self, method, path, body=None, ok404=False):
             self.calls.append((method, path))
             if (method, path) == ("POST", "/pulls"):
-                return {"number": 77, "html_url": "https://github.com/bateman/unarr/pull/77"}
+                return {"number": 77, "html_url": "https://github.com/unarr-hq/unarr/pull/77"}
             return [] if method == "GET" else {}
 
     def setUp(self):

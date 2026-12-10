@@ -327,7 +327,7 @@ Locally, with a releases file in place of the API and GitHub asked
 anonymously (the repository is public):
 
 ```sh
-GITHUB_REPOSITORY=bateman/unarr EVENT=schedule make upstream-plan-radarr RELEASES=<releases.json>
+GITHUB_REPOSITORY=unarr-hq/unarr EVENT=schedule make upstream-plan-radarr RELEASES=<releases.json>
 ```
 
 ### Choices, and the alternatives left aside
@@ -735,7 +735,7 @@ Nothing else needs setting:
 6. *Create*.
 
 The test after it: from a clone,
-`GITHUB_REPOSITORY=bateman/unarr GH_TOKEN=$(gh auth token) make upstream-main-protected`
+`GITHUB_REPOSITORY=unarr-hq/unarr GH_TOKEN=$(gh auth token) make upstream-main-protected`
 must refuse, naming the ruleset and the bypass `'always'`: that is the
 maintainer's own token, in the bypass list. The first run of either
 workflow must print, in its first steps, "main restricts updates to its

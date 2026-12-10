@@ -28,7 +28,7 @@ HEAD = "a" * 40
 def pr(**over):
     base = {"number": 28, "state": "OPEN", "isDraft": True, "baseRefName": "main",
             "headRefName": "radarr/upstream-9.1.2.3456", "headRefOid": HEAD, "isCrossRepository": False,
-            "headRepository": {"name": "unarr"}, "headRepositoryOwner": {"login": "bateman"},
+            "headRepository": {"name": "unarr"}, "headRepositoryOwner": {"login": "unarr-hq"},
             "labels": [{"name": "major"}], "title": "Radarr 8.0.0.1 → 9.1.2.3456"}
     base.update(over)
     return base
@@ -36,7 +36,7 @@ def pr(**over):
 
 class ThePR(unittest.TestCase):
     def test_a_port_pr_gives_its_app_branch_and_head(self):
-        got = checks.check_port_pr(pr(), "bateman/unarr")
+        got = checks.check_port_pr(pr(), "unarr-hq/unarr")
         self.assertEqual((got["app"], got["branch"], got["head"], got["version"], got["major"], got["draft"]),
                          ("radarr", "radarr/upstream-9.1.2.3456", HEAD, "9.1.2.3456", True, True))
 
@@ -53,12 +53,12 @@ class ThePR(unittest.TestCase):
         }
         for what, case in cases.items():
             with self.subTest(what), self.assertRaises(checks.ChecksError):
-                checks.check_port_pr(case, "bateman/unarr")
+                checks.check_port_pr(case, "unarr-hq/unarr")
 
 
 class Prowlarr(unittest.TestCase):
     def test_a_port_of_prowlarr_is_a_port(self):
-        got = checks.check_port_pr(pr(headRefName="prowlarr/upstream-3.2.0.5850"), "bateman/unarr")
+        got = checks.check_port_pr(pr(headRefName="prowlarr/upstream-3.2.0.5850"), "unarr-hq/unarr")
         self.assertEqual((got["app"], got["version"]), ("prowlarr", "3.2.0.5850"))
 
     def test_the_checks_of_sonarr_and_radarr_alone_are_left_out_and_said(self):
@@ -108,7 +108,7 @@ class Prowlarr(unittest.TestCase):
 
 class Lidarr(unittest.TestCase):
     def test_a_port_of_lidarr_is_a_port(self):
-        got = checks.check_port_pr(pr(headRefName="lidarr/upstream-3.2.1.5196"), "bateman/unarr")
+        got = checks.check_port_pr(pr(headRefName="lidarr/upstream-3.2.1.5196"), "unarr-hq/unarr")
         self.assertEqual((got["app"], got["version"]), ("lidarr", "3.2.1.5196"))
 
     def test_only_the_audit_and_the_old_pin_apply(self):
@@ -212,7 +212,7 @@ class TheInputs(unittest.TestCase):
             import io
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
-                checks.main(["plan", "--pr-json", str(path), "--pr", "28", "--repository", "bateman/unarr",
+                checks.main(["plan", "--pr-json", str(path), "--pr", "28", "--repository", "unarr-hq/unarr",
                              "--recordings", "recyclarr", "--http-audit", "true"])
         out = dict(line.split("=", 1) for line in buf.getvalue().splitlines())
         self.assertEqual(out["app"], "radarr")
@@ -543,7 +543,7 @@ class Applying(unittest.TestCase):
             with contextlib.redirect_stdout(buf):
                 checks.main(["apply", "--artifact", str(self.art), "--repo", str(self.repo), "--app", "radarr",
                              "--pr", "28", "--head", self.head, "--comment", str(comment),
-                             "--run-url", "https://github.com/bateman/unarr/actions/runs/1"])
+                             "--run-url", "https://github.com/unarr-hq/unarr/actions/runs/1"])
         finally:
             for k, v in old.items():
                 if v is None:

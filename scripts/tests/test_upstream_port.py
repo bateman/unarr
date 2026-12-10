@@ -29,7 +29,7 @@ HEAD = "a" * 40
 def pr(**over):
     base = {"number": 28, "state": "OPEN", "isDraft": True, "baseRefName": "main",
             "headRefName": "radarr/upstream-9.1.2.3456", "headRefOid": HEAD, "isCrossRepository": False,
-            "headRepository": {"name": "unarr"}, "headRepositoryOwner": {"login": "bateman"}, "labels": [],
+            "headRepository": {"name": "unarr"}, "headRepositoryOwner": {"login": "unarr-hq"}, "labels": [],
             "title": "Radarr 8.0.0.1 → 9.1.2.3456", "body": "As CLAUDE.md says."}
     base.update(over)
     return base
@@ -40,7 +40,7 @@ class Plan(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path, out = Path(tmp) / "pr.json", Path(tmp) / "out"
             path.write_text(json.dumps(data))
-            port.main(["plan", "--pr-json", str(path), "--pr", "28", "--repository", "bateman/unarr",
+            port.main(["plan", "--pr-json", str(path), "--pr", "28", "--repository", "unarr-hq/unarr",
                        "--helper", "/tmp/runner/upstream-port.py", "--github-output", str(out)])
             text = out.read_text()
         values, lines = {}, iter(text.splitlines())
@@ -71,7 +71,7 @@ class Plan(unittest.TestCase):
 
     def test_the_prompt_is_the_repositorys_with_checked_values(self):
         got = self.plan(pr())["prompt"]
-        self.assertIn("Follow `upstream/PORTING.md` on pull request #28 of bateman/unarr", got)
+        self.assertIn("Follow `upstream/PORTING.md` on pull request #28 of unarr-hq/unarr", got)
         self.assertIn("`radarr/upstream-9.1.2.3456`", got)
         self.assertIn("python3 -I /tmp/runner/upstream-port.py review --pr 28", got)
         self.assertIn("@DEADLINE@", got)  # filled in when the agent starts
@@ -190,11 +190,11 @@ class Review(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp) / "c.json"
             f.write_text(json.dumps([{"path": "a.rs", "line": 2, "body": "x"}]))
-            env = {"GITHUB_REPOSITORY": "bateman/unarr", "GH_TOKEN": "t"}
+            env = {"GITHUB_REPOSITORY": "unarr-hq/unarr", "GH_TOKEN": "t"}
             with mock.patch.object(port, "api", fake), mock.patch.dict(os.environ, env), mock.patch("sys.stdout"):
                 port.main(["review", "--pr", "28", "--file", str(f)])
         self.assertEqual(calls[1][0], "POST")
-        self.assertTrue(calls[1][1].endswith("/repos/bateman/unarr/pulls/28/reviews"))
+        self.assertTrue(calls[1][1].endswith("/repos/unarr-hq/unarr/pulls/28/reviews"))
         self.assertEqual((calls[1][2]["event"], calls[1][2]["commit_id"]), ("COMMENT", HEAD))
 
 
@@ -268,7 +268,7 @@ class Rounds(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path, out = Path(tmp) / "pr.json", Path(tmp) / "out"
             path.write_text(json.dumps(pr(labels=[{"name": "major"}])))
-            port.main(["plan", "--pr-json", str(path), "--pr", "28", "--repository", "bateman/unarr",
+            port.main(["plan", "--pr-json", str(path), "--pr", "28", "--repository", "unarr-hq/unarr",
                        "--helper", "/h", "--round", "3", "--github-output", str(out)])
             text = out.read_text()
         self.assertIn("\nbudget=20\n", text)
@@ -279,7 +279,7 @@ class Rounds(unittest.TestCase):
             path = Path(tmp) / "pr.json"
             path.write_text(json.dumps(pr()))
             with mock.patch.dict(os.environ, {"HAS_KEY": "false"}), self.assertRaises(SystemExit) as got:
-                port.main(["plan", "--pr-json", str(path), "--repository", "bateman/unarr", "--helper", "/h"])
+                port.main(["plan", "--pr-json", str(path), "--repository", "unarr-hq/unarr", "--helper", "/h"])
         self.assertIn("ANTHROPIC_API_KEY", str(got.exception))
 
 
@@ -366,12 +366,12 @@ class TheBlock(unittest.TestCase):
 
 class Ready(unittest.TestCase):
     def test_the_agent_starts_when_everything_is_set(self):
-        go, message = port.ready_decision(port.load_checks().check_port_pr(pr(), "bateman/unarr"), True, lambda: [])
+        go, message = port.ready_decision(port.load_checks().check_port_pr(pr(), "unarr-hq/unarr"), True, lambda: [])
         self.assertTrue(go)
         self.assertIn("#28", message)
 
     def test_what_is_missing_is_said_and_nothing_is_asked_of_github_before_it(self):
-        info = port.load_checks().check_port_pr(pr(), "bateman/unarr")
+        info = port.load_checks().check_port_pr(pr(), "unarr-hq/unarr")
         asked = []
 
         def protection():
@@ -386,7 +386,7 @@ class Ready(unittest.TestCase):
         self.assertFalse(go)
         self.assertIn("main is not protected", message)
         self.assertIn("Restrict updates", message)
-        not_draft = port.load_checks().check_port_pr(pr(isDraft=False), "bateman/unarr")
+        not_draft = port.load_checks().check_port_pr(pr(isDraft=False), "unarr-hq/unarr")
         self.assertFalse(port.ready_decision(not_draft, True, protection)[0])
 
     def test_ready_ends_green_with_its_outputs(self):
@@ -395,7 +395,7 @@ class Ready(unittest.TestCase):
             path.write_text(json.dumps(pr()))
             with mock.patch.dict(os.environ, {"HAS_KEY": "false", "GITHUB_STEP_SUMMARY": ""}), \
                     mock.patch("sys.stdout"):
-                code = port.main(["ready", "--pr-json", str(path), "--pr", "28", "--repository", "bateman/unarr",
+                code = port.main(["ready", "--pr-json", str(path), "--pr", "28", "--repository", "unarr-hq/unarr",
                                   "--github-output", str(out)])
             text = out.read_text()
         self.assertEqual(code, 0)
@@ -406,7 +406,7 @@ class Next(unittest.TestCase):
     """What follows a run of the agent in upstream-loop.yml."""
 
     def decide(self, body, round_=1, result="success", checked=(), **over):
-        info = port.load_checks().check_port_pr(pr(**over), "bateman/unarr")
+        info = port.load_checks().check_port_pr(pr(**over), "unarr-hq/unarr")
         return port.next_decision(info, body, round_, result, list(checked))
 
     def test_the_checks_when_the_port_asks_for_them(self):
@@ -435,7 +435,7 @@ class Next(unittest.TestCase):
         for body in ("no block", block("next: port"),
                      block("next: port", f"head: {OTHER}")):  # written before the last push
             with self.subTest(body=body):
-                info = port.load_checks().check_port_pr(pr(), "bateman/unarr")
+                info = port.load_checks().check_port_pr(pr(), "unarr-hq/unarr")
                 try:
                     got = port.next_decision(info, body, 1, "success", [])
                 except SystemExit:
@@ -477,7 +477,7 @@ class Next(unittest.TestCase):
             path, out = Path(tmp) / "pr.json", Path(tmp) / "out"
             path.write_text(json.dumps(pr(body=body)))
             with mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": ""}), mock.patch("sys.stdout"):
-                code = port.main(["next", "--pr-json", str(path), "--pr", "28", "--repository", "bateman/unarr",
+                code = port.main(["next", "--pr-json", str(path), "--pr", "28", "--repository", "unarr-hq/unarr",
                                   "--round", str(round_), "--port-result", "success", "--checked", checked,
                                   "--github-output", str(out)])
             return code, dict(line.split("=", 1) for line in out.read_text().splitlines())

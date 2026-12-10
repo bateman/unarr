@@ -4,7 +4,7 @@
 
 # Unarr
 
-[![CI](https://github.com/bateman/unarr/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/bateman/unarr/actions/workflows/ci.yml)
+[![CI](https://github.com/unarr-hq/unarr/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/unarr-hq/unarr/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
 Unarr is one small binary that replaces Sonarr, Radarr, Prowlarr and
@@ -25,16 +25,16 @@ machine ([docs/originals-comparison.md](docs/originals-comparison.md)):
 
 In daily use, with the three personalities and their searches, imports and
 syncs, Unarr's memory had a daily median of 113 to 133 MiB over a week
-([#12](https://github.com/bateman/unarr/issues/12)).
+([#12](https://github.com/unarr-hq/unarr/issues/12)).
 
 > **Preview.** No version is released yet. The first, 0.1.0, will be a
 > preview until Unarr has run a few weeks in daily use
-> ([#10](https://github.com/bateman/unarr/issues/10)). See
+> ([#10](https://github.com/unarr-hq/unarr/issues/10)). See
 > [CHANGELOG.md](CHANGELOG.md) and [ROADMAP.md](ROADMAP.md).
 
 ## Getting started
 
-The image is `ghcr.io/bateman/unarr`, for amd64 and arm64.
+The image is `ghcr.io/unarr-hq/unarr`, for amd64 and arm64.
 
 | Tag | Follows |
 |---|---|
@@ -61,7 +61,7 @@ mkdir unarr
 ```yaml
 services:
   unarr:
-    image: ghcr.io/bateman/unarr:main
+    image: ghcr.io/unarr-hq/unarr:main
     user: "1000:1000"            # owner of ./unarr
     environment:
       UNARR_PERSONALITIES: sonarr
@@ -96,7 +96,7 @@ database read-only and changes none of its data.
    ```yaml
    services:
      unarr:
-       image: ghcr.io/bateman/unarr:main
+       image: ghcr.io/unarr-hq/unarr:main
        user: "1000:1000"
        environment:
          UNARR_PERSONALITIES: sonarr,radarr,prowlarr,lidarr
@@ -130,7 +130,7 @@ database read-only and changes none of its data.
    chromaprint release needs a C library the image does not have, the
    static build `make fpcalc-arm64` makes, or the same binary attached to
    the GitHub release
-   [`fpcalc-1.6.0`](https://github.com/bateman/unarr/releases/tag/fpcalc-1.6.0);
+   [`fpcalc-1.6.0`](https://github.com/unarr-hq/unarr/releases/tag/fpcalc-1.6.0);
    either way its SHA-256 is `arm64.sha256` in the pin. Without `fpcalc`, Lidarr's
    health page says so and imports go on without fingerprints.
 
@@ -207,11 +207,11 @@ audits against the originals and what each found.
 Clients read the original's version in `system/status` (`version`), and
 Unarr's own in `packageVersion`; [CHANGELOG.md](CHANGELOG.md) says which
 originals each release answers as. New original releases are followed one
-by one ([#9](https://github.com/bateman/unarr/issues/9)).
+by one ([#9](https://github.com/unarr-hq/unarr/issues/9)).
 
 ## Support
 
-Report bugs and questions in [GitHub issues](https://github.com/bateman/unarr/issues).
+Report bugs and questions in [GitHub issues](https://github.com/unarr-hq/unarr/issues).
 
 For a difference from the original, attach:
 

@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  IMAGE: ghcr.io/bateman/unarr
+  IMAGE: ghcr.io/unarr-hq/unarr
 
 jobs:
   check:
