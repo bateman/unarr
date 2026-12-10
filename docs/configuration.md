@@ -16,6 +16,7 @@ Each option has an environment variable; the option wins.
 | `--bind` | `UNARR_BIND` | `BindAddress` of `config.xml` | The address every personality listens on. `*` means every IPv4 address (`0.0.0.0`). The port is always the one of `config.xml`. |
 | `--ffprobe` | `UNARR_FFPROBE` | `ffprobe` on the `PATH` | The `ffprobe` binary for media info. The image has none: mount a static build, at `/usr/local/bin/ffprobe` it is on the `PATH`. |
 | `--fpcalc` | `UNARR_FPCALC` | `fpcalc` on the `PATH` | The chromaprint `fpcalc` binary for Lidarr's audio fingerprints. The image has none: mount a static build, at `/usr/local/bin/fpcalc` it is on the `PATH` (the [README](../README.md) says where to get one). Without it, Lidarr's health page says so and imports go on without fingerprints. |
+| `--search-cache-minutes` | `UNARR_SEARCH_CACHE_MINUTES` | `15` | How long Prowlarr keeps an indexer's answer to a search and answers the same search from it, without asking the indexer. `0` turns it off. RSS fetches and indexer tests are never kept. A release published meanwhile is seen once the answer expires. |
 
 `unarrd healthcheck` is the health check (below); `unarrd --help` prints
 the options.

@@ -160,8 +160,12 @@ pub fn append_history(conn: &Connection, h: &HistoryRow) -> anyhow::Result<i64> 
     Ok(conn.last_insert_rowid())
 }
 
+/// A row that asked the indexer: an answer served from the search cache
+/// (`cached` 1) is not a query against the indexer's limit.
+const NOT_CACHED: &str = "COALESCE(json_extract(data, '$.cached'), '0') <> '1'";
+
 /// `HistoryRepository.CountSince`: an indexer's rows of those kinds from a
-/// date on.
+/// date on, cached answers left out.
 pub fn count_history_since(
     conn: &Connection,
     indexer_id: i64,
@@ -171,7 +175,7 @@ pub fn count_history_since(
     let list = events.iter().map(i64::to_string).collect::<Vec<_>>().join(",");
     Ok(conn.query_row(
         &format!(
-            "SELECT COUNT(*) FROM history WHERE indexer_id = ?1 AND date >= ?2 AND event_type IN ({list})"
+            "SELECT COUNT(*) FROM history WHERE indexer_id = ?1 AND date >= ?2 AND event_type IN ({list}) AND {NOT_CACHED}"
         ),
         params![indexer_id, history_date(since)],
         |r| r.get(0),
@@ -190,7 +194,7 @@ pub fn first_history_since(
     let list = events.iter().map(i64::to_string).collect::<Vec<_>>().join(",");
     let mut stmt = conn.prepare(&format!(
         "SELECT * FROM (SELECT * FROM history WHERE indexer_id = ?1 AND date >= ?2 AND event_type IN ({list})
-         ORDER BY date DESC LIMIT ?3) ORDER BY date ASC LIMIT 1"
+         AND {NOT_CACHED} ORDER BY date DESC LIMIT ?3) ORDER BY date ASC LIMIT 1"
     ))?;
     let row = stmt
         .query_row(

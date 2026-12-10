@@ -177,6 +177,11 @@ health check.
 - Prowlarr: the Cardigann indexer definitions with their daily update, the
   native indexers, FlareSolverr and HTTP or SOCKS proxies, the sync into
   Sonarr, Radarr and Lidarr, inside Unarr or outside it.
+- Prowlarr answers a search repeated within 15 minutes from what the
+  indexers answered the first time, e.g. an interactive search after an
+  automatic one: fewer queries against the indexers' limits, but a release
+  published meanwhile shows up only once that answer expires
+  (`--search-cache-minutes`, 0 turns it off; the originals ask every time).
 - Backups and restore, an original's backup included.
 - One static binary, one process; an internal error costs one request or
   one command, not the process.

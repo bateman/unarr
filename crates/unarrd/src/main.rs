@@ -75,6 +75,10 @@ struct Args {
     /// PATH when unset.
     #[arg(long, env = "UNARR_FPCALC")]
     fpcalc: Option<PathBuf>,
+    /// Minutes Prowlarr keeps an indexer's answer to a search, to answer
+    /// the same search again without asking the indexer; 0 turns it off.
+    #[arg(long, env = "UNARR_SEARCH_CACHE_MINUTES", default_value_t = 15)]
+    search_cache_minutes: u64,
 
     #[command(subcommand)]
     command: Option<Command>,
@@ -1101,6 +1105,9 @@ fn main() -> anyhow::Result<()> {
         .collect::<anyhow::Result<_>>()?;
     unarr_core::mediafiles::mediainfo::set_ffprobe_path(args.ffprobe.clone());
     unarr_core::music::fingerprint::set_fpcalc_path(args.fpcalc.clone());
+    unarr_core::prowlarr::service::set_default_search_cache(std::time::Duration::from_secs(
+        args.search_cache_minutes.saturating_mul(60),
+    ));
     match unarr_core::mediafiles::mediainfo::ffprobe_version() {
         Some(v) => tracing::info!(ffprobe = %v, "media info enabled"),
         None => tracing::warn!(

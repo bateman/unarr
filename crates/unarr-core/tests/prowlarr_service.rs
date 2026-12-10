@@ -266,6 +266,7 @@ async fn limits_of_zero_or_none_never_block() {
                 &criteria(),
                 "search",
                 &query,
+                false,
                 now - Duration::hours(2),
             )
             .await;

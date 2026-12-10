@@ -78,7 +78,10 @@ keep it a year), notifications other than Discord, the webhook and Plex keep
 their settings and send nothing. Lidarr does not import extra files
 (lyrics and the like), run `DownloadedAlbumsScan`, add the artists a scan
 finds, write tags other than FLAC and MP3, or load plugins
-(`docs/phase-6-lidarr.md`). Towards indexers, download clients and
+(`docs/phase-6-lidarr.md`). Prowlarr keeps an indexer's answer to a
+search for 15 minutes (`--search-cache-minutes`, 0 turns it off) and
+answers the same search from it: a release published meanwhile shows up
+once the answer expires (`docs/DESIGN.md`, section 21.15). Towards indexers, download clients and
 notification targets each personality sends the pinned original's user
 agent, `Sonarr/4.0.20.3014 (ubuntu 24.04)`, `Radarr/7.0.3.10918 (ubuntu
 24.04)`, `Prowlarr/3.1.0.5799 (ubuntu 24.04)` or `Lidarr/3.1.6.5079 (ubuntu
