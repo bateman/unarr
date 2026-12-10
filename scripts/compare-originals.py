@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Measure the original Sonarr and Radarr beside Unarr: RAM, CPU, latency.
+"""Measure the original Sonarr, Radarr and Lidarr beside Unarr: RAM, CPU, latency.
 
-The same machine and the same library for both sides, one side at a time:
+The same machine and the same library for both sides, one side at a time,
+for the applications ``--apps`` names (default ``sonarr,radarr``; Lidarr is
+measured alone, ``--apps lidarr``):
 
-- the originals: the official Sonarr and Radarr that ``make ui`` downloads
-  into ``.cache/`` (the versions pinned in ``upstream/sonarr.pin`` and
-  ``upstream/radarr.pin``), two processes;
+- the originals: the official Sonarr, Radarr and Lidarr that ``make ui``
+  downloads into ``.cache/`` (the versions pinned in ``upstream/<app>.pin``),
+  one process each;
 - Unarr: ``unarrd``, which the script has cargo build from the checkout first
   (``--unarrd`` names a prebuilt one instead) and copies into ``--out``, where
-  the copy runs, with both personalities, one process.
+  the copy runs, with the same personalities, one process.
 
 Each side starts once on a fresh copy of the library and runs ``--first``
 seconds (migrations, Unarr's import, the overdue scheduled tasks); that run
@@ -23,16 +25,19 @@ not comparably). The originals run with ``DOTNET_GCHeapHardLimit`` at 768 MiB, w
 takes from a 1 GiB container such as the homelab's (``--no-cap`` lifts it).
 
 Libraries: ``real`` is the anonymised fixtures (``tests/fixtures``), the
-maintainer's own library; ``scaled`` is ``.cache/scaled`` from
-``make scale-fixture`` (950 series, 2,123 movies)::
+maintainer's own library (Lidarr's a trimmed copy of it: 9 artists, 3,199
+tracks); ``scaled`` is ``.cache/scaled`` from ``make scale-fixture`` (950
+series, 2,123 movies, twenty times Lidarr's artists)::
 
     make ui
     python3 -I scripts/compare-originals.py --library real
     make compare-originals LIBRARY=scaled
+    make compare-originals APPS=lidarr
 
-The results go to ``.cache/compare/<library>/``: ``results.json`` with every
-sample and ``report.md`` with the tables ``docs/originals-comparison.md``
-keeps.
+The results go to ``.cache/compare/<library>/`` for Sonarr and Radarr, and to
+``.cache/compare/<library>-<apps>/`` for another set (``real-lidarr``):
+``results.json`` with every sample and ``report.md`` with the tables
+``docs/originals-comparison.md`` keeps.
 """
 
 from __future__ import annotations
@@ -55,14 +60,18 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 KEY = "0123456789abcdef0123456789abcdef"
-SONARR_PORT, RADARR_PORT = 8989, 7878
+SONARR_PORT, RADARR_PORT, LIDARR_PORT = 8989, 7878, 8686
+# Each application measured: its port and its API's version, on both sides.
+APPS = {"sonarr": (SONARR_PORT, "v3"), "radarr": (RADARR_PORT, "v3"), "lidarr": (LIDARR_PORT, "v1")}
+DEFAULT_APPS = ("sonarr", "radarr")
+API = {port: version for port, version in APPS.values()}
 TICK = os.sysconf("SC_CLK_TCK")
 MIB = 1 << 20
 # The caller's environment, without what would make one side work
 # differently from a plain start: the proxy, Unarr's log filter and its
 # UNARR_* settings (a bind address, an ffprobe, a metadata upstream), the
-# originals' own SONARR__* and RADARR__* settings (a log level, a key, a
-# port), the .NET runtime's knobs (the heap limit is set on purpose below; the
+# originals' own SONARR__*, RADARR__* and LIDARR__* settings (a log level,
+# a key, a port), the .NET runtime's knobs (the heap limit is set on purpose below; the
 # globalization switch is what lets .NET start without libicu).
 ENV = {
     k: v
@@ -94,16 +103,22 @@ def without_icu() -> bool:
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
-def original_binaries() -> tuple[Path, Path]:
-    """Where make ui put the originals: UNARR_CACHE moves .cache/<app> as
+def original_binary(app: str) -> Path:
+    """Where make ui put an original: UNARR_CACHE moves .cache/<app> as
     in the fixture scripts. Refused where no original may run: the job of
     the port's agent sets UNARR_NO_ORIGINAL (upstream/PORTING.md, fixed rule 3)."""
     if os.environ.get("UNARR_NO_ORIGINAL"):
         raise SystemExit("UNARR_NO_ORIGINAL is set: no original runs here (upstream/PORTING.md, fixed rule 3)")
+    name = app.capitalize()
     cache = os.environ.get("UNARR_CACHE")
     if cache:
-        return Path(cache) / "Sonarr/Sonarr", Path(cache) / "Radarr/Radarr"
-    return REPO / ".cache/sonarr/Sonarr/Sonarr", REPO / ".cache/radarr/Radarr/Radarr"
+        return Path(cache) / name / name
+    return REPO / ".cache" / app / name / name
+
+
+def original_binaries() -> tuple[Path, Path]:
+    """Sonarr's and Radarr's, for the scripts that measure those two."""
+    return original_binary("sonarr"), original_binary("radarr")
 
 
 def leftovers(unarrds: list[Path]) -> list[str]:
@@ -111,7 +126,7 @@ def leftovers(unarrds: list[Path]) -> list[str]:
     (the one this run will start and target/release/unarrd)."""
     # Resolved: /proc/<pid>/exe names the file itself, past any symlink in
     # the way (a .cache linked from a worktree, a relative UNARR_CACHE).
-    wanted = {str(p.resolve()) for p in (*unarrds, *original_binaries())}
+    wanted = {str(p.resolve()) for p in (*unarrds, *(original_binary(app) for app in APPS))}
     found = []
     for entry in Path("/proc").iterdir():
         if not entry.name.isdigit():
@@ -228,7 +243,7 @@ def listening(port: int) -> bool:
 
 def answers(port: int) -> bool:
     try:
-        get(port, "/api/v3/system/status", timeout=5)
+        get(port, f"/api/{API[port]}/system/status", timeout=5)
         return True
     except Exception:
         return False
@@ -368,7 +383,28 @@ READS = [
 ]
 
 
-def reads() -> dict[str, list[float]]:
+# Lidarr's, as its UI and clients ask them: the artist index, every album
+# (as the API serves them), a page of history,
+# wanted (missing and cutoff unmet) and queue as the UI pages them, a year
+# of the calendar (a month holds at most one release in the fixture), then the
+# artist page of twenty artists: their albums, tracks and track files.
+LIDARR_READS = [
+    (LIDARR_PORT, "/api/v1/artist", 20),
+    (LIDARR_PORT, "/api/v1/album", 20),
+    (LIDARR_PORT, "/api/v1/history?page=1&pageSize=20&sortKey=date&sortDirection=descending"
+                  "&includeArtist=true&includeAlbum=true&includeTrack=true", 20),
+    (LIDARR_PORT, "/api/v1/wanted/missing?page=1&pageSize=20&sortKey=releaseDate&sortDirection=descending"
+                  "&includeArtist=true&monitored=true", 20),
+    (LIDARR_PORT, "/api/v1/wanted/cutoff?page=1&pageSize=20&sortKey=releaseDate&sortDirection=descending"
+                  "&includeArtist=true&monitored=true", 20),
+    (LIDARR_PORT, "/api/v1/calendar?start=2025-12-01T00:00:00Z&end=2026-12-01T00:00:00Z"
+                  "&unmonitored=true&includeArtist=true", 20),
+    (LIDARR_PORT, "/api/v1/queue?page=1&pageSize=20&sortKey=timeleft&sortDirection=ascending"
+                  "&includeUnknownArtistItems=false&includeArtist=true&includeAlbum=true", 20),
+]
+
+
+def reads(apps=DEFAULT_APPS) -> dict[str, list[float]]:
     """The same requests on each side; the latency of each, in ms."""
     lat: dict[str, list[float]] = {}
 
@@ -378,24 +414,35 @@ def reads() -> dict[str, list[float]]:
             get(port, path)
             lat.setdefault(key, []).append((time.perf_counter() - t) * 1000)
 
-    app = {SONARR_PORT: "Sonarr", RADARR_PORT: "Radarr"}
-    for port, path, n in READS:
-        timed(port, path, n, f"{app[port]} {path.split('?')[0]}")
-    series = json.loads(get(SONARR_PORT, "/api/v3/series"))
-    for s in series[:20]:
-        timed(SONARR_PORT, f"/api/v3/episode?seriesId={s['id']}&includeEpisodeFile=true", 1, "Sonarr /api/v3/episode")
+    app = {SONARR_PORT: "Sonarr", RADARR_PORT: "Radarr", LIDARR_PORT: "Lidarr"}
+    ports = {APPS[a][0] for a in apps}
+    for port, path, n in READS + LIDARR_READS:
+        if port in ports:
+            timed(port, path, n, f"{app[port]} {path.split('?')[0]}")
+    if "sonarr" in apps:
+        series = json.loads(get(SONARR_PORT, "/api/v3/series"))
+        for s in series[:20]:
+            timed(SONARR_PORT, f"/api/v3/episode?seriesId={s['id']}&includeEpisodeFile=true", 1,
+                  "Sonarr /api/v3/episode")
+    if "lidarr" in apps:
+        artists = json.loads(get(LIDARR_PORT, "/api/v1/artist"))
+        for path in ("album", "track", "trackfile"):
+            for a in artists[:20]:
+                timed(LIDARR_PORT, f"/api/v1/{path}?artistId={a['id']}", 1, f"Lidarr /api/v1/{path}?artistId=")
     return lat
 
 
-def measure(side: Side, first_seconds: int, idle_seconds: int, tail_seconds: int, warmup_passes: int = 5) -> dict:
+def measure(side: Side, first_seconds: int, idle_seconds: int, tail_seconds: int, warmup_passes: int = 5,
+            apps=DEFAULT_APPS) -> dict:
     """Both starts of one side; its processes are stopped however it ends."""
     try:
-        return run_side(side, first_seconds, idle_seconds, tail_seconds, warmup_passes)
+        return run_side(side, first_seconds, idle_seconds, tail_seconds, warmup_passes, apps)
     finally:
         side.stop()
 
 
-def run_side(side: Side, first_seconds: int, idle_seconds: int, tail_seconds: int, warmup_passes: int) -> dict:
+def run_side(side: Side, first_seconds: int, idle_seconds: int, tail_seconds: int, warmup_passes: int,
+             apps=DEFAULT_APPS) -> dict:
     log(side.name, f"first start, {first_seconds} s, not measured")
     side.start()
     time.sleep(first_seconds)
@@ -408,7 +455,8 @@ def run_side(side: Side, first_seconds: int, idle_seconds: int, tail_seconds: in
     log(side.name, "measured start")
     first = side.start()
     # What actually runs, as each application reports it.
-    versions = {port: json.loads(get(port, "/api/v3/system/status")).get("version", "?") for port in side.ports}
+    versions = {port: json.loads(get(port, f"/api/{API[port]}/system/status")).get("version", "?")
+                for port in side.ports}
     samples = idle(side, idle_seconds)
     # Unmeasured passes over the same reads first. The first call of a route
     # on a fresh .NET process pays its JIT compilation, and a route called
@@ -422,7 +470,7 @@ def run_side(side: Side, first_seconds: int, idle_seconds: int, tail_seconds: in
     warmup = []
     for _ in range(warmup_passes):
         c0 = side.sample()["cpu"]
-        reads()
+        reads(apps)
         warmup.append(side.sample()["cpu"] - c0)
     before = side.sample()
     peak = dict(before)
@@ -446,7 +494,7 @@ def run_side(side: Side, first_seconds: int, idle_seconds: int, tail_seconds: in
     watcher.start()
     t0 = time.monotonic()
     try:
-        latencies = reads()
+        latencies = reads(apps)
         t1 = time.monotonic()
     except Exception:
         # A read that failed because a side died says so, not with the
@@ -482,13 +530,13 @@ def run_side(side: Side, first_seconds: int, idle_seconds: int, tail_seconds: in
     }
 
 
-def stage(library: str, root: Path) -> Path:
+def stage(library: str, root: Path, apps=DEFAULT_APPS) -> Path:
     """A fresh copy of the library for one side, at log level info. The
     originals default to debug, as the maintainer's install (the fixtures)
     does, and at debug they write a line for every API request while Unarr
     writes none: the reads would compare logging, not work."""
     shutil.rmtree(root, ignore_errors=True)
-    for app in ("sonarr", "radarr"):
+    for app in apps:
         dst = root / app
         if library == "real":
             dst.mkdir(parents=True)
@@ -604,8 +652,10 @@ def report(res: dict, meta: dict) -> str:
             return "n/a"
         return f"{a / b:.1f}× sooner" if a >= b else f"{b / a:.1f}× slower"
 
+    apps = meta.get("apps", DEFAULT_APPS)
+    ports = {1: "First answer on its port", 2: "First answer on both ports"}.get(len(apps), "First answer on every port")
     rows = [
-        ("First answer on both ports", "first", ".2f", "s", sooner),
+        (ports, "first", ".2f", "s", sooner),
         ("Idle, at the end of the idle window: RSS", "idle_rss", ".0f", "MiB", less),
         ("Same, anonymous memory", "idle_anon", ".0f", "MiB", less),
         ("Idle CPU, from minute 5 of the window", "idle_cpu_h", ".1f", "s/h", less),
@@ -638,10 +688,9 @@ def report(res: dict, meta: dict) -> str:
         where = meta.get("dirs", {}).get(app, f".cache/{app}/{app.capitalize()}")
         return v if v == meta[app] else f"{v} (**pinned {meta[app]}**: remove {where} and run make ui)"
 
-    sonarr_v = ran(SONARR_PORT, "sonarr")
-    radarr_v = ran(RADARR_PORT, "radarr")
+    versions = ", ".join(f"{app.capitalize()} {ran(APPS[app][0], app)}" for app in apps)
     out = [
-        f"Library `{meta['library']}`; Unarr `{meta['unarr']}`; Sonarr {sonarr_v}, Radarr {radarr_v}; "
+        f"Library `{meta['library']}`; Unarr `{meta['unarr']}`; {versions}; "
         f"first start {meta['first']} s, idle {meta['idle']} s, tail {meta['tail']} s; "
         f".NET heap limit {'768 MiB' if meta['cap'] else 'none'}; "
         + ("**with the network, not comparable**; " if meta.get("network") else "")
@@ -653,7 +702,7 @@ def report(res: dict, meta: dict) -> str:
         + (f"{n} runs per side, median (lowest–highest); " if n > 1 else "")
         + f"{meta['date']}.",
         "",
-        "| | Sonarr + Radarr | Unarr | Less |",
+        f"| | {' + '.join(app.capitalize() for app in apps)} | Unarr | Less |",
         "|---|--:|--:|--:|",
     ]
     out += [f"| {label} | {cell(o_runs, k, f, u)} | {cell(u_runs, k, f, u)} | {how(k)} |" for label, k, f, u, how in rows]
@@ -683,6 +732,9 @@ def report(res: dict, meta: dict) -> str:
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--library", choices=("real", "scaled"), default="real")
+    ap.add_argument("--apps", default=",".join(DEFAULT_APPS),
+                    help="the applications measured, comma-separated among sonarr, radarr and lidarr "
+                         "(default sonarr,radarr; Lidarr is measured alone: --apps lidarr)")
     ap.add_argument("--first", type=int, default=300, help="seconds of the first, unmeasured run")
     # Idle CPU is counted from minute 5 to the end: the tasks that run every
     # minute (monitored downloads) and every five (import list sync,
@@ -695,7 +747,7 @@ def main():
     ap.add_argument("--warmup", type=int, default=5,
                     help="unmeasured passes over the reads before the measured one, the same on both sides "
                          "(default 5: the originals' CPU per pass settles by the fourth or fifth)")
-    ap.add_argument("--out", type=Path, help="default .cache/compare/<library>")
+    ap.add_argument("--out", type=Path, help="default .cache/compare/<library> for sonarr,radarr, .cache/compare/<library>-<apps> for another set")
     ap.add_argument("--repeat", type=int, default=1,
                     help="runs per side, the order alternating between runs (default 1)")
     ap.add_argument("--unarrd", type=Path,
@@ -705,14 +757,24 @@ def main():
                     help="do not isolate the network: both sides reach it, and the figures are not comparable")
     a = ap.parse_args()
     # Before the build, the claim and the namespace.
+    asked = [x.strip().lower() for x in a.apps.split(",") if x.strip()]
+    unknown = sorted(set(asked) - set(APPS))
+    if unknown or not asked:
+        raise SystemExit(f"--apps {a.apps}: name one or more of {', '.join(APPS)}")
+    # In a fixed order, whatever order they were given in: the same set
+    # gives the same report and the same folder.
+    apps = tuple(app for app in APPS if app in asked)
+    # Sonarr and Radarr keep the folder they always had; another set has its
+    # own, so that measuring Lidarr leaves their report where it is.
+    default_out = REPO / ".cache/compare" / (a.library if apps == DEFAULT_APPS else f"{a.library}-{'-'.join(apps)}")
     if a.repeat < 1:
         raise SystemExit("--repeat must be at least 1")
     if a.warmup < 2:
         raise SystemExit("--warmup must be at least 2: one pass leaves the recompilation to the measured one")
     # Before the build too: on a fresh clone cargo would run for minutes
     # before the run found it had nothing to compare with.
-    sonarr, radarr = original_binaries()
-    for binary in (sonarr, radarr):
+    binaries = {app: original_binary(app) for app in apps}
+    for binary in binaries.values():
         if not binary.exists():
             raise SystemExit(f"{binary} missing: run make ui first")
     # A side left over by an earlier run lives in that run's namespace, out
@@ -731,12 +793,12 @@ def main():
             os.environ["COMPARE_BUILT"] = str(build())
         # After the build: the binary this run will start is known.
         mine = a.unarrd or Path(os.environ["COMPARE_BUILT"])
-        copy = (a.out or REPO / ".cache/compare" / a.library).resolve() / "bin" / "unarrd"
+        copy = (a.out or default_out).resolve() / "bin" / "unarrd"
         left = leftovers([mine, REPO / "target/release/unarrd", copy])
         if left:
             raise SystemExit(f"a side is still running ({', '.join(left)}): stop it first")
         if a.network:
-            for port in (SONARR_PORT, RADARR_PORT):
+            for port in (APPS[app][0] for app in apps):
                 if listening(port):
                     raise SystemExit(f"something already listens on {port}: stop it first")
     if not a.network:
@@ -750,7 +812,7 @@ def main():
             signal.signal(sig, lambda signum, _frame: sys.exit(128 + signum))
 
     # Absolute: the originals refuse a relative -data.
-    out = (a.out or REPO / ".cache/compare" / a.library).resolve()
+    out = (a.out or default_out).resolve()
     # unarrd splits every --import-from value on commas, repeated or not:
     # refused now rather than after the originals' half hour.
     if "," in str(out):
@@ -783,9 +845,9 @@ def main():
         # not the pinned one (UNARR_CACHE moves it).
         # The extracted folder only (make ui extracts again when it is
         # missing), not the cache that also holds the other original.
-        "dirs": {"sonarr": str(sonarr.parent), "radarr": str(radarr.parent)},
-        "sonarr": pinned("sonarr"),
-        "radarr": pinned("radarr"),
+        "dirs": {app: str(binary.parent) for app, binary in binaries.items()},
+        **{app: pinned(app) for app in apps},
+        "apps": list(apps),
         "first": a.first, "idle": a.idle, "tail": a.tail, "cap": not a.no_cap, "warmup": a.warmup,
         "network": a.network,
         "date": time.strftime("%Y-%m-%d"),
@@ -807,27 +869,29 @@ def main():
     if a.first < 60:
         log(f"warning: --first {a.first} is under 60 s; the overdue tasks may run in the measured start")
 
+    ports = [APPS[app][0] for app in apps]
+
     def originals() -> Side:
-        lib = stage(a.library, out / "originals")
+        lib = stage(a.library, out / "originals", apps)
         return Side("originals", [
             # -exitimmediately: on a non-recoverable failure (a corrupt
             # database, a failed migration) the originals otherwise wait an
             # hour "for user intervention", stdin or not.
-            ("sonarr", [str(sonarr), "-nobrowser", "-exitimmediately", f"-data={lib / 'sonarr'}"], lib / "sonarr"),
-            ("radarr", [str(radarr), "-nobrowser", "-exitimmediately", f"-data={lib / 'radarr'}"], lib / "radarr"),
-        ], [SONARR_PORT, RADARR_PORT], env)
+            (app, [str(binaries[app]), "-nobrowser", "-exitimmediately", f"-data={lib / app}"], lib / app)
+            for app in apps
+        ], ports, env)
 
     def unarr() -> Side:
-        lib = stage(a.library, out / "unarr-library")
+        lib = stage(a.library, out / "unarr-library", apps)
         data = out / "unarr"
         shutil.rmtree(data, ignore_errors=True)
         data.mkdir(parents=True)
+        # One --import-from per folder; a comma in --out is refused above,
+        # since unarrd splits each value on commas.
+        imports = [arg for app in apps for arg in ("--import-from", str(lib / app))]
         return Side("unarr", [
-            # One --import-from per folder; a comma in --out is refused above,
-            # since unarrd splits each value on commas.
-            ("unarr", [str(unarrd), "--data", str(data), "--personalities", "sonarr,radarr",
-                       "--import-from", str(lib / "sonarr"), "--import-from", str(lib / "radarr")], data),
-        ], [SONARR_PORT, RADARR_PORT], ENV)
+            ("unarr", [str(unarrd), "--data", str(data), "--personalities", ",".join(apps), *imports], data),
+        ], ports, ENV)
 
     # A previous series' files would otherwise sit beside this one's until
     # it ends, and an interrupted run would leave the old report.md.
@@ -842,7 +906,7 @@ def main():
             order.reverse()
         for name, make in order:
             log(f"run {run + 1} of {a.repeat}")
-            res[name].append(measure(make(), a.first, a.idle, a.tail, a.warmup))
+            res[name].append(measure(make(), a.first, a.idle, a.tail, a.warmup, apps))
             # Kept after every side: an interrupted series keeps what it measured.
             (out / "results.json").write_text(json.dumps(res, indent=1))
 

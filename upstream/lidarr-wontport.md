@@ -52,8 +52,8 @@ with what Unarr does, so no glob can name it alone.
 
 - Extras: lyrics and other files (`Extras/Lyrics`, `Extras/Others`), and
   the extras' import (6d, optional point, not done).
-- Root folder watching, `DownloadedAlbumsScan`, the metadata server in
-  scans that add artists (`AddNewArtists`, `BulkRefreshArtist`) (6d).
+- `DownloadedAlbumsScan`, the metadata server in scans that add artists
+  (`AddNewArtists`, `BulkRefreshArtist`) (6d).
 - Tag writing of M4A, WMA, WavPack, Ogg, Opus and APE; `WriteAudioTags =
   Sync`; the retag notification (`OnTrackRetag`) and its history row (6d).
 - `PUT /trackfile` and its editor's other fields; `/artist/import` (6d).
