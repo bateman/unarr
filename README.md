@@ -12,7 +12,7 @@ Lidarr: the same APIs, the official web UIs and the same API keys, with
 your existing databases imported at first start, so the tools around them
 keep working unchanged. Each application it replaces runs inside it as a
 *personality*, with its own port, database, settings and API key. The
-name reads as *un arr* ("one arr" in Italian) and *un-arr*.
+name reads as *un arr*, Italian for "one arr": one in place of four.
 
 It needs a fraction of the memory. At rest, each set measured on the same
 machine ([docs/originals-comparison.md](docs/originals-comparison.md)):
