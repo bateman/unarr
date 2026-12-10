@@ -1294,6 +1294,11 @@ fn script_import_verdict(conn: &rusqlite::Connection) -> anyhow::Result<HealthCh
 
 async fn import_mechanism(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
     const SOURCE: &str = "ImportMechanismCheck";
+    // Lidarr 3.1.6's asks no client and has no migration helper: the
+    // setting alone, on when never saved.
+    if ctx.personality == crate::Personality::Lidarr {
+        return ctx.db.call(|conn| lidarr_import_mechanism_verdict(conn)).await;
+    }
     let clients = ctx.clients.enabled().await?;
     let context = ctx.clients.context(ctx.now).await?;
     let mut statuses = Vec::new();
@@ -1341,6 +1346,22 @@ async fn import_mechanism(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
         ));
     }
     Ok(HealthCheck::ok(SOURCE))
+}
+
+/// Lidarr's `ImportMechanismCheck`.
+fn lidarr_import_mechanism_verdict(conn: &rusqlite::Connection) -> anyhow::Result<HealthCheck> {
+    const SOURCE: &str = "ImportMechanismCheck";
+    let on = store::config::config(conn, "EnableCompletedDownloadHandling")?
+        .is_none_or(|v| v.trim().eq_ignore_ascii_case("true"));
+    if on {
+        return Ok(HealthCheck::ok(SOURCE));
+    }
+    Ok(HealthCheck::new(
+        SOURCE,
+        HealthType::Warning,
+        "Enable Completed Download Handling".into(),
+        "#completed-download-handling-is-disabled",
+    ))
 }
 
 /// `DownloadClientRemovesCompletedDownloadsCheck`.
@@ -1846,6 +1867,67 @@ mod tests {
             Ok(())
         })
         .unwrap();
+    }
+
+    /// Lidarr's `ImportMechanismCheck`: a setting never saved is on, as
+    /// for its original (no migration helper); off is the warning.
+    #[test]
+    fn lidarr_import_mechanism_is_the_setting_alone() {
+        let db = crate::db::Db::open_in_memory_for(crate::Personality::Lidarr).unwrap();
+        db.call_blocking(|conn| {
+            assert!(lidarr_import_mechanism_verdict(conn)?.is_ok());
+            store::config::set_config(conn, "EnableCompletedDownloadHandling", "False")?;
+            let verdict = lidarr_import_mechanism_verdict(conn)?;
+            assert_eq!(
+                (verdict.source, verdict.kind, verdict.message.as_str()),
+                (
+                    "ImportMechanismCheck",
+                    HealthType::Warning,
+                    "Enable Completed Download Handling"
+                )
+            );
+            assert!(verdict
+                .wiki_url
+                .ends_with("#completed-download-handling-is-disabled"));
+            store::config::set_config(conn, "EnableCompletedDownloadHandling", "True")?;
+            assert!(lidarr_import_mechanism_verdict(conn)?.is_ok());
+            Ok(())
+        })
+        .unwrap();
+    }
+
+    /// Through Lidarr's runtime, a save with the setting never saved and
+    /// no client leaves no `ImportMechanismCheck` verdict, where Sonarr's
+    /// migration helper would warn.
+    #[tokio::test]
+    async fn lidarr_runtime_has_no_import_mechanism_warning_by_default() {
+        use crate::downloadclients::DownloadClientService;
+        use crate::indexers::IndexerService;
+        use crate::music::commands::MusicSide;
+        use crate::music::downloads::MusicDownloads;
+        use crate::music::search::MusicSearchService;
+        use std::sync::Arc;
+
+        let db = crate::db::Db::open_in_memory_for(crate::Personality::Lidarr).unwrap();
+        let side = MusicSide {
+            downloads: Arc::new(MusicDownloads::new(
+                db.clone(),
+                DownloadClientService::new(db.clone()),
+            )),
+            search: MusicSearchService::new(db.clone(), IndexerService::new(db.clone())),
+            indexers: IndexerService::new(db.clone()),
+            http: None,
+        };
+        let clock: crate::commands::executor::Clock = Arc::new(chrono::Utc::now);
+        let runtime = crate::commands::Runtime::new_lidarr(db, side, clock, Default::default())
+            .await
+            .unwrap();
+        runtime.check_health(CheckSet::ConfigSaved).await;
+        let health = runtime.health();
+        assert!(
+            !health.iter().any(|h| h.source == "ImportMechanismCheck"),
+            "{health:?}"
+        );
     }
 
     /// The `CheckOn` attributes of Sonarr 4.0.20's checks for the events
