@@ -93,11 +93,13 @@ impl Service {
     pub fn set_definitions(&self, defs: Arc<Definitions>) {
         *self.definitions.write().recover() = Some(defs);
         self.parsed.lock().recover().clear();
+        self.definitions_changed();
     }
 
     /// Forget the parsed definitions (`_cache.Clear()` after an update).
     pub fn clear_definitions(&self) {
         self.parsed.lock().recover().clear();
+        self.definitions_changed();
     }
 
     /// `GetCachedDefinition`.
