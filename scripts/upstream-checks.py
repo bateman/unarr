@@ -88,8 +88,8 @@ NOT_FOR_PROWLARR = {
 NOT_FOR_LIDARR = {
     "recordings": "the Recyclarr exchange and the download clients' captures are Sonarr's and Radarr's; "
                   "Recyclarr does not support Lidarr",
-    "compare": "make compare-originals measures Sonarr and Radarr; Lidarr's is measured by hand "
-               "(docs/originals-comparison.md, the Lidarr sections)",
+    "compare": "the job's comparison measures Sonarr and Radarr; Lidarr's is make compare-originals APPS=lidarr, "
+               "by hand (docs/originals-comparison.md, the Lidarr sections)",
     "replays": "Bazarr and Recyclarr do not support Lidarr; its clients (Prowlarr's sync, Unpackerr, Cleanuparr, "
                "the homelab scripts) are goldens (make check)",
 }

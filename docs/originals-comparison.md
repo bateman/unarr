@@ -1,6 +1,6 @@
 # Unarr beside the originals
 
-What Unarr saves against the Sonarr and Radarr it replaces, in RAM, CPU
+What Unarr saves against the Sonarr, Radarr and Lidarr it replaces, in RAM, CPU
 and latency, measured on the same machine and the same library. The tables
 below are kept current: **after each substantial change** (a milestone, a
 change made for speed or memory, a new pinned version of the originals),
@@ -15,7 +15,20 @@ run the comparison again and update this file in the same branch.
     make scale-fixture
     make compare-originals LIBRARY=scaled    # 950 series and 2,123 movies
     make compare-originals REPEAT=3          # three runs per side, about three hours
+    make compare-originals APPS=lidarr       # Lidarr alone, on its fixture
+    make compare-originals APPS=lidarr LIBRARY=scaled   # 180 artists
 
+- **The applications.** `APPS` (`--apps`) names them: `sonarr,radarr` by
+  default, `lidarr` for Lidarr. A Lidarr change measures Lidarr alone
+  (CLAUDE.md), in a folder of its own, and leaves the Sonarr and Radarr
+  tables alone. Any set of the three can be given; the description below
+  is of the default one, and holds for the others. Lidarr's reads are
+  those its UI and clients make: the artists, every album, a page of
+  history, of wanted (missing and cutoff unmet) and of the queue as the
+  UI asks them, a year of the calendar (a month holds no release in the
+  fixture), twenty times each; then the artist page of twenty artists
+  (nine on the fixture): their albums, tracks and track files. About 170
+  requests on the fixture, 200 on the scaled library.
 - **The sides.** The originals are the official Sonarr and Radarr from
   their release tarballs, two processes. Unarr is `unarrd` with both
   personalities in one process; the script has cargo build it from the
@@ -46,13 +59,16 @@ run the comparison again and update this file in the same branch.
 - **No network.** The script runs itself again in a network namespace of
   its own (`unshare -rn`, no privilege needed) where only the loopback is
   up, so neither side reaches the network, whatever the machine can: RSS
-  sync, metadata refreshes and update checks fail at once on both. Where
+  sync, metadata refreshes and update checks fail at once on both.
+  Lidarr's metadata server (`api.lidarr.audio`) is out of reach the same
+  way, on both sides; the mock that `make lidarr` puts in its place is
+  not started, as no mock stands in for Sonarr's and Radarr's. Where
   user namespaces are off, the script stops. `--network` measures with
   the network; the report then says the figures are not comparable.
 - **Latency** is measured by the script's own client, Python's `urllib`,
   with a new connection for each request, the same for both sides.
 - **Environment.** The caller's proxy variables, `RUST_LOG`, the
-  `UNARR_*` settings, the originals' own `SONARR__*` and `RADARR__*`
+  `UNARR_*` settings, the originals' own `SONARR__*`, `RADARR__*` and `LIDARR__*`
   settings (a log level, a key, a port) and the `DOTNET_*` and `COMPlus_*`
   knobs are not passed to the processes measured, except `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT`, which passes
   on as the caller set it, and which the script sets itself where libicu
@@ -111,6 +127,11 @@ run the comparison again and update this file in the same branch.
     series, 193 movies.
   - `scaled` is `make scale-fixture`: 950 series, 25,300 episodes, 2,123
     movies, 50,000 history rows each.
+  - For Lidarr, `real` is the fixture in the tree, a trimmed copy of the
+    maintainer's library: 9 artists, 36 albums, 3,199 tracks, 311 files,
+    120 history rows. `scaled` is the fixture grown twenty times: 180
+    artists, 720 albums, 63,980 tracks, 6,220 files, 50,000 history rows,
+    past the maintainer's 96 artists and 4,726 files.
 - **Repetitions.** `--repeat N` (`REPEAT=N`) measures each side N times.
   The order alternates between runs, originals first in odd runs and Unarr
   first in even ones, so a drift of the machine favours neither side. A
@@ -125,7 +146,8 @@ run the comparison again and update this file in the same branch.
   inside it, so it refuses any other. The default folder under `.cache`,
   which only the script writes, is taken unmarked too when it holds
   nothing but what a run writes. `.cache/compare/<library>/report.md`
-  holds the tables below,
+  holds the tables below (`.cache/compare/<library>-lidarr/` for
+  Lidarr),
   `results.json` every sample. A run first removes the previous series'
   two files; `results.json` is written after each side of each run, so an
   interrupted series keeps what it measured, and `report.md` only at the
