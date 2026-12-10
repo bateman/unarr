@@ -470,6 +470,11 @@ Prowlarr's forced sync into Sonarr and Radarr (milestone 5e, the section
 time of the applications' tests of the new indexers through Prowlarr,
 both sides paced by its rate limit. A single run, not repeated.
 
+Lidarr's `/album` on the fixture (the section "Lidarr" below, the
+`b28b557` run): 9.2 ms at the maximum against 7.8, a single request;
+4.9 ms at p50 against 6.5. On the scaled Lidarr library no route is
+slower, at p50 or at the maximum.
+
 Lidarr's `/queue` at work (milestone 6b, the section "Lidarr at work"
 below): 5 ms against 4 on the fixture, six items, a single run by hand.
 
@@ -872,11 +877,85 @@ the timed call is the second to each indexer. The originals' idle CPU
 includes the three .NET runtimes' start-up work in the first minutes. A
 single run, not repeated.
 
-### Lidarr (milestone 6a, read-only)
+### Lidarr
 
-`scripts/compare-originals.py` does not cover Lidarr yet, as it did not
-cover Prowlarr in 5a: Lidarr was measured by hand on 2026-12-08 in the
-cloud session. The original 3.1.6.5079, run by `make lidarr` with the mock
+`make compare-originals APPS=lidarr`, Lidarr 3.1.6.5079 alone against
+Unarr with `--personalities lidarr`, by the method above. Measured on
+2026-12-10 in the cloud session, one run per library, at `b28b557`
+(`lidarr/compare-originals`): the fixture's run names `2530fab-dirty`,
+the same binary (sha256 `f9f96f53c78a`) before the script's changes were
+committed. The fixture: 9 artists, 3,199 tracks, 311 files. The scaled
+library: 180 artists, 63,980 tracks, 6,220 files, 50,000 history rows.
+
+#### Lidarr's fixture (9 artists)
+
+Library `real`; Unarr `2530fab-dirty, sha256 f9f96f53c78a`; Lidarr 3.1.6.5079; first start 300 s, idle 900 s, tail 300 s; .NET heap limit 768 MiB; 5 warm-up passes; 2026-12-10.
+
+| | Lidarr | Unarr | Less |
+|---|--:|--:|--:|
+| First answer on its port | 1.18 s | 0.13 s | 9.0× sooner |
+| Idle, at the end of the idle window: RSS | 262 MiB | 29 MiB | 89 % |
+| Same, anonymous memory | 123 MiB | 10 MiB | 92 % |
+| Idle CPU, from minute 5 of the window | 8.5 s/h | 0.3 s/h | 96 % |
+| The reads: CPU | 2.13 s | 0.37 s | 83 % |
+| The reads: time | 2.15 s | 0.43 s | 80 % |
+| Peak anonymous memory during the reads | 162 MiB | 18 MiB | 89 % |
+| Anonymous memory at the end of the tail | 164 MiB | 12 MiB | 92 % |
+| Idle CPU in the tail, from its first minute | 3.4 s/h | 0.1 s/h | 96 % |
+
+| p50 / max, ms | Originals | Unarr |
+|---|--:|--:|
+| Lidarr /api/v1/artist | 10.7 / 13.3 | 1.8 / 2.3 |
+| Lidarr /api/v1/album | 6.5 / 7.8 | 4.9 / 9.2 |
+| Lidarr /api/v1/history | 35.9 / 67.7 | 5.2 / 7.0 |
+| Lidarr /api/v1/wanted/missing | 6.2 / 10.0 | 2.2 / 3.2 |
+| Lidarr /api/v1/wanted/cutoff | 9.1 / 12.1 | 3.1 / 9.0 |
+| Lidarr /api/v1/calendar | 2.7 / 7.6 | 1.3 / 4.2 |
+| Lidarr /api/v1/queue | 1.0 / 2.1 | 0.4 / 0.6 |
+| Lidarr /api/v1/album?artistId= | 4.2 / 44.1 | 1.1 / 2.3 |
+| Lidarr /api/v1/track?artistId= | 24.8 / 169.5 | 0.8 / 1.6 |
+| Lidarr /api/v1/trackfile?artistId= | 3.7 / 7.3 | 1.1 / 2.1 |
+
+#### Lidarr's scaled library (180 artists)
+
+Library `scaled`; Unarr `b28b557, sha256 f9f96f53c78a`; Lidarr 3.1.6.5079; first start 300 s, idle 900 s, tail 300 s; .NET heap limit 768 MiB; 5 warm-up passes; 2026-12-10.
+
+| | Lidarr | Unarr | Less |
+|---|--:|--:|--:|
+| First answer on its port | 1.15 s | 0.15 s | 7.9× sooner |
+| Idle, at the end of the idle window: RSS | 289 MiB | 30 MiB | 90 % |
+| Same, anonymous memory | 153 MiB | 11 MiB | 93 % |
+| Idle CPU, from minute 5 of the window | 11.4 s/h | 0.4 s/h | 97 % |
+| The reads: CPU | 9.38 s | 3.42 s | 64 % |
+| The reads: time | 8.72 s | 3.55 s | 59 % |
+| Peak anonymous memory during the reads | 221 MiB | 68 MiB | 69 % |
+| Anonymous memory at the end of the tail | 213 MiB | 14 MiB | 93 % |
+| Idle CPU in the tail, from its first minute | 3.1 s/h | 0.1 s/h | 95 % |
+
+| p50 / max, ms | Originals | Unarr |
+|---|--:|--:|
+| Lidarr /api/v1/artist | 99.0 / 154.4 | 38.6 / 43.1 |
+| Lidarr /api/v1/album | 88.4 / 137.5 | 85.5 / 103.1 |
+| Lidarr /api/v1/history | 63.0 / 81.0 | 12.5 / 16.7 |
+| Lidarr /api/v1/wanted/missing | 22.6 / 33.3 | 12.5 / 14.5 |
+| Lidarr /api/v1/wanted/cutoff | 53.0 / 77.7 | 12.9 / 16.4 |
+| Lidarr /api/v1/calendar | 29.5 / 89.3 | 7.4 / 8.9 |
+| Lidarr /api/v1/queue | 1.3 / 2.0 | 0.3 / 0.6 |
+| Lidarr /api/v1/album?artistId= | 2.8 / 7.6 | 1.1 / 2.2 |
+| Lidarr /api/v1/track?artistId= | 26.4 / 261.9 | 0.7 / 1.7 |
+| Lidarr /api/v1/trackfile?artistId= | 7.5 / 12.7 | 0.9 / 1.7 |
+
+On both libraries Lidarr's idle cost is half Sonarr's and Radarr's
+together, and Unarr's Lidarr holds about 30 MiB at rest. `/track` of an
+artist, the original's slowest read in 6a, stays the widest gap: 26.4 ms
+at p50 against 0.7 on the scaled library, 261.9 at the maximum. `/album`,
+every album with its releases and statistics, is the narrowest: 85.5 ms
+against 88.4 on the scaled library.
+
+### Lidarr by hand (milestone 6a, read-only)
+
+Before the script covered Lidarr, it was measured by hand on 2026-12-08
+in the cloud session. The original 3.1.6.5079, run by `make lidarr` with the mock
 its only way out, against Unarr's release build at `d74c33d`
 (`lidarr/phase-6a-read-only`), glibc's allocator, Lidarr alone. Two
 libraries:
@@ -928,12 +1007,9 @@ Lidarr adds 6 MiB at rest (5 of it anonymous) to the process that serves
 the other three. The original Lidarr alone takes 274 MiB on the same
 fixture.
 
-Not measured yet:
-
-- CPU and start times;
-- the scaled Lidarr fixture (`scale-fixture.py` grows it, but no script
-  runs the original beside it);
-- anything Lidarr does at work, which starts in 6b.
+CPU, start times and the scaled fixture were not measured by hand: the
+section "Lidarr" above has them, from the script. The whole backup stays
+a hand measure: it is not in the tree.
 
 ### Lidarr at work (milestone 6b, acquisition)
 
@@ -976,8 +1052,8 @@ once.
 `/queue` is the one read where Unarr is not faster: 5 ms against 4, six
 items, within what one run tells apart.
 
-Not measured: the scaled library and a run repeated (`REPEAT`): the
-script does not cover Lidarr yet.
+Not measured: the scaled library and a run repeated (`REPEAT`). The
+script's reads (the section "Lidarr" above) do not include the commands.
 
 ### Lidarr's tag reading (milestone 6c, first half)
 
@@ -1333,6 +1409,8 @@ idle CPU of each side.
 
 | Date | Library | Unarr | Runs | Originals: idle RSS / CPU | Unarr: idle RSS / CPU | Note |
 |---|---|---|--:|--:|--:|---|
+| 2026-12-10 | Lidarr scaled | `b28b557` | 1 | 289 MiB / 11.4 s/h | 30 MiB / 0.4 s/h | the first run of `make compare-originals APPS=lidarr`: 180 artists, Lidarr alone; no route slower than the original's (section "Lidarr") |
+| 2026-12-10 | Lidarr fixture | `b28b557` | 1 | 262 MiB / 8.5 s/h | 29 MiB / 0.3 s/h | the first run of `make compare-originals APPS=lidarr` (the run names `2530fab-dirty`, the same binary); `/album` 9.2 ms at the maximum against 7.8, one request (section "Lidarr") |
 | 2026-12-09 | Lidarr fixture, the fixture grown 80 times, the whole backup | `9824802` | 1 | 258 MiB / not measured | 38 MiB alone, 69 MiB with the four personalities / not measured | milestone 6d, second half, by hand: the homelab clients' replay, 6.43 s of CPU against 0.28, every command faster; housekeeping on the backup no longer holds the API (up to 0.9 s before, 0.16 at most after; the original 0.12) (section "Lidarr's homelab clients and housekeeping") |
 | 2026-12-09 | Lidarr fixture, the whole backup | `849f751` | 1 | 256 MiB / not measured | 39 MiB / not measured | milestone 6d, second half, after the review, by hand: the clients' replay again with the hook in its own order (6.71 s of CPU against 0.30, its `ManualImport` 0.176 s against 0.009); housekeeping with writes in the mix: a write waits for the `VACUUM` on both (1.33 s at most against 1.04), Unarr's reads behind it up to 0.79 s (the original's 0.13) (section "Lidarr's homelab clients and housekeeping") |
 | 2026-12-09 | Lidarr fixture | `f828a71` | 1 | 262 MiB / not measured | 35 MiB / not measured | milestone 6d, first half, by hand: the library and retag replay, 13.4 s of CPU against 0.95, every command faster (section "Lidarr's library at work") |

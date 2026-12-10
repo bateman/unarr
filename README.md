@@ -21,7 +21,7 @@ machine ([docs/originals-comparison.md](docs/originals-comparison.md)):
 |---|--:|--:|---|
 | Sonarr and Radarr | 522 MiB | 40 MiB | a library of 38 series and 193 movies, 2026-12-07 |
 | Sonarr, Radarr and Prowlarr | 914 MiB | 50 MiB | Prowlarr's test fixture, 2026-12-03 |
-| Lidarr | 274 MiB | 30 MiB | Lidarr's test fixture, 2026-12-08 |
+| Lidarr | 262 MiB | 29 MiB | Lidarr's test fixture, 2026-12-10 |
 
 In daily use, with the three personalities and their searches, imports and
 syncs, Unarr's memory had a daily median of 113 to 133 MiB over a week
