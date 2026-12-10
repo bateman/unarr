@@ -1264,8 +1264,6 @@ async fn import_list_root_folder(ctx: &Context<'_>) -> anyhow::Result<HealthChec
     }
 }
 
-/// `ImportMechanismCheck`: completed download handling must be on; a
-/// client that cannot be asked leaves the verdict for later.
 /// Unarr's own check, which the originals do not have. Import Using
 /// Script is a setting Unarr keeps and does not apply, by decision
 /// (`docs/DESIGN.md`, section 21.3): while it is on, the
@@ -1292,12 +1290,20 @@ fn script_import_verdict(conn: &rusqlite::Connection) -> anyhow::Result<HealthCh
     })
 }
 
+/// `ImportMechanismCheck`: completed download handling must be on. In
+/// Sonarr a client that cannot be asked leaves the verdict for later.
 async fn import_mechanism(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
     const SOURCE: &str = "ImportMechanismCheck";
-    // Lidarr 3.1.6's asks no client and has no migration helper: the
-    // setting alone, on when never saved.
-    if ctx.personality == crate::Personality::Lidarr {
-        return ctx.db.call(|conn| lidarr_import_mechanism_verdict(conn)).await;
+    // Radarr 7.0.3's and Lidarr 3.1.6's ask no client and have no
+    // migration helper: the setting alone, on when never saved.
+    if matches!(
+        ctx.personality,
+        crate::Personality::Radarr | crate::Personality::Lidarr
+    ) {
+        return ctx
+            .db
+            .call(|conn| setting_only_import_mechanism_verdict(conn))
+            .await;
     }
     let clients = ctx.clients.enabled().await?;
     let context = ctx.clients.context(ctx.now).await?;
@@ -1314,10 +1320,6 @@ async fn import_mechanism(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
         .db
         .call(|conn| store::config::config(conn, "EnableCompletedDownloadHandling"))
         .await?;
-    // Radarr dropped the hints for a setting never saved: there it is on.
-    if defined.is_none() && ctx.personality == crate::Personality::Radarr {
-        return Ok(HealthCheck::ok(SOURCE));
-    }
     let Some(value) = defined else {
         // Migration helper logic.
         let all_local = statuses.iter().all(|(_, s)| s.is_localhost);
@@ -1348,8 +1350,8 @@ async fn import_mechanism(ctx: &Context<'_>) -> anyhow::Result<HealthCheck> {
     Ok(HealthCheck::ok(SOURCE))
 }
 
-/// Lidarr's `ImportMechanismCheck`.
-fn lidarr_import_mechanism_verdict(conn: &rusqlite::Connection) -> anyhow::Result<HealthCheck> {
+/// Radarr's and Lidarr's `ImportMechanismCheck`.
+fn setting_only_import_mechanism_verdict(conn: &rusqlite::Connection) -> anyhow::Result<HealthCheck> {
     const SOURCE: &str = "ImportMechanismCheck";
     let on = store::config::config(conn, "EnableCompletedDownloadHandling")?
         .is_none_or(|v| v.trim().eq_ignore_ascii_case("true"));
@@ -1875,9 +1877,9 @@ mod tests {
     fn lidarr_import_mechanism_is_the_setting_alone() {
         let db = crate::db::Db::open_in_memory_for(crate::Personality::Lidarr).unwrap();
         db.call_blocking(|conn| {
-            assert!(lidarr_import_mechanism_verdict(conn)?.is_ok());
+            assert!(setting_only_import_mechanism_verdict(conn)?.is_ok());
             store::config::set_config(conn, "EnableCompletedDownloadHandling", "False")?;
-            let verdict = lidarr_import_mechanism_verdict(conn)?;
+            let verdict = setting_only_import_mechanism_verdict(conn)?;
             assert_eq!(
                 (verdict.source, verdict.kind, verdict.message.as_str()),
                 (
@@ -1890,7 +1892,7 @@ mod tests {
                 .wiki_url
                 .ends_with("#completed-download-handling-is-disabled"));
             store::config::set_config(conn, "EnableCompletedDownloadHandling", "True")?;
-            assert!(lidarr_import_mechanism_verdict(conn)?.is_ok());
+            assert!(setting_only_import_mechanism_verdict(conn)?.is_ok());
             Ok(())
         })
         .unwrap();
@@ -1927,6 +1929,73 @@ mod tests {
         assert!(
             !health.iter().any(|h| h.source == "ImportMechanismCheck"),
             "{health:?}"
+        );
+    }
+
+    /// Through Radarr's runtime, with a client that cannot be reached: the
+    /// setting never saved leaves no `ImportMechanismCheck` verdict, and
+    /// the setting off warns, where Sonarr's would wait for the client.
+    #[tokio::test]
+    async fn radarr_runtime_import_mechanism_is_the_setting_alone() {
+        use crate::downloadclients::DownloadClientService;
+        use crate::indexers::IndexerService;
+        use crate::movies::commands::MovieSide;
+        use crate::movies::downloads::MovieDownloads;
+        use crate::movies::search::MovieSearchService;
+        use std::sync::Arc;
+
+        let db = crate::db::Db::open_in_memory_for(crate::Personality::Radarr).unwrap();
+        db.call(|conn| {
+            store::providers::insert_provider(
+                conn,
+                &crate::model::Provider {
+                    implementation: "Sabnzbd".into(),
+                    config_contract: "SabnzbdSettings".into(),
+                    // Nothing listens on port 1.
+                    settings: serde_json::json!({"host": "127.0.0.1", "port": 1, "apiKey": "k"}),
+                    ..provider(
+                        ProviderKind::DownloadClient,
+                        1,
+                        "Unreachable",
+                        serde_json::json!({"enable": true}),
+                    )
+                },
+            )
+        })
+        .await
+        .unwrap();
+        let side = MovieSide {
+            downloads: Arc::new(MovieDownloads::new(
+                db.clone(),
+                DownloadClientService::new(db.clone()),
+            )),
+            search: MovieSearchService::new(db.clone(), IndexerService::new(db.clone())),
+            indexers: IndexerService::new(db.clone()),
+            http: None,
+        };
+        let clock: crate::commands::executor::Clock = Arc::new(chrono::Utc::now);
+        let runtime = crate::commands::Runtime::new_radarr(db.clone(), side, clock, Default::default())
+            .await
+            .unwrap();
+        let verdict = |runtime: &crate::commands::Runtime| {
+            runtime
+                .health()
+                .into_iter()
+                .find(|h| h.source == "ImportMechanismCheck")
+        };
+        runtime.check_health(CheckSet::ConfigSaved).await;
+        assert_eq!(verdict(&runtime), None);
+
+        db.call(|conn| store::config::set_config(conn, "EnableCompletedDownloadHandling", "False"))
+            .await
+            .unwrap();
+        runtime.check_health(CheckSet::ConfigSaved).await;
+        let warning = verdict(&runtime).expect("a warning");
+        assert_eq!(warning.kind, HealthType::Warning);
+        assert_eq!(warning.message, "Enable Completed Download Handling");
+        assert_eq!(
+            warning.wiki_url,
+            "https://wiki.servarr.com/radarr/system#completed-download-handling-is-disabled"
         );
     }
 
