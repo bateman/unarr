@@ -46,12 +46,17 @@ merged branches, and do not delete them yourself.
 A branch that changes only text that nothing builds, tests or runs needs
 neither `make ui && make check` nor a green CI: open the PR and report
 without waiting for either. Such text is Markdown documentation (`README.md`,
-`ROADMAP.md`, `CHANGELOG.md`, `CLAUDE.md`, `docs/`, the `README.md` files
-elsewhere), issue and pull request text.
+`ROADMAP.md`, `CHANGELOG.md`, `CLAUDE.md`, `docs/` and its images, the
+`README.md` files elsewhere), `LICENSE`, `.github/FUNDING.yml`, the issue
+forms in `.github/ISSUE_TEMPLATE/`, issue and pull request text. CI does
+not start for such a change (`paths` in `.github/workflows/ci.yml`; keep
+the two lists in step).
 
 Anything else needs them: code, scripts, tests and their fixtures and
-goldens, `upstream/`, the `Makefile`, the `Dockerfile`, `Cargo.*`,
-`deny.toml` and `.github/`. When in doubt, it needs them.
+goldens (their Markdown included), `upstream/` (its Markdown included),
+`docs/originals-comparison.md` (a script's test reads it), the
+`Makefile`, the `Dockerfile`, `Cargo.*`, `deny.toml` and the rest of
+`.github/`. When in doubt, it needs them.
 
 ## Disk space in a cloud session
 

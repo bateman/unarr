@@ -1,9 +1,38 @@
 name: ci
 on:
+  # Not for a change to documentation alone: Markdown, docs/, LICENSE, the
+  # funding and issue forms (CLAUDE.md, "Changes that need no checks").
+  # Back in, the Markdown that tests read: upstream/, the fixtures, and
+  # docs/originals-comparison.md. A tag always runs: GitHub does not
+  # apply paths to tags.
   push:
     branches: [main]
     tags: ["v*"]
+    paths:
+      - "**"
+      - "!**.md"
+      - "!docs/**"
+      - "!LICENSE"
+      - "!.github/FUNDING.yml"
+      - "!.github/ISSUE_TEMPLATE/**"
+      - "docs/originals-comparison.md"
+      - "upstream/**"
+      - "tests/**"
+      - "crates/**"
+      - "scripts/**"
   pull_request:
+    paths:
+      - "**"
+      - "!**.md"
+      - "!docs/**"
+      - "!LICENSE"
+      - "!.github/FUNDING.yml"
+      - "!.github/ISSUE_TEMPLATE/**"
+      - "docs/originals-comparison.md"
+      - "upstream/**"
+      - "tests/**"
+      - "crates/**"
+      - "scripts/**"
 
 # A newer push to the same ref cancels the runs it supersedes.
 concurrency:
