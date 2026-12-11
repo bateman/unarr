@@ -12,6 +12,7 @@ use super::events::MusicImportEvent;
 use crate::mediafiles::transfer::{self, TransferMode};
 use crate::music::decision::history_event;
 
+use crate::music::naming::NamedTracks;
 use crate::music::store::{self, Artist, TrackFile};
 
 /// `BuildTrackFileName`: the original name when renaming is off, else the
@@ -20,6 +21,7 @@ pub fn build_track_file_name(
     conn: &Connection,
     artist: &Artist,
     file: &TrackFile,
+    tracks: crate::music::naming::NamedTracks<'_>,
     extension: &str,
 ) -> anyhow::Result<String> {
     let naming = store::naming(conn)?;
@@ -27,7 +29,7 @@ pub fn build_track_file_name(
         return Ok(format!("{}{extension}", original_title(file)));
     }
     let max = crate::music::naming::MAX_FILE_PATH_LENGTH - artist.path.len() as i64 - 1;
-    crate::music::naming::track_file_name(conn, &naming, artist, file, extension, max)
+    crate::music::naming::track_file_name(conn, &naming, artist, file, tracks, extension, max)
 }
 
 /// `GetOriginalTitle`: the scene name, else the file's own name.
@@ -114,7 +116,7 @@ pub fn previews(
             "" => String::new(),
             e => format!(".{}", e.trim_start_matches('.')),
         };
-        let name = build_track_file_name(conn, &artist, &file, &extension)?;
+        let name = build_track_file_name(conn, &artist, &file, NamedTracks::OfFile, &extension)?;
         let new_path = crate::mediafiles::join(&artist.path, &name);
         if file.path != new_path {
             out.push(RenamePreview {
@@ -216,7 +218,7 @@ fn rename(
         };
         let (a, f) = (artist.clone(), file.clone());
         let Ok(new_path) =
-            db.call_blocking(move |conn| super::approve::build_track_file_path(conn, &a, &f, &extension))
+            db.call_blocking(move |conn| super::approve::build_track_file_path(conn, &a, &f, NamedTracks::OfFile, &extension))
         else {
             continue;
         };

@@ -717,4 +717,78 @@ mod tests {
             .into_owned();
         assert_eq!(library.rows(), vec![old]);
     }
+
+    /// Issue #136: a file being imported has no id yet, so it is named
+    /// after the tracks it was matched to, not after `track_file_id = 0`
+    /// (every track of the library without a file).
+    #[test]
+    fn each_imported_file_is_named_after_its_own_track() {
+        let library = Library::new("own-tracks");
+        let names = ["one.flac", "two.flac", "three.flac"];
+        for name in names {
+            std::fs::write(library.root.join("downloads").join(name), name.as_bytes()).unwrap();
+        }
+        library
+            .env
+            .db
+            .call_blocking(|conn| {
+                conn.execute_batch(
+                    "INSERT INTO naming_config (id, rename_tracks, standard_track_format, multi_disc_track_format)
+                       VALUES (1, 1, '{Album Title}/{track:00} - {Track Title}', '{Album Title}/{track:00} - {Track Title}');
+                     INSERT INTO tracks (id, foreign_track_id, foreign_recording_id, album_release_id, artist_metadata_id,
+                                         title, track_file_id, medium_number, absolute_track_number)
+                       VALUES (2, 'o1', 'o1', 1, 1, 'Fileless A', 0, 1, 2),
+                              (3, 'o2', 'o2', 1, 1, 'Fileless B', 0, 1, 3);
+                     INSERT INTO albums (id, foreign_album_id, artist_metadata_id, title, clean_title, album_type)
+                       VALUES (2, 'n', 1, 'New', 'new', 'Album');
+                     INSERT INTO album_releases (id, foreign_release_id, album_id, title, status, media, track_count, monitored)
+                       VALUES (2, 'nr', 2, 'New', 'Official', '[{\"number\": 1, \"name\": \"\", \"format\": \"CD\"}]', 3, 1);
+                     INSERT INTO tracks (id, foreign_track_id, foreign_recording_id, album_release_id, artist_metadata_id,
+                                         title, track_file_id, medium_number, absolute_track_number)
+                       VALUES (11, 'n1', 'n1', 2, 1, 'First', 0, 1, 1),
+                              (12, 'n2', 'n2', 2, 1, 'Second', 0, 1, 2),
+                              (13, 'n3', 'n3', 2, 1, 'Third', 0, 1, 3);",
+                )?;
+                Ok(())
+            })
+            .unwrap();
+        let files: Vec<ManualImportFile> = names
+            .iter()
+            .enumerate()
+            .map(|(i, name)| ManualImportFile {
+                path: library.root.join("downloads").join(name).to_string_lossy().into_owned(),
+                artist_id: 1,
+                album_id: 2,
+                album_release_id: 2,
+                track_ids: vec![11 + i as i64],
+                quality: QualityModel {
+                    quality_id: 6,
+                    version: 1,
+                    real: 0,
+                    is_repack: false,
+                },
+                release_group: None,
+                indexer_flags: 0,
+                download_id: None,
+                disable_release_switching: false,
+            })
+            .collect();
+        let results = execute(&library.env, &library.downloads, &files, ImportMode::Move, false).0;
+        assert_eq!(results.len(), 3);
+        for r in &results {
+            assert!(r.errors.is_empty(), "{:?}", r.errors);
+        }
+        for (i, title) in ["First", "Second", "Third"].iter().enumerate() {
+            let path = format!("music/Artist/New/{:02} - {title}.flac", i + 1);
+            assert!(library.exists(&path), "{path} is in place");
+        }
+        let fileless: i64 = library
+            .env
+            .db
+            .call_blocking(|conn| {
+                Ok(conn.query_row("SELECT COUNT(*) FROM tracks WHERE track_file_id = 0", [], |r| r.get(0))?)
+            })
+            .unwrap();
+        assert_eq!(fileless, 2, "the other album's tracks keep no file");
+    }
 }

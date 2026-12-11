@@ -174,12 +174,23 @@ fn track_titles(tracks: &[NamingTrack]) -> Vec<String> {
     titles
 }
 
+/// The tracks a file is named after: those of the file already in the
+/// library (`GetTracksByFileId`, as a rename asks), or those an import
+/// matched it to (`LocalTrack.Tracks`), since a file not yet inserted has
+/// no id of its own.
+#[derive(Debug, Clone, Copy)]
+pub enum NamedTracks<'a> {
+    OfFile,
+    Ids(&'a [i64]),
+}
+
 /// `BuildTrackFileName` with renaming on.
 pub fn track_file_name(
     conn: &Connection,
     naming: &NamingConfig,
     artist: &Artist,
     file: &TrackFile,
+    tracks: NamedTracks<'_>,
     extension: &str,
     max_path: i64,
 ) -> anyhow::Result<String> {
@@ -188,12 +199,9 @@ pub fn track_file_name(
     }
     let album = store::get_album(conn, file.album_id)?;
     let mut tracks: Vec<NamingTrack> = {
-        let mut stmt = conn.prepare_cached(
-            "SELECT t.title, t.absolute_track_number, t.medium_number, t.album_release_id, m.name, m.foreign_artist_id
-               FROM tracks t LEFT JOIN artist_metadata m ON m.id = t.artist_metadata_id
-              WHERE t.track_file_id = ?1 ORDER BY t.id",
-        )?;
-        let rows = stmt.query_map([file.id], |r| {
+        const COLUMNS: &str = "SELECT t.title, t.absolute_track_number, t.medium_number, t.album_release_id, m.name, m.foreign_artist_id
+               FROM tracks t LEFT JOIN artist_metadata m ON m.id = t.artist_metadata_id";
+        let row = |r: &rusqlite::Row<'_>| {
             Ok(NamingTrack {
                 title: r.get::<_, Option<String>>(0)?.unwrap_or_default(),
                 absolute_track_number: r.get(1)?,
@@ -202,8 +210,23 @@ pub fn track_file_name(
                 artist_name: r.get(4)?,
                 artist_foreign_id: r.get(5)?,
             })
-        })?;
-        rows.collect::<Result<_, _>>()?
+        };
+        match tracks {
+            // A file without an id has no tracks yet: `track_file_id = 0`
+            // is every track without a file.
+            NamedTracks::OfFile if file.id <= 0 => Vec::new(),
+            NamedTracks::OfFile => conn
+                .prepare_cached(&format!("{COLUMNS} WHERE t.track_file_id = ?1 ORDER BY t.id"))?
+                .query_map([file.id], row)?
+                .collect::<Result<_, _>>()?,
+            NamedTracks::Ids([]) => Vec::new(),
+            NamedTracks::Ids(ids) => {
+                let marks = vec!["?"; ids.len()].join(", ");
+                conn.prepare(&format!("{COLUMNS} WHERE t.id IN ({marks}) ORDER BY t.id"))?
+                    .query_map(rusqlite::params_from_iter(ids.iter()), row)?
+                    .collect::<Result<_, _>>()?
+            }
+        }
     };
     if tracks.is_empty() {
         return Ok(format!(
@@ -617,7 +640,7 @@ fn sample_track_name(naming: &NamingConfig, today: chrono::NaiveDate, multi: boo
     let artist = store::get_artist(&conn, 1)?.ok_or_else(|| anyhow::anyhow!("the sample artist"))?;
     let file = store::track_files_where(&conn, "WHERE f.id = ?1", [1])?.remove(0);
     // `NamingFormatException` gives an empty sample.
-    Ok(track_file_name(&conn, naming, &artist, &file, "", MAX_FILE_PATH_LENGTH).unwrap_or_default())
+    Ok(track_file_name(&conn, naming, &artist, &file, NamedTracks::OfFile, "", MAX_FILE_PATH_LENGTH).unwrap_or_default())
 }
 
 #[cfg(test)]
@@ -713,6 +736,7 @@ mod tests {
                 naming,
                 &artist,
                 &file,
+                NamedTracks::OfFile,
                 extension,
                 MAX_FILE_PATH_LENGTH,
             )

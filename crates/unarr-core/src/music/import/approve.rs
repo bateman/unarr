@@ -129,9 +129,10 @@ pub fn build_track_file_path(
     conn: &Connection,
     artist: &store::Artist,
     file: &TrackFile,
+    tracks: crate::music::naming::NamedTracks<'_>,
     extension: &str,
 ) -> anyhow::Result<String> {
-    let name = super::rename::build_track_file_name(conn, artist, file, extension)?;
+    let name = super::rename::build_track_file_name(conn, artist, file, tracks, extension)?;
     Ok(crate::mediafiles::join(&artist.path, &name))
 }
 
@@ -572,7 +573,15 @@ fn upgrade_track_file(
                 rusqlite::params_from_iter(ids.iter()),
             )?;
             existing.dedup_by_key(|f| f.id);
-            let destination = build_track_file_path(conn, &artist_row, &probe, &extension)?;
+            // `MoveTrackFile(trackFile, localTrack)`: named after the local
+            // track's own tracks, the file having no id yet.
+            let destination = build_track_file_path(
+                conn,
+                &artist_row,
+                &probe,
+                crate::music::naming::NamedTracks::Ids(&ids),
+                &extension,
+            )?;
             let root_folder = best_root_folder(conn, &artist_row.path)?;
             Ok(Plan {
                 artist: artist_row,
