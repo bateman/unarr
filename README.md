@@ -236,8 +236,7 @@ teams, in equal parts, through their Open Collective pages
 [Radarr](https://opencollective.com/radarr),
 [Prowlarr](https://opencollective.com/prowlarr),
 [Lidarr](https://opencollective.com/lidarr)): Unarr is built on their
-work, and its lookups use their metadata servers. You can also donate to
-them directly.
+work. You can also donate to them directly.
 
 ## Development
 
