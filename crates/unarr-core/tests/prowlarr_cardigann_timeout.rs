@@ -132,7 +132,7 @@ const LIMIT: Duration = Duration::from_secs(8);
 async fn a_test_ends_within_the_indexers_timeout() {
     let (service, indexer) = setup().await;
     let started = Instant::now();
-    let failures = tokio::time::timeout(LIMIT, service.test(&indexer))
+    let failures = tokio::time::timeout(LIMIT, service.test(&indexer, chrono::Utc::now()))
         .await
         .expect("the test ends within the indexer's timeout");
     assert_eq!(
@@ -168,7 +168,7 @@ async fn a_search_ends_within_the_indexers_timeout() {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn a_page_with_a_select_of_thousands_of_options_is_searched_in_time() {
     let (service, indexer) = setup_with("unarr-select").await;
-    let failures = tokio::time::timeout(LIMIT, service.test(&indexer))
+    let failures = tokio::time::timeout(LIMIT, service.test(&indexer, chrono::Utc::now()))
         .await
         .expect("the test ends within the indexer's timeout");
     assert_eq!(failures, Vec::<String>::new());
