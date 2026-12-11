@@ -756,7 +756,12 @@ mod tests {
             .iter()
             .enumerate()
             .map(|(i, name)| ManualImportFile {
-                path: library.root.join("downloads").join(name).to_string_lossy().into_owned(),
+                path: library
+                    .root
+                    .join("downloads")
+                    .join(name)
+                    .to_string_lossy()
+                    .into_owned(),
                 artist_id: 1,
                 album_id: 2,
                 album_release_id: 2,
@@ -786,7 +791,11 @@ mod tests {
             .env
             .db
             .call_blocking(|conn| {
-                Ok(conn.query_row("SELECT COUNT(*) FROM tracks WHERE track_file_id = 0", [], |r| r.get(0))?)
+                Ok(
+                    conn.query_row("SELECT COUNT(*) FROM tracks WHERE track_file_id = 0", [], |r| {
+                        r.get(0)
+                    })?,
+                )
             })
             .unwrap();
         assert_eq!(fileless, 2, "the other album's tracks keep no file");

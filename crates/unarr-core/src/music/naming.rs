@@ -640,7 +640,16 @@ fn sample_track_name(naming: &NamingConfig, today: chrono::NaiveDate, multi: boo
     let artist = store::get_artist(&conn, 1)?.ok_or_else(|| anyhow::anyhow!("the sample artist"))?;
     let file = store::track_files_where(&conn, "WHERE f.id = ?1", [1])?.remove(0);
     // `NamingFormatException` gives an empty sample.
-    Ok(track_file_name(&conn, naming, &artist, &file, NamedTracks::OfFile, "", MAX_FILE_PATH_LENGTH).unwrap_or_default())
+    Ok(track_file_name(
+        &conn,
+        naming,
+        &artist,
+        &file,
+        NamedTracks::OfFile,
+        "",
+        MAX_FILE_PATH_LENGTH,
+    )
+    .unwrap_or_default())
 }
 
 #[cfg(test)]

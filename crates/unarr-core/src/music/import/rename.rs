@@ -217,9 +217,9 @@ fn rename(
             e => format!(".{}", e.trim_start_matches('.')),
         };
         let (a, f) = (artist.clone(), file.clone());
-        let Ok(new_path) =
-            db.call_blocking(move |conn| super::approve::build_track_file_path(conn, &a, &f, NamedTracks::OfFile, &extension))
-        else {
+        let Ok(new_path) = db.call_blocking(move |conn| {
+            super::approve::build_track_file_path(conn, &a, &f, NamedTracks::OfFile, &extension)
+        }) else {
             continue;
         };
         if new_path == previous {
