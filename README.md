@@ -236,7 +236,10 @@ Unarr is free. If it saves you time, you can
 [sponsor it on GitHub](https://github.com/sponsors/bateman) or
 [buy me a coffee](https://buymeacoffee.com/bateman).
 
-[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=bateman&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://buymeacoffee.com/bateman)
+<p>
+  <a href="https://github.com/sponsors/bateman"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/support/sponsor-github-dark.png"><img src="docs/support/sponsor-github-light.png" alt="Sponsor on GitHub" height="40"></picture></a>
+  <a href="https://buymeacoffee.com/bateman"><img src="docs/support/buy-me-a-coffee.png" alt="Buy me a coffee" height="40"></a>
+</p>
 
 Half of every donation goes to the Sonarr, Radarr, Prowlarr and Lidarr
 teams, in equal parts, through their Open Collective pages
