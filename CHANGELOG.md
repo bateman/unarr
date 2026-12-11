@@ -117,6 +117,11 @@ the next scheduled backup once older than the retention (28 days unless
 set). Move them to `Backups/manual`, where only a manual backup's
 clean-up reaches them; Radarr's were already there.
 
-**The image**: `ghcr.io/bateman/unarr`, a static musl build on distroless,
+**The project moved** to `github.com/unarr-hq/unarr`, and the image with
+it: it is now `ghcr.io/unarr-hq/unarr`. Change the image name in your
+compose file (`image: ghcr.io/unarr-hq/unarr:main`): the old
+`ghcr.io/bateman/unarr` no longer receives updates.
+
+**The image**: `ghcr.io/unarr-hq/unarr`, a static musl build on distroless,
 for amd64 and arm64, with jemalloc as its allocator (musl's own served a
 fifth of the requests under load: `docs/DESIGN.md`, section 21.6).

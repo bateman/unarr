@@ -12,7 +12,7 @@ members = [
 version = "0.0.1"
 edition = "2021"
 license = "GPL-3.0-or-later"
-repository = "https://github.com/bateman/unarr"
+repository = "https://github.com/unarr-hq/unarr"
 # The highest of the dependencies' own floors (rusqlite 0.41 today): check
 # it again when a dependency moves, with `cargo metadata`.
 rust-version = "1.89"

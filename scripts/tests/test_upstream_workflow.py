@@ -31,7 +31,7 @@ def load(name: str, file: str):
 
 wf = sys.modules.get("upstream_workflow") or load("upstream_workflow", "upstream-workflow.py")
 
-REPO_SLUG = "bateman/unarr"
+REPO_SLUG = "unarr-hq/unarr"
 
 
 def report(target="7.0.3.10950", jump="major", cursor="6.4.4.10600"):
@@ -205,7 +205,7 @@ class Texts(unittest.TestCase):
                "importer": {"migration": 243, "known": 242}, "vectors": {"changed": 2, "deleted": []}}
 
     def test_the_pull_request_opens_with_the_short_body_of_porting(self):
-        title, body = wf.render_pr(self.plan(), self.SUMMARY, "242", "https://github.com/bateman/unarr/actions/runs/1")
+        title, body = wf.render_pr(self.plan(), self.SUMMARY, "242", "https://github.com/unarr-hq/unarr/actions/runs/1")
         self.assertEqual(title, "Radarr 6.4.4.10600 → 7.0.3.10950")
         self.assertTrue(body.startswith("## Release\n"))
         self.assertIn("a **major** jump. Tag `v7.0.3.10950` at `af772b051ac27a0615c7f8b7f78622b6dc183be0`.", body)
@@ -364,7 +364,7 @@ class PullRequest(unittest.TestCase):
         def call(self, method, path, body=None, ok404=False):
             self.calls.append((method, path))
             if (method, path) == ("POST", "/pulls"):
-                return {"number": 51, "html_url": "https://github.com/bateman/unarr/pull/51"}
+                return {"number": 51, "html_url": "https://github.com/unarr-hq/unarr/pull/51"}
             return {}
 
     def setUp(self):

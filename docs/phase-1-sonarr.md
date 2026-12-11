@@ -113,5 +113,5 @@ after 300 requests to `/series`; every write endpoint answers 405 and
 - Rust 2021, `make check` before every push (fmt, clippy `-D warnings`, tests).
 - Crate names and identifiers are `unarr`; prose says Unarr.
 - Commits: imperative subject, body explains why. No model identifiers.
-- The binary is `unarrd`; the image is `ghcr.io/bateman/unarr`.
+- The binary is `unarrd`; the image is `ghcr.io/unarr-hq/unarr`.
 - Keep `docs/DESIGN.md` current when a decision changes.

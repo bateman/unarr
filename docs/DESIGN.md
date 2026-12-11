@@ -228,7 +228,7 @@ exception to the rule that the emulated identity stops at the API surface
 (section 12). Its exit condition is written down so it is not forgotten:
 once phase 3b's exit criteria are met and the metadata path is known to be
 correct and complete, the user agent becomes Unarr's own, honest one
-(`Unarr/<version> (+https://github.com/bateman/unarr)`), the Servarr team is
+(`Unarr/<version> (+https://github.com/unarr-hq/unarr)`), the Servarr team is
 told, and the fallback path (B, TVMaze plus XEM) is what Unarr implements if
 they refuse. The user agent is one constant in the HTTP client, read from a
 single place, so the switch is a one-line change plus a golden re-record;
@@ -863,7 +863,7 @@ been 20 MB since 20 November 2026 (section 21.11).
   unrelated commercial product at unarr.app. Accepted knowingly.
 - Binary: **`unarrd`**, to avoid clashing with the `unarr` executable shipped
   by Debian and FreeBSD.
-- Container image: **`ghcr.io/bateman/unarr`**, built by GitHub Actions for
+- Container image: **`ghcr.io/unarr-hq/unarr`**, built by GitHub Actions for
   amd64 and arm64. The top-level Docker Hub namespace `unarr` belongs to
   someone else.
 - Crate names `unarr`, `unarr-core` and friends are free on crates.io as of

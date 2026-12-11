@@ -353,7 +353,7 @@ pub async fn update(State(state): State<AppState>) -> Json<Vec<Value>> {
         "branch": state.settings().host.branch,
         "releaseDate": compat::emulated_build_time(personality),
         "fileName": format!("unarrd {}", compat::UNARR_VERSION),
-        "url": "https://github.com/bateman/unarr/releases",
+        "url": "https://github.com/unarr-hq/unarr/releases",
         "installed": true,
         "installedOn": time::format_utc(state.runtime().start_time),
         "installable": false,

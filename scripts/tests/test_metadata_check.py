@@ -320,7 +320,7 @@ class Report(unittest.TestCase):
 
 class FakeGitHub(mc.GitHub):
     def __init__(self, issues):
-        super().__init__("bateman/unarr", "token")
+        super().__init__("unarr-hq/unarr", "token")
         self.issues, self.calls = issues, []
 
     def call(self, method, path, body=None):
