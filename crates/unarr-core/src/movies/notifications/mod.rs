@@ -1000,14 +1000,9 @@ impl MovieNotifier {
                 ),
             )]),
         };
-        if def.id > 0 && def.kind().is_some() {
-            match &outcome {
-                TestOutcome::Failures(f) if f.is_empty() => self.base.record_success(def.id).await,
-                TestOutcome::Failures(_) => self.base.record_failure(def.id, now).await,
-                // An exception escapes the factory before it records.
-                TestOutcome::Error(_) => {}
-            }
-        }
+        self.base
+            .record_test(def.id, def.kind().is_some(), &outcome, now)
+            .await;
         outcome
     }
 }

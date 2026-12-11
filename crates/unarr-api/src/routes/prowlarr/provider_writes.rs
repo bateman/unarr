@@ -140,7 +140,7 @@ impl Kind {
                 let failures = state.applications().test(&app).await;
                 state
                     .applications()
-                    .record_test(p.id, !validation::has_errors(&failures), now)
+                    .record_test(p.id, failures.is_empty(), now)
                     .await;
                 Ok(failures)
             }

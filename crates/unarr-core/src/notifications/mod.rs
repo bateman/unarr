@@ -1089,10 +1089,32 @@ impl Notifier {
         }
     }
 
-    /// `_providerFactory.Test(definition)`: the connection test; the status
-    /// of a stored connection is not touched by a test, as the originals'
-    /// notification factory does not record one.
+    /// `NotificationFactory.Test(definition)`: the connection test. A
+    /// stored connection (id > 0) remembers how it went: any failure is a
+    /// failure, a pass clears the back-off.
     pub async fn test(&self, def: &NotificationDefinition, now: DateTime<Utc>) -> TestOutcome {
+        let outcome = self.test_connection(def, now).await;
+        self.record_test(def.id, def.kind().is_some(), &outcome, now)
+            .await;
+        outcome
+    }
+
+    /// What `NotificationFactory.Test` records, for every personality: a
+    /// stored connection Unarr drives (`known`) records a pass as a
+    /// success and any failure as a failure. An exception escapes the
+    /// factory before it records.
+    pub(crate) async fn record_test(&self, id: i64, known: bool, outcome: &TestOutcome, now: DateTime<Utc>) {
+        if id <= 0 || !known {
+            return;
+        }
+        match outcome {
+            TestOutcome::Failures(f) if f.is_empty() => self.record_success(id).await,
+            TestOutcome::Failures(_) => self.record_failure(id, now).await,
+            TestOutcome::Error(_) => {}
+        }
+    }
+
+    async fn test_connection(&self, def: &NotificationDefinition, now: DateTime<Utc>) -> TestOutcome {
         match def.kind() {
             Some(Kind::Discord) => discord::test(&self.http, def, &self.identity(), now).await,
             Some(Kind::Webhook) => {

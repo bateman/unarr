@@ -27,7 +27,7 @@ async fn a_page_of_thousands_of_rows_is_searched_in_time() {
     let (service, indexer) = xbtit::setup(ROWS, 100).await;
 
     let started = Instant::now();
-    let failures = tokio::time::timeout(LIMIT, service.test(&indexer))
+    let failures = tokio::time::timeout(LIMIT, service.test(&indexer, chrono::Utc::now()))
         .await
         .expect("the test ends in time");
     assert_eq!(failures, Vec::<String>::new());

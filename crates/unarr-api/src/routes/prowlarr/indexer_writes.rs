@@ -308,7 +308,7 @@ async fn test_provider(state: &AppState, p: &Provider) -> ApiResult<Vec<Validati
     let indexer = nab_of(p)?;
     Ok(state
         .prowlarr()
-        .test(&indexer)
+        .test(&indexer, state.now())
         .await
         .into_iter()
         .map(|m| ValidationFailure::error("", &m))
@@ -642,7 +642,7 @@ pub async fn test_all(State(state): State<AppState>) -> ApiResult<Response> {
         .filter(|p| p.attributes["enable"].as_bool().unwrap_or(false))
     {
         let failures = match NabIndexer::from_provider(p) {
-            Some(indexer) => state.prowlarr().test(&indexer).await,
+            Some(indexer) => state.prowlarr().test(&indexer, state.now()).await,
             None => continue,
         };
         ok &= failures.is_empty();

@@ -188,12 +188,26 @@ fn validate_settings(p: &Provider) -> Vec<ValidationFailure> {
     }
 }
 
-/// `_providerFactory.Test(definition)`: the connection test.
+/// `IndexerFactory.Test(definition)`: the connection test. A stored
+/// indexer (id > 0) remembers how it went: any failure, a warning
+/// included, is a failure (`ValidationResult.IsValid`), and a pass clears
+/// the back-off.
 async fn test_provider(state: &AppState, p: &Provider) -> Vec<ValidationFailure> {
     match kind_of(p) {
         Some(kind) => {
             let settings = NewznabSettings::from_value(&p.settings);
-            state.indexers().test(kind, &settings).await
+            let failures = state.indexers().test(kind, &settings).await;
+            if p.id > 0 {
+                let service = state.indexer_service();
+                if failures.is_empty() {
+                    service.record_success(p.id, None).await;
+                } else {
+                    service
+                        .record_failure(p.id, chrono::Duration::zero(), state.now())
+                        .await;
+                }
+            }
+            failures
         }
         None => vec![ValidationFailure::error(
             "",
