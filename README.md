@@ -209,7 +209,7 @@ Unarr's own in `packageVersion`; [CHANGELOG.md](CHANGELOG.md) says which
 originals each release answers as. New original releases are followed one
 by one ([#9](https://github.com/unarr-hq/unarr/issues/9)).
 
-## Support
+## Contribute
 
 Report bugs and questions in [GitHub issues](https://github.com/unarr-hq/unarr/issues).
 
@@ -224,6 +224,20 @@ For a difference from the original, attach:
 
 Remove API keys, passwords, host names and paths first. Do not attach a
 database or `config.xml`: they hold credentials.
+
+## Support
+
+Unarr is free. If it saves you time, you can
+[buy me a coffee](https://buymeacoffee.com/bateman).
+
+Half of every donation goes to the Sonarr, Radarr, Prowlarr and Lidarr
+teams, in equal parts, through their Open Collective pages
+([Sonarr](https://opencollective.com/sonarr),
+[Radarr](https://opencollective.com/radarr),
+[Prowlarr](https://opencollective.com/prowlarr),
+[Lidarr](https://opencollective.com/lidarr)): Unarr is built on their
+work, and its lookups use their metadata servers. You can also donate to
+them directly.
 
 ## Development
 
