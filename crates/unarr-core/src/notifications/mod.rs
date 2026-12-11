@@ -1094,15 +1094,24 @@ impl Notifier {
     /// failure, a pass clears the back-off.
     pub async fn test(&self, def: &NotificationDefinition, now: DateTime<Utc>) -> TestOutcome {
         let outcome = self.test_connection(def, now).await;
-        if def.id > 0 && def.kind().is_some() {
-            match &outcome {
-                TestOutcome::Failures(f) if f.is_empty() => self.record_success(def.id).await,
-                TestOutcome::Failures(_) => self.record_failure(def.id, now).await,
-                // An exception escapes the factory before it records.
-                TestOutcome::Error(_) => {}
-            }
-        }
+        self.record_test(def.id, def.kind().is_some(), &outcome, now)
+            .await;
         outcome
+    }
+
+    /// What `NotificationFactory.Test` records, for every personality: a
+    /// stored connection Unarr drives (`known`) records a pass as a
+    /// success and any failure as a failure. An exception escapes the
+    /// factory before it records.
+    pub(crate) async fn record_test(&self, id: i64, known: bool, outcome: &TestOutcome, now: DateTime<Utc>) {
+        if id <= 0 || !known {
+            return;
+        }
+        match outcome {
+            TestOutcome::Failures(f) if f.is_empty() => self.record_success(id).await,
+            TestOutcome::Failures(_) => self.record_failure(id, now).await,
+            TestOutcome::Error(_) => {}
+        }
     }
 
     async fn test_connection(&self, def: &NotificationDefinition, now: DateTime<Utc>) -> TestOutcome {
