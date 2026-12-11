@@ -241,13 +241,9 @@ Unarr is free. If it saves you time, you can
   <a href="https://buymeacoffee.com/bateman"><img src="docs/support/buy-me-a-coffee.png" alt="Buy me a coffee" height="40"></a>
 </p>
 
-Half of every donation goes to the Sonarr, Radarr, Prowlarr and Lidarr
-teams, in equal parts, through their Open Collective pages
-([Sonarr](https://opencollective.com/sonarr),
-[Radarr](https://opencollective.com/radarr),
-[Prowlarr](https://opencollective.com/prowlarr),
-[Lidarr](https://opencollective.com/lidarr)): Unarr is built on their
-work. You can also donate to them directly.
+Because Unarr is built on their work, half of every donation goes to the [Sonarr](https://opencollective.com/sonarr),
+[Radarr](https://opencollective.com/radarr), [Prowlarr](https://opencollective.com/prowlarr), and [Lidarr](https://opencollective.com/lidarr)
+teams, in equal parts, through their Open Collective pages. You can also donate to them directly.
 
 ## Development
 
