@@ -233,6 +233,7 @@ database or `config.xml`: they hold credentials.
 ## Support
 
 Unarr is free. If it saves you time, you can
+[sponsor it on GitHub](https://github.com/sponsors/bateman) or
 [buy me a coffee](https://buymeacoffee.com/bateman).
 
 Half of every donation goes to the Sonarr, Radarr, Prowlarr and Lidarr
