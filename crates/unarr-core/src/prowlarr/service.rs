@@ -1481,9 +1481,24 @@ impl Service {
 
     // --- the test
 
+    /// `IndexerFactory.Test`: the connection test. A stored indexer
+    /// (id > 0) remembers how it went: any failure is a failure, recorded
+    /// with no minimum back-off, and a pass clears the back-off.
+    pub async fn test(&self, indexer: &NabIndexer, now: DateTime<Utc>) -> Vec<String> {
+        let failures = self.test_connection(indexer).await;
+        if indexer.id > 0 {
+            if failures.is_empty() {
+                self.record_success(indexer.id).await;
+            } else {
+                self.record_failure(indexer.id, Duration::zero(), now).await;
+            }
+        }
+        failures
+    }
+
     /// `HttpIndexerBase.TestConnection` and `Newznab.TestCapabilities`:
     /// the failures, worded as the original words them.
-    pub async fn test(&self, indexer: &NabIndexer) -> Vec<String> {
+    async fn test_connection(&self, indexer: &NabIndexer) -> Vec<String> {
         if indexer.engine == IndexerEngine::Native {
             return self.test_native(indexer).await;
         }

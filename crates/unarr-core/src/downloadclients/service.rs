@@ -320,7 +320,8 @@ impl DownloadClientService {
     }
 
     /// `DownloadClientFactory.Test`: the connection test, recorded as a
-    /// success or failure on a stored client.
+    /// success or failure on a stored client. Any failure, a warning
+    /// included, is a failure (`ValidationResult.IsValid`).
     pub async fn test(
         &self,
         definition: &DownloadClientDefinition,
@@ -330,7 +331,7 @@ impl DownloadClientService {
         let client = Client::new(definition, &context);
         let failures = client.test().await;
         if definition.id > 0 {
-            if crate::validation::has_errors(&failures) {
+            if !failures.is_empty() {
                 self.record_failure(definition.id, now).await;
             } else {
                 self.record_success(definition.id).await;
