@@ -250,10 +250,7 @@ teams, in equal parts, through their Open Collective pages. You can also donate 
 Unarr is written in Rust. `make ui` fetches the official web UIs and
 Prowlarr's indexer definitions at the pinned versions; `make check` runs
 formatting, clippy and the tests, as CI does. See
-[docs/development.md](docs/development.md) for the other targets,
-[docs/DESIGN.md](docs/DESIGN.md) for the design and every decision,
-[docs/releasing.md](docs/releasing.md) for releases and
-[ROADMAP.md](ROADMAP.md) for where it stands.
+[docs/development.md](docs/development.md) for the other targets.
 
 ## License
 
