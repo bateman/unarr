@@ -12,7 +12,7 @@ Each option has an environment variable; the option wins.
 |---|---|---|---|
 | `--personalities` | `UNARR_PERSONALITIES` | `sonarr` | The personalities to run, comma separated: `sonarr`, `radarr`, `prowlarr`, `lidarr`. |
 | `--data` | `UNARR_CONFIG` | `/config` | Unarr's own files, one folder per personality (`sonarr/`, `radarr/`, `prowlarr/`, `lidarr/`). |
-| `--import-from` | `UNARR_IMPORT_FROM` | | The originals' folders to import at first start, repeated or comma separated: each personality takes the one holding its database. Their data is never changed, and they can be mounted read-only. Without it, each personality looks in `<data>/<personality>`, then in `<data>`. |
+| `--import-from` | `UNARR_IMPORT_FROM` | | The originals' folders to import at first start, repeated or comma separated: each personality takes the one holding its database. Needed at the first start only. Their data is never changed, and they can be mounted read-only. Without it, each personality looks in `<data>/<personality>`, then in `<data>`. |
 | `--bind` | `UNARR_BIND` | `BindAddress` of `config.xml` | The address every personality listens on. `*` means every IPv4 address (`0.0.0.0`). The port is always the one of `config.xml`. |
 | `--ffprobe` | `UNARR_FFPROBE` | `ffprobe` on the `PATH` | The `ffprobe` binary for media info. The image has none: mount a static build, at `/usr/local/bin/ffprobe` it is on the `PATH`. |
 | `--fpcalc` | `UNARR_FPCALC` | `fpcalc` on the `PATH` | The chromaprint `fpcalc` binary for Lidarr's audio fingerprints. The image has none: mount a static build, at `/usr/local/bin/fpcalc` it is on the `PATH` (the [README](../README.md) says where to get one). Without it, Lidarr's health page says so and imports go on without fingerprints. |

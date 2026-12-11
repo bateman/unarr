@@ -137,6 +137,11 @@ database read-only and changes none of its data.
    Each personality takes the folder that holds its database. A folder
    without one stops the start with a message, rather than starting blank.
 4. Open the web UIs and log in as before.
+5. Once the first start has imported them, the `/import/...` mounts and
+   `UNARR_IMPORT_FROM` can be removed from the compose file: Unarr keeps
+   its own copy in `./unarr` and reads only that. Left in place, they do
+   no harm. Keep the originals' folders on the host: they are the way
+   back.
 
 What keeps working unchanged: every client holding an original's API key
 and address. Prowlarr, Bazarr and Recyclarr were run against Unarr's
