@@ -233,11 +233,13 @@ database or `config.xml`: they hold credentials.
 ## Support
 
 Unarr is free. If it saves you time, you can
-[sponsor it on GitHub](https://github.com/sponsors/bateman) or
+[sponsor it on GitHub](https://github.com/sponsors/bateman),
+[join on Patreon](https://patreon.com/Unarr) or
 [buy me a coffee](https://buymeacoffee.com/bateman).
 
 <p>
   <a href="https://github.com/sponsors/bateman"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/support/sponsor-github-dark.png"><img src="docs/support/sponsor-github-light.png" alt="Sponsor on GitHub" height="40"></picture></a>
+  <a href="https://patreon.com/Unarr"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/support/patreon-dark.png"><img src="docs/support/patreon-light.png" alt="Join on Patreon" height="40"></picture></a>
   <a href="https://buymeacoffee.com/bateman"><img src="docs/support/buy-me-a-coffee.png" alt="Buy me a coffee" height="40"></a>
 </p>
 
