@@ -4,9 +4,10 @@
 
 use chrono::{DateTime, TimeZone, Utc};
 use unarr_core::indexers::rss::ReleaseInfo;
-use unarr_core::model::Protocol;
+use unarr_core::model::{Protocol, QualityModel};
 use unarr_core::music::decision::{
-    self, library_albums, BatchLookup, MusicCatalog, MusicDecision, MusicSearch, StoreMusicLookup,
+    self, library_albums, BatchLookup, MusicCatalog, MusicDecision, MusicSearch, QueuedAlbum,
+    StoreMusicLookup,
 };
 use unarr_core::music::parser::clean_artist_name;
 use unarr_core::music::store;
@@ -66,9 +67,32 @@ fn album_year(album: usize) -> i64 {
     1970 + (album as i64 % 55)
 }
 
+/// An artist's metadata id: apart from its own id, so that a lookup keyed
+/// by the one where the other is meant finds nothing.
+fn metadata_id(artist_id: i64) -> i64 {
+    artist_id + 1000
+}
+
+/// The id of album `b` of artist `a` (by index), as `build_library` numbers
+/// them.
+fn album_id_of(a: usize, b: usize) -> i64 {
+    if a == 0 {
+        b as i64 + 1
+    } else {
+        (LONG_DISCOGRAPHY + (a - 1) * ALBUMS_PER_ARTIST + b) as i64 + 1
+    }
+}
+
+const FLAC: &str = r#"{"quality": 6, "revision": {"version": 1, "real": 0, "isRepack": false}}"#;
+const MP3_320: &str = r#"{"quality": 4, "revision": {"version": 1, "real": 0, "isRepack": false}}"#;
+
 /// The library: artists with aliases, albums with releases and tracks,
-/// files for half of the long discography's albums, history and a
-/// blocklist row. Returns the id of an album of the searched artist.
+/// files for half of the long discography's albums; and, aimed at some of
+/// the releases `listed()` makes, blocklist rows (by torrent hash, by
+/// usenet title and date), history (recent grabs, a grab imported at
+/// another quality), pending releases and a delay on usenet, so that each
+/// of the specifications reading them rejects some. Returns the id of an
+/// album of the searched artist.
 pub fn build_library(db: &Db) -> i64 {
     db.call_blocking(|conn| {
         unarr_core::music::defaults::ensure(conn)?;
@@ -83,16 +107,22 @@ pub fn build_library(db: &Db) -> i64 {
             let aliases: Vec<String> = (0..4).map(|k| format!("{name} alias {k}")).collect();
             tx.execute(
                 "INSERT INTO artist_metadata (id, foreign_artist_id, name, aliases) VALUES (?1, ?2, ?3, ?4)",
-                rusqlite::params![id, format!("artist-{id}"), name, serde_json::to_string(&aliases)?],
+                rusqlite::params![
+                    metadata_id(id),
+                    format!("artist-{id}"),
+                    name,
+                    serde_json::to_string(&aliases)?
+                ],
             )?;
             tx.execute(
                 "INSERT INTO artists (id, artist_metadata_id, clean_name, path, quality_profile_id,
-                    metadata_profile_id, added) VALUES (?1, ?1, ?2, ?3, ?4, 1, '2020-01-01T00:00:00Z')",
+                    metadata_profile_id, added) VALUES (?1, ?5, ?2, ?3, ?4, 1, '2020-01-01T00:00:00Z')",
                 rusqlite::params![
                     id,
                     clean_artist_name(&name).to_lowercase(),
                     format!("/music/{id}"),
-                    3 - (a as i64 % 3)
+                    3 - (a as i64 % 3),
+                    metadata_id(id)
                 ],
             )?;
             let albums = if a == 0 { LONG_DISCOGRAPHY } else { ALBUMS_PER_ARTIST };
@@ -107,7 +137,7 @@ pub fn build_library(db: &Db) -> i64 {
                     rusqlite::params![
                         album_id,
                         format!("album-{album_id}"),
-                        id,
+                        metadata_id(id),
                         title,
                         clean_artist_name(&title),
                         format!("{year}-06-15T00:00:00Z")
@@ -162,7 +192,7 @@ pub fn build_library(db: &Db) -> i64 {
                                 track_id,
                                 format!("track-{track_id}"),
                                 release_id,
-                                id,
+                                metadata_id(id),
                                 format!("Track {t}"),
                                 file,
                                 t as i64 + 1
@@ -179,18 +209,14 @@ pub fn build_library(db: &Db) -> i64 {
                             album_id,
                             format!("{} - {} ({}) [MP3 320]", artist_name(a), album_title(a, b), album_year(b)),
                             "2026-12-11T20:00:00Z",
-                            r#"{"quality": 4, "revision": {"version": 1, "real": 0, "isRepack": false}}"#,
+                            MP3_320,
                             format!("dl-{album_id}")
                         ],
                     )?;
                 }
             }
         }
-        tx.execute(
-            "INSERT INTO blocklist (artist_id, album_ids, source_title, quality, date, protocol, indexer)
-             VALUES (1, '[3]', ?1, '{}', '2026-12-01T00:00:00Z', 'TorrentDownloadProtocol', 'Mock Indexer 1')",
-            [format!("{} - {} ({}) [FLAC]", SEARCHED_ARTIST, album_title(0, 2), album_year(2))],
-        )?;
+        aim_at_releases(&tx)?;
         tx.commit()?;
         Ok(())
     })
@@ -199,11 +225,129 @@ pub fn build_library(db: &Db) -> i64 {
     5
 }
 
+fn date(d: DateTime<Utc>) -> String {
+    d.format("%Y-%m-%dT%H:%M:%SZ").to_string()
+}
+
+/// The rows aimed at `listed()`'s releases, each by the artist and the
+/// album it was made for.
+fn aim_at_releases(tx: &rusqlite::Transaction) -> anyhow::Result<()> {
+    let mut pending = 0i64;
+    for (n, (r, aim)) in listed().into_iter().enumerate() {
+        let Some((artist, album)) = aim else { continue };
+        if r.protocol == Protocol::Torrent && r.info_hash.is_some() && n % 2 == 0 {
+            tx.execute(
+                "INSERT INTO blocklist (artist_id, album_ids, source_title, quality, date, protocol,
+                    indexer, torrent_info_hash)
+                 VALUES (?1, ?2, 'Something else entirely', ?3, '2026-12-01T00:00:00Z',
+                    'TorrentDownloadProtocol', 'Another Indexer', ?4)",
+                rusqlite::params![
+                    artist,
+                    format!("[{album}]"),
+                    FLAC,
+                    r.info_hash.as_deref().map(str::to_lowercase)
+                ],
+            )?;
+        }
+        if r.protocol == Protocol::Usenet && n % 4 == 0 {
+            tx.execute(
+                "INSERT INTO blocklist (artist_id, album_ids, source_title, quality, date, published_date,
+                    protocol, indexer)
+                 VALUES (?1, ?2, ?3, ?4, '2026-12-01T00:00:00Z', ?5, 'UsenetDownloadProtocol', ?6)",
+                rusqlite::params![
+                    artist,
+                    format!("[{album}]"),
+                    format!("{} (repost)", r.title),
+                    FLAC,
+                    date(r.publish_date),
+                    r.indexer
+                ],
+            )?;
+        }
+        // A recent grab at FLAC: the history check (RSS) rejects what is
+        // not better.
+        if n % 3 == 1 {
+            tx.execute(
+                "INSERT INTO history (artist_id, album_id, source_title, date, quality, event_type, download_id)
+                 VALUES (?1, ?2, ?3, ?4, ?5, 1, ?6)",
+                rusqlite::params![
+                    artist,
+                    album,
+                    format!("{} [grabbed]", r.title),
+                    date(now() - chrono::Duration::hours(2)),
+                    FLAC,
+                    format!("recent-{n}")
+                ],
+            )?;
+        }
+        // Grabbed by this very title and imported at another quality:
+        // already imported (an album with files).
+        if n % 5 == 2 {
+            for (event, quality, hours) in [(1, MP3_320, 72), (8, FLAC, 70)] {
+                tx.execute(
+                    "INSERT INTO history (artist_id, album_id, source_title, date, quality, event_type, download_id)
+                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+                    rusqlite::params![
+                        artist,
+                        album,
+                        r.title,
+                        date(now() - chrono::Duration::hours(hours)),
+                        quality,
+                        event,
+                        format!("imported-{n}")
+                    ],
+                )?;
+            }
+        }
+        // Pending for long enough that the delay lets a new release of the
+        // album through; not the searched artist's, whose releases the
+        // delay then holds.
+        if artist != 1 && n % 6 == 3 {
+            pending += 1;
+            let held = ReleaseInfo {
+                guid: format!("pending-{n}"),
+                title: format!("{} [held]", r.title),
+                publish_date: now() - chrono::Duration::days(60),
+                ..r.clone()
+            };
+            tx.execute(
+                "INSERT INTO pending_releases (id, artist_id, title, added, release, parsed_album_info, reason)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, 0)",
+                rusqlite::params![
+                    pending,
+                    artist,
+                    held.title,
+                    date(now() - chrono::Duration::days(59)),
+                    serde_json::to_string(&held)?,
+                    serde_json::json!({ "albumIds": [album] }).to_string()
+                ],
+            )?;
+        }
+    }
+    // Thirty days on usenet, the highest quality held too: the RSS sync
+    // holds what is newer, unless an older release of the album is pending.
+    tx.execute(
+        "UPDATE delay_profiles SET items = ?1, bypass_if_highest_quality = 0",
+        [serde_json::json!([
+            {"name": "Usenet", "protocol": "UsenetDownloadProtocol", "allowed": true, "delay": 43200},
+            {"name": "Torrent", "protocol": "TorrentDownloadProtocol", "allowed": true, "delay": 0}
+        ])
+        .to_string()],
+    )?;
+    Ok(())
+}
+
 /// What a few mock indexers answer to the search of an album of the long
 /// discography: its releases and those of the artist's other albums, of
 /// other artists of the library (by name, by alias, misspelt), of artists
 /// not in it, discographies, and titles that do not parse.
 pub fn releases() -> Vec<ReleaseInfo> {
+    listed().into_iter().map(|(r, _)| r).collect()
+}
+
+/// `releases()`, each with the artist and the album it was made for (ids),
+/// when it was made for one of the library.
+fn listed() -> Vec<(ReleaseInfo, Option<(i64, i64)>)> {
     let mut rng = Lcg(2026);
     let mut out = Vec::new();
     let formats = [
@@ -214,11 +358,11 @@ pub fn releases() -> Vec<ReleaseInfo> {
         "WEB FLAC",
         "[AAC 256]",
     ];
-    let mut push = |title: String, rng: &mut Lcg| {
+    let mut push = |title: String, aim: Option<(usize, usize)>, rng: &mut Lcg| {
         let n = out.len();
         let indexer = (n % 16) as i64 + 1;
         let torrent = n % 3 != 0;
-        out.push(ReleaseInfo {
+        let release = ReleaseInfo {
             guid: format!("guid-{n}"),
             title,
             size: (50 + rng.below(900) as i64) * 1024 * 1024,
@@ -231,11 +375,16 @@ pub fn releases() -> Vec<ReleaseInfo> {
             } else {
                 Protocol::Usenet
             },
-            publish_date: now() - chrono::Duration::hours(rng.below(24 * 400) as i64),
+            // Usenet's within sixty days: half of them within the delay.
+            publish_date: now()
+                - chrono::Duration::hours(rng.below(24 * if torrent { 400 } else { 60 }) as i64),
             seeders: torrent.then(|| rng.below(200) as i64),
             peers: torrent.then(|| rng.below(300) as i64),
+            info_hash: (torrent && n % 5 == 0).then(|| format!("{n:040X}")),
             ..ReleaseInfo::default()
-        });
+        };
+        let aim = aim.map(|(a, b)| (a as i64 + 1, album_id_of(a, b)));
+        out.push((release, aim));
     };
     // The searched artist's albums: the searched one many times, and others.
     for k in 0..180 {
@@ -252,6 +401,7 @@ pub fn releases() -> Vec<ReleaseInfo> {
                 album_title(0, album),
                 album_year(album)
             ),
+            Some((0, album)),
             &mut rng,
         );
     }
@@ -265,6 +415,7 @@ pub fn releases() -> Vec<ReleaseInfo> {
         };
         push(
             format!("{name} - {} {} [FLAC]", album_title(0, album), album_year(album)),
+            Some((0, album)),
             &mut rng,
         );
     }
@@ -272,6 +423,7 @@ pub fn releases() -> Vec<ReleaseInfo> {
     for k in 0..10 {
         push(
             format!("{SEARCHED_ARTIST} - Discography {}-{} [FLAC]", 1970 + k, 2000 + k),
+            Some((0, k)),
             &mut rng,
         );
     }
@@ -286,6 +438,7 @@ pub fn releases() -> Vec<ReleaseInfo> {
         };
         push(
             format!("{name} - {} ({}) [MP3 320]", album_title(a, b), album_year(b)),
+            Some((a, b)),
             &mut rng,
         );
     }
@@ -297,12 +450,13 @@ pub fn releases() -> Vec<ReleaseInfo> {
                 album_title(k, k),
                 1990 + k
             ),
+            None,
             &mut rng,
         );
     }
     // Titles that do not parse.
     for word in &WORDS[..10] {
-        push(word.to_string(), &mut rng);
+        push(word.to_string(), None, &mut rng);
     }
     out
 }
@@ -347,6 +501,32 @@ fn summaries(decisions: &[MusicDecision]) -> Vec<String> {
     decisions.iter().map(summary).collect()
 }
 
+/// The download queue: the searched album and another, at FLAC.
+fn queue() -> Vec<QueuedAlbum> {
+    let flac = QualityModel {
+        quality_id: 6,
+        version: 1,
+        real: 0,
+        is_repack: false,
+    };
+    vec![
+        QueuedAlbum {
+            artist_id: 1,
+            album_ids: vec![5],
+            quality: flac,
+            size: 300 * 1024 * 1024,
+            failed_pending: false,
+        },
+        QueuedAlbum {
+            artist_id: 2,
+            album_ids: vec![album_id_of(1, 0), album_id_of(1, 1)],
+            quality: flac,
+            size: 300 * 1024 * 1024,
+            failed_pending: false,
+        },
+    ]
+}
+
 /// The decisions as the database thread made them before #140: the
 /// lookup that reads as the specifications ask.
 fn decide_on_the_thread(
@@ -355,7 +535,7 @@ fn decide_on_the_thread(
     search: Option<MusicSearch>,
 ) -> Vec<MusicDecision> {
     db.call_blocking(move |conn| {
-        let catalog = MusicCatalog::load(conn, now())?;
+        let catalog = MusicCatalog::load(conn, now())?.with_queue(queue());
         let lookup = StoreMusicLookup::new(conn);
         Ok(decision::decide(
             &catalog,
@@ -372,22 +552,25 @@ fn decide_on_the_thread(
 /// lookup reads, outside the database thread.
 fn decide_in_a_batch(db: &Db, releases: &[ReleaseInfo], search: Option<&MusicSearch>) -> Vec<MusicDecision> {
     let (catalog, lookup) = BatchLookup::load(db, now(), search).unwrap();
-    decision::decide(&catalog, &lookup, releases, search, false)
+    decision::decide(&catalog.with_queue(queue()), &lookup, releases, search, false)
 }
 
-/// The golden: the decisions on this library as the engine made them
-/// before #140, one line each (`summary`).
-const GOLDEN: &str = include_str!("../../../tests/fixtures/lidarr/search-scale/decisions.txt");
+/// The goldens: the decisions on this library of the interactive search
+/// and of an RSS sync, one line each (`summary`), as the engine made them
+/// at `9453259`, before #140, on the database thread.
+const SEARCH_GOLDEN: &str = include_str!("../../../tests/fixtures/lidarr/search-scale/search.txt");
+const RSS_GOLDEN: &str = include_str!("../../../tests/fixtures/lidarr/search-scale/rss.txt");
 
 /// The interactive search and the RSS sync decide as before #140, by
-/// either lookup.
+/// either lookup; and the goldens hold what each of the specifications
+/// that read the library rejects, so that a lookup reading the wrong rows
+/// would change them.
 #[test]
 fn the_decisions_are_those_made_before() {
     let db = Db::open_in_memory_for(Personality::Lidarr).unwrap();
     let album = build_library(&db);
     let search = album_search(&db, album);
     let releases = releases();
-    let golden: Vec<&str> = GOLDEN.lines().collect();
 
     let started = std::time::Instant::now();
     let before = decide_on_the_thread(&db, releases.clone(), Some(search.clone()));
@@ -399,18 +582,54 @@ fn the_decisions_are_those_made_before() {
         "{} releases: {on_the_thread:?} on the database thread, {in_a_batch:?} in a batch",
         releases.len()
     );
-    assert_eq!(summaries(&before), golden);
-    assert_eq!(summaries(&batch), golden);
+    let search_golden: Vec<&str> = SEARCH_GOLDEN.lines().collect();
+    assert_eq!(summaries(&batch), search_golden);
+    assert_eq!(summaries(&before), search_golden);
     // Whole, not only as the golden sums them up.
     assert_eq!(before, batch);
 
-    // RSS: no search, every artist mapped by name.
+    // RSS: no search, every artist mapped by name, the history and the
+    // delay weighed.
     let rss_before = decide_on_the_thread(&db, releases.clone(), None);
     let rss_batch = decide_in_a_batch(&db, &releases, None);
+    let rss_golden: Vec<&str> = RSS_GOLDEN.lines().collect();
+    assert_eq!(summaries(&rss_batch), rss_golden);
+    assert_eq!(summaries(&rss_before), rss_golden);
     assert_eq!(rss_before, rss_batch);
-    assert!(rss_batch
-        .iter()
-        .any(|d| d.remote.artist.as_ref().is_some_and(|a| a.id != 1)));
+
+    for (golden, wanted) in [
+        (SEARCH_GOLDEN, "Release is blocklisted"),
+        (
+            SEARCH_GOLDEN,
+            "Has same release name as a grabbed and imported release",
+        ),
+        (SEARCH_GOLDEN, "Release in queue"),
+        (SEARCH_GOLDEN, "Existing files on disk"),
+        (RSS_GOLDEN, "Release is blocklisted"),
+        (RSS_GOLDEN, "Recent grab event in history"),
+        (RSS_GOLDEN, "Waiting for better quality release"),
+        (RSS_GOLDEN, "Release in queue"),
+    ] {
+        assert!(golden.contains(wanted), "no decision says {wanted:?}");
+    }
+    // The pending releases weigh too: without them, some usenet release
+    // the delay let through, by an older release of its album pending, is
+    // held.
+    db.call_blocking(|conn| Ok(conn.execute("DELETE FROM pending_releases", [])?))
+        .unwrap();
+    let without_pending = decide_in_a_batch(&db, &releases, None);
+    let held = |d: &MusicDecision| {
+        d.rejections
+            .iter()
+            .any(|r| r.message == "Waiting for better quality release")
+    };
+    assert!(
+        rss_batch
+            .iter()
+            .zip(&without_pending)
+            .any(|(with, without)| !held(with) && held(without)),
+        "no release passes the delay by a pending release"
+    );
 }
 
 /// What a batch asks of the database does not grow with its releases: the

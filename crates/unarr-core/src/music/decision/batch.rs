@@ -108,18 +108,22 @@ impl BatchLookup {
         self.artist_facts.borrow_mut().insert(artist.id, load.facts);
     }
 
-    /// What is read of an album the artist's albums did not bring (one
-    /// of a search's albums, credited to another artist).
-    fn album(&self, album_id: i64) -> anyhow::Result<AlbumFacts> {
+    /// `read` of what is known of an album: from the artist's albums, or
+    /// read now for one they did not bring (one of a search's albums,
+    /// credited to another artist). Only what `read` takes is copied: the
+    /// specifications ask for an album's files or history several times
+    /// per release.
+    fn album<T>(&self, album_id: i64, read: impl FnOnce(&AlbumFacts) -> T) -> anyhow::Result<T> {
         if let Some(f) = self.album_facts.borrow().get(&album_id) {
-            return Ok(f.clone());
+            return Ok(read(f));
         }
-        let mut read = self
+        let mut loaded = self
             .db
             .call_blocking(move |conn| album_facts(conn, &[album_id]))?;
-        let facts = read.remove(&album_id).unwrap_or_default();
-        self.album_facts.borrow_mut().insert(album_id, facts.clone());
-        Ok(facts)
+        let facts = loaded.remove(&album_id).unwrap_or_default();
+        let out = read(&facts);
+        self.album_facts.borrow_mut().insert(album_id, facts);
+        Ok(out)
     }
 
     fn artist(&self, artist_id: i64) -> anyhow::Result<ArtistFacts> {
@@ -153,15 +157,15 @@ impl MusicLookup for BatchLookup {
     }
 
     fn track_files(&self, album_id: i64) -> anyhow::Result<Vec<FileFacts>> {
-        Ok(self.album(album_id)?.files)
+        self.album(album_id, |f| f.files.clone())
     }
 
     fn tracks_missing(&self, album_id: i64) -> anyhow::Result<bool> {
-        Ok(self.album(album_id)?.missing)
+        self.album(album_id, |f| f.missing)
     }
 
     fn history(&self, album_id: i64) -> anyhow::Result<Vec<HistoryFacts>> {
-        Ok(self.album(album_id)?.history)
+        self.album(album_id, |f| f.history.clone())
     }
 
     fn blocklist(&self, artist_id: i64) -> anyhow::Result<Vec<BlocklistFacts>> {
