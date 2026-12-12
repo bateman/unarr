@@ -301,8 +301,8 @@ pub fn releases() -> Vec<ReleaseInfo> {
         );
     }
     // Titles that do not parse.
-    for k in 0..10 {
-        push(format!("{}", WORDS[k]), &mut rng);
+    for word in &WORDS[..10] {
+        push(word.to_string(), &mut rng);
     }
     out
 }
