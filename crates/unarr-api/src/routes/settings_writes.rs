@@ -716,15 +716,27 @@ pub(crate) async fn host_overrides(state: &AppState) -> ApiResult<Map<String, Va
 }
 
 /// The settings `overrides` names, as `host` holds them once they are laid
-/// over it, written into the `config.xml` at `path`.
+/// over it, written into the `config.xml` at `path`. With `changed_only`,
+/// as `ConfigFileProvider.SaveConfigDictionary`, only those whose value
+/// differs from the one `host` holds: `host` is then what is in effect,
+/// the environment included, so a value the environment gives (a secret
+/// among them) is never written, and an element edited by hand since the
+/// start is left alone unless the save changes that setting.
 pub fn write_host_settings(
     path: &std::path::Path,
     host: &unarr_core::config::HostConfig,
     overrides: &Map<String, Value>,
+    changed_only: bool,
 ) -> anyhow::Result<()> {
-    let mut host = host.clone();
-    apply_host_overrides(&mut host, overrides);
-    let values = unarr_import::config_xml::elements(&host, overrides.keys().map(String::as_str));
+    use unarr_import::config_xml::elements;
+    let keys = || overrides.keys().map(String::as_str);
+    let mut after = host.clone();
+    apply_host_overrides(&mut after, overrides);
+    let mut values = elements(&after, keys());
+    if changed_only {
+        let before = elements(host, keys());
+        values.retain(|pair| !before.contains(pair));
+    }
     if unarr_import::config_xml::update_file(path, &values)? {
         tracing::info!(path = %path.display(), "saved the host settings in config.xml");
     }
@@ -735,7 +747,7 @@ pub(crate) async fn save_host_overrides(state: &AppState, overrides: Map<String,
     if let Some(path) = state.runtime().config_file.clone() {
         let host = state.settings().host.clone();
         let o = overrides.clone();
-        tokio::task::spawn_blocking(move || write_host_settings(&path, &host, &o))
+        tokio::task::spawn_blocking(move || write_host_settings(&path, &host, &o, true))
             .await
             .map_err(|e| anyhow::anyhow!("writing config.xml: {e}"))??;
         state
@@ -884,7 +896,7 @@ pub fn set_host_override_blocking(state: &AppState, key: &str, value: Value) -> 
     let overrides = match state.runtime().config_file.clone() {
         Some(path) => {
             let overrides = Map::from_iter([(key, value)]);
-            write_host_settings(&path, &state.settings().host, &overrides)?;
+            write_host_settings(&path, &state.settings().host, &overrides, true)?;
             overrides
         }
         None => state.db().call_blocking(move |conn| {

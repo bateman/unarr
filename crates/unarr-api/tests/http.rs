@@ -2495,6 +2495,36 @@ async fn a_saved_host_setting_is_written_into_unarrs_own_config_only() {
     assert_eq!(again.api_key, state.settings().host.api_key);
     assert_eq!(stored(state.clone()).await, None);
 
+    // A text XML cannot hold fails the save, as in the originals, and the
+    // file is left as it was.
+    let (status, _) = put_host(&app, |b| b["instanceName"] = serde_json::json!("A\u{1}")).await;
+    assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR);
+    assert_eq!(std::fs::read_to_string(&own).unwrap(), written);
+
+    // Only what the save changes is written, as `SaveConfigDictionary`
+    // compares with what is in effect: a value the environment gives (here
+    // the instance name, the page sends back the whole resource) stays out
+    // of the file, and a hand edit of a setting the save leaves alone is
+    // kept.
+    std::fs::write(&own, &original).unwrap();
+    let (app, _) = app_with_config_file(
+        Personality::Radarr,
+        "",
+        |host| host.instance_name = Some("Radarr From The Environment".into()),
+        Some(own.clone()),
+    );
+    std::fs::write(&own, original.replace("<Branch>", "<Branch>edited-")).unwrap();
+    let (status, answer) = put_host(&app, |b| b["logLevel"] = serde_json::json!("trace")).await;
+    assert_eq!(status, StatusCode::ACCEPTED, "{answer}");
+    assert_eq!(answer["instanceName"], "Radarr From The Environment");
+    let written = std::fs::read_to_string(&own).unwrap();
+    assert!(written.contains("<LogLevel>trace</LogLevel>"), "{written}");
+    assert!(
+        written.contains("<InstanceName>Radarr</InstanceName>"),
+        "{written}"
+    );
+    assert!(written.contains("<Branch>edited-"), "{written}");
+
     // An original's file (the fixture itself): never written.
     let (app, state) = app_with_config_file(Personality::Radarr, "", |_| {}, None);
     let (status, answer) = put_host(&app, |b| b["logLevel"] = serde_json::json!("trace")).await;

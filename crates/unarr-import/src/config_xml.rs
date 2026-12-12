@@ -289,6 +289,10 @@ pub fn update(xml: &str, values: &[(String, String)]) -> anyhow::Result<Option<S
     for (range, text) in edits {
         out.replace_range(range, &text);
     }
+    // A text XML cannot hold (a control character) would leave a file the
+    // next start cannot read: the save fails instead, as `XDocument.Save`
+    // throws in the originals, and the file is left as it was.
+    roxmltree::Document::parse(&out).context("the settings saved cannot be written in config.xml")?;
     Ok(Some(out))
 }
 
@@ -308,12 +312,17 @@ pub fn update_file(path: &Path, values: &[(String, String)]) -> anyhow::Result<b
     let metadata = std::fs::metadata(path)?;
     let dir = path.parent().unwrap_or_else(|| Path::new("."));
     let name = path.file_name().unwrap_or_default().to_string_lossy();
-    let tmp = dir.join(format!(".{name}.{}.tmp", std::process::id()));
+    // One name: a file a crash left behind is replaced, not kept.
+    let tmp = dir.join(format!(".{name}.tmp"));
     let written = (|| -> anyhow::Result<()> {
-        let mut file = std::fs::OpenOptions::new()
-            .write(true)
-            .create(true)
-            .truncate(true)
+        let _ = std::fs::remove_file(&tmp);
+        let mut options = std::fs::OpenOptions::new();
+        options.write(true).create_new(true);
+        // Readable by no one else until it has the file's own mode: the
+        // file holds the API key.
+        #[cfg(unix)]
+        std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
+        let mut file = options
             .open(&tmp)
             .with_context(|| format!("creating {}", tmp.display()))?;
         file.write_all(text.as_bytes())?;
@@ -323,8 +332,16 @@ pub fn update_file(path: &Path, values: &[(String, String)]) -> anyhow::Result<b
             use std::os::unix::fs::MetadataExt;
             let mine = file.metadata()?;
             if (mine.uid(), mine.gid()) != (metadata.uid(), metadata.gid()) {
-                std::os::unix::fs::chown(&tmp, Some(metadata.uid()), Some(metadata.gid()))
-                    .with_context(|| format!("giving {} the owner of {}", tmp.display(), path.display()))?;
+                // Unarr may write a file it does not own (a group-writable
+                // one): the originals write in place and succeed, so the
+                // save goes on, the file now Unarr's.
+                if let Err(e) = std::os::unix::fs::chown(&tmp, Some(metadata.uid()), Some(metadata.gid())) {
+                    tracing::warn!(
+                        path = %path.display(),
+                        error = %e,
+                        "could not keep the owner of config.xml; it is now owned by the user Unarr runs as"
+                    );
+                }
             }
         }
         file.sync_all()?;
@@ -539,6 +556,9 @@ mod tests {
             "<Config><ApiKey>k</ApiKey><UrlBase>/r</UrlBase><Theme>dark</Theme></Config>"
         );
         assert!(update("<Settings/>", &set(&[("Port", "1")])).is_err());
+        // A control character XML cannot hold: refused, not written.
+        let err = update(xml, &set(&[("InstanceName", "A\u{1}")])).unwrap_err();
+        assert!(format!("{err:#}").contains("cannot be written"), "{err:#}");
     }
 
     #[test]
@@ -581,6 +601,11 @@ mod tests {
         )
         .unwrap();
         std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o640)).unwrap();
+        // What a crash left behind is replaced.
+        std::fs::write(dir.join(".config.xml.tmp"), "left").unwrap();
+        let before = std::fs::read(&path).unwrap();
+        assert!(update_file(&path, &set(&[("LogLevel", "a\u{1}")])).is_err());
+        assert_eq!(std::fs::read(&path).unwrap(), before);
         assert!(update_file(&path, &set(&[("LogLevel", "debug")])).unwrap());
         assert!(!update_file(&path, &set(&[("LogLevel", "debug")])).unwrap());
         assert_eq!(read(&path, 7878).unwrap().log_level, "debug");

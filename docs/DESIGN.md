@@ -1311,11 +1311,16 @@ been 20 MB since 20 November 2026 (section 21.11).
   Unarr's own.** A saved `config/host` (and `ResetApiKey`) is written into
   the `config.xml` Unarr wrote, the one with the marker of the security
   review below (`.config.xml.unarr`), a file of its own (not a link) that
-  is not the original's read in place: the settings sent, as
-  `ConfigFileProvider.SaveConfigDictionary` writes them, an element with
-  the same text left alone, a missing one added at the end, every other
-  byte kept; through a temporary file renamed over it, with the file's
-  mode and owner. Nothing is then kept in the database, and the file and
+  is not the original's read in place: as
+  `ConfigFileProvider.SaveConfigDictionary`, only the settings whose value
+  differs from the one in effect (the environment included, so a value it
+  gives is never written, and a hand edit of another setting since the
+  start is kept), an element with the same text left alone, a missing one
+  added at the end, every other byte kept; through a temporary file
+  (mode 0600 until it takes the file's) renamed over it, with the file's
+  mode and, when Unarr may give it, its owner (else a warning, and the
+  save goes on, as the originals write in place). A text XML cannot hold
+  (a control character) fails the save and leaves the file as it was. Nothing is then kept in the database, and the file and
   the page agree, as in the originals. With an original's file, read in
   place, the save is kept as overrides in the database (`host_overrides`)
   and laid over the file at start and in memory: that file is never

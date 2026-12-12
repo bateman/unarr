@@ -447,7 +447,8 @@ fn take_saved_host_settings(
         return Ok(());
     }
     if let Some(path) = config_file {
-        match w::write_host_settings(path, host, &overrides) {
+        // Every one: the file must say what the database said.
+        match w::write_host_settings(path, host, &overrides, false) {
             Ok(()) => {
                 db.call_blocking(|conn| unarr_core::store::config::delete_meta(conn, w::HOST_OVERRIDES))?;
                 tracing::info!(path = %path.display(), "moved the host settings saved in the database into config.xml");
