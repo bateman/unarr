@@ -157,6 +157,18 @@ network they share: a network declared in this file without
 synced into Sonarr, Radarr and Lidarr keep working at the Prowlarr address they
 were given.
 
+Clients that reach the originals by address rather than by name:
+
+- **The same host, the ports published**: nothing changes. Unarr publishes
+  the same four ports; stop the originals first, or the ports are taken.
+- **The originals on different hosts, or each with its own IP** (macvlan,
+  VMs): Unarr has one address. Point those clients at it, or give Unarr the
+  address the most used one had. Prowlarr holds addresses too: in
+  *Settings → Apps*, set each app's server and *Prowlarr Server* to Unarr's,
+  and the next sync gives the apps' indexers the new one.
+- **A reverse proxy with a name per app**: the clients keep the names; point
+  each name at Unarr's port for that app.
+
 **The way back**: stop Unarr and start the original on its own folder,
 whose data Unarr has not changed. The original does not know what Unarr
 did meanwhile (grabs, imports, new series or movies, changed settings).
