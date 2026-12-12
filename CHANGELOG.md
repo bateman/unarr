@@ -81,7 +81,10 @@ finds, write tags other than FLAC and MP3, or load plugins
 (`docs/phase-6-lidarr.md`). Prowlarr keeps an indexer's answer to a
 search for 15 minutes (`--search-cache-minutes`, 0 turns it off) and
 answers the same search from it: a release published meanwhile shows up
-once the answer expires (`docs/DESIGN.md`, section 21.15). Towards indexers, download clients and
+once the answer expires (`docs/DESIGN.md`, section 21.15). Sonarr, Radarr and Lidarr can search
+their backlog a few items at a time, a task of Unarr's own that the
+originals do not have, off by default and absent from System > Tasks while
+off (`UNARR_<APP>_BACKLOG_MINUTES`, `docs/configuration.md`, #138). Towards indexers, download clients and
 notification targets each personality sends the pinned original's user
 agent, `Sonarr/4.0.20.3014 (ubuntu 24.04)`, `Radarr/7.0.3.10918 (ubuntu
 24.04)`, `Prowlarr/3.1.0.5799 (ubuntu 24.04)` or `Lidarr/3.1.6.5079 (ubuntu

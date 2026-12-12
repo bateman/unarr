@@ -24,10 +24,10 @@ use crate::mediafiles::{completed, downloaded, rename, scan, ImportEvent, Import
 use crate::model::Episode;
 use crate::movies::commands::MovieSide;
 use crate::notifications::{Identity, Notifier};
-use crate::profile;
 use crate::search::{SearchService, Trigger};
 use crate::store;
 
+mod backlog;
 mod movie_library;
 mod music_library;
 #[cfg(test)]
@@ -195,6 +195,9 @@ pub struct Runtime {
     refreshed_search: Mutex<std::collections::HashMap<i64, Vec<i64>>>,
     /// Lidarr's `RootFolderWatchingService`.
     root_folder_watching: Option<Arc<crate::music::watch::RootFolderWatcher>>,
+    /// The items a backlog run tried and could not search (no indexer
+    /// answered for them), with when: they wait as if searched then.
+    backlog_tried: Mutex<std::collections::HashMap<i64, DateTime<Utc>>>,
 }
 
 /// `HealthCheckService`'s startup grace: fifteen minutes.
@@ -416,6 +419,7 @@ impl Runtime {
             applications: std::sync::RwLock::new(None),
             refreshed_search: Mutex::new(std::collections::HashMap::new()),
             root_folder_watching,
+            backlog_tried: Mutex::new(std::collections::HashMap::new()),
         });
         *runtime.me.lock().recover() = Arc::downgrade(&runtime);
         Ok(runtime)
@@ -1039,6 +1043,12 @@ impl Runtime {
                 tracing::trace!(task = task.type_name, "the task's command is not run yet");
                 continue;
             }
+            if body == CommandBody::BacklogSearch
+                && super::backlog::held_at_start(self.personality, self.started_at, now)
+            {
+                tracing::trace!("the backlog search waits for the start-up work");
+                continue;
+            }
             let priority = scheduler::priority_of(&task.type_name);
             self.queue
                 .push_with(body, priority, CommandTrigger::Scheduled, now, |m| {
@@ -1225,6 +1235,12 @@ impl Runtime {
         } else {
             model
         };
+        if model.body == CommandBody::BacklogSearch {
+            // Whoever started it, a scheduled search: one run by hand from
+            // System > Tasks still honours the delay profiles, the pending
+            // releases and Radarr's minimum availability.
+            return self.backlog_search(id).await;
+        }
         if let Some(side) = &self.movies {
             return self.run_radarr(side, model, trigger).await;
         }
@@ -1526,7 +1542,9 @@ impl Runtime {
             | CommandBody::RefreshCollections { .. }
             | CommandBody::MoveMovie { .. }
             | CommandBody::BulkMoveMovie { .. }
-            | CommandBody::RefreshMovie { .. } => {
+            | CommandBody::RefreshMovie { .. }
+            // Run by `run` before the applications' own commands.
+            | CommandBody::BacklogSearch => {
                 anyhow::bail!("{} is not a command of this application", model.name())
             }
         }
@@ -3434,22 +3452,7 @@ impl Runtime {
     ) -> anyhow::Result<()> {
         let episodes: Vec<Episode> = self
             .db
-            .call(move |conn| {
-                let profiles = store::catalog::list_quality_profiles(conn)?;
-                let ids: Vec<i64> = store::episodes::cutoff_rows(conn, monitored)?
-                    .into_iter()
-                    .filter(|r| series_id.is_none_or(|id| r.series_id == id))
-                    .filter(|r| {
-                        profiles
-                            .iter()
-                            .find(|p| p.id == r.quality_profile_id)
-                            .is_some_and(|p| profile::qualities_below_cutoff(p).contains(&r.quality_id))
-                    })
-                    .map(|r| r.id)
-                    .collect();
-                // In id order; only the episodes below the cutoff are read in full.
-                store::episodes::list_episodes_by_ids(conn, &ids)
-            })
+            .call(move |conn| super::backlog::sonarr_cutoff_unmet(conn, series_id, monitored))
             .await?;
         let queued = self.queued_episode_ids();
         let unmet: Vec<Episode> = episodes.into_iter().filter(|e| !queued.contains(&e.id)).collect();

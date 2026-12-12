@@ -80,6 +80,27 @@ struct Args {
     #[arg(long, env = "UNARR_SEARCH_CACHE_MINUTES", default_value_t = 15)]
     search_cache_minutes: u64,
 
+    /// Minutes between Sonarr's backlog searches, which search a few
+    /// missing and cutoff-unmet episodes each time; 0 turns them off.
+    #[arg(long, env = "UNARR_SONARR_BACKLOG_MINUTES", default_value_t = 0)]
+    sonarr_backlog_minutes: u32,
+    /// Searches per Sonarr backlog run (a season's missing episodes count
+    /// as one).
+    #[arg(long, env = "UNARR_SONARR_BACKLOG_COUNT", default_value_t = 10, value_parser = clap::value_parser!(u32).range(1..))]
+    sonarr_backlog_count: u32,
+    /// Minutes between Radarr's backlog searches; 0 turns them off.
+    #[arg(long, env = "UNARR_RADARR_BACKLOG_MINUTES", default_value_t = 0)]
+    radarr_backlog_minutes: u32,
+    /// Movies searched per Radarr backlog run.
+    #[arg(long, env = "UNARR_RADARR_BACKLOG_COUNT", default_value_t = 10, value_parser = clap::value_parser!(u32).range(1..))]
+    radarr_backlog_count: u32,
+    /// Minutes between Lidarr's backlog searches; 0 turns them off.
+    #[arg(long, env = "UNARR_LIDARR_BACKLOG_MINUTES", default_value_t = 0)]
+    lidarr_backlog_minutes: u32,
+    /// Albums searched per Lidarr backlog run.
+    #[arg(long, env = "UNARR_LIDARR_BACKLOG_COUNT", default_value_t = 10, value_parser = clap::value_parser!(u32).range(1..))]
+    lidarr_backlog_count: u32,
+
     #[command(subcommand)]
     command: Option<Command>,
 }
@@ -1151,6 +1172,39 @@ fn main() -> anyhow::Result<()> {
     unarr_core::prowlarr::service::set_default_search_cache(std::time::Duration::from_secs(
         args.search_cache_minutes.saturating_mul(60),
     ));
+    for (personality, minutes, count) in [
+        (
+            Personality::Sonarr,
+            args.sonarr_backlog_minutes,
+            args.sonarr_backlog_count,
+        ),
+        (
+            Personality::Radarr,
+            args.radarr_backlog_minutes,
+            args.radarr_backlog_count,
+        ),
+        (
+            Personality::Lidarr,
+            args.lidarr_backlog_minutes,
+            args.lidarr_backlog_count,
+        ),
+    ] {
+        unarr_core::commands::backlog::set_settings(
+            personality,
+            unarr_core::commands::backlog::Settings {
+                minutes: i64::from(minutes),
+                count: count as usize,
+            },
+        );
+        if minutes > 0 && personalities.contains(&personality) {
+            tracing::info!(
+                app = personality.app_name(),
+                minutes,
+                count,
+                "backlog search on: {count} searches every {minutes} minutes"
+            );
+        }
+    }
     match unarr_core::mediafiles::mediainfo::ffprobe_version() {
         Some(v) => tracing::info!(ffprobe = %v, "media info enabled"),
         None => tracing::warn!(
@@ -1892,6 +1946,25 @@ mod tests {
         assert!(Args::try_parse_from(["unarrd", "healthcheck", "--bind", "10.0.0.5"]).is_err());
         assert!(Args::try_parse_from(["unarrd", "healthcheck", "--personalities", "radarr"]).is_err());
         let _ = std::fs::remove_dir_all(&data);
+    }
+
+    /// The backlog searches are off unless an interval is given, and take
+    /// one search per run at least.
+    #[test]
+    fn the_backlog_settings_are_off_by_default() {
+        let args = Args::try_parse_from([
+            "unarrd",
+            "--radarr-backlog-minutes",
+            "60",
+            "--radarr-backlog-count",
+            "3",
+        ])
+        .unwrap();
+        assert_eq!((args.radarr_backlog_minutes, args.radarr_backlog_count), (60, 3));
+        assert_eq!((args.sonarr_backlog_minutes, args.sonarr_backlog_count), (0, 10));
+        assert_eq!((args.lidarr_backlog_minutes, args.lidarr_backlog_count), (0, 10));
+        assert!(Args::try_parse_from(["unarrd", "--sonarr-backlog-count", "0"]).is_err());
+        assert!(Args::try_parse_from(["unarrd", "--lidarr-backlog-minutes", "-5"]).is_err());
     }
 
     /// A library's `log` records below error (html5ever's "foster

@@ -3070,6 +3070,59 @@ Asked by the maintainer on 10 December 2026.
   unchanged; the tests' services start with it off unless a test turns it
   on (`crates/unarr-core/tests/prowlarr_search_cache.rs`).
 
+### 21.16 A backlog search of Unarr's own, off by default
+
+Issue #138.
+
+- **The question.** The originals grab on their own only what their RSS
+  feeds bring. The rest of *Wanted* is searched by *Search All*, all at
+  once, which trips indexers' API limits; tools outside the originals
+  (Huntarr) searched it a few items at a time through the API.
+- **Decision.** A scheduled task of Unarr's own, `Unarr.BacklogSearchCommand`
+  (*Backlog Search* in System > Tasks, `BacklogSearch` to `/command`),
+  in Sonarr, Radarr and Lidarr. Its settings are in the environment only
+  (`UNARR_<APP>_BACKLOG_MINUTES`, 0 by default, and
+  `UNARR_<APP>_BACKLOG_COUNT`, 10): the embedded UIs are the originals'
+  builds, with no field for them. Off, the task is not registered, an
+  existing one is removed at the next start (`ensure_defaults_with`), and
+  `/command` knows no such name: the application answers as the original.
+- **What a run does.** One command, which calls the applications' own bulk
+  searches (`search_bulk` of Sonarr, Radarr and Lidarr) one unit at a
+  time: a movie, an album, or a Sonarr season group (the missing episodes
+  of one season, one season search). Not `EpisodeSearch` or `SeasonSearch`
+  commands, which would search whole seasons and run three at a time on
+  the workers. Always as a scheduled search, also when *Run* pushes it as
+  a manual command: a user-invoked search would skip delay profiles, the
+  pending releases and Radarr's minimum availability. The missing list
+  first, then the cutoff-unmet one; each application's own rule for what
+  is due (Sonarr's aired episodes, Radarr's `is_available`, Lidarr's
+  release date, on its cutoff list too); without the queue and the
+  pending releases; never searched first, then by `lastSearchTime`,
+  skipping what was searched within 7 days (`backlog::REPEAT_AFTER`). The
+  count counts searches, not requests: the requests of a search depend on
+  the indexers, and Prowlarr's *Query Limit* is the request budget.
+- **No starvation.** `lastSearchTime` is written only when an indexer was
+  searched. An item whose tags match no indexer is skipped before it is
+  searched and does not count; one tried and not stamped goes in an
+  in-memory set with the time, and counts as searched then, so later runs
+  move on and it is due again a week later (or at the next start).
+- **Indexer limits.** Backed-off indexers are already left out of every
+  search; the run stops early only when no indexer is left enabled for
+  automatic search, before the rest is tried and set aside. The back-off
+  is per indexer and shared with RSS sync: a backlog that trips a limit
+  also stops RSS on that indexer for the back-off's hour.
+  `docs/configuration.md` gives the budget.
+- **Not at the start.** The first run waits 15 minutes after the start
+  (`backlog::START_DELAY`), even when overdue, and Radarr's and Lidarr's
+  5 and 10 minutes more (`backlog::offset`); a newly registered task counts
+  as run at the start moved on by the same offset, so three apps turned
+  on together keep apart. Both are constants, not settings.
+- **How it is done.** `commands::backlog` (settings, the plan, the lists
+  read from the database), `commands::executor::backlog` (the run, the
+  stop, the log line), `scheduler::tasks_for` and `Runtime::tick_scheduler`
+  (the registration and the wait). The tests use the mock indexers only:
+  `crates/unarr-mock/tests/backlog.rs`.
+
 ## 22. The server outside the API, as the originals' pipeline
 
 The low rows of `docs/audit/2-http.md` left open or partial by the triage

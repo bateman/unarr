@@ -78,7 +78,7 @@ pub async fn rss_sync(
 
 /// `SearchForBulkMovies`: the movies searched one after the other, the one
 /// searched longest ago first.
-async fn search_bulk(
+pub(crate) async fn search_bulk(
     side: &MovieSide,
     mut movies: Vec<Movie>,
     user_invoked: bool,
@@ -128,7 +128,7 @@ pub async fn movies_search(
 }
 
 /// `AvailabilityDelay` of the indexer settings, in days.
-fn availability_delay(conn: &rusqlite::Connection) -> anyhow::Result<i64> {
+pub(crate) fn availability_delay(conn: &rusqlite::Connection) -> anyhow::Result<i64> {
     Ok(crate::store::config::config(conn, "availabilitydelay")?
         .and_then(|v| v.trim().parse().ok())
         .unwrap_or(0))
@@ -180,19 +180,22 @@ pub async fn cutoff_unmet_movies_search(
     now: DateTime<Utc>,
     progress: &(dyn Fn(String) + Sync),
 ) -> anyhow::Result<Outcome> {
-    let profiles = db
-        .call(|conn| crate::store::catalog::list_quality_profiles(conn))
-        .await?;
-    // The files in one read, not one per movie.
-    let files: std::collections::HashMap<i64, i64> = db
-        .call(|conn| {
-            Ok(store::list_movie_files(conn)?
-                .into_iter()
-                .map(|f| (f.id, f.quality.quality_id))
-                .collect())
-        })
-        .await?;
-    let movies = wanted_movies(side, db, move |movie| {
+    let below_cutoff = db.call(|conn| below_cutoff(conn)).await?;
+    let movies = wanted_movies(side, db, below_cutoff).await?;
+    search_bulk(side, movies, user_invoked, now, progress).await
+}
+
+/// Whether a movie's file is below the cutoff of its profile; the files
+/// and the profiles read once, not once per movie.
+pub(crate) fn below_cutoff(
+    conn: &rusqlite::Connection,
+) -> anyhow::Result<impl Fn(&Movie) -> bool + Send + 'static> {
+    let profiles = crate::store::catalog::list_quality_profiles(conn)?;
+    let files: std::collections::HashMap<i64, i64> = store::list_movie_files(conn)?
+        .into_iter()
+        .map(|f| (f.id, f.quality.quality_id))
+        .collect();
+    Ok(move |movie: &Movie| {
         let (Some(quality_id), Some(profile)) = (
             files.get(&movie.movie_file_id),
             profiles.iter().find(|p| p.id == movie.quality_profile_id),
@@ -201,6 +204,4 @@ pub async fn cutoff_unmet_movies_search(
         };
         crate::profile::quality_cutoff_not_met(profile, *quality_id)
     })
-    .await?;
-    search_bulk(side, movies, user_invoked, now, progress).await
 }
