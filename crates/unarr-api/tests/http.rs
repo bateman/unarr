@@ -47,6 +47,16 @@ fn app_and_state(
     url_base: &str,
     edit: impl FnOnce(&mut unarr_core::config::HostConfig),
 ) -> (axum::Router, AppState) {
+    app_with_config_file(personality, url_base, edit, None)
+}
+
+/// The same, with the `config.xml` a save writes into when Unarr owns it.
+fn app_with_config_file(
+    personality: Personality,
+    url_base: &str,
+    edit: impl FnOnce(&mut unarr_core::config::HostConfig),
+    config_file: Option<std::path::PathBuf>,
+) -> (axum::Router, AppState) {
     let name = personality.app_name().to_lowercase();
     let dir = fixtures_dir().join(&name);
     let db = Db::open_in_memory_for(personality).unwrap();
@@ -62,6 +72,7 @@ fn app_and_state(
     edit(&mut host);
     let mut runtime = RuntimeInfo::detect(dir);
     runtime.media_cover_dir = covers_dir(personality);
+    runtime.config_file = config_file;
     let state = AppState::new(
         personality,
         db,
@@ -2442,6 +2453,57 @@ async fn put_host(
         "{answer}"
     );
     (status, answer)
+}
+
+/// A saved `config/host` goes into Unarr's own `config.xml`, as the
+/// originals' `SaveConfigDictionary` writes it, and nothing is kept in the
+/// database (issue #141); an original's file is never written, the
+/// settings are kept in the database instead.
+#[tokio::test]
+async fn a_saved_host_setting_is_written_into_unarrs_own_config_only() {
+    let stored = |state: AppState| async move {
+        state
+            .db()
+            .call(|conn| {
+                unarr_core::store::config::meta(conn, unarr_api::routes::settings_writes::HOST_OVERRIDES)
+            })
+            .await
+            .unwrap()
+    };
+    let fixture = fixtures_dir().join("radarr/config.xml");
+    let original = std::fs::read_to_string(&fixture).unwrap();
+    let dir = std::env::temp_dir().join(format!("unarr_http_config_{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let own = dir.join("config.xml");
+    std::fs::write(&own, &original).unwrap();
+
+    let (app, state) = app_with_config_file(Personality::Radarr, "", |_| {}, Some(own.clone()));
+    let (status, answer) = put_host(&app, |b| {
+        b["logLevel"] = serde_json::json!("trace");
+        b["instanceName"] = serde_json::json!("Radarr Test");
+    })
+    .await;
+    assert_eq!(status, StatusCode::ACCEPTED, "{answer}");
+    assert_eq!(answer["logLevel"], "trace");
+    let written = std::fs::read_to_string(&own).unwrap();
+    assert!(written.contains("<LogLevel>trace</LogLevel>"), "{written}");
+    assert!(
+        written.contains("<InstanceName>Radarr Test</InstanceName>"),
+        "{written}"
+    );
+    let again = unarr_import::config_xml::read(&own, 7878).unwrap();
+    assert_eq!(again.api_key, state.settings().host.api_key);
+    assert_eq!(stored(state.clone()).await, None);
+
+    // An original's file (the fixture itself): never written.
+    let (app, state) = app_with_config_file(Personality::Radarr, "", |_| {}, None);
+    let (status, answer) = put_host(&app, |b| b["logLevel"] = serde_json::json!("trace")).await;
+    assert_eq!(status, StatusCode::ACCEPTED, "{answer}");
+    assert_eq!(std::fs::read_to_string(&fixture).unwrap(), original);
+    let kept: serde_json::Value = serde_json::from_str(&stored(state).await.unwrap()).unwrap();
+    assert_eq!(kept["logLevel"], "trace");
+
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 /// Radarr 7's `sslKeyPath`: answered, kept, and refused unless it names a

@@ -700,8 +700,11 @@ pub async fn naming(State(state): State<AppState>, Json(body): Json<Value>) -> A
 // --- host
 
 /// The `config.xml` settings a `PUT config/host` changed, kept in the
-/// database: the original's `config.xml` is never rewritten, and the
-/// daemon lays these over the file it reads at start.
+/// database when the file is an original's, which is never rewritten: the
+/// daemon lays these over the file it reads at start. When the file is
+/// Unarr's own ([`crate::state::RuntimeInfo::config_file`]), they are
+/// written into it instead, as `ConfigFileProvider.SaveConfigDictionary`
+/// does, and nothing is kept here.
 pub const HOST_OVERRIDES: &str = "host_overrides";
 
 pub(crate) async fn host_overrides(state: &AppState) -> ApiResult<Map<String, Value>> {
@@ -709,18 +712,43 @@ pub(crate) async fn host_overrides(state: &AppState) -> ApiResult<Map<String, Va
         .db()
         .call(|conn| store::config::meta(conn, HOST_OVERRIDES))
         .await?;
-    Ok(raw
-        .and_then(|r| serde_json::from_str::<Value>(&r).ok())
-        .and_then(|v| v.as_object().cloned())
-        .unwrap_or_default())
+    Ok(parse_saved_host_overrides(raw.as_deref()))
+}
+
+/// The settings `overrides` names, as `host` holds them once they are laid
+/// over it, written into the `config.xml` at `path`.
+pub fn write_host_settings(
+    path: &std::path::Path,
+    host: &unarr_core::config::HostConfig,
+    overrides: &Map<String, Value>,
+) -> anyhow::Result<()> {
+    let mut host = host.clone();
+    apply_host_overrides(&mut host, overrides);
+    let values = unarr_import::config_xml::elements(&host, overrides.keys().map(String::as_str));
+    if unarr_import::config_xml::update_file(path, &values)? {
+        tracing::info!(path = %path.display(), "saved the host settings in config.xml");
+    }
+    Ok(())
 }
 
 pub(crate) async fn save_host_overrides(state: &AppState, overrides: Map<String, Value>) -> ApiResult<()> {
-    let text = Value::Object(overrides.clone()).to_string();
-    state
-        .db()
-        .call(move |conn| store::config::set_meta(conn, HOST_OVERRIDES, &text))
-        .await?;
+    if let Some(path) = state.runtime().config_file.clone() {
+        let host = state.settings().host.clone();
+        let o = overrides.clone();
+        tokio::task::spawn_blocking(move || write_host_settings(&path, &host, &o))
+            .await
+            .map_err(|e| anyhow::anyhow!("writing config.xml: {e}"))??;
+        state
+            .db()
+            .call(|conn| store::config::delete_meta(conn, HOST_OVERRIDES))
+            .await?;
+    } else {
+        let text = Value::Object(overrides.clone()).to_string();
+        state
+            .db()
+            .call(move |conn| store::config::set_meta(conn, HOST_OVERRIDES, &text))
+            .await?;
+    }
     let mut settings = (*state.settings()).clone();
     apply_host_overrides(&mut settings.host, &overrides);
     state.set_settings(crate::state::Settings::from_host_config(
@@ -732,14 +760,11 @@ pub(crate) async fn save_host_overrides(state: &AppState, overrides: Map<String,
     Ok(())
 }
 
-/// [`apply_host_overrides`] from the stored text, as the daemon reads it.
-pub fn apply_saved_host_overrides(h: &mut unarr_core::config::HostConfig, raw: Option<&str>) {
-    if let Some(map) = raw
-        .and_then(|r| serde_json::from_str::<Value>(r).ok())
+/// The overrides of the stored text, as the daemon reads them.
+pub fn parse_saved_host_overrides(raw: Option<&str>) -> Map<String, Value> {
+    raw.and_then(|r| serde_json::from_str::<Value>(r).ok())
         .and_then(|v| v.as_object().cloned())
-    {
-        apply_host_overrides(h, &map);
-    }
+        .unwrap_or_default()
 }
 
 /// Lay saved host settings over those `config.xml` gave.
@@ -856,19 +881,24 @@ async fn upsert_user(state: &AppState, username: String, password: String) -> Ap
 /// from a thread that may block.
 pub fn set_host_override_blocking(state: &AppState, key: &str, value: Value) -> anyhow::Result<()> {
     let key = key.to_string();
-    let overrides = state.db().call_blocking(move |conn| {
-        let mut overrides = store::config::meta(conn, HOST_OVERRIDES)?
-            .and_then(|r| serde_json::from_str::<Value>(&r).ok())
-            .and_then(|v| v.as_object().cloned())
-            .unwrap_or_default();
-        overrides.insert(key, value);
-        store::config::set_meta(
-            conn,
-            HOST_OVERRIDES,
-            &Value::Object(overrides.clone()).to_string(),
-        )?;
-        Ok(overrides)
-    })?;
+    let overrides = match state.runtime().config_file.clone() {
+        Some(path) => {
+            let overrides = Map::from_iter([(key, value)]);
+            write_host_settings(&path, &state.settings().host, &overrides)?;
+            overrides
+        }
+        None => state.db().call_blocking(move |conn| {
+            let mut overrides =
+                parse_saved_host_overrides(store::config::meta(conn, HOST_OVERRIDES)?.as_deref());
+            overrides.insert(key, value);
+            store::config::set_meta(
+                conn,
+                HOST_OVERRIDES,
+                &Value::Object(overrides.clone()).to_string(),
+            )?;
+            Ok(overrides)
+        })?,
+    };
     let mut settings = (*state.settings()).clone();
     apply_host_overrides(&mut settings.host, &overrides);
     state.set_settings(crate::state::Settings::from_host_config(

@@ -16,6 +16,8 @@ panic-switch = ["unarr-core/panic-switch"]
 [dependencies]
 fancy-regex.workspace = true
 unarr-core.workspace = true
+# Writes a saved `config/host` into Unarr's own `config.xml`.
+unarr-import.workspace = true
 anyhow.workspace = true
 serde.workspace = true
 serde_json.workspace = true
@@ -37,7 +39,6 @@ base64 = "0.22"
 futures-util = "0.3"
 
 [dev-dependencies]
-unarr-import.workspace = true
 unarr-mock.workspace = true
 tower = { version = "0.5", features = ["util"] }
 http-body-util = "0.1"

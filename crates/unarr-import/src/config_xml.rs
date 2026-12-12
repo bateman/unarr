@@ -128,32 +128,15 @@ pub fn read(path: &Path, default_port: u16) -> anyhow::Result<HostConfig> {
 /// Render a `config.xml` in the originals' format, for installations that
 /// have none to import.
 pub fn render(cfg: &HostConfig) -> String {
-    fn bool_text(b: bool) -> &'static str {
-        if b {
-            "True"
-        } else {
-            "False"
-        }
-    }
-    let escape = |s: &str| s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
-    let method = match cfg.authentication_method {
-        AuthenticationMethod::None => "None",
-        AuthenticationMethod::Basic => "Basic",
-        AuthenticationMethod::Forms => "Forms",
-        AuthenticationMethod::External => "External",
-    };
-    let required = match cfg.authentication_required {
-        AuthenticationRequired::Enabled => "Enabled",
-        AuthenticationRequired::DisabledForLocalAddresses => "DisabledForLocalAddresses",
-        AuthenticationRequired::DisabledForLocalhost => "DisabledForLocalhost",
-    };
+    let method = method_name(cfg.authentication_method);
+    let required = required_name(cfg.authentication_required);
     format!(
         "<Config>\n  <BindAddress>{}</BindAddress>\n  <Port>{}</Port>\n  <SslPort>{}</SslPort>\n  <EnableSsl>{}</EnableSsl>\n  <LaunchBrowser>{}</LaunchBrowser>\n  <ApiKey>{}</ApiKey>\n  <AuthenticationMethod>{}</AuthenticationMethod>\n  <AuthenticationRequired>{}</AuthenticationRequired>\n  <Branch>{}</Branch>\n  <LogLevel>{}</LogLevel>\n  <SslCertPath>{}</SslCertPath>\n  <SslCertPassword>{}</SslCertPassword>\n  <UrlBase>{}</UrlBase>\n  <InstanceName>{}</InstanceName>\n  <AllowedHosts>{}</AllowedHosts>\n  <TrustedNetworks>{}</TrustedNetworks>\n  <AnalyticsEnabled>{}</AnalyticsEnabled>\n  <Theme>{}</Theme>\n{}</Config>\n",
         escape(&cfg.bind_address),
         cfg.port,
         cfg.ssl_port,
-        bool_text(cfg.enable_ssl),
-        bool_text(cfg.launch_browser),
+        bool_name(cfg.enable_ssl),
+        bool_name(cfg.launch_browser),
         escape(&cfg.api_key),
         method,
         required,
@@ -165,10 +148,198 @@ pub fn render(cfg: &HostConfig) -> String {
         escape(cfg.instance_name.as_deref().unwrap_or("")),
         escape(&cfg.allowed_hosts),
         escape(&cfg.trusted_networks),
-        bool_text(cfg.analytics_enabled),
+        bool_name(cfg.analytics_enabled),
         escape(&cfg.theme),
         console_elements(cfg, &escape),
     )
+}
+
+fn escape(s: &str) -> String {
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+}
+
+fn bool_name(b: bool) -> &'static str {
+    if b {
+        "True"
+    } else {
+        "False"
+    }
+}
+
+fn method_name(m: AuthenticationMethod) -> &'static str {
+    match m {
+        AuthenticationMethod::None => "None",
+        AuthenticationMethod::Basic => "Basic",
+        AuthenticationMethod::Forms => "Forms",
+        AuthenticationMethod::External => "External",
+    }
+}
+
+fn required_name(r: AuthenticationRequired) -> &'static str {
+    match r {
+        AuthenticationRequired::Enabled => "Enabled",
+        AuthenticationRequired::DisabledForLocalAddresses => "DisabledForLocalAddresses",
+        AuthenticationRequired::DisabledForLocalhost => "DisabledForLocalhost",
+    }
+}
+
+/// The `config.xml` elements, with their text, of the host settings named
+/// by their API names (`logLevel`, `port`...), as `cfg` holds them: what
+/// `ConfigFileProvider.SaveConfigDictionary` writes. A name with no
+/// element is left out.
+pub fn elements<'a>(cfg: &HostConfig, keys: impl IntoIterator<Item = &'a str>) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    for key in keys {
+        let text = match key {
+            "bindAddress" => cfg.bind_address.clone(),
+            "port" => cfg.port.to_string(),
+            "sslPort" => cfg.ssl_port.to_string(),
+            "enableSsl" => bool_name(cfg.enable_ssl).into(),
+            "launchBrowser" => bool_name(cfg.launch_browser).into(),
+            "apiKey" => cfg.api_key.clone(),
+            "authenticationMethod" => method_name(cfg.authentication_method).into(),
+            "authenticationRequired" => required_name(cfg.authentication_required).into(),
+            "allowedHosts" => cfg.allowed_hosts.clone(),
+            "trustedNetworks" => cfg.trusted_networks.clone(),
+            "branch" => cfg.branch.clone(),
+            "logLevel" => cfg.log_level.clone(),
+            "consoleLogLevel" => cfg.console_log_level.clone(),
+            "sslCertPath" => cfg.ssl_cert_path.clone(),
+            "sslCertPassword" => cfg.ssl_cert_password.clone(),
+            "sslKeyPath" => cfg.ssl_key_path.clone(),
+            "oidcAuthority" => cfg.oidc.authority.clone(),
+            "oidcClientId" => cfg.oidc.client_id.clone(),
+            "oidcClientSecret" => cfg.oidc.client_secret.clone(),
+            "oidcUserIdentifier" => cfg.oidc.user_identifier.clone(),
+            "oidcScopes" => cfg.oidc.scopes.clone(),
+            "urlBase" => cfg.url_base.clone(),
+            "instanceName" => cfg.instance_name.clone().unwrap_or_default(),
+            "analyticsEnabled" => bool_name(cfg.analytics_enabled).into(),
+            "theme" => cfg.theme.clone(),
+            "trustCgnatIpAddresses" => bool_name(cfg.trust_cgnat_ip_addresses).into(),
+            _ => continue,
+        };
+        let mut name = key.to_string();
+        name[..1].make_ascii_uppercase();
+        out.push((name, text));
+    }
+    out
+}
+
+/// The text of a `config.xml` with `values` (element, text) set, as
+/// `ConfigFileProvider.SetValue` sets them: an element already holding
+/// the text is left as it is, one holding another text is replaced in
+/// place, a missing one is added at the end of `<Config>`. Every other
+/// byte of the file, its other elements and their order, is kept. `None`
+/// when nothing changes.
+pub fn update(xml: &str, values: &[(String, String)]) -> anyhow::Result<Option<String>> {
+    let doc = roxmltree::Document::parse(xml).context("config.xml is not well-formed XML")?;
+    let root = doc.root_element();
+    anyhow::ensure!(
+        root.has_tag_name("Config"),
+        "config.xml root element is <{}>, expected <Config>",
+        root.tag_name().name()
+    );
+    let root_range = root.range();
+    anyhow::ensure!(
+        !xml[root_range.clone()].ends_with("/>"),
+        "config.xml has an empty <Config/>"
+    );
+    // Where the closing tag starts, and the indentation of a new line
+    // before it when the tag is alone on its line.
+    let close = xml[..root_range.end]
+        .rfind("</")
+        .context("config.xml has no closing </Config>")?;
+    let line_start = xml[..close].rfind('\n').map_or(0, |i| i + 1);
+    let alone = xml[line_start..close].trim().is_empty();
+    let indent = root
+        .children()
+        .find(|n| n.is_element())
+        .map(|n| {
+            let start = n.range().start;
+            let from = xml[..start].rfind('\n').map_or(start, |i| i + 1);
+            xml[from..start].to_string()
+        })
+        .filter(|i| i.trim().is_empty())
+        .unwrap_or_else(|| "  ".to_string());
+
+    let mut edits: Vec<(std::ops::Range<usize>, String)> = Vec::new();
+    let mut added = String::new();
+    for (name, text) in values {
+        let element = format!("<{name}>{}</{name}>", escape(text));
+        match root
+            .children()
+            .find(|n| n.is_element() && n.has_tag_name(name.as_str()))
+        {
+            Some(node) if node.text().unwrap_or("").trim() == text.trim() => {}
+            Some(node) => edits.push((node.range(), element)),
+            None if alone => added.push_str(&format!("{indent}{element}\n")),
+            None => added.push_str(&element),
+        }
+    }
+    if edits.is_empty() && added.is_empty() {
+        return Ok(None);
+    }
+    if !added.is_empty() {
+        let at = if alone { line_start } else { close };
+        edits.push((at..at, added));
+    }
+    edits.sort_by_key(|(r, _)| std::cmp::Reverse(r.start));
+    let mut out = xml.to_string();
+    for (range, text) in edits {
+        out.replace_range(range, &text);
+    }
+    Ok(Some(out))
+}
+
+/// Set `values` in the `config.xml` at `path` (see [`update`]). The new
+/// text goes to a temporary file in the same folder, given the file's
+/// mode and owner, then renamed over it: a crash leaves the old file or
+/// the new one, never half of one. Whether the file changed.
+pub fn update_file(path: &Path, values: &[(String, String)]) -> anyhow::Result<bool> {
+    use std::io::Write;
+    // One save at a time: two would each read the file the other replaces.
+    static WRITING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let _one = WRITING.lock().unwrap_or_else(|e| e.into_inner());
+    let xml = std::fs::read_to_string(path).with_context(|| format!("reading {}", path.display()))?;
+    let Some(text) = update(&xml, values).with_context(|| format!("updating {}", path.display()))? else {
+        return Ok(false);
+    };
+    let metadata = std::fs::metadata(path)?;
+    let dir = path.parent().unwrap_or_else(|| Path::new("."));
+    let name = path.file_name().unwrap_or_default().to_string_lossy();
+    let tmp = dir.join(format!(".{name}.{}.tmp", std::process::id()));
+    let written = (|| -> anyhow::Result<()> {
+        let mut file = std::fs::OpenOptions::new()
+            .write(true)
+            .create(true)
+            .truncate(true)
+            .open(&tmp)
+            .with_context(|| format!("creating {}", tmp.display()))?;
+        file.write_all(text.as_bytes())?;
+        std::fs::set_permissions(&tmp, metadata.permissions())?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::MetadataExt;
+            let mine = file.metadata()?;
+            if (mine.uid(), mine.gid()) != (metadata.uid(), metadata.gid()) {
+                std::os::unix::fs::chown(&tmp, Some(metadata.uid()), Some(metadata.gid()))
+                    .with_context(|| format!("giving {} the owner of {}", tmp.display(), path.display()))?;
+            }
+        }
+        file.sync_all()?;
+        std::fs::rename(&tmp, path).with_context(|| format!("replacing {}", path.display()))?;
+        Ok(())
+    })();
+    if written.is_err() {
+        let _ = std::fs::remove_file(&tmp);
+    }
+    written?;
+    // The rename itself, on disk.
+    if let Ok(d) = std::fs::File::open(dir) {
+        let _ = d.sync_all();
+    }
+    Ok(true)
 }
 
 /// `ConsoleLogLevel` and `ConsoleLogFormat`, which the originals do not
@@ -331,5 +502,97 @@ mod tests {
         .unwrap();
         assert_eq!(half.legacy_user, None);
         assert_eq!(read(Path::new(FIXTURE), 8989).unwrap().legacy_user, None);
+    }
+
+    fn set(pairs: &[(&str, &str)]) -> Vec<(String, String)> {
+        pairs
+            .iter()
+            .map(|(n, t)| (n.to_string(), t.to_string()))
+            .collect()
+    }
+
+    #[test]
+    fn an_update_keeps_every_other_byte_and_adds_what_is_missing() {
+        let xml = "<Config>\n  <Port>7878</Port>\n  <Unknown>kept</Unknown>\n  <LogLevel>info</LogLevel>\n  <ApiKey>k</ApiKey>\n</Config>\n";
+        let out = update(
+            xml,
+            &set(&[("LogLevel", "debug"), ("InstanceName", "A & B"), ("Port", "7878")]),
+        )
+        .unwrap()
+        .unwrap();
+        assert_eq!(
+            out,
+            "<Config>\n  <Port>7878</Port>\n  <Unknown>kept</Unknown>\n  <LogLevel>debug</LogLevel>\n  <ApiKey>k</ApiKey>\n  <InstanceName>A &amp; B</InstanceName>\n</Config>\n"
+        );
+        assert_eq!(parse(&out, 7878).unwrap().instance_name.as_deref(), Some("A & B"));
+        // Nothing to change: no new text.
+        assert_eq!(update(&out, &set(&[("LogLevel", "debug")])).unwrap(), None);
+        // A file on one line, an empty element.
+        let out = update(
+            "<Config><ApiKey>k</ApiKey><UrlBase /></Config>",
+            &set(&[("UrlBase", "/r"), ("Theme", "dark")]),
+        )
+        .unwrap()
+        .unwrap();
+        assert_eq!(
+            out,
+            "<Config><ApiKey>k</ApiKey><UrlBase>/r</UrlBase><Theme>dark</Theme></Config>"
+        );
+        assert!(update("<Settings/>", &set(&[("Port", "1")])).is_err());
+    }
+
+    #[test]
+    fn the_elements_are_those_the_originals_write() {
+        let mut cfg = parse("<Config><ApiKey>k</ApiKey></Config>", 7878).unwrap();
+        cfg.enable_ssl = true;
+        cfg.authentication_required = AuthenticationRequired::DisabledForLocalAddresses;
+        let got = elements(
+            &cfg,
+            [
+                "port",
+                "enableSsl",
+                "authenticationRequired",
+                "instanceName",
+                "nothing",
+            ],
+        );
+        assert_eq!(
+            got,
+            set(&[
+                ("Port", "7878"),
+                ("EnableSsl", "True"),
+                ("AuthenticationRequired", "DisabledForLocalAddresses"),
+                ("InstanceName", ""),
+            ])
+        );
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_file_updated_keeps_its_mode_and_leaves_no_temporary_file() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = std::env::temp_dir().join(format!("unarr-config-update-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("config.xml");
+        std::fs::write(
+            &path,
+            "<Config>\n  <ApiKey>k</ApiKey>\n  <LogLevel>info</LogLevel>\n</Config>\n",
+        )
+        .unwrap();
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o640)).unwrap();
+        assert!(update_file(&path, &set(&[("LogLevel", "debug")])).unwrap());
+        assert!(!update_file(&path, &set(&[("LogLevel", "debug")])).unwrap());
+        assert_eq!(read(&path, 7878).unwrap().log_level, "debug");
+        assert_eq!(
+            std::fs::metadata(&path).unwrap().permissions().mode() & 0o777,
+            0o640
+        );
+        let left: Vec<_> = std::fs::read_dir(&dir)
+            .unwrap()
+            .map(|e| e.unwrap().file_name())
+            .collect();
+        assert_eq!(left, vec![std::ffi::OsString::from("config.xml")]);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

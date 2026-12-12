@@ -1055,8 +1055,10 @@ been 20 MB since 20 November 2026 (section 21.11).
     own folder (the installation mounted as Unarr's data, or copied there)
     is read in place; one Unarr did not write is kept even when another
     original is pointed at. A marker (`.config.xml.unarr`) names the files
-    Unarr itself wrote, which are the only ones a later import replaces. The
-    phase 1 fix had rewritten the user's file with the settings Unarr keeps.
+    Unarr itself wrote, which are the only ones a later import replaces,
+    and the only ones a saved `config/host` is written into (issue #141).
+    The phase 1 fix had rewritten the user's file with the settings Unarr
+    keeps.
   - A scene mapping with a season but no scene season shifts nothing: the
     originals compare a nullable, which is false on null. Over a hundred
     fixture rows have that shape; `Dragons.Defenders.of.Berk.S02E05` mapped
@@ -1305,9 +1307,24 @@ been 20 MB since 20 November 2026 (section 21.11).
   Series Folders is set, as the originals do. The series an
   import list brings are added one after the other, each in its own
   transaction, where the originals insert the batch at once.
-- **Host settings never rewrite the original's `config.xml`.** A saved
-  `config/host` is kept as overrides in the database, applied at start and
-  in memory. The session cookie keeps the name it had at start, as the
+- **Host settings never rewrite the original's `config.xml`; they go into
+  Unarr's own.** A saved `config/host` (and `ResetApiKey`) is written into
+  the `config.xml` Unarr wrote, the one with the marker of the security
+  review below (`.config.xml.unarr`), a file of its own (not a link) that
+  is not the original's read in place: the settings sent, as
+  `ConfigFileProvider.SaveConfigDictionary` writes them, an element with
+  the same text left alone, a missing one added at the end, every other
+  byte kept; through a temporary file renamed over it, with the file's
+  mode and owner. Nothing is then kept in the database, and the file and
+  the page agree, as in the originals. With an original's file, read in
+  place, the save is kept as overrides in the database (`host_overrides`)
+  and laid over the file at start and in memory: that file is never
+  written. Order at start: `config.xml`, the database overrides, the
+  environment. With Unarr's own file, overrides an earlier build kept are
+  written into it once at start and removed (issue #141: the page said
+  *Debug*, the file `info`, and a hand edit of a saved setting was
+  ignored). If that write fails they stay in the database, laid over the
+  file as before. The session cookie keeps the name it had at start, as the
   originals', so renaming the instance does not log the browser out.
   A save changes the authentication method and requirement, the user name
   and the password; the API key it carries is ignored, as the originals
