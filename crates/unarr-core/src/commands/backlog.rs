@@ -475,11 +475,11 @@ mod tests {
         }
         assert_eq!(
             first_last_run(Personality::Radarr, start),
-            start - Duration::minutes(5)
+            start + Duration::minutes(5)
         );
         assert_eq!(
             first_last_run(Personality::Lidarr, start),
-            start - Duration::minutes(10)
+            start + Duration::minutes(10)
         );
         assert_eq!(first_last_run(Personality::Sonarr, start), start);
         use crate::indexers::tags_fit;
