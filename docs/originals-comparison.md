@@ -495,6 +495,35 @@ Library `real`; Unarr `8db86c9, sha256 f6662db25902`; Sonarr 4.0.20.3014; first 
 | Sonarr /api/v3/queue | 1.2 / 1.3 | 0.4 / 1.9 |
 | Sonarr /api/v3/episode | 4.2 / 32.0 | 2.0 / 4.0 |
 
+### Scaled library, Sonarr alone (issue #143)
+
+The same, on the scaled library. The run names `83f2275-dirty`: the
+documentation changed since `8db86c9`, the binary is the same (its
+SHA-256 is that of the real library's run).
+
+Library `scaled`; Unarr `83f2275-dirty, sha256 f6662db25902`; Sonarr 4.0.20.3014; first start 300 s, idle 900 s, tail 300 s; .NET heap limit 768 MiB; 10 warm-up passes; 2026-12-12.
+
+| | Sonarr | Unarr | Less |
+|---|--:|--:|--:|
+| First answer on its port | 1.24 s | 0.16 s | 7.9× sooner |
+| Idle, at the end of the idle window: RSS | 247 MiB | 34 MiB | 86 % |
+| Same, anonymous memory | 170 MiB | 13 MiB | 92 % |
+| Idle CPU, from minute 5 of the window | 6.2 s/h | 0.4 s/h | 93 % |
+| The reads: CPU | 7.52 s | 1.54 s | 80 % |
+| The reads: time | 7.13 s | 1.62 s | 77 % |
+| Peak anonymous memory during the reads | 313 MiB | 28 MiB | 91 % |
+| Anonymous memory at the end of the tail | 297 MiB | 21 MiB | 93 % |
+| Idle CPU in the tail, from its first minute | 3.3 s/h | 0.4 s/h | 86 % |
+
+| p50 / max, ms | Originals | Unarr |
+|---|--:|--:|
+| Sonarr /api/v3/series | 186.1 / 235.4 | 39.4 / 46.9 |
+| Sonarr /api/v3/history | 51.6 / 66.3 | 19.3 / 21.2 |
+| Sonarr /api/v3/wanted/missing | 15.4 / 33.1 | 9.3 / 10.5 |
+| Sonarr /api/v3/calendar | 72.2 / 100.9 | 5.6 / 8.0 |
+| Sonarr /api/v3/queue | 1.4 / 2.6 | 0.4 / 0.7 |
+| Sonarr /api/v3/episode | 4.9 / 36.9 | 2.1 / 3.9 |
+
 Where Unarr is slower than the original, in these tables (whoever updates
 the tables updates this list from them, as CLAUDE.md says):
 
@@ -525,6 +554,8 @@ hand on each library.
 On the real library, Sonarr alone, in the `8db86c9` run (#143, the
 lookups of the decisions indexed): `/queue` 1.9 ms at the maximum
 against 1.3, a single request; 0.4 ms at p50 against 1.2.
+On the scaled library, Sonarr alone, in the same binary's run, no route
+is slower than the original's, at p50 or at the maximum.
 
 On the real library, in the `6d6c2d3` run (#87, the decisions of a
 Sonarr batch sharing their series and episodes), no route is slower than
@@ -1496,6 +1527,8 @@ idle CPU of each side.
 
 | Date | Library | Unarr | Runs | Originals: idle RSS / CPU | Unarr: idle RSS / CPU | Note |
 |---|---|---|--:|--:|--:|---|
+| 2026-12-12 | scaled, Sonarr alone | `8db86c9` (named `83f2275-dirty`, the same binary) | 1 | 247 MiB / 6.2 s/h | 34 MiB / 0.4 s/h | the same, ten warm-up passes; no route slower than the original's |
+| 2026-12-12 | real, Sonarr alone | `8db86c9` | 1 | 220 MiB / 7.0 s/h | 32 MiB / 0.4 s/h | #143 (`sonarr/interactive-search-speed`): the scene mappings indexed by `parse_term` and the blocklist by series, each title parsed once a batch; the first run with `--apps sonarr`, ten warm-up passes (a run with five flagged the original's warm-up and is not written); `/queue` 1.9 ms at the maximum against 1.3, one request; the searches, not in the reads, in the section "Sonarr's searches" |
 | 2026-12-10 | Lidarr scaled | `b28b557` | 1 | 289 MiB / 11.4 s/h | 30 MiB / 0.4 s/h | the first run of `make compare-originals APPS=lidarr`: 180 artists, Lidarr alone; no route slower than the original's (section "Lidarr") |
 | 2026-12-10 | Lidarr fixture | `b28b557` | 1 | 262 MiB / 8.5 s/h | 29 MiB / 0.3 s/h | the first run of `make compare-originals APPS=lidarr` (the run names `2530fab-dirty`, the same binary); `/album` 9.2 ms at the maximum against 7.8, one request (section "Lidarr") |
 | 2026-12-09 | Lidarr fixture, the fixture grown 80 times, the whole backup | `9824802` | 1 | 258 MiB / not measured | 38 MiB alone, 69 MiB with the four personalities / not measured | milestone 6d, second half, by hand: the homelab clients' replay, 6.43 s of CPU against 0.28, every command faster; housekeeping on the backup no longer holds the API (up to 0.9 s before, 0.16 at most after; the original 0.12) (section "Lidarr's homelab clients and housekeeping") |
