@@ -1002,8 +1002,8 @@ pub(crate) mod vectors {
         fn aliases(&self, _: i64) -> Vec<String> {
             Vec::new()
         }
-        fn albums_of(&self, _: &Artist) -> anyhow::Result<Vec<LibraryAlbum>> {
-            Ok(Vec::new())
+        fn albums_of(&self, _: &Artist) -> anyhow::Result<Arc<[LibraryAlbum]>> {
+            Ok(Arc::from(Vec::new()))
         }
         fn track_files(&self, _: i64) -> anyhow::Result<Vec<FileFacts>> {
             Ok(Vec::new())
@@ -1361,7 +1361,7 @@ pub(crate) mod vectors {
         fn aliases(&self, id: i64) -> Vec<String> {
             NoLibrary.aliases(id)
         }
-        fn albums_of(&self, a: &Artist) -> anyhow::Result<Vec<LibraryAlbum>> {
+        fn albums_of(&self, a: &Artist) -> anyhow::Result<Arc<[LibraryAlbum]>> {
             NoLibrary.albums_of(a)
         }
         fn track_files(&self, id: i64) -> anyhow::Result<Vec<FileFacts>> {
