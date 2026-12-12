@@ -118,7 +118,7 @@ pub async fn artist_search(
 
 /// `SearchForBulkAlbums`: the albums one after the other, the one searched
 /// longest ago first.
-async fn search_bulk(
+pub(crate) async fn search_bulk(
     side: &MusicSide,
     mut albums: Vec<store::Album>,
     user_invoked: bool,
@@ -159,48 +159,61 @@ async fn wanted(
     now: DateTime<Utc>,
 ) -> anyhow::Result<Vec<store::Album>> {
     let queued: Vec<i64> = side.downloads.queue().iter().filter_map(|q| q.album_id).collect();
+    db.call(move |conn| wanted_albums(conn, &queued, artist_id, cutoff, now))
+        .await
+}
+
+/// The albums of the missing list (`cutoff` false) or of the cutoff-unmet
+/// one (true), monitored, of monitored artists, without `queued`, by id.
+pub(crate) fn wanted_albums(
+    conn: &rusqlite::Connection,
+    queued: &[i64],
+    artist_id: Option<i64>,
+    cutoff: bool,
+    now: DateTime<Utc>,
+) -> anyhow::Result<Vec<store::Album>> {
     let now_text = crate::time::format_utc(now);
-    db.call(move |conn| {
-        let filter = if cutoff {
-            "WHERE b.monitored = 1 AND a.monitored = 1 AND EXISTS (SELECT 1 FROM track_files f WHERE f.album_id = b.id)"
-        } else {
-            "WHERE b.monitored = 1 AND a.monitored = 1 AND b.release_date <= ?1 AND EXISTS (
-                SELECT 1 FROM tracks t JOIN album_releases r ON r.id = t.album_release_id
-                 WHERE r.album_id = b.id AND r.monitored = 1 AND t.track_file_id = 0)"
-        };
-        let albums = if cutoff {
-            store::albums_where(conn, &format!("{filter} ORDER BY b.id"), [])?
-        } else {
-            store::albums_where(conn, &format!("{filter} ORDER BY b.id"), [now_text])?
-        };
-        let profiles = crate::store::catalog::list_quality_profiles(conn)?;
-        let artists = store::list_artists(conn)?;
-        let mut out = Vec::new();
-        for album in albums {
-            if queued.contains(&album.id) || artist_id.is_some_and(|id| id != album.artist_id) {
+    let filter = if cutoff {
+        "WHERE b.monitored = 1 AND a.monitored = 1 AND EXISTS (SELECT 1 FROM track_files f WHERE f.album_id = b.id)"
+    } else {
+        "WHERE b.monitored = 1 AND a.monitored = 1 AND b.release_date <= ?1 AND EXISTS (
+            SELECT 1 FROM tracks t JOIN album_releases r ON r.id = t.album_release_id
+             WHERE r.album_id = b.id AND r.monitored = 1 AND t.track_file_id = 0)"
+    };
+    let albums = if cutoff {
+        store::albums_where(conn, &format!("{filter} ORDER BY b.id"), [])?
+    } else {
+        store::albums_where(conn, &format!("{filter} ORDER BY b.id"), [now_text])?
+    };
+    let profiles = crate::store::catalog::list_quality_profiles(conn)?;
+    let artists = store::list_artists(conn)?;
+    let mut out = Vec::new();
+    for album in albums {
+        if queued.contains(&album.id) || artist_id.is_some_and(|id| id != album.artist_id) {
+            continue;
+        }
+        if cutoff {
+            let Some(profile) = artists
+                .iter()
+                .find(|a| a.id == album.artist_id)
+                .and_then(|a| profiles.iter().find(|p| p.id == a.quality_profile_id))
+            else {
+                continue;
+            };
+            let files = store::track_files_where(conn, "WHERE f.album_id = ?1", [album.id])?;
+            let below = files.iter().any(|f| {
+                crate::profile::quality_cutoff_not_met(
+                    profile,
+                    crate::music::decision::quality_of(&f.quality).quality_id,
+                )
+            });
+            if !below {
                 continue;
             }
-            if cutoff {
-                let Some(profile) = artists
-                    .iter()
-                    .find(|a| a.id == album.artist_id)
-                    .and_then(|a| profiles.iter().find(|p| p.id == a.quality_profile_id))
-                else {
-                    continue;
-                };
-                let files = store::track_files_where(conn, "WHERE f.album_id = ?1", [album.id])?;
-                let below = files.iter().any(|f| {
-                    crate::profile::quality_cutoff_not_met(profile, crate::music::decision::quality_of(&f.quality).quality_id)
-                });
-                if !below {
-                    continue;
-                }
-            }
-            out.push(album);
         }
-        Ok(out)
-    })
-    .await
+        out.push(album);
+    }
+    Ok(out)
 }
 
 /// `Execute(MissingAlbumSearchCommand)`.

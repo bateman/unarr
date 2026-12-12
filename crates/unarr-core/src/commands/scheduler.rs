@@ -190,8 +190,26 @@ fn prowlarr_tasks(conn: &Connection) -> anyhow::Result<Vec<(String, i64)>> {
     .collect())
 }
 
-/// The default tasks of an application, `(type name, interval)`.
-fn tasks_for(conn: &Connection, personality: crate::Personality) -> anyhow::Result<Vec<(String, i64)>> {
+/// The default tasks of an application, `(type name, interval)`, with
+/// Unarr's backlog search when its settings turn it on: off, the list is
+/// the original's.
+fn tasks_for(
+    conn: &Connection,
+    personality: crate::Personality,
+    backlog: super::backlog::Settings,
+) -> anyhow::Result<Vec<(String, i64)>> {
+    let mut tasks = original_tasks_for(conn, personality)?;
+    if backlog.enabled() && super::backlog::applies_to(personality) {
+        tasks.push((super::backlog::TYPE_NAME.to_string(), backlog.minutes));
+    }
+    Ok(tasks)
+}
+
+/// The default tasks of an application as its original has them.
+fn original_tasks_for(
+    conn: &Connection,
+    personality: crate::Personality,
+) -> anyhow::Result<Vec<(String, i64)>> {
     match personality {
         crate::Personality::Radarr => radarr_tasks(conn),
         crate::Personality::Prowlarr => prowlarr_tasks(conn),
@@ -220,13 +238,27 @@ pub fn ensure_defaults(conn: &Connection, now: DateTime<Utc>) -> anyhow::Result<
     ensure_defaults_for(conn, crate::Personality::Sonarr, now)
 }
 
-/// [`ensure_defaults`] with the default tasks of one application.
+/// [`ensure_defaults`] with the default tasks of one application, and
+/// the backlog search its settings ask for.
 pub fn ensure_defaults_for(
     conn: &Connection,
     personality: crate::Personality,
     now: DateTime<Utc>,
 ) -> anyhow::Result<()> {
-    let defaults = tasks_for(conn, personality)?;
+    ensure_defaults_with(conn, personality, super::backlog::settings(personality), now)
+}
+
+/// [`ensure_defaults_for`] with the backlog settings given. A backlog
+/// search turned off is removed with the tasks the application no longer
+/// has; one newly turned on counts as run at the start, moved back by the
+/// application's offset (`backlog::first_last_run`).
+pub fn ensure_defaults_with(
+    conn: &Connection,
+    personality: crate::Personality,
+    backlog: super::backlog::Settings,
+    now: DateTime<Utc>,
+) -> anyhow::Result<()> {
+    let defaults = tasks_for(conn, personality, backlog)?;
     let current = store::providers::list_scheduled_tasks(conn)?;
     for job in &current {
         if !defaults.iter().any(|(name, _)| *name == job.type_name) {
@@ -238,16 +270,23 @@ pub fn ensure_defaults_for(
         let type_name = type_name.as_str();
         match current.iter().find(|t| t.type_name == type_name) {
             Some(existing) => store::providers::set_scheduled_task_interval(conn, existing.id, interval)?,
-            None => store::providers::insert_scheduled_task(
-                conn,
-                &ScheduledTask {
-                    id: 0,
-                    type_name: type_name.to_string(),
-                    interval_minutes: interval,
-                    last_execution: Some(now),
-                    last_start_time: Some(now),
-                },
-            )?,
+            None => {
+                let last = if type_name == super::backlog::TYPE_NAME {
+                    super::backlog::first_last_run(personality, now)
+                } else {
+                    now
+                };
+                store::providers::insert_scheduled_task(
+                    conn,
+                    &ScheduledTask {
+                        id: 0,
+                        type_name: type_name.to_string(),
+                        interval_minutes: interval,
+                        last_execution: Some(last),
+                        last_start_time: Some(last),
+                    },
+                )?
+            }
         }
     }
     Ok(())
@@ -260,7 +299,7 @@ pub fn refresh_intervals(conn: &Connection) -> anyhow::Result<()> {
 
 /// [`refresh_intervals`] with the default tasks of one application.
 pub fn refresh_intervals_for(conn: &Connection, personality: crate::Personality) -> anyhow::Result<()> {
-    let defaults = tasks_for(conn, personality)?;
+    let defaults = tasks_for(conn, personality, super::backlog::settings(personality))?;
     for task in store::providers::list_scheduled_tasks(conn)? {
         if let Some((_, interval)) = defaults.iter().find(|(name, _)| *name == task.type_name) {
             if *interval != task.interval_minutes {
@@ -543,5 +582,79 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn the_backlog_search_is_a_task_only_while_it_is_turned_on() {
+        use super::super::backlog::{self, Settings};
+        use crate::Personality;
+        let now = Utc.with_ymd_and_hms(2026, 12, 1, 12, 0, 0).unwrap();
+        let on = Settings {
+            minutes: 60,
+            count: 3,
+        };
+        for (personality, originals) in [
+            (Personality::Sonarr, 11),
+            (Personality::Radarr, 12),
+            (Personality::Lidarr, 10),
+            (Personality::Prowlarr, 9),
+        ] {
+            let db = Db::open_in_memory_for(personality).unwrap();
+            db.call_blocking(move |conn| {
+                // Off: the original's tasks and no other.
+                ensure_defaults_with(conn, personality, Settings::default(), now)?;
+                let tasks = store::providers::list_scheduled_tasks(conn)?;
+                assert_eq!(tasks.len(), originals, "{personality:?}");
+                assert!(tasks.iter().all(|t| t.type_name != backlog::TYPE_NAME));
+                // On: one more, in the three that have a backlog.
+                ensure_defaults_with(conn, personality, on, now)?;
+                let tasks = store::providers::list_scheduled_tasks(conn)?;
+                let task = tasks.iter().find(|t| t.type_name == backlog::TYPE_NAME);
+                if personality == Personality::Prowlarr {
+                    assert!(task.is_none());
+                    assert_eq!(tasks.len(), originals);
+                    return Ok(());
+                }
+                assert_eq!(tasks.len(), originals + 1, "{personality:?}");
+                let task = task.expect("the backlog task");
+                assert_eq!(task.interval_minutes, 60);
+                // Newly registered, it counts as run at the start, moved
+                // back by the app's offset.
+                assert_eq!(task.last_execution, Some(now - backlog::offset(personality)));
+                assert_eq!(
+                    CommandBody::from_type_name(&task.type_name),
+                    Some(CommandBody::BacklogSearch)
+                );
+                assert!(CommandBody::BacklogSearch.runs_in(personality));
+                // A new interval is taken; a stored run is kept.
+                let later = now + Duration::hours(2);
+                ensure_defaults_with(conn, personality, Settings { minutes: 90, ..on }, later)?;
+                let task = store::providers::list_scheduled_tasks(conn)?
+                    .into_iter()
+                    .find(|t| t.type_name == backlog::TYPE_NAME)
+                    .unwrap();
+                assert_eq!(task.interval_minutes, 90);
+                assert_eq!(task.last_execution, Some(now - backlog::offset(personality)));
+                // Turned off again: removed at the next start.
+                ensure_defaults_with(conn, personality, Settings::default(), later)?;
+                let tasks = store::providers::list_scheduled_tasks(conn)?;
+                assert_eq!(tasks.len(), originals);
+                assert!(tasks.iter().all(|t| t.type_name != backlog::TYPE_NAME));
+                Ok(())
+            })
+            .unwrap();
+        }
+        assert!(!CommandBody::BacklogSearch.runs_in(Personality::Prowlarr));
+        assert_eq!(CommandBody::BacklogSearch.type_name(), backlog::TYPE_NAME);
+        // Named as the originals' UIs post it, when it is on; the
+        // settings are not set in this process, so it is off.
+        assert_eq!(
+            CommandBody::parse("backlogsearch", &serde_json::json!({})),
+            Some(CommandBody::BacklogSearch)
+        );
+        assert_eq!(
+            CommandBody::parse_for(Personality::Sonarr, "BacklogSearch", &serde_json::json!({})),
+            None
+        );
     }
 }

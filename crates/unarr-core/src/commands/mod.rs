@@ -4,6 +4,7 @@
 //! due, and a few workers run them; every command is also written to the
 //! `commands` table so it can be read back after it has left the queue.
 
+pub mod backlog;
 pub mod executor;
 pub mod scheduler;
 
@@ -445,6 +446,9 @@ pub enum CommandBody {
     CutoffUnmetAlbumSearch {
         artist_id: Option<i64>,
     },
+    /// Unarr's own backlog search (`backlog`): a few missing and
+    /// cutoff-unmet items, in Sonarr, Radarr and Lidarr, when turned on.
+    BacklogSearch,
 }
 
 /// `(name, .NET type name)` of every command, for `POST /command` (the
@@ -631,6 +635,7 @@ const NAMES: &[(&str, &str)] = &[
         "CutoffUnmetAlbumSearch",
         "NzbDrone.Core.IndexerSearch.CutoffUnmetAlbumSearchCommand",
     ),
+    ("BacklogSearch", backlog::TYPE_NAME),
 ];
 
 /// `QualityModel` as the API carries it.
@@ -853,6 +858,12 @@ impl CommandBody {
                 files: ints(&body["files"]),
             });
         }
+        // The backlog search is a command only where it is turned on:
+        // with it off, the application knows no such name, as the
+        // original does not.
+        if name.trim().eq_ignore_ascii_case("BacklogSearch") && !backlog::settings(personality).enabled() {
+            return None;
+        }
         Self::parse(name, body).filter(|command| command.runs_in(personality))
     }
 
@@ -915,6 +926,7 @@ impl CommandBody {
                             | CommandBody::ResetApiKey
                             | CommandBody::ApplicationUpdateCheck { .. }
                             | CommandBody::RenameMovieFolder { .. }
+                            | CommandBody::BacklogSearch
                     )
             }
             // Lidarr has what its milestones brought so far: the
@@ -952,6 +964,7 @@ impl CommandBody {
                     | CommandBody::DeleteLogFiles
                     | CommandBody::DeleteUpdateLogFiles
                     | CommandBody::ResetApiKey
+                    | CommandBody::BacklogSearch
             ),
             // Prowlarr has what its milestones brought so far: the
             // commands about what it stores, and those with no media.
@@ -1251,6 +1264,7 @@ impl CommandBody {
                 add_new_artists: true,
                 artist_ids: None,
             },
+            "BacklogSearch" => CommandBody::BacklogSearch,
             _ => unreachable!("every name in NAMES is handled"),
         }
     }
@@ -1320,6 +1334,7 @@ impl CommandBody {
             CommandBody::ArtistSearch { .. } => "ArtistSearch",
             CommandBody::MissingAlbumSearch { .. } => "MissingAlbumSearch",
             CommandBody::CutoffUnmetAlbumSearch { .. } => "CutoffUnmetAlbumSearch",
+            CommandBody::BacklogSearch => "BacklogSearch",
         }
     }
 
