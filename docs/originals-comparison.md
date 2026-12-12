@@ -472,9 +472,11 @@ time of the applications' tests of the new indexers through Prowlarr,
 both sides paced by its rate limit. A single run, not repeated.
 
 Lidarr's `/album` on the fixture (the section "Lidarr" below, the
-`b28b557` run): 9.2 ms at the maximum against 7.8, a single request;
-4.9 ms at p50 against 6.5. On the scaled Lidarr library no route is
-slower, at p50 or at the maximum.
+`4d97a76` run): 5.8 ms at p50 against 5.5, 6.4 at the maximum against
+9.0; the `b28b557` run had it the other way round (4.9 against 6.5 at
+p50, 9.2 against 7.8 at the maximum), within what one run tells apart.
+#140 does not touch the route. On the scaled Lidarr library no route is
+slower, at p50 or at the maximum (the `b28b557` run).
 
 Lidarr's `/queue` at work (milestone 6b, the section "Lidarr at work"
 below): 5 ms against 4 on the fixture, six items, a single run by hand.
@@ -881,41 +883,41 @@ single run, not repeated.
 ### Lidarr
 
 `make compare-originals APPS=lidarr`, Lidarr 3.1.6.5079 alone against
-Unarr with `--personalities lidarr`, by the method above. Measured on
-2026-12-10 in the cloud session, one run per library, at `b28b557`
-(`lidarr/compare-originals`): the fixture's run names `2530fab-dirty`,
-the same binary (sha256 `f9f96f53c78a`) before the script's changes were
-committed. The fixture: 9 artists, 3,199 tracks, 311 files. The scaled
+Unarr with `--personalities lidarr`, by the method above. The fixture
+measured on 2026-12-12 in the cloud session at `4d97a76`
+(`lidarr/interactive-search-speed`, #140), with 12 warm-up passes (the
+run with 5 did not settle). The scaled library measured on 2026-12-10 at
+`b28b557` (`lidarr/compare-originals`). The fixture: 9 artists, 3,199 tracks, 311 files. The scaled
 library: 180 artists, 63,980 tracks, 6,220 files, 50,000 history rows.
 
 #### Lidarr's fixture (9 artists)
 
-Library `real`; Unarr `2530fab-dirty, sha256 f9f96f53c78a`; Lidarr 3.1.6.5079; first start 300 s, idle 900 s, tail 300 s; .NET heap limit 768 MiB; 5 warm-up passes; 2026-12-10.
+Library `real`; Unarr `4d97a76, sha256 711fbef9b740`; Lidarr 3.1.6.5079; first start 300 s, idle 900 s, tail 300 s; .NET heap limit 768 MiB; 12 warm-up passes; 2026-12-12.
 
 | | Lidarr | Unarr | Less |
 |---|--:|--:|--:|
-| First answer on its port | 1.18 s | 0.13 s | 9.0× sooner |
-| Idle, at the end of the idle window: RSS | 262 MiB | 29 MiB | 89 % |
-| Same, anonymous memory | 123 MiB | 10 MiB | 92 % |
-| Idle CPU, from minute 5 of the window | 8.5 s/h | 0.3 s/h | 96 % |
-| The reads: CPU | 2.13 s | 0.37 s | 83 % |
-| The reads: time | 2.15 s | 0.43 s | 80 % |
-| Peak anonymous memory during the reads | 162 MiB | 18 MiB | 89 % |
-| Anonymous memory at the end of the tail | 164 MiB | 12 MiB | 92 % |
-| Idle CPU in the tail, from its first minute | 3.4 s/h | 0.1 s/h | 96 % |
+| First answer on its port | 1.17 s | 0.20 s | 5.8× sooner |
+| Idle, at the end of the idle window: RSS | 252 MiB | 29 MiB | 88 % |
+| Same, anonymous memory | 116 MiB | 10 MiB | 91 % |
+| Idle CPU, from minute 5 of the window | 8.3 s/h | 0.4 s/h | 95 % |
+| The reads: CPU | 1.87 s | 0.44 s | 76 % |
+| The reads: time | 1.87 s | 0.50 s | 73 % |
+| Peak anonymous memory during the reads | 162 MiB | 17 MiB | 89 % |
+| Anonymous memory at the end of the tail | 160 MiB | 12 MiB | 92 % |
+| Idle CPU in the tail, from its first minute | 3.3 s/h | 0.3 s/h | 91 % |
 
 | p50 / max, ms | Originals | Unarr |
 |---|--:|--:|
-| Lidarr /api/v1/artist | 10.7 / 13.3 | 1.8 / 2.3 |
-| Lidarr /api/v1/album | 6.5 / 7.8 | 4.9 / 9.2 |
-| Lidarr /api/v1/history | 35.9 / 67.7 | 5.2 / 7.0 |
-| Lidarr /api/v1/wanted/missing | 6.2 / 10.0 | 2.2 / 3.2 |
-| Lidarr /api/v1/wanted/cutoff | 9.1 / 12.1 | 3.1 / 9.0 |
-| Lidarr /api/v1/calendar | 2.7 / 7.6 | 1.3 / 4.2 |
-| Lidarr /api/v1/queue | 1.0 / 2.1 | 0.4 / 0.6 |
-| Lidarr /api/v1/album?artistId= | 4.2 / 44.1 | 1.1 / 2.3 |
-| Lidarr /api/v1/track?artistId= | 24.8 / 169.5 | 0.8 / 1.6 |
-| Lidarr /api/v1/trackfile?artistId= | 3.7 / 7.3 | 1.1 / 2.1 |
+| Lidarr /api/v1/artist | 6.9 / 8.5 | 2.6 / 3.7 |
+| Lidarr /api/v1/album | 5.5 / 9.0 | 5.8 / 6.4 |
+| Lidarr /api/v1/history | 34.5 / 58.7 | 5.7 / 7.6 |
+| Lidarr /api/v1/wanted/missing | 6.8 / 8.2 | 2.6 / 3.4 |
+| Lidarr /api/v1/wanted/cutoff | 10.1 / 12.6 | 3.6 / 5.6 |
+| Lidarr /api/v1/calendar | 3.4 / 4.1 | 1.5 / 1.8 |
+| Lidarr /api/v1/queue | 1.2 / 1.5 | 0.4 / 0.7 |
+| Lidarr /api/v1/album?artistId= | 3.4 / 7.6 | 1.6 / 2.7 |
+| Lidarr /api/v1/track?artistId= | 20.8 / 182.5 | 1.0 / 2.1 |
+| Lidarr /api/v1/trackfile?artistId= | 3.9 / 7.2 | 1.2 / 1.7 |
 
 #### Lidarr's scaled library (180 artists)
 
@@ -1448,6 +1450,7 @@ idle CPU of each side.
 
 | Date | Library | Unarr | Runs | Originals: idle RSS / CPU | Unarr: idle RSS / CPU | Note |
 |---|---|---|--:|--:|--:|---|
+| 2026-12-12 | Lidarr fixture | `4d97a76` | 1 | 252 MiB / 8.3 s/h | 29 MiB / 0.4 s/h | #140 (`lidarr/interactive-search-speed`): searches decided off the database thread on a batch read of the library, the missing tracks read by release; the reads do not include `/release` (section "Lidarr's search on a large library": 18.7 s to 0.2 s); 12 warm-up passes, the run with 5 not settled; `/album` 5.8 ms at p50 against 5.5 (above) |
 | 2026-12-10 | Lidarr scaled | `b28b557` | 1 | 289 MiB / 11.4 s/h | 30 MiB / 0.4 s/h | the first run of `make compare-originals APPS=lidarr`: 180 artists, Lidarr alone; no route slower than the original's (section "Lidarr") |
 | 2026-12-10 | Lidarr fixture | `b28b557` | 1 | 262 MiB / 8.5 s/h | 29 MiB / 0.3 s/h | the first run of `make compare-originals APPS=lidarr` (the run names `2530fab-dirty`, the same binary); `/album` 9.2 ms at the maximum against 7.8, one request (section "Lidarr") |
 | 2026-12-09 | Lidarr fixture, the fixture grown 80 times, the whole backup | `9824802` | 1 | 258 MiB / not measured | 38 MiB alone, 69 MiB with the four personalities / not measured | milestone 6d, second half, by hand: the homelab clients' replay, 6.43 s of CPU against 0.28, every command faster; housekeeping on the backup no longer holds the API (up to 0.9 s before, 0.16 at most after; the original 0.12) (section "Lidarr's homelab clients and housekeeping") |
