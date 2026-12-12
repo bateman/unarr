@@ -5,6 +5,7 @@
 //! settings, the term matcher) is theirs. Lidarr's rejections are plain
 //! messages, with no reason codes.
 
+pub mod batch;
 pub mod engine;
 pub mod mapping;
 pub mod specs;
@@ -21,6 +22,7 @@ use crate::model::{Protocol, QualityModel};
 use crate::music::parser::ParsedAlbumInfo;
 use crate::music::store::{self, Album, Artist};
 
+pub use batch::BatchLookup;
 pub use engine::{decide, prioritize, MusicCatalog};
 
 /// `Rejection`: a message and whether it may pass later.
@@ -118,7 +120,8 @@ pub struct BlocklistFacts {
 pub trait MusicLookup {
     fn artists(&self) -> anyhow::Result<std::sync::Arc<[Artist]>>;
     fn aliases(&self, artist_metadata_id: i64) -> Vec<String>;
-    fn albums_of(&self, artist: &Artist) -> anyhow::Result<Vec<LibraryAlbum>>;
+    /// Shared: a batch asks for an artist's albums at each of its releases.
+    fn albums_of(&self, artist: &Artist) -> anyhow::Result<Arc<[LibraryAlbum]>>;
     fn track_files(&self, album_id: i64) -> anyhow::Result<Vec<FileFacts>>;
     /// `TracksWithoutFiles(albumId).Any()`.
     fn tracks_missing(&self, album_id: i64) -> anyhow::Result<bool>;
@@ -162,20 +165,7 @@ impl<'c> StoreMusicLookup<'c> {
     }
 
     fn all_aliases(&self) -> std::collections::HashMap<i64, Vec<String>> {
-        let read = || -> anyhow::Result<std::collections::HashMap<i64, Vec<String>>> {
-            let mut stmt = self.conn.prepare("SELECT id, aliases FROM artist_metadata")?;
-            let rows = stmt.query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, Option<String>>(1)?)))?;
-            let mut out = std::collections::HashMap::new();
-            for row in rows {
-                let (id, aliases) = row?;
-                let aliases: Vec<String> = aliases
-                    .and_then(|a| serde_json::from_str(&a).ok())
-                    .unwrap_or_default();
-                out.insert(id, aliases);
-            }
-            Ok(out)
-        };
-        read().unwrap_or_else(|e| {
+        batch::all_aliases(self.conn).unwrap_or_else(|e| {
             tracing::warn!(error = %e, "unable to read the artists' aliases");
             std::collections::HashMap::new()
         })
@@ -245,24 +235,52 @@ pub fn library_albums(conn: &Connection, albums: Vec<Album>) -> anyhow::Result<V
             clean_titles.insert(id, clean);
         }
     }
+    // The releases by album, each album's in the order they were read.
+    let mut by_album: std::collections::HashMap<i64, Vec<ReleaseFacts>> = std::collections::HashMap::new();
+    for r in releases {
+        by_album.entry(r.album_id).or_default().push(ReleaseFacts {
+            id: r.id,
+            duration: r.duration,
+            monitored: r.monitored,
+            release_date: r.release_date,
+            track_count: r.track_count,
+        });
+    }
     Ok(albums
         .into_iter()
         .map(|album| LibraryAlbum {
             clean_title: clean_titles.remove(&album.id).unwrap_or_default(),
-            releases: releases
-                .iter()
-                .filter(|r| r.album_id == album.id)
-                .map(|r| ReleaseFacts {
-                    id: r.id,
-                    duration: r.duration,
-                    monitored: r.monitored,
-                    release_date: r.release_date.clone(),
-                    track_count: r.track_count,
-                })
-                .collect(),
+            // An id listed twice gets its releases twice, as the filter
+            // this replaces gave them.
+            releases: by_album.get(&album.id).cloned().unwrap_or_default(),
             album,
         })
         .collect())
+}
+
+/// Which of these albums have a track of their monitored release without
+/// a file (`TracksWithoutFiles(albumId).Any()`), in one query per 500.
+/// `+t.track_file_id` keeps SQLite off the tracks' `track_file_id`
+/// index: by it, each release would read every track without a file of
+/// the library (most of them, in a library of some size), where by
+/// `tracks_album_release` it reads its own tracks.
+pub fn albums_missing_tracks(
+    conn: &Connection,
+    album_ids: &[i64],
+) -> anyhow::Result<std::collections::HashSet<i64>> {
+    let mut out = std::collections::HashSet::new();
+    for chunk in album_ids.chunks(500) {
+        let marks = vec!["?"; chunk.len()].join(", ");
+        let mut stmt = conn.prepare_cached(&format!(
+            "SELECT DISTINCT r.album_id FROM album_releases r JOIN tracks t ON t.album_release_id = r.id
+              WHERE r.album_id IN ({marks}) AND r.monitored = 1 AND +t.track_file_id = 0"
+        ))?;
+        let rows = stmt.query_map(rusqlite::params_from_iter(chunk), |r| r.get::<_, i64>(0))?;
+        for row in rows {
+            out.insert(row?);
+        }
+    }
+    Ok(out)
 }
 
 impl MusicLookup for StoreMusicLookup<'_> {
@@ -282,79 +300,29 @@ impl MusicLookup for StoreMusicLookup<'_> {
             .unwrap_or_default()
     }
 
-    fn albums_of(&self, artist: &Artist) -> anyhow::Result<Vec<LibraryAlbum>> {
+    fn albums_of(&self, artist: &Artist) -> anyhow::Result<Arc<[LibraryAlbum]>> {
         let albums = store::albums_of_metadata(self.conn, artist.metadata.id)?;
-        library_albums(self.conn, albums)
+        Ok(library_albums(self.conn, albums)?.into())
     }
 
     fn track_files(&self, album_id: i64) -> anyhow::Result<Vec<FileFacts>> {
-        Ok(
-            store::track_files_where(self.conn, "WHERE f.album_id = ?1 ORDER BY f.id", [album_id])?
-                .into_iter()
-                .map(|f| FileFacts {
-                    id: f.id,
-                    quality: quality_of(&f.quality),
-                    release_group: f.release_group,
-                    date_added: parse_date(&f.date_added),
-                    path: f.path,
-                })
-                .collect(),
-        )
+        Ok(batch::files_of(self.conn, &[album_id])?
+            .remove(&album_id)
+            .unwrap_or_default())
     }
 
     fn tracks_missing(&self, album_id: i64) -> anyhow::Result<bool> {
-        Ok(self.conn.query_row(
-            "SELECT EXISTS (SELECT 1 FROM tracks t JOIN album_releases r ON r.id = t.album_release_id
-              WHERE r.album_id = ?1 AND r.monitored = 1 AND t.track_file_id = 0)",
-            [album_id],
-            |r| r.get(0),
-        )?)
+        Ok(albums_missing_tracks(self.conn, &[album_id])?.contains(&album_id))
     }
 
     fn history(&self, album_id: i64) -> anyhow::Result<Vec<HistoryFacts>> {
-        let mut stmt = self.conn.prepare_cached(
-            "SELECT event_type, date, quality, download_id, source_title FROM history
-              WHERE album_id = ?1 ORDER BY date DESC, id DESC",
-        )?;
-        let rows = stmt.query_map([album_id], |r| {
-            Ok((
-                r.get::<_, Option<i64>>(0)?,
-                r.get::<_, String>(1)?,
-                r.get::<_, String>(2)?,
-                r.get::<_, Option<String>>(3)?,
-                r.get::<_, String>(4)?,
-            ))
-        })?;
-        let mut out = Vec::new();
-        for row in rows {
-            let (event, date, quality, download_id, source_title) = row?;
-            out.push(HistoryFacts {
-                event_type: event.unwrap_or(0),
-                date: parse_date(&date).unwrap_or_default(),
-                quality: quality_of(&serde_json::from_str(&quality).unwrap_or_default()),
-                download_id,
-                source_title,
-            });
-        }
-        Ok(out)
+        Ok(batch::history_of(self.conn, &[album_id])?
+            .remove(&album_id)
+            .unwrap_or_default())
     }
 
     fn blocklist(&self, artist_id: i64) -> anyhow::Result<Vec<BlocklistFacts>> {
-        let mut stmt = self.conn.prepare_cached(
-            "SELECT source_title, protocol, published_date, size, indexer, torrent_info_hash
-               FROM blocklist WHERE artist_id = ?1",
-        )?;
-        let rows = stmt.query_map([artist_id], |r| {
-            Ok(BlocklistFacts {
-                source_title: r.get(0)?,
-                protocol: parse_protocol(&r.get::<_, Option<String>>(1)?.unwrap_or_default()),
-                published_date: r.get::<_, Option<String>>(2)?.as_deref().and_then(parse_date),
-                size: r.get(3)?,
-                indexer: r.get(4)?,
-                torrent_info_hash: r.get(5)?,
-            })
-        })?;
-        Ok(rows.collect::<Result<_, _>>()?)
+        batch::blocklist_of(self.conn, artist_id)
     }
 
     fn oldest_pending(&self, artist_id: i64, album_ids: &[i64]) -> anyhow::Result<Option<DateTime<Utc>>> {
