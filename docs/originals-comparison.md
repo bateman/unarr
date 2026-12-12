@@ -951,7 +951,7 @@ Library `scaled`; Unarr `4d48f19, sha256 711fbef9b740`; Lidarr 3.1.6.5079; first
 
 On both libraries Lidarr's idle cost is half Sonarr's and Radarr's
 together, and Unarr's Lidarr holds about 30 MiB at rest. `/track` of an
-artist, the original's slowest read in 6a, stays the widest gap: 26.4 ms
+artist, the original's slowest read in 6a, stays the widest gap: 20.9 ms
 at p50 against 0.9 on the scaled library, 139.1 at the maximum. `/album`,
 every album with its releases and statistics, is the narrowest, and
 slower at p50: 88.7 ms against 84.7 on the scaled library.
