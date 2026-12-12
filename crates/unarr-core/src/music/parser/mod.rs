@@ -287,25 +287,50 @@ pub fn parse_album_title_with_search_criteria(
     if !validate_before_parsing(title) {
         return None;
     }
-    let artist = if artist_name == "Various Artists" {
-        "VA".to_string()
-    } else {
-        remove_accent(artist_name)
-    };
-    let release_title = remove_file_extension(title);
-    let simple = simple_title(&release_title, false);
-    let albums = album_titles
-        .iter()
-        .map(|a| escape_for_search(a))
-        .collect::<Vec<_>>()
-        .join("|");
-    let pattern = format!(
-        r"^(\W*|\b)(?<artist>{})(\W*|\b).*(\W*|\b)(?<album>{albums})(\W*|\b)",
-        escape_for_search(&artist)
-    );
-    let re = NetRegex::once(&pattern, true).ok()?;
-    let m = re.captures(&simple)?;
-    Some(finish(album_match(&m, &release_title), title, &release_title, &m))
+    SearchCriteriaPattern::new(artist_name, album_titles).parse(title)
+}
+
+/// The pattern `ParseAlbumTitleWithSearchCriteria` builds of a search's
+/// artist and albums, compiled once for all the releases of the search:
+/// compiling it costs milliseconds, more with an artist's every album,
+/// and the original builds the same pattern for each release.
+pub struct SearchCriteriaPattern {
+    /// `None` when the pattern does not compile: no title then parses.
+    re: Option<NetRegex>,
+}
+
+impl SearchCriteriaPattern {
+    pub fn new(artist_name: &str, album_titles: &[String]) -> SearchCriteriaPattern {
+        let artist = if artist_name == "Various Artists" {
+            "VA".to_string()
+        } else {
+            remove_accent(artist_name)
+        };
+        let albums = album_titles
+            .iter()
+            .map(|a| escape_for_search(a))
+            .collect::<Vec<_>>()
+            .join("|");
+        let pattern = format!(
+            r"^(\W*|\b)(?<artist>{})(\W*|\b).*(\W*|\b)(?<album>{albums})(\W*|\b)",
+            escape_for_search(&artist)
+        );
+        SearchCriteriaPattern {
+            re: NetRegex::once(&pattern, true).ok(),
+        }
+    }
+
+    /// `ParseAlbumTitleWithSearchCriteria(title, artist, albums)`.
+    pub fn parse(&self, title: &str) -> Option<ParsedAlbumInfo> {
+        if !validate_before_parsing(title) {
+            return None;
+        }
+        let re = self.re.as_ref()?;
+        let release_title = remove_file_extension(title);
+        let simple = simple_title(&release_title, false);
+        let m = re.captures(&simple)?;
+        Some(finish(album_match(&m, &release_title), title, &release_title, &m))
+    }
 }
 
 /// `ParseAlbumMatchCollection`.

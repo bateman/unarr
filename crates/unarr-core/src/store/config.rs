@@ -124,6 +124,11 @@ pub fn set_meta(conn: &Connection, key: &str, value: &str) -> anyhow::Result<()>
     Ok(())
 }
 
+pub fn delete_meta(conn: &Connection, key: &str) -> anyhow::Result<()> {
+    conn.execute("DELETE FROM meta WHERE key = ?1", params![key])?;
+    Ok(())
+}
+
 pub fn meta(conn: &Connection, key: &str) -> anyhow::Result<Option<String>> {
     Ok(conn
         .query_row("SELECT value FROM meta WHERE key = ?1", params![key], |r| {

@@ -111,6 +111,15 @@ Discord and the webhook as the originals do ("Radarr updated from 0.1.0 to
 moves only with a new pin. The first start after this change records its
 version and tells nobody.
 
+Host settings saved in *Settings → General* (`PUT config/host`) were kept
+in the database and never written to `config.xml`, even to the copy Unarr
+wrote in its own folder: the file disagreed with the page, and a hand edit
+of it was ignored for any setting ever saved (#141). A `config.xml` Unarr
+wrote (marked by `.config.xml.unarr`) now takes the saved settings, as the
+originals write theirs; the first start after this change moves those an
+earlier build kept in the database into it. An original's `config.xml`
+read in place is still never written.
+
 **From a `main` build before `4600d61`**: Sonarr's "Backup Now" wrote its
 backups under `Backups/scheduled`: listed as scheduled, and deleted by
 the next scheduled backup once older than the retention (28 days unless

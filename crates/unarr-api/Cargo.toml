@@ -16,6 +16,8 @@ panic-switch = ["unarr-core/panic-switch"]
 [dependencies]
 fancy-regex.workspace = true
 unarr-core.workspace = true
+# Writes a saved `config/host` into Unarr's own `config.xml`.
+unarr-import.workspace = true
 anyhow.workspace = true
 serde.workspace = true
 serde_json.workspace = true
@@ -39,7 +41,6 @@ futures-util = "0.3"
 [dev-dependencies]
 # The progress handler counts the database's work in a test (issue #143).
 rusqlite = { workspace = true, features = ["hooks"] }
-unarr-import.workspace = true
 unarr-mock.workspace = true
 tower = { version = "0.5", features = ["util"] }
 http-body-util = "0.1"

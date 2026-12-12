@@ -418,6 +418,52 @@ fn load_or_create_config(
     Ok(cfg)
 }
 
+/// The `config.xml` a saved `config/host` is written into: the one in
+/// Unarr's own folder when Unarr wrote it (the marker is there), it is a
+/// file of its own (not a link) and it is not the original's read in place.
+/// `None` otherwise: an original's file is never rewritten.
+fn own_config_file(own_dir: &Path, legacy: Option<&Path>) -> Option<PathBuf> {
+    let own = own_dir.join("config.xml");
+    let regular = std::fs::symlink_metadata(&own).is_ok_and(|m| m.file_type().is_file());
+    let original = legacy.is_some_and(|d| same_file(&own, &d.join("config.xml")));
+    (regular && own_dir.join(WRITTEN_BY_UNARR).is_file() && !original).then_some(own)
+}
+
+/// Host settings saved through the API, laid over those of `config.xml`.
+/// With a file of Unarr's own (`config_file`), those an earlier Unarr kept
+/// in the database are written into it once and removed from the
+/// database: from then on the file says what the page says, and a hand
+/// edit of it takes effect at the next start. With an original's file,
+/// they stay in the database and are laid over it at every start.
+fn take_saved_host_settings(
+    db: &Db,
+    host: &mut HostConfig,
+    config_file: Option<&Path>,
+) -> anyhow::Result<()> {
+    use unarr_api::routes::settings_writes as w;
+    let saved = db.call_blocking(|conn| unarr_core::store::config::meta(conn, w::HOST_OVERRIDES))?;
+    let overrides = w::parse_saved_host_overrides(saved.as_deref());
+    if overrides.is_empty() {
+        return Ok(());
+    }
+    if let Some(path) = config_file {
+        // Every one: the file must say what the database said.
+        match w::write_host_settings(path, host, &overrides, false) {
+            Ok(()) => {
+                db.call_blocking(|conn| unarr_core::store::config::delete_meta(conn, w::HOST_OVERRIDES))?;
+                tracing::info!(path = %path.display(), "moved the host settings saved in the database into config.xml");
+            }
+            Err(e) => tracing::warn!(
+                path = %path.display(),
+                error = %format!("{e:#}"),
+                "could not write the saved host settings into config.xml; they stay in the database"
+            ),
+        }
+    }
+    w::apply_host_overrides(host, &overrides);
+    Ok(())
+}
+
 /// Whether two paths name one file, through symlinks and `..`.
 fn same_file(a: &Path, b: &Path) -> bool {
     match (std::fs::canonicalize(a), std::fs::canonicalize(b)) {
@@ -666,12 +712,8 @@ fn open_personality(personality: Personality, args: &Args, logs: &LogBuffer) -> 
     let legacy = legacy_source(personality, &own_dir, &args.data, &args.import_from);
     let (db, mut host) = open_restoring(personality, &own_dir, legacy.as_deref())?;
 
-    // Host settings saved through the API since: the original's
-    // config.xml is never rewritten, they are laid over it.
-    let saved = db.call_blocking(|conn| {
-        unarr_core::store::config::meta(conn, unarr_api::routes::settings_writes::HOST_OVERRIDES)
-    })?;
-    unarr_api::routes::settings_writes::apply_saved_host_overrides(&mut host, saved.as_deref());
+    let config_file = own_config_file(&own_dir, legacy.as_deref());
+    take_saved_host_settings(&db, &mut host, config_file.as_deref())?;
     // The environment wins over both, and the listener must hear of it:
     // the port and the address are read here.
     host.apply_environment(personality.app_name(), std::env::vars());
@@ -688,7 +730,8 @@ fn open_personality(personality: Personality, args: &Args, logs: &LogBuffer) -> 
         other => other.to_string(),
     };
     let settings = Settings::from_host_config(host, personality);
-    let runtime = RuntimeInfo::detect(own_dir);
+    let mut runtime = RuntimeInfo::detect(own_dir);
+    runtime.config_file = config_file;
     // The posters the original already downloaded, copied once into Unarr's
     // own folder: refreshes write there, never into the original's.
     if let Some(covers) = legacy.map(|d| d.join("MediaCover")).filter(|d| d.is_dir()) {
@@ -1374,6 +1417,118 @@ mod tests {
         std::fs::write(other.join("config.xml"), changed).unwrap();
         let cfg = load_or_create_config(Personality::Sonarr, &own_dir, Some(&other), false).unwrap();
         assert_eq!(cfg.api_key, "0123456789abcdef0123456789abcdef");
+        assert_eq!(std::fs::read(own_dir.join("config.xml")).unwrap(), original);
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Host settings an earlier Unarr kept in the database (issue #141):
+    /// with a `config.xml` Unarr wrote, they go into the file once and
+    /// leave the database, and a hand edit of the file then takes effect at
+    /// the next start; the environment still wins over both.
+    #[test]
+    fn saved_host_settings_move_into_unarrs_own_config_once() {
+        let dir = std::env::temp_dir().join(format!("unarr-config-migrate-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let own_dir = dir.join("radarr");
+        std::fs::create_dir_all(&own_dir).unwrap();
+        let p = Personality::Radarr;
+        let (db, mut host) = open_database(p, &own_dir, None).unwrap();
+        let path = own_config_file(&own_dir, None).expect("a generated config.xml is Unarr's own");
+        assert_eq!(host.log_level, "info");
+        db.call_blocking(|conn| {
+            unarr_core::store::config::set_meta(
+                conn,
+                unarr_api::routes::settings_writes::HOST_OVERRIDES,
+                r#"{"logLevel":"debug","instanceName":"Radarr 4K"}"#,
+            )
+        })
+        .unwrap();
+
+        take_saved_host_settings(&db, &mut host, Some(&path)).unwrap();
+        assert_eq!(host.log_level, "debug");
+        assert_eq!(
+            meta(&db, unarr_api::routes::settings_writes::HOST_OVERRIDES),
+            None
+        );
+        let text = std::fs::read_to_string(&path).unwrap();
+        assert!(text.contains("<LogLevel>debug</LogLevel>"), "{text}");
+        assert!(text.contains("<InstanceName>Radarr 4K</InstanceName>"), "{text}");
+        assert_eq!(text.matches("<LogLevel>").count(), 1, "{text}");
+
+        // A hand edit of the file, then a start: the file says.
+        std::fs::write(
+            &path,
+            text.replace("<LogLevel>debug</LogLevel>", "<LogLevel>trace</LogLevel>"),
+        )
+        .unwrap();
+        drop(db);
+        let (db, mut host) = open_database(p, &own_dir, None).unwrap();
+        take_saved_host_settings(&db, &mut host, own_config_file(&own_dir, None).as_deref()).unwrap();
+        assert_eq!(host.log_level, "trace");
+
+        // The environment wins, and is never written.
+        host.apply_environment(
+            p.app_name(),
+            [("RADARR__LOG__LEVEL".to_string(), "warn".to_string())],
+        );
+        assert_eq!(host.log_level, "warn");
+        assert!(std::fs::read_to_string(&path)
+            .unwrap()
+            .contains("<LogLevel>trace</LogLevel>"));
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A `config.xml` Unarr did not write, or the original's read in place
+    /// with Unarr's marker next to it: never written; what was saved stays
+    /// in the database and is laid over it at every start.
+    #[test]
+    fn saved_host_settings_never_go_into_an_originals_config() {
+        let dir = std::env::temp_dir().join(format!("unarr-config-keep-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let own_dir = dir.join("sonarr");
+        std::fs::create_dir_all(&own_dir).unwrap();
+        let fixture = Path::new(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/fixtures/sonarr"
+        ));
+        let original = std::fs::read(fixture.join("config.xml")).unwrap();
+        std::fs::write(own_dir.join("config.xml"), &original).unwrap();
+        let p = Personality::Sonarr;
+
+        // No marker.
+        assert_eq!(own_config_file(&own_dir, None), None);
+        // A marker, but the file is the original read in place.
+        std::fs::write(own_dir.join(WRITTEN_BY_UNARR), "").unwrap();
+        assert_eq!(own_config_file(&own_dir, Some(&own_dir)), None);
+        std::fs::remove_file(own_dir.join(WRITTEN_BY_UNARR)).unwrap();
+        // A link to an original, with a marker.
+        #[cfg(unix)]
+        {
+            let linked = dir.join("linked");
+            std::fs::create_dir_all(&linked).unwrap();
+            std::os::unix::fs::symlink(fixture.join("config.xml"), linked.join("config.xml")).unwrap();
+            std::fs::write(linked.join(WRITTEN_BY_UNARR), "").unwrap();
+            assert_eq!(own_config_file(&linked, None), None);
+        }
+
+        let (db, mut host) = open_database(p, &own_dir, None).unwrap();
+        let saved = r#"{"logLevel":"trace"}"#;
+        db.call_blocking(move |conn| {
+            unarr_core::store::config::set_meta(
+                conn,
+                unarr_api::routes::settings_writes::HOST_OVERRIDES,
+                saved,
+            )
+        })
+        .unwrap();
+        take_saved_host_settings(&db, &mut host, own_config_file(&own_dir, None).as_deref()).unwrap();
+        assert_eq!(host.log_level, "trace");
+        assert_eq!(
+            meta(&db, unarr_api::routes::settings_writes::HOST_OVERRIDES).as_deref(),
+            Some(saved)
+        );
         assert_eq!(std::fs::read(own_dir.join("config.xml")).unwrap(), original);
 
         let _ = std::fs::remove_dir_all(&dir);
