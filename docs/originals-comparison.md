@@ -475,8 +475,9 @@ Lidarr's `/album` on the fixture (the section "Lidarr" below, the
 `4d97a76` run): 5.8 ms at p50 against 5.5, 6.4 at the maximum against
 9.0; the `b28b557` run had it the other way round (4.9 against 6.5 at
 p50, 9.2 against 7.8 at the maximum), within what one run tells apart.
-#140 does not touch the route. On the scaled Lidarr library no route is
-slower, at p50 or at the maximum (the `b28b557` run).
+On the scaled library (the `4d48f19` run) `/album` too: 88.7 ms at p50
+against 84.7, 103.8 at the maximum against 130.7; 85.5 against 88.4 in
+the `b28b557` run. #140 does not touch the route.
 
 Lidarr's `/queue` at work (milestone 6b, the section "Lidarr at work"
 below): 5 ms against 4 on the fixture, six items, a single run by hand.
@@ -884,10 +885,10 @@ single run, not repeated.
 
 `make compare-originals APPS=lidarr`, Lidarr 3.1.6.5079 alone against
 Unarr with `--personalities lidarr`, by the method above. The fixture
-measured on 2026-12-12 in the cloud session at `4d97a76`
-(`lidarr/interactive-search-speed`, #140), with 12 warm-up passes (the
-run with 5 did not settle). The scaled library measured on 2026-12-10 at
-`b28b557` (`lidarr/compare-originals`). The fixture: 9 artists, 3,199 tracks, 311 files. The scaled
+measured on 2026-12-12 in the cloud session at `4d97a76`, the scaled
+library at `4d48f19` (the same binary), both on
+`lidarr/interactive-search-speed` (#140), with 12 warm-up passes (the
+fixture's run with 5 did not settle). The fixture: 9 artists, 3,199 tracks, 311 files. The scaled
 library: 180 artists, 63,980 tracks, 6,220 files, 50,000 history rows.
 
 #### Lidarr's fixture (9 artists)
@@ -921,39 +922,39 @@ Library `real`; Unarr `4d97a76, sha256 711fbef9b740`; Lidarr 3.1.6.5079; first s
 
 #### Lidarr's scaled library (180 artists)
 
-Library `scaled`; Unarr `b28b557, sha256 f9f96f53c78a`; Lidarr 3.1.6.5079; first start 300 s, idle 900 s, tail 300 s; .NET heap limit 768 MiB; 5 warm-up passes; 2026-12-10.
+Library `scaled`; Unarr `4d48f19, sha256 711fbef9b740`; Lidarr 3.1.6.5079; first start 300 s, idle 900 s, tail 300 s; .NET heap limit 768 MiB; 12 warm-up passes; 2026-12-12.
 
 | | Lidarr | Unarr | Less |
 |---|--:|--:|--:|
-| First answer on its port | 1.15 s | 0.15 s | 7.9× sooner |
-| Idle, at the end of the idle window: RSS | 289 MiB | 30 MiB | 90 % |
-| Same, anonymous memory | 153 MiB | 11 MiB | 93 % |
-| Idle CPU, from minute 5 of the window | 11.4 s/h | 0.4 s/h | 97 % |
-| The reads: CPU | 9.38 s | 3.42 s | 64 % |
-| The reads: time | 8.72 s | 3.55 s | 59 % |
-| Peak anonymous memory during the reads | 221 MiB | 68 MiB | 69 % |
-| Anonymous memory at the end of the tail | 213 MiB | 14 MiB | 93 % |
-| Idle CPU in the tail, from its first minute | 3.1 s/h | 0.1 s/h | 95 % |
+| First answer on its port | 1.24 s | 0.14 s | 8.6× sooner |
+| Idle, at the end of the idle window: RSS | 258 MiB | 36 MiB | 86 % |
+| Same, anonymous memory | 122 MiB | 15 MiB | 88 % |
+| Idle CPU, from minute 5 of the window | 8.6 s/h | 0.4 s/h | 95 % |
+| The reads: CPU | 8.75 s | 3.50 s | 60 % |
+| The reads: time | 8.05 s | 3.67 s | 54 % |
+| Peak anonymous memory during the reads | 271 MiB | 69 MiB | 74 % |
+| Anonymous memory at the end of the tail | 217 MiB | 15 MiB | 93 % |
+| Idle CPU in the tail, from its first minute | 4.3 s/h | 0.3 s/h | 93 % |
 
 | p50 / max, ms | Originals | Unarr |
 |---|--:|--:|
-| Lidarr /api/v1/artist | 99.0 / 154.4 | 38.6 / 43.1 |
-| Lidarr /api/v1/album | 88.4 / 137.5 | 85.5 / 103.1 |
-| Lidarr /api/v1/history | 63.0 / 81.0 | 12.5 / 16.7 |
-| Lidarr /api/v1/wanted/missing | 22.6 / 33.3 | 12.5 / 14.5 |
-| Lidarr /api/v1/wanted/cutoff | 53.0 / 77.7 | 12.9 / 16.4 |
-| Lidarr /api/v1/calendar | 29.5 / 89.3 | 7.4 / 8.9 |
-| Lidarr /api/v1/queue | 1.3 / 2.0 | 0.3 / 0.6 |
-| Lidarr /api/v1/album?artistId= | 2.8 / 7.6 | 1.1 / 2.2 |
-| Lidarr /api/v1/track?artistId= | 26.4 / 261.9 | 0.7 / 1.7 |
-| Lidarr /api/v1/trackfile?artistId= | 7.5 / 12.7 | 0.9 / 1.7 |
+| Lidarr /api/v1/artist | 88.4 / 152.9 | 33.6 / 40.8 |
+| Lidarr /api/v1/album | 84.7 / 130.7 | 88.7 / 103.8 |
+| Lidarr /api/v1/history | 51.2 / 62.0 | 15.4 / 17.7 |
+| Lidarr /api/v1/wanted/missing | 21.6 / 27.4 | 13.3 / 15.5 |
+| Lidarr /api/v1/wanted/cutoff | 53.7 / 55.7 | 15.6 / 19.1 |
+| Lidarr /api/v1/calendar | 29.7 / 48.6 | 9.2 / 10.0 |
+| Lidarr /api/v1/queue | 1.3 / 1.8 | 0.6 / 0.8 |
+| Lidarr /api/v1/album?artistId= | 3.6 / 8.8 | 1.5 / 2.8 |
+| Lidarr /api/v1/track?artistId= | 20.9 / 139.1 | 0.9 / 2.2 |
+| Lidarr /api/v1/trackfile?artistId= | 6.6 / 10.2 | 1.5 / 2.2 |
 
 On both libraries Lidarr's idle cost is half Sonarr's and Radarr's
 together, and Unarr's Lidarr holds about 30 MiB at rest. `/track` of an
 artist, the original's slowest read in 6a, stays the widest gap: 26.4 ms
-at p50 against 0.7 on the scaled library, 261.9 at the maximum. `/album`,
-every album with its releases and statistics, is the narrowest: 85.5 ms
-against 88.4 on the scaled library.
+at p50 against 0.9 on the scaled library, 139.1 at the maximum. `/album`,
+every album with its releases and statistics, is the narrowest, and
+slower at p50: 88.7 ms against 84.7 on the scaled library.
 
 ### Lidarr by hand (milestone 6a, read-only)
 
@@ -1450,6 +1451,7 @@ idle CPU of each side.
 
 | Date | Library | Unarr | Runs | Originals: idle RSS / CPU | Unarr: idle RSS / CPU | Note |
 |---|---|---|--:|--:|--:|---|
+| 2026-12-12 | Lidarr scaled | `4d48f19` | 1 | 258 MiB / 8.6 s/h | 36 MiB / 0.4 s/h | #140, the same binary as the fixture's `4d97a76` run; 12 warm-up passes; `/album` 88.7 ms at p50 against 84.7, 85.5 against 88.4 in the `b28b557` run, a route #140 does not touch (above) |
 | 2026-12-12 | Lidarr fixture | `4d97a76` | 1 | 252 MiB / 8.3 s/h | 29 MiB / 0.4 s/h | #140 (`lidarr/interactive-search-speed`): searches decided off the database thread on a batch read of the library, the missing tracks read by release; the reads do not include `/release` (section "Lidarr's search on a large library": 18.7 s to 0.2 s); 12 warm-up passes, the run with 5 not settled; `/album` 5.8 ms at p50 against 5.5 (above) |
 | 2026-12-10 | Lidarr scaled | `b28b557` | 1 | 289 MiB / 11.4 s/h | 30 MiB / 0.4 s/h | the first run of `make compare-originals APPS=lidarr`: 180 artists, Lidarr alone; no route slower than the original's (section "Lidarr") |
 | 2026-12-10 | Lidarr fixture | `b28b557` | 1 | 262 MiB / 8.5 s/h | 29 MiB / 0.3 s/h | the first run of `make compare-originals APPS=lidarr` (the run names `2530fab-dirty`, the same binary); `/album` 9.2 ms at the maximum against 7.8, one request (section "Lidarr") |
