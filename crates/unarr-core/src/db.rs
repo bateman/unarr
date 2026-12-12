@@ -37,6 +37,7 @@ const SONARR_MIGRATIONS: &[&str] = &[
     include_str!("../migrations/sonarr/0008_episode_statistics.sql"),
     include_str!("../migrations/sonarr/0009_extra_files.sql"),
     include_str!("../migrations/shared/0010_update_history.sql"),
+    include_str!("../migrations/sonarr/0011_decision_lookups.sql"),
 ];
 
 /// Radarr's: the shared tables as they stood when the movie side was

@@ -93,6 +93,11 @@ pub fn decide(
 struct Shared {
     series: HashMap<i64, Arc<Series>>,
     episodes: HashMap<Vec<i64>, Arc<[Episode]>>,
+    /// The titles parsed so far: the indexers of a search list the same
+    /// release again and again, and parsing a title is most of what a
+    /// decision costs once the lookups are indexed (issue #143). Parsing
+    /// depends on the title and the day alone, both the same in a batch.
+    parsed: HashMap<String, Option<parser::title::ParsedEpisodeInfo>>,
 }
 
 impl Shared {
@@ -168,7 +173,14 @@ fn try_decide(
     shared: &mut Shared,
 ) -> Result<Option<Decision>, mapping::MappingError> {
     let today = ctx.now.date_naive();
-    let mut parsed = parser::parse_title_at(&report.title, today);
+    let mut parsed = match shared.parsed.get(&report.title) {
+        Some(p) => p.clone(),
+        None => {
+            let p = parser::parse_title_at(&report.title, today);
+            shared.parsed.insert(report.title.clone(), p.clone());
+            p
+        }
+    };
     if parsed.as_ref().is_none_or(|p| p.is_possible_special_episode()) {
         let special = mapping::parse_special_episode_title(
             ctx.lookup,
