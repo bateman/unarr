@@ -1312,6 +1312,56 @@ RSS sync is within noise (48.2 and 44.5 MiB): a quarter of its releases
 are of a series in the library. The Radarr rows are the same binary's
 Radarr, unchanged.
 
+### Sonarr's searches (issue #143)
+
+Sonarr's interactive search of a season took 86 s on a homelab library,
+an episode 31 s, with every indexer answer in Prowlarr's cache; Radarr's
+took 282 ms. The indexers are not the cause: on the reproduction below
+the requests of a season search (14 indexers, the id tier, the title
+tier with its two titles, the second pages) all go out within 65 ms,
+in the original's tiers and pages. The time went to the decisions: each
+release looked up its scene mappings by the title the parser found,
+and `scene_mappings.parse_term` had no index, so each lookup read the
+whole table (16,064 rows on the fixture), several times a release, and
+on a database larger than SQLite's page cache, could read it from the disk.
+Radarr's search maps its releases to the movie it searches for and has
+no such lookup. The fix indexes the scene mappings by `parse_term` and
+the blocklist by series (Sonarr's migration 11), and parses each title
+once a batch: the indexers of a search list the same releases again and
+again.
+
+The reproduction, `crates/unarr-api/tests/sonarr_search_speed.rs`: the
+Sonarr fixture's library in a database file, its indexers at mock
+indexers that answer at once, a season search and an episode search of
+Doc (US) (455 releases each) and an RSS sync (90). The same test checks
+that the requests and the decisions are those recorded before the change
+and bounds the database's work per release. Release build (without LTO),
+this container, 2026-12-12, `7844a41` before and `8db86c9` after:
+
+| | Before | After |
+|---|--:|--:|
+| Season search, the first after the start | 964 ms | 446 ms |
+| Episode search | 613 ms | 94 ms |
+| RSS sync, deciding | 164 ms | 39 ms |
+| SQLite steps of the season search | 22,391,800 | 187,800 |
+| Same, per release | 49,212 | 413 |
+
+The first search of a process also compiles the parser's patterns, about
+350 ms of the 446. `make memory-peak`'s scenarios (`--only
+rss,episode-search,episode-search-prowlarr`, three runs, the
+glibc release build of each commit, through Unarr's Prowlarr, which
+caches nothing there), seconds:
+
+| Scenario | Releases | Before | After |
+|---|--:|--:|--:|
+| `rss` | 1106 | 6.44 | 4.82 |
+| `episode-search` | 3337 | 13.18 | 9.61 |
+| `episode-search-prowlarr` | 3342 | 14.06 | 14.06 |
+
+The episode search waits 4.0 s for Prowlarr before its first decision
+in both; the rest is Sonarr's, 3.6 s less. Memory is within noise (the
+rise 95.8 and 94.8 MiB).
+
 ### The image's allocator
 
 The image holds a static musl build. musl's own allocator takes one lock
