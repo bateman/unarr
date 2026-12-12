@@ -19,7 +19,7 @@ use crate::music::decision::specs::{Context, SPECIFICATIONS};
 use crate::music::decision::{
     MusicDecision, MusicLookup, MusicRejection, MusicSearch, QueuedAlbum, RemoteAlbum,
 };
-use crate::music::parser::{parse_album_title, parse_album_title_with_search_criteria, parse_quality};
+use crate::music::parser::{parse_album_title, parse_quality, SearchCriteriaPattern};
 use crate::store;
 
 /// One protocol of Lidarr's delay profile (`DelayProfileProtocolItem`).
@@ -221,6 +221,26 @@ fn map(
     Ok(remote)
 }
 
+/// A search and the pattern its releases are parsed again with when they
+/// do not parse, or do not map, by themselves; compiled at the first
+/// such release, once for the batch.
+struct Searched<'s> {
+    search: &'s MusicSearch,
+    pattern: std::cell::OnceCell<SearchCriteriaPattern>,
+}
+
+impl Searched<'_> {
+    /// `ParseAlbumTitleWithSearchCriteria(title, artist, albums)`.
+    fn parse(&self, title: &str) -> Option<crate::music::parser::ParsedAlbumInfo> {
+        self.pattern
+            .get_or_init(|| {
+                let titles: Vec<String> = self.search.albums.iter().map(|a| a.album.title.clone()).collect();
+                SearchCriteriaPattern::new(&self.search.artist.metadata.name, &titles)
+            })
+            .parse(title)
+    }
+}
+
 /// `GetAlbumDecisions`: one decision per release that parses.
 pub fn decide(
     catalog: &MusicCatalog,
@@ -230,9 +250,13 @@ pub fn decide(
     pushed: bool,
 ) -> Vec<MusicDecision> {
     let mut artists = HashMap::new();
+    let searched = search.map(|search| Searched {
+        search,
+        pattern: std::cell::OnceCell::new(),
+    });
     let mut out = Vec::new();
     for release in releases {
-        let decision = match decide_one(catalog, lookup, release, search, &mut artists) {
+        let decision = match decide_one(catalog, lookup, release, searched.as_ref(), &mut artists) {
             Ok(d) => d,
             Err(e) => {
                 tracing::error!(title = %release.title, error = %format!("{e:#}"), "Couldn't process release.");
@@ -254,18 +278,14 @@ fn decide_one(
     catalog: &MusicCatalog,
     lookup: &dyn MusicLookup,
     release: &ReleaseInfo,
-    search: Option<&MusicSearch>,
+    searched: Option<&Searched>,
     artists: &mut HashMap<i64, Arc<crate::music::store::Artist>>,
 ) -> anyhow::Result<Option<MusicDecision>> {
-    let album_titles = |s: &MusicSearch| s.albums.iter().map(|a| a.album.title.clone()).collect::<Vec<_>>();
+    let search = searched.map(|s| s.search);
     let mut parsed = parse_album_title(&release.title);
     if parsed.is_none() {
-        if let Some(s) = search {
-            parsed = parse_album_title_with_search_criteria(
-                &release.title,
-                &s.artist.metadata.name,
-                &album_titles(s),
-            );
+        if let Some(s) = searched {
+            parsed = s.parse(&release.title);
         }
     }
     let mut decision = None;
@@ -273,13 +293,10 @@ fn decide_one(
         let mut remote = map(lookup, p, release, search, artists)?;
         // Parsed but mapped to nothing: read again with the search's names.
         let unmapped = remote.artist.is_none() || remote.albums.is_empty();
-        if let Some(s) = search.filter(|_| unmapped) {
-            if let Some(again) = parse_album_title_with_search_criteria(
-                &release.title,
-                &s.artist.metadata.name,
-                &album_titles(s),
-            )
-            .filter(|p| !p.artist_name.trim().is_empty())
+        if let Some(s) = searched.filter(|_| unmapped) {
+            if let Some(again) = s
+                .parse(&release.title)
+                .filter(|p| !p.artist_name.trim().is_empty())
             {
                 remote = map(lookup, again, release, search, artists)?;
             }

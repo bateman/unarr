@@ -173,12 +173,15 @@ pub(crate) fn wanted_albums(
     now: DateTime<Utc>,
 ) -> anyhow::Result<Vec<store::Album>> {
     let now_text = crate::time::format_utc(now);
+    // `+t.track_file_id`: each album's tracks by their release, not by
+    // the index of every track without a file (see
+    // `music::decision::albums_missing_tracks`).
     let filter = if cutoff {
         "WHERE b.monitored = 1 AND a.monitored = 1 AND EXISTS (SELECT 1 FROM track_files f WHERE f.album_id = b.id)"
     } else {
         "WHERE b.monitored = 1 AND a.monitored = 1 AND b.release_date <= ?1 AND EXISTS (
             SELECT 1 FROM tracks t JOIN album_releases r ON r.id = t.album_release_id
-             WHERE r.album_id = b.id AND r.monitored = 1 AND t.track_file_id = 0)"
+             WHERE r.album_id = b.id AND r.monitored = 1 AND +t.track_file_id = 0)"
     };
     let albums = if cutoff {
         store::albums_where(conn, &format!("{filter} ORDER BY b.id"), [])?

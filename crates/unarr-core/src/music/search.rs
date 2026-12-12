@@ -7,9 +7,7 @@ use chrono::{DateTime, Utc};
 use crate::db::Db;
 use crate::indexers::rss::ReleaseInfo;
 use crate::indexers::IndexerService;
-use crate::music::decision::{
-    self, library_albums, MusicCatalog, MusicDecision, MusicSearch, StoreMusicLookup,
-};
+use crate::music::decision::{self, library_albums, BatchLookup, MusicCatalog, MusicDecision, MusicSearch};
 use crate::music::downloads::MusicQueueSource;
 use crate::music::request::{AlbumQuery, MusicSearchCriteria};
 use crate::music::store;
@@ -172,23 +170,34 @@ impl MusicSearchService {
                 })
                 .await?;
         }
-        let queue = self.queue();
-        let releases = result.releases;
-        let decisions = self
-            .db
-            .call(move |conn| {
-                let catalog = MusicCatalog::load(conn, now)?.with_queue(queue);
-                let lookup = StoreMusicLookup::new(conn);
-                Ok(decision::decide(
-                    &catalog,
-                    &lookup,
-                    &releases,
-                    Some(&search),
-                    false,
-                ))
-            })
-            .await?;
+        let decisions = self.decide(result.releases, Some(search), false, now).await?;
         Ok(dedupe(decisions))
+    }
+
+    /// `GetSearchDecision` and `GetRssDecision`: the releases decided off
+    /// the database thread, on what `BatchLookup` reads of the library in
+    /// a few short calls, so that other requests are served meanwhile.
+    async fn decide(
+        &self,
+        releases: Vec<ReleaseInfo>,
+        search: Option<MusicSearch>,
+        pushed: bool,
+        now: DateTime<Utc>,
+    ) -> anyhow::Result<Vec<MusicDecision>> {
+        let queue = self.queue();
+        let db = self.db.clone();
+        tokio::task::spawn_blocking(move || {
+            let (catalog, lookup) = BatchLookup::load(&db, now, search.as_ref())?;
+            let catalog = catalog.with_queue(queue);
+            Ok(decision::decide(
+                &catalog,
+                &lookup,
+                &releases,
+                search.as_ref(),
+                pushed,
+            ))
+        })
+        .await?
     }
 
     /// What the indexers list as new.
@@ -203,14 +212,7 @@ impl MusicSearchService {
         pushed: bool,
         now: DateTime<Utc>,
     ) -> anyhow::Result<Vec<MusicDecision>> {
-        let queue = self.queue();
-        self.db
-            .call(move |conn| {
-                let catalog = MusicCatalog::load(conn, now)?.with_queue(queue);
-                let lookup = StoreMusicLookup::new(conn);
-                Ok(decision::decide(&catalog, &lookup, &releases, None, pushed))
-            })
-            .await
+        self.decide(releases, None, pushed, now).await
     }
 
     /// `PrioritizeDecisions` on the catalogue as it is now.

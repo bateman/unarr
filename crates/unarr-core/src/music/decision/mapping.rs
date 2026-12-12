@@ -519,15 +519,16 @@ pub fn get_albums(
             };
             let end = parsed.discography_end;
             return Ok(albums
-                .into_iter()
+                .iter()
                 .filter(|a| {
                     artist.monitored
                         && a.album.monitored
                         && year_of(a.album.release_date.as_deref()).is_some_and(|y| y >= start && y <= end)
                 })
+                .cloned()
                 .collect());
         }
-        return Ok(albums);
+        return Ok(albums.to_vec());
     }
     let year = parsed.release_year;
     if let Some(search) = search {

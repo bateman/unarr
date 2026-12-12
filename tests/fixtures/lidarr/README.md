@@ -13,6 +13,7 @@ Unarr and replay the same requests against it.
 | `schema-81.sql` | The schema the pinned Lidarr creates at its first start, with no rows: the importer's and the anonymiser's tests build their databases on it. |
 | `golden/requests.txt` | The requests replayed, one per line: `name METHOD path [body file]`; `{id:name}` in a path is the id the answer recorded as `name` carried, or its first item's. |
 | `golden/*.json` | `{"request", "recordedAt", "status", "body"}` as recorded by `scripts/record-golden.py` against the real Lidarr. `recordedAt` pins Unarr's clock during the replay. |
+| `search-scale/search.txt`, `search-scale/rss.txt` | Not the original's: Unarr's own decisions, one line per release (title, artist, albums, rejections), on the fake library and releases that `crates/unarr-core/tests/lidarr_search_scale.rs` makes, of an interactive search and of an RSS sync. Recorded at `9453259`, before issue #140's fix, by that commit's `StoreMusicLookup` on the database thread. The library aims blocklist rows, history, pending releases, a queue and a delay at some of the releases, so every specification that reads the library rejects some of them. The test checks that both lookups still decide the same way. |
 
 The whole anonymised backup (284 MB, above GitHub's limit) is never
 committed: it lives under `.cache/lidarr/full/`, for the scale runs

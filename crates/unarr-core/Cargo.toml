@@ -64,3 +64,5 @@ tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros", "test
 axum = { workspace = true, features = ["query", "tokio", "http1"] }
 # The lines the indexers' requests trace, read back in a test.
 tracing-subscriber.workspace = true
+# The statements a Lidarr search runs, counted (`tests/lidarr_search_scale.rs`).
+rusqlite = { workspace = true, features = ["trace"] }
