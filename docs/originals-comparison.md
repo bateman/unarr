@@ -551,11 +551,11 @@ against 1.33 on the whole backup), and Unarr's reads queued behind that
 write wait with it (up to 0.79 s; the original's go on). Three runs by
 hand on each library.
 
-On the real library, Sonarr alone, in the `8db86c9` run (#143, the
-lookups of the decisions indexed): `/queue` 1.9 ms at the maximum
-against 1.3, a single request; 0.4 ms at p50 against 1.2.
-On the scaled library, Sonarr alone, in the same binary's run, no route
-is slower than the original's, at p50 or at the maximum.
+Sonarr alone (the sections "Real library, Sonarr alone" and "Scaled
+library, Sonarr alone" above, the `8db86c9` runs of #143): on the real
+library `/queue`, 1.9 ms at the maximum against 1.3, a single request,
+0.4 ms at p50 against 1.2; on the scaled library no route is slower, at
+p50 or at the maximum.
 
 On the real library, in the `6d6c2d3` run (#87, the decisions of a
 Sonarr batch sharing their series and episodes), no route is slower than
