@@ -463,6 +463,38 @@ Library `scaled`; Unarr `6d6c2d3, sha256 037e0896af70`; Sonarr 4.0.20.3014, Rada
 | Radarr /api/v3/queue | 1.5 / 2.1 | 0.7 / 1.2 |
 | Sonarr /api/v3/episode | 5.9 / 41.2 | 2.6 / 4.4 |
 
+### Real library, Sonarr alone (issue #143)
+
+The change of issue #143 is Sonarr's alone (its decisions and its
+schema), so it is measured with `--apps sonarr`: the original Sonarr
+beside Unarr's Sonarr, Radarr not started on either side. Its tables do
+not replace the two above, which measure Sonarr and Radarr together.
+The first run was flagged (the original's warm-up not settled) and is
+not written; this one has ten warm-up passes.
+
+Library `real`; Unarr `8db86c9, sha256 f6662db25902`; Sonarr 4.0.20.3014; first start 300 s, idle 900 s, tail 300 s; .NET heap limit 768 MiB; 10 warm-up passes; 2026-12-12.
+
+| | Sonarr | Unarr | Less |
+|---|--:|--:|--:|
+| First answer on its port | 1.50 s | 0.16 s | 9.6× sooner |
+| Idle, at the end of the idle window: RSS | 220 MiB | 32 MiB | 86 % |
+| Same, anonymous memory | 142 MiB | 11 MiB | 92 % |
+| Idle CPU, from minute 5 of the window | 7.0 s/h | 0.4 s/h | 94 % |
+| The reads: CPU | 1.08 s | 0.21 s | 81 % |
+| The reads: time | 1.03 s | 0.26 s | 75 % |
+| Peak anonymous memory during the reads | 203 MiB | 20 MiB | 90 % |
+| Anonymous memory at the end of the tail | 204 MiB | 19 MiB | 91 % |
+| Idle CPU in the tail, from its first minute | 4.0 s/h | 0.3 s/h | 93 % |
+
+| p50 / max, ms | Originals | Unarr |
+|---|--:|--:|
+| Sonarr /api/v3/series | 7.4 / 9.3 | 2.7 / 5.5 |
+| Sonarr /api/v3/history | 27.3 / 31.6 | 3.3 / 4.0 |
+| Sonarr /api/v3/wanted/missing | 3.7 / 5.1 | 2.1 / 2.3 |
+| Sonarr /api/v3/calendar | 3.5 / 4.8 | 1.4 / 1.6 |
+| Sonarr /api/v3/queue | 1.2 / 1.3 | 0.4 / 1.9 |
+| Sonarr /api/v3/episode | 4.2 / 32.0 | 2.0 / 4.0 |
+
 Where Unarr is slower than the original, in these tables (whoever updates
 the tables updates this list from them, as CLAUDE.md says):
 
@@ -489,6 +521,10 @@ reads. A write still waits for it, as on the original (up to 1.04 s
 against 1.33 on the whole backup), and Unarr's reads queued behind that
 write wait with it (up to 0.79 s; the original's go on). Three runs by
 hand on each library.
+
+On the real library, Sonarr alone, in the `8db86c9` run (#143, the
+lookups of the decisions indexed): `/queue` 1.9 ms at the maximum
+against 1.3, a single request; 0.4 ms at p50 against 1.2.
 
 On the real library, in the `6d6c2d3` run (#87, the decisions of a
 Sonarr batch sharing their series and episodes), no route is slower than
