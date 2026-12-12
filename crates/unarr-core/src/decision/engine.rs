@@ -89,7 +89,7 @@ pub fn decide(
 #[derive(Debug, Clone)]
 pub enum BatchInput {
     Rss,
-    Search(SearchCriteria),
+    Search(Box<SearchCriteria>),
 }
 
 /// `GetRssDecision` / `GetSearchDecision` of a whole batch, off the

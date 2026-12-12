@@ -672,7 +672,7 @@ impl SearchService {
             queue,
             now,
             releases,
-            decision::BatchInput::Search(criteria),
+            decision::BatchInput::Search(Box::new(criteria)),
         )
         .await?)
     }
