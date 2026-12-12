@@ -1424,19 +1424,21 @@ Radarr, unchanged.
 
 Sonarr's interactive search of a season took 86 s on a homelab library,
 an episode 31 s, with every indexer answer in Prowlarr's cache; Radarr's
-took 282 ms. The indexers are not the cause: on the reproduction below
-the requests of a season search (14 indexers, the id tier, the title
-tier with its two titles, the second pages) all go out within 65 ms,
-in the original's tiers and pages. The time went to the decisions: each
-release looked up its scene mappings by the title the parser found,
-and `scene_mappings.parse_term` had no index, so each lookup read the
-whole table (16,064 rows on the fixture), several times a release, and
-on a database larger than SQLite's page cache, could read it from the disk.
-Radarr's search maps its releases to the movie it searches for and has
-no such lookup. The fix indexes the scene mappings by `parse_term` and
-the blocklist by series (Sonarr's migration 11), and parses each title
-once a batch: the indexers of a search list the same releases again and
-again.
+took 282 ms. On the reproduction below the requests of a season search
+(14 indexers, the id tier, the title tier with its two titles, the
+second pages) all go out within 65 ms, in the original's tiers and
+pages, and the time goes to the decisions: each release looked up its
+scene mappings by the title the parser found, and
+`scene_mappings.parse_term` had no index, so each lookup read the whole
+table (16,064 rows on the fixture), several times a release. Radarr's
+search maps its releases to the movie it searches for and has no such
+lookup. The fix indexes the scene mappings by `parse_term` and the
+blocklist by series (Sonarr's migration 11), and parses each title once
+a batch: the indexers of a search list the same releases again and
+again. What the homelab's search spent its first 62 s on, before its
+last indexer was asked, is not established: the search sends to every
+indexer at once and decides once all have answered, and Prowlarr's
+history dates a request when it arrives, not when its answer leaves.
 
 The reproduction, `crates/unarr-api/tests/sonarr_search_speed.rs`: the
 Sonarr fixture's library in a database file, its indexers at mock
@@ -1469,6 +1471,30 @@ caches nothing there), seconds:
 The episode search waits 4.0 s for Prowlarr before its first decision
 in both; the rest is Sonarr's, 3.6 s less. Memory is within noise (the
 rise 95.8 and 94.8 MiB).
+
+After the review (`sonarr/interactive-search-speed` at its head), a
+batch is decided off the database thread, as Lidarr's since #140: the
+catalog in one call, then each question in a call of its own, asked
+once a batch (the scene mappings of a parsed title, the episodes of a
+season, the blocklist of a series), so that other requests are served
+while a search decides. The reproduction now holds 3,000 blocklisted
+releases of the series searched, which the Blocklist check read again
+for every release, the blocklist indexed or not. Release build (without
+LTO), the same container:
+
+| | `21e2d9b` | After |
+|---|--:|--:|
+| Season search, the first after the start | 3,734 ms | 504 ms |
+| Episode search | 3,761 ms | 147 ms |
+| RSS sync, deciding | 809 ms | 43 ms |
+| SQLite steps of the season search | 30,217,800 | 70,400 |
+
+`21e2d9b` is the branch before the review, on the same reproduction;
+its decisions are the recorded ones too. Most of the episode search's
+147 ms is the Blocklist check's comparison of each release with the
+3,000 titles, as before; the original asks the database for the titles
+that match instead. `make memory-peak` and the comparison's tables above
+were not measured again: the reads of the comparison decide no release.
 
 ### The image's allocator
 

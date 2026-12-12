@@ -1,7 +1,8 @@
 //! Issue #143: Sonarr's searches and RSS sync on the fixture's library (38
 //! series, 16,000 scene mappings, 14 indexers enabled for interactive
-//! search), against mock indexers that answer at once with some 450
-//! releases over the id and title tiers and their pages.
+//! search, 3,000 blocklisted releases of the series searched), against
+//! mock indexers that answer at once with some 450 releases over the id
+//! and title tiers and their pages.
 //!
 //! - The requests and the decisions are those recorded before the fix
 //!   (`tests/fixtures/sonarr/search-speed/`): the same queries, tiers and
@@ -20,7 +21,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
 use chrono::{DateTime, TimeZone, Utc};
-use unarr_core::decision::{self, Decision, DecisionInput};
+use unarr_core::decision::{self, Decision};
 use unarr_core::search::{SearchService, Trigger};
 
 use axum::extract::{Path as UrlPath, RawQuery, State};
@@ -32,6 +33,8 @@ const API_KEY: &str = "0123456789abcdef0123456789abcdef";
 /// "Doc (US)" in the fixture.
 const SERIES_ID: i64 = 9;
 const TVDB_ID: i64 = 433263;
+/// Blocklist rows of the series searched, none of them its releases.
+const BLOCKLISTED: usize = 3000;
 
 fn fixture_dir() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/sonarr")
@@ -202,6 +205,15 @@ async fn library(root: &Path, address: SocketAddr) -> Db {
             unarr_core::store::providers::delete_provider(conn, ProviderKind::Indexer, p.id)?;
             unarr_core::store::providers::insert_provider(conn, &moved)?;
         }
+        // A long blocklist for the series searched, none of it these
+        // releases: every release the blocklist is checked for reads it.
+        for n in 0..BLOCKLISTED {
+            conn.execute(
+                "INSERT INTO blocklist (series_id, episode_ids, source_title, date, protocol, indexer)
+                 VALUES (?1, '[]', ?2, '2026-01-01T00:00:00Z', 'torrent', 'Torznab 7')",
+                rusqlite::params![SERIES_ID, format!("Doc.US.S01E01.Grabbed.Before-OLD{n}")],
+            )?;
+        }
         Ok(())
     })
     .await
@@ -304,10 +316,12 @@ fn recorded(name: &str, got: &str) {
     }
 }
 
-/// Steps per decided release the database may take. A release costs
-/// some 400 to 1,300 with the lookups indexed (fewer in a search, whose
-/// criteria name the series); before the fix it cost 49,000, most of them
-/// reading the 16,000 scene mappings again and again.
+/// Steps per decided release the database may take. A batch reads each
+/// question once and the lookups are indexed: some 150 a release in a
+/// search, 800 in the RSS sync, whose releases are of many series. Before
+/// the fix a release cost 49,000, most of them reading the 16,000 scene
+/// mappings again and again; reading the series' blocklist again for each
+/// release costs some 60,000 with its 3,000 rows.
 const STEPS_PER_RELEASE: u64 = 3_000;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
@@ -358,19 +372,9 @@ async fn searches_ask_the_same_and_decide_the_same_with_bounded_lookups() {
                     .fetch_recent(now)
                     .await
                     .unwrap();
-                db.call(move |conn| {
-                    let catalog = decision::Catalog::load(conn, now)?;
-                    let lookup = decision::StoreLookup::new(conn);
-                    Ok(decision::decide(
-                        &catalog,
-                        &lookup,
-                        now,
-                        releases,
-                        DecisionInput::Rss,
-                    ))
-                })
-                .await
-                .unwrap()
+                decision::decide_off_thread(&db, Vec::new(), now, releases, decision::BatchInput::Rss)
+                    .await
+                    .unwrap()
             }
         };
         let steps = STEPS.load(Ordering::Relaxed);

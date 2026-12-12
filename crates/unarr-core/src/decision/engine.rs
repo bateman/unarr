@@ -84,6 +84,42 @@ pub fn decide(
     decisions
 }
 
+/// What a batch decided off the database thread is decided for: an owned
+/// [`DecisionInput`], to cross to the thread.
+#[derive(Debug, Clone)]
+pub enum BatchInput {
+    Rss,
+    Search(SearchCriteria),
+}
+
+/// `GetRssDecision` / `GetSearchDecision` of a whole batch, off the
+/// database thread: the catalog in one call, then each release's queries
+/// in calls of their own ([`CallLookup`](crate::decision::lookup::CallLookup)),
+/// so that the batch does not hold the thread, and every other request,
+/// for as long as it is decided (issue #143). The decisions are those of
+/// [`decide`] on one connection.
+pub async fn decide_off_thread(
+    db: &crate::db::Db,
+    queue: Vec<crate::decision::QueuedRelease>,
+    now: DateTime<Utc>,
+    releases: Vec<ReleaseInfo>,
+    input: BatchInput,
+) -> anyhow::Result<Vec<Decision>> {
+    let db = db.clone();
+    tokio::task::spawn_blocking(move || {
+        let catalog = db
+            .call_blocking(move |conn| Catalog::load(conn, now))?
+            .with_queue(queue);
+        let lookup = crate::decision::lookup::CallLookup::new(db);
+        let input = match &input {
+            BatchInput::Rss => DecisionInput::Rss,
+            BatchInput::Search(criteria) => DecisionInput::Search(criteria),
+        };
+        Ok(decide(&catalog, &lookup, now, releases, input))
+    })
+    .await?
+}
+
 /// The series and episode lists a batch has mapped its releases to, one
 /// copy each: the decisions about one series, or about the same episodes
 /// (every release of one episode, every pack of one season), and the
@@ -819,7 +855,7 @@ mod tests {
         fn history_for_episode(&self, episode_id: i64) -> Vec<HistoryEntry> {
             self.library.history_for_episode(episode_id)
         }
-        fn blocklist_for_series(&self, series_id: i64) -> Vec<BlocklistEntry> {
+        fn blocklist_for_series(&self, series_id: i64) -> std::sync::Arc<[BlocklistEntry]> {
             self.library.blocklist_for_series(series_id)
         }
         fn free_space(&self, path: &str) -> Option<i64> {
