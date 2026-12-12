@@ -96,6 +96,11 @@ pub struct RuntimeInfo {
     pub os_version: String,
     pub is_docker: bool,
     pub is_user_interactive: bool,
+    /// The `config.xml` a saved `config/host` is written into: Unarr's own
+    /// copy (marked `.config.xml.unarr`). `None` for an original's file,
+    /// read in place and never written: the settings saved are then kept
+    /// in the database (`host_overrides`).
+    pub config_file: Option<PathBuf>,
 }
 
 impl RuntimeInfo {
@@ -114,6 +119,7 @@ impl RuntimeInfo {
             os_version,
             is_docker: std::path::Path::new("/.dockerenv").exists(),
             is_user_interactive: std::io::IsTerminal::is_terminal(&std::io::stdin()),
+            config_file: None,
         }
     }
 }

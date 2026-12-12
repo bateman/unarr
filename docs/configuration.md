@@ -25,13 +25,30 @@ the options.
 
 Each personality keeps the settings of its `config.xml` (port, URL base,
 API key, authentication, log levels), imported from the original or
-generated at a blank start. The original's own file is never rewritten:
-what is saved in Settings > General is laid over it.
+generated at a blank start. Which file a save in Settings > General
+changes:
+
+- **Unarr's own `config.xml`**, the one it wrote in `<data>/<personality>/`
+  at the import or at a blank start (`.config.xml.unarr` next to it says
+  so): the saved settings are written into it, as the originals write
+  theirs. The other elements and their order are kept; the file is
+  replaced at once (a temporary file renamed over it) and keeps its owner
+  and mode. A hand edit of it takes effect at the next start.
+- **An original's `config.xml`**, read in place (the original's folder
+  mounted as Unarr's data, or a file Unarr did not write): never written.
+  The saved settings are kept in Unarr's database and laid over the file.
+
+At start, the settings are read in this order, each over the one before:
+`config.xml`; the settings saved in the database (only with an original's
+file: with Unarr's own, any an earlier version kept there are written into
+the file once and removed from the database); the environment variables
+below.
 
 The originals' environment overrides apply too. Each name is the
 application's name, two underscores, then one of those below, in any case:
 `SONARR__SERVER__PORT`, `RADARR__AUTH__APIKEY`, `PROWLARR__LOG__LEVEL`.
-They win over `config.xml` and the UI. A name not listed here is ignored;
+They win over `config.xml` and the UI, and are never written into the
+file. A name not listed here is ignored;
 a value that cannot be used is ignored with a warning.
 
 | Section | Names, after `<APP>__` |
