@@ -1056,6 +1056,44 @@ items, within what one run tells apart.
 Not measured: the scaled library and a run repeated (`REPEAT`). The
 script's reads (the section "Lidarr" above) do not include the commands.
 
+### Lidarr's search on a large library (#140)
+
+An interactive search took 16 s on the maintainer's library (251,915
+tracks, 4,726 files), every indexer answered from Prowlarr's cache, and
+held every other request meanwhile. Reproduced on 2026-12-12 in the cloud
+session with fake data, the library and releases of
+`crates/unarr-core/tests/lidarr_search_scale.rs` with 160 tracks per
+release in place of 10: 40 artists with four aliases each, one of them
+with 200 albums, 3 releases an album, 245,760 tracks, 3,000 track files;
+310 releases as sixteen mock indexers would list them (the searched
+album, the artist's other albums, its name misspelt, discographies, other
+artists by name and by alias, artists not in the library, titles that do
+not parse). The decisions were made in the release test binary, three
+times each, at `9453259` (before) and on `lidarr/interactive-search-speed`
+(after), with a probe asking the database `SELECT 1` every millisecond
+meanwhile. Not compared with the original Lidarr: the fake library is
+Unarr's own.
+
+| 310 releases, 245,760 tracks | Before | After |
+|---|--:|--:|
+| The decisions, s (three runs) | 18.75 / 18.34 / 19.11 | 0.24 / 0.20 / 0.21 |
+| The longest a request waited for the database, s | 18.75 / 18.34 / 19.11 | 0.062 / 0.046 / 0.045 |
+| Statements run (the test's library, 10 tracks a release) | about 6,700 | 165 |
+
+Before, the lookup was called 6,300 times (3,298 track files, 1,871
+missing tracks, 733 histories, 212 blocklists, 182 discographies of
+three statements each), whence the 6,700. 1,871 of the statements asked whether an album has a track
+without a file, each through the index of every track without a file of
+the library: 0.6 ms each with 15,600 tracks, about 10 ms with 246,000,
+and all of it on the database thread. After, the search reads the
+library in one call, then one per other artist its releases map to
+(about 8 statements each, whatever the number of releases), and decides
+between the calls; the last table row is the bound
+`a_search_reads_the_library_a_bounded_number_of_times` holds. The RSS
+sync, the album and artist searches and pushed releases decide the same
+way. The decisions are the same as before on the reproduction (the test's
+golden).
+
 ### Lidarr's tag reading (milestone 6c, first half)
 
 Measured by hand on 2026-12-08 in the cloud session: the original
