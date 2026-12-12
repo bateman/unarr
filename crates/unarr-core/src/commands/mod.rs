@@ -858,12 +858,6 @@ impl CommandBody {
                 files: ints(&body["files"]),
             });
         }
-        // The backlog search is a command only where it is turned on:
-        // with it off, the application knows no such name, as the
-        // original does not.
-        if name.trim().eq_ignore_ascii_case("BacklogSearch") && !backlog::settings(personality).enabled() {
-            return None;
-        }
         Self::parse(name, body).filter(|command| command.runs_in(personality))
     }
 
@@ -999,6 +993,17 @@ impl CommandBody {
                     )
             }
         }
+    }
+
+    /// [`CommandBody::parse_for`] for `POST /command`: the backlog search
+    /// is posted only where it is turned on; with it off, the application
+    /// knows no such name, as the original does not. A stored one is read
+    /// back with `parse_for`, and does nothing when run.
+    pub fn parse_posted(personality: crate::Personality, name: &str, body: &Value) -> Option<CommandBody> {
+        if name.trim().eq_ignore_ascii_case("BacklogSearch") && !backlog::settings(personality).enabled() {
+            return None;
+        }
+        Self::parse_for(personality, name, body)
     }
 
     /// The command a .NET type name (a scheduled task) names.

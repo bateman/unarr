@@ -98,7 +98,7 @@ pub async fn start(
             ),
         ]));
     }
-    let command = CommandBody::parse_for(state.personality(), name, &body)
+    let command = CommandBody::parse_posted(state.personality(), name, &body)
         .ok_or_else(|| ApiError::Internal(anyhow::anyhow!("Sequence contains no matching element")))?
         .for_trigger(CommandTrigger::Manual);
     let runtime = state.commands()?;

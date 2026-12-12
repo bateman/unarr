@@ -178,7 +178,7 @@ impl IndexerService {
             .enabled_for(purpose, now)
             .await?
             .into_iter()
-            .filter(|d| d.tags.is_empty() || d.tags.iter().any(|t| series_tags.contains(t)))
+            .filter(|d| super::tags_fit(&d.tags, series_tags))
             .collect();
         tracing::info!(count = definitions.len(), interactive, "searching indexers");
         let indexers_searched = definitions.len();
@@ -218,7 +218,7 @@ impl IndexerService {
             .enabled_for(purpose, now)
             .await?
             .into_iter()
-            .filter(|d| d.tags.is_empty() || d.tags.iter().any(|t| movie_tags.contains(t)))
+            .filter(|d| super::tags_fit(&d.tags, movie_tags))
             .collect();
         tracing::info!(count = definitions.len(), interactive, "searching indexers");
         let indexers_searched = definitions.len();
@@ -260,7 +260,7 @@ impl IndexerService {
             .enabled_for(purpose, now)
             .await?
             .into_iter()
-            .filter(|d| d.tags.is_empty() || d.tags.iter().any(|t| artist_tags.contains(t)))
+            .filter(|d| super::tags_fit(&d.tags, artist_tags))
             .collect();
         tracing::info!(count = definitions.len(), interactive, "searching indexers");
         let indexers_searched = definitions.len();

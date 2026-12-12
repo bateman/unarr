@@ -33,6 +33,9 @@ impl Stop {
     }
 }
 
+/// How many of the skipped items the log line names.
+const SKIPPED_NAMED: usize = 5;
+
 /// The run's log line: what it searched, skipped and why it stopped.
 fn summary(
     searched: &[String],
@@ -57,10 +60,18 @@ fn summary(
         ));
     }
     if !skipped.is_empty() {
+        // These are never stamped and come back at every run: the first
+        // few named, the rest counted.
+        let named: Vec<String> = skipped.iter().take(SKIPPED_NAMED).cloned().collect();
+        let more = if skipped.len() > SKIPPED_NAMED {
+            ", …"
+        } else {
+            ""
+        };
         message.push_str(&format!(
-            ", {} skipped: no indexer matches their tags{}",
+            ", {} skipped: no indexer matches their tags ({}{more})",
             skipped.len(),
-            list(skipped)
+            named.join(", ")
         ));
     }
     message.push_str(&format!(". Stopped: {}", stop.as_str()));
@@ -75,7 +86,14 @@ impl Runtime {
     /// `BacklogSearch`: a few of the wanted items searched, the missing
     /// ones first, then the cutoff-unmet ones.
     pub(super) async fn backlog_search(&self, id: i64) -> anyhow::Result<()> {
-        let count = backlog::settings(self.personality).count;
+        let settings = backlog::settings(self.personality);
+        if !settings.enabled() {
+            // A command stored while it was on, restored after it was
+            // turned off.
+            self.progress(id, "Backlog search is off".into());
+            return Ok(());
+        }
+        let count = settings.count;
         let now = self.now();
         let excluded = self.backlog_excluded(now).await?;
         let personality = self.personality;
@@ -109,7 +127,7 @@ impl Runtime {
             }
             if !indexers
                 .iter()
-                .any(|d| backlog::indexer_fits(&d.tags, &unit.tags))
+                .any(|d| crate::indexers::tags_fit(&d.tags, &unit.tags))
             {
                 skipped.push(unit.label);
                 continue;
@@ -273,6 +291,17 @@ mod tests {
         assert_eq!(
             summary(&[], &[], &[], 0, Stop::Done),
             "Backlog search: 0 searched. Stopped: nothing else is due."
+        );
+    }
+
+    #[test]
+    fn the_log_line_names_a_few_of_the_skipped_items() {
+        let skipped: Vec<String> = (1..=8).map(|i| format!("S{i}")).collect();
+        let line = summary(&[], &[], &skipped, 0, Stop::Done);
+        assert_eq!(
+            line,
+            "Backlog search: 0 searched, 8 skipped: no indexer matches their tags (S1, S2, S3, S4, S5, …). \
+             Stopped: nothing else is due."
         );
     }
 }

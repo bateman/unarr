@@ -619,8 +619,8 @@ mod tests {
                 let task = task.expect("the backlog task");
                 assert_eq!(task.interval_minutes, 60);
                 // Newly registered, it counts as run at the start, moved
-                // back by the app's offset.
-                assert_eq!(task.last_execution, Some(now - backlog::offset(personality)));
+                // on by the app's offset.
+                assert_eq!(task.last_execution, Some(now + backlog::offset(personality)));
                 assert_eq!(
                     CommandBody::from_type_name(&task.type_name),
                     Some(CommandBody::BacklogSearch)
@@ -634,7 +634,7 @@ mod tests {
                     .find(|t| t.type_name == backlog::TYPE_NAME)
                     .unwrap();
                 assert_eq!(task.interval_minutes, 90);
-                assert_eq!(task.last_execution, Some(now - backlog::offset(personality)));
+                assert_eq!(task.last_execution, Some(now + backlog::offset(personality)));
                 // Turned off again: removed at the next start.
                 ensure_defaults_with(conn, personality, Settings::default(), later)?;
                 let tasks = store::providers::list_scheduled_tasks(conn)?;
@@ -646,14 +646,19 @@ mod tests {
         }
         assert!(!CommandBody::BacklogSearch.runs_in(Personality::Prowlarr));
         assert_eq!(CommandBody::BacklogSearch.type_name(), backlog::TYPE_NAME);
-        // Named as the originals' UIs post it, when it is on; the
-        // settings are not set in this process, so it is off.
+        // Named as the originals' UIs post it; posted, only when it is
+        // on (the settings are not set in this process, so it is off). A
+        // stored one is still read back.
         assert_eq!(
             CommandBody::parse("backlogsearch", &serde_json::json!({})),
             Some(CommandBody::BacklogSearch)
         );
         assert_eq!(
             CommandBody::parse_for(Personality::Sonarr, "BacklogSearch", &serde_json::json!({})),
+            Some(CommandBody::BacklogSearch)
+        );
+        assert_eq!(
+            CommandBody::parse_posted(Personality::Sonarr, "BacklogSearch", &serde_json::json!({})),
             None
         );
     }

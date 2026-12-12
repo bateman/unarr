@@ -310,10 +310,16 @@ async fn a_radarr_run_searches_the_oldest_missing_movies_first_then_the_cutoff_u
         .collect();
     assert!(pending.contains(&70), "{pending:?}");
 
-    // Next run: Nightmare Alley is pending and left out, Last Night in
-    // Soho was just searched; Lamb, then Batman Begins, whose file is now
-    // below the cutoff (HDTV-720p), searched ten days ago.
-    exec(&db, "UPDATE movie_files SET quality_id = 4 WHERE id = 391").await;
+    // Next run: Nightmare Alley is pending and left out, even marked as
+    // never searched; Last Night in Soho was just searched; Lamb, then
+    // Batman Begins, whose file is now below the cutoff (HDTV-720p),
+    // searched ten days ago.
+    exec(
+        &db,
+        "UPDATE movie_files SET quality_id = 4 WHERE id = 391;
+         UPDATE movies SET last_search_time = NULL WHERE id = 70;",
+    )
+    .await;
     mock.clear();
     let second = run(&runtime, CommandBody::BacklogSearch, CommandTrigger::Scheduled).await;
     let message = second.message.clone().unwrap();
@@ -376,6 +382,91 @@ async fn an_item_no_indexer_takes_is_skipped_and_does_not_hold_the_others_back()
     }
     for never in [62, 70, 116] {
         assert_eq!(movie_searched_at(&db, never).await, None);
+    }
+}
+
+#[tokio::test]
+async fn a_movie_in_the_queue_is_left_out() {
+    let mock = Mock::start(fixtures_dir(), 0).await.unwrap();
+    let clock = Clock::at(RADARR_NOW);
+    let db = radarr_db(&mock).await;
+    let (runtime, downloads) = radarr_runtime(&db, &clock).await;
+    // The Holdovers grabbed by a search of its own, and tracked.
+    run(
+        &runtime,
+        CommandBody::MoviesSearch { movie_ids: vec![116] },
+        CommandTrigger::Manual,
+    )
+    .await;
+    let queued: Vec<i64> = downloads
+        .queue()
+        .iter()
+        .filter_map(|q| q.movie.as_ref().map(|m| m.id))
+        .collect();
+    assert_eq!(queued, vec![116]);
+    // Marked as never searched and the only movie due, it would be
+    // searched; downloading, it is left out.
+    let yesterday = at(clock.now(), 1);
+    db.call(move |conn| {
+        conn.execute("UPDATE movies SET last_search_time = ?1", [&yesterday])?;
+        conn.execute("UPDATE movies SET last_search_time = NULL WHERE id = 116", [])?;
+        Ok(())
+    })
+    .await
+    .unwrap();
+    mock.clear();
+    let model = run(&runtime, CommandBody::BacklogSearch, CommandTrigger::Scheduled).await;
+    assert_eq!(
+        model.message.as_deref(),
+        Some("Backlog search: 0 searched. Stopped: nothing else is due.")
+    );
+    assert!(!searched(&mock).contains(&"tmdb 840430".to_string()));
+}
+
+#[tokio::test]
+async fn an_item_tried_and_not_searched_waits_and_the_next_run_moves_on() {
+    let mock = Mock::start(fixtures_dir(), 0).await.unwrap();
+    let clock = Clock::at(RADARR_NOW);
+    let db = radarr_db(&mock).await;
+    // Every movie search fails before it reaches an indexer: no
+    // `lastSearchTime` is written.
+    exec(
+        &db,
+        "UPDATE movies SET last_search_time = NULL; DROP TABLE movie_translations;",
+    )
+    .await;
+    let (runtime, _) = radarr_runtime(&db, &clock).await;
+    let first = run(&runtime, CommandBody::BacklogSearch, CommandTrigger::Scheduled).await;
+    assert_eq!(
+        first.message.as_deref(),
+        Some(
+            "Backlog search: 0 searched, 2 reached no indexer and wait (Lamb (2021), Last Night in Soho (2021)). \
+             Stopped: the count for the run was reached; 2 more due."
+        )
+    );
+    // Still never searched, but set aside: the next run takes the others.
+    let second = run(&runtime, CommandBody::BacklogSearch, CommandTrigger::Scheduled).await;
+    assert_eq!(
+        second.message.as_deref(),
+        Some(
+            "Backlog search: 0 searched, 2 reached no indexer and wait (Nightmare Alley (2021), The Holdovers (2023)). \
+             Stopped: nothing else is due."
+        )
+    );
+    // A week on, they are due again.
+    clock.set(clock.now() + Duration::days(7));
+    let third = run(&runtime, CommandBody::BacklogSearch, CommandTrigger::Scheduled).await;
+    assert!(
+        third
+            .message
+            .as_deref()
+            .unwrap()
+            .contains("2 reached no indexer and wait (Lamb (2021)"),
+        "{:?}",
+        third.message
+    );
+    for movie in [61, 62, 70, 116] {
+        assert_eq!(movie_searched_at(&db, movie).await, None);
     }
 }
 

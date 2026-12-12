@@ -14,6 +14,13 @@ pub mod status;
 pub use client::{shared, IndexerClient, LastRssRelease, RecentFetch};
 pub use rss::ReleaseInfo;
 pub use service::{IndexerService, Purpose, SearchResult};
+
+/// Whether an indexer with `indexer_tags` takes part in a search of an
+/// item (series, movie, artist) with `item_tags`: an untagged indexer
+/// takes every item, a tagged one those sharing a tag.
+pub fn tags_fit(indexer_tags: &[i64], item_tags: &[i64]) -> bool {
+    indexer_tags.is_empty() || indexer_tags.iter().any(|t| item_tags.contains(t))
+}
 pub use settings::NewznabSettings;
 
 use crate::model::{Protocol, Provider};

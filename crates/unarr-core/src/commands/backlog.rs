@@ -102,10 +102,10 @@ pub fn offset(personality: Personality) -> Duration {
 }
 
 /// When a newly registered task counts as last run: at the start, moved
-/// back by the application's offset, so that each app's runs keep their
-/// own minute.
+/// on by the application's offset, so that each app's runs keep their own
+/// minute in the same order as at the start (Sonarr, Radarr, Lidarr).
 pub fn first_last_run(personality: Personality, now: DateTime<Utc>) -> DateTime<Utc> {
-    now - offset(personality)
+    now + offset(personality)
 }
 
 /// Whether a due run is held back: before the start delay, plus the
@@ -227,12 +227,6 @@ pub fn plan(
         .collect();
     out.extend(units_of(List::CutoffUnmet, cutoff_unmet, tried, now));
     out
-}
-
-/// Whether an indexer with `indexer_tags` takes part in a search of an
-/// item with `item_tags`: an untagged indexer takes every item.
-pub fn indexer_fits(indexer_tags: &[i64], item_tags: &[i64]) -> bool {
-    indexer_tags.is_empty() || indexer_tags.iter().any(|t| item_tags.contains(t))
 }
 
 /// Sonarr's lists: the aired missing episodes of monitored series, and
@@ -488,10 +482,11 @@ mod tests {
             start - Duration::minutes(10)
         );
         assert_eq!(first_last_run(Personality::Sonarr, start), start);
-        assert!(indexer_fits(&[], &[1]));
-        assert!(indexer_fits(&[1, 2], &[2]));
-        assert!(!indexer_fits(&[1], &[2]));
-        assert!(!indexer_fits(&[1], &[]));
+        use crate::indexers::tags_fit;
+        assert!(tags_fit(&[], &[1]));
+        assert!(tags_fit(&[1, 2], &[2]));
+        assert!(!tags_fit(&[1], &[2]));
+        assert!(!tags_fit(&[1], &[]));
     }
 
     #[test]

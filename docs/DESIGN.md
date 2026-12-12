@@ -3115,7 +3115,7 @@ Issue #138.
 - **Not at the start.** The first run waits 15 minutes after the start
   (`backlog::START_DELAY`), even when overdue, and Radarr's and Lidarr's
   5 and 10 minutes more (`backlog::offset`); a newly registered task counts
-  as run at the start moved back by the same offset, so three apps turned
+  as run at the start moved on by the same offset, so three apps turned
   on together keep apart. Both are constants, not settings.
 - **How it is done.** `commands::backlog` (settings, the plan, the lists
   read from the database), `commands::executor::backlog` (the run, the
